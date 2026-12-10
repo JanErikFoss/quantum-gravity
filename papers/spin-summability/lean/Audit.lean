@@ -8,6 +8,7 @@ import GrowingCutWedge
 import GrowingCutBeta
 import GrowingCutOffMiddle
 import GrowingCutSpinor
+import GrowingCutCoherent
 import GrowingCutThickening
 import GrowingCutDaughter
 
@@ -58,3 +59,8 @@ axioms of the principal declarations, including the compiled checks. -/
 #print axioms SpinSummability.GrowingCut.chartBoostDiagonal_at_zero
 #print axioms SpinSummability.GrowingCut.chart_axis_off_diagonal
 #print axioms SpinSummability.GrowingCut.chartBoostDiagonal_long_le
+#print axioms SpinSummability.GrowingCut.boostRadial_substitution
+#print axioms SpinSummability.GrowingCut.axisPositive_integral_inverse
+#print axioms SpinSummability.GrowingCut.coherentComponents_weights
+#print axioms SpinSummability.GrowingCut.chartBoostDiagonal_pole_exchange
+#print axioms SpinSummability.GrowingCut.coherentAxisWedge_long_le
