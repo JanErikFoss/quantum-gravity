@@ -209,3 +209,20 @@ endpoints. Concrete cyclic selections give three such factors for
 a triangle and four for a square. This establishes a complete
 long-sector bound, but not the mixed or all-short sector bounds
 required to sum all configurations in either cut tube.
+
+### Short edges: moment-to-overlap step
+
+GrowingCutShortMoments.lean uses mathlib's symmetric linear maps, inner
+products, and Cauchy–Schwarz to prove the overlap estimate without
+spectral projections. For centers μ and ν of the same symmetric
+operator on a common invariant test space, it moves one centered
+operator across the inner product and iterates. If the centered norm
+moments through order N are bounded by A R^m and B R^m, the overlap
+is bounded by A B (2R / |μ−ν|)^N. With R = C√s and a gap at least
+c s D, this is A B (2C / (c√s D))^N. The operator need not be bounded,
+and the test space need not be complete.
+
+This proves the abstract decay step in the paper's short-edge lemma.
+The representation-specific moment and center-gap bounds, the geometric
+orbit-volume gain, and the incorporation of those gains in the mixed and
+all-short daughter integrals are not established by this module.

@@ -1,3 +1,4 @@
+import GrowingCutShortMoments
 import GrowingCutLongSelection
 import GrowingCutHaar
 import GrowingCutUpperLeftInvariant
@@ -154,3 +155,8 @@ axioms of the principal declarations, including the compiled checks. -/
 #print axioms SpinSummability.GrowingCut.coherentDaughter_long_groupSector_le_explicit
 #print axioms SpinSummability.GrowingCut.triangleLongSelection_weight
 #print axioms SpinSummability.GrowingCut.squareLongSelection_weight
+
+#print axioms SpinSummability.GrowingCut.centeredInner_transfer
+#print axioms SpinSummability.GrowingCut.centeredInner_shifted_bound
+#print axioms SpinSummability.GrowingCut.centeredInner_norm_le
+#print axioms SpinSummability.GrowingCut.centeredInner_spin_scale
