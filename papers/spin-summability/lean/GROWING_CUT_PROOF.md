@@ -319,3 +319,14 @@ first-coordinate-pair child acquires the exact factor 1/(n+2) in the
 rescaled basis. This verifies the cancellation and all basis norms;
 the full centered row bounds and iteration into a mixed physical
 moment estimate are not yet wired together.
+
+GrowingCutShortJetRow.lean assembles all eight centered transitions
+(two diagonal, two transverse radial, and four magnetic shifts) in
+the rescaled basis. Every nonzero coefficient lands in the next jet
+window, and the row equals the derivative along the actual
+determinant-one path with pole phase removed. For ρ = γ n/2 the
+absolute row sum is at most
+128(1+|γ|+k)(1+|a|+|u|+|v|)√(n+2) at depth at most k.
+The next link is to realize the iterated derivatives and their chart
+norms on the same function space, and then handle bounded group
+transport and symmetry.

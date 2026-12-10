@@ -1,3 +1,4 @@
+import GrowingCutShortJetRow
 import GrowingCutShortJetNorm
 import GrowingCutShortJet
 import GrowingCutShortTransverse
@@ -221,3 +222,8 @@ axioms of the principal declarations, including the compiled checks. -/
 #print axioms SpinSummability.GrowingCut.jetPolePhaseRate_re
 #print axioms SpinSummability.GrowingCut.spinJet_hasDerivAt_centered_lorentz
 #print axioms SpinSummability.GrowingCut.scaledSpinJetDiagonal_centered
+
+#print axioms SpinSummability.GrowingCut.jetNext_window
+#print axioms SpinSummability.GrowingCut.jetBasis_hasDerivAt
+#print axioms SpinSummability.GrowingCut.jetCoeff_norm_le
+#print axioms SpinSummability.GrowingCut.jetCoeff_row_norm_le
