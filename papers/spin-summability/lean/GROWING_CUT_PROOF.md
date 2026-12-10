@@ -165,3 +165,18 @@ base-preserving action to an invariant action on the candidate
 group measure. Identifying the Euclidean weighted volume with
 the complex-coordinate candidate volume and covering the full
 group action remain necessary to apply this lift to Haar measure.
+
+GrowingCutUpperTransport.lean identifies the real weighted volume
+exactly with the base measure of the complex Lorentz chart and
+transfers the frame and Weyl invariances. GrowingCutLorentzGenerators.lean
+uses the two Bruhat cells of determinant-one matrices to prove that
+translations and the Weyl element generate the whole group.
+GrowingCutUpperLeftInvariant.lean then proves full left invariance of
+the candidate on the actual Lorentz group whenever the compact
+fiber measure is finite and left invariant. The candidate is
+nonzero for nonzero fiber. The radial bound for the entire daughter
+now needs no further origin-integrability or Lorentz-invariance
+hypothesis for this explicit measure. A compact Haar normalization
+and comparison with an arbitrary topological Haar normalization
+are separate from this measurable construction. The spin gains and
+short-edge geometry needed for cut summability are still missing.
