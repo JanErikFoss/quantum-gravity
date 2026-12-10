@@ -30,6 +30,8 @@ The pinned environment uses Lean 4.26.0 and mathlib at commit `2df2f0150c275ad53
 
 The two-stage reduction `FourPoint.bound_from_nested_grids` in `Chambers.lean` shows how a local interpolation inequality leads to a bound on a smaller inner grid once the slow coordinates have been fixed. Applying it to both full cut ledgers requires additional proofs of interpolation across ordering chambers and of finite enumeration coverage.
 
+`CutCharts.lean` proves that every closed 4+1 old-label rate vector satisfying the ultrametric triangle rule is one of the star, square or diamond audit profiles up to a vertex permutation. Ranking the six rates preserves both their order and their ties, so `covering_charts41` lifts the native finite order-type check to arbitrary real rates. This does not discretize the rates within a chart.
+
 ## Angular and radial estimate with unbounded boosts
 
 `BoostGeometry.lean` formalizes the opposite-edge estimate used in the [four-point direct all-long bound](../sector-notes/SPINFOAM_SATURATED_QUOTIENT_ENDPOINT.md#keep-the-endpoint-savings-while-bounding-a-straight-angle-at-a-pair-node). It starts with the hyperbolic cosine law and proves that the opposite-edge factor is bounded by $2^a e^{-a(p+q)}z^{-a}$, where $p,q$ are the two root rapidities and $z$ is the square of the half-angle sine. For $0\le a<1$, a restriction of normalized angular area at most $h$ contributes at most a constant times $h^{1-a}$, even at the axis. The final joint integral includes both $\sinh^2$ radial Jacobians and integrates both rapidities to infinity. The rates $b,c$ on the root links must satisfy $b+a>2$ and $c+a>2$.
