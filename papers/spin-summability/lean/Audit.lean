@@ -1,3 +1,5 @@
+import GrowingCutProjectiveRotation
+import GrowingCutOrbitMeasure
 import BoostGeometry
 import CutFullWidth
 import CutSignedTable
@@ -69,3 +71,6 @@ axioms of the principal declarations, including the compiled checks. -/
 #print axioms SpinSummability.GrowingCut.affinePole_overlap_integral
 #print axioms SpinSummability.GrowingCut.affinePolar_map
 #print axioms SpinSummability.GrowingCut.affineNormalizedPolar_map
+
+#print axioms SpinSummability.GrowingCut.rotationAffine_map
+#print axioms SpinSummability.GrowingCut.orbitMeasure_eq_of_transitive

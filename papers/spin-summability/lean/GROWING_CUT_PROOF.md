@@ -53,3 +53,13 @@ positive volumes of the thickening fibers are established.
 The spinor convention follows [Barrett et al., Eq. (4) and Sec. 2.4](https://arxiv.org/abs/0907.2440). The radial coordinate is the squared first-component norm and the azimuth is divided by $2\pi$. The real part of the homogeneity arises from the action on the squared spinor norm, and the remaining factor is a unit-modulus phase.
 
 The affine density is $1/(\pi(1+|z|^2)^2)$ relative to plane Lebesgue measure. `affineNormalizedPolar_map` proves the exact product-chart law for it, and `affinePole_overlap_integral` gives the mass $2/(n+2)$ of a single overlap raised to spin power $n/2$. These statements concern a free projective ray. A compact rotation acting on a fixed spinor requires a separate identification of its pushforward of Haar measure.
+
+The rotationAffine_map theorem proves invariance of that affine chart
+measure under all unit spinor rotations. It removes the null pole on
+each side, verifies the inverse chart map, and proves the Jacobian
+cancels the change in density. The orbitMeasure_eq_of_transitive theorem
+separately proves the normalized right-Haar orbit law for a measurable
+transitive group action with an invariant probability. Applying it to
+the physical rotation requires the projective action including the
+point at infinity, its measurability and transitivity, and the chart
+probability as an invariant probability for that whole action.
