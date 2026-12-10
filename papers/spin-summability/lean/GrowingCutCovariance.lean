@@ -177,6 +177,64 @@ private theorem lorentzWedgeIntegrand_measurable (n : ℕ) (ρ : ℝ) (g : Loren
     (coherentHomogeneous_measurable n ρ outgoing)).mul
     ((coherentHomogeneous_measurable n ρ incoming).comp hg)
 
+private theorem coherentHomogeneous_joint_measurable (n : ℕ) (ρ : ℝ) :
+    Measurable (fun w : Spinor × Spinor => coherentHomogeneous n ρ w.1 w.2) := by
+  have hs : Measurable (fun w : Spinor × Spinor => spinorSize w.2) := by
+    unfold spinorSize
+    fun_prop
+  have hl := Real.measurable_log.comp hs
+  have hb : Measurable (fun w : Spinor × Spinor => spinorBilinear w.1 w.2) := by
+    unfold spinorBilinear
+    fun_prop
+  have ha : Measurable (fun w : Spinor × Spinor =>
+      ((Real.exp ((-1-(n : ℝ)/2) * Real.log (spinorSize w.2))) : ℂ)) :=
+    Complex.continuous_ofReal.measurable.comp (hl.const_mul _).exp
+  have hp : Measurable (fun w : Spinor × Spinor => unitPhase ρ (spinorSize w.2)) := by
+    unfold unitPhase
+    exact Complex.continuous_exp.measurable.comp
+      ((Complex.continuous_ofReal.measurable.comp (hl.const_mul ρ)).mul_const Complex.I)
+  exact (ha.mul hp).mul (hb.pow_const n)
+
+theorem lorentzSpin_action_measurable : Measurable (fun w : LorentzSpin × Spinor => w.1.val • w.2) := by
+  simp_rw [Matrix.fin_two_smul_prod]
+  have h (i j : Fin 2) := (lorentzSpin_entry_measurable i j).comp
+    (measurable_fst : Measurable (Prod.fst : LorentzSpin × Spinor → LorentzSpin))
+  have h₁ := measurable_fst.comp (measurable_snd : Measurable (Prod.snd : LorentzSpin × Spinor → Spinor))
+  have h₂ := measurable_snd.comp (measurable_snd : Measurable (Prod.snd : LorentzSpin × Spinor → Spinor))
+  exact (((h 0 0).mul h₁).add ((h 0 1).mul h₂)).prodMk
+    (((h 1 0).mul h₁).add ((h 1 1).mul h₂))
+
+set_option maxHeartbeats 800000 in
+/-- Measurability in the relative group matrix and in both spinors,
+before choosing any Cartan decomposition. -/
+theorem coherentLorentzWedge_joint_measurable (n : ℕ) (ρ : ℝ) :
+    Measurable (fun y : LorentzSpin × (Spinor × Spinor) =>
+      coherentLorentzWedge n ρ y.1 y.2.1 y.2.2) := by
+  let X := LorentzSpin × (Spinor × Spinor)
+  let F := fun w : X × SpinRay =>
+    lorentzWedgeIntegrand n ρ w.1.1 w.1.2.1 w.1.2.2 (spinRayUnit w.2)
+  have hm : Measurable F := by
+    have hG : Measurable (fun w : X × SpinRay => w.1.1) := measurable_fst.comp measurable_fst
+    have hu : Measurable (fun w : X × SpinRay => w.1.2.1) :=
+      measurable_fst.comp (measurable_snd.comp measurable_fst)
+    have hv : Measurable (fun w : X × SpinRay => w.1.2.2) :=
+      measurable_snd.comp (measurable_snd.comp measurable_fst)
+    have hZ : Measurable (fun w : X × SpinRay => spinRayUnit w.2) :=
+      spinRayUnit_measurable.comp measurable_snd
+    let B : X × SpinRay → LorentzSpin × Spinor := fun w => (w.1.1, spinRayUnit w.2)
+    let A : LorentzSpin × Spinor → Spinor := fun w => w.1.val • w.2
+    have hB : Measurable B := hG.prodMk hZ
+    have hA : Measurable A := lorentzSpin_action_measurable
+    let H : Spinor × Spinor → ℂ := fun w => coherentHomogeneous n ρ w.1 w.2
+    have hH : Measurable H := coherentHomogeneous_joint_measurable n ρ
+    change Measurable (fun w => star (H (w.1.2.1,spinRayUnit w.2)) *
+      H (w.1.2.2,(A ∘ B) w))
+    exact (Complex.continuous_conj.measurable.comp
+      (hH.comp (hu.prodMk hZ))).mul (hH.comp (hv.prodMk (hA.comp hB)))
+  have hI : Measurable (fun y : X => ∫ x : SpinRay, F (y,x) ∂spinRayProb) :=
+    hm.stronglyMeasurable.integral_prod_right'.measurable
+  exact hI.const_mul _
+
 private theorem spinRotate_inverse (l : SpinRotation) (z : Spinor) :
     spinRotate l⁻¹ (spinRotate l z) = z := by
   unfold spinRotate

@@ -118,3 +118,16 @@ bound for the actual wedge, and combining the two rapidity regimes
 gives a spin-independent radial majorant. This does not supply
 spin decay for short active edges. Their angular/orbit estimates and
 the physical Haar chart are still needed in the daughter integral.
+
+GrowingCutPhysicalDaughter.lean defines the actual gauge-fixed coherent
+daughter as the product of the ten physical wedge integrals at relative
+matrices g_i⁻¹ g_j and integrates the four free Lorentz matrices.
+The wedge is jointly measurable in its matrix and both spinors without
+making a measurable choice of Cartan frames. For any unit endpoint
+spinors, the whole daughter is absolutely integrable, conditional
+only on finiteness of the one-link origin Haar integral M with
+exponential rate 5a/2. The five-star comparison yields the explicit
+uniform bound C_a^10 M^4 for the modulus of the daughter integral.
+This is a spin-independent bound, not yet the sector power bound:
+it neither establishes the physical Haar radial density nor retains
+the spin gains of the necessary long and short markings.
