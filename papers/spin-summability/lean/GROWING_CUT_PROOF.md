@@ -271,3 +271,14 @@ spinors, and the polynomial degree grows by at most one per step.
 This supplies an invariant polynomial family for axial boosts. It
 does not yet prove the required norms of those iterates, the transverse
 generator formulas, or the transported common-domain overlap bounds.
+
+GrowingCutShortBoostNorm.lean proves the physical longitudinal norm
+bound at the highest-weight pole. With y = (n+2)x, the normalized beta
+weight (n+1)(1−x)^n has y^m moment bounded by m!. The centered generator
+has a two-term coefficient recurrence, which bounds every fixed power
+in the y scale uniformly in n for ρ = γ n/2. This yields a uniform
+bound for the integrated squared norm of every fixed-order phase-centered
+pointwise derivative, on the actual homogeneous coherent state. This
+is stronger than the required spin power for this longitudinal component.
+It gives neither the transverse or mixed-generator norm bounds nor the
+common-domain symmetry and transport steps for a general short edge.
