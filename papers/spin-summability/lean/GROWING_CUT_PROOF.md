@@ -152,3 +152,16 @@ in the positive height. The daughter bound therefore applies to this
 candidate for a > 4/5 once left invariance is established. The
 one-link tail computation no longer needs a separate assumption,
 but calling the candidate Haar still requires the invariance proof.
+
+GrowingCutUpperJacobian.lean proves invariance of Euclidean
+half-space volume with height weight t^-3 under horizontal
+translations, positive dilations, horizontal reflection and
+unit inversion. It uses mathlib's derivative of inversion:
+a norm-dependent scale times a reflection with determinant
+of modulus one. It also verifies the skew-product formula for
+left multiplication in the Lorentz decomposition. Any
+left-invariant compact-fiber probability then lifts each
+base-preserving action to an invariant action on the candidate
+group measure. Identifying the Euclidean weighted volume with
+the complex-coordinate candidate volume and covering the full
+group action remain necessary to apply this lift to Haar measure.

@@ -1,3 +1,4 @@
+import GrowingCutUpperJacobian
 import GrowingCutUpperIntegral
 import GrowingCutUpperHalf
 import GrowingCutPhysicalDaughter
@@ -121,3 +122,9 @@ axioms of the principal declarations, including the compiled checks. -/
 #print axioms SpinSummability.GrowingCut.upperCandidate_base_integrable
 #print axioms SpinSummability.GrowingCut.upperCandidate_origin_integrable
 #print axioms SpinSummability.GrowingCut.coherentDaughter_upperCandidate_uniform
+
+#print axioms SpinSummability.GrowingCut.euclidUpperVolume_inversion
+#print axioms SpinSummability.GrowingCut.euclidUpperVolume_similarity
+#print axioms SpinSummability.GrowingCut.euclidUpperVolume_weyl
+#print axioms SpinSummability.GrowingCut.upperDecomp_left
+#print axioms SpinSummability.GrowingCut.upperCandidateGroup_left_of_base
