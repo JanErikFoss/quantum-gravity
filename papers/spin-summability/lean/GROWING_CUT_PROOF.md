@@ -238,3 +238,14 @@ These are bounds on the formulas, not a proof that they are the action of
 the differentiated homogeneous representation. The next analytic link is
 to identify the generator on the common test domain and iterate its
 finite-band action on the physical coherent vectors.
+
+GrowingCutShortLadder.lean proves the finite-band iteration. After t
+generator factors the offsets satisfy 0 ≤ l−j ≤ t and 0 ≤ l−m ≤ 2t,
+provided nonzero transitions stay admissible and each factor moves l and
+m by at most one. One step costs at most its absolute row-sum bound
+R, so all centered powers through order N cost at most R^k at order k.
+The proof also translates the discrete window to the scalar estimates
+and connects centered powers directly to the symmetric-generator
+overlap lemma. This closes the iteration argument once the physical
+action is identified. It does not supply the basis, generator action,
+or bounded-transport hypotheses for the homogeneous model.
