@@ -59,9 +59,13 @@ The two-stage reduction `FourPoint.bound_from_nested_grids` in `Chambers.lean` r
 From this directory, use the pinned toolchain and run the following commands.
 
 ```console
-lake exe cache get Mathlib.Tactic Mathlib.Analysis.SpecificLimits.Normed Mathlib.Topology.Algebra.InfiniteSum.Real Mathlib.Topology.MetricSpace.Thickening Mathlib.Topology.MetricSpace.Pseudo.Pi Mathlib.Topology.Instances.Real.Lemmas Mathlib.Analysis.SpecialFunctions.Arcosh Mathlib.Analysis.SpecialFunctions.Integrals.Basic Mathlib.Analysis.SpecialFunctions.ImproperIntegrals Mathlib.MeasureTheory.Integral.Prod Mathlib.LinearAlgebra.Matrix.Adjugate Mathlib.Data.ZMod.Basic
+lake exe cache get Mathlib.Tactic Mathlib.Analysis.SpecificLimits.Normed Mathlib.Topology.Algebra.InfiniteSum.Real Mathlib.Topology.MetricSpace.Thickening Mathlib.Topology.MetricSpace.Pseudo.Pi Mathlib.Topology.Instances.Real.Lemmas Mathlib.Analysis.SpecialFunctions.Arcosh Mathlib.Analysis.SpecialFunctions.Integrals.Basic Mathlib.Analysis.SpecialFunctions.ImproperIntegrals Mathlib.MeasureTheory.Integral.Prod Mathlib.MeasureTheory.Integral.Pi Mathlib.Analysis.MeanInequalities Mathlib.LinearAlgebra.Matrix.Adjugate Mathlib.Data.ZMod.Basic
 lake build
 lake env lean Audit.lean
 ```
 
 `Audit.lean` reports transitive dependencies using `#print axioms`. The finite decisions use `Lean.ofReduceBool` and `Lean.trustCompiler`, in addition to the standard Lean axioms `propext`, `Classical.choice`, and `Quot.sound`. The compactness, local-to-global convergence implications, angular and radial estimate, and correctness of the memoization itself do not use the compiled finite decisions. The cut exponent theorems inherit the compiler dependencies of their finite certificates.
+
+## Growing cut tubes
+
+The [proof map](GROWING_CUT_PROOF.md) records the steps toward the daughter-integral bound and the hypotheses still needed for the physical amplitude.

@@ -2,6 +2,10 @@ import BoostGeometry
 import CutFullWidth
 import CutSignedTable
 import RealTransfer
+import GrowingCutGraph
+import GrowingCutLong
+import GrowingCutWedge
+import GrowingCutDaughter
 
 /-! Run `lake env lean Audit.lean` after a build to see the transitive
 axioms of the principal declarations, including the compiled checks. -/
@@ -26,3 +30,15 @@ axioms of the principal declarations, including the compiled checks. -/
 #print axioms SpinSummability.CutBudget.fullWidth32_exponent_or_narrow
 #print axioms SpinSummability.CutBudget.fullWidth41_exponent_or_narrow
 #print axioms FourPoint.realBudgetBound
+
+#print axioms SpinSummability.GrowingCut.active_daughter_counts
+#print axioms SpinSummability.GrowingCut.total_active_wedges
+#print axioms SpinSummability.GrowingCut.cut_representative_card
+#print axioms SpinSummability.GrowingCut.magneticPairing_le
+#print axioms SpinSummability.GrowingCut.long_endpoint_average
+#print axioms SpinSummability.GrowingCut.projective_diagonal_norm_le
+#print axioms SpinSummability.GrowingCut.projectiveDensity_le_beta
+#print axioms SpinSummability.GrowingCut.gaugeFixed_complete_integrable
+#print axioms SpinSummability.GrowingCut.gaugeFixed_daughter_bound_of_rotation_factors
+#print axioms SpinSummability.GrowingCut.middle_projective_integral_le
+#print axioms SpinSummability.GrowingCut.middleProjectiveDiagonal_le
