@@ -14,7 +14,7 @@ This companion formalizes the [common-grid calculation in the paper](../spin_sum
 
 This is a theorem about the shell exponent. The physical convergence inference assumes the uniform fast and mixed daughter integrals, the shared-ray volume estimates, and the spin-label counts from the [four-point derivation](../sector-notes/SPINFOAM_SATURATED_QUOTIENT_ENDPOINT.md). It also assumes those estimates retain their stated powers through dyadic rounding and all short/long markings. These inputs let the negative exponent absorb logarithmic factors and small power losses. The Lean theorem imposes no new hypotheses on the rate coordinates.
 
-The pinned environment uses Lean 4.26.0 and mathlib at commit `2df2f0150c275ad53cb3c90f7c98ec15a56a1a67`. From this directory, run `lake exe cache get Mathlib.Tactic` to download matching mathlib artifacts, then `lake build` to check the project. The finite enumeration uses Lean's native decision procedure, which trusts compiled evaluation for that step. A cold build spends most of its time on the exact rational enumeration.
+The pinned environment uses Lean 4.26.0 and mathlib at commit `2df2f0150c275ad53cb3c90f7c98ec15a56a1a67`. See the reproduction commands below. A cold build spends most of its time on the exact rational enumerations.
 
 ## Local-to-global convergence
 
@@ -30,7 +30,7 @@ The pinned environment uses Lean 4.26.0 and mathlib at commit `2df2f0150c275ad53
 
 `slowSlackLedger32` separates the large-label width saving `h-L` from the additional ray saving `(v-L)/2`. `spare41_le_pair` and `spare41_le_long_average` justify the common angular spare contribution when the geometric estimate supplies two distinct spare nodes or the all-long average. `CutLattice.lean` checks the product-window count conditional on the chosen observations. A root and signed differences on connected edges determine the fast labels, and a signed basis with nonzero determinant modulo five determines the integer slow labels. Neither argument adds a determinant-volume factor or reuses the angular savings. The observations' finite-spin widths and analytic decay estimates still come from the sector derivations.
 
-The two-stage reduction `FourPoint.bound_from_nested_grids` in `Chambers.lean` shows how a local interpolation inequality leads to a bound on a smaller inner grid once the slow coordinates have been fixed. Applying it to both full cut ledgers requires additional proofs of interpolation across ordering chambers and of finite enumeration coverage.
+The two-stage reduction `FourPoint.bound_from_nested_grids` in `Chambers.lean` removes non-grid levels using a common ordering chamber, then repeats the reduction on a smaller inner grid with the slow coordinates frozen. `CutReal32.lean` and `CutReal41.lean` apply it to the two cut ledgers.
 
 `CutCharts.lean` proves that every closed 4+1 old-label rate vector satisfying the ultrametric triangle rule is one of the star, square or diamond audit profiles up to a vertex permutation. Ranking the six rates preserves both their order and their ties, so `covering_charts41` lifts the native finite order-type check to arbitrary real rates. This does not discretize the rates within a chart.
 
@@ -38,11 +38,15 @@ The two-stage reduction `FourPoint.bound_from_nested_grids` in `Chambers.lean` s
 
 `CutInterpolation.lean` proves the lower-secant inequalities for the seven triangle-and-spoke marks, the hybrid square rules for 3+2, and the central and outer daughter powers for 4+1. The square theorem treats the weaker trace at the half-rate cutoff. The 4+1 outer theorem also handles the weaker choice of light endpoint when the slow rates tie. These are inequalities between the decay powers in the ledger. They do not prove the analytic integral estimates that supply those powers.
 
-`CutCast.lean` verifies that the whole 3+2 shell budget commutes with casting rational rates to real rates. `CutSignedRank.lean` proves that, for a rank function satisfying the stated insertion laws, greedy selection attains the prefix rank and has the cost charged by its prefix-rank ledger. The verifier must still supply those laws and nonsingularity for the concrete signed 4+1 layout.
+`CutCast.lean` verifies that the whole 3+2 shell budget commutes with casting rational rates to real rates. `CutGridCoverage.lean` verifies −59/200 on every compatible point of the nested rational grid, without appealing to symmetry. Its memoized checker is proved equal to a direct, uncached check of the same points and the same ledger. `broadBudget32_real_bound` in `CutReal32.lean` extends this to all compatible real rates.
 
 `CutLayout41.lean` verifies how the old edges and the four slack faces transform together under relabelling. It fixes an order on each closed chart and keeps the weaker angular bound when a new tie permits another order. `CutLedger41.lean` then assembles the fast and slow lattice costs, the central daughter, and the four outer daughters into a single exponent inequality on an ordering chamber. `CutCast41.lean` verifies rational-to-real agreement for that ledger with the executable signed-rank data.
 
-`CutGridCoverage41.lean` checks the bound −27/200 on every compatible point of the nested rational grid for this ledger, without a symmetry reduction. `CutReal41.lean` uses the outer slow grid and the inner fast/slack grid to prove that the bound holds on each whole real chart. Its theorem `broadAtlas41_real_bound` includes coverage under relabelling of the old vertices and their induced face slots. The concrete signed basis injection into six retained windows is verified separately from this exponent inequality.
+`CutGridCoverage41.lean` checks the bound −27/200 on every compatible point of the nested rational grid for this ledger, without a symmetry reduction. `CutReal41.lean` uses the outer slow grid and the inner fast/slack grid to prove that the bound holds on each whole real chart. Its theorem `broadAtlas41_real_bound` includes coverage under relabelling of the old vertices and their induced face slots. The concrete signed basis injection into six retained windows is separate from this exponent inequality.
+
+`CutSignedRank.lean` proves the greedy selection and cost theorems from explicit axioms for a finite rank *function*. These are hypotheses, not Lean axioms. The concrete signed-rank and basis-window checks are separate from this build.
+
+`CutFullWidth.lean` connects the broad exponent theorems to the strict-overlap lemmas. Its `fullWidth32_exponent_or_narrow` and `fullWidth41_exponent_or_narrow` route every eligible profile either to the verified broad bound or to a narrow regime. The estimates on the narrow regimes, the finite-spin passage to the rate constraints, the numerical widths of the actual windows, and the underlying conditional integral powers still come from the paper and sector notes. The formalization does not independently establish the full spin-foam integral or uniformity in the boundary labels.
 
 ## Angular and radial estimate with unbounded boosts
 
@@ -59,4 +63,4 @@ lake exe cache get Mathlib.Tactic Mathlib.Analysis.SpecificLimits.Normed Mathlib
 lake build
 ```
 
-A clean checkout of `7233dca` built `CutCharts` and `CutLattice`, including both exact numerical audits. On that checkout, `#print axioms` reported `Lean.ofReduceBool` and `Lean.trustCompiler` for the finite audits and for `covering_charts41`, in addition to the standard Lean axioms `propext`, `Classical.choice`, and `Quot.sound`. It reported only those standard axioms for `card_signed_window` and `card_tree_window`.
+Use `#print axioms` in Lean to inspect transitive dependencies. The finite decisions use `Lean.ofReduceBool` and `Lean.trustCompiler`, in addition to the standard Lean axioms `propext`, `Classical.choice`, and `Quot.sound`. The compactness, local-to-global convergence implications, angular and radial estimate, and correctness of the memoization itself do not use the compiled finite decisions. The cut exponent theorems inherit the compiler dependencies of their finite certificates.

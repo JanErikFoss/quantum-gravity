@@ -1,5 +1,5 @@
 name = "SpinSummability"
-defaultTargets = ["RealTransfer", "LocalToGlobal", "CutRates", "BoostGeometry", "CutLattice", "CutReal41", "CutSignedRank"]
+defaultTargets = ["RealTransfer", "CutFullWidth", "BoostGeometry"]
 
 [[require]]
 name = "mathlib"
@@ -68,3 +68,15 @@ name = "CutGridCoverage41"
 
 [[lean_lib]]
 name = "CutReal41"
+
+[[lean_lib]]
+name = "CutMemo"
+
+[[lean_lib]]
+name = "CutGridCoverage"
+
+[[lean_lib]]
+name = "CutReal32"
+
+[[lean_lib]]
+name = "CutFullWidth"
