@@ -143,9 +143,17 @@ order $2b+t=0,\ldots,7$, were
  -1/4,\quad -363/1000,\quad -363/1000,\quad -89/2000 .
 \]
 Thus enlarging the audit grid preserves the reported strict margin.
-The public replay evaluates the daughter budget at the union of the
-cutoffs and checks each entry separately. This verification makes no
-monotonicity assumption in $\eta$.
+The public Julia replay checks each entry on the combined grid.
+
+The \href{https://github.com/JanErikFoss/quantum-gravity/tree/961618c6028600bc802c4232cf2a3b25beae80b9/papers/spin-summability/lean}{Lean~4 companion}
+verifies the reduction for the stated piecewise budget over all
+admissible real rates, including the weaker estimate at each cutoff.
+It certifies the exact maximum $-89/2000$, attained at $\eta=1$ with
+three duplicate pairs $(7/20,7/20)$ and the unduplicated wall rate
+equal to $1$. The finite grid enumeration uses Lean's native decision
+procedure and relies on its compiled evaluation. The uniform geometric
+estimates that enter the budget remain hypotheses for the convergence
+argument.
 
 At full width the analogous three-point scripts already use common
 grids. For the strict $3+1+1$ chart the grid is $\{0,1/4,1\}$;
