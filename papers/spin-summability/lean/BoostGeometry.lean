@@ -211,66 +211,62 @@ theorem rootRadial_le (b p : ℝ) (hp : 0 ≤ p) :
       rw [show -(b-2)*p = -b*p + (p+p) by ring, exp_add, exp_add]
       ring
 
-/-- A positive separable exponential bound is integrable in both radial
-variables on the entire positive quadrant. -/
+/-- The angularly integrated density is absolutely integrable on the positive
+rapidity quadrant, and its iterated integral has the indicated upper bound. -/
+def HasRadialBound (F : ℝ → ℝ → ℝ) (bound : ℝ) : Prop :=
+  Integrable (Function.uncurry F) ((volume.restrict (Ioi 0)).prod (volume.restrict (Ioi 0))) ∧
+    (∫ p in Ioi 0, ∫ q in Ioi 0, F p q) ≤ bound
+
+theorem HasRadialBound.swap {F : ℝ → ℝ → ℝ} {bound : ℝ} (h : HasRadialBound F bound) :
+    (∫ p in Ioi 0, ∫ q in Ioi 0, F p q) = ∫ q in Ioi 0, ∫ p in Ioi 0, F p q :=
+  integral_integral_swap h.1
+
+/-- Compare on the product measure first so that Fubini's hypothesis is supplied. -/
+theorem radial_bound_of_envelope (F : ℝ → ℝ → ℝ)
+    (hF : StronglyMeasurable (Function.uncurry F))
+    {B s t : ℝ} (hs : 0 < s) (ht : 0 < t)
+    (h : ∀ p > 0, ∀ q > 0, 0 ≤ F p q ∧ F p q ≤ B * exp (-s*p) * exp (-t*q)) :
+    HasRadialBound F (B / s / t) := by
+  let μ := (volume : Measure ℝ).restrict (Ioi 0)
+  let G := fun w : ℝ × ℝ => (B * exp (-s*w.1)) * exp (-t*w.2)
+  have hp := integrableOn_exp_mul_Ioi (a := -s) (by linarith) 0
+  have hq := integrableOn_exp_mul_Ioi (a := -t) (by linarith) 0
+  have hG : Integrable G (μ.prod μ) := (hp.const_mul B).mul_prod hq
+  have hpos : ∀ᵐ w ∂μ.prod μ, w ∈ (Ioi (0 : ℝ)) ×ˢ Ioi 0 := by
+    dsimp only [μ]
+    rw [Measure.prod_restrict]
+    exact ae_restrict_mem (measurableSet_Ioi.prod measurableSet_Ioi)
+  have hdom := hpos.mono fun w hw => h w.1 hw.1 w.2 hw.2
+  have hi : Integrable (Function.uncurry F) (μ.prod μ) :=
+    hG.mono' hF.aestronglyMeasurable (hdom.mono fun w hw => by
+      simpa only [Function.uncurry, Real.norm_of_nonneg hw.1] using hw.2)
+  refine ⟨hi, (integral_integral hi).le.trans ?_⟩
+  calc
+    _ ≤ ∫ w, G w ∂μ.prod μ := integral_mono_ae hi hG (hdom.mono fun _ hw => hw.2)
+    _ = B / s / t := by
+      dsimp only [G]
+      rw [integral_prod_mul (fun p : ℝ => B * exp (-s*p)) (fun q : ℝ => exp (-t*q))]
+      simp only [μ, integral_const_mul, integral_exp_mul_Ioi (by linarith : -s < 0),
+        integral_exp_mul_Ioi (by linarith : -t < 0)]
+      simp [div_eq_mul_inv]
+
 theorem integrate_radial_envelope (F : ℝ → ℝ → ℝ)
     (hF : StronglyMeasurable (Function.uncurry F))
     {B s t : ℝ} (hs : 0 < s) (ht : 0 < t)
     (h : ∀ p > 0, ∀ q > 0, 0 ≤ F p q ∧ F p q ≤ B * exp (-s*p) * exp (-t*q)) :
-    (∫ p in Ioi 0, ∫ q in Ioi 0, F p q) ≤ B / s / t := by
-  have hp := integrableOn_exp_mul_Ioi (a := -s) (by linarith) 0
-  have hq := integrableOn_exp_mul_Ioi (a := -t) (by linarith) 0
-  have hpval : (∫ p in Ioi 0, exp (-s*p)) = s⁻¹ := by
-    rw [integral_exp_mul_Ioi (by linarith : -s < 0)]
-    simp
-  have hqval : (∫ q in Ioi 0, exp (-t*q)) = t⁻¹ := by
-    rw [integral_exp_mul_Ioi (by linarith : -t < 0)]
-    simp
-  have boundOn (p : ℝ) (hp' : p ∈ Ioi (0 : ℝ)) :
-      0 ≤ (∫ q in Ioi 0, F p q) ∧
-      (∫ q in Ioi 0, F p q) ≤ (B * exp (-s*p)) * t⁻¹ := by
-    have hin : IntegrableOn (F p) (Ioi 0) :=
-      (hq.const_mul (B * exp (-s*p))).mono'
-        ((hF.comp_measurable (by fun_prop : Measurable fun q : ℝ => (p,q))).aestronglyMeasurable)
-        (by
-          filter_upwards [ae_restrict_mem (μ := volume) measurableSet_Ioi]
-            with q hq'
-          rw [Real.norm_of_nonneg (h p hp' q hq').1]
-          exact (h p hp' q hq').2)
-    constructor
-    · exact setIntegral_nonneg measurableSet_Ioi fun q hq' => (h p hp' q hq').1
-    · calc
-        _ ≤ ∫ q in Ioi 0, (B * exp (-s*p)) * exp (-t*q) :=
-          setIntegral_mono_on hin (hq.const_mul _) measurableSet_Ioi
-            (fun q hq' => (h p hp' q hq').2)
-        _ = _ := by rw [integral_const_mul, hqval]
-  have hfMeas : StronglyMeasurable (fun p => ∫ q in Ioi 0, F p q) :=
-    hF.integral_prod_right (ν := volume.restrict (Ioi 0))
-  have hu : IntegrableOn (fun p => (B * exp (-s*p)) * t⁻¹) (Ioi 0) :=
-    (hp.const_mul B).mul_const _
-  have hf : IntegrableOn (fun p => ∫ q in Ioi 0, F p q) (Ioi 0) :=
-    hu.mono' hfMeas.aestronglyMeasurable (by
-      filter_upwards [ae_restrict_mem (μ := volume) measurableSet_Ioi] with p hp'
-      rw [Real.norm_of_nonneg (boundOn p hp').1]
-      exact (boundOn p hp').2)
-  calc
-    _ ≤ ∫ p in Ioi 0, (B * exp (-s*p)) * t⁻¹ :=
-      setIntegral_mono_on hf hu measurableSet_Ioi (fun p hp' => (boundOn p hp').2)
-    _ = _ := by
-      simp only [integral_mul_const, integral_const_mul, hpval, div_eq_mul_inv]
+    (∫ p in Ioi 0, ∫ q in Ioi 0, F p q) ≤ B / s / t :=
+  (radial_bound_of_envelope F hF hs ht h).2
 
 /-- Joint angular and radial bound for the two long links incident to a
 root and their opposite edge. The hyperbolic radial Jacobians are included.
 The restriction is described by the polar marginal of normalized angular
 measure, with the half-sine squared coordinate as in the cosine law. -/
-theorem joint_boost_radial_angular (ν : Measure ℝ) {a b c h : ℝ}
+theorem joint_boost_radial_angular_bound (ν : Measure ℝ) {a b c h : ℝ}
     (hν : ν ≤ volume.restrict (Ioc 0 1)) (hvol : ν univ ≤ ENNReal.ofReal h)
     (hh : 0 < h) (hh₁ : h ≤ 1) (ha : 0 ≤ a) (ha₁ : a < 1)
     (hb : 2 < b+a) (hc : 2 < c+a) :
-    (∫ p in Ioi 0, ∫ q in Ioi 0,
-      rootRadial b p * rootRadial c q *
-        (∫ z, exp (-a * oppositeRapidity p q z) ∂ν)) ≤
-      ((2 : ℝ)^a * (h^(1-a)/(1-a) + h^(1-a)) / 16) / (b+a-2) / (c+a-2) := by
+    HasRadialBound (fun p q => rootRadial b p * rootRadial c q * (∫ z, exp (-a * oppositeRapidity p q z) ∂ν))
+      (((2 : ℝ)^a * (h^(1-a)/(1-a) + h^(1-a)) / 16) / (b+a-2) / (c+a-2)) := by
   let J := h^(1-a)/(1-a) + h^(1-a)
   let B := (2 : ℝ)^a * J / 16
   have hJ : 0 ≤ J := by
@@ -291,7 +287,7 @@ theorem joint_boost_radial_angular (ν : Measure ℝ) {a b c h : ℝ}
     apply Continuous.stronglyMeasurable
     unfold rootRadial
     fun_prop
-  apply integrate_radial_envelope
+  apply radial_bound_of_envelope
     (fun p q => rootRadial b p * rootRadial c q * (∫ z, exp (-a * oppositeRapidity p q z) ∂ν))
     hF (by linarith : 0 < b+a-2) (by linarith : 0 < c+a-2)
   intro p hp q hq
@@ -314,6 +310,16 @@ theorem joint_boost_radial_angular (ν : Measure ℝ) {a b c h : ℝ}
       simp only [exp_add]
       ring
 
+theorem joint_boost_radial_angular (ν : Measure ℝ) {a b c h : ℝ}
+    (hν : ν ≤ volume.restrict (Ioc 0 1)) (hvol : ν univ ≤ ENNReal.ofReal h)
+    (hh : 0 < h) (hh₁ : h ≤ 1) (ha : 0 ≤ a) (ha₁ : a < 1)
+    (hb : 2 < b+a) (hc : 2 < c+a) :
+    (∫ p in Ioi 0, ∫ q in Ioi 0,
+      rootRadial b p * rootRadial c q *
+        (∫ z, exp (-a * oppositeRapidity p q z) ∂ν)) ≤
+      ((2 : ℝ)^a * (h^(1-a)/(1-a) + h^(1-a)) / 16) / (b+a-2) / (c+a-2) :=
+  (joint_boost_radial_angular_bound ν hν hvol hh hh₁ ha ha₁ hb hc).2
+
 /-- Normalized angular area in polar coordinates (half-sine squared,
 azimuth divided by 2π). The seam and the poles have zero area. -/
 noncomputable def polarArea : Measure (ℝ × ℝ) :=
@@ -325,14 +331,13 @@ theorem polarArea_first_marginal :
 
 /-- The joint estimate in normalized polar coordinates for any measurable
 angular restriction of area at most h, with no rapidity cutoff. -/
-theorem joint_boost_on_polar_region (S : Set (ℝ × ℝ)) {a b c h : ℝ}
+theorem joint_boost_on_polar_region_bound (S : Set (ℝ × ℝ)) {a b c h : ℝ}
     (hvol : polarArea S ≤ ENNReal.ofReal h)
     (hh : 0 < h) (hh₁ : h ≤ 1) (ha : 0 ≤ a) (ha₁ : a < 1)
     (hb : 2 < b+a) (hc : 2 < c+a) :
-    (∫ p in Ioi 0, ∫ q in Ioi 0,
-      rootRadial b p * rootRadial c q *
-        (∫ w in S, exp (-a * oppositeRapidity p q w.1) ∂polarArea)) ≤
-      ((2 : ℝ)^a * (h^(1-a)/(1-a) + h^(1-a)) / 16) / (b+a-2) / (c+a-2) := by
+    HasRadialBound (fun p q => rootRadial b p * rootRadial c q *
+      (∫ w in S, exp (-a * oppositeRapidity p q w.1) ∂polarArea))
+      (((2 : ℝ)^a * (h^(1-a)/(1-a) + h^(1-a)) / 16) / (b+a-2) / (c+a-2)) := by
   obtain ⟨hdom, hm⟩ := polar_marginal_restrict polarArea Prod.fst measurable_fst
     polarArea_first_marginal S
   let ν := (polarArea.restrict S).map Prod.fst
@@ -345,6 +350,16 @@ theorem joint_boost_on_polar_region (S : Set (ℝ × ℝ)) {a b c h : ℝ}
       fun_prop
     exact (integral_map measurable_fst.aemeasurable hf.aestronglyMeasurable).symm
   simp_rw [heq]
-  exact joint_boost_radial_angular ν hdom hm' hh hh₁ ha ha₁ hb hc
+  exact joint_boost_radial_angular_bound ν hdom hm' hh hh₁ ha ha₁ hb hc
+
+theorem joint_boost_on_polar_region (S : Set (ℝ × ℝ)) {a b c h : ℝ}
+    (hvol : polarArea S ≤ ENNReal.ofReal h)
+    (hh : 0 < h) (hh₁ : h ≤ 1) (ha : 0 ≤ a) (ha₁ : a < 1)
+    (hb : 2 < b+a) (hc : 2 < c+a) :
+    (∫ p in Ioi 0, ∫ q in Ioi 0,
+      rootRadial b p * rootRadial c q *
+        (∫ w in S, exp (-a * oppositeRapidity p q w.1) ∂polarArea)) ≤
+      ((2 : ℝ)^a * (h^(1-a)/(1-a) + h^(1-a)) / 16) / (b+a-2) / (c+a-2) :=
+  (joint_boost_on_polar_region_bound S hvol hh hh₁ ha ha₁ hb hc).2
 
 end SpinSummability

@@ -6,10 +6,13 @@ import RealTransfer
 /-! Run `lake env lean Audit.lean` after a build to see the transitive
 axioms of the principal declarations, including the compiled checks. -/
 
+#print axioms SpinSummability.repair_direction
 #print axioms SpinSummability.isCompact_normalizedDirections
 #print axioms SpinSummability.finite_cover_of_approaching_shells
 #print axioms SpinSummability.summable_dyadic_spin_shells
 #print axioms SpinSummability.quantitative_local_shell_tail
+#print axioms SpinSummability.HasRadialBound.swap
+#print axioms SpinSummability.joint_boost_on_polar_region_bound
 #print axioms SpinSummability.joint_boost_on_polar_region
 
 #print axioms SpinSummability.cut32_overlap

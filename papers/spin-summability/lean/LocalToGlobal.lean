@@ -211,13 +211,7 @@ theorem summable_of_local_shell_majorants {X I : Type*} [PseudoMetricSpace X]
     (f := fun j => ∑ i ∈ S, majorant i (j + cutoff))
     (fun _ => Finset.sum_nonneg (fun _ _ => hnonneg _ _))
     (fun j => hcutoff (j + cutoff) (by omega)) ?_
-  have sumMajorants (s : Finset I) : Summable (fun m : ℕ => ∑ i ∈ s, majorant i m) := by
-      induction s using Finset.induction_on with
-      | empty => simpa using (summable_zero : Summable (fun _ : ℕ => (0 : ℝ)))
-      | insert a s ha ih =>
-        simpa only [Finset.sum_insert ha] using (hmajorant a).add ih
-  exact (summable_nat_add_iff (f := fun m : ℕ => ∑ i ∈ S, majorant i m) cutoff).mpr
-    (sumMajorants S)
+  exact (summable_nat_add_iff cutoff).mpr (summable_sum fun i (_ : i ∈ S) => hmajorant i)
 
 def ApproximateDirection (δ : ℝ) (x : Direction) : Prop :=
   (∀ e, x e ∈ Icc 0 1) ∧
@@ -278,15 +272,9 @@ throughout the dyadic shell, including spins at the lower endpoint. -/
 theorem dyadic_defect_eventually_small (B : ℕ) :
     ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ m ≥ N, (B : ℝ) / (2 : ℝ)^m < ε := by
   intro ε hε
-  obtain ⟨N, hN⟩ := exists_nat_gt ((B : ℝ) / ε)
-  refine ⟨N, fun m hm => ?_⟩
-  have hden : (0 : ℝ) < 2^m := by positivity
-  have hlarge : (B : ℝ) / ε < (2 : ℝ)^m := calc
-    _ < (N : ℝ) := hN
-    _ ≤ (m : ℝ) := by exact_mod_cast hm
-    _ < _ := by exact_mod_cast Nat.lt_two_pow_self (n := m)
-  apply (div_lt_iff₀ hden).mpr
-  simpa only [mul_comm] using (div_lt_iff₀ hε).mp hlarge
+  have hd : Filter.Tendsto (fun m : ℕ => (B : ℝ) / (2 : ℝ)^m) Filter.atTop (nhds 0) :=
+    tendsto_const_nhds.div_atTop (tendsto_pow_atTop_atTop_of_one_lt (by norm_num))
+  exact Filter.eventually_atTop.mp (hd.eventually_lt_const hε)
 
 /-- A shell from the paper, with any choice of admissible subset of the
 finite integer label box and a finite, nonnegative coefficient per label. -/
