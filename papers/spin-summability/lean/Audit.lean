@@ -9,6 +9,7 @@ import GrowingCutBeta
 import GrowingCutOffMiddle
 import GrowingCutSpinor
 import GrowingCutCoherent
+import GrowingCutProjectiveJoint
 import GrowingCutThickening
 import GrowingCutDaughter
 
@@ -64,3 +65,7 @@ axioms of the principal declarations, including the compiled checks. -/
 #print axioms SpinSummability.GrowingCut.coherentComponents_weights
 #print axioms SpinSummability.GrowingCut.chartBoostDiagonal_pole_exchange
 #print axioms SpinSummability.GrowingCut.coherentAxisWedge_long_le
+#print axioms SpinSummability.GrowingCut.affinePole_map
+#print axioms SpinSummability.GrowingCut.affinePole_overlap_integral
+#print axioms SpinSummability.GrowingCut.affinePolar_map
+#print axioms SpinSummability.GrowingCut.affineNormalizedPolar_map
