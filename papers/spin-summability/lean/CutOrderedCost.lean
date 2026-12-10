@@ -88,6 +88,7 @@ omit [DecidableEq ι] [Field R] [IsStrictOrderedRing R] in
 theorem orderByRate_perm (w : ι → R) (xs : List ι) : (orderByRate w xs).Perm xs :=
   List.mergeSort_perm _ _
 
+omit [IsStrictOrderedRing R] in
 /-- A sorted prefix-rank cost is affine when no strict comparison is
 reversed, even if one or both endpoint sorts break new ties differently. -/
 theorem sortedRankCost_blend (rank : Finset ι → R) (wl wr : ι → R) (xs : List ι) (t : R)

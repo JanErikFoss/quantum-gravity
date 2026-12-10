@@ -1,5 +1,6 @@
 import Chambers
 import CutCharts
+import CutOrderedCost
 
 /-! Admissibility survives rounding a whole occupied rate level. -/
 namespace SpinSummability.CutBudget
@@ -133,6 +134,7 @@ def rateDomain32 (x : Coordinates32 → R) : Prop :=
 def rateDomain41 (x : Coordinates41 → R) : Prop :=
   compatible41 (x ∘ Sum.inl) (fun i => x (.inr (.inl i))) (fun i => x (.inr (.inr i)))
 
+omit [IsStrictOrderedRing R] in
 theorem rateDomain32_map {knots : Finset R} (hz : 0 ∈ knots) (ho : 1 ∈ knots)
     (hu : 9/50 ∈ knots) (hv : 6/25 ∈ knots) (f : R → R) (hf : Monotone f)
     (hfix : ∀ k ∈ knots, f k = k) (x : Coordinates32 → R) (hx : rateDomain32 x) :
@@ -171,6 +173,57 @@ theorem rateDomain41_unit (x : Coordinates41 → R) (hx : rateDomain41 x) :
   · exact ⟨(hp i).2.2.1,(hp i).2.2.2.trans (hp i).2.1⟩
   · refine ⟨(hL i).1,(hL i).2.1.trans ?_⟩
     exact (min_le_left _ _).trans (hp (face41 i)[0]!).2.1
+
+section LatticeMove
+
+variable {ι : Type*} [DecidableEq ι]
+
+theorem sortedRankCost_moveLevel (rank : Finset ι → R) (xs : List ι) (x : ι → R)
+    {lo c hi : R} (hl : lo < c) (hr : c < hi)
+    (hlo : ∀ i, x i < c → x i ≤ lo) (hhi : ∀ i, c < x i → hi ≤ x i) :
+    let t := (c-lo)/(hi-lo)
+    let cost := fun w : ι → R => prefixRankCost rank w ∅ (orderByRate w xs)
+    cost x = (1-t)*cost (moveLevel c lo x)+t*cost (moveLevel c hi x) := by
+  let t := (c-lo)/(hi-lo)
+  let wl := moveLevel c lo x
+  let wr := moveLevel c hi x
+  have hmid : ∀ i, x i = (1-t)*wl i+t*wr i :=
+    moveLevel_barycenter x lo c hi (hl.trans hr)
+  have hord : ∀ i j, (1-t)*wl i+t*wr i ≤ (1-t)*wl j+t*wr j →
+      wl i ≤ wl j ∧ wr i ≤ wr j := by
+    intro i j h
+    rw [← hmid i, ← hmid j] at h
+    exact ⟨perturbation_preserves_closed_order hlo (fun k hk => (hl.trans hr).le.trans (hhi k hk)) h,
+      perturbation_preserves_closed_order (fun k hk => (hlo k hk).trans (hl.trans hr).le) hhi h⟩
+  have hblend := sortedRankCost_blend rank wl wr xs t hord
+  rw [← funext hmid] at hblend
+  exact hblend
+
+theorem worstSortedRankCost_moveLevel (ranks : List (Finset ι → R)) (xs : List ι) (x : ι → R)
+    {lo c hi : R} (hl : lo < c) (hr : c < hi)
+    (hlo : ∀ i, x i < c → x i ≤ lo) (hhi : ∀ i, c < x i → hi ≤ x i) :
+    let t := (c-lo)/(hi-lo)
+    let cost := fun w : ι → R => worstSortedRankCost ranks w xs
+    cost x ≤ (1-t)*cost (moveLevel c lo x)+t*cost (moveLevel c hi x) := by
+  let t := (c-lo)/(hi-lo)
+  let wl := moveLevel c lo x
+  let wr := moveLevel c hi x
+  have hmid : ∀ i, x i = (1-t)*wl i+t*wr i :=
+    moveLevel_barycenter x lo c hi (hl.trans hr)
+  have hord : ∀ i j, (1-t)*wl i+t*wr i ≤ (1-t)*wl j+t*wr j →
+      wl i ≤ wl j ∧ wr i ≤ wr j := by
+    intro i j h
+    rw [← hmid i, ← hmid j] at h
+    exact ⟨perturbation_preserves_closed_order hlo (fun k hk => (hl.trans hr).le.trans (hhi k hk)) h,
+      perturbation_preserves_closed_order (fun k hk => (hlo k hk).trans (hl.trans hr).le) hhi h⟩
+  have hgap : 0 < hi-lo := sub_pos.mpr (hl.trans hr)
+  have ht : 0 ≤ t := div_nonneg (sub_nonneg.mpr hl.le) hgap.le
+  have hu : t ≤ 1 := (div_le_one hgap).mpr (sub_le_sub_right hr.le _)
+  have hblend := worstSortedRankCost_blend ranks wl wr xs ht hu hord
+  rw [← funext hmid] at hblend
+  exact hblend
+
+end LatticeMove
 
 end CutMaps
 
