@@ -7,6 +7,7 @@ import GrowingCutLong
 import GrowingCutWedge
 import GrowingCutBeta
 import GrowingCutOffMiddle
+import GrowingCutSpinor
 import GrowingCutThickening
 import GrowingCutDaughter
 
@@ -52,3 +53,8 @@ axioms of the principal declarations, including the compiled checks. -/
 #print axioms SpinSummability.GrowingCut.longProjectiveDiagonal_radial_bound
 #print axioms SpinSummability.GrowingCut.completeRadialKernel_le_of_displacement
 #print axioms SpinSummability.GrowingCut.collapsed_radial_kernel_of_ball_fibers
+#print axioms SpinSummability.GrowingCut.projectiveDiagonal_pointwise
+#print axioms SpinSummability.GrowingCut.chartBoostDiagonal_eq
+#print axioms SpinSummability.GrowingCut.chartBoostDiagonal_at_zero
+#print axioms SpinSummability.GrowingCut.chart_axis_off_diagonal
+#print axioms SpinSummability.GrowingCut.chartBoostDiagonal_long_le
