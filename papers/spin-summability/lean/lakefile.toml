@@ -1,5 +1,5 @@
 name = "SpinSummability"
-defaultTargets = ["RealTransfer", "CutFullWidth", "CutSignedTable", "BoostGeometry", "GrowingCutGraph", "GrowingCutLong", "GrowingCutWedge", "GrowingCutBeta", "GrowingCutRadial", "GrowingCutDaughter"]
+defaultTargets = ["RealTransfer", "CutFullWidth", "CutSignedTable", "BoostGeometry", "GrowingCutGraph", "GrowingCutLong", "GrowingCutWedge", "GrowingCutBeta", "GrowingCutRadial", "GrowingCutDaughter", "GrowingCutOffMiddle", "GrowingCutThickening"]
 
 [[require]]
 name = "mathlib"
@@ -101,3 +101,9 @@ name = "GrowingCutDaughter"
 
 [[lean_lib]]
 name = "GrowingCutBeta"
+
+[[lean_lib]]
+name = "GrowingCutOffMiddle"
+
+[[lean_lib]]
+name = "GrowingCutThickening"

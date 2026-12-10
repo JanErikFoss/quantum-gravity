@@ -172,4 +172,37 @@ theorem gaugeFixed_complete_integrable {X : Type*} [MeasurableSpace X]
       (fun x y => by simp only [hs x y])
       (fun x => by simp only [hd, mul_zero, exp_zero]) hi hM i
 
+/-- Moving each time normal by a bounded distance changes the complete radial
+kernel by at most a uniform factor. This also applies when some of the
+collapsed positions coincide. -/
+theorem completeRadialKernel_le_of_displacement {X : Type*} [PseudoMetricSpace X]
+    {a : ℝ} (ha : 0 ≤ a) (collapsed full : Fin 5 → X) (ε : Fin 5 → ℝ)
+    (hε : ∀ i, dist (collapsed i) (full i) ≤ ε i) :
+    completeRadialKernel a (fun i j => dist (collapsed i) (collapsed j)) ≤
+      exp (5*a*∑ i : Fin 5, ε i) *
+        completeRadialKernel a (fun i j => dist (full i) (full j)) := by
+  have hpoint (i j : Fin 5) :
+      dist (full i) (full j) ≤ ε i + dist (collapsed i) (collapsed j) + ε j := by
+    have h1 := dist_triangle (full i) (collapsed i) (full j)
+    have h2 := dist_triangle (collapsed i) (collapsed j) (full j)
+    have h3 := hε i
+    rw [dist_comm (collapsed i) (full i)] at h3
+    linarith [hε j]
+  have hsum : (∑ i : Fin 5, ∑ j : Fin 5, dist (full i) (full j)) ≤
+      (∑ i : Fin 5, ∑ j : Fin 5, dist (collapsed i) (collapsed j)) +
+        10 * ∑ i : Fin 5, ε i := by
+    calc
+      _ ≤ ∑ i : Fin 5, ∑ j : Fin 5, (ε i + dist (collapsed i) (collapsed j) + ε j) :=
+        Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j _ => hpoint i j
+      _ = _ := by
+        simp only [Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
+          nsmul_eq_mul, Nat.cast_ofNat]
+        rw [← Finset.mul_sum]
+        ring
+  unfold completeRadialKernel
+  rw [← exp_add]
+  apply exp_le_exp.mpr
+  have hh := mul_le_mul_of_nonneg_left hsum (show 0 ≤ a/2 by positivity)
+  linarith
+
 end SpinSummability.GrowingCut
