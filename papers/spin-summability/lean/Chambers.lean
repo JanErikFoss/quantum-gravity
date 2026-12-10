@@ -316,4 +316,51 @@ theorem bound_from_grid [Fintype ι]
     levels (fun _ hk => Finset.mem_union_right _ hk) x hx (fun i =>
       Finset.mem_union_left _ (Finset.mem_image_of_mem _ (Finset.mem_univ i)))
 
+omit [IsStrictOrderedRing R] in
+/-- First reduce the slow coordinates to the common outer grid, moving fast
+coordinates along with them to preserve shared inequalities. With those
+slow coordinates fixed, reduce the fast coordinates to their smaller grid.
+No inner move can change a frozen value because it is an inner knot. -/
+theorem bound_from_nested_grids [Fintype ι]
+    {outer : Finset R} {inner : (ι → R) → Finset R} {frozen : Finset ι}
+    {score : (ι → R) → R} {domain : (ι → R) → Prop} {bound : R}
+    (hzero : 0 ∈ outer) (hone : 1 ∈ outer)
+    (hunit : ∀ x, domain x → ∀ i, 0 ≤ x i ∧ x i ≤ 1)
+    (houterMove : ∀ x, domain x → ∀ l c u : R, l < c → c < u →
+      (∀ k ∈ outer, k ≤ l ∨ u ≤ k) →
+      (∀ i, x i < c → x i ≤ l) → (∀ i, c < x i → u ≤ x i) →
+      domain (moveLevel c l x) ∧ domain (moveLevel c u x) ∧
+        score x ≤ max (score (moveLevel c l x)) (score (moveLevel c u x)))
+    (hinnerKnots : ∀ x, domain x → (∀ i, x i ∈ outer) →
+      0 ∈ inner x ∧ 1 ∈ inner x ∧ (∀ i ∈ frozen, x i ∈ inner x))
+    (hinnerGrid : ∀ x, domain x → (∀ i, x i ∈ outer) →
+      ∀ y, domain y → (∀ i ∈ frozen, y i = x i) →
+        (∀ i, y i ∈ inner x) → score y ≤ bound)
+    (hinnerMove : ∀ x, domain x → (∀ i, x i ∈ outer) →
+      ∀ y, domain y → (∀ i ∈ frozen, y i = x i) → ∀ l c u : R,
+      l < c → c < u → (∀ k ∈ inner x, k ≤ l ∨ u ≤ k) →
+      (∀ i, y i < c → y i ≤ l) → (∀ i, c < y i → u ≤ y i) →
+      domain (moveLevel c l y) ∧ domain (moveLevel c u y) ∧
+        score y ≤ max (score (moveLevel c l y)) (score (moveLevel c u y)))
+    (z : ι → R) (hz : domain z) : score z ≤ bound := by
+  refine bound_from_grid hzero hone hunit ?_ houterMove z hz
+  intro x hx hg
+  obtain ⟨h0,h1,hf⟩ := hinnerKnots x hx hg
+  let fixedDomain := fun y => domain y ∧ ∀ i ∈ frozen, y i = x i
+  have hfx : fixedDomain x := ⟨hx, fun _ _ => rfl⟩
+  apply bound_from_grid (domain := fixedDomain) h0 h1 (fun y hy => hunit y hy.1)
+    (fun y hy => hinnerGrid x hx hg y hy.1 hy.2) _ x hfx
+  intro y hy l c u hl hu hk hlo hhi
+  obtain ⟨ha,hb,hs⟩ := hinnerMove x hx hg y hy.1 hy.2 l c u hl hu hk hlo hhi
+  have keep (r : R) : ∀ i ∈ frozen, moveLevel c r y i = x i := by
+    intro i hi
+    have hyx := hy.2 i hi
+    have hne : y i ≠ c := by
+      intro hc
+      rcases hk (x i) (hf i hi) with h | h <;> rw [← hyx, hc] at h
+      · exact (not_le_of_gt hl) h
+      · exact (not_le_of_gt hu) h
+    simpa [moveLevel, hne] using hyx
+  exact ⟨⟨ha, keep l⟩, ⟨hb, keep u⟩, hs⟩
+
 end FourPoint
