@@ -1,3 +1,4 @@
+import GrowingCutHaar
 import GrowingCutUpperLeftInvariant
 import GrowingCutUpperJacobian
 import GrowingCutUpperIntegral
@@ -136,3 +137,12 @@ axioms of the principal declarations, including the compiled checks. -/
 #print axioms SpinSummability.GrowingCut.upperCandidateGroup_isMulLeftInvariant
 #print axioms SpinSummability.GrowingCut.upperCandidateGroup_nonzero
 #print axioms SpinSummability.GrowingCut.coherentDaughter_upper_leftInvariant_uniform
+
+#print axioms SpinSummability.GrowingCut.spinRotationHaar_probability
+#print axioms SpinSummability.GrowingCut.spinRotationHaar_rightInvariant
+#print axioms SpinSummability.GrowingCut.spinRotationDual_haar
+#print axioms SpinSummability.GrowingCut.coherentLorentzWedge_relative_split
+#print axioms SpinSummability.GrowingCut.spinRotate_haar_dual_long_endpoint
+#print axioms SpinSummability.GrowingCut.lorentzChartHaar_normalization
+#print axioms SpinSummability.GrowingCut.lorentzChartHaar_isHaar
+#print axioms SpinSummability.GrowingCut.coherentDaughter_anyHaar_uniform

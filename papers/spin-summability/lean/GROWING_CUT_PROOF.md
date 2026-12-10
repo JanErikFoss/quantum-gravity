@@ -180,3 +180,17 @@ hypothesis for this explicit measure. A compact Haar normalization
 and comparison with an arbitrary topological Haar normalization
 are separate from this measurable construction. The spin gains and
 short-edge geometry needed for cut summability are still missing.
+
+GrowingCutHaar.lean closes the measure assumptions for the radial
+daughter bound. It builds normalized two-sided Haar probability on the
+actual compact SU(2) fiber and proves that the Lorentz chart measure
+is topological Haar, by comparison with mathlib's Haar measure using a
+finite, nonzero normalization constant. The one-link integral and
+the whole spin-independent daughter bound then hold for any Lorentz
+Haar normalization. The module also proves that the inverse-transpose
+action on the physical endpoint spinors preserves compact Haar, that
+the rapidity is independent of the two compact factors, and that the
+actual long endpoint still gains 8/(n+2) under the dual rotation.
+The next analytic obligation is to select and integrate one endpoint
+per active node in the shared-rotation daughter and to prove the
+complementary short-edge gain.
