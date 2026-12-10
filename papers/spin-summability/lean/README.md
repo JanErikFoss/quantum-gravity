@@ -34,7 +34,7 @@ The two-stage reduction `FourPoint.bound_from_nested_grids` in `Chambers.lean` s
 
 `CutCharts.lean` proves that every closed 4+1 old-label rate vector satisfying the ultrametric triangle rule is one of the star, square or diamond audit profiles up to a vertex permutation. Ranking the six rates preserves both their order and their ties, so `covering_charts41` lifts the native finite order-type check to arbitrary real rates. This does not discretize the rates within a chart.
 
-`CutMoves.lean` checks that moving one occupied rate level toward a neighboring grid level preserves both cut domains. The proof extends this move to a monotone map fixing the knots outside the gap. `CutOrderedCost.lean` checks that rank increments charged at ordered levels give an affine cost through tied endpoints, and that the worst cost over a finite list of rank functions is convex. Applying the latter to the numerical ledgers requires identifying their forest and signed-elimination steps with these prefix-rank costs.
+`CutMoves.lean` checks that moving one occupied rate level toward a neighboring grid level preserves both cut domains. The proof extends this move to a monotone map fixing the knots outside the gap. `CutOrderedCost.lean` checks that rank increments charged at ordered levels give an affine cost through tied endpoints, and that the worst cost over a finite list of rank functions is convex. `CutGraphRank.lean` identifies both executable fast lattice tree costs with these set-rank costs. Its finite prefix checks, run for each edge order of each graph, use native evaluation. The corresponding link for the 4+1 signed-elimination cost is separate.
 
 ## Angular and radial estimate with unbounded boosts
 
