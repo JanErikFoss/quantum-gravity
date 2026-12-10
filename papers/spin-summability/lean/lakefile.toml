@@ -1,5 +1,5 @@
 name = "SpinSummability"
-defaultTargets = ["RealTransfer", "CutFullWidth", "CutSignedTable", "BoostGeometry", "GrowingCutGraph", "GrowingCutLong", "GrowingCutWedge", "GrowingCutBeta", "GrowingCutRadial", "GrowingCutDaughter", "GrowingCutOffMiddle", "GrowingCutThickening", "GrowingCutSpinor", "GrowingCutMobius", "GrowingCutCoherent", "GrowingCutProjectiveMeasure", "GrowingCutProjectiveJoint", "GrowingCutProjectiveRotation", "GrowingCutOrbitMeasure", "GrowingCutSU2Orbit", "GrowingCutSpinorOrbit", "GrowingCutCartan", "GrowingCutCovariance", "GrowingCutWedgeTransfer", "GrowingCutWedgeBounded", "GrowingCutPhysicalDaughter", "GrowingCutUpperHalf", "GrowingCutUpperIntegral", "GrowingCutUpperJacobian", "GrowingCutUpperTransport", "GrowingCutLorentzGenerators", "GrowingCutUpperLeftInvariant", "GrowingCutHaar", "GrowingCutDaughterSplit", "GrowingCutLongSelection", "GrowingCutShortMoments", "GrowingCutShortCoefficients", "GrowingCutShortLadder"]
+defaultTargets = ["RealTransfer", "CutFullWidth", "CutSignedTable", "BoostGeometry", "GrowingCutGraph", "GrowingCutLong", "GrowingCutWedge", "GrowingCutBeta", "GrowingCutRadial", "GrowingCutDaughter", "GrowingCutOffMiddle", "GrowingCutThickening", "GrowingCutSpinor", "GrowingCutMobius", "GrowingCutCoherent", "GrowingCutProjectiveMeasure", "GrowingCutProjectiveJoint", "GrowingCutProjectiveRotation", "GrowingCutOrbitMeasure", "GrowingCutSU2Orbit", "GrowingCutSpinorOrbit", "GrowingCutCartan", "GrowingCutCovariance", "GrowingCutWedgeTransfer", "GrowingCutWedgeBounded", "GrowingCutPhysicalDaughter", "GrowingCutUpperHalf", "GrowingCutUpperIntegral", "GrowingCutUpperJacobian", "GrowingCutUpperTransport", "GrowingCutLorentzGenerators", "GrowingCutUpperLeftInvariant", "GrowingCutHaar", "GrowingCutDaughterSplit", "GrowingCutLongSelection", "GrowingCutShortMoments", "GrowingCutShortCoefficients", "GrowingCutShortLadder", "GrowingCutShortBoost"]
 
 [[require]]
 name = "mathlib"
@@ -185,3 +185,6 @@ name = "GrowingCutShortCoefficients"
 
 [[lean_lib]]
 name = "GrowingCutShortLadder"
+
+[[lean_lib]]
+name = "GrowingCutShortBoost"

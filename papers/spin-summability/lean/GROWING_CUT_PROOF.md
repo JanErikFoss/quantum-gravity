@@ -249,3 +249,15 @@ and connects centered powers directly to the symmetric-generator
 overlap lemma. This closes the iteration argument once the physical
 action is identified. It does not supply the basis, generator action,
 or bounded-transport hypotheses for the homogeneous model.
+
+GrowingCutShortBoost.lean starts the identification of the generator
+in the homogeneous realization of the actual wedge. It differentiates
+the axis boost pointwise on unit spinors for every minimal-type magnetic
+monomial. The result splits into the longitudinal scalar and a multiple
+of x−(t+1)/(n+2), where x is the squared first spinor coordinate. The
+same derivative is verified on the projective chart pairing. At the
+t=0 pole, the centered polynomial has zero mean and exact normalized
+variance (n+1)/((n+2)^2(n+3)). No differentiation under the integral
+or passage to a Hilbert-space operator is asserted yet. The higher-type
+and transverse actions, common domain, and bounded group transport
+remain to be connected to the finite-band calculation.

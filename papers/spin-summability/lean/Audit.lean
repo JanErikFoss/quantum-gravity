@@ -1,3 +1,4 @@
+import GrowingCutShortBoost
 import GrowingCutShortLadder
 import GrowingCutShortCoefficients
 import GrowingCutShortMoments
@@ -177,3 +178,9 @@ axioms of the principal declarations, including the compiled checks. -/
 #print axioms SpinSummability.GrowingCut.magneticWindow_real_bounds
 #print axioms SpinSummability.GrowingCut.magnetic_centered_moments
 #print axioms SpinSummability.GrowingCut.centeredPowers_spin_overlap
+
+#print axioms SpinSummability.GrowingCut.homogeneousMonomial_hasDerivAt_axisBoost_zero
+#print axioms SpinSummability.GrowingCut.homogeneousMonomial_axisBoost_first_centered
+#print axioms SpinSummability.GrowingCut.chartHomogeneous_axisBoost_pair_hasDerivAt_zero
+#print axioms SpinSummability.GrowingCut.poleBoost_centered_mean
+#print axioms SpinSummability.GrowingCut.poleBoost_centered_variance
