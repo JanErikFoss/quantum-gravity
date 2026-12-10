@@ -70,7 +70,7 @@ the corresponding overlap is $9/100<23/250$ for the smallest slow
 rate. Thus no intermediate width was left unassigned in the agent's
 fixed-patch construction.
 
-\input{fixed_patch_audit}
+\input{spin_summability_audit}
 
 \section{The full-width argument and its verification}
 Appendix~\ref{sec:transfer} verifies a cross-link rate restriction
@@ -92,7 +92,7 @@ geometric estimates is still needed to endorse the full claim.
 \paragraph{Reproducing the finite checks.}
 From the public repository root run
 \begin{verbatim}
-julia --startup-file=no papers/fixed-patch/checks/runtests.jl
+julia --startup-file=no papers/spin-summability/checks/runtests.jl
 \end{verbatim}
 The replay uses the Julia 1.12.3 standard library. It covers
 Table~\ref{tab:cover}, both profile counts in Table~\ref{tab:audits}

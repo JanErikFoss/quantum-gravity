@@ -3,7 +3,7 @@
 Run this command from the repository root with Julia 1.12.3. It uses Julia's standard library and reads no external data.
 
 ```sh
-julia --startup-file=no papers/fixed-patch/checks/runtests.jl
+julia --startup-file=no papers/spin-summability/checks/runtests.jl
 ```
 
 | Calculation | What the tests reproduce |

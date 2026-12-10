@@ -10,13 +10,13 @@ The Lorentzian EPRL 1-to-5 move subdivides a four-simplex around one interior ve
 
 The research agent concluded that the entire ten-spin sum converges absolutely for this fixed boundary. The paper gives an overview of the proposed proof for every limiting direction, including the separate estimate for the line endpoint. It verifies the spin-counting allocation at a collapsed edge, a mixed short/long group estimate, and the finite endpoint calculations. The remaining uniform geometric estimates in the proposed full proof await independent verification.
 
-[Read the paper (PDF)](papers/fixed-patch/spin_summability.pdf) · [LaTeX sources](papers/fixed-patch/) · [Reproduce the finite calculations](papers/fixed-patch/checks/)
+[Read the paper (PDF)](papers/spin-summability/spin_summability.pdf) · [LaTeX sources](papers/spin-summability/) · [Reproduce the finite calculations](papers/spin-summability/checks/)
 
-[Read the agent's full fixed-patch argument and linked derivations](papers/fixed-patch/sector-notes/)
+[Read the agent's full fixed-patch argument and linked derivations](papers/spin-summability/sector-notes/)
 
 To build the PDF with Tectonic, run:
 
 ```sh
-cd papers/fixed-patch
-tectonic fixed_patch.tex
+cd papers/spin-summability
+tectonic spin_summability.tex
 ```

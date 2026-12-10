@@ -2,7 +2,7 @@
 
 The research agent concluded that the **entire ten-spin series is absolutely summable** for the normalized Lorentzian EPRL subdivision at fixed exterior data and bounded old labels, after integration at each spin assignment. Its argument covers a neighborhood of every limiting direction. The paper gives a self-contained theorem for growing cut tubes and independently derives selected estimates from the wider construction. The remaining uniform geometric estimates in the full argument await specialist verification.
 
-Start with the [fixed-patch covering argument](SPINFOAM_FIXED_PATCH_SUMMABILITY.md). The following notes give its terminal sector estimates. Earlier notes linked from them develop the individual angular estimates, radial integrals and integer counts.
+Start with the [fixed-patch covering argument](SPINFOAM_SPIN_SUMMABILITY.md). The following notes give its terminal sector estimates. Earlier notes linked from them develop the individual angular estimates, radial integrals and integer counts.
 
 | Limiting quotient | Derivation used in the cover |
 | --- | --- |
