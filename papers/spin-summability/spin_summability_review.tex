@@ -67,8 +67,8 @@ in the notes allow $u<23/125$ or $v<105/424$, respectively, with the
 other indicated labels at fixed width. The strict overlaps
 $9/50<23/125$ and $6/25<105/424$ cover both boundaries. At $4+1$
 the corresponding overlap is $9/100<23/250$ for the smallest slow
-rate. Thus no intermediate width was left unassigned in the agent's
-fixed-patch construction.
+rate. Thus these broad and narrow estimates leave no intermediate
+rate band unassigned.
 
 \input{spin_summability_audit}
 
@@ -83,11 +83,56 @@ estimate in every assigned short/long marking.
 For the four-point quotient, Appendix~\ref{sec:fourpoint-allocation}
 verifies how often each spin-counting gain may be used and gives a
 uniform bound for the slow short link with five long fast links.
-The notes also derive estimates for the other markings, including
+The notes also derive estimates for other markings, including
 the fully long graph, where angular restrictions at several star
-centers enter a weighted radial bound. The finite computations here
-reproduce their consequences. Verification of all those joint
-geometric estimates is still needed to endorse the full claim.
+centers enter a weighted radial bound. The formal companion verifies
+one joint bound used there, described below. Its application to
+the full graph still requires control of the other constraints and
+the remaining markings. Integrability of that one factor alone does
+not establish a uniform daughter estimate.
+
+\subsection{What the Lean companion verifies}
+\label{sec:lean-verification}
+The \href{https://github.com/JanErikFoss/quantum-gravity/tree/48ca7424dbc82d6e48db402220a4410706827ec5/papers/spin-summability/lean}{Lean~4 companion}, pinned at revision \texttt{48ca742}, verifies
+Lemma~\ref{l:repair} and the compactness, finite-shell cover,
+summability and quantitative tail in Theorem~\ref{t:main}.
+The regional majorants in \eqref{eq:local} are inputs to that theorem.
+
+For the broad cuts, Lean checks the upper powers $-59/200$ ($3+2$)
+and $-27/200$ ($4+1$) on the full real rate domains of the stated
+budgets. The proof reduces continuous order cells to nested rational
+grids, keeping the weaker decay choices at ties and cutoffs. For
+$4+1$ it checks the closed charts and their relabelings, and verifies
+that six selected signed windows determine the integer slow labels.
+The lattice count and the angular gains are charged separately.
+Lean also checks the overlap with the narrow regimes. The narrow
+analytic bounds, the finite-spin window widths, and the uniform
+decay estimates supplying the powers are not certified by those
+rate inequalities.
+
+The joint angular and radial estimate concerns two root rapidities
+$p,q>0$ and the opposite rapidity $r$ given by
+$\cosh r=\cosh(p-q)+2\sinh p\,\sinh q\,z$, with
+$z=\sin^2(\theta/2)$. For an angular region $S$ of normalized polar area
+at most $h\in(0,1]$, the verified bound is
+\[
+ \int_0^\infty\!\!\int_0^\infty
+ e^{-bp-cq}\sinh^2 p\,\sinh^2 q
+ \left(\int_S e^{-ar}\,d\mu\right)dq\,dp
+ \ \le\
+ \frac{2^a h^{1-a}}{16(b+a-2)(c+a-2)}
+ \left(1+\frac{1}{1-a}\right)
+\]
+when $0\le a<1$, $b+a>2$ and $c+a>2$. Here $\mu$ is normalized polar area. Both rapidity integrals
+run to infinity. Applying this chart estimate to the full daughter
+integral still requires the polar change of variables, wedge
+majorants and control of the other angular constraints.
+
+The compactness, convergence implication and boost estimate use
+only standard Lean axioms. The finite certificates additionally
+use \texttt{Lean.ofReduceBool} and \texttt{Lean.trustCompiler}.
+The companion gives build commands, a theorem map and the
+transitive axiom audit.
 
 \paragraph{Reproducing the finite checks.}
 From the public repository root run

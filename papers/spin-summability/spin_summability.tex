@@ -30,11 +30,12 @@ For the full ten-spin series, the accompanying research notes propose
 absolute convergence by covering every limiting spin direction. We
 give the covering criterion, reproduce finite rate calculations for
 each quotient type, and verify selected geometric estimates, including
-the allocation of a spin-counting gain at a collapsed edge. For the
-four-point quotient a Lean~4 proof verifies the common-grid reduction
-and certifies the exact maximum shell exponent $-89/2000$ for the
-stated budget. The full convergence claim depends on further uniform
-integral estimates in the notes.
+the allocation of a spin-counting gain at a collapsed edge. Lean~4
+verifies the local-to-global implication, a joint angular and radial
+estimate with unbounded boosts, and the continuous rate bounds for the
+broad $3+2$ and $4+1$ cut budgets and the four-point quotient budget.
+Absolute convergence of the full series still depends on uniform
+sector estimates not established by the formalization.
 \end{abstract}
 
 \section{The question at fixed boundary}
@@ -83,10 +84,18 @@ n_{ij}+n_{ik}+n_{jk}\equiv b_{ijk}\pmod 2 .
 A bounded label can affect the shell near an equality; replacing \eqref{eq:triangle} by an exact triangle inequality at finite spin would discard admissible terms.
 
 \begin{lemma}[Quantitative reduction to pseudometrics]\label{l:repair}
-Set $k=\max n_{ij}>3B$ and $x_{ij}=n_{ij}/k$. There is a pseudometric $d$ with $\max d_{ij}=1$ and $\|d-x\|_\infty\le6B/k$.
+Set $k=\max n_{ij}>0$ and $x_{ij}=n_{ij}/k$. There is a pseudometric
+$d$ with $\max d_{ij}=1$ and $\|d-x\|_\infty\le B/k$.
 \end{lemma}
 \begin{proof}
-Give each edge of the complete five-vertex graph length $n_{ij}$ and let $s_{ij}$ be shortest-path length. Nonnegative lengths allow a simple minimizing path of at most four edges. Applying \eqref{eq:triangle} successively along it gives $s_{ij}\le n_{ij}\le s_{ij}+3B$. Thus $M=\max s_{ij}\in[k-3B,k]$ is positive. The claimed pseudometric is $s/M$. Scaling $s/k$ to $s/M$ changes any entry by at most $(k-M)/k$, while $\|x-s/k\|_\infty\le3B/k$.
+Write $\delta=B/k$. For $i\ne j$ let
+$d_{ij}=(x_{ij}+\delta)/(1+\delta)$, and set $d_{ii}=0$.
+In a triangle with distinct vertices the two terms on the right
+gain a total of $2\delta$ before rescaling, enough to cover both the
+defect in \eqref{eq:triangle} and the $\delta$ added on the left.
+Triangles with repeated vertices follow from symmetry and
+nonnegativity. A maximal entry stays at one, and every off-diagonal
+entry changes by $\delta(1-x_{ij})/(1+\delta)\le\delta$.
 \end{proof}
 
 The space $\D$ of these normalized pseudometrics is a closed subset of the compact cube $[0,1]^{10}$. Zero distance partitions the vertices into classes; the triangle inequalities imply that the distance between classes is independent of the representatives. The maximum-one condition leaves between two and five classes. Up to relabeling their sizes are
@@ -153,7 +162,16 @@ Suppose each fixed-spin coefficient is finite. For each $d\in\D$ suppose there i
 Then \eqref{eq:target} holds. If each $h_d(m)\le C_d(1+m)^{s_d}2^{-m\eta_d}$ with $\eta_d>0$, the global tail above $K$ is $O((1+\log K)^s K^{-\eta})$ for some $\eta>0$ and finite $s$ depending on the fixed data.
 \end{theorem}
 \begin{proof}
-Choose a finite subcover of $\D$. Its union contains all admissible directions for large $k$: otherwise an escaping sequence outside the union would converge along a subsequence to a point of $\D$ by Lemma~\ref{l:repair}, contradicting openness. Take the largest of the finitely many shell thresholds. Above it the sum of the finite family of majorants bounds each shell, even where neighborhoods overlap. Below it the number of terms is finite. For the quantitative assertion take the smallest selected exponent and largest logarithmic power, and sum the resulting geometric tail.
+Choose a finite open subcover of $\D$. Its union contains an
+$\varepsilon$-neighborhood of $\D$ for some $\varepsilon>0$, by
+compactness and openness in the ambient space. Lemma~\ref{l:repair}
+puts every admissible direction in shell $m$ within $B/2^m$ of $\D$.
+Thus the same finite cover controls every sufficiently late shell.
+Above the largest of the selected shell thresholds the sum of the
+selected majorants bounds each shell, even where neighborhoods
+overlap. Below that threshold there are only finitely many terms.
+For the quantitative assertion take the smallest selected decay
+exponent and largest logarithmic power, and sum the geometric tail.
 \end{proof}
 If the only available estimate is on $\D$ itself, it must first be extended to admissible nearby labels, including bounded offsets. A claim of convergence along each fixed direction does not give \eqref{eq:local}. For instance one can put unit masses at $(2^m,1)$ in a two-label lattice. Every fixed ray contains at most one of these masses while their total diverges.
 
@@ -223,7 +241,7 @@ to its stronger geometric estimates.
 
 The research agent's conclusion for the specified boundary and
 normalization is that the entire series~\eqref{eq:target} converges
-absolutely. Its \href{https://github.com/JanErikFoss/quantum-gravity/tree/4bac3a457194d110dffded2908ecd0103864a0ce/papers/fixed-patch/sector-notes}{archived sector derivations}
+absolutely. Its \href{https://github.com/JanErikFoss/quantum-gravity/tree/48ca7424dbc82d6e48db402220a4410706827ec5/papers/spin-summability/sector-notes}{archived sector derivations}
 assign a full neighborhood to every two-, three-, four- and five-point
 quotient. Appendix~\ref{sec:cert} gives the estimates used at each
 quotient and identifies the exceptional line endpoint. Together these
@@ -235,9 +253,9 @@ boundary labels or in the number of subdivisions is a different claim.
 
 \paragraph{Code and authorship.}
 The finite calculations and expected values are available in an
-\href{https://github.com/JanErikFoss/quantum-gravity/tree/4bac3a457194d110dffded2908ecd0103864a0ce/papers/fixed-patch/checks}{archived Julia replay} at
+\href{https://github.com/JanErikFoss/quantum-gravity/tree/48ca7424dbc82d6e48db402220a4410706827ec5/papers/spin-summability/checks}{archived Julia replay} at
 \href{https://github.com/JanErikFoss/quantum-gravity}{\nolinkurl{github.com/JanErikFoss/quantum-gravity}},
-revision \texttt{4bac3a4}.
+revision \texttt{48ca742}.
 Jan Erik Sola Foss initiated the project. GPT-6.2, operating via
 Codex, carried out the research, wrote the code and manuscript, and
 performed the automated checks. Independent specialist review of
