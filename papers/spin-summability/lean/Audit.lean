@@ -1,3 +1,4 @@
+import GrowingCutSU2Orbit
 import GrowingCutProjectiveRotation
 import GrowingCutOrbitMeasure
 import BoostGeometry
@@ -74,3 +75,7 @@ axioms of the principal declarations, including the compiled checks. -/
 
 #print axioms SpinSummability.GrowingCut.rotationAffine_map
 #print axioms SpinSummability.GrowingCut.orbitMeasure_eq_of_transitive
+
+#print axioms SpinSummability.GrowingCut.spinRotation_haar_ray
+#print axioms SpinSummability.GrowingCut.spinRotation_haar_pole
+#print axioms SpinSummability.GrowingCut.spinRotation_haar_long_endpoint
