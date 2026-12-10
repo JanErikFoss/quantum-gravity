@@ -294,3 +294,16 @@ The first transverse derivative therefore has the required √n scaling.
 This does not yet iterate transverse or mixed generators, transport
 the estimate, or establish short-edge decay for general relative
 matrices.
+
+GrowingCutShortJet.lean proves exact closure for mixed spinor and
+conjugate monomials with a homogeneous radial factor. It identifies
+the initial monomial with the actual coherent pole. A determinant-one
+path realizes the general traceless complex tangent, and the derivative
+is verified at any nonzero spinor. The transverse terms consist of two
+terms with lowered radial exponent and four magnetic shifts. The
+diagonal terms consist of two lowered-radial terms and a scalar term.
+This is a direct alternative to constructing the canonical compact-type
+basis. The next steps for this route are to track centered coefficients
+and weighted pole norms uniformly across the resulting finite jet
+expansions, then establish the transport and symmetry needed for
+off-diagonal overlaps.

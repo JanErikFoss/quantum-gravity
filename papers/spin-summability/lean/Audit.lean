@@ -1,3 +1,4 @@
+import GrowingCutShortJet
 import GrowingCutShortTransverse
 import GrowingCutShortBoostNorm
 import GrowingCutShortBoostPolynomial
@@ -205,3 +206,9 @@ axioms of the principal declarations, including the compiled checks. -/
 #print axioms SpinSummability.GrowingCut.lorentzTransversePath_action
 #print axioms SpinSummability.GrowingCut.coherentHomogeneous_hasDerivAt_transverse
 #print axioms SpinSummability.GrowingCut.coherentPole_transverse_first_sq_norm_le
+
+#print axioms SpinSummability.GrowingCut.spinJet_initial
+#print axioms SpinSummability.GrowingCut.spinJetRadial_hasDerivAt
+#print axioms SpinSummability.GrowingCut.spinJet_hasDerivAt
+#print axioms SpinSummability.GrowingCut.lorentzJetPath_action
+#print axioms SpinSummability.GrowingCut.spinJet_hasDerivAt_lorentz_closed
