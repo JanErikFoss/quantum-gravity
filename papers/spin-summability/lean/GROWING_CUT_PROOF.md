@@ -261,3 +261,13 @@ variance (n+1)/((n+2)^2(n+3)). No differentiation under the integral
 or passage to a Hilbert-space operator is asserted yet. The higher-type
 and transverse actions, common domain, and bounded group transport
 remain to be connected to the finite-band calculation.
+
+GrowingCutShortBoostPolynomial.lean extends the identification to all
+polynomial multiples at fixed magnetic label t. The differential
+operator on the polynomial is V(x) p(x) + 2x(x−1) p′(x), with V the
+affine minimal multiplier. Its powers are proved to be the actual
+pointwise rapidity derivatives at arbitrary rapidity and on nonzero
+spinors, and the polynomial degree grows by at most one per step.
+This supplies an invariant polynomial family for axial boosts. It
+does not yet prove the required norms of those iterates, the transverse
+generator formulas, or the transported common-domain overlap bounds.

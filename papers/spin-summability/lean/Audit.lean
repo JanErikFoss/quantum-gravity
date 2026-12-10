@@ -1,3 +1,4 @@
+import GrowingCutShortBoostPolynomial
 import GrowingCutShortBoost
 import GrowingCutShortLadder
 import GrowingCutShortCoefficients
@@ -184,3 +185,9 @@ axioms of the principal declarations, including the compiled checks. -/
 #print axioms SpinSummability.GrowingCut.chartHomogeneous_axisBoost_pair_hasDerivAt_zero
 #print axioms SpinSummability.GrowingCut.poleBoost_centered_mean
 #print axioms SpinSummability.GrowingCut.poleBoost_centered_variance
+
+#print axioms SpinSummability.GrowingCut.boostCoordinate_hasDerivAt_axisBoost_zero
+#print axioms SpinSummability.GrowingCut.homogeneousBoostPolynomial_hasDerivAt_axisBoost
+#print axioms SpinSummability.GrowingCut.iteratedDeriv_homogeneousBoostPolynomial_axisBoost
+#print axioms SpinSummability.GrowingCut.axisBoostPolynomialOp_natDegree_le
+#print axioms SpinSummability.GrowingCut.axisBoostPolynomialOp_pow_natDegree_le
