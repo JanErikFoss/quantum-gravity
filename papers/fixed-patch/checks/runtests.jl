@@ -3,6 +3,7 @@ using Test
 include("budgets.jl")
 include("cut_32.jl")
 include("cut_41.jl")
+include("quotient_sectors.jl")
 
 @testset "Four-point quotient on the common rate grid" begin
     cuts = (1//100, 1//20, 3//20, 7//20, 1//2, 3//5, 13//20, 3//4, 9//10)

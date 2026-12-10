@@ -1,5 +1,40 @@
 # Exact rate budgets for the fixed-patch companion.
 
+# spinfoam_anisotropic_slack_catalog.jl
+
+const CORNER_SLACK_EDGES=[(a,b) for a in 1:5 for b in a+1:5]
+
+const CORNER_SLACK_TRIPLES=[(a,b,c) for a in 1:5 for b in a+1:5 for c in b+1:5]
+
+"""Integer row for the signed slack (two lights minus the specified heavy side)."""
+function corner_slack_row(t,heavy)
+    h=minmax(heavy...)
+    all(in(t),h) && h[1]!=h[2] || throw(DomainError((t,heavy)))
+    [e==h ? -1 : all(in(t),e) ? 1 : 0 for e in CORNER_SLACK_EDGES]
+end
+
+"""Greedy maximum-weight independent set in the rational row matroid."""
+function corner_slack_weighted_basis(rows,rates)
+    length(rows)==length(rates) || throw(DimensionMismatch())
+    all(x->0<=x<=1,rates) || throw(DomainError(rates))
+    pivots=Dict{Int,Vector{Rational{Int}}}()
+    selected=Int[]
+    for i in sortperm(rates)
+        v=Rational{Int}.(rows[i])
+        for p in sort!(collect(keys(pivots)))
+            v .-= v[p].*pivots[p]
+        end
+        p=findfirst(!iszero,v)
+        if p!==nothing
+            v./=v[p]
+            pivots[p]=v
+            push!(selected,i)
+        end
+    end
+    saving=sum(i->1-rates[i],selected;init=0)
+    (;selected,saving,rank=length(selected))
+end
+
 # spinfoam_cut_32_slow_geometry.jl
 
 function cut_32_full_width_audit()
@@ -485,7 +520,72 @@ function cut_tube_budget(A,B,r; boost_cycles=false, polar=nothing, axis_floor=no
     (;power,labels,rays,slowrays,wedges,boostgain)
 end
 
+# spinfoam_line_rate_atlas.jl
+
+function corner_line_atlas_vertex_scan(H;cut=1//5,decay=corner_line_local_decay)
+    0<cut<=H<=1 || throw(DomainError((H,cut)))
+    T=CORNER_SLACK_TRIPLES
+    R=[corner_slack_row(t,(first(t),last(t))) for t in T]
+    N=length(T)
+    ids(m)=[i for i in 1:N if !iszero(m&(1<<(i-1)))]
+    rank=[corner_slack_weighted_basis(R[ids(m)],zeros(Int,count_ones(m))).rank for m in 0:((1<<N)-1)]
+    locs=[findall(t->!(v in t),T) for v in 1:5]
+    states=(0//1,cut,H)
+    # Cache the 3^4 local budgets, since the daughter bound is symmetric.
+    local_decay=Dict(t=>decay([states[i] for i in t];cut)
+                    for t in Iterators.product(ntuple(_->1:3,4)...))
+    worst=-100//1
+    runnerup=worst
+    signature=Int[]
+    maximizing=0
+    for a in Iterators.product(ntuple(_->1:3,N)...)
+        m0=sum(a[i]==1 ? (1<<(i-1)) : 0 for i in 1:N)
+        m1=sum(a[i]<=2 ? (1<<(i-1)) : 0 for i in 1:N)
+        weight=6(1-H)+(H-cut)*rank[m1+1]+cut*rank[m0+1]
+        p=30-weight+(1//2)*sum(states[i] for i in a)-
+          sum(local_decay[ntuple(j->a[I[j]],4)] for I in locs)
+        if p>worst
+            runnerup=worst
+            worst=p
+            signature=collect(a)
+            maximizing=1
+        elseif p==worst
+            maximizing+=1
+        else
+            runnerup=max(runnerup,p)
+        end
+    end
+    (;worst,runnerup,signature,maximizing,vertices=3^N)
+end
+
+function corner_line_local_decay(a;cut=1//5)
+    s=sort(collect(a)); h=s[4]; q=sum(s)*(1//4)
+    low=59//10-2h
+    high=min(6,4+24//25+2h,4+sum(s)*(1//2)+
+              min(2-s[3]-s[4],
+                  (7//10)*(2-(1//8)*(s[1]+s[2])-(3//8)*(s[3]+s[4])),
+                  (19//20)*(2-q)))
+    h<cut ? low : h>cut ? high : min(low,high)
+end
+
 # spinfoam_line_strong_atlas.jl
+
+function corner_line_fixed_margin()
+    m=999//1000
+    endpoint=corner_line_atlas_vertex_scan(1//1;decay=corner_line_strong_local_decay)
+    endpoint.worst==0 && endpoint.maximizing==1 && endpoint.signature==fill(3,10) ||
+        error("expected just the equal-rate endpoint")
+    # On any ordered cell outside the upper cube, the weight on the all-one
+    # vertex is at most m, since each coordinate of each vertex is nonnegative.
+    outside=(1-m)*endpoint.runnerup
+    # The lattice weight is <=10, face/gluing and ray weight <=25.
+    # Each near-corner local bound is >= its value at the lower corner,
+    # allowing h=1 for the decreasing terms in the diamond alternatives.
+    inside=35-5min(6+2m,4+24//25+(5//2)*m,
+        4+2m+min(3//2,3//2-(99//100)*(1-m)),
+        6+m+(m/2-1//4)/4)
+    (;outside,inside,worst=max(outside,inside),endpoint)
+end
 
 """Loss-free envelope; moment and tree-packing losses are arbitrarily small."""
 function corner_line_strong_local_decay(a;cut=1//5)
@@ -498,6 +598,48 @@ end
 
 # spinfoam_positive_fixed_atlas.jl
 
+"""Mask and order-cell endpoints without assuming feasible heavy-side signs."""
+function corner_positive_fixed_audit()
+    rows=corner_positive_wall_masks()
+    tris=rows[end].T
+    N=length(tris)
+    r=getproperty.(rows,:r)
+    locs=NTuple{4,Int}[Tuple(i for i in 1:N if !(v in tris[i])) for v in 1:5]
+    # Base-four digit 0 is strict; 1:3 are selected at rates 0, 1/5, 1.
+    rates=(0//1,0//1,1//5,1//1)
+    localdec=[corner_positive_fixed_daughter([rates[d+1] for d in t if d>0])
+                for t in Iterators.product(ntuple(_->0:3,4)...)]
+    # Compile the powers into exact integer units once for the million states.
+    unit=lcm(10,foldl(lcm,denominator.(localdec)))
+    cost=Int.(unit .* localdec)
+    ratecost=map(r->Int(unit*r/2),rates)
+    state=zeros(Int,N)
+    worst=fill(-100unit,N+1)
+    runnerup=-100unit
+    endpoint_count=0
+    for code in 0:4^N-1
+        m=0; z=0; b=0; q=0
+        for i in 1:N
+            d=(code>>(2(i-1)))&3
+            state[i]=d
+            bit=1<<(i-1)
+            m+=Int(d>0)
+            d==1 && (z|=bit)
+            0<d<=2 && (b|=bit)
+            q+=ratecost[d+1]
+        end
+        g=sum(cost[state[a]+1,state[b]+1,state[c]+1,state[d]+1] for (a,b,c,d) in locs)
+        power=35unit-m*(unit÷2)+q-(unit÷5)*(r[z+1]+4r[b+1])-g
+        worst[m+1]=max(worst[m+1],power)
+        if power==0
+            endpoint_count+=1
+        else
+            runnerup=max(runnerup,power)
+        end
+    end
+    (;worst=worst.//unit,runnerup=runnerup//unit,endpoint_count,endpoints=4^N)
+end
+
 """Daughter lower power conditional on its fixed retained coherent rays."""
 function corner_positive_fixed_daughter(s)
     q=sum(s;init=0//1)
@@ -508,6 +650,154 @@ function corner_positive_fixed_daughter(s)
     w==3 && return 6+(72//25)*(1-maximum(s))+q/2
     w==4 && return corner_line_strong_local_decay(s)
     throw(DomainError(w))
+end
+
+# spinfoam_positive_wall_catalog.jl
+
+function corner_positive_wall_masks()
+    ed=[(a,b) for a in 1:5 for b in a+1:5]
+    tris=[(a,b,c) for a in 1:5 for b in a+1:5 for c in b+1:5]
+    # Edge support of each signed slack row, independent of which side is heavy.
+    es=[[j for (j,e) in enumerate(ed) if all(in(t),e)] for t in tris]
+    N=(1<<length(tris))-1
+    # rank[m+1] is the maximum size of a peelable subset of rows in mask m.
+    pick=zeros(Int,N+1)
+    for m in 1:N
+        idx=[j for j in eachindex(tris) if !iszero(m&(1<<(j-1)))]
+        for j in idx
+            old=pick[(m ⊻ (1<<(j-1)))+1]
+            private=any(e->all(i->i==j || !(e in es[i]),idx),es[j])
+            pick[m+1]=max(pick[m+1],old+Int(private))
+        end
+    end
+    [begin
+        T=[t for (j,t) in enumerate(tris) if !iszero(m&(1<<(j-1)))]
+        walls=[count(t->!(v in t),T) for v in 1:5]
+        (;mask=m,T,walls,r=pick[m+1])
+    end for m in 0:N]
+end
+
+# spinfoam_saturated_pair_grid.jl
+
+function corner_saturated_pair_grid_audit(H=39//50;
+        mixed_decay=corner_wall_square_mixed,square_floor=r->23//5)
+    K=2//5
+    K<H<=1 || throw(DomainError(H))
+    cuts=unique((0//1,K,H,1//1))
+    ranks=corner_wall_square_mask_ranks()
+    worst=-100//1; witness=nothing; n=0
+    for u in (0//1,K,H),v in (0//1,K,H)
+        U=filter(x->x<=u,cuts)
+        V=filter(x->x<=v,cuts)
+        for (a,b,c,d) in Iterators.product(cuts,cuts,cuts,cuts)
+            corner_saturated_square_copies_ok(a,c,u) &&
+            corner_saturated_square_copies_ok(b,d,u) &&
+            corner_saturated_square_copies_ok(a,b,v) &&
+            corner_saturated_square_copies_ok(c,d,v) || continue
+            for (p,q,r,s,z,w) in Iterators.product(U,U,V,V,U,V)
+                rankcost=corner_wall_square_savings(ranks,(a,b,c,d,p,q,r,s,z,w))
+                square=minimum(corner_two_slow_square_powers(u,v,(p,q,r,s)))
+                m=min(u,v)
+                floor=square_floor((p,q,r,s))
+                square=m<K ? floor : m>K ? square : min(floor,square)
+                mixed=mixed_decay(u,a,c,p,z)+mixed_decay(u,b,d,q,z)+
+                    mixed_decay(v,a,b,r,w)+mixed_decay(v,c,d,s,w)
+                power=26+(7//2)*(u+v)+(a+b+c+d)/2-rankcost-mixed-square
+                n+=1
+                if power>worst
+                    worst=power
+                    witness=(;u,v,wall=(a,b,c,d),rates=(p,q,r,s,z,w),rankcost,mixed,square)
+                end
+            end
+        end
+    end
+    (;worst,witness,n)
+end
+
+corner_saturated_square_copies_ok(a,b,t)=a==b || max(a,b)<=t
+
+function corner_wall_square_mask_ranks(R=corner_wall_square_rows())
+    out=zeros(Int,1<<size(R,1))
+    for mask in 1:length(out)-1
+        I=[j for j in axes(R,1) if !iszero(mask&(1<<(j-1)))]
+        A=Rational{Int}.(R[I,:])
+        d=0
+        for l in axes(A,2)
+            z=findfirst(i->!iszero(A[i,l]),d+1:size(A,1))
+            isnothing(z) && continue
+            j=d+z
+            d+=1
+            A[d,:],A[j,:]=A[j,:],A[d,:]
+            for i in d+1:size(A,1)
+                q=A[i,l]/A[d,l]
+                for c in l:size(A,2)
+                    A[i,c]-=q*A[d,c]
+                end
+            end
+        end
+        out[mask+1]=d
+    end
+    out
+end
+
+"""Mixed daughter at fixed endpoint rates, with no pre-charged lattice gains."""
+function corner_wall_square_mixed(t,s1,s2,r1,r2)
+    a=99//100; c=93//100
+    m,h=minmax(s1,s2)
+    q=r1+r2; rr=max(r1,r2); rl=min(r1,r2)
+    f=((t+r1-1)/2,(t+r2-1)/2)
+    w=(min(1//2,1-(t+r1)/2),min(1//2,1-(t+r2)/2))
+    g=((t-r1)/2,(t-r2)/2)
+    compact=6+h+rr
+    trio=min(6+h/2+q/2,6+(s1+s2)/2+rr)
+    split_slow=(9//2+(3//2)*t+(q+h)/2+6+rr/2)/2
+    # In the original split bound the mate's slow azimuth and the
+    # representative's fast spare angle combine without a preferred r endpoint.
+    split=min(split_slow,6+(h+q)/2)
+    ds=100//1
+    for (i,rB) in ((1,r2),(2,r1))
+        at_root=5+t+(rB+s1+s2)/2
+        root_visual=5+(rB+s1+s2)/2+(9//10)*(1-m/2)
+        at_single=5+t+f[i]+(rB+m)/2
+        single_visual=5+(m+rB)/2+(9//10)*(1-h/2)
+        ds=min(ds,(at_root+root_visual)/2,
+            at_root-a*(2-t-(i==1 ? r1 : r2))+c*(2w[i]+1-(s1+s2)/2),
+            (at_single+single_visual)/2)
+    end
+    df=6+(m+q)/2
+    df=min(df,df-a*(1-m)+c*(1-h+min(g[1]+g[2],min(g...)+(1-h)/2)),
+        5+t+(s1+s2+rl)/2)
+    complete=4+(q+s1+s2)/2+
+        (6+2t-q/2-sum(max(0,z) for z in f)-s1-s2)/4+
+        (4t+q-4+s1+s2)/16
+    min(compact,trio,split,ds,df,complete)
+end
+
+"""Four quotient walls and six polar endpoint differences on eight fast labels."""
+function corner_wall_square_rows()
+    R=zeros(Int,10,8)
+    for i in 1:2,j in 1:2
+        k=2(i-1)+j
+        R[k,k]=R[k,4+i]=R[k,6+j]=1
+    end
+    for (k,(i,j)) in enumerate(((1,3),(2,4),(1,2),(3,4),(5,6),(7,8)))
+        R[4+k,i]=1
+        R[4+k,j]=-1
+    end
+    R
+end
+
+function corner_wall_square_savings(ranks,rate)
+    ids=sortperm(collect(rate))
+    m=0; gain=0//1
+    for i in ids
+        k=m|(1<<(i-1))
+        if ranks[k+1]>ranks[m+1]
+            gain+=1-rate[i]
+            m=k
+        end
+    end
+    gain
 end
 
 # spinfoam_saturated_quotient_endpoint.jl
@@ -662,7 +952,157 @@ function corner_saturated_quotient_width_budget(eta,duplicates,extra;
     (;shell=face+lattice-ray-daughter,ray,lattice,face,daughter)
 end
 
+# spinfoam_saturated_three_point_full_width.jl
+
+"""Mixed daughter, retaining only short components consistent with axial transport."""
+function corner_saturated_mixed_compatible(eta,s,t,r1,r2)
+    R=(r1,r2); S=(s,t)
+    q=r1+r2; m,h=minmax(s,t); rr=max(r1,r2); rl=min(r1,r2)
+    a=99//100; c=93//100
+    f=((eta+r1-1)/2,(eta+r2-1)/2)
+    w=(1//2-max(0,f[1]),1//2-max(0,f[2]))
+    g=((eta-r1)/2,(eta-r2)/2)
+    compact=6+h+rr
+    # Near-rate equalities below are the closed-cell versions of scale
+    # comparability up to bounded factors and arbitrarily small losses.
+    trio=100//1; split=100//1; df=100//1
+    if s==t
+        trio=min(trio,6+s/2+q/2)
+        if r1==r2
+            split=min(split,(9//2+(3//2)*eta+(q+s)/2+6+rr/2)/2)
+        end
+        root=6+(s+q)/2
+        df=min(df,root,root-a*(1-s)+c*(1-s+sum(g)),5+eta+s+rl/2)
+    end
+    if m<=rl && r1==r2
+        trio=min(trio,6+(s+t)/2+rr)
+    end
+    if (s<=r1 && t<=r2) || (s<=r2 && t<=r1)
+        split=min(split,6+(h+q)/2)
+    end
+    for i in 1:2,j in 1:2
+        S[i]<=R[j] || continue
+        z,y=S[i],S[3-i]
+        root=6+(y+q)/2
+        df=min(df,root,root-a*(1-z)+c*(1-z+g[3-j]+(1-y)/2),
+               6+(z+y+R[j])/2,6+(z+q)/2)
+    end
+    ds=100//1
+    if r1==r2
+        for (i,rB) in ((1,r2),(2,r1))
+            root=5+eta+(rB+s+t)/2
+            root_visual=5+(rB+s+t)/2+(9//10)*(1-m/2)
+            single=5+eta+f[i]+(rB+m)/2
+            single_visual=5+(m+rB)/2+(9//10)*(1-h/2)
+            ds=min(ds,(root+root_visual)/2,
+                root-a*(2-eta-R[i])+c*(2w[i]+1-(s+t)/2),
+                (single+single_visual)/2)
+        end
+    end
+    complete=4+(q+s+t)/2+
+        (6+2eta-q/2-sum(max(0,z) for z in f)-s-t)/4+
+        (4eta+q-4+s+t)/16
+    min(compact,trio,split,df,ds,complete)
+end
+
+corner_saturated_pair_fixed_width_audit()=corner_saturated_pair_grid_audit(1//1;
+    mixed_decay=corner_saturated_mixed_compatible,square_floor=corner_saturated_square_polar_floor)
+
+function corner_saturated_square_polar_floor(r)
+    23//5+(min(r[1],r[2])+min(r[3],r[4]))/2
+end
+
+corner_saturated_triple_fixed_width_audit()=corner_saturated_triple_grid_audit(1//1;
+    mixed_decay=corner_saturated_mixed_compatible,K=3//20)
+
+# spinfoam_saturated_triple_grid.jl
+
+function corner_saturated_triple_grid_audit(H=47//50;mixed_decay=corner_wall_square_mixed,K=1//4)
+    K<H<=1 || throw(DomainError(H))
+    cuts=unique((0//1,K,H,1//1))
+    internal=(0//1,K,H)
+    ranks=corner_wall_square_mask_ranks(corner_wall_triple_rows())
+    worst=-100//1; witness=nothing; n=0
+    for h in internal,v in filter(x->x<=h,internal),L in filter(x->x<=v,internal)
+        V=filter(x->x<=v,internal)
+        U=filter(x->x<=h,internal)
+        P=filter(r->maximum(r)>=L,collect(Iterators.product(V,U,U)))
+        D=Dict(r=>corner_strict_triple_full_decay(h,v,L,r;cut=K) for r in P)
+        for (a,b,c) in Iterators.product(cuts,cuts,cuts)
+            corner_saturated_square_copies_ok(a,b,v) &&
+            corner_saturated_square_copies_ok(a,c,h) &&
+            corner_saturated_square_copies_ok(b,c,h) || continue
+            for x in P,y in P
+                rankcost=corner_wall_square_savings(ranks,(a,b,c,x...,y...))
+                mixed=mixed_decay(v,a,b,x[1],y[1])+
+                      mixed_decay(h,a,c,x[2],y[2])+
+                      mixed_decay(h,b,c,x[3],y[3])
+                power=23+3v+6h+3L/2+(a+b+c)/2-rankcost-mixed-D[x]-D[y]
+                n+=1
+                if power>worst
+                    worst=power
+                    witness=(;h,v,L,wall=(a,b,c),x,y,rankcost,mixed,triangle=D[x]+D[y])
+                end
+            end
+        end
+    end
+    (;worst,witness,n)
+end
+
+"""Joint fast wall and endpoint rows for the three-copy quotient."""
+function corner_wall_triple_rows()
+    R=zeros(Int,9,7)
+    for i in 1:3
+        R[i,i]=R[i,i+3]=R[i,7]=1
+    end
+    k=3
+    for p in 0:1,(i,j) in ((1,2),(1,3),(2,3))
+        k+=1
+        R[k,3p+i]=1
+        R[k,3p+j]=-1
+    end
+    R
+end
+
 # spinfoam_strict_triple_full_width.jl
+
+"""All-slow triangle's deficit rate is bounded by either outer spoke's largest endpoint rate."""
+corner_strict_triple_feasible(v,L,x,y)=0<=L<=min(v,maximum(x),maximum(y))
+
+"""Include each coordinate at every allowed breakpoint, not only at its own ceiling."""
+function corner_strict_triple_full_audit()
+    vertices=NamedTuple[]
+    cuts=(0//1,1//4,1//1)
+    for h in cuts,v in cuts,L in cuts
+        0<=L<=v<=h || continue
+        low=filter(z->z<=v,cuts)
+        high=filter(z->z<=h,cuts)
+        R=collect(Iterators.product(low,high,high))
+        for x in R,y in R
+            corner_strict_triple_feasible(v,L,x,y) || continue
+            p=corner_strict_triple_full_shell(h,v,L,x,y).shell
+            push!(vertices,(;h,v,L,x,y,p))
+        end
+    end
+    worst=maximum(t.p for t in vertices)
+    (;worst,limiting=filter(t->t.p==worst,vertices),vertices)
+end
+
+function corner_strict_triple_full_decay(h,v,L,r;cut=1//4)
+    old=corner_strict_triple_triangle_decay(h,v,r).decay
+    v<cut && return old
+    new=minimum(corner_three_slow_spoke_powers(h,v,L,r))
+    v==cut ? min(old,new) : new
+end
+
+function corner_strict_triple_full_shell(h,v,L,x,y)
+    corner_strict_triple_feasible(v,L,x,y) || throw(DomainError((v,L,x,y)))
+    a=corner_strict_triple_full_decay(h,v,L,x)
+    b=corner_strict_triple_full_decay(h,v,L,y)
+    numerator=1+(5//2)*v+(13//2)*h+(3//2)*L+
+        sum(x)+sum(y)-maximum(x)-maximum(y)-sum(max(x[i],y[i]) for i in 1:3)/2
+    (;shell=numerator-a-b,numerator,a,b)
+end
 
 """Powers of the complete physical graph with a fast triangle and three slow spokes."""
 function corner_three_slow_spoke_powers(h,v,L,r)
@@ -701,7 +1141,56 @@ function corner_three_slow_spoke_powers(h,v,L,r)
     (;compact,slow_singleton,fast_singleton,split,diamond_fast,diamond_slow,complete)
 end
 
+# spinfoam_strict_triple_quotient.jl
+
+"""Fast triangle, with its fourth node attached through three slow spokes."""
+function corner_strict_triple_triangle_decay(h,v,r)
+    U=(v,h,h)
+    w=sum(min(1//2,1-(U[i]+r[i])/2) for i in 1:3)
+    direct=4+h+min(r[2],r[3])/2
+    small=3+h+(sum(r)-max(r[2],r[3]))/2+(4//3)*w
+    (;direct,small,decay=min(direct,small))
+end
+
+# spinfoam_two_slow_square_endpoint.jl
+
+corner_two_slow_square_endpoint_audit()=
+    corner_two_slow_square_audit(1//1;budget=corner_two_slow_square_endpoint_budget)
+
+"""Use the larger of the two endpoint rates in each mixed daughter."""
+function corner_two_slow_square_endpoint_budget(u,v,r)
+    decay=corner_two_slow_square_powers(u,v,r)
+    numerator=-3+(7//2)*(u+v)+sum(r)-maximum(r)
+    (;shell=numerator-minimum(decay),decay,numerator)
+end
+
 # spinfoam_two_slow_square_sector.jl
+
+function corner_two_slow_square_audit(H=1//1;budget=corner_two_slow_square_budget)
+    vertices=NamedTuple[]
+    worst=-100//1; runnerup=-100//1
+    for (u,v) in Iterators.product((0//1,H),(0//1,H))
+        for r in Iterators.product(unique((0//1,u)),unique((0//1,u)),
+                                   unique((0//1,v)),unique((0//1,v)))
+            shell=budget(u,v,r).shell
+            push!(vertices,(;u,v,r,shell))
+            if shell>worst
+                runnerup=worst
+                worst=shell
+            elseif shell<worst
+                runnerup=max(runnerup,shell)
+            end
+        end
+    end
+    (;worst,runnerup,limiting=filter(t->t.shell==worst,vertices),vertices)
+end
+
+"""Shell power after charging each mixed daughter only its own endpoint gain."""
+function corner_two_slow_square_budget(u,v,r)
+    decay=corner_two_slow_square_powers(u,v,r)
+    numerator=-3+(9//2)*(u+v)+sum(r)/2-maximum(r)
+    (;shell=numerator-minimum(decay),decay,numerator)
+end
 
 """Weighted geometric powers in the square with two slow links."""
 function corner_two_slow_square_powers(u,v,r)
