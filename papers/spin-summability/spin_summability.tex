@@ -19,23 +19,22 @@
 \maketitle
 \begin{abstract}
 The Lorentzian EPRL $1\to5$ move introduces ten internal triangle spins.
-At fixed boundary and with linear face weight, we prove that the absolute
-values of the geometrically integrated amplitudes are summable near
-all fifteen two-cluster cut rays. If $k$ is the largest doubled spin,
-the spins within each cluster may grow as $O(k^\eta)$ for
-$\eta<1/24$ at a $4+1$ cut and $\eta<2/19$ at a $3+2$ cut.
-The proof combines a shared-ray volume estimate uniform in the three
-internal spin ratios with bounds on unbounded relative boosts.
-For the full ten-spin series, the accompanying research notes propose
-absolute convergence by covering every limiting spin direction. We
-give the covering criterion, reproduce finite rate calculations for
-each quotient type, and verify selected geometric estimates, including
-the allocation of a spin-counting gain at a collapsed edge. Lean~4
-verifies the local-to-global implication, a joint angular and radial
-estimate with unbounded boosts, and the continuous rate bounds for the
-broad $3+2$ and $4+1$ cut budgets and the four-point quotient budget.
-Absolute convergence of the full series still depends on uniform
-sector estimates not established by the formalization.
+We fix the boundary data, use the linear face weight, and sum the
+absolute values of the geometrically integrated amplitudes. We prove
+convergence in growing tubes around all fifteen two-cluster cut rays.
+If $k$ is the largest doubled spin, the within-cluster spins may grow
+as $O(k^\eta)$ for $\eta<1/24$ at a $4+1$ cut and $\eta<2/19$ at a
+$3+2$ cut. The proof combines a shared-ray volume estimate uniform
+in the internal spin ratios with decay at unbounded relative boosts.
+
+For the unrestricted sum we give a local-to-global criterion. A
+Lean~4 companion verifies that criterion and a joint angular and
+radial estimate. Given the sector powers in the accompanying
+derivations, Lean bounds the shell exponents of the broad $3+2$ and
+$4+1$ cuts by $-59/200$ and $-27/200$, respectively, and certifies the
+four-point budget's maximum of $-89/2000$. Convergence of the full
+ten-spin series remains conditional on uniform geometric estimates
+in the sector derivations.
 \end{abstract}
 
 \section{The question at fixed boundary}
@@ -171,7 +170,9 @@ Above the largest of the selected shell thresholds the sum of the
 selected majorants bounds each shell, even where neighborhoods
 overlap. Below that threshold there are only finitely many terms.
 For the quantitative assertion take the smallest selected decay
-exponent and largest logarithmic power, and sum the geometric tail.
+exponent and round the largest logarithmic power up to a nonnegative
+integer. Summing from shell $\lfloor\log_2 K\rfloor$ bounds the tail
+at any real cutoff $K\ge 1$, with only a constant loss in $K^{-\eta}$.
 \end{proof}
 If the only available estimate is on $\D$ itself, it must first be extended to admissible nearby labels, including bounded offsets. A claim of convergence along each fixed direction does not give \eqref{eq:local}. For instance one can put unit masses at $(2^m,1)$ in a two-label lattice. Every fixed ray contains at most one of these masses while their total diverges.
 
@@ -232,30 +233,27 @@ in Theorem~\ref{t:tubes}. This is the reason for the stronger
 neighborhood condition in Theorem~\ref{t:main}.
 
 \section{Scope of the result}
-The tube estimate controls the sum of the omitted absolute weights
-at fixed boundary when the spin cutoff is raised. The exponents in
-the table mark where this particular shell estimate loses its strict
-decay. The sector construction described below extends through both
-endpoints and even to sufficiently small fixed relative width, subject
-to its stronger geometric estimates.
+Theorem~\ref{t:tubes} gives a cutoff error at fixed boundary within
+each growing tube. At the displayed endpoints its shell power reaches
+zero. To reach a fixed relative width, including within-cluster
+scales such as $k/\log k$, the
+\href{https://github.com/JanErikFoss/quantum-gravity/tree/0a72c11e08217bbd607b9634387525084522f671/papers/spin-summability/sector-notes}{sector derivations}
+use finer estimates for the daughter integrals and the counts of
+compatible labels.
 
-The research agent's conclusion for the specified boundary and
-normalization is that the entire series~\eqref{eq:target} converges
-absolutely. Its \href{https://github.com/JanErikFoss/quantum-gravity/tree/48ca7424dbc82d6e48db402220a4410706827ec5/papers/spin-summability/sector-notes}{archived sector derivations}
-assign a full neighborhood to every two-, three-, four- and five-point
-quotient. Appendix~\ref{sec:cert} gives the estimates used at each
-quotient and identifies the exceptional line endpoint. Together these
-neighborhood estimates imply the stated conclusion by
-Theorem~\ref{t:main}. This paper supplies direct proofs for the cut
-tubes and selected parts of the broader argument. Its reliance on
-the remaining uniform integral estimates is explicit. Uniformity in
-boundary labels or in the number of subdivisions is a different claim.
+For the unrestricted ten-spin sum, Theorem~\ref{t:main} reduces the
+problem to a uniform shell bound in a neighborhood of every limiting
+direction. Appendix~\ref{sec:cert} lists the proposed bounds and the
+separate treatment of the five-point line endpoint.
+Appendix~\ref{sec:lean-verification} identifies the steps verified in
+Lean and the geometric estimates still required to obtain these local
+bounds. All constants may depend on the fixed boundary data.
 
 \paragraph{Code and authorship.}
 The finite calculations and expected values are available in an
-\href{https://github.com/JanErikFoss/quantum-gravity/tree/48ca7424dbc82d6e48db402220a4410706827ec5/papers/spin-summability/checks}{archived Julia replay} at
+\href{https://github.com/JanErikFoss/quantum-gravity/tree/0a72c11e08217bbd607b9634387525084522f671/papers/spin-summability/checks}{archived Julia replay} at
 \href{https://github.com/JanErikFoss/quantum-gravity}{\nolinkurl{github.com/JanErikFoss/quantum-gravity}},
-revision \texttt{48ca742}.
+revision \texttt{0a72c11}.
 Jan Erik Sola Foss initiated the project. GPT-6.2, operating via
 Codex, carried out the research, wrote the code and manuscript, and
 performed the automated checks. Independent specialist review of

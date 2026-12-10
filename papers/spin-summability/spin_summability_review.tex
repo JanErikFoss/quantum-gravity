@@ -93,7 +93,7 @@ not establish a uniform daughter estimate.
 
 \subsection{What the Lean companion verifies}
 \label{sec:lean-verification}
-The \href{https://github.com/JanErikFoss/quantum-gravity/tree/48ca7424dbc82d6e48db402220a4410706827ec5/papers/spin-summability/lean}{Lean~4 companion}, pinned at revision \texttt{48ca742}, verifies
+The \href{https://github.com/JanErikFoss/quantum-gravity/tree/0a72c11e08217bbd607b9634387525084522f671/papers/spin-summability/lean}{Lean~4 companion}, pinned at revision \texttt{0a72c11}, verifies
 Lemma~\ref{l:repair} and the compactness, finite-shell cover,
 summability and quantitative tail in Theorem~\ref{t:main}.
 The regional majorants in \eqref{eq:local} are inputs to that theorem.
@@ -103,12 +103,12 @@ and $-27/200$ ($4+1$) on the full real rate domains of the stated
 budgets. The proof reduces continuous order cells to nested rational
 grids, keeping the weaker decay choices at ties and cutoffs. For
 $4+1$ it checks the closed charts and their relabelings, and verifies
-that six selected signed windows determine the integer slow labels.
-The lattice count and the angular gains are charged separately.
-Lean also checks the overlap with the narrow regimes. The narrow
-analytic bounds, the finite-spin window widths, and the uniform
-decay estimates supplying the powers are not certified by those
-rate inequalities.
+that the values of six selected signed linear forms determine the
+six integer slow labels. Their window cardinalities therefore
+bound the number of choices by their product. Angular restrictions enter separately through the integrals over directions.
+Lean also checks the overlap with the narrow regimes. The sector derivations supply the narrow-region estimates, the
+finite-spin window widths and the uniform decay powers used in
+these inequalities.
 
 The joint angular and radial estimate concerns two root rapidities
 $p,q>0$ and the opposite rapidity $r$ given by
@@ -123,10 +123,19 @@ at most $h\in(0,1]$, the verified bound is
  \frac{2^a h^{1-a}}{16(b+a-2)(c+a-2)}
  \left(1+\frac{1}{1-a}\right)
 \]
-when $0\le a<1$, $b+a>2$ and $c+a>2$. Here $\mu$ is normalized polar area. Both rapidity integrals
-run to infinity. Applying this chart estimate to the full daughter
-integral still requires the polar change of variables, wedge
-majorants and control of the other angular constraints.
+when $0\le a<1$, $b+a>2$ and $c+a>2$. In the chart measure
+$\mu$, the coordinate $z$ is uniform on $(0,1)$. The cosine law
+bounds $e^{-ar}$ by $2^a e^{-a(p+q)}z^{-a}$. On $z\le h$ integrate
+$z^{-a}$ against the full polar marginal. On $z>h$ its supremum
+is at most $h^{-a}$ and the region has area at most $h$.
+This gives the factor $h^{1-a}(1+1/(1-a))$. After the radial
+Jacobians are included, the remaining envelope is proportional to
+$e^{-(b+a-2)p}e^{-(c+a-2)q}$. Lean proves absolute integrability
+of the angularly integrated density on $(0,\infty)^2$ against the
+product measure. Fubini's theorem then permits either order of
+rapidity integration. The application to the full daughter integral
+also uses the polar change of variables, wedge majorants and bounds
+for the other angular constraints.
 
 The compactness, convergence implication and boost estimate use
 only standard Lean axioms. The finite certificates additionally
