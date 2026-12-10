@@ -1,0 +1,46 @@
+\section{Conditional sector certificates}
+\label{sec:cert}
+One proposed route to Theorem~\ref{t:main} bins all edge scales, signed triangle slacks and angular windows dyadically. Write $u=\log_K(1+n)$ for a typical scale coordinate, allowing bounded dyadic rounding. To use a negative power as a strict shell bound, the constants in its derivation must be uniform within the neighborhood, and the number of bins must grow at most polynomially in $\log K$. A fixed negative margin then absorbs these factors and sufficiently small power losses. Taking a separate asymptotic limit with each $u$ fixed would not suffice.
+
+The two-cluster cases illustrate the computational step. In the $4+1$ case four large edges cross the cut and six vary within the four-vertex class. Triangle inequalities up to the bounded offset force the two highest rates in each internal triple to coincide in the limit of rates. Edges strictly below the highest rate give equivalence classes (two such sides force the third below the highest rate). The possible nonempty proper multipartite graphs of highest edges on four points are the star, the square and the five-edge diamond, together with their equal-rate limits, which include the complete graph. The physical link in the slow daughter is indexed by the complementary pair of old vertices. In particular the old star corresponds to a physical triangle.
+
+The proposed estimates count signed slow slacks jointly by a weighted independent basis and count fast representatives by a tree connecting their difference intervals. The latter count is conditional on the slow labels already counted. The endpoint volume and the conditional daughter group integral concern separate variables. A profile certificate maximizes the net exponent after these counts over order cells. For example, $4+1$ runs its all-broad ledger for all slow rates $\ge9/100$; a different estimate covers configurations with a slow rate $<23/250$. Their overlap is essential. Table~\ref{tab:audits} records exact checks of the two broad ledgers. It gives neither a cumulative error estimate nor the worst exponent in their complementary narrow sectors.
+\begin{table}[ht]
+\centering
+\begin{tabular}{lrrr}
+\toprule Broad ledger & Profiles & Maximum exponent & Julia assertions\\
+\midrule
+$3+2$ &233,204&$-59/200$&5\\
+$4+1$ &15,670&$-27/200$&161\\
+\bottomrule
+\end{tabular}
+\caption{Replayed integer and rational checks with Julia 1.12.3. Each exponent uses the geometric powers supplied to its ledger.}
+\label{tab:audits}
+\end{table}
+
+\input{fixed_patch_audit}
+
+\section{Status of the convergence claim}
+Theorem~\ref{t:main}, the parity and neighborhood bounds, and the directional lemmas with their stated hypotheses provide a reduction and independent checks of parts of the proposed proof. An unconditional EPRL corollary requires \eqref{eq:local} on every chart, with the domain and integration order needed for the geometric estimates. In particular it requires short-component transport, long-wedge bounds with independent endpoints, control of unbounded common boosts after each disintegration, and complete power accounting at chart boundaries. A test of a piecewise-affine ledger only certifies its inputs on the polyhedra actually covered. A fixed-spin integrability theorem provides no rate uniform in the ten growing labels. The present manuscript does not certify the full family of integral estimates. If they are established, Theorem~\ref{t:main} immediately gives absolute convergence at the specified boundary. It would still supply no boundary-uniform gluing operator or bound over a sequence of refinements.
+
+Theorem~\ref{t:tubes} is a separate, unconditional statement within
+the specified model. Its proof uses the magnetic bound, bounded
+relative-group estimate, and compact projection directly. It does
+not use either ledger in Table~\ref{tab:audits}. The first unresolved
+step in promoting these tubes to full cut neighborhoods is control
+of the simultaneous intermediate scales, with no decay factor
+assigned twice. A different problem arises when a formerly bounded
+interface spin is allowed to grow. Uniformity in that spin would be
+a new gluing estimate; it is unnecessary for the fixed-boundary
+results here.
+
+\paragraph{Reproducing the finite checks.}
+Use Julia 1.12.3 in the tagged research directory. Set the project
+to \path{vendor/Effective-Spinfoam} and the depot to
+\path{vendor/runtime/depot}. Execute
+\path{test_spinfoam_cut_32_slow_geometry.jl} and
+\path{test_spinfoam_cut_41_slow_geometry.jl} separately to reproduce
+Table~\ref{tab:audits}. The common-grid replay in
+Section~\ref{sec:fp-direction-checks} uses the same environment.
+The two numerical tests and the finite grid check are logically
+independent of the analytic proof of Theorem~\ref{t:tubes}.

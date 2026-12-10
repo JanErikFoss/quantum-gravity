@@ -1,0 +1,101 @@
+\subsection{A heavy pole on the mate of a short light edge}
+\label{sec:heavy-first-audit}
+This local estimate concerns a potentially singular case of the
+$4+1$ square count. In a split into two short diagonal pairs, consider
+the nonrepresentative endpoint of either pair. Its short edge carries a
+label of rate $y$ and its secondary long edge has rate $h\ge y$.
+The triangle-slack rate at this endpoint is $0\le L\le y$.
+Condition on the group at the other end of the short edge and on the
+boost positions of the remaining nodes. Write the group being integrated
+as a time normal and a right rotation. In the bounded relative chart of
+the short edge Haar measure is uniformly comparable to hyperbolic volume
+times rotation Haar measure. For the estimates below let
+$a=k^{-y/2+\delta}$ and $b=k^{-h/2+\delta}$; fixed logarithmic
+factors may be absorbed by increasing $\delta>0$.
+
+The short bivector match confines two transverse components of the time
+normal to a disk of radius $O(a)$. Indeed, in the other endpoint's
+rest frame take its spatial bivector in the $1,2$ plane.
+Perpendicularity to this plane bounds the first two spatial components
+of the time normal by $O(a)$, and the remaining component is bounded
+on the relative chart. This costs $O(a^2)$. At fixed time normal, the
+long heavy half-wedge confines the rotated heavy ray to a bounded
+number of spherical caps of radius $O(b)$, costing $O(b^2)$. At the
+unresolved slack floor these two factors suffice. If the light and
+heavy rays are collinear, the remaining azimuth about their common
+axis can be entirely free.
+
+When $L$ is separated from zero by a fixed exponent, let $\theta$ be
+the angle between the coherent light and heavy axes. The retained
+closure window supplies
+$\sin\theta\gtrsim k^{(L-y)/2-O(\delta)}$.
+Disintegrate rotation Haar measure by the image of the heavy ray.
+For each such image the light ray traverses a circle of radius
+$\sin\theta$; its arc inside a Euclidean ball of radius $O(a)$
+has fractional length $O(\min\{1,a/\sin\theta\})$. This follows by
+bounding the chord between two extreme points on the short arc, and
+using the trivial estimate if the ball radius is comparable with the
+circle radius. The short target is fixed in this disintegration.
+Thus the total power from the mate is at least
+$y+h+L/2-O(\delta)$, or $y+h-O(\delta)$ in the floor bin
+$L=O(\delta)$. Compared with the required power
+\[
+    2y+\frac{h-y+L}{2},
+\]
+this leaves a margin $(h-y)/2$ before small losses. The preceding
+estimates share the time normal as a conditioning variable; no
+additional copy of its transverse volume is taken. At two distinct
+mates the rotation integrations factor at fixed time normals, including
+when the two heavy alignments come from opposite endpoints of one long
+wedge, by the separated half-wedge bound. For the designated bridge,
+its caps remain conditional on the two representatives. One may then
+replace the radial weights incident to a bounded mate by those at its
+representative at a bounded multiplicative cost, as in the full-width
+cut estimate. This establishes this particular allocation conditional
+on the stated short-wedge match, long half-wedge and closure windows.
+
+\subsection{Order of the compact average and boost domination}
+\label{sec:projection-audit}
+Fix a spin assignment, integrated coherent rays and boost time normals.
+Use the polar decomposition $g=HU$ at an unfixed tetrahedron incidence.
+For each of its four incident normalized wedges, fix the opposite
+endpoint. Dualizing bra slots by the invariant antilinear map gives
+a linear functional $\ell_i$ applied to $D^{j_i}(U)\xi_i$, where
+$\xi_i$ is the outward unit coherent state and
+$\|\ell_i\|\le K(r_i)$, the operator bound at that edge rapidity.
+The four functionals occupy distinct tensor factors. Hence, with
+probability Haar measure $dU$,
+\[
+ \left|\int_{SU(2)}
+       \prod_{i=1}^4\ell_i(D^{j_i}(U)\xi_i)\,dU\right|
+ \le \prod_{i=1}^4 K(r_i)\,
+       \left\|P_{\rm inv}(\xi_1\otimes\cdots\otimes\xi_4)\right\|.
+\]
+Here $P_{\rm inv}$ is the Haar orthogonal projection onto the invariant
+subspace. A partition depending only on relative rapidities and the
+fixed rays commutes with this integration. To reject the complement
+of simultaneous closure windows, select the first offending tetrahedron
+as a function of the ray data. Only one projected factor is needed.
+Inside all windows, return to the original integrals; tube conditions
+on transported bivectors or on individual rotated poles may now be
+used. Placing such a condition inside the displayed compact average
+would in general replace $P_{\rm inv}$ by a different operator.
+
+For the radial step, assume the uniform magnetic bound
+$K(r)\le C_a e^{-ar}$ for some $4/5<a<1$. Fix one time normal in a
+single simplex. In the uniform distribution on spanning trees of its
+complete five-node graph, each of the ten edges has inclusion
+probability $4/10$. Thus $\prod_e e^{-a r_e}$ is the weighted
+geometric mean of the kernels
+$\exp[-(5a/2)\sum_{e\in T}r_e]$ over these trees. H\"older's
+inequality bounds its integral over four copies of hyperbolic
+three-space by the geometric mean of their integrals. Removing leaves
+successively gives for each tree the same value
+\[
+ \left(4\pi\int_0^\infty \sinh^2 r\, e^{-(5a/2)r}\,dr\right)^4 <\infty .
+\]
+This bound is uniform in the spins and the coherent ray data. It
+applies independently to each daughter at fixed shared rays. It
+justifies the arbitrary-power error from the rejected ray region. It
+does not supply extra angular powers for the retained region, nor does
+it justify commuting a spin sum through an absolute geometric integral.

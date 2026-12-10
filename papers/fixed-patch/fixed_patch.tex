@@ -1,0 +1,189 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=1in,top=.92in,bottom=.90in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newcommand{\A}{\mathcal A}
+\newcommand{\D}{\mathcal D}
+\newcommand{\SU}{\mathrm{SU}(2)}
+\newcommand{\SL}{\mathrm{SL}(2,\mathbb C)}
+\title{Absolute spin summability near the cuts\\of a Lorentzian EPRL subdivision}
+\author{Jan Erik Sola Foss}
+\date{10 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Subdividing a four-simplex at an interior vertex introduces ten internal triangle spins. For the Lorentzian EPRL amplitude with linear face weight and fixed boundary, we prove absolute spin summability in polynomially growing tubes about all fifteen two-cluster cut rays, after geometric integration at each spin assignment. If the largest doubled spin is $k$, the six within-cluster labels at a $4+1$ cut may grow up to $k^\eta$ with $\eta<1/39$; the four such labels at a $3+2$ cut may grow up to $k^\eta$ with $\eta<1/17$. The bounds include unbounded relative boosts. For the entire ten-spin sum we prove a local-to-global criterion on normalized five-point pseudometrics. We separate the checked finite rate counts from the uniform analytic estimates required to apply that criterion to all directions.
+\end{abstract}
+
+\section{The question at fixed boundary}
+Put an apex inside a four-simplex with old vertices $1,\ldots,5$ and cone its boundary to the apex. The new ball contains five four-simplices. The internal triangles are the ten cones over the old edges; write $n_{ij}=2j_{ij}\in\mathbb Z_{\ge0}$ for their doubled spins. We fix the exterior labels and boundary state. If this ball is part of a larger patch with an old internal label in a bounded admissible set, we work at each old label separately. A finite sum over these cases preserves every finiteness assertion below.
+
+Write $\A(n)$ for the amplitude of one such assignment after all of its geometric integrations and shared intertwiner contractions. The question is whether
+\begin{equation}\label{eq:target}
+                 \sum_{n\ {\rm admissible}}|\A(n)|<\infty .
+\end{equation}
+This ordering permits cancellations within each coefficient. It would imply independence of the order in which the ten spin sums are exhausted. Moving the modulus inside all group integrals, changing the boundary, and iterating the subdivision are separate problems.
+
+\paragraph{Amplitude convention.}
+Use the lowest-spin isometric embedding $Y_\gamma:V_j\to
+\mathcal H_{(\gamma j,j)}$ and a linear face weight $d_j=2j+1$. At each daughter fix one of the five $\SL$ group variables. For its wedge between tetrahedra $e,e'$ use the coherent matrix element of
+$Y_\gamma^\dagger g_e^{-1}g_{e'}Y_\gamma$, with unit coherent states and the dual state at the oppositely oriented end. Integrate the four unfixed groups with Haar measure and contract the five daughter tensors by the identity on each shared invariant space. Overall spin-independent Haar constants have no bearing on \eqref{eq:target}. Equivalently, for the invariant projector $P$ and normalized spherical measure $du$, the coherent identity is
+\[
+  \int |P\otimes_f j_f,u_f\rangle\langle P\otimes_f j_f,u_f|
+                \prod_f d_{j_f}\,du_f=P .
+\]
+It follows by tensoring the one-leg coherent identities and applying $P$ on both sides. Each apex face meets three internal tetrahedra and three vertices. Thus its explicit polynomial weight in normalized wedge matrix elements is $d_j^{1+3}$. Expanding each matrix element in raw projective wedge integrals gives three further powers and a total of $d_j^7$. Combining the latter weight with already normalized matrix elements would count those powers twice. Fixed-spin graph integration for the Lorentzian vertices is covered by the integrability results of Kami\'nski~\cite{kam}.
+
+\paragraph{Comparison with previous estimates.}
+Mikovi\'c and Vojinovi\'c~\cite{mv} used an extra inverse power of the product of incident spin dimensions at every vertex. Their sufficient condition $p>2$ changes the weights in this question. Don\`a's estimate for the five-vertex renormalization graph~\cite[Sec.~6.4]{dona} uses radial large-spin power counting; a growing upper estimate gives no divergent lower bound. Don\`a and Frisoni~\cite[Secs.~8--9]{df} subsequently found numerical evidence of finiteness for this graph, at boundary spins $1/2$, $\gamma=0.1$, and homogeneous internal cutoff up to 10. Their calculation estimates the signed amplitude, with additional virtual-spin extrapolation. Equation~\eqref{eq:target} is a stronger tail question. The graph and linear face weight agree in this comparison. For finite-spin comparisons one must also match the principal-series embedding: implementations admit both $\rho=\gamma j$ and $\rho=\gamma(j+1)$~\cite{lib}. We have not established the build choice of the numerical experiment.
+
+\section{Admissibility and the directions at infinity}
+For $i,j,k$ distinct write $b_{ijk}$ for the bounded doubled spin of the old triangle opposite the apex in the shared tetrahedron. Put $B=\max b_{ijk}$. Existence of a four-valent invariant requires even total doubled spin and that the largest of its four labels be at most the sum of the others. In particular,
+\begin{equation}\label{eq:triangle}
+n_{ij}\le n_{ik}+n_{kj}+B,\qquad
+n_{ij}+n_{ik}+n_{jk}\equiv b_{ijk}\pmod 2 .
+\end{equation}
+A bounded label can affect the shell near an equality; replacing \eqref{eq:triangle} by an exact triangle inequality at finite spin would discard admissible terms.
+
+\begin{lemma}[Quantitative reduction to pseudometrics]\label{l:repair}
+Set $k=\max n_{ij}>3B$ and $x_{ij}=n_{ij}/k$. There is a pseudometric $d$ with $\max d_{ij}=1$ and $\|d-x\|_\infty\le6B/k$.
+\end{lemma}
+\begin{proof}
+Give each edge of the complete five-vertex graph length $n_{ij}$ and let $s_{ij}$ be shortest-path length. Nonnegative lengths allow a simple minimizing path of at most four edges. Applying \eqref{eq:triangle} successively along it gives $s_{ij}\le n_{ij}\le s_{ij}+3B$. Thus $M=\max s_{ij}\in[k-3B,k]$ is positive. The claimed pseudometric is $s/M$. Scaling $s/k$ to $s/M$ changes any entry by at most $(k-M)/k$, while $\|x-s/k\|_\infty\le3B/k$.
+\end{proof}
+
+The space $\D$ of these normalized pseudometrics is a closed subset of the compact cube $[0,1]^{10}$. Zero distance partitions the vertices into classes; the triangle inequalities imply that the distance between classes is independent of the representatives. The maximum-one condition leaves between two and five classes. Up to relabeling their sizes are
+\[
+1+1+1+1+1,\quad 2+1+1+1,\quad 3+1+1,\quad 2+2+1,\quad
+4+1,\quad 3+2.
+\]
+Even with all classes distinct, a triangle may attain equality. Classifying only the zero edges misses these walls.
+
+\begin{proposition}[Realization at fixed old parity]
+Suppose the fixed old data are admissible and the parity equations in
+\eqref{eq:triangle} have a solution. Every $d\in\D$ occurs as a limit of
+admissible directions for the ten internal tetrahedron constraints.
+\end{proposition}
+\begin{proof}
+Fix a solution of the parity equations. For each edge round
+$T d_{ij}+B+4$ to the nearest integer of its prescribed parity, with
+error at most one. The triangle slack of the rounded triple is at
+least $T(d_{ik}+d_{kj}-d_{ij})+B+1$. All three new labels exceed $B$.
+Thus all four polygon inequalities and the even-sum condition hold
+at every tetrahedron. The maximum is $T+O(B+1)$, so normalizing
+recovers $d$ to $O((B+1)/T)$ uniformly. Admissibility need not give a
+nonzero amplitude; the proposition identifies kinematic directions.
+\end{proof}
+
+\begin{lemma}[Tube count]\label{l:count}
+Fix a partition into $q$ classes and set $r=\binom q2$. In a shell $K\le k<2K$, suppose every within-class edge has label at most $w$. The number of possible assignments is at most
+\[
+                   C(1+K)^r(1+w+B)^{10-r}.
+\]
+For a fixed compatible choice of old parities, the parity coset of the ten new labels has index $64$ in $\mathbb Z^{10}$.
+\end{lemma}
+\begin{proof}
+Keep one representative vertex per class. By \eqref{eq:triangle}, replacing one end of a cross edge by its representative changes the label by at most $w+B$. Each of the $r$ representative distances has at most $2K+1$ values. All other labels are either at most $w$ or in an interval of length at most $4(w+B)$ about a representative distance. Multiplication proves the bound. For the parity assertion subtract any one solution. A homogeneous solution satisfies $p_{ij}=p_{1i}+p_{1j}$ over $\mathbb F_2$ with $p_{11}=0$; conversely every assignment of the four $p_{1i}$ solves all ten equations. Thus $2^4$ of the $2^{10}$ residues survive. The other polygon inequalities can restrict this coset further.
+\end{proof}
+
+The upper bound has the correct powers. To see this, assume consistent
+parities, $q\ge2$, and $100(B+2)\le w\le K/10$. Choose the $r$
+representative distances independently in $[1.2K,1.3K]$ with their
+prescribed parities. Independently choose every other cross label within
+$w/10$ of its representative value and every within-class label in
+$[0.55w,0.65w]$, again fixing each parity. A triple with two cross
+edges and one short edge has cross-edge difference at most $w/5$;
+the short edge covers it. Three short edges satisfy strict triangle
+inequalities, as do three cross edges. The bounded fourth edge always
+obeys its own polygon inequality. Every choice lies in the shell, and
+the representative edges are recovered from the assignment. This gives
+at least $c_0 K^r w^{10-r}$ admissible tuples, where $c_0>0$ can be
+chosen independent of $K,w$. This is a lower bound on counts, not on
+amplitudes.
+
+At a two-class cut with bounded $w$ there are $O(K)$ choices per dyadic
+shell. At $w=cK$ for small fixed $c>0$ there are of order $K^{10}$.
+A summable estimate for bounded offsets cannot simply be continued to
+the entire neighborhood. The finite parity index alone gives no power
+of $K$.
+
+\section{A sufficient tail criterion}
+\begin{theorem}[Local-to-global absolute convergence]\label{t:main}
+Suppose each fixed-spin coefficient is finite. For each $d\in\D$ suppose there is a neighborhood $U_d$ \emph{in the ambient normalized label space} and a sequence $h_d(m)\ge0$ with $\sum_{m\ge0} h_d(m)<\infty$, such that for all sufficiently large $m$
+\begin{equation}\label{eq:local}
+\sum_{\substack{2^m\le k<2^{m+1}\\ n/k\in U_d}} |\A(n)|\le h_d(m).
+\end{equation}
+Then \eqref{eq:target} holds. If each $h_d(m)\le C_d(1+m)^{s_d}2^{-m\eta_d}$ with $\eta_d>0$, the global tail above $K$ is $O((1+\log K)^s K^{-\eta})$ for some $\eta>0$ and finite $s$ depending on the fixed data.
+\end{theorem}
+\begin{proof}
+Choose a finite subcover of $\D$. Its union contains all admissible directions for large $k$: otherwise an escaping sequence outside the union would converge along a subsequence to a point of $\D$ by Lemma~\ref{l:repair}, contradicting openness. Take the largest of the finitely many shell thresholds. Above it the sum of the finite family of majorants bounds each shell, even where neighborhoods overlap. Below it the number of terms is finite. For the quantitative assertion take the smallest selected exponent and largest logarithmic power, and sum the resulting geometric tail.
+\end{proof}
+If the only available estimate is on $\D$ itself, it must first be extended to admissible nearby labels, including bounded offsets. A claim of convergence along each fixed direction does not give \eqref{eq:local}. For instance one can put unit masses at $(2^m,1)$ in a two-label lattice. Every fixed ray contains at most one of these masses while their total diverges.
+
+\input{fixed_patch_rays}
+
+\begin{theorem}[Growing cut tubes]\label{t:tubes}
+Fix either two-class partition and let $s$ be its number of cross
+edges. For any fixed $C>0$, restrict its within-class labels to
+$n_{ij}\le C(1+k)^\eta$. The series of absolute integrated
+coefficients in this tube converges if $0\le\eta<1/39$ for $s=4$,
+or $0\le\eta<1/17$ for $s=6$.
+\end{theorem}
+\begin{proof}
+In a dyadic shell take $w=C(1+2K)^\eta$. By the representative
+argument of Lemma~\ref{l:count}, cross labels are within $4(w+B)$
+of each other. At large $K$ they are all comparable to $K$.
+The conditional geometric estimate $O(K^{-3s})$ in
+Proposition~\ref{prop:cut-rays} holds without the closure restriction:
+its short forest and long rotation bounds use only cross labels,
+and every unused wedge, including each growing spectator, keeps its
+spin-uniform radial majorant. These estimates are uniform on this
+shell. At an active shared tetrahedron the total spectator spin and
+the difference between the two high spins are $O(1+w+B)$. Thus the
+magnetic projection in the proof of the proposition now bounds the
+squared projected norm by $\Pr(Q\le C_1(1+w+B))$. The same exponential
+Markov bound gives arbitrary polynomial suppression outside
+$\Delta\le C_2(1+w+B+\log K)/K$ by increasing $C_2$. We use one
+offending projector on the excluded region; taking the square root
+only changes the constant needed for the desired tail power.
+The $E=3s/2$ good ray pairs therefore cost
+$O(((1+w+B+\log K)/K)^E)$. There are at most
+$O(K(1+w+B)^9)$ assignments by Lemma~\ref{l:count};
+their explicit weights are $O(K^{4s}(1+w)^{4(10-s)})$.
+Combining all factors gives, up to powers of $1+\log K$, a shell
+bound with exponent
+\[
+       1-s/2+\eta\,[9+4(10-s)+3s/2].
+\]
+This equals $-1+39\eta$ or $-2+34\eta$, respectively.
+A negative exponent is summable on dyadic shells. The finite union
+over the fifteen partitions is summable as well.
+\end{proof}
+
+These growing tubes include changes in all ten integer labels. They
+do not contain a fixed relative neighborhood of a limiting cut:
+for instance a within-class scale $k/\log k$ escapes every tube
+in Theorem~\ref{t:tubes}. This is the reason for the stronger
+neighborhood condition in Theorem~\ref{t:main}.
+
+\input{fixed_patch_sectors}
+\input{fixed_patch_review}
+
+\section*{Authorship and provenance}
+Jan Erik Sola Foss initiated the project. GPT-6.2, operating via Codex, carried out the research, code generation, manuscript drafting, and automated checks. The additional audits used agents in the same Codex session. A human specialist's independent validation of the analytic estimates remains outstanding. The research inputs are preserved at commit \texttt{2332b0c37669} (local tag \texttt{fixed-patch-proof-input-20261210}).
+
+\small
+\begin{thebibliography}{9}
+\bibitem{kam} W. Kami\'nski, \emph{All 3-edge-connected relativistic BC and EPRL spin-networks are integrable}, \href{https://arxiv.org/abs/1010.5384}{arXiv:1010.5384}.
+\bibitem{mv} A. Mikovi\'c and M. Vojinovi\'c, \emph{A finiteness bound for the EPRL/FK spin foam model}, \href{https://arxiv.org/abs/1101.3294}{arXiv:1101.3294}.
+\bibitem{dona} P. Don\`a, \emph{Infrared divergences in the EPRL-FK spin foam model}, \href{https://arxiv.org/abs/1803.00835}{arXiv:1803.00835}.
+\bibitem{df} P. Don\`a and P. Frisoni, \emph{Summing bulk quantum numbers with Monte Carlo in spin foam theories}, Phys.\ Rev.\ D \textbf{107}, 106008 (2023), \href{https://arxiv.org/abs/2302.00072}{arXiv:2302.00072}.
+\bibitem{lib} \emph{sl2cfoam-next}, build conventions for the Y-map,
+\url{https://github.com/qg-cpt-marseille/sl2cfoam-next}.
+\end{thebibliography}
+\end{document}

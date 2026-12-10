@@ -1,0 +1,177 @@
+\section{Three checks on the directional estimates}
+\label{sec:fp-direction-checks}
+
+Use doubled labels and write $K\leq\max n_{ij}<2K$ for a dyadic
+shell. An apex face meets three daughter simplices. With normalized
+projective wedge matrix elements its weight, including the three shared
+coherent-state resolutions, is $(n_{ij}+1)^4$: one dimension from the
+face and one from each resolution. Expanding the three projective
+integrals introduces three additional dimension factors, along with
+three newly unnormalized integral kernels. Using the degree-four count
+with the latter kernels would change the amplitude.
+
+\paragraph{Geometry at the all-wall endpoint.}
+Suppose all ten distances between five distinct quotient points are
+positive and every triple saturates one triangle inequality. Then the
+distances are those of five points on a line. To prove this choose a
+diameter $AB=D$ and put $t_P=d(A,P)$. Every other point has
+$0<t_P<D$ and $d(B,P)=D-t_P$. Degeneracy with $A$ and with $B$
+implies that either $d(P,Q)=|t_P-t_Q|$ or
+\[
+                t_P+t_Q=D,\qquad d(P,Q)=D .
+\]
+Assume the second alternative is needed. A fifth point $R$ satisfies
+$d(P,R)+d(Q,R)=D$, since $PQ$ is a diameter and the points are
+distinct. Both summands are strictly between zero and $D$, so each
+is an ordinary coordinate difference. However
+$|t_P-t_R|+|t_Q-t_R|<D$: between $t_P$ and $t_Q$ it equals their
+separation, and on the two outer intervals it equals $|D-2t_R|$.
+This contradiction proves the assertion. The use of a fifth distinct
+point is essential; four distinct points on a square with the
+shortest-path metric need not embed in a line even if every triple
+saturates.
+
+\paragraph{A comparable-spin wall volume.}
+Consider a shared tetrahedron with three doubled labels
+$a,b,c\asymp K$ and a bounded spectator. Let $a$ be the largest,
+$\Delta=b+c-a$, and $D_+=1+\max(0,\Delta)$. Fix the heavy normal at
+the north pole. In the product of coherent states the magnetic
+excitation of the other legs above their lowest weights is the sum $X$
+of independent Bernoulli variables, with mean $F/2$ and variance at
+most $F/2$, where $F=b(1+u_z)+c(1+v_z)$. The small-total-spin
+projector is supported in a bounded magnetic interval about zero, so
+its squared norm on the product state is bounded by
+$\Pr(|X-\Delta/2|\le C)$. Bernstein's inequality, or the binomial
+moment generating function, implies arbitrarily high polynomial
+suppression outside
+\[
+ |F-\Delta|\le C_N\{\sqrt{D_+\log K}+\log K\}.
+\]
+Applying the same concentration argument along the transverse mean
+direction bounds the retained transverse mismatch
+$P=b u_\perp+c v_\perp$ by $C_N\sqrt{K\log K}$.
+For this latter bound the variance of the three spin measurements is
+$O(K)$, also when the heavy leg is not in a magnetic eigenstate of the
+transverse component. These two restrictions apply to one projection;
+the estimate uses a union bound on their discarded sets.
+
+For $\Delta/K$ sufficiently small and $K$ sufficiently large both
+light directions are in a fixed south-pole chart. Write $x=u_\perp$,
+$y=v_\perp=(P-bx)/c$. The area measure is bounded by a constant times
+$c^{-2}\,d^2P\,d^2x$. At fixed $P$, the function
+\[
+ F=b(1-\sqrt{1-|x|^2})+c(1-\sqrt{1-|y|^2})
+\]
+has Hessian bounded below by $c_0 K I$ and minimum at
+$x=y=P/(b+c)$. Along radial lines from that minimum,
+$dF/dr\geq c_0 Kr$. An energy interval of width $w$ therefore
+has $x$-area $O(w/K)$, including intervals containing the minimum.
+The $P$-disk has area $O(K\log K)$. Combining these estimates gives
+\[
+ {\rm vol}_{\rm rays} \ \leq\
+ C K^{-2}\sqrt{D_+}\,(1+\log K)^2 .
+\]
+Constants may depend on the fixed ratio lower bound, the spectator
+bound and the desired tail power. This is an estimate on the shared
+ray measure; applying it once per incidence instead of once per
+shared tetrahedron would overcount decay.
+
+\paragraph{Comparable-spin counting and the analytic interface.}
+Let $m$ be the number of selected wall triples, and bin each
+$1+\Delta_+$ at $K^{s_t}$, $0\leq s_t\leq 1$, allowing
+constant-factor dyadic errors. Away from a wall, strict transverse
+closure gives volume $O(K^{-3/2})$ up to logarithms: the weighted sum
+of three unit normals has rank three at noncollinear closure, with a
+uniform lower singular-value bound on a compact strict-ratio set.
+Concentration restricts that sum divided by $K$ to a ball of radius
+$O(\sqrt{\log K/K})$. The wall estimate above replaces this power by
+$2-s_t/2$. Ten unrestricted labels cost $K^{10}$ and the ten face
+weights cost $K^{40}$. Before independent slack counts and conditional
+daughter integrations, this gives the shell power
+\[
+ E_0=35-\frac{m}{2}+\frac12\sum_{t=1}^{m}s_t .
+\]
+The slacks are fixed signed linear forms on the integer labels once
+the heavy sides are chosen. If $B$ is any linearly independent subset
+of the selected rows, then choosing the $10-|B|$ nonpivot labels and
+the integer slacks on $B$ determines at most one admissible tuple.
+Hence the count saves $\sum_{t\in B}(1-s_t)$. The best saving follows
+by taking independent rows greedily in order of increasing $s_t$.
+In particular, at $s_t\in\{0,1/5,1\}$ the saving is
+\[
+ \tfrac15\,{\rm rank}\{t:s_t=0\}
+ +\tfrac45\,{\rm rank}\{t:s_t\leq 1/5\}.
+\]
+Each rank may be replaced by a proven lower bound. No independence
+between two separately selected systems of rows is required.
+
+To complete the comparable-spin estimate one must also bound all five
+daughter integrals at fixed retained rays, uniformly on each local
+direction chart. For example, a daughter with two selected walls of
+rates $s,t$ is assigned inverse power
+$\min\{13/2+(s+t)/2,\;13/2+(s+t)/4+1/32\}$, up to arbitrarily
+small fixed losses. Exact maximization of the resulting shell powers
+checks arithmetic given this input. It cannot establish that two
+angular windows can be integrated in the asserted conditional order,
+or that the leftover noncompact radial integral is uniformly bounded.
+In collapsed quotients one must additionally use each slow-label
+lattice saving only as often as allowed by its incidence count. The
+fixed-ratio wall-volume calculation above gives no uniform estimate
+as a ratio tends to zero. These are distinct analytic obligations for
+the four- and three-point sectors.
+
+\paragraph{A common-grid check for one collapsed edge.}
+In the four-point case let $\eta$ be the slow-spin rate. A pair $(x,y)$
+of duplicate slack rates must have either $x=y$ or
+$\max(x,y)\leq\eta$ in the limit. This follows when the underlying
+slacks differ by $O(K^\eta)$: distinct exponents above $\eta$ cannot
+satisfy that bound. The original finite scan used the slow-rate cuts
+$1/2,3/4,9/10$ as possible interior values of $\eta$ while cutting
+slack variables at additional values. Vertex enumeration alone does
+not justify using different grids: a joint vertex can satisfy
+$x=\eta$ at a slack-only cutoff. We therefore repeated the check on
+the \emph{union} of the two sets of cutoffs, in all coordinates.
+On a fixed branch with fixed coordinate order, each rate-cluster
+which is tied only to other variable coordinates and is distinct
+from every constant cutoff can be moved in both directions.
+Consequently at a vertex every coordinate belongs to this common
+grid, including 0 and 1. This argument covers the duplicate equality
+and the unequal-rate branch separately. For an upper exponent convex
+on each closed cell it suffices to bound its values at those vertices,
+using the worse adjacent upper estimate at a discontinuous cutoff.
+
+With $b$ counting duplicate wall pairs and $t=0,1$ indicating the
+extra unduplicated wall, the maxima of the implemented budget, in
+order $2b+t=0,\ldots,7$, were
+\[
+ -2,\quad -23/25,\quad -1203/2000,\quad -1/4,\quad
+ -1/4,\quad -363/1000,\quad -363/1000,\quad -89/2000 .
+\]
+Thus enlarging the audit grid preserves the reported strict margin.
+This check uses the research implementation of the daughter budget.
+Its extra contribution is coverage of the joint rate grid, independent
+of any monotonicity in $\eta$. A Julia replay in the research directory
+with its pinned project is:
+\begin{verbatim}
+include("spinfoam_saturated_quotient_endpoint.jl")
+c = (1//100,1//20,3//20,7//20,1//2,3//5,13//20,3//4,9//10)
+A = corner_saturated_quotient_width_audit(1//1;
+    fast_decay=corner_star_gain_fast,
+    mixed_decay=corner_endpoint_mixed,
+    strict_decay=corner_strict_quotient_slow_power,
+    interior_cuts=c, eta_cuts=c, slow_limit=1//1)
+@assert maximum(A.worst) == -89//2000
+\end{verbatim}
+
+At full width the analogous three-point scripts already use common
+grids. For the strict $3+1+1$ chart the grid is $\{0,1/4,1\}$;
+for the saturated $3+1+1$ and $2+2+1$ charts it is respectively
+$\{0,3/20,1\}$ and $\{0,2/5,1\}$. The loops over internal rates and
+wall rates both include their shared interior cutoff. The same
+moving-coordinate omission therefore does not arise on these three
+implemented grids. The sectorwise analytic obligations include uniform
+short-link transport and slack-angle estimates on bounded relative
+group charts, joint cap and radial bounds on noncompact mixed
+markings, and correct allocation of lattice and angular savings at
+shared tetrahedra. A finite rate scan certifies the consequences of
+the power budgets supplied to it.

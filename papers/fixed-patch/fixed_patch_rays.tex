@@ -1,0 +1,175 @@
+\section{Absolute summability on the cut rays}
+\label{sec:cut-rays}
+For a nontrivial bipartition of the five old vertices, let $d_{ab}$ be
+one if $a,b$ lie in opposite classes and zero otherwise. There are
+fifteen such directions up to interchange of the classes. Let $s$ be
+the number of crossing pairs, either four or six.
+
+\begin{proposition}\label{prop:cut-rays}
+With the normalized lowest-type EPRL coefficients at real
+$\rho=\gamma j$, fixed exterior data, and fixed offsets $n^0$, set
+$n_f=n_f^0+k d_f$. On the admissible subsequence of this ray,
+\[
+ |\mathcal A(n^0+kd)|
+ \ \le C(1+k)^{-s/2}\bigl(1+\log(2+k)\bigr)^{3s/2}.
+\]
+In particular the series of moduli on each such ray converges.
+\end{proposition}
+
+\paragraph{Long edges.}
+Here and below all rotations have probability Haar measure. For a
+relative boost of rapidity $r$, the compressed boost is diagonal in
+the magnetic basis. Put $n=2j$ and index that basis by
+$0\le t\le n$. Taking absolute values in the projective matrix
+coefficient gives the following bound (the omitted $\rho$-dependent
+factors have modulus one):
+\[
+ e^{-(t+1)r}
+ \int_0^1\frac{x^t(1-x)^{n-t}(1-x+e^{-2r}x)^{-1-n/2}}
+                 {B(t+1,n-t+1)}\,dx .
+\]
+Indeed this is the radial integral in the axis-aligned monomial
+basis, with $x=|z_1|^2$ for a unit projective spinor and uniform
+$dx$ after the azimuthal integral. Reversing the boost and exchanging
+the axis poles allows $t$ to be replaced by $m=\min(t,n-t)$.
+If $2m<n$, bounding the denominator by its $r=\infty$ value gives
+the factor
+\[
+ \frac{\Gamma(n+2)\Gamma(n/2-m)}
+ {\Gamma(n-m+1)\Gamma(n/2+1)}
+ =2(1+1/n)\prod_{a=1}^m\frac{n-a+1}{n/2-a}
+ \le 4^{m+1}.
+\]
+The rightmost bound is the value at $n=2m+1$, since every factor
+decreases in $n$. At $n=2m$, cancel $m$ denominator factors against
+$(1-x)^m$ and bound $x^m$ by one. The remaining integral is
+$2r/(1-e^{-2r})$, times the prefactor $(2m+1){2m\choose m}$ and
+$e^{-(m+1)r}$. Consequently, for $r\ge\log 24$, each diagonal entry
+is bounded by $C(1+r)e^{-r}q^m$ with $q=12e^{-r}\le1/2$,
+including $n=0$. For shorter edges unitarity gives operator bound
+one. This yields a radial majorant $K_a(r)=C_a e^{-ar}$ for any
+fixed $4/5<a<1$.
+
+The magnetic probabilities of a coherent state at squared pole
+overlap $p$ are binomial $(n,p)$. Cauchy--Schwarz in the magnetic
+sum therefore bounds a long coefficient by $K_a(r)$ times one
+factor at each end, each bounded by
+\[
+ \big[(1-p+pq)^n+(p+(1-p)q)^n\big]^{1/2}.
+\]
+At fixed boost positions $p$ is uniform on $[0,1]$ under the
+endpoint rotation. Integrating this factor costs $O((1+n)^{-1})$,
+uniformly for $q\le1/2$, by integrating the two square roots
+separately. Unused factors can be dropped at bounded cost.
+
+\paragraph{Short edges.}
+We give the bounded-rapidity estimate needed for an all-short
+cluster. In a fixed compact relative group chart, a normalized
+coherent wedge of large label $n$ is $O_M(n^{-M})$ for any $M$
+outside a radius $n^{-1/2+\delta}$ match of the transported
+outward unit bivectors (with the endpoint dual sign), for any fixed
+$\delta>0$. Here is the moment argument. In a highest-weight
+minimal-type state, the six rotation and boost means are proportional
+to $(j u,\beta_j j u)$, with
+$\beta_l=j\rho/(l(l+1))$ up to the boost sign convention. This
+corresponds to an invertible real combination of the spatial
+bivector and its Lorentzian Hodge dual for fixed real $\gamma$.
+The $O(1)$ error in replacing $\beta_j j$ by $\gamma j$ is
+uniform on bounded charts. For a self-adjoint generator $X$ with
+bounded coordinates and mean $\mu$, one has
+$\|(X-\mu)^N\psi\|\le C_N j^{N/2}$ for each fixed $N$ and $j\ge1$.
+To see the powers directly, use the canonical principal-series
+rotation and boost generators (Dupuis--Livine,
+\href{https://arxiv.org/abs/1008.4093}{arXiv:1008.4093}).
+After rotating the ray to highest weight, $N$ such factors only
+visit $l-j,l-m_z=O(N)$. The adjacent-type coefficient has modulus
+$[(l^2-j^2)(l^2+\rho^2)/(l^2(4l^2-1))]^{1/2}=O_N(j^{-1/2})$
+in this band and multiplies ladders of size at most $O_N(j)$.
+Same-type rotation ladders are $O_N(\sqrt j)$, boost ladders carry
+the bounded multiplier $\beta_l$, and centered diagonal entries
+are $O_N(1)$. Iteration proves the bound. After a bounded group
+transport it applies to the conjugated generator as well.
+For bivector mismatch $D>n^{-1/2+\delta}$ some generator has a
+gap of at least $c jD$ between the two means. Split its spectrum
+halfway between the means; the two wrong-side spectral norms are
+$O_N((\sqrt j D)^{-N})$. Cauchy--Schwarz proves the stated decay.
+Here $X$ may depend on the two states, since the bounds are uniform
+over its bounded coordinates.
+
+At fixed parent group and fixed two rays, a short child's admissible
+group volume is $O(n^{-2+4\delta})$. The orbit of a unit spatial
+bivector under the real six-dimensional Lorentz group has dimension
+four: commuting rotations and boosts about its axis span its
+two-dimensional stabilizer. The orbit map is a submersion onto this
+orbit. In a bounded relative chart its corresponding tube volume
+is $O((n^{-1/2+\delta})^4)$ uniformly in the axes by rotational
+conjugacy and compactness. An empty target tube costs zero.
+
+\begin{proof}[Proof of Proposition~\ref{prop:cut-rays}]
+Every growing apex face meets three daughters. The active graph
+in a daughter is empty or a cycle of length $L=3,4$ (a bipartition
+of the four remaining vertices gives a star or square in the
+old-pair indexing; passing to complementary pairs in that four-set
+gives the triangle or square). Thus $\sum L=3s$. Each active
+shared tetrahedron meets two active faces and is shared by two
+daughters, so there are $E=3s/2$ independent pairs of coherent
+rays. All spectators have bounded spin. Use an inactive group to
+fix the common left gauge in each daughter.
+
+At fixed shared rays, first estimate the integrated geometric
+coefficient using the long and short bounds, without any compact
+projection. Mark the active edges at threshold $\log 24$.
+If some are long, mark all their incident nodes and take one
+long half-edge factor at each marked node. Attach the unmarked
+nodes by a forest of short edges rooted at the marked nodes.
+If there are $b$ unmarked nodes, the leaf-to-root short-orbit
+integrals cost $k^{-(2-4\delta)b}$. The selected long endpoints
+are between marked nodes only. Their right rotations, at fixed
+marked boost positions, contribute $k^{-(L-b)}$.
+If all edges are short, take a short tree on the active nodes;
+it gives $k^{-(2-4\delta)(L-1)}$. Choose $\delta<1/8$.
+Each marking thus gives at least $k^{-L}$. The off-tube error on
+each selected short edge has any prescribed inverse power; on
+that bounded edge its radial majorant can be restored at constant
+cost.
+
+For completeness these integrations keep a uniform bound on all
+unbounded time normals. The complete five-node radial majorant
+is integrable after one gauge fixing: average uniformly over its
+spanning trees, each edge having inclusion probability $2/5$.
+H\"older's inequality bounds its integral by the geometric mean
+of the tree integrals with edge exponential $e^{-5ar/2}$;
+each leaf is integrable in hyperbolic three-space since $5a/2>2$.
+In each short tree the distances to its anchor are bounded.
+Replacing its nodes by the anchor in the radial majorant costs
+only a fixed constant by the triangle inequality. The remaining
+collapsed radial integral is bounded by the original one times
+a constant: thicken every removed relative coordinate through
+a fixed small ball and apply the same distance comparison in
+reverse. Collapse is used only for the majorant; the selected
+short tubes were integrated in the actual relative group
+coordinates. This gives $O(k^{-3s})$ uniformly in all shared
+rays.
+
+To obtain the extra ray volume, split their domain before the
+rotation-dependent tube tests. At an active tetrahedron let
+$\Delta$ be the squared spinor overlap of its two high outward
+rays, zero at antipodality. Average the four factors at one
+incidence over their common right rotation first; its Haar
+projector can use only the high-pair total spin at most the
+sum $J_*$ of the bounded spectator spins. Taking the first
+ray at highest weight, the magnetic number of the pair is
+$(n_1-n_2)/2+Q$, with $Q$ binomial $(n_2,\Delta)$. Its
+projected squared norm is bounded by $\Pr(Q\le C)$, where
+$C$ depends only on the offsets and $J_*$. The bound
+$\Pr(Q\le C)\le e^C(1-(1-e^{-1})\Delta)^{n_2}$ follows by
+Markov's inequality. Thus when any pair has
+$\Delta>A\log(2+k)/k$, projecting at that tetrahedron gives
+arbitrary inverse power by choosing $A$ large; all wedge
+functionals retain their radial operator bounds. On the remaining
+domain, use the original conditional $k^{-3s}$ estimate. At
+fixed first ray, $\Delta$ is uniform under the second ray's
+projective probability measure. The $E$ independent pairs give
+a volume $O((\log(2+k)/k)^E)$. Multiplication by the face and
+coherent-resolution weight $O(k^{4s})$ gives the assertion.
+\end{proof}
