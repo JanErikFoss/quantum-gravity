@@ -1,5 +1,5 @@
 name = "SpinSummability"
-defaultTargets = ["RealTransfer", "CutFullWidth", "CutSignedTable", "BoostGeometry", "GrowingCutGraph", "GrowingCutLong", "GrowingCutWedge", "GrowingCutBeta", "GrowingCutRadial", "GrowingCutDaughter", "GrowingCutOffMiddle", "GrowingCutThickening", "GrowingCutSpinor", "GrowingCutMobius", "GrowingCutCoherent", "GrowingCutProjectiveMeasure", "GrowingCutProjectiveJoint", "GrowingCutProjectiveRotation", "GrowingCutOrbitMeasure", "GrowingCutSU2Orbit", "GrowingCutSpinorOrbit", "GrowingCutCartan", "GrowingCutCovariance", "GrowingCutWedgeTransfer", "GrowingCutWedgeBounded", "GrowingCutPhysicalDaughter", "GrowingCutUpperHalf", "GrowingCutUpperIntegral", "GrowingCutUpperJacobian", "GrowingCutUpperTransport", "GrowingCutLorentzGenerators", "GrowingCutUpperLeftInvariant", "GrowingCutHaar", "GrowingCutDaughterSplit", "GrowingCutLongSelection", "GrowingCutShortMoments", "GrowingCutShortCoefficients", "GrowingCutShortLadder", "GrowingCutShortBoost", "GrowingCutShortBoostPolynomial", "GrowingCutShortBoostNorm"]
+defaultTargets = ["RealTransfer", "CutFullWidth", "CutSignedTable", "BoostGeometry", "GrowingCutGraph", "GrowingCutLong", "GrowingCutWedge", "GrowingCutBeta", "GrowingCutRadial", "GrowingCutDaughter", "GrowingCutOffMiddle", "GrowingCutThickening", "GrowingCutSpinor", "GrowingCutMobius", "GrowingCutCoherent", "GrowingCutProjectiveMeasure", "GrowingCutProjectiveJoint", "GrowingCutProjectiveRotation", "GrowingCutOrbitMeasure", "GrowingCutSU2Orbit", "GrowingCutSpinorOrbit", "GrowingCutCartan", "GrowingCutCovariance", "GrowingCutWedgeTransfer", "GrowingCutWedgeBounded", "GrowingCutPhysicalDaughter", "GrowingCutUpperHalf", "GrowingCutUpperIntegral", "GrowingCutUpperJacobian", "GrowingCutUpperTransport", "GrowingCutLorentzGenerators", "GrowingCutUpperLeftInvariant", "GrowingCutHaar", "GrowingCutDaughterSplit", "GrowingCutLongSelection", "GrowingCutShortMoments", "GrowingCutShortCoefficients", "GrowingCutShortLadder", "GrowingCutShortBoost", "GrowingCutShortBoostPolynomial", "GrowingCutShortBoostNorm", "GrowingCutShortTransverse"]
 
 [[require]]
 name = "mathlib"
@@ -194,3 +194,6 @@ name = "GrowingCutShortBoostPolynomial"
 
 [[lean_lib]]
 name = "GrowingCutShortBoostNorm"
+
+[[lean_lib]]
+name = "GrowingCutShortTransverse"

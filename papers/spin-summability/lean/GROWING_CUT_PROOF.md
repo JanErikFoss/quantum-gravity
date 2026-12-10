@@ -282,3 +282,15 @@ pointwise derivative, on the actual homogeneous coherent state. This
 is stronger than the required spin power for this longitudinal component.
 It gives neither the transverse or mixed-generator norm bounds nor the
 common-domain symmetry and transport steps for a general short edge.
+
+GrowingCutShortTransverse.lean differentiates the same homogeneous
+coherent function along a general spinor path through a unit spinor.
+An explicit determinant-one matrix path realizes arbitrary complex
+off-diagonal tangents, including the transverse rotation and boost
+directions. At the highest-weight pole the normalized squared norm of
+the first transverse derivative is bounded by
+9 n ((1+|γ|)(|u|+|v|)+|v|)^2 for n ≥ 1, using the exact beta integral.
+The first transverse derivative therefore has the required √n scaling.
+This does not yet iterate transverse or mixed generators, transport
+the estimate, or establish short-edge decay for general relative
+matrices.
