@@ -295,16 +295,21 @@ on transported bivectors or on individual rotated poles may now be
 used. Placing such a condition inside the displayed compact average
 would in general replace $P_{\rm inv}$ by a different operator.
 
-For the radial step, assume the uniform magnetic bound
-$K(r)\le C_a e^{-ar}$ for some $4/5<a<1$. Fix one time normal in a
-single simplex. In the uniform distribution on spanning trees of its
-complete five-node graph, each of the ten edges has inclusion
-probability $4/10$. Thus $\prod_e e^{-a r_e}$ is the weighted
-geometric mean of the kernels
-$\exp[-(5a/2)\sum_{e\in T}r_e]$ over these trees. H\"older's
-inequality bounds its integral over four copies of hyperbolic
-three-space by the geometric mean of their integrals. Removing leaves
-successively gives for each tree the same value
+For the radial step use $K(r)\le C_a e^{-ar}$ with $4/5<a<1$.
+Fix one time normal in a daughter, and write $r_{ij}$ for the
+hyperbolic distance between time normals $i$ and $j$. The star
+centered at $i$ has kernel
+\[
+ S_i=\exp\!\left[-\frac{5a}{2}\sum_{j\ne i}r_{ij}\right].
+\]
+Each link occurs in the two stars centered at its endpoints, so
+$\prod_{i<j} e^{-a r_{ij}}=(\prod_i S_i)^{1/5}\le
+\frac15\sum_i S_i$ by the arithmetic--geometric mean inequality.
+For a star centered at the fixed normal, its four leaf integrals
+separate. For any other star, integrate its three free leaves first.
+Each integral has the same value at every center by invariance of
+hyperbolic volume. The remaining integral joins the center to the
+fixed normal and has that value again. Thus each star integral is
 \[
  \left(4\pi\int_0^\infty \sinh^2 r\, e^{-(5a/2)r}\,dr\right)^4 <\infty .
 \]
