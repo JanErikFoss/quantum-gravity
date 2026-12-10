@@ -1,4 +1,6 @@
-# Lean proof for the four-point sector
+# Lean companion for Lorentzian EPRL spin summability
+
+## Four-point sector
 
 This companion formalizes the [common-grid calculation in the paper](../spin_summability.pdf#page=10). The four-point quotient has one collapsed edge. The exponent budget combines powers for its surrounding daughter integrals, ray volumes, and integer label counts.
 
@@ -32,8 +34,21 @@ The two-stage reduction `FourPoint.bound_from_nested_grids` in `Chambers.lean` s
 
 `CutCharts.lean` proves that every closed 4+1 old-label rate vector satisfying the ultrametric triangle rule is one of the star, square or diamond audit profiles up to a vertex permutation. Ranking the six rates preserves both their order and their ties, so `covering_charts41` lifts the native finite order-type check to arbitrary real rates. This does not discretize the rates within a chart.
 
+`CutMoves.lean` checks that moving one occupied rate level toward a neighboring grid level preserves both cut domains. The proof extends this move to a monotone map fixing the knots outside the gap. `CutOrderedCost.lean` checks that rank increments charged at ordered levels give an affine cost through tied endpoints, and that the worst cost over a finite list of rank functions is convex. Applying the latter to the numerical ledgers requires identifying their forest and signed-elimination steps with these prefix-rank costs.
+
 ## Angular and radial estimate with unbounded boosts
 
 `BoostGeometry.lean` formalizes the opposite-edge estimate used in the [four-point direct all-long bound](../sector-notes/SPINFOAM_SATURATED_QUOTIENT_ENDPOINT.md#keep-the-endpoint-savings-while-bounding-a-straight-angle-at-a-pair-node). It starts with the hyperbolic cosine law and proves that the opposite-edge factor is bounded by $2^a e^{-a(p+q)}z^{-a}$, where $p,q$ are the two root rapidities and $z$ is the square of the half-angle sine. For $0\le a<1$, a restriction of normalized angular area at most $h$ contributes at most a constant times $h^{1-a}$, even at the axis. The final joint integral includes both $\sinh^2$ radial Jacobians and integrates both rapidities to infinity. The rates $b,c$ on the root links must satisfy $b+a>2$ and $c+a>2$.
 
 `joint_boost_on_polar_region` uses the normalized polar-area product measure in the half-angle-sine-squared and azimuth coordinates. It proves the requisite bound in that chart. The application to the full spin-foam integral still uses the polar change of variables, the wedge majorants, the spectator estimates, and the separation of the other angular constraints for the relevant marking.
+
+## Reproducing the checks
+
+From this directory, use the pinned toolchain and run the following commands.
+
+```console
+lake exe cache get Mathlib.Tactic Mathlib.Analysis.SpecificLimits.Normed Mathlib.Topology.Algebra.InfiniteSum.Real Mathlib.Topology.MetricSpace.Thickening Mathlib.Topology.MetricSpace.Pseudo.Pi Mathlib.Topology.Instances.Real.Lemmas Mathlib.Analysis.SpecialFunctions.Arcosh Mathlib.Analysis.SpecialFunctions.Integrals.Basic Mathlib.Analysis.SpecialFunctions.ImproperIntegrals Mathlib.MeasureTheory.Integral.Prod Mathlib.LinearAlgebra.Matrix.Adjugate Mathlib.Data.ZMod.Basic
+lake build
+```
+
+A clean checkout of `7233dca` built `CutCharts` and `CutLattice`, including both exact numerical audits. On that checkout, `#print axioms` reported `Lean.ofReduceBool` and `Lean.trustCompiler` for the finite audits and for `covering_charts41`, in addition to the standard Lean axioms `propext`, `Classical.choice`, and `Quot.sound`. It reported only those standard axioms for `card_signed_window` and `card_tree_window`.

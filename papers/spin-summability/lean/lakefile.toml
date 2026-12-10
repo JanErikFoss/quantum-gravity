@@ -1,5 +1,5 @@
 name = "SpinSummability"
-defaultTargets = ["RealTransfer", "LocalToGlobal", "CutRates", "BoostGeometry", "CutLattice", "CutCharts"]
+defaultTargets = ["RealTransfer", "LocalToGlobal", "CutRates", "BoostGeometry", "CutLattice", "CutMoves", "CutOrderedCost"]
 
 [[require]]
 name = "mathlib"
@@ -32,3 +32,9 @@ name = "CutLattice"
 
 [[lean_lib]]
 name = "CutCharts"
+
+[[lean_lib]]
+name = "CutMoves"
+
+[[lean_lib]]
+name = "CutOrderedCost"
