@@ -141,3 +141,14 @@ horizontal/height scaling. The Weyl rotation is Euclidean inversion
 followed by a reflection of the horizontal real coordinate. This
 provides explicit maps for the Haar-density check; the product-measure
 identification has not been assumed or proved here.
+
+GrowingCutUpperIntegral.lean defines the upper-half-space candidate
+measure as horizontal Lebesgue area times dt/t^3, with a finite
+compact-fiber measure, transported to the actual Lorentz group by
+upperDecomp. It proves sigma-finiteness and integrability of the
+one-link exp(-c r) whenever c > 2. It bounds the rapidity factor by
+a product of real power tails in the two horizontal coordinates and
+in the positive height. The daughter bound therefore applies to this
+candidate for a > 4/5 once left invariance is established. The
+one-link tail computation no longer needs a separate assumption,
+but calling the candidate Haar still requires the invariance proof.
