@@ -40,7 +40,9 @@ The two-stage reduction `FourPoint.bound_from_nested_grids` in `Chambers.lean` s
 
 `CutCast.lean` verifies that the whole 3+2 shell budget commutes with casting rational rates to real rates. `CutSignedRank.lean` proves that, for a rank function satisfying the stated insertion laws, greedy selection attains the prefix rank and has the cost charged by its prefix-rank ledger. The verifier must still supply those laws and nonsingularity for the concrete signed 4+1 layout.
 
-`CutLayout41.lean` verifies how the old edges and the four slack faces transform together under relabelling. It fixes an order on each closed chart and keeps the weaker angular bound when a new tie permits another order. `CutLedger41.lean` then assembles the fast and slow lattice costs, the central daughter, and the four outer daughters into a single exponent inequality on an ordering chamber. `CutCast41.lean` verifies rational-to-real agreement for that ledger with the executable signed-rank data. The finite check of the concrete signed bases and the full nested-grid bound are separate steps.
+`CutLayout41.lean` verifies how the old edges and the four slack faces transform together under relabelling. It fixes an order on each closed chart and keeps the weaker angular bound when a new tie permits another order. `CutLedger41.lean` then assembles the fast and slow lattice costs, the central daughter, and the four outer daughters into a single exponent inequality on an ordering chamber. `CutCast41.lean` verifies rational-to-real agreement for that ledger with the executable signed-rank data.
+
+`CutGridCoverage41.lean` checks the bound −27/200 on every compatible point of the nested rational grid for this ledger, without a symmetry reduction. `CutReal41.lean` uses the outer slow grid and the inner fast/slack grid to prove that the bound holds on each whole real chart. Its theorem `broadAtlas41_real_bound` includes coverage under relabelling of the old vertices and their induced face slots. The concrete signed basis injection into six retained windows is verified separately from this exponent inequality.
 
 ## Angular and radial estimate with unbounded boosts
 
