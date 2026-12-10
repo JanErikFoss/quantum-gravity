@@ -142,6 +142,22 @@ theorem compatible41_map (f : R → R) (hf : Monotone f)
     · simpa only [faceMinimum41, Function.comp_apply, hf.map_min] using hf hb
     · simpa only [faceMaximum41, Function.comp_apply, hf.map_max] using hf hc
 
+omit [IsStrictOrderedRing R] in
+theorem compatible41_map_frozen (f : R → R) (hf : Monotone f) (hz : f 0 = 0)
+    {U p : Fin 6 → R} {L : Fin 4 → R} (hfix : f ∘ U = U) (hc : compatible41 U p L) :
+    compatible41 U (f ∘ p) (f ∘ L) := by
+  rcases hc with ⟨hU,hp,hL⟩
+  have hfix' (i : Fin 6) : f (U i) = U i := congrFun hfix i
+  refine ⟨hU,?_,?_⟩
+  · intro i
+    rcases hp i with ⟨ha,hb,hc,hd⟩
+    exact ⟨ha,hb,hz ▸ hf hc,hfix' i ▸ hf hd⟩
+  · intro i
+    rcases hL i with ⟨ha,hb,hc⟩
+    refine ⟨hz ▸ hf ha,?_,?_⟩
+    · simpa only [faceMinimum41, Function.comp_apply, hf.map_min,hfix'] using hf hb
+    · simpa only [faceMaximum41, Function.comp_apply, hf.map_max] using hf hc
+
 abbrev Coordinates32 := Fin 4 ⊕ Fin 9
 abbrev Coordinates41 := Fin 6 ⊕ (Fin 6 ⊕ Fin 4)
 
