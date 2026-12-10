@@ -1,3 +1,4 @@
+import GrowingCutCovariance
 import GrowingCutCartan
 import GrowingCutSpinorOrbit
 import GrowingCutSU2Orbit
@@ -90,3 +91,8 @@ axioms of the principal declarations, including the compiled checks. -/
 #print axioms SpinSummability.GrowingCut.lorentzRapidity_measurable
 #print axioms SpinSummability.GrowingCut.relativeRapidity_measurable
 #print axioms SpinSummability.GrowingCut.lorentz_gaugeFixed_radial_integrable
+
+#print axioms SpinSummability.GrowingCut.coherentLorentzWedge_frames
+#print axioms SpinSummability.GrowingCut.coherentLorentzWedge_reduce_to_boost
+#print axioms SpinSummability.GrowingCut.coherentHomogeneous_eq_magnetic_sum
+#print axioms SpinSummability.GrowingCut.coherentLorentzWedge_chart
