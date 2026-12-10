@@ -1,5 +1,5 @@
 name = "SpinSummability"
-defaultTargets = ["RealTransfer", "CutFullWidth", "CutSignedTable", "BoostGeometry", "GrowingCutGraph", "GrowingCutLong", "GrowingCutWedge", "GrowingCutBeta", "GrowingCutRadial", "GrowingCutDaughter", "GrowingCutOffMiddle", "GrowingCutThickening", "GrowingCutSpinor", "GrowingCutMobius", "GrowingCutCoherent", "GrowingCutProjectiveMeasure", "GrowingCutProjectiveJoint", "GrowingCutProjectiveRotation", "GrowingCutOrbitMeasure", "GrowingCutSU2Orbit", "GrowingCutSpinorOrbit"]
+defaultTargets = ["RealTransfer", "CutFullWidth", "CutSignedTable", "BoostGeometry", "GrowingCutGraph", "GrowingCutLong", "GrowingCutWedge", "GrowingCutBeta", "GrowingCutRadial", "GrowingCutDaughter", "GrowingCutOffMiddle", "GrowingCutThickening", "GrowingCutSpinor", "GrowingCutMobius", "GrowingCutCoherent", "GrowingCutProjectiveMeasure", "GrowingCutProjectiveJoint", "GrowingCutProjectiveRotation", "GrowingCutOrbitMeasure", "GrowingCutSU2Orbit", "GrowingCutSpinorOrbit", "GrowingCutCartan"]
 
 [[require]]
 name = "mathlib"
@@ -134,3 +134,6 @@ name = "GrowingCutSU2Orbit"
 
 [[lean_lib]]
 name = "GrowingCutSpinorOrbit"
+
+[[lean_lib]]
+name = "GrowingCutCartan"

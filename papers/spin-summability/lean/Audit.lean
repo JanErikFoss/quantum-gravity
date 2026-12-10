@@ -1,3 +1,4 @@
+import GrowingCutCartan
 import GrowingCutSpinorOrbit
 import GrowingCutSU2Orbit
 import GrowingCutProjectiveRotation
@@ -84,3 +85,8 @@ axioms of the principal declarations, including the compiled checks. -/
 #print axioms SpinSummability.GrowingCut.spinorRay_rotate
 #print axioms SpinSummability.GrowingCut.spinRotate_haar_long_endpoint
 #print axioms SpinSummability.GrowingCut.coherentAxisWedge_framed_haar_bound
+
+#print axioms SpinSummability.GrowingCut.lorentz_cartan_group
+#print axioms SpinSummability.GrowingCut.lorentzRapidity_measurable
+#print axioms SpinSummability.GrowingCut.relativeRapidity_measurable
+#print axioms SpinSummability.GrowingCut.lorentz_gaugeFixed_radial_integrable
