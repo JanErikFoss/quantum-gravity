@@ -131,3 +131,13 @@ uniform bound C_a^10 M^4 for the modulus of the daughter integral.
 This is a spin-independent bound, not yet the sector power bound:
 it neither establishes the physical Haar radial density nor retains
 the spin gains of the necessary long and short markings.
+
+GrowingCutUpperHalf.lean gives a measurable bijection from the actual
+Lorentz matrix to a point (z,t) of complex upper half-space, t>0, and
+an SU(2) fiber. The Hermitian Gram matrix determines z and t. In these
+coordinates the rapidity is arcosh((t^2+|z|^2+1)/(2t)).
+Left multiplication by an upper frame is a translation and joint
+horizontal/height scaling. The Weyl rotation is Euclidean inversion
+followed by a reflection of the horizontal real coordinate. This
+provides explicit maps for the Haar-density check; the product-measure
+identification has not been assumed or proved here.

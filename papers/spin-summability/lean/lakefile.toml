@@ -1,5 +1,5 @@
 name = "SpinSummability"
-defaultTargets = ["RealTransfer", "CutFullWidth", "CutSignedTable", "BoostGeometry", "GrowingCutGraph", "GrowingCutLong", "GrowingCutWedge", "GrowingCutBeta", "GrowingCutRadial", "GrowingCutDaughter", "GrowingCutOffMiddle", "GrowingCutThickening", "GrowingCutSpinor", "GrowingCutMobius", "GrowingCutCoherent", "GrowingCutProjectiveMeasure", "GrowingCutProjectiveJoint", "GrowingCutProjectiveRotation", "GrowingCutOrbitMeasure", "GrowingCutSU2Orbit", "GrowingCutSpinorOrbit", "GrowingCutCartan", "GrowingCutCovariance", "GrowingCutWedgeTransfer", "GrowingCutWedgeBounded", "GrowingCutPhysicalDaughter"]
+defaultTargets = ["RealTransfer", "CutFullWidth", "CutSignedTable", "BoostGeometry", "GrowingCutGraph", "GrowingCutLong", "GrowingCutWedge", "GrowingCutBeta", "GrowingCutRadial", "GrowingCutDaughter", "GrowingCutOffMiddle", "GrowingCutThickening", "GrowingCutSpinor", "GrowingCutMobius", "GrowingCutCoherent", "GrowingCutProjectiveMeasure", "GrowingCutProjectiveJoint", "GrowingCutProjectiveRotation", "GrowingCutOrbitMeasure", "GrowingCutSU2Orbit", "GrowingCutSpinorOrbit", "GrowingCutCartan", "GrowingCutCovariance", "GrowingCutWedgeTransfer", "GrowingCutWedgeBounded", "GrowingCutPhysicalDaughter", "GrowingCutUpperHalf"]
 
 [[require]]
 name = "mathlib"
@@ -149,3 +149,6 @@ name = "GrowingCutWedgeBounded"
 
 [[lean_lib]]
 name = "GrowingCutPhysicalDaughter"
+
+[[lean_lib]]
+name = "GrowingCutUpperHalf"

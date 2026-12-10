@@ -1,3 +1,4 @@
+import GrowingCutUpperHalf
 import GrowingCutPhysicalDaughter
 import GrowingCutWedgeBounded
 import GrowingCutCovariance
@@ -110,3 +111,8 @@ axioms of the principal declarations, including the compiled checks. -/
 #print axioms SpinSummability.GrowingCut.coherentDaughter_uniform
 #print axioms SpinSummability.GrowingCut.physicalDaughterRadial_integral_le
 #print axioms SpinSummability.GrowingCut.coherentDaughter_amplitude_le_explicit
+
+#print axioms SpinSummability.GrowingCut.upperDecomp
+#print axioms SpinSummability.GrowingCut.lorentzRapidity_upper
+#print axioms SpinSummability.GrowingCut.upperPoint_frame_left
+#print axioms SpinSummability.GrowingCut.upperPoint_weyl_left
