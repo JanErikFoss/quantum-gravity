@@ -14,6 +14,8 @@ The research agent concluded that the entire ten-spin sum converges absolutely f
 
 [Read the agent's full fixed-patch argument and linked derivations](papers/spin-summability/sector-notes/)
 
+[Lean 4 verification of the four-point shell exponent](papers/spin-summability/lean/)
+
 To build the PDF with Tectonic, run:
 
 ```sh
