@@ -307,3 +307,15 @@ basis. The next steps for this route are to track centered coefficients
 and weighted pole norms uniformly across the resulting finite jet
 expansions, then establish the transport and symmetry needed for
 off-diagonal overlaps.
+
+GrowingCutShortJetNorm.lean rescales a spinor jet by (√(n+2))^(a+c),
+where a+c counts the first-coordinate factors, and proves uniform
+normalized chart norms at fixed jet order. The theorem uses the
+physical beta weight and tracks the exponent window under every
+nonzero magnetic move and every radial child. It proves the
+longitudinal phase rate is purely imaginary. After phase removal the
+two large diagonal terms cancel in the original jet, and the new
+first-coordinate-pair child acquires the exact factor 1/(n+2) in the
+rescaled basis. This verifies the cancellation and all basis norms;
+the full centered row bounds and iteration into a mixed physical
+moment estimate are not yet wired together.
