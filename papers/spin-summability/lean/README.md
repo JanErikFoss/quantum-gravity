@@ -38,6 +38,8 @@ The two-stage reduction `FourPoint.bound_from_nested_grids` in `Chambers.lean` s
 
 `CutInterpolation.lean` proves the lower-secant inequalities for the seven triangle-and-spoke marks, the hybrid square rules for 3+2, and the central and outer daughter powers for 4+1. The square theorem treats the weaker trace at the half-rate cutoff. The 4+1 outer theorem also handles the weaker choice of light endpoint when the slow rates tie. These are inequalities between the decay powers in the ledger. They do not prove the analytic integral estimates that supply those powers.
 
+`CutCast.lean` verifies that the whole 3+2 shell budget commutes with casting rational rates to real rates. `CutSignedRank.lean` proves that, for a rank function satisfying the stated insertion laws, greedy selection attains the prefix rank and has the cost charged by its prefix-rank ledger. The verifier must still supply those laws and nonsingularity for the concrete signed 4+1 layout.
+
 ## Angular and radial estimate with unbounded boosts
 
 `BoostGeometry.lean` formalizes the opposite-edge estimate used in the [four-point direct all-long bound](../sector-notes/SPINFOAM_SATURATED_QUOTIENT_ENDPOINT.md#keep-the-endpoint-savings-while-bounding-a-straight-angle-at-a-pair-node). It starts with the hyperbolic cosine law and proves that the opposite-edge factor is bounded by $2^a e^{-a(p+q)}z^{-a}$, where $p,q$ are the two root rapidities and $z$ is the square of the half-angle sine. For $0\le a<1$, a restriction of normalized angular area at most $h$ contributes at most a constant times $h^{1-a}$, even at the axis. The final joint integral includes both $\sinh^2$ radial Jacobians and integrates both rapidities to infinity. The rates $b,c$ on the root links must satisfy $b+a>2$ and $c+a>2$.

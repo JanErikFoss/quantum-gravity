@@ -84,6 +84,23 @@ theorem compatible32_map (f : R → R) (hf : Monotone f)
       fin_cases j <;> rfl
     exact ⟨hz ▸ hf (hp i).1,hU _ ▸ hf (hp i).2⟩
 
+omit [IsStrictOrderedRing R] in
+/-- Once the three slow rates are fixed, a fast-only move needs to fix
+zero but need not fix either external floor. -/
+theorem compatible32_map_frozen (f : R → R) (hf : Monotone f) (hz : f 0 = 0)
+    {u v h L : R} {p : Fin 9 → R} (hu : f u = u) (hv : f v = v) (hh : f h = h)
+    (hc : compatible32 u v h L p) : compatible32 u v h (f L) (f ∘ p) := by
+  rcases hc with ⟨hu₀,hu₁,hv₀,hvh,hh₁,hL,hLv,hLr₁,hLr₂,hp⟩
+  refine ⟨hu₀,hu₁,hv₀,hvh,hh₁,hz ▸ hf hL,hv ▸ hf hLv,?_,?_,?_⟩
+  · rw [rowMax32_map f hf]
+    exact hf hLr₁
+  · rw [rowMax32_map f hf]
+    exact hf hLr₂
+  · intro i
+    have hU (j : Fin 4) : f ((![u,v,h,h] : Fin 4 → R) j) = (![u,v,h,h] : Fin 4 → R) j := by
+      fin_cases j <;> first | exact hu | exact hv | exact hh
+    exact ⟨hz ▸ hf (hp i).1,hU _ ▸ hf (hp i).2⟩
+
 omit [Field R] [IsStrictOrderedRing R] in
 /-- The limiting old-label triangle rule and the closed chart identities
 also survive rounding, even when new ties are introduced. -/
