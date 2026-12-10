@@ -13,3 +13,13 @@ This companion formalizes the [common-grid calculation in the paper](../spin_sum
 This is a theorem about the shell exponent. The physical convergence inference assumes the uniform fast and mixed daughter integrals, the shared-ray volume estimates, and the spin-label counts from the [four-point derivation](../sector-notes/SPINFOAM_SATURATED_QUOTIENT_ENDPOINT.md). It also assumes those estimates retain their stated powers through dyadic rounding and all short/long markings. These inputs let the negative exponent absorb logarithmic factors and small power losses. The Lean theorem imposes no new hypotheses on the rate coordinates.
 
 The pinned environment uses Lean 4.26.0 and mathlib at commit `2df2f0150c275ad53cb3c90f7c98ec15a56a1a67`. From this directory, run `lake exe cache get Mathlib.Tactic` to download matching mathlib artifacts, then `lake build` to check the project. The finite enumeration uses Lean's native decision procedure, which trusts compiled evaluation for that step. A cold build spends most of its time on the exact rational enumeration.
+
+## Local-to-global convergence
+
+`LocalToGlobal.lean` formalizes the absolute-convergence implication in Sections 2 and 3. It proves compactness of the normalized pseudometric space and repairs a finite label direction with triangle defect `δ` by adding `δ` to the off-diagonal entries and renormalizing. The resulting direction is within `δ` in the supremum metric. Compactness gives a finite union of open sets that covers every sufficiently late shell, even if its directions only approach the pseudometric space.
+
+`summable_dyadic_spin_shells` assumes finite shell types, bounded triangle slack before normalization, and eventually summable mass bounds in the selected open regions. Its conclusion is summability over the disjoint union of shells. `quantitative_local_shell_tail` assumes polynomial times geometric local bounds and gives a tail of the same form in the dyadic shell index. To build this module separately, use `lake exe cache get Mathlib.Analysis.SpecificLimits.Normed Mathlib.Topology.Algebra.InfiniteSum.Real Mathlib.Topology.MetricSpace.Thickening Mathlib.Topology.MetricSpace.Pseudo.Pi Mathlib.Topology.Instances.Real.Lemmas Mathlib.Tactic`, then `lake build LocalToGlobal`.
+
+## Full-width cut inputs
+
+`CutRates.lean` verifies the strict overlaps between broad and narrow rate estimates at both cuts. It also proves that the slow triangle slack is at most the sum of the three errors between the slow labels and the absolute fast differences. This is the row-by-row restriction used in the 3+2 broad-region count.

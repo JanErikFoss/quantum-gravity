@@ -1,5 +1,5 @@
 name = "SpinSummability"
-defaultTargets = ["RealTransfer"]
+defaultTargets = ["RealTransfer", "LocalToGlobal", "CutRates"]
 
 [[require]]
 name = "mathlib"
@@ -14,3 +14,9 @@ name = "Chambers"
 
 [[lean_lib]]
 name = "RealTransfer"
+
+[[lean_lib]]
+name = "LocalToGlobal"
+
+[[lean_lib]]
+name = "CutRates"
