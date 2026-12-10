@@ -1,3 +1,65 @@
+\subsection{Two bounded matches at one group}
+\label{sec:bounded-matches}
+Suppose one group variable is restricted to a compact relative
+chart. Two outward spatial bivectors at that group have unit directions
+with mutual angle $\theta$. Fix the two target bivectors. Imposing
+match widths $\epsilon_1,\epsilon_2$ on their transported bivectors
+costs at most
+\[
+ C\epsilon_1^4
+ \min\!\left(1,\frac{\epsilon_2^2}{\sin^2\theta}\right)
+\]
+in Haar volume, with the minimum interpreted as one at collinearity.
+This estimate also holds conditionally when the targets come from
+previously fixed groups.
+
+Indeed, disintegrate Haar measure by the \emph{exact} image of the
+first bivector. Its allowed orbit volume is $O(\epsilon_1^4)$ by the
+short-edge submersion. On finitely many bounded local sections the
+remaining variable is a rotation $\phi$ and a boost $\lambda$ about
+the first axis, with measure proportional to $d\phi\,d\lambda$.
+Take that axis as $z$. In the self-dual three-vector representation
+write $F$ for the second unit spatial bivector. Rotation about $z$
+multiplies $F_x+iF_y$ by $e^{i\phi}$, and a boost along $z$ multiplies
+it by $e^{\pm\lambda}$ (the sign depends on the duality convention).
+Its initial modulus is $|\sin\theta|$. Pulling the target back by
+the bounded section gives a disk of radius $O(\epsilon_2)$ in this
+complex coordinate. The map
+$(\lambda,\phi)\mapsto\sin\theta\, e^{\pm\lambda+i\phi}$ has area
+Jacobian comparable to $\sin^2\theta$ on the chart. Integrating the
+disk bound over the first image proves the estimate even if the two
+targets become nearly parallel.
+
+For example, consider a daughter whose fast edges form a triangle and
+whose three other active edges are spokes to a fourth node. Suppose
+the four groups lie in a bounded relative chart, the spoke spin rates
+are $(v,h,h)$, and $r_i$ is the rate of $1+\Delta_+$ at fast node $i$.
+All powers below allow arbitrarily small losses at dyadic boundaries.
+For a spoke of rate $U$, the angle to either fast direction has sine
+$\gtrsim K^{(r_i-U)/2}$ when $r_i$ is separated from zero. To see
+this with the notation of Lemma~\ref{l:volume}, the retained region
+has $d\asymp\Delta_+$ at positive rate. Hence
+$1-u\cdot v=d(b+c+r)/(2bc)\asymp \Delta_+/c$.
+Since $a\ge b$ and $r=a+O(\sqrt{\Delta_+\ell}+\ell)$, the other
+factor $1+u\cdot v$ stays bounded below for a polynomially resolved
+slack: $r\ge b-O(\sqrt{\Delta_+\ell}+\ell)$ and $\Delta_+\le c\le b$.
+Crossing the vector-closure relation with the spoke direction transfers
+the same lower bound to the larger fast ray, with error
+$O(\sqrt{\ell/K})$ smaller than the resolved sine. At the floor use
+the unit bound for the secondary constraint.
+
+Root the fast triangle at the heavy spoke with smaller $r_i$ among
+the two heavy spokes. The short match along that spoke gives $2h$
+inverse powers. Condition on its fourth-node endpoint while integrating
+the two remaining fast nodes. Each has a fast match to the root of
+width $K^{-1/2+\delta}$ and a spoke match to the fourth node of width
+$K^{-U/2+\delta}$. The preceding disk bound gives inverse power
+$2+r_i$ at each leaf, up to $O(\delta)$ losses. The two integrations
+are over distinct groups with fixed targets. Thus this fully bounded
+case gives $4+2h+r_1+\max(r_2,r_3)$, the compact term in
+\path{corner_three_slow_spoke_powers}. The mixed short/long and
+unbounded cases of that function require separate estimates.
+
 \subsection{A heavy pole on the mate of a short light edge}
 \label{sec:heavy-first-audit}
 This local estimate concerns a potentially singular case of the
@@ -53,6 +115,94 @@ replace the radial weights incident to a bounded mate by those at its
 representative at a bounded multiplicative cost, as in the full-width
 cut estimate. This establishes this particular allocation conditional
 on the stated short-wedge match, long half-wedge and closure windows.
+
+\subsection{Angular transfer across a short link}
+\label{sec:transfer}
+Let $X,Y$ be unit future time normals at bounded hyperbolic distance
+$d(X,Y)\le R$. Let a common neighbor $Z$ satisfy
+$d(X,Z),d(Y,Z)\ge r_0>0$, without an upper bound. Suppose the unit
+spatial bivectors at the two ends of $XY$ match to accuracy $\zeta$
+in the $X$ frame, allowing the orientation sign. Let $\theta_X$ and
+$\theta_Y$ be their projective angles to the axial spatial bivectors
+of $XZ$ and $YZ$ in their respective frames. Then
+\[
+ \sin\theta_Y\le C_{R,r_0}(\sin\theta_X+\zeta),
+\]
+and the reverse inequality with $X,Y$ interchanged holds with the
+same type of constant. Endpoint tolerances for either long pole add
+to the right-hand side.
+
+Choose $X=(1,0,0,0)$ and $Z=(\cosh r,0,0,\sinh r)$.
+The $XZ$ axial spatial bivector is, up to sign, the unit $12$-plane.
+The spatial bivector at $Y$, expressed in the $X$ frame, differs
+from this plane by $O(\sin\theta_X+\zeta)$. Its contraction with
+$Y$ vanishes. Since the coordinates of $Y$ are bounded, this gives
+$|Y_\perp|=O_R(\sin\theta_X+\zeta)$ for its first two spatial
+components. Consider now $Y\wedge Z/\sinh d(Y,Z)$, the timelike
+dual plane of the $YZ$ axis. Every component except $03$ is
+$O(|Y_\perp|\cosh r/\sinh d(Y,Z))=O_{R,r_0}(|Y_\perp|)$ by the
+triangle inequality. Unit bivector norm then forces its $03$
+component to be within $O(|Y_\perp|^2)$ of one of the two unit
+signs when the error is small. Taking the dual and changing to the
+bounded $Y$ frame proves the result. For large errors the bound
+follows by increasing the constant.
+
+For example, suppose $XY$ is fast and the common neighbor is joined
+to both ends by fast long edges. At $X$ let the third spin at the
+wall have comparable size and slack rate $s>0$. At $Y$ let the
+third spin have rate $\eta$ and slack rate $p$. The lower wall sine
+at $X$ is of order $K^{(s-1)/2}$ up to small losses, by the angle
+estimate in Appendix~\ref{sec:bounded-matches}: with all three
+spins comparable, crossing vector closure with any one ray relates
+the sines of its two pair angles up to $O(\sqrt{\ell/K})$. At $Y$ the
+fast-to-fast sine is at most
+$O(K^{-1/2}\sqrt{\ell}+K^{(\eta+p)/2-1}\ell)$: cross vector
+closure with one fast ray and use
+$1-u\cdot v=O((1+\Delta_++\ell)/c)$ when the slow spin is positive.
+A zero spin drops out of vector closure directly.
+The short and long fast tolerances cost at most
+$K^{-1/2+\delta}$ for fixed $\delta>0$. Letting the losses tend to
+zero in limiting rate coordinates yields
+$s\le\max(0,\eta+p-1)\le p$. This is a restriction on which
+configurations can occur and consumes no further volume factor.
+
+\subsection{Two root caps after collapsing a single short pair}
+\label{sec:root-caps}
+Suppose a single pair is short in the four-node active graph.
+Gauge at one member, called the root. In the radial majorant the
+short mate is at bounded distance and can be replaced by the root
+at constant cost, after its own integration has been bounded. The
+remaining radial graph has the root and three other nodes (two
+singletons and the old node). Every root edge has multiplicity two;
+the three edges among the other nodes have multiplicity one.
+Let $S_1,S_2$ be spherical caps for the directions from the root
+to the two singletons, with their centers fixed in the root frame.
+Write $\sigma$ for normalized spherical area. For each sufficiently
+small $\epsilon>0$ the integral of this majorant with both cap
+constraints is at most
+\[
+ C_\epsilon [\sigma(S_1)\sigma(S_2)]^{1-\epsilon},
+\]
+uniformly in the positions, radii and separation of the caps.
+
+Indeed use $a=1-\epsilon/4$ in $K_a(r)$ and set $t=2+\epsilon/2$.
+Give the tree consisting of all three root edges weight $1-\epsilon$.
+Distribute the remaining weight over trees consisting of a fixed
+spanning tree among the three other nodes and one uniformly chosen
+root edge. The average exponent used on a root edge is
+$t(1-2\epsilon/3)\le2a$; an edge off the root uses at most
+$t\epsilon\le a$. The product of the original exponentials is
+therefore bounded by the weighted geometric mean of the tree kernels
+with exponent $t$. Apply H\"older, keeping both cap indicators in
+the root-star factor. In that tree the three polar coordinates based
+at the root are independent and each radial integral is proportional
+to $\int_0^\infty \sinh^2 r\,e^{-tr}\,dr<\infty$. Its two angular
+integrals give exactly the product of cap areas. The other tree
+integrals are finite by leaf removal. This proves the joint estimate
+also for coincident axes. A finite union of polar caps at either
+endpoint changes only the constant. If one tries to keep another
+angular restriction on the same coordinates, its cost must be
+derived inside this integral.
 
 \subsection{Order of the compact average and boost domination}
 \label{sec:projection-audit}

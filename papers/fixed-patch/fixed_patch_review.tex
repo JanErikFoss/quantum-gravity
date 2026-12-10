@@ -20,27 +20,29 @@ $4+1$ &15,670&$-27/200$&161\\
 
 \input{fixed_patch_audit}
 
-\section{Status of the convergence claim}
-Theorem~\ref{t:main}, the parity and neighborhood bounds, and the directional lemmas with their stated hypotheses provide a reduction and independent checks of parts of the proposed proof. An unconditional EPRL corollary requires \eqref{eq:local} on every chart, with the domain and integration order needed for the geometric estimates. In particular it requires short-component transport, long-wedge bounds with independent endpoints, control of unbounded common boosts after each disintegration, and complete power accounting at chart boundaries. A test of a piecewise-affine ledger only certifies its inputs on the polyhedra actually covered. A fixed-spin integrability theorem provides no rate uniform in the ten growing labels. The present manuscript does not certify the full family of integral estimates. If they are established, Theorem~\ref{t:main} immediately gives absolute convergence at the specified boundary. It would still supply no boundary-uniform gluing operator or bound over a sequence of refinements.
+\section{What remains to verify at full width}
+Appendix~\ref{sec:transfer} verifies a cross-link rate restriction
+with an escaping common neighbor. Appendix~\ref{sec:root-caps} gives
+a joint cap and radial estimate for a single collapsed short pair
+with fixed targets. To invoke a whole-sector maximum, each term of
+the associated daughter budget must admit its stated conditional
+estimate in every assigned short/long marking.
 
-Theorem~\ref{t:tubes} is a separate, unconditional statement within
-the specified model. Its proof uses the magnetic bound, bounded
-relative-group estimate, and compact projection directly. It does
-not use either ledger in Table~\ref{tab:audits}. The first unresolved
-step in promoting these tubes to full cut neighborhoods is control
-of the simultaneous intermediate scales, with no decay factor
-assigned twice. A different problem arises when a formerly bounded
-interface spin is allowed to grow. Uniformity in that spin would be
-a new gluing estimate; it is unnecessary for the fixed-boundary
-results here.
+For instance, in a four-point quotient with a slow short link and
+all five fast links long, the budget can trade a nearly aligned
+root angle against a radial weight, then use a residual rotation
+at the short mate and a saving in the count of slow labels.
+Appendix~\ref{sec:root-caps} proves the two-cap bound with a bounded
+mate; it does not derive that more detailed trade or show that the
+label saving is available at each of its claimed occurrences.
+Checking such allocations throughout the sector construction is the
+outstanding analytic verification for the full-patch claim here.
 
 \paragraph{Reproducing the finite checks.}
-Use Julia 1.12.3 in the tagged research directory. Set the project
-to \path{vendor/Effective-Spinfoam} and the depot to
-\path{vendor/runtime/depot}. Execute
-\path{test_spinfoam_cut_32_slow_geometry.jl} and
-\path{test_spinfoam_cut_41_slow_geometry.jl} separately to reproduce
-Table~\ref{tab:audits}. The common-grid replay in
-Section~\ref{sec:fp-direction-checks} uses the same environment.
-The two numerical tests and the finite grid check are logically
-independent of the analytic proof of Theorem~\ref{t:tubes}.
+From the public repository root run
+\begin{verbatim}
+julia --startup-file=no papers/fixed-patch/checks/runtests.jl
+\end{verbatim}
+The replay uses the Julia 1.12.3 standard library. It checks both
+profile counts and maxima in Table~\ref{tab:audits} and all eight
+four-point maxima in Appendix~\ref{sec:fp-direction-checks}.

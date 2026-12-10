@@ -43,7 +43,7 @@ the factor
 The rightmost bound is the value at $n=2m+1$, since every factor
 decreases in $n$. At $n=2m$, cancel $m$ denominator factors against
 $(1-x)^m$ and bound $x^m$ by one. The remaining integral is
-$2r/(1-e^{-2r})$, times the prefactor $(2m+1){2m\choose m}$ and
+$2r/(1-e^{-2r})$, times the prefactor $(2m+1)\binom{2m}{m}$ and
 $e^{-(m+1)r}$. Consequently, for $r\ge\log 24$, each diagonal entry
 is bounded by $C(1+r)e^{-r}q^m$ with $q=12e^{-r}\le1/2$,
 including $n=0$. For shorter edges unitarity gives operator bound
@@ -79,8 +79,7 @@ uniform on bounded charts. For a self-adjoint generator $X$ with
 bounded coordinates and mean $\mu$, one has
 $\|(X-\mu)^N\psi\|\le C_N j^{N/2}$ for each fixed $N$ and $j\ge1$.
 To see the powers directly, use the canonical principal-series
-rotation and boost generators (Dupuis--Livine,
-\href{https://arxiv.org/abs/1008.4093}{arXiv:1008.4093}).
+rotation and boost generators of Dupuis and Livine~\cite{dl}.
 After rotating the ray to highest weight, $N$ such factors only
 visit $l-j,l-m_z=O(N)$. The adjacent-type coefficient has modulus
 $[(l^2-j^2)(l^2+\rho^2)/(l^2(4l^2-1))]^{1/2}=O_N(j^{-1/2})$
@@ -104,6 +103,59 @@ two-dimensional stabilizer. The orbit map is a submersion onto this
 orbit. In a bounded relative chart its corresponding tube volume
 is $O((n^{-1/2+\delta})^4)$ uniformly in the axes by rotational
 conjugacy and compactness. An empty target tube costs zero.
+
+\begin{lemma}[Shared-ray volume at all spin ratios]\label{l:volume}
+At one shared tetrahedron let $a\ge b\ge c$ be its three internal
+doubled spins, and bound its fourth doubled spin by $B$. Set
+$\Delta=b+c-a$, $\Delta_+=\max(0,\Delta)$, and $\ell=1+\log(2+K)$
+on a dyadic shell. For every $N$ there is a set of three-ray
+configurations of normalized product measure at most
+\[
+ C_{B,N}\ell^2\,\frac{\sqrt{1+\Delta_+}}{(1+a)(1+c)} .
+\]
+Outside this set the norm of the invariant projection of the four
+unit states is $O_{B,N}(K^{-N})$, uniformly in the fourth state.
+\end{lemma}
+\begin{proof}
+Projecting the first three legs to total spin at most $B/2$ bounds the
+norm of the four-leg invariant projection from above. Along any chosen
+axis this subspace has magnetic number in $[-B/2,B/2]$. In a product
+of coherent states the measured magnetic number is a sum of independent
+spin-$1/2$ measurements, with $a+b+c$ summands.
+
+Write $w,u,v$ for the rays of spins $a,b,c$. Apply Hoeffding's
+inequality along the direction of $aw+bu+cv$. Outside
+$|aw+bu+cv|\le C\sqrt{(1+a)\ell}$ the probability of the magnetic
+interval is $O(K^{-2N})$, with $C$ depending on $B,N$.
+For $a\le C'\ell$ the claimed measure bound follows from the unit
+volume, so take $a>C'\ell$ with $C'$ sufficiently large. Put
+$r=|bu+cv|$ and $s=(bu+cv)/r$. On the retained set $r\ge a/2$.
+The exact identity
+\[
+ |aw+rs|^2=(a-r)^2+2ar(1+w\cdot s)
+\]
+confines $w$ to a cap of area $O(\ell/a)$ at fixed $u,v$.
+
+To restrict $u,v$, measure along $s$. Let $X$ count downward
+excitations of the $b,c$ legs from their highest weights, and $Y$
+upward excitations of the $a$ leg from its lowest weight. Their
+means are $d/2=(b+c-r)/2$ and $a(1+w\cdot s)/2=O(\ell)$.
+The total magnetic number is $\Delta/2-X+Y$. The Bernoulli
+variance of $X$ is at most $d/2$. Bernstein's inequality gives
+$Y=O(\ell)$ and $|X-d/2|\le C(\sqrt{d\ell}+\ell)$ except with
+probability $O(K^{-2N})$. Intersection with the magnetic interval
+therefore requires $|d-\Delta|\le C(\sqrt{d\ell}+\ell)$.
+First absorbing half of $d$ gives $d=O(\Delta_++\ell)$, and
+substitution confines $d$ to an interval of length
+$O(\sqrt{\Delta_+\ell}+\ell)$.
+
+For independent uniform $u,v$, their dot product is uniform on
+$[-1,1]$, and $r^2=b^2+c^2+2bc\,u\cdot v$. If $c>0$ the density
+of $d$ is $r/(2bc)\le1/c$. Multiplication by the conditional
+$w$-cap proves the bound. If $c=0$ the cap alone suffices.
+The two magnetic axes are used as separate upper bounds on the
+same projected norm. No joint measurement along them is assumed.
+\end{proof}
 
 \begin{proof}[Proof of Proposition~\ref{prop:cut-rays}]
 Every growing apex face meets three daughters. The active graph
@@ -151,25 +203,20 @@ short tubes were integrated in the actual relative group
 coordinates. This gives $O(k^{-3s})$ uniformly in all shared
 rays.
 
-To obtain the extra ray volume, split their domain before the
-rotation-dependent tube tests. At an active tetrahedron let
-$\Delta$ be the squared spinor overlap of its two high outward
-rays, zero at antipodality. Average the four factors at one
-incidence over their common right rotation first; its Haar
-projector can use only the high-pair total spin at most the
-sum $J_*$ of the bounded spectator spins. Taking the first
-ray at highest weight, the magnetic number of the pair is
-$(n_1-n_2)/2+Q$, with $Q$ binomial $(n_2,\Delta)$. Its
-projected squared norm is bounded by $\Pr(Q\le C)$, where
-$C$ depends only on the offsets and $J_*$. The bound
-$\Pr(Q\le C)\le e^C(1-(1-e^{-1})\Delta)^{n_2}$ follows by
-Markov's inequality. Thus when any pair has
-$\Delta>A\log(2+k)/k$, projecting at that tetrahedron gives
-arbitrary inverse power by choosing $A$ large; all wedge
-functionals retain their radial operator bounds. On the remaining
-domain, use the original conditional $k^{-3s}$ estimate. At
-fixed first ray, $\Delta$ is uniform under the second ray's
-projective probability measure. The $E$ independent pairs give
-a volume $O((\log(2+k)/k)^E)$. Multiplication by the face and
-coherent-resolution weight $O(k^{4s})$ gives the assertion.
+Split the shared rays before imposing rotation-dependent tube tests.
+At each active tetrahedron the third internal spin $c$ is bounded.
+The first cap in Lemma~\ref{l:volume} costs $O(\log(2+k)/k)$ and
+its complement has arbitrarily small projected norm. More precisely,
+the retained vector-closure set is contained in that cap; outside
+the vector-closure set the first magnetic bound alone suffices.
+On the complement of simultaneous vector closure choose the first
+offending tetrahedron by its rays. Average the common right rotation
+at one of its incidences. This inserts the invariant projector before
+any rotation-dependent cuts are made; all four incident functionals
+keep their radial operator bounds (Appendix~\ref{sec:projection-audit}).
+Take $N$ large enough to absorb the fixed polynomial weights.
+On the retained set use the uniform conditional $O(k^{-3s})$ bound.
+Each shared tetrahedron has its own integration variables, so the
+$E$ cap volumes multiply. Including the weight $O(k^{4s})$ proves
+the assertion.
 \end{proof}

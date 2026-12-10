@@ -4,11 +4,13 @@ Research papers and accompanying source files by Jan Erik Sola Foss, with GPT-6.
 
 ## Absolute spin summability near the cuts of a Lorentzian EPRL subdivision
 
-**Research draft · 10 December 2026 · Awaiting independent specialist review**
+**Preprint · 10 December 2026**
 
-The paper studies a four-simplex subdivided around a single interior vertex, with fixed exterior data. It gives an argument for absolute spin summability in growing neighborhoods of fifteen two-cluster directions. Convergence of the entire ten-spin sum remains conditional on additional uniform geometric estimates.
+The Lorentzian EPRL 1-to-5 move subdivides a four-simplex around one interior vertex. Ten internal triangle spins can then grow while the exterior geometry is held fixed. The paper bounds the absolute sum around each of the fifteen ways to split the five old vertices into two clusters. If the largest doubled spin is `k`, the within-cluster labels may grow as `k^η` for η < 1/24 at a 4+1 cut and η < 2/19 at a 3+2 cut.
 
-[Read the paper (PDF)](papers/fixed-patch/fixed_patch.pdf) · [Browse the LaTeX sources](papers/fixed-patch/)
+The broader fixed-patch argument assigns a neighborhood to every limiting direction. The paper verifies several of its analytic inputs and finite rate calculations. A proof of the full ten-spin sum still requires verification of the coupled group integrals in the remaining cases. Independent specialist review is outstanding.
+
+[Read the paper (PDF)](papers/fixed-patch/fixed_patch.pdf) · [LaTeX sources](papers/fixed-patch/) · [Reproduce the finite calculations](papers/fixed-patch/checks/)
 
 To build the PDF with Tectonic, run:
 

@@ -1,14 +1,9 @@
-\section{Three checks on the directional estimates}
+\section{Directional estimates beyond the cut tubes}
 \label{sec:fp-direction-checks}
 
-Use doubled labels and write $K\leq\max n_{ij}<2K$ for a dyadic
-shell. An apex face meets three daughter simplices. With normalized
-projective wedge matrix elements its weight, including the three shared
-coherent-state resolutions, is $(n_{ij}+1)^4$: one dimension from the
-face and one from each resolution. Expanding the three projective
-integrals introduces three additional dimension factors, along with
-three newly unnormalized integral kernels. Using the degree-four count
-with the latter kernels would change the amplitude.
+The following checks concern directions outside the range of
+Theorem~\ref{t:tubes}. We use the same doubled spins, dyadic shell
+and normalized matrix elements as in the main text.
 
 \paragraph{Geometry at the all-wall endpoint.}
 Suppose all ten distances between five distinct quotient points are
@@ -148,20 +143,9 @@ order $2b+t=0,\ldots,7$, were
  -1/4,\quad -363/1000,\quad -363/1000,\quad -89/2000 .
 \]
 Thus enlarging the audit grid preserves the reported strict margin.
-This check uses the research implementation of the daughter budget.
-Its extra contribution is coverage of the joint rate grid, independent
-of any monotonicity in $\eta$. A Julia replay in the research directory
-with its pinned project is:
-\begin{verbatim}
-include("spinfoam_saturated_quotient_endpoint.jl")
-c = (1//100,1//20,3//20,7//20,1//2,3//5,13//20,3//4,9//10)
-A = corner_saturated_quotient_width_audit(1//1;
-    fast_decay=corner_star_gain_fast,
-    mixed_decay=corner_endpoint_mixed,
-    strict_decay=corner_strict_quotient_slow_power,
-    interior_cuts=c, eta_cuts=c, slow_limit=1//1)
-@assert maximum(A.worst) == -89//2000
-\end{verbatim}
+The public replay evaluates the daughter budget at the union of the
+cutoffs and checks each entry separately. This verification makes no
+monotonicity assumption in $\eta$.
 
 At full width the analogous three-point scripts already use common
 grids. For the strict $3+1+1$ chart the grid is $\{0,1/4,1\}$;
