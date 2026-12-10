@@ -70,3 +70,15 @@ The spinRotation_haar_long_endpoint theorem gives integrability
 and the uniform 8/(n+2) endpoint bound for 0 ≤ q ≤ 1/2. The physical
 daughter integral still needs the covariant wedge factorization and
 the radial and short-edge hypotheses in the proof map above.
+
+GrowingCutSpinorOrbit.lean identifies the projective action with the
+actual rotation of a two-component spinor, and the projective pole
+coordinate with the squared first-component norm of a unit spinor.
+It verifies that the endpoint estimate survives an arbitrary fixed
+axis-frame rotation. The coherentAxisWedge_framed_haar_bound theorem
+integrates the modulus of an actual long axis-chart coherent wedge over
+two independent Haar rotations, yielding (4/(1-a)) exp(-a r)
+times (8/(n+2))^2. It does not average each wedge independently in a
+daughter: wedges incident to the same tetrahedron share its rotation,
+so the daughter must select one endpoint per active node and retain a
+bounded envelope for unused endpoints.

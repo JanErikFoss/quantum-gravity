@@ -103,7 +103,7 @@ private theorem spinRayComplex_measurable : Measurable spinRayComplex :=
 private theorem spinRayComplex_coe (z : ℂ) : spinRayComplex (z : SpinRay) = z :=
   OnePoint.coe_injective.extend_apply _ _ _
 
-private theorem spinRotation_entry_measurable (i j : Fin 2) :
+theorem spinRotation_entry_measurable (i j : Fin 2) :
     Measurable (fun g : SpinRotation => g.val i j) :=
   (measurable_pi_apply j).comp ((measurable_pi_apply i).comp measurable_subtype_coe)
 
