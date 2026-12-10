@@ -226,3 +226,15 @@ This proves the abstract decay step in the paper's short-edge lemma.
 The representation-specific moment and center-gap bounds, the geometric
 orbit-volume gain, and the incorporation of those gains in the mixed and
 all-short daughter integrals are not established by this module.
+
+GrowingCutShortCoefficients.lean verifies the coefficient estimates in
+the minimal highest-weight window for the paper's canonical formulas at
+ρ = γ j. The adjacent boost coefficient times a ladder of size at most
+3l, and both same-type magnetic ladders, are bounded by explicit constants
+times √j. The same-type boost factor is bounded by |γ|. Centered
+rotation and boost diagonals are uniformly bounded in the window, and
+the finite-spin longitudinal boost mean differs from γj by at most |γ|.
+These are bounds on the formulas, not a proof that they are the action of
+the differentiated homogeneous representation. The next analytic link is
+to identify the generator on the common test domain and iterate its
+finite-band action on the physical coherent vectors.

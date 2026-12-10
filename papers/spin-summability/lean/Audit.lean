@@ -1,3 +1,4 @@
+import GrowingCutShortCoefficients
 import GrowingCutShortMoments
 import GrowingCutLongSelection
 import GrowingCutHaar
@@ -160,3 +161,12 @@ axioms of the principal declarations, including the compiled checks. -/
 #print axioms SpinSummability.GrowingCut.centeredInner_shifted_bound
 #print axioms SpinSummability.GrowingCut.centeredInner_norm_le
 #print axioms SpinSummability.GrowingCut.centeredInner_spin_scale
+
+#print axioms SpinSummability.GrowingCut.adjacentBoostCoeff_sq_le
+#print axioms SpinSummability.GrowingCut.adjacentBoostCoeff_mul_le
+#print axioms SpinSummability.GrowingCut.sameTypeBoostCoeff_abs_le
+#print axioms SpinSummability.GrowingCut.magneticLadder_le
+#print axioms SpinSummability.GrowingCut.sameTypeBoost_centered_le
+#print axioms SpinSummability.GrowingCut.rotation_centered_le
+#print axioms SpinSummability.GrowingCut.sameTypeBoost_mean_error_le
+#print axioms SpinSummability.GrowingCut.adjacentBoostCoeff_minimal
