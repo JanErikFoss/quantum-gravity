@@ -194,3 +194,18 @@ actual long endpoint still gains 8/(n+2) under the dual rotation.
 The next analytic obligation is to select and integrate one endpoint
 per active node in the shared-rotation daughter and to prove the
 complementary short-edge gain.
+
+GrowingCutDaughterSplit.lean verifies the exact product-measure
+change of variables from the four original Haar matrices to four
+base positions and four independent compact rotations. The radial
+envelope depends only on the base positions. GrowingCutLongSelection.lean
+then treats each selected-long marking in the actual daughter.
+At fixed base positions it picks the Cartan frames, retains one
+endpoint factor per marked free tetrahedron, and integrates the
+four shared rotations without counting any rotation twice.
+The original matrix integral over this sector is bounded by
+C_a^10 M^4 times the product of 8/(n_e+2) over those selected
+endpoints. Concrete cyclic selections give three such factors for
+a triangle and four for a square. This establishes a complete
+long-sector bound, but not the mixed or all-short sector bounds
+required to sum all configurations in either cut tube.
