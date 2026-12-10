@@ -94,6 +94,12 @@ def squarePowers (u v : R) (r : Fin 4 → R) : SquarePowers R :=
    least (nodes.flatMap fun (i,b,c,d) => diamondFast i b c d),
    complete⟩
 
+/-- At the overlap face use the weaker of the two adjacent decay traces. -/
+def squareSwitch32 (slow old short : R) : R :=
+  if slow < 1/2 then short
+  else if slow = 1/2 then min ((old+short)/2) short
+  else (old+short)/2
+
 def squareDecay32 (u v : R) (r : Fin 4 → R) : R :=
   let q := squarePowers u v r
   let U : Fin 4 → R := ![u,u,v,v]
@@ -105,12 +111,9 @@ def squareDecay32 (u v : R) (r : Fin 4 → R) : R :=
   let base := 4+(3/10)*(beta 0+beta 1+beta 2+beta 3)+(max (r 0) (r 1)+max (r 2) (r 3))/2
   let shortBoth := base+f1+f2
   let shortOne := base+min (p1/2+f2) (p2/2+f1)
-  let blend := fun old short =>
-    if min u v < 1/2 then short
-    else if min u v = 1/2 then min ((old+short)/2) short
-    else (old+short)/2
   least [q.compact,(q.triple+6+min p1 p2/2)/2,q.splitFast,
-    blend q.splitSlow shortBoth,blend q.diamondSlow shortOne,q.diamondFast,q.complete]
+    squareSwitch32 (min u v) q.splitSlow shortBoth,
+    squareSwitch32 (min u v) q.diamondSlow shortOne,q.diamondFast,q.complete]
 
 /-- Sorted edge forest. A merge replaces the label of the entire old
 component; component identifiers themselves do not depend on the rates. -/
