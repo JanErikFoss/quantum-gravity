@@ -204,6 +204,70 @@ endpoint changes only the constant. If one tries to keep another
 angular restriction on the same coordinates, its cost must be
 derived inside this integral.
 
+\subsection{Counting a collapsed edge and its three differences}
+\label{sec:fourpoint-allocation}
+Collapse the old edge $12$. Set $M=1+n_{12}$ and let $\eta$ be its
+rate in $K$. For $i=3,4,5$ put $\delta_i=n_{1i}-n_{2i}$ and let
+$r_i$ be the rate of $1+(n_{12}-|\delta_i|)_+$. At fixed $n_{12}$
+each integer $\delta_i$ belongs to two intervals about $\pm n_{12}$
+of width $O(K^{r_i})$, allowing the bounded old spin. Choosing the
+slow label and these three differences costs at most
+$O(K^{\eta+r_3+r_4+r_5})$ per bin. Once fixed, they leave six fast
+representatives, namely $n_{13},n_{14},n_{15},n_{34},n_{35},n_{45}$.
+Quotient-wall slacks on these
+representatives are affine rows with fixed offsets. Their rank-based
+count can therefore be made conditionally on the differences.
+
+Relative to the four independent widths of rate $\eta$, the count
+has saved $\sum_i(\eta-r_i)$. A mixed daughter contains $12$ and
+exactly two of the other three old vertices. Thus endpoint $12i$
+occurs in exactly two mixed daughters. Allocating half its saving to
+each uses it exactly once. A daughter with endpoint rates $u,v$
+receives
+\[
+                  \eta-(u+v)/2 .
+\]
+This is the incidence argument in the four-point endpoint notes.
+The allocation is an improvement to the original tuple count, so
+the same improvement must not also be subtracted from the shell
+exponent after it is included in the daughter powers.
+
+Here is a direct check of its use when the slow link $AB$ is short
+and all five fast links among $A,B,C,D$ are long. Let $u,v$ be the
+rates at $A,B$, and $x,y$ the fast wall rates at $C,D$ (use one
+at a strict node). All powers below allow arbitrarily small losses.
+Gauge at $A$ and fix the singleton time normals. At $C$ the two
+long ends toward $A$ and $D$ give one primary rotation power and
+$x/2$ from the residual azimuth. Indeed, the second cap has angular
+width $K^{-1/2}$ up to losses and the sine between the rays is at
+least $K^{(x-1)/2}$ at resolved rate; the primary cap alone suffices
+at the floor. The same estimate at $D$ gives $1+y/2$. These are
+different rotations even when they use opposite ends of $CD$.
+
+At $B$, the slow short match confines its time normal to a transverse
+disk, at cost $\eta$ in inverse power. At fixed time normal one fast
+long pole gives power one. On its residual azimuth the short slow
+match gives another $v/2$ by Appendix~\ref{sec:heavy-first-audit}
+with $h=1$, $y=\eta$, $L=v$. The short target at $A$ is fixed.
+The two cap targets at $A$ depend only on its own rays. Their
+restrictions on the directions of $C,D$ give power two up to
+arbitrarily small loss by Appendix~\ref{sec:root-caps}, after the
+bounded mate is removed from the radial majorant. All these bounds
+are conditional on the shared rays. Each long end used at $A,B,C,D$
+enters at most once.
+
+Thus the raw inverse power is at least $5+\eta+(v+x+y)/2$.
+Adding the allocated tuple saving yields
+\[
+        5+2\eta-u/2+(x+y)/2
+        \ \ge\ 5+3\eta/2+(x+y)/2 .
+\]
+For $0\le\eta\le1$ this dominates both short-link powers used in
+the endpoint calculation, $4+5\eta/2+(x+y)/2$ and
+$101/50+399\eta/100+(x+y)/2$. In the latter comparison even at
+$\eta=1$ the margin is $49/100$. This verifies the cited use of the
+count without a nearly collinear change of angular coordinates.
+
 \subsection{Order of the compact average and boost domination}
 \label{sec:projection-audit}
 Fix a spin assignment, integrated coherent rays and boost time normals.

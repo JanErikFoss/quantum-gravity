@@ -1,5 +1,47 @@
 \section{Conditional sector certificates}
 \label{sec:cert}
+Table~\ref{tab:cover} gives the terminal estimates in the proposed
+cover. A \emph{strict} positive quotient triangle satisfies all
+triangle inequalities strictly. A \emph{saturated} triangle attains
+one equality. A negative shell power absorbs logarithmic multiplicities
+and sufficiently small fixed losses. Each row has its own fixed
+margins for the positive lengths and strict inequalities.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lll@{}}
+\toprule
+Quotient & Region & Finite upper shell power\\
+\midrule
+Five points & Proper wall masks & $-3/32$\\
+            & All walls, line endpoint & Separate strict margin\\
+Four points & One collapsed edge, common grid & $-89/2000$\\
+Three points, $2+2+1$ & Strict / saturated & $-1/4$ \ / \ $-1/10$\\
+Three points, $3+1+1$ & Strict / saturated & $-1/2$ \ / \ $-397/2000$\\
+Two points & $3+2$ / $4+1$, broad profiles & $-59/200$ \ / \ $-27/200$\\
+\bottomrule
+\end{tabular}
+\caption{Replayed endpoint calculations by quotient. The two-point
+entries cover the broad portions of those neighborhoods. Each bound
+uses the geometric estimates for its own sector.}
+\label{tab:cover}
+\end{table}
+
+For five distinct points the comparable-spin enumeration has
+$4^{10}$ mask/rate endpoints. Its only zero occurs when every
+triangle is selected and every slack has rate one. The limiting
+five-point metric in that wall chart is a line, as shown in Appendix~\ref{sec:fp-direction-checks}.
+The separate line estimate covers a cube near that rate vertex with
+shell power below $-3/10$. Outside the cube the convex upper bound
+retains a strict margin from the other vertices. This removes the
+exception in the proposed cover. For three quotient points the
+strict and saturated cases each cover both cluster partitions.
+For two points the proposed width is $cK$ for sufficiently small
+fixed $c>0$. It includes widths such as $K/\log K$. As an earlier
+step on the way to that result, the transverse and polar estimates
+in the notes already give common rate ceilings $97/375$ at $4+1$
+and $302/577$ at $3+2$.
+
 One proposed route to Theorem~\ref{t:main} bins all edge scales, signed triangle slacks and angular windows dyadically. Write $u=\log_K(1+n)$ for a typical scale coordinate, allowing bounded dyadic rounding. To use a negative power as a strict shell bound, the constants in its derivation must be uniform within the neighborhood, and the number of bins must grow at most polynomially in $\log K$. A fixed negative margin then absorbs these factors and sufficiently small power losses. Taking a separate asymptotic limit with each $u$ fixed would not suffice.
 
 The two-cluster cases illustrate the computational step. In the $4+1$ case four large edges cross the cut and six vary within the four-vertex class. Triangle inequalities up to the bounded offset force the two highest rates in each internal triple to coincide in the limit of rates. Edges strictly below the highest rate give equivalence classes (two such sides force the third below the highest rate). The possible nonempty proper multipartite graphs of highest edges on four points are the star, the square and the five-edge diamond, together with their equal-rate limits, which include the complete graph. The physical link in the slow daughter is indexed by the complementary pair of old vertices. In particular the old star corresponds to a physical triangle.
@@ -18,9 +60,19 @@ $4+1$ &15,670&$-27/200$&161\\
 \label{tab:audits}
 \end{table}
 
+For $3+2$, write $u$ for the rate of the label inside the pair and
+$v$ for the smallest rate of a label inside the triple. The broad
+estimate covers $u\ge9/50$, $v\ge6/25$. The complementary estimates
+in the notes allow $u<23/125$ or $v<105/424$, respectively, with the
+other indicated labels at fixed width. The strict overlaps
+$9/50<23/125$ and $6/25<105/424$ cover both boundaries. At $4+1$
+the corresponding overlap is $9/100<23/250$ for the smallest slow
+rate. Thus no intermediate width was left unassigned in the agent's
+fixed-patch construction.
+
 \input{fixed_patch_audit}
 
-\section{What remains to verify at full width}
+\section{The full-width argument and its verification}
 Appendix~\ref{sec:transfer} verifies a cross-link rate restriction
 with an escaping common neighbor. Appendix~\ref{sec:root-caps} gives
 a joint cap and radial estimate for a single collapsed short pair
@@ -28,21 +80,20 @@ with fixed targets. To invoke a whole-sector maximum, each term of
 the associated daughter budget must admit its stated conditional
 estimate in every assigned short/long marking.
 
-For instance, in a four-point quotient with a slow short link and
-all five fast links long, the budget can trade a nearly aligned
-root angle against a radial weight, then use a residual rotation
-at the short mate and a saving in the count of slow labels.
-Appendix~\ref{sec:root-caps} proves the two-cap bound with a bounded
-mate; it does not derive that more detailed trade or show that the
-label saving is available at each of its claimed occurrences.
-Checking such allocations throughout the sector construction is the
-outstanding analytic verification for the full-patch claim here.
+For the four-point quotient, Appendix~\ref{sec:fourpoint-allocation}
+verifies how often each spin-counting gain may be used and gives a
+uniform bound for the slow short link with five long fast links.
+The notes also derive estimates for the other markings, including
+the fully long graph, where angular restrictions at several star
+centers enter a weighted radial bound. The finite computations here
+reproduce their consequences. Verification of all those joint
+geometric estimates is still needed to endorse the full claim.
 
 \paragraph{Reproducing the finite checks.}
 From the public repository root run
 \begin{verbatim}
 julia --startup-file=no papers/fixed-patch/checks/runtests.jl
 \end{verbatim}
-The replay uses the Julia 1.12.3 standard library. It checks both
-profile counts and maxima in Table~\ref{tab:audits} and all eight
-four-point maxima in Appendix~\ref{sec:fp-direction-checks}.
+The replay uses the Julia 1.12.3 standard library. It covers
+Table~\ref{tab:cover}, both profile counts in Table~\ref{tab:audits}
+and all eight four-point maxima in Appendix~\ref{sec:fp-direction-checks}.

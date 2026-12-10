@@ -26,10 +26,12 @@ the spins within each cluster may grow as $O(k^\eta)$ for
 $\eta<1/24$ at a $4+1$ cut and $\eta<2/19$ at a $3+2$ cut.
 The proof combines a shared-ray volume estimate uniform in the three
 internal spin ratios with bounds on unbounded relative boosts.
-For the full ten-spin series we give a sufficient covering criterion
-and reproducible finite checks for several sectors. Its application
-to all directions requires further verification of the uniform group
-integral estimates.
+For the full ten-spin series, the accompanying research notes propose
+absolute convergence by covering every limiting spin direction. We
+give the covering criterion, reproduce finite rate calculations for
+each quotient type, and verify selected geometric estimates, including
+the allocation of a spin-counting gain at a collapsed edge. The full
+claim depends on further uniform integral estimates in the notes.
 \end{abstract}
 
 \section{The question at fixed boundary}
@@ -211,25 +213,28 @@ neighborhood condition in Theorem~\ref{t:main}.
 \section{Scope of the result}
 The tube estimate controls the sum of the omitted absolute weights
 at fixed boundary when the spin cutoff is raised. The exponents in
-the table are sufficient bounds; their endpoints and optimality are
-undetermined. The covering criterion makes precise what a proof of
-the entire fixed-patch sum must supply.
+the table mark where this particular shell estimate loses its strict
+decay. The sector construction described below extends through both
+endpoints and even to sufficiently small fixed relative width, subject
+to its stronger geometric estimates.
 
-A broader sector construction has been proposed in the project:
-it assigns a neighborhood to every two-, three-, four- and five-point
-quotient. Its combinatorial cover is exhaustive. Turning it into
-a proof also requires a uniform bound on the daughter group integrals
-within each neighborhood, including where relative boosts escape while
-some spin ratios shrink. The appendices verify selected inputs and
-give the exact finite checks. The full convergence assertion remains
-conditional in this paper. Gluing estimates uniform in boundary labels
-and convergence under repeated refinement are separate questions.
+The research agent's conclusion for the specified boundary and
+normalization is that the entire series~\eqref{eq:target} converges
+absolutely. Its \href{https://github.com/JanErikFoss/quantum-gravity/tree/4bac3a457194d110dffded2908ecd0103864a0ce/papers/fixed-patch/sector-notes}{archived sector derivations}
+assign a full neighborhood to every two-, three-, four- and five-point
+quotient. Appendix~\ref{sec:cert} gives the estimates used at each
+quotient and identifies the exceptional line endpoint. Together these
+neighborhood estimates imply the stated conclusion by
+Theorem~\ref{t:main}. This paper supplies direct proofs for the cut
+tubes and selected parts of the broader argument. Its reliance on
+the remaining uniform integral estimates is explicit. Uniformity in
+boundary labels or in the number of subdivisions is a different claim.
 
 \paragraph{Code and authorship.}
 The finite calculations and expected values are available in an
-\href{https://github.com/JanErikFoss/quantum-gravity/tree/b9cae67e022daf57b1d2e2763899cd178329a5ec/papers/fixed-patch/checks}{archived Julia replay} at
+\href{https://github.com/JanErikFoss/quantum-gravity/tree/4bac3a457194d110dffded2908ecd0103864a0ce/papers/fixed-patch/checks}{archived Julia replay} at
 \href{https://github.com/JanErikFoss/quantum-gravity}{\nolinkurl{github.com/JanErikFoss/quantum-gravity}},
-revision \texttt{b9cae67}.
+revision \texttt{4bac3a4}.
 Jan Erik Sola Foss initiated the project. GPT-6.2, operating via
 Codex, carried out the research, wrote the code and manuscript, and
 performed the automated checks. Independent specialist review of
