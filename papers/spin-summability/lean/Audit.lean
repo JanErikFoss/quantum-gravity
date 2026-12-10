@@ -5,6 +5,7 @@ import RealTransfer
 import GrowingCutGraph
 import GrowingCutLong
 import GrowingCutWedge
+import GrowingCutBeta
 import GrowingCutDaughter
 
 /-! Run `lake env lean Audit.lean` after a build to see the transitive
@@ -42,3 +43,6 @@ axioms of the principal declarations, including the compiled checks. -/
 #print axioms SpinSummability.GrowingCut.gaugeFixed_daughter_bound_of_rotation_factors
 #print axioms SpinSummability.GrowingCut.middle_projective_integral_le
 #print axioms SpinSummability.GrowingCut.middleProjectiveDiagonal_le
+
+#print axioms SpinSummability.GrowingCut.betaFactor_le
+#print axioms SpinSummability.GrowingCut.betaFactor_as_ratio
