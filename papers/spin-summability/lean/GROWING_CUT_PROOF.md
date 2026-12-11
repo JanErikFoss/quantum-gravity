@@ -437,3 +437,21 @@ lower integrals, Haar translation, and real powers. This is a
 single physical edge estimate, not yet a bound on a complete
 daughter. Combining the selected short edges with the long and
 radial bounds in a common daughter integral remains to be done.
+
+GrowingCutShortPath.lean applies Tonelli and left Haar invariance to
+the path left after removing the closing edge of an active cycle.
+The selected physical short-edge integrals multiply, with the root
+held fixed. A second identity retains an arbitrary nonnegative
+measurable root weight and integrates over the original product
+Haar coordinates. For an active square, the three-edge path uses
+all three nonroot variables in the four-group integral.
+
+GrowingCutShortDisplacement.lean proves a bounded-displacement cost
+for physical radial links by comparing the exact Cartan Gram trace
+with the submultiplicative Frobenius norm from mathlib. It also proves
+the all-short square radial estimate. The four gauge-to-active
+links give a bound proportional to exp(-4a r(root)), using just the
+bounded rapidities of the three adjacent selected path edges. The
+next step in this sector is the pointwise domination of the
+ten-wedge integrand by this radial weight times the three physical
+short-edge factors, followed by the root-weighted Tonelli identity.

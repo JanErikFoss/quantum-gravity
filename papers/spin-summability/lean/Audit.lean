@@ -1,3 +1,5 @@
+import GrowingCutShortPath
+import GrowingCutShortDisplacement
 import GrowingCutShortIntegral
 import GrowingCutShortTube
 import GrowingCutShortBivectorGap
@@ -298,3 +300,10 @@ axioms of the principal declarations, including the compiled checks. -/
 #print axioms SpinSummability.GrowingCut.coherentLorentzWedge_short_lintegral_split
 #print axioms SpinSummability.GrowingCut.coherentLorentzWedge_short_lintegral
 #print axioms SpinSummability.GrowingCut.coherentLorentzWedge_short_relative_lintegral
+
+#print axioms SpinSummability.GrowingCut.relativePathProduct_lintegral
+#print axioms SpinSummability.GrowingCut.physicalShortPath_lintegral_le
+#print axioms SpinSummability.GrowingCut.relativePathProduct_withRoot_lintegral
+#print axioms SpinSummability.GrowingCut.lorentzRapidity_mul_le_add_log_four
+#print axioms SpinSummability.GrowingCut.radialLink_le_of_short_displacement
+#print axioms SpinSummability.GrowingCut.squareGaugeRadial_le_of_short_path
