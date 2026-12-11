@@ -388,3 +388,15 @@ the transported physical mixed derivatives in the adjoint
 directions on every bounded-rapidity region. It does not yet
 iterate the integration-by-parts identity to bound the actual
 wedge by that norm and the gap of the two pole phase rates.
+
+GrowingCutShortOverlap.lean iterates the phase-gap identity on
+the physical projective pairing, using the full mixed norms on
+both independently transported states. For bounded rapidity and
+each fixed order N, the coherent wedge with arbitrary unit
+endpoints is bounded by a fixed constant times
+(√(n+2)/|phase gap|)^N for any generator with nonzero gap
+(the constant also records the generator-coordinate bound).
+This is an estimate on the actual wedge. It does not yet
+identify the size of the gap with bivector mismatch, bound
+the measure of its complementary matching tube, or finish
+the mixed and all-short daughter integrals.

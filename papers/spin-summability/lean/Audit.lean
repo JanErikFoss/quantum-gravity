@@ -1,3 +1,4 @@
+import GrowingCutShortOverlap
 import GrowingCutShortJetProjective
 import GrowingCutShortJetTransport
 import GrowingCutShortPairDiff
@@ -268,3 +269,9 @@ axioms of the principal declarations, including the compiled checks. -/
 #print axioms SpinSummability.GrowingCut.jetProjectiveEnergy_transport
 #print axioms SpinSummability.GrowingCut.jetProjectiveEnergy_eq_angular
 #print axioms SpinSummability.GrowingCut.physicalJetProjectiveEnergy_ad_transport_le
+
+#print axioms SpinSummability.GrowingCut.jetBasis_phase_transfer
+#print axioms SpinSummability.GrowingCut.jetMixed_phase_transfer
+#print axioms SpinSummability.GrowingCut.transportedPoleOverlap_le_phaseGap
+#print axioms SpinSummability.GrowingCut.coherentLorentzWedge_poles_le_phaseGap
+#print axioms SpinSummability.GrowingCut.coherentLorentzWedge_le_frame_phaseGap
