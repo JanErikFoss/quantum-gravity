@@ -1,3 +1,4 @@
+import GrowingCutShortTube
 import GrowingCutShortBivectorGap
 import GrowingCutShortOverlap
 import GrowingCutShortJetProjective
@@ -283,3 +284,10 @@ axioms of the principal declarations, including the compiled checks. -/
 #print axioms SpinSummability.GrowingCut.coherentLorentzWedge_le_outside_bivectorTube
 #print axioms SpinSummability.GrowingCut.poleBivector_eq_pole_iff
 #print axioms SpinSummability.GrowingCut.poleBivectorMismatch_controls_offDiagonal
+
+#print axioms SpinSummability.GrowingCut.spinRotationHaar_offDiagonal_sq_map
+#print axioms SpinSummability.GrowingCut.spinRotationHaar_offDiagonal_disk_le
+#print axioms SpinSummability.GrowingCut.lorentzChartHaar_boundedPoleTube_le
+#print axioms SpinSummability.GrowingCut.lorentzChartHaar_map_mul_right_rotation
+#print axioms SpinSummability.GrowingCut.framedPoleMismatch_eq_standard
+#print axioms SpinSummability.GrowingCut.lorentzChartHaar_framedPoleTube_le

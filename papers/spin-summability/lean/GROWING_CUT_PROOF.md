@@ -413,3 +413,16 @@ and that a small mismatch controls both complex off-diagonal
 matrix entries at bounded rapidity. This is the geometric
 reduction for the four-dimensional volume bound, not yet that
 Haar-volume bound itself.
+
+GrowingCutShortTube.lean proves the uniform fourth-power Haar
+volume bound for the matching tube at bounded rapidity. In the
+upper-half-space chart, the mismatch controls a horizontal disk
+and a compact off-diagonal disk, while the height and t⁻³ density
+are uniformly bounded. The squared compact entry is uniform on
+(0,1). Left Haar invariance and right compact invariance move
+the actual two endpoint frames to the standard pole without
+changing rapidity or the Frobenius mismatch. The resulting tube
+bound applies to every pair of unit coherent endpoints. The
+next integration step is to combine it with the off-tube wedge
+estimate and use the gain on the short forest in the complete
+daughter integral.
