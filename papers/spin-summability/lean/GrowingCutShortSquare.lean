@@ -15,19 +15,24 @@ def squareShortPathSector (R : ℝ) : Set (Fin 4 → LorentzSpin) :=
   {x | relativeRapidity (x 0) (x 1) ≤ R ∧ relativeRapidity (x 1) (x 2) ≤ R ∧
     relativeRapidity (x 2) (x 3) ≤ R}
 
-theorem squareShortPathSector_measurable (R : ℝ) :
-    MeasurableSet (squareShortPathSector R) := by
-  have h (i j : Fin 4) : Measurable (fun x : Fin 4 → LorentzSpin => relativeRapidity (x i) (x j)) := by
-    have hi : Measurable (fun x : Fin 4 → LorentzSpin => x i) := measurable_pi_apply i
-    have hj : Measurable (fun x : Fin 4 → LorentzSpin => x j) := measurable_pi_apply j
-    have hg : Measurable (fun x : Fin 4 → LorentzSpin => (x i)⁻¹ * x j) := hi.inv.mul hj
-    exact lorentzRapidity_measurable.comp hg
-  have hs (i j : Fin 4) : MeasurableSet
-      {x : Fin 4 → LorentzSpin | relativeRapidity (x i) (x j) ≤ R} :=
-    (h i j) (measurableSet_Iic (a := R))
-  exact (hs 0 1).inter ((hs 1 2).inter (hs 2 3))
+theorem daughterRelativeRapidity_measurable {m : ℕ} (i j : Fin m) :
+    Measurable (fun x : Fin m → LorentzSpin => relativeRapidity (x i) (x j)) := by
+  have hi : Measurable (fun x : Fin m → LorentzSpin => x i) := measurable_pi_apply i
+  have hj : Measurable (fun x : Fin m → LorentzSpin => x j) := measurable_pi_apply j
+  have hg : Measurable (fun x : Fin m → LorentzSpin => (x i)⁻¹ * x j) := hi.inv.mul hj
+  exact lorentzRapidity_measurable.comp hg
 
-private theorem daughterSlots_explicit : daughterSlots =
+theorem daughterRelativeRapidity_le_measurable {m : ℕ} (i j : Fin m) (R : ℝ) :
+    MeasurableSet {x : Fin m → LorentzSpin | relativeRapidity (x i) (x j) ≤ R} :=
+  (daughterRelativeRapidity_measurable i j) (measurableSet_Iic (a := R))
+
+theorem squareShortPathSector_measurable (R : ℝ) :
+    MeasurableSet (squareShortPathSector R) :=
+  (daughterRelativeRapidity_le_measurable 0 1 R).inter
+    ((daughterRelativeRapidity_le_measurable 1 2 R).inter
+      (daughterRelativeRapidity_le_measurable 2 3 R))
+
+theorem daughterSlots_explicit : daughterSlots =
     {(0,1), (0,2), (0,3), (0,4), (1,2), (1,3), (1,4), (2,3), (2,4), (3,4)} := by decide
 
 noncomputable def squareShortRadial (a R : ℝ) (g : LorentzSpin) : ℝ :=

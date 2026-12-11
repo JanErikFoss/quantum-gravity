@@ -1,3 +1,4 @@
+import GrowingCutShortTriangle
 import GrowingCutShortSquare
 import GrowingCutShortPath
 import GrowingCutShortDisplacement
@@ -314,3 +315,10 @@ axioms of the principal declarations, including the compiled checks. -/
 #print axioms SpinSummability.GrowingCut.coherentDaughter_shortSquare_pointwise
 #print axioms SpinSummability.GrowingCut.coherentDaughter_shortSquare_lintegral
 #print axioms SpinSummability.GrowingCut.coherentDaughter_shortSquare_shell
+
+#print axioms SpinSummability.GrowingCut.triangleShortPathSector_measurable
+#print axioms SpinSummability.GrowingCut.triangleRadialLink_lintegral_lt_top
+#print axioms SpinSummability.GrowingCut.coherentDaughter_shortTriangle_pointwise
+#print axioms SpinSummability.GrowingCut.triangleRadialPath_lintegral
+#print axioms SpinSummability.GrowingCut.coherentDaughter_shortTriangle_lintegral
+#print axioms SpinSummability.GrowingCut.coherentDaughter_shortTriangle_shell
