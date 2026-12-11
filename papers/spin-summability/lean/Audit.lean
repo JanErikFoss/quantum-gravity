@@ -1,3 +1,4 @@
+import GrowingCutMagneticDaughter
 import GrowingCutTubeConvergence
 import GrowingCutOldLabels
 import GrowingCutAdmissibility
@@ -520,3 +521,12 @@ axioms of the principal declarations, including the compiled checks. -/
 #print axioms SpinSummability.GrowingCut.summable_growingDyadic_shells
 #print axioms SpinSummability.GrowingCut.coherentRefinement_growingTube_summable
 #print axioms SpinSummability.GrowingCut.coherentRefinement_allGrowingTubes_summable
+
+#print axioms SpinSummability.GrowingCut.lorentzMagneticWedge_entry_measurable
+#print axioms SpinSummability.GrowingCut.lorentzMagneticWedge_relative_split
+#print axioms SpinSummability.GrowingCut.lorentzOutwardWedge_radial
+#print axioms SpinSummability.GrowingCut.lorentzOutwardWedge_coherent
+#print axioms SpinSummability.GrowingCut.magneticDaughterIntegrand_integrable
+#print axioms SpinSummability.GrowingCut.refinementDaughter_magnetic_expansion
+#print axioms SpinSummability.GrowingCut.coherentRefinementCoefficient_magnetic_expansion
+#print axioms SpinSummability.GrowingCut.coherentResolution_oriented_leg

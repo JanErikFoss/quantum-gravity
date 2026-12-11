@@ -827,8 +827,24 @@ coefficient over the exact tube and over the union of all
 fifteen cut representatives, with separate width constants
 and exponents if desired.
 
-The separate identity with the original invariant-space
-contraction remains to be checked. The convergence proof is
-for the coherent-integral coefficient defined here. It does
-not establish convergence on fixed-relative-width cut
+GrowingCutMagneticWedge.lean reconstructs the measurable
+physical wedge matrix from the one-leg coherent identities,
+proves its compact-frame covariance, and transfers the same
+radial bound to its individual magnetic entries. Both
+outward slots have an explicit bilinear coefficient with
+the magnetic index reversal and duality sign on the
+upper endpoint.
+
+GrowingCutMagneticDaughter.lean proves absolute
+integrability of every magnetic daughter coefficient and
+expands the five-daughter coherent integral as a finite
+sum of products of these coefficients. It also verifies
+that one shared ray in opposite orientations integrates
+to exactly the signed magnetic pairing, with one dimension
+factor. What remains is to assemble the shared endpoint
+incidences in this expansion and identify the resulting
+magnetic contraction with the contraction on the invariant
+spaces. The convergence theorem already applies to the
+coherent-integral coefficient defined here. It does not
+establish convergence on fixed-relative-width cut
 neighborhoods or on the unrestricted ten-spin domain.
