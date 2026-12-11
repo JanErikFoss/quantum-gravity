@@ -8,7 +8,7 @@ namespace SpinSummability.GrowingCut
 open MeasureTheory Set
 open scoped ENNReal
 
-private theorem lintegral_fin_coordinate_prod {X : Type*} [MeasurableSpace X]
+theorem lintegral_fin_coordinate_prod {X : Type*} [MeasurableSpace X]
     (μ : Measure X) [SigmaFinite μ] (n : ℕ) (f : Fin n → X → ℝ≥0∞)
     (hf : ∀ i, Measurable (f i)) :
     (∫⁻ x : Fin n → X, ∏ i, f i (x i) ∂(Measure.pi fun _ : Fin n => μ)) =
@@ -94,6 +94,27 @@ private theorem arrayMeasurableEquiv_measurePreserving {X Y : Type*}
   apply Finset.prod_congr rfl
   intro i _
   rw [← Measure.map_apply e.measurable (hs i),h.map_eq]
+
+/-- Split an arbitrary finite list of physical group coordinates into
+their upper-half-space positions and independent compact rotations. -/
+noncomputable def lorentzArrayCoordinates (n : ℕ) :
+    ((Fin n → UpperPoint) × (Fin n → SpinRotation)) ≃ᵐ (Fin n → LorentzSpin) :=
+  (arrayPair n).trans (arrayMeasurableEquiv n upperDecomp.symm)
+
+theorem lorentzArrayCoordinates_apply (n : ℕ) (z : (Fin n → UpperPoint) × (Fin n → SpinRotation))
+    (i : Fin n) :
+    lorentzArrayCoordinates n z i =
+      upperFrame (z.1 i).1 (z.1 i).2 * includeSpinRotation (z.2 i) := rfl
+
+theorem lorentzArrayCoordinates_measurePreserving (n : ℕ) :
+    MeasurePreserving (lorentzArrayCoordinates n)
+      ((Measure.pi fun _ : Fin n => upperCandidateVolume).prod
+        (Measure.pi fun _ : Fin n => spinRotationHaar))
+      (Measure.pi fun _ : Fin n => lorentzChartHaar) := by
+  have h : MeasurePreserving upperDecomp.symm (upperCandidateVolume.prod spinRotationHaar)
+      lorentzChartHaar := ⟨upperDecomp.symm.measurable,rfl⟩
+  exact (arrayMeasurableEquiv_measurePreserving _ _ n upperDecomp.symm h).comp
+    (arrayPair_measurePreserving upperCandidateVolume spinRotationHaar n)
 
 abbrev DaughterBase := Fin 4 → UpperPoint
 abbrev DaughterRotation := Fin 4 → SpinRotation

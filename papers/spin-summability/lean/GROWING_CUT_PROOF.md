@@ -500,3 +500,18 @@ triangle and square. The pointwise replacement is for the radial
 kernel only. The physical short wedge must still be integrated at
 its original child position and combined with the long endpoint
 averages.
+
+GrowingCutMixedTriangle.lean verifies the complete mixed daughter
+for the marking with the (1,2) wedge long and the (2,3) wedge short.
+No condition is imposed on the closing (1,3) edge. The proof uses
+the actual four-group product Haar measure, with the short wedge
+evaluated at the uncollapsed child. The collapsed radial kernel is
+integrated over the three retained groups. The weighted compact
+averages at the two long endpoints each give 8/(n_long+2), at fixed
+boost positions, and the short child gives (n_short+2)^(-2+4η).
+The resulting constant is uniform over the unit spinors. In
+particular at η = 1/12 the power is K^(-11/3) when both doubled
+spin scales plus two are at least K and the short doubled spin is
+positive. This is one indexed representative, not yet the union
+over all triangle markings. Permuting the active variables, and
+covering the mixed square markings, remain to be verified.

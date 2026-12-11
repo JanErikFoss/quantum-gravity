@@ -121,7 +121,7 @@ theorem spinRotate_haar_long_endpoint (μ : Measure SpinRotation) [IsProbability
     restrict_Ioo_eq_restrict_Ioc, ← intervalIntegral.integral_of_le zero_le_one]
   exact long_endpoint_average n hq hq'
 
-private theorem spinRotate_fixed_spinor_measurable (z : Spinor) :
+theorem spinRotate_fixed_spinor_measurable (z : Spinor) :
     Measurable (fun g : SpinRotation => spinRotate g z) := by
   simp_rw [spinRotate_eq]
   exact (((spinRotation_entry_measurable 0 0).mul_const z.1).add
@@ -129,7 +129,7 @@ private theorem spinRotate_fixed_spinor_measurable (z : Spinor) :
     ((((Complex.continuous_conj.measurable.comp (spinRotation_entry_measurable 0 1)).neg).mul_const z.1).add
       ((Complex.continuous_conj.measurable.comp (spinRotation_entry_measurable 0 0)).mul_const z.2))
 
-private theorem spinRotate_fixed_rotation_measurable (g : SpinRotation) :
+theorem spinRotate_fixed_rotation_measurable (g : SpinRotation) :
     Measurable (spinRotate g) := by
   change Measurable (fun z : Spinor => spinRotate g z)
   simp_rw [spinRotate_eq]
