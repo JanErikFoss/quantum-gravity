@@ -1,3 +1,4 @@
+import GrowingCutCycleAssembly
 import GrowingCutSharedWindows
 import GrowingCutRetainedWindow
 import GrowingCutRareMagnetic
@@ -483,3 +484,10 @@ axioms of the principal declarations, including the compiled checks. -/
 #print axioms SpinSummability.GrowingCut.refinementRetainedWindow_measure
 #print axioms SpinSummability.GrowingCut.refinementRetainedWindow_real_le
 #print axioms SpinSummability.GrowingCut.coherentRefinementCoefficient_retained_le
+
+#print axioms SpinSummability.GrowingCut.localCut_routes
+#print axioms SpinSummability.GrowingCut.refinementDaughter_active_slot
+#print axioms SpinSummability.GrowingCut.refinementDaughter_cut_bound
+#print axioms SpinSummability.GrowingCut.refinementRayIntegrand_cut_bound
+#print axioms SpinSummability.GrowingCut.cutDaughter_cycle_sum
+#print axioms SpinSummability.GrowingCut.coherentRefinementCoefficient_cut_bound

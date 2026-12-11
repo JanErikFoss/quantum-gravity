@@ -765,11 +765,17 @@ retained volumes. The complement can fail at any incidence;
 the projector estimate then survives all four Lorentz
 integrations of that daughter and bounds the whole product.
 
-The resulting coefficient estimate has a retained term
-with the full product of ten local volume weights and a
-discarded term with exponential suppression. The retained
-term still takes the bound for the product of the five
-daughter amplitudes as an input. Connecting the cut-indexed
-cycles to those amplitudes, turning the volume product into
-a per-face power, and proving the shell count and summability
-are separate remaining steps.
+GrowingCutCycleAssembly.lean applies the full triangle and
+square Haar bounds to the retained term. The local partition
+of the four apex nodes is sorted, and its complementary
+cycles are routed to the physical daughter bounds using the
+actual node permutations. It verifies the crossing spins
+match the global old-edge labels and the EPRL phases. The
+cycle powers add to three times the crossing-face count s,
+using kernel-checked finite decisions rather than compiled
+decisions. The resulting coherent coefficient bound has
+the K^(-3s) Haar factor times the product of ten local volume
+weights, plus a separately suppressed discarded term. The
+remaining steps include converting the volume product into
+a per-face power and connecting this estimate to the
+admissible shell count and the infinite spin sum.
