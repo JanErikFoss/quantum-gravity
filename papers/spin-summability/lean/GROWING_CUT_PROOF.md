@@ -637,3 +637,17 @@ shared-ray tuples. This bound is tailored to the growing-cut
 tubes. It does not verify the sharper comparable-three-spin
 window estimate needed away from the cut tubes and does not
 show that the discarded-ray projector norm is small.
+
+GrowingCutMagneticWindow.lean identifies the physical spin action
+of axial rotations on each magnetic component, with charge 2m-n
+for component m of doubled spin n. On tensor states in the
+invariant projector image the total charge vanishes exactly.
+For any selected set of legs the partial charge is therefore
+confined to the band of width given by the sum of the omitted
+doubled spins. In particular, the three internal legs at a shared
+tetrahedron leave only the fixed boundary spin as band width.
+The squared norm of the physical projected coherent tensor is
+bounded by the exact finite product-binomial weight inside that
+band, in any compactly rotated axis. Converting this band mass
+to a quantitative bound outside a vector-closure window still
+requires the axis-alignment and concentration estimates.

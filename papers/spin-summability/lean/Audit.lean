@@ -1,3 +1,4 @@
+import GrowingCutMagneticWindow
 import GrowingCutRayCap
 import GrowingCutPhysicalIncidence
 import GrowingCutPhysicalSpinAction
@@ -417,3 +418,11 @@ axioms of the principal declarations, including the compiled checks. -/
 #print axioms SpinSummability.GrowingCut.threeCoherentRayMeasure_closureWindow_le
 #print axioms SpinSummability.GrowingCut.rayClosureWindow_shell_le
 #print axioms SpinSummability.GrowingCut.independentRayClosureWindows_le
+
+#print axioms SpinSummability.GrowingCut.physicalSpinAction_polarRotation
+#print axioms SpinSummability.GrowingCut.physicalTensorAction_polarRotation
+#print axioms SpinSummability.GrowingCut.physicalInvariantProjector_support
+#print axioms SpinSummability.GrowingCut.physicalInvariantProjector_norm_sq_le_window
+#print axioms SpinSummability.GrowingCut.physicalInvariantProjector_norm_sq_le_partial_band
+#print axioms SpinSummability.GrowingCut.physicalInvariantProjector_coherent_rotate
+#print axioms SpinSummability.GrowingCut.physicalInvariantProjector_coherent_binomial_band
