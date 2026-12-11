@@ -59,12 +59,12 @@ theorem centeredMagneticCoin_mgf (p t : ℝ) (hp : p ∈ Icc (0 : ℝ) 1) :
 
 noncomputable def magneticMean (n : ℕ) (p : ℝ) : ℝ := (n : ℝ)*(2*p-1)
 
-/-- Centered binomial moment generating function in the actual
-magnetic normalization, where a spin-1/2 has doubled charge ±1. -/
-theorem magneticBinomial_mgf (n : ℕ) (p t : ℝ) (hp : p ∈ Icc (0 : ℝ) 1) :
+/-- Lift a one-coin moment bound to the exact physical binomial mass. -/
+theorem magneticBinomial_mgf_of_coin (n : ℕ) (p t D : ℝ) (hp : p ∈ Icc (0 : ℝ) 1)
+    (hcoin : p * Real.exp (t*(2*(1-p))) + (1-p) * Real.exp (t*(-2*p)) ≤ Real.exp D) :
     (∑ j : Fin (n+1), poleMass n j p *
       Real.exp (t * (magneticCharge n j - magneticMean n p))) ≤
-      Real.exp ((n : ℝ)*t^2/2) := by
+      Real.exp ((n : ℝ)*D) := by
   let U := p * Real.exp (t*(2*(1-p)))
   let V := (1-p) * Real.exp (t*(-2*p))
   have hU : 0 ≤ U := mul_nonneg hp.1 (Real.exp_pos _).le
@@ -88,10 +88,14 @@ theorem magneticBinomial_mgf (n : ℕ) (p t : ℝ) (hp : p ∈ Icc (0 : ℝ) 1) 
       ring
     · exact Fin.sum_univ_eq_sum_range (fun j : ℕ => U^j * V^(n-j) * n.choose j) _
   rw [he]
-  exact (pow_le_pow_left₀ (add_nonneg hU hV) (centeredMagneticCoin_mgf p t hp) n).trans_eq (by
-    rw [← Real.exp_nat_mul]
-    congr 1
-    ring)
+  exact (pow_le_pow_left₀ (add_nonneg hU hV) hcoin n).trans_eq (by rw [Real.exp_nat_mul])
+
+theorem magneticBinomial_mgf (n : ℕ) (p t : ℝ) (hp : p ∈ Icc (0 : ℝ) 1) :
+    (∑ j : Fin (n+1), poleMass n j p *
+      Real.exp (t * (magneticCharge n j - magneticMean n p))) ≤
+      Real.exp ((n : ℝ)*t^2/2) := by
+  convert magneticBinomial_mgf_of_coin n p t (t^2/2) hp (centeredMagneticCoin_mgf p t hp) using 1
+  ring_nf
 
 theorem magneticBinomial_mass (n : ℕ) (p : ℝ) :
     (∑ j : Fin (n+1), poleMass n j p) = 1 := by
@@ -123,11 +127,13 @@ theorem tensorPoleMass_nonneg (p : ι → ℝ) (hp : ∀ i, p i ∈ Icc (0 : ℝ
   exact mul_nonneg (mul_nonneg (pow_nonneg (hp i).1 _) (pow_nonneg (sub_nonneg.mpr (hp i).2) _))
     (Nat.cast_nonneg _)
 
-theorem partialMagnetic_mgf (s : Finset ι) (p : ι → ℝ) (t : ℝ)
-    (hp : ∀ i, p i ∈ Icc (0 : ℝ) 1) :
+theorem partialMagnetic_mgf_of_coins (s : Finset ι) (p D : ι → ℝ) (t : ℝ)
+    (hp : ∀ i, p i ∈ Icc (0 : ℝ) 1)
+    (hcoin : ∀ i, p i * Real.exp (t*(2*(1-p i))) +
+      (1-p i) * Real.exp (t*(-2*p i)) ≤ Real.exp (D i)) :
     (∑ a : CoherentMagneticTuple n, tensorPoleMass n p a *
       Real.exp (t*(partialMagneticValue n s a - partialMagneticMean n s p))) ≤
-      Real.exp (partialMagneticCount n s * t^2/2) := by
+      Real.exp (∑ i ∈ s, (n i : ℝ) * D i) := by
   let f (i : ι) (j : Fin (n i+1)) :=
     poleMass (n i) j (p i) *
       (if i ∈ s then Real.exp (t*(magneticCharge (n i) j - magneticMean (n i) (p i))) else 1)
@@ -139,10 +145,10 @@ theorem partialMagnetic_mgf (s : Finset ι) (p : ι → ℝ) (t : ℝ)
     congr 1
     rw [← Finset.prod_filter, Finset.filter_univ_mem]
   simp_rw [he, ← Fintype.prod_sum]
-  let E (i : ι) := if i ∈ s then Real.exp ((n i : ℝ)*t^2/2) else 1
+  let E (i : ι) := if i ∈ s then Real.exp ((n i : ℝ)*D i) else 1
   have hb (i : ι) : (∑ j, f i j) ≤ E i := by
     by_cases hi : i ∈ s
-    · simpa only [f, E, if_pos hi] using magneticBinomial_mgf (n i) (p i) t (hp i)
+    · simpa only [f, E, if_pos hi] using magneticBinomial_mgf_of_coin (n i) (p i) t (D i) (hp i) (hcoin i)
     · simp only [f, E, if_neg hi, mul_one, magneticBinomial_mass, le_refl]
   have hpos (i : ι) : 0 ≤ ∑ j, f i j := by
     apply Finset.sum_nonneg
@@ -156,8 +162,22 @@ theorem partialMagnetic_mgf (s : Finset ι) (p : ι → ℝ) (t : ℝ)
       · exact zero_le_one
     exact mul_nonneg (mul_nonneg (mul_nonneg h₁ h₂) (Nat.cast_nonneg _)) h₃
   refine (Finset.prod_le_prod (fun i _ => hpos i) (fun i _ => hb i)).trans_eq ?_
-  unfold E partialMagneticCount
-  rw [← Finset.prod_filter, Finset.filter_univ_mem, ← Real.exp_sum, Finset.sum_mul, Finset.sum_div]
+  unfold E
+  rw [← Finset.prod_filter, Finset.filter_univ_mem, ← Real.exp_sum]
+
+theorem partialMagnetic_mgf (s : Finset ι) (p : ι → ℝ) (t : ℝ)
+    (hp : ∀ i, p i ∈ Icc (0 : ℝ) 1) :
+    (∑ a : CoherentMagneticTuple n, tensorPoleMass n p a *
+      Real.exp (t*(partialMagneticValue n s a - partialMagneticMean n s p))) ≤
+      Real.exp (partialMagneticCount n s * t^2/2) := by
+  convert partialMagnetic_mgf_of_coins n s p (fun _ => t^2/2) t hp
+    (fun i => centeredMagneticCoin_mgf (p i) t (hp i)) using 1
+  unfold partialMagneticCount
+  rw [Finset.sum_mul, Finset.sum_div]
+  congr 1
+  apply Finset.sum_congr rfl
+  intro i _
+  ring
 
 /-- A band below the mean has exponentially small weight.
 Only the summed doubled spins of the observed legs enter the
@@ -278,6 +298,21 @@ private theorem spinorBloch_south_inner (z : Spinor) (hz : spinorSize z = 1) :
   unfold spinorSize at hz
   linarith
 
+/-- A common compact rotation measures magnetic charge along a
+prescribed unit Bloch direction, with the south-pole sign convention. -/
+theorem magneticAxis_align (w : BlochSpace) (hw : ‖w‖ = 1) :
+    ∃ g : SpinRotation, ∀ z : Spinor, spinorSize z = 1 →
+      2*‖(spinRotate g z).1‖^2 - 1 = - ⟪w, spinorBloch z⟫ := by
+  obtain ⟨u, hu, hb⟩ := spinorBloch_surjective_unit w hw
+  let k := spinRotationTranspose (coherentPoleFrame u hu)
+  have hk : spinRotate k ((0,1) : Spinor) = u := coherentPoleFrame_transpose u hu
+  refine ⟨k⁻¹, fun z hz => ?_⟩
+  have h1 := spinorBloch_south_inner (spinRotate k⁻¹ z)
+    ((spinRotate_size _ _).trans hz)
+  have h2 := spinorBloch_rotate_inner k ((0,1) : Spinor) (spinRotate k⁻¹ z)
+  rw [hk, magneticSpinRotate_inv, hb, h1] at h2
+  linarith
+
 omit [Fintype ι] [DecidableEq ι] in
 /-- Choose the axis opposite the closure residual. The mean
 total magnetic charge is then exactly the residual norm. -/
@@ -292,17 +327,10 @@ theorem magneticClosure_align (s : Finset ι) (z : ι → Spinor) (hz : ∀ i, s
     dsimp only [w]
     rw [norm_smul, norm_neg, Real.norm_eq_abs, abs_of_nonneg (inv_nonneg.mpr hV.le),
       inv_mul_cancel₀ hV.ne']
-  obtain ⟨u, hu, hb⟩ := spinorBloch_surjective_unit w hw
-  let k := spinRotationTranspose (coherentPoleFrame u hu)
-  have hk : spinRotate k ((0,1) : Spinor) = u := coherentPoleFrame_transpose u hu
-  refine ⟨k⁻¹, ?_⟩
-  have he (i : ι) : 2*‖(spinRotate k⁻¹ (z i)).1‖^2 - 1 =
-      - ⟪w, spinorBloch (z i)⟫ := by
-    have h1 := spinorBloch_south_inner (spinRotate k⁻¹ (z i))
-      ((spinRotate_size _ _).trans (hz i))
-    have h2 := spinorBloch_rotate_inner k ((0,1) : Spinor) (spinRotate k⁻¹ (z i))
-    rw [hk, magneticSpinRotate_inv, hb, h1] at h2
-    linarith
+  obtain ⟨g,hg⟩ := magneticAxis_align w hw
+  refine ⟨g, ?_⟩
+  have he (i : ι) : 2*‖(spinRotate g (z i)).1‖^2 - 1 =
+      - ⟪w, spinorBloch (z i)⟫ := hg (z i) (hz i)
   unfold partialMagneticMean magneticMean
   calc
     _ = ∑ i ∈ s, - ⟪w, (n i : ℝ) • spinorBloch (z i)⟫ := by

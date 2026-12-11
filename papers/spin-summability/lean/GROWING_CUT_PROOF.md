@@ -723,12 +723,24 @@ bound, using surjectivity of the projective Bloch map. Fubini
 multiplies the two estimates. In particular, if a is the
 largest spin, c ≥ 1 the smallest, τ ≤ a/2, τ² ≤ a L, and the
 deficit band has width at most L sqrt(1+c), the retained
-volume is at most 2 L² / ((1+a) sqrt(1+c)). The second-axis
-concentration estimate must still justify this deficit
-band for the physical projector, and the c = 0 and small-a
-cases still need to be combined with it. For the growing-tube
-theorem it suffices to use the weaker spectator-dependent
-width: the reverse triangle inequality already gives
-0 ≤ b+c-r ≤ 2c, so the rare-excitation mean of the smaller
-pair is at most c. This does not require the stronger
-slack-dependent localization used elsewhere in the paper.
+volume is at most 2 L² / ((1+a) sqrt(1+c)).
+
+GrowingCutRareMagnetic.lean verifies second-axis rejection
+for the actual four-leg invariant projector. Mathlib's
+exponential Taylor bound gives a centered coin moment bound
+in the smaller of the two outcome probabilities. Finite
+binomial and tensor-product factorization and a signed
+Chernoff tilt give a squared projector norm of at most
+exp(-L) once the magnetic gap is at least
+4(sqrt(M L) + L), where M bounds the total rare-excitation
+mean. For the axis of the sum of the two smaller weighted
+rays, the reverse triangle inequality gives their total
+rare-excitation mean at most c. The first closure ball adds
+at most τ²/(2a) from the largest spin. The actual deficit
+rejection threshold is therefore
+B + τ²/a + 4(sqrt((c + τ²/(2a)) L) + L) for the absolute
+difference |a-r|. This is the spectator-dependent width
+needed for the growing tubes, not the stronger slack-dependent
+localization used elsewhere. It still needs to be combined
+with the geometric cap and interval estimate, including the
+c = 0 and small-a cases, and applied on the glued ray space.
