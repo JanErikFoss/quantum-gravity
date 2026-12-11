@@ -1,3 +1,4 @@
+import GrowingCutGluing
 import GrowingCutDaughterRejection
 import GrowingCutMagneticConcentration
 import GrowingCutMagneticWindow
@@ -438,3 +439,9 @@ axioms of the principal declarations, including the compiled checks. -/
 
 #print axioms SpinSummability.GrowingCut.coherentDaughter_compact_incidence_discarded_le
 #print axioms SpinSummability.GrowingCut.coherentDaughterAmplitude_discarded_le
+
+#print axioms SpinSummability.GrowingCut.sharedApexRay_swap
+#print axioms SpinSummability.GrowingCut.refinementLocalRay_spin_symm
+#print axioms SpinSummability.GrowingCut.refinementRayIntegrand_integrable
+#print axioms SpinSummability.GrowingCut.refinementRayIntegrand_discarded_le
+#print axioms SpinSummability.GrowingCut.coherentRefinementCoefficient_partition_le
