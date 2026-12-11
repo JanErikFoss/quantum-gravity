@@ -119,7 +119,7 @@ private theorem spinRayUnit_ray (x : SpinRay) : spinorRay (spinRayUnit x) = x :=
   | infty => simp [spinRayUnit_infty,spinorRay]
   | coe z => rw [spinRayUnit_coe,affineUnit_ray]
 
-private theorem scaled_of_unit_same_ray {u v : Spinor} (hu : spinorSize u = 1)
+theorem scaled_of_unit_same_ray {u v : Spinor} (hu : spinorSize u = 1)
     (hv : spinorSize v = 1) (he : spinorRay u = spinorRay v) :
     ∃ c : ℂ, ‖c‖ = 1 ∧ c • v = u := by
   have hnu := spinorSize_unit_ne_zero hu

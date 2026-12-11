@@ -707,6 +707,28 @@ power of each internal dimension. Taking the complement of
 the omitted triple gives exactly the old-edge indexing used
 in the cut and shell counts. Still to verify are equality
 with the original invariant-space contraction and the
-application of the cut-specific bounds to this partition. In particular the simple two-large-spin cap does
-not yet recover the paper's refined spectator-dependent
-volume at all ten shared tetrahedra.
+application of the cut-specific bounds to this partition. The simple two-large-spin cap does not by itself recover the
+paper's refined spectator-dependent volume at all ten shared
+tetrahedra.
+
+GrowingCutRayBandVolume.lean verifies the geometric step of
+the refined bound for positive smaller spin. The exact
+uniform pole law controls every overlap interval. The
+squared norm of the two smaller weighted Bloch vectors is
+affine in this overlap. Clipping the norm interval at zero
+and at the sum of those two spins gives a deficit interval
+bound of width divided by the smaller spin. At fixed smaller
+rays, the largest ray satisfies a conditional antipodal cap
+bound, using surjectivity of the projective Bloch map. Fubini
+multiplies the two estimates. In particular, if a is the
+largest spin, c ≥ 1 the smallest, τ ≤ a/2, τ² ≤ a L, and the
+deficit band has width at most L sqrt(1+c), the retained
+volume is at most 2 L² / ((1+a) sqrt(1+c)). The second-axis
+concentration estimate must still justify this deficit
+band for the physical projector, and the c = 0 and small-a
+cases still need to be combined with it. For the growing-tube
+theorem it suffices to use the weaker spectator-dependent
+width: the reverse triangle inequality already gives
+0 ≤ b+c-r ≤ 2c, so the rare-excitation mean of the smaller
+pair is at most c. This does not require the stronger
+slack-dependent localization used elsewhere in the paper.

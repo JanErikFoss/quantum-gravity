@@ -98,10 +98,12 @@ private theorem spinRayPole_map_prob : Measure.map spinRayPole spinRayProb =
   rw [Measure.map_map spinRayPole_measurable spinRay_coe_measurable]
   simpa only [Function.comp_def, spinRayPole_coe] using affinePole_map
 
-/-- For a fixed first ray, the small-overlap cap of the second
-ray has at most its uniform pole width. -/
-theorem rayOverlap_cap_le (u : SpinRay) (δ : ℝ) :
-    spinRayProb {v | rayOverlap u v ≤ δ} ≤ ENNReal.ofReal δ := by
+/-- Rotate the first ray to the south pole. The overlap is
+one minus the uniformly distributed pole coordinate of the second ray. -/
+theorem rayOverlap_uniform_coordinate (u : SpinRay) :
+    ∃ F : SpinRay → ℝ, Measurable F ∧
+      Measure.map F spinRayProb = volume.restrict (Ioo (0 : ℝ) 1) ∧
+      ∀ v, rayOverlap u v = 1 - F v := by
   let w := spinRayUnitSection u
   have hw := spinRayUnitSection_size u
   let g := spinRotationTranspose (coherentPoleFrame w hw)
@@ -128,11 +130,17 @@ theorem rayOverlap_cap_le (u : SpinRay) (δ : ℝ) :
     change Measure.map (spinRayPole ∘ (g⁻¹ • ·)) spinRayProb = _
     rw [← Measure.map_map spinRayPole_measurable (measurable_const_smul _),
       spinRayProb_invariant, spinRayPole_map_prob]
+  exact ⟨F, hF, hmap, he⟩
+
+/-- For a fixed first ray, the small-overlap cap of the second
+ray has at most its uniform pole width. -/
+theorem rayOverlap_cap_le (u : SpinRay) (δ : ℝ) :
+    spinRayProb {v | rayOverlap u v ≤ δ} ≤ ENNReal.ofReal δ := by
+  obtain ⟨F,hF,hmap,he⟩ := rayOverlap_uniform_coordinate u
   have hset : {v : SpinRay | rayOverlap u v ≤ δ} = F ⁻¹' Ici (1-δ) := by
     ext v
     change rayOverlap u v ≤ δ ↔ 1-δ ≤ F v
     rw [he]
-    change 1 - F v ≤ δ ↔ 1 - δ ≤ F v
     constructor <;> intro hh <;> linarith
   rw [hset, ← Measure.map_apply hF measurableSet_Ici, hmap,
     Measure.restrict_apply measurableSet_Ici]
@@ -140,6 +148,20 @@ theorem rayOverlap_cap_le (u : SpinRay) (δ : ℝ) :
     fun _ h => ⟨h.1,h.2.2⟩
   refine (measure_mono hsub).trans_eq ?_
   rw [Real.volume_Ico, show 1 - (1-δ) = δ by ring]
+
+/-- The same pole law controls every overlap interval, not just a cap. -/
+theorem rayOverlap_interval_le (u : SpinRay) (l h : ℝ) :
+    spinRayProb {v | rayOverlap u v ∈ Icc l h} ≤ ENNReal.ofReal (h-l) := by
+  obtain ⟨F,hF,hmap,he⟩ := rayOverlap_uniform_coordinate u
+  have hs : {v : SpinRay | rayOverlap u v ∈ Icc l h} = F ⁻¹' Icc (1-h) (1-l) := by
+    ext v
+    simp only [mem_setOf_eq, he, mem_preimage, mem_Icc]
+    constructor <;> rintro ⟨h₁,h₂⟩ <;> constructor <;> linarith
+  rw [hs, ← Measure.map_apply hF measurableSet_Icc, hmap, Measure.restrict_apply measurableSet_Icc]
+  refine (measure_mono Set.inter_subset_left).trans_eq ?_
+  rw [Real.volume_Icc]
+  congr 1
+  ring
 
 abbrev ThreeCoherentRays := SpinRay × SpinRay × SpinRay
 

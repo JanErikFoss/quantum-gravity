@@ -1,3 +1,4 @@
+import GrowingCutRayBandVolume
 import GrowingCutFaceWeights
 import GrowingCutGluing
 import GrowingCutDaughterRejection
@@ -451,3 +452,10 @@ axioms of the principal declarations, including the compiled checks. -/
 #print axioms SpinSummability.GrowingCut.refinementDimension_eq
 #print axioms SpinSummability.GrowingCut.oldEdgeOmittedTriangle_bijective
 #print axioms SpinSummability.GrowingCut.refinementDimension_oldEdges
+
+#print axioms SpinSummability.GrowingCut.rayOverlap_interval_le
+#print axioms SpinSummability.GrowingCut.rayBloch_spinorRay
+#print axioms SpinSummability.GrowingCut.pairDeficit_interval_le
+#print axioms SpinSummability.GrowingCut.rayClosure_conditional_cap
+#print axioms SpinSummability.GrowingCut.threeCoherentRayMeasure_closureBand_le
+#print axioms SpinSummability.GrowingCut.threeCoherentRayMeasure_closureBand_spin_le
