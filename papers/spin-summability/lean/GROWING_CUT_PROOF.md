@@ -751,7 +751,25 @@ volume is at most
 800 (2 B² + 12)² L² / ((1+a) sqrt(1+c)).
 This includes c = 0 (closure cap only) and small a
 (probability bound), even when all internal labels vanish.
-The next integration step is to pull these independently
-indexed windows back to the glued ray space, matching the
-projector at a chosen physical incidence, and multiply the
-ten retained volumes.
+GrowingCutSharedWindows.lean pulls those windows back to the
+actual glued ray space. It chooses the smaller daughter index
+as the canonical incidence of each shared tetrahedron and
+verifies that the physical compact projector sees that ray
+address. It sorts the three internal labels and keeps the old
+label last. GrowingCutProjectorReindex.lean proves the
+projector norm is unchanged by that spin-dependent leg
+permutation. The shared ray addresses are in bijection with
+tetrahedron and leg pairs, and reshaping their product
+probability measure proves exact multiplication of all ten
+retained volumes. The complement can fail at any incidence;
+the projector estimate then survives all four Lorentz
+integrations of that daughter and bounds the whole product.
+
+The resulting coefficient estimate has a retained term
+with the full product of ten local volume weights and a
+discarded term with exponential suppression. The retained
+term still takes the bound for the product of the five
+daughter amplitudes as an input. Connecting the cut-indexed
+cycles to those amplitudes, turning the volume product into
+a per-face power, and proving the shell count and summability
+are separate remaining steps.

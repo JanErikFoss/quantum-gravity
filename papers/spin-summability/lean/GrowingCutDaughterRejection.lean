@@ -36,22 +36,25 @@ theorem physicalDaughterIncidence_outward (data : DaughterData) (x : DaughterBas
   by_cases h : p.succ < daughterIncidenceNeighbor p j <;>
     simp [h, PhysicalIncidentWedge.outward]
 
-/-- Keep the cancellation of the offending compact integral before
-taking the norm and bounding the remaining integrations. -/
-theorem coherentDaughter_compact_incidence_discarded_le (data : DaughterData)
-    (p : Fin 4) (s : Finset (Fin 4)) {a : ℝ} (ha : 0 ≤ a) (ha' : a < 1)
-    (hN : 0 < partialMagneticCount (daughterIncidenceSpin data p) s)
-    (hgap : (∑ i ∈ Finset.univ \ s, (daughterIncidenceSpin data p i : ℝ)) <
-      ‖magneticClosureVector (daughterIncidenceSpin data p) s (daughterIncidenceRay data p)‖)
+/-- Projector norm attached to the physical incidence before the
+remaining boost and compact integrations. -/
+noncomputable def daughterIncidenceProjectedNorm (data : DaughterData) (p : Fin 4) : ℝ :=
+  let n := daughterIncidenceSpin data p
+  magneticTensorNorm n (physicalInvariantProjector n *ᵥ
+    tensorLegKet n (fun i => magneticKet (n i) (daughterIncidenceRay data p i)))
+
+theorem daughterIncidenceProjectedNorm_nonneg (data : DaughterData) (p : Fin 4) :
+    0 ≤ daughterIncidenceProjectedNorm data p := Real.sqrt_nonneg _
+
+/-- Keep the cancellation in the offending compact integral. -/
+theorem coherentDaughter_compact_incidence_projected_le (data : DaughterData)
+    (p : Fin 4) {a : ℝ} (ha : 0 ≤ a) (ha' : a < 1)
     (x : DaughterBase) (k : DaughterRotation) :
-    let n := daughterIncidenceSpin data p
-    let R := ‖magneticClosureVector n s (daughterIncidenceRay data p)‖
-    let B := ∑ i ∈ Finset.univ \ s, (n i : ℝ)
     ‖∫ u, coherentDaughterIntegrand data (daughterCoordinates (x, Function.update k p u))
       ∂spinRotationHaar‖ ≤
       (physicalWedgeRadialConstant a ^ 10 * daughterBaseRadial a x) *
-        Real.sqrt (Real.exp (-(R - B)^2 / (2 * partialMagneticCount n s))) := by
-  intro n R B
+        daughterIncidenceProjectedNorm data p := by
+  let n := daughterIncidenceSpin data p
   have hn : (fun j => (physicalDaughterIncidence data x k p j).n) = n :=
     funext (physicalDaughterIncidence_spin data x k p)
   have hz : (fun j => (physicalDaughterIncidence data x k p j).outward) =
@@ -70,31 +73,16 @@ theorem coherentDaughter_compact_incidence_discarded_le (data : DaughterData)
     change _ ≤ _ * P n (daughterIncidenceRay data p)
     change _ ≤ _ * P _ _ at H
     rwa [hn, hz] at H
-  refine hnorm.trans (mul_le_mul_of_nonneg_left ?_ ?_)
-  · have h := physicalInvariantProjector_discarded_rays_le n s
-      (daughterIncidenceRay data p) (daughterIncidenceRay_unit data p) hN hgap
-    have : 0 ≤ magneticTensorNorm n (physicalInvariantProjector n *ᵥ
-          tensorLegKet n (fun i => magneticKet (n i) (daughterIncidenceRay data p i))) :=
-      Real.sqrt_nonneg _
-    simpa only [Real.sqrt_sq this] using Real.sqrt_le_sqrt h
-  · exact mul_nonneg (by positivity) (Real.exp_pos _).le
+  exact hnorm
 
-/-- Full Lorentz Haar rejection bound for one daughter at fixed coherent rays.
-The incidence can be any of the four unfixed tetrahedra. -/
-theorem coherentDaughterAmplitude_discarded_le (data : DaughterData)
-    (p : Fin 4) (s : Finset (Fin 4)) {a : ℝ} (ha : 4/5 < a) (ha' : a < 1)
-    (hN : 0 < partialMagneticCount (daughterIncidenceSpin data p) s)
-    (hgap : (∑ i ∈ Finset.univ \ s, (daughterIncidenceSpin data p i : ℝ)) <
-      ‖magneticClosureVector (daughterIncidenceSpin data p) s (daughterIncidenceRay data p)‖) :
-    let n := daughterIncidenceSpin data p
-    let R := ‖magneticClosureVector n s (daughterIncidenceRay data p)‖
-    let B := ∑ i ∈ Finset.univ \ s, (n i : ℝ)
+/-- Any bound on the incidence projector stays valid under all four
+physical Lorentz integrations, with the spin-independent radial cost. -/
+theorem coherentDaughterAmplitude_projected_le (data : DaughterData)
+    (p : Fin 4) {a D : ℝ} (ha : 4/5 < a) (ha' : a < 1)
+    (hD : daughterIncidenceProjectedNorm data p ≤ D) :
     ‖coherentDaughterAmplitude lorentzChartHaar data‖ ≤
-      (physicalWedgeRadialConstant a ^ 10 *
-        Real.sqrt (Real.exp (-(R - B)^2 / (2 * partialMagneticCount n s)))) *
+      (physicalWedgeRadialConstant a ^ 10 * D) *
         ∫ x, daughterBaseRadial a x ∂daughterBaseVolume := by
-  intro n R B
-  let D := Real.sqrt (Real.exp (-(R - B)^2 / (2 * partialMagneticCount n s)))
   let C := physicalWedgeRadialConstant a ^ 10
   let A (z : DaughterBase × DaughterRotation) :=
     coherentDaughterIntegrand data (daughterCoordinates z)
@@ -133,9 +121,55 @@ theorem coherentDaughterAmplitude_discarded_le (data : DaughterData)
         rw [he u]
       change ‖∫ u, A (x, E.symm (u,k)) ∂spinRotationHaar‖ ≤ _
       rw [hfun]
-      exact coherentDaughter_compact_incidence_discarded_le data p s (by linarith) ha' hN hgap x _
+      refine (coherentDaughter_compact_incidence_projected_le data p (by linarith) ha' x _).trans ?_
+      exact mul_le_mul_of_nonneg_left hD (mul_nonneg (by positivity) (Real.exp_pos _).le)
     _ = _ := by
       simp only [integral_const, Measure.real, measure_univ, ENNReal.toReal_one, one_smul]
       ring
+
+/-- Keep the cancellation of the offending compact integral before
+taking the norm and bounding the remaining integrations. -/
+theorem coherentDaughter_compact_incidence_discarded_le (data : DaughterData)
+    (p : Fin 4) (s : Finset (Fin 4)) {a : ℝ} (ha : 0 ≤ a) (ha' : a < 1)
+    (hN : 0 < partialMagneticCount (daughterIncidenceSpin data p) s)
+    (hgap : (∑ i ∈ Finset.univ \ s, (daughterIncidenceSpin data p i : ℝ)) <
+      ‖magneticClosureVector (daughterIncidenceSpin data p) s (daughterIncidenceRay data p)‖)
+    (x : DaughterBase) (k : DaughterRotation) :
+    let n := daughterIncidenceSpin data p
+    let R := ‖magneticClosureVector n s (daughterIncidenceRay data p)‖
+    let B := ∑ i ∈ Finset.univ \ s, (n i : ℝ)
+    ‖∫ u, coherentDaughterIntegrand data (daughterCoordinates (x, Function.update k p u))
+      ∂spinRotationHaar‖ ≤
+      (physicalWedgeRadialConstant a ^ 10 * daughterBaseRadial a x) *
+        Real.sqrt (Real.exp (-(R - B)^2 / (2 * partialMagneticCount n s))) := by
+  intro n R B
+  have hnorm := coherentDaughter_compact_incidence_projected_le data p ha ha' x k
+  refine hnorm.trans (mul_le_mul_of_nonneg_left ?_ ?_)
+  · have h := physicalInvariantProjector_discarded_rays_le n s
+      (daughterIncidenceRay data p) (daughterIncidenceRay_unit data p) hN hgap
+    have h' : (daughterIncidenceProjectedNorm data p)^2 ≤ _ := h
+    simpa only [Real.sqrt_sq (daughterIncidenceProjectedNorm_nonneg data p)] using Real.sqrt_le_sqrt h'
+  · exact mul_nonneg (by positivity) (Real.exp_pos _).le
+
+/-- Full Lorentz Haar rejection bound for one daughter at fixed coherent rays.
+The incidence can be any of the four unfixed tetrahedra. -/
+theorem coherentDaughterAmplitude_discarded_le (data : DaughterData)
+    (p : Fin 4) (s : Finset (Fin 4)) {a : ℝ} (ha : 4/5 < a) (ha' : a < 1)
+    (hN : 0 < partialMagneticCount (daughterIncidenceSpin data p) s)
+    (hgap : (∑ i ∈ Finset.univ \ s, (daughterIncidenceSpin data p i : ℝ)) <
+      ‖magneticClosureVector (daughterIncidenceSpin data p) s (daughterIncidenceRay data p)‖) :
+    let n := daughterIncidenceSpin data p
+    let R := ‖magneticClosureVector n s (daughterIncidenceRay data p)‖
+    let B := ∑ i ∈ Finset.univ \ s, (n i : ℝ)
+    ‖coherentDaughterAmplitude lorentzChartHaar data‖ ≤
+      (physicalWedgeRadialConstant a ^ 10 *
+        Real.sqrt (Real.exp (-(R - B)^2 / (2 * partialMagneticCount n s)))) *
+        ∫ x, daughterBaseRadial a x ∂daughterBaseVolume := by
+  intro n R B
+  apply coherentDaughterAmplitude_projected_le data p ha ha'
+  have h := physicalInvariantProjector_discarded_rays_le n s
+    (daughterIncidenceRay data p) (daughterIncidenceRay_unit data p) hN hgap
+  have h' : (daughterIncidenceProjectedNorm data p)^2 ≤ _ := h
+  simpa only [Real.sqrt_sq (daughterIncidenceProjectedNorm_nonneg data p)] using Real.sqrt_le_sqrt h'
 
 end SpinSummability.GrowingCut

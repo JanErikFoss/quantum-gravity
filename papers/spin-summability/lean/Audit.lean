@@ -1,3 +1,4 @@
+import GrowingCutSharedWindows
 import GrowingCutRetainedWindow
 import GrowingCutRareMagnetic
 import GrowingCutRayBandVolume
@@ -472,3 +473,13 @@ axioms of the principal declarations, including the compiled checks. -/
 #print axioms SpinSummability.GrowingCut.tetraRetainedWindow_projector_rejection
 #print axioms SpinSummability.GrowingCut.tetraRetainedWindow_volume
 #print axioms SpinSummability.GrowingCut.tetraRetainedWindow_fixed_boundary
+
+#print axioms SpinSummability.GrowingCut.coherentDaughterAmplitude_projected_le
+#print axioms SpinSummability.GrowingCut.physicalProjectedKet_norm_reindex
+#print axioms SpinSummability.GrowingCut.canonicalAddress_bijective
+#print axioms SpinSummability.GrowingCut.canonicalOrdering_sorted
+#print axioms SpinSummability.GrowingCut.canonicalIncidence_projected_rejection
+#print axioms SpinSummability.GrowingCut.refinementRayIntegrand_window_compl_le
+#print axioms SpinSummability.GrowingCut.refinementRetainedWindow_measure
+#print axioms SpinSummability.GrowingCut.refinementRetainedWindow_real_le
+#print axioms SpinSummability.GrowingCut.coherentRefinementCoefficient_retained_le
