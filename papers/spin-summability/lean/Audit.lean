@@ -1,3 +1,4 @@
+import GrowingCutHaarProjector
 import GrowingCutCoherentResolution
 import GrowingCutSquareFull
 import GrowingCutMixedSquare
@@ -375,3 +376,11 @@ axioms of the principal declarations, including the compiled checks. -/
 #print axioms SpinSummability.GrowingCut.coherentResolution_tensor
 #print axioms SpinSummability.GrowingCut.projectedCoherentEntry_eq_ket
 #print axioms SpinSummability.GrowingCut.coherentResolution_projected
+
+#print axioms SpinSummability.GrowingCut.spinHaarAverage_invariant
+#print axioms SpinSummability.GrowingCut.spinHaarAverage_idempotent
+#print axioms SpinSummability.GrowingCut.spinHaarAverage_selfAdjoint
+#print axioms SpinSummability.GrowingCut.spinHaarAverage_fixed_iff
+#print axioms SpinSummability.GrowingCut.compactTensorAction_mulVec
+#print axioms SpinSummability.GrowingCut.compactTensorAction_incidence_le
+#print axioms SpinSummability.GrowingCut.compactTensorAction_coherent_resolution

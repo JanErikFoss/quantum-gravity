@@ -11,7 +11,7 @@ The full-width results in `CutFullWidth.lean` concern a different budget.
 | Normalized wedge coefficient in a long boost, magnetic estimate, and coherent-state binomial averaging | `GrowingCutLong.lean` defines the diagonal magnetic pairing, derives the binomial endpoint factors from a bound on the boost diagonal, and proves their uniform pole average. The projective Haar-to-pole law is now verified in GrowingCutSU2Orbit.lean. `GrowingCutWedge.lean` isolates the projective radial density and its beta majorant for the off-middle magnetic modes and verifies the full normalized scalar-envelope bound for the middle mode, given the unit-modulus phase. `GrowingCutOffMiddle.lean` uses mathlib’s beta integral and combines both cases into the long magnetic bound for the supplied scalar formula. `GrowingCutSpinor.lean` derives the formula for the axis boost from the homogeneous monomial on the normalized spinor chart. It proves the diagonal normalization at zero rapidity and cancellation between distinct magnetic modes. `GrowingCutProjectiveMeasure.lean` and `GrowingCutProjectiveJoint.lean` identify the normalized affine projective area with the product of uniform pole and azimuth coordinates. GrowingCutCartan.lean proves the decomposition in the actual SL(2,C) group with both axis frames in SU(2). GrowingCutCovariance.lean proves covariance of the normalized coherent projective integral. GrowingCutWedgeTransfer.lean identifies its finite magnetic expansion with the diagonal pairing and obtains the pointwise physical long-wedge bound. `GrowingCutCoherent.lean` derives the binomial weights of unit coherent spinors, proves the pole-exchange identity, and checks the long coherent wedge bound in the axis chart. `GrowingCutMobius.lean` proves the projective change of variables and the inverse-boost identity for the positive gamma-zero envelope, so the long-wedge bound uses both poles without assuming a symmetry of the absolute diagonal coefficients. `GrowingCutBeta.lean` verifies the finite-product beta-normalization ratio and its uniform bound for the off-middle modes. |
 | Short-edge estimates at fixed rays | Verified for the physical wedge in the short-jet, short-tube and short-integral modules. The integrated power is uniform in both unit coherent endpoints and in the fixed parent group element. |
 | One complete daughter integral | Verified for a complete physical all-long triangle or square in GrowingCutLongSelection.lean, and for the complete all-short square and triangle in GrowingCutShortSquare.lean and GrowingCutShortTriangle.lean, on the four-copy Lorentz Haar measure. GrowingCutTriangleFull.lean and GrowingCutSquareFull.lean cover all markings and prove the complete Haar bounds for the triangle and square respectively. GrowingCutPhysicalThickening.lean establishes the radial comparison in physical Lorentz Haar coordinates, including integrability after collapsing a single short leaf. |
-| Shared tetrahedron ray volume and discarded-ray error | GrowingCutCoherentResolution.lean verifies the weighted coherent identity on the shared legs before and after any orthogonal projection. Constructing and identifying the physical Haar projector and proving the magnetic concentration bounds remain. |
+| Shared tetrahedron ray volume and discarded-ray error | GrowingCutCoherentResolution.lean verifies the weighted coherent identity on the shared legs before and after any orthogonal projection. GrowingCutHaarProjector.lean verifies the Haar projector and incidence bound for continuous unitary leg actions. Identifying the physical magnetic action and proving the concentration estimates remain. |
 | Admissible label count and tail | Connect the tube count to the amplitude majorant. `LocalToGlobal.lean` already proves summability of polynomial times geometric shell envelopes. |
 
 The active graph alone supplies no bounds on wedge kernels or integrals.
@@ -578,3 +578,17 @@ idempotent matrix P to the tensor ket: the integral is exactly P.
 It does not yet construct P from compact SU(2) Haar averaging
 for the physical four-leg representation or quantify the gain
 from the retained ray window.
+
+GrowingCutHaarProjector.lean constructs the entrywise average on
+the actual normalized compact SU(2) Haar measure. For continuous
+matrix actions it proves invariance, idempotence and the fixed
+vector characterization. The inverse-adjoint law gives
+self-adjointness by Haar inversion. It tensors any finite family
+of such actions, proves the exact averaging identity for the
+product of incidence functionals, and derives the product of
+their Euclidean norms times the projected ket norm. This supplies
+the compact averaging argument for four leg actions and proves
+that the Haar average can be used in the projected coherent
+resolution. The input leg actions are still abstract: their
+agreement with the spin-n/2 action on coherentComponents and with
+the physical wedge functionals is not asserted by this module.
