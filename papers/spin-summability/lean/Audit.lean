@@ -1,3 +1,4 @@
+import GrowingCutShortJetTransport
 import GrowingCutShortPairDiff
 import GrowingCutShortUnitary
 import GrowingCutShortJetMixed
@@ -252,3 +253,10 @@ axioms of the principal declarations, including the compiled checks. -/
 #print axioms SpinSummability.GrowingCut.physicalSpinJet_smul
 #print axioms SpinSummability.GrowingCut.physicalSpinJetPair_weight_four
 #print axioms SpinSummability.GrowingCut.physicalSpinJetPair_skew
+
+#print axioms SpinSummability.GrowingCut.JetDirection.ad_matrix
+#print axioms SpinSummability.GrowingCut.spinJet_hasDerivAt_transport
+#print axioms SpinSummability.GrowingCut.physicalSpinJetPair_transport_weight_four
+#print axioms SpinSummability.GrowingCut.physicalSpinJetPair_transported_skew
+#print axioms SpinSummability.GrowingCut.lorentzSpin_entry_norm_le_of_rapidity
+#print axioms SpinSummability.GrowingCut.JetDirection.ad_size_le_of_rapidity

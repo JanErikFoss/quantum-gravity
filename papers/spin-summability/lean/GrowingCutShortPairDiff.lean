@@ -207,6 +207,16 @@ noncomputable def JetSpinPath.lorentz (a u v : ℂ) : JetSpinPath where
     ring
   pos_at r z := lorentzSpin_action_pos (lorentzJetPath a u v r) z
 
+@[simp] theorem JetSpinPath.lorentz_point_zero (a u v : ℂ) (z : Spinor) :
+    (JetSpinPath.lorentz a u v).point (0,z) = z := by
+  change (lorentzJetPath a u v 0).val • z = z
+  rw [lorentzJetPath_action]
+  simp
+
+theorem JetSpinPath.lorentz_vel_zero (a u v : ℂ) (z : Spinor) :
+    (JetSpinPath.lorentz a u v).vel (0,z) = (a * z.1 + u * z.2, -a * z.2 + v * z.1) := by
+  simp [JetSpinPath.lorentz, jetPathVelocity, jetPathX, jetPathY]
+
 theorem JetSpinPath.spinJet_deriv (P : JetSpinPath) (q ρ : ℝ) (e : SpinJetPowers)
     (r : ℝ) (z : Spinor) (hz : 0 < spinorSize z) :
     HasDerivAt (fun s => spinJet q ρ e (P.point (s,z)))

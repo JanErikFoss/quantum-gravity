@@ -1,5 +1,5 @@
 name = "SpinSummability"
-defaultTargets = ["RealTransfer", "CutFullWidth", "CutSignedTable", "BoostGeometry", "GrowingCutGraph", "GrowingCutLong", "GrowingCutWedge", "GrowingCutBeta", "GrowingCutRadial", "GrowingCutDaughter", "GrowingCutOffMiddle", "GrowingCutThickening", "GrowingCutSpinor", "GrowingCutMobius", "GrowingCutCoherent", "GrowingCutProjectiveMeasure", "GrowingCutProjectiveJoint", "GrowingCutProjectiveRotation", "GrowingCutOrbitMeasure", "GrowingCutSU2Orbit", "GrowingCutSpinorOrbit", "GrowingCutCartan", "GrowingCutCovariance", "GrowingCutWedgeTransfer", "GrowingCutWedgeBounded", "GrowingCutPhysicalDaughter", "GrowingCutUpperHalf", "GrowingCutUpperIntegral", "GrowingCutUpperJacobian", "GrowingCutUpperTransport", "GrowingCutLorentzGenerators", "GrowingCutUpperLeftInvariant", "GrowingCutHaar", "GrowingCutDaughterSplit", "GrowingCutLongSelection", "GrowingCutShortMoments", "GrowingCutShortCoefficients", "GrowingCutShortLadder", "GrowingCutShortBoost", "GrowingCutShortBoostPolynomial", "GrowingCutShortBoostNorm", "GrowingCutShortTransverse", "GrowingCutShortJet", "GrowingCutShortJetNorm", "GrowingCutShortJetRow", "GrowingCutShortJetMixed", "GrowingCutShortUnitary", "GrowingCutShortPairDiff"]
+defaultTargets = ["RealTransfer", "CutFullWidth", "CutSignedTable", "BoostGeometry", "GrowingCutGraph", "GrowingCutLong", "GrowingCutWedge", "GrowingCutBeta", "GrowingCutRadial", "GrowingCutDaughter", "GrowingCutOffMiddle", "GrowingCutThickening", "GrowingCutSpinor", "GrowingCutMobius", "GrowingCutCoherent", "GrowingCutProjectiveMeasure", "GrowingCutProjectiveJoint", "GrowingCutProjectiveRotation", "GrowingCutOrbitMeasure", "GrowingCutSU2Orbit", "GrowingCutSpinorOrbit", "GrowingCutCartan", "GrowingCutCovariance", "GrowingCutWedgeTransfer", "GrowingCutWedgeBounded", "GrowingCutPhysicalDaughter", "GrowingCutUpperHalf", "GrowingCutUpperIntegral", "GrowingCutUpperJacobian", "GrowingCutUpperTransport", "GrowingCutLorentzGenerators", "GrowingCutUpperLeftInvariant", "GrowingCutHaar", "GrowingCutDaughterSplit", "GrowingCutLongSelection", "GrowingCutShortMoments", "GrowingCutShortCoefficients", "GrowingCutShortLadder", "GrowingCutShortBoost", "GrowingCutShortBoostPolynomial", "GrowingCutShortBoostNorm", "GrowingCutShortTransverse", "GrowingCutShortJet", "GrowingCutShortJetNorm", "GrowingCutShortJetRow", "GrowingCutShortJetMixed", "GrowingCutShortUnitary", "GrowingCutShortPairDiff", "GrowingCutShortJetTransport"]
 
 [[require]]
 name = "mathlib"
@@ -215,3 +215,6 @@ name = "GrowingCutShortUnitary"
 
 [[lean_lib]]
 name = "GrowingCutShortPairDiff"
+
+[[lean_lib]]
+name = "GrowingCutShortJetTransport"

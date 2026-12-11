@@ -366,3 +366,14 @@ of the infinitesimal generator on every pair of physical jets.
 The common domain including transported jets, and the geometric
 gap and orbit-volume estimates, still need to be used to obtain
 decay of a general short wedge.
+
+GrowingCutShortJetTransport.lean identifies the direction of the
+differentiated transported jet with the traceless matrix g X g⁻¹.
+The differentiated pairing identity now holds for two physical jets
+independently transported by arbitrary Lorentz matrices. On a
+rapidity-R region the adjoint direction size remains at most
+(1+24 cosh R) times its original size. The coefficient bound is
+spin-independent and is obtained directly from the two-by-two
+Cartan Gram trace. The repeated transported centered estimates,
+the comparison of the two phase means with bivector mismatch, and
+the orbit-tube bound still need to be assembled.
