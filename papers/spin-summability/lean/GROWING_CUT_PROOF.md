@@ -876,21 +876,28 @@ covered by the growing-tube theorem.
 ## End-to-end theorem scope and reuse
 
 The pinned Lean build checks the theorem
-`projectedRefinement_allGrowingTubes_summable`. Its transitive axiom audit
+`boundaryTensor_allGrowingTubes_summable`. Its transitive axiom audit
 reports only `propext`, `Classical.choice` and `Quot.sound`. In particular, the
 tube theorem does not use the native decisions in the full-width audit.
 
 The theorem uses the normalized projective wedge with the minimal
 spin label and phase parameter rho = gamma n/2, for fixed real gamma.
-It fixes the exterior spins and normalized coherent boundary rays,
-uses the Lorentz Haar measure after fixing one node per daughter,
+It fixes the exterior spins and an arbitrary boundary tensor in the
+resulting finite tensor product. It uses the Lorentz Haar measure
+after fixing one node per daughter,
 and assigns one linear dimension factor per summed internal face.
 The signed magnetic pairing and compact invariant projectors are
 part of its coefficient. No regional majorant is a theorem input.
-An explicit Lean statement for the paper's general boundary-state
-extension would additionally connect this coefficient to finite
-linear combinations of projected boundary coherent products at the
-same exterior labels.
+GrowingCutBoundaryStates.lean proves that the physical Haar
+projectors are orthogonal and their fixed vectors are exactly the
+rotation-invariant tensors. It proves that the coherent tensors
+span the boundary space by the tensor resolution of identity and
+uses linearity to extend the summability result. The contraction
+projects the boundary node in each daughter as well. Rotating that
+node is absorbed by simultaneous left translation of the four
+Haar variables, which leaves the gauge-fixed daughter unchanged.
+Thus the theorem includes any fixed collection of boundary
+intertwiners, and any fixed linear combination of their products.
 
 The physical wedge, Haar measure, exact contraction, radial
 integrability, and shared-ray projector and rejection estimates

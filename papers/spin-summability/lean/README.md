@@ -1,5 +1,14 @@
 # Lean companion for Lorentzian EPRL spin summability
 
+The end-to-end growing-tube theorem is
+`boundaryTensor_allGrowingTubes_summable` in
+[GrowingCutBoundaryStates.lean](GrowingCutBoundaryStates.lean). It proves
+absolute convergence of the projected Lorentzian EPRL 1-to-5 coefficient
+at fixed exterior spins and arbitrary fixed boundary tensor, over all
+fifteen growing cut tubes. The [proof map](GROWING_CUT_PROOF.md) records the
+physical conventions, width bounds, axiom audit, and scope of reuse.
+This is distinct from the full-width and unrestricted ten-spin problems.
+
 ## Four-point sector
 
 This companion formalizes the [common-grid calculation in the paper](../spin_summability.pdf#page=10). The four-point quotient has one collapsed edge. The exponent budget combines powers for its surrounding daughter integrals, ray volumes, and integer label counts.

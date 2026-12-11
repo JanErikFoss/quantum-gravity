@@ -112,52 +112,93 @@ theorem daughterRightCompact_measurePreserving (k : DaughterRotation) :
   obtain ⟨z, rfl⟩ := daughterCoordinates.surjective x
   simp [daughterRightCompact, daughterCoordinates_apply, T, mul_assoc]
 
-noncomputable def compactDaughterChange (n : DaughterSlot → ℕ) (k : DaughterRotation)
+/-- Rotate all five node frames, then left translate to restore the fixed node. -/
+def daughterCompactReanchor (k : Fin 5 → SpinRotation) (x : Fin 4 → LorentzSpin) :
+    Fin 4 → LorentzSpin :=
+  fun i => (includeSpinRotation (k 0))⁻¹ * (x i * includeSpinRotation (k i.succ))
+
+theorem daughterCompactReanchor_position (k : Fin 5 → SpinRotation)
+    (x : Fin 4 → LorentzSpin) (i : Fin 5) :
+    daughterPosition (daughterCompactReanchor k x) i =
+      (includeSpinRotation (k 0))⁻¹ * (daughterPosition x i * includeSpinRotation (k i)) := by
+  refine Fin.cases ?_ (fun j => ?_) i
+  · simp [daughterPosition]
+  · rfl
+
+theorem daughterCompactReanchor_relative (k : Fin 5 → SpinRotation)
+    (x : Fin 4 → LorentzSpin) (i j : Fin 5) :
+    (daughterPosition (daughterCompactReanchor k x) i)⁻¹ *
+        daughterPosition (daughterCompactReanchor k x) j =
+      (daughterPosition x i * includeSpinRotation (k i))⁻¹ *
+        (daughterPosition x j * includeSpinRotation (k j)) := by
+  rw [daughterCompactReanchor_position, daughterCompactReanchor_position]
+  group
+
+theorem daughterCompactReanchor_measurePreserving (k : Fin 5 → SpinRotation) :
+    MeasurePreserving (daughterCompactReanchor k) daughterGroupVolume daughterGroupVolume := by
+  let T : (Fin 4 → LorentzSpin) → (Fin 4 → LorentzSpin) :=
+    fun x i => (includeSpinRotation (k 0))⁻¹ * x i
+  have hT : MeasurePreserving T daughterGroupVolume daughterGroupVolume :=
+    measurePreserving_pi _ _ (fun _ => measurePreserving_mul_left lorentzChartHaar _)
+  exact hT.comp (daughterRightCompact_measurePreserving (fun i => k i.succ))
+
+noncomputable def compactAllDaughterChange (n : DaughterSlot → ℕ) (k : Fin 5 → SpinRotation)
     (r v : DaughterMagneticIndex n) : ℂ :=
   ∏ e : DaughterWedge,
-    physicalSpinAction (n e.val) (spinRotationDual (daughterCompactPosition k e.val.1))
+    physicalSpinAction (n e.val) (spinRotationDual (k e.val.1))
         (r e).1 (v e).1 *
-      physicalSpinAction (n e.val) (spinRotationDual (daughterCompactPosition k e.val.2))
+      physicalSpinAction (n e.val) (spinRotationDual (k e.val.2))
         (r e).2 (v e).2
 
-theorem magneticDaughterIntegrand_rightCompact (n : DaughterSlot → ℕ) (ρ : DaughterSlot → ℝ)
-    (k : DaughterRotation) (v : DaughterMagneticIndex n) (x : Fin 4 → LorentzSpin) :
-    magneticDaughterIntegrand n ρ v (daughterRightCompact k x) =
+theorem magneticDaughterIntegrand_reanchor (n : DaughterSlot → ℕ) (ρ : DaughterSlot → ℝ)
+    (k : Fin 5 → SpinRotation) (v : DaughterMagneticIndex n) (x : Fin 4 → LorentzSpin) :
+    magneticDaughterIntegrand n ρ v (daughterCompactReanchor k x) =
       ∑ r : DaughterMagneticIndex n, magneticDaughterIntegrand n ρ r x *
-        compactDaughterChange n k r v := by
+        compactAllDaughterChange n k r v := by
   let W (e : DaughterWedge) (j : Fin (n e.val+1) × Fin (n e.val+1)) :=
     lorentzOutwardWedge (n e.val) (ρ e.val)
         ((daughterPosition x e.val.1)⁻¹ * daughterPosition x e.val.2) j.1 j.2 *
-      (physicalSpinAction (n e.val) (spinRotationDual (daughterCompactPosition k e.val.1))
+      (physicalSpinAction (n e.val) (spinRotationDual (k e.val.1))
           j.1 (v e).1 *
-        physicalSpinAction (n e.val) (spinRotationDual (daughterCompactPosition k e.val.2))
+        physicalSpinAction (n e.val) (spinRotationDual (k e.val.2))
           j.2 (v e).2)
   calc
     _ = ∏ e, ∑ j, W e j := by
       unfold magneticDaughterIntegrand
       apply Finset.prod_congr rfl
       intro e _
-      rw [daughterRightCompact_position, daughterRightCompact_position,
+      rw [daughterCompactReanchor_relative,
         lorentzOutwardWedge_relative_split, Fintype.sum_prod_type_right, Finset.sum_comm]
     _ = ∑ r : DaughterMagneticIndex n, ∏ e, W e (r e) := Fintype.prod_sum W
     _ = _ := by
-      simp only [W, Finset.prod_mul_distrib, magneticDaughterIntegrand, compactDaughterChange]
+      simp only [W, Finset.prod_mul_distrib, magneticDaughterIntegrand, compactAllDaughterChange]
 
-theorem magneticDaughterAmplitude_rightCompact (n : DaughterSlot → ℕ) (ρ : DaughterSlot → ℝ)
-    (k : DaughterRotation) (v : DaughterMagneticIndex n) :
+theorem magneticDaughterAmplitude_allCompact (n : DaughterSlot → ℕ) (ρ : DaughterSlot → ℝ)
+    (k : Fin 5 → SpinRotation) (v : DaughterMagneticIndex n) :
     magneticDaughterAmplitude n ρ v =
       ∑ r : DaughterMagneticIndex n, magneticDaughterAmplitude n ρ r *
-        compactDaughterChange n k r v := by
-  have h := daughterRightCompact_measurePreserving k
+        compactAllDaughterChange n k r v := by
+  have h := daughterCompactReanchor_measurePreserving k
   have hm := (magneticDaughterIntegrand_measurable n ρ v).aestronglyMeasurable
     (μ := daughterGroupVolume)
   have heq := integral_map h.measurable.aemeasurable (h.map_eq.symm ▸ hm)
   rw [h.map_eq] at heq
   unfold magneticDaughterAmplitude
   rw [heq]
-  simp_rw [magneticDaughterIntegrand_rightCompact]
+  simp_rw [magneticDaughterIntegrand_reanchor]
   rw [integral_finset_sum _ (fun r _ => (magneticDaughterIntegrand_integrable n ρ r).mul_const _)]
   simp_rw [integral_mul_const]
+
+noncomputable def compactDaughterChange (n : DaughterSlot → ℕ) (k : DaughterRotation)
+    (r v : DaughterMagneticIndex n) : ℂ :=
+  compactAllDaughterChange n (daughterCompactPosition k) r v
+
+theorem magneticDaughterAmplitude_rightCompact (n : DaughterSlot → ℕ) (ρ : DaughterSlot → ℝ)
+    (k : DaughterRotation) (v : DaughterMagneticIndex n) :
+    magneticDaughterAmplitude n ρ v =
+      ∑ r : DaughterMagneticIndex n, magneticDaughterAmplitude n ρ r *
+        compactDaughterChange n k r v :=
+  magneticDaughterAmplitude_allCompact n ρ (daughterCompactPosition k) v
 
 theorem compactDaughterChange_integrable (n : DaughterSlot → ℕ)
     (r v : DaughterMagneticIndex n) :
@@ -175,7 +216,7 @@ theorem compactDaughterChange_integrable (n : DaughterSlot → ℕ)
       (continuous_apply b).comp ((continuous_apply a).comp continuous_subtype_val)
     exact Complex.continuous_conj.comp (hentry.comp (hp i))
   refine Continuous.integrable_of_hasCompactSupport ?_ (HasCompactSupport.of_compactSpace _)
-  unfold compactDaughterChange
+  unfold compactDaughterChange compactAllDaughterChange
   apply continuous_finset_prod
   intro e _
   exact ((physicalSpinAction_continuous _ _ _).comp (hd e.val.1)).mul

@@ -1,3 +1,4 @@
+import GrowingCutBoundaryStates
 import GrowingCutIncidenceProjectors
 import GrowingCutOutwardCovariance
 import GrowingCutMagneticGluing
@@ -552,3 +553,11 @@ axioms of the principal declarations, including the compiled checks. -/
 #print axioms SpinSummability.GrowingCut.magneticDaughterAmplitude_eq_projected
 #print axioms SpinSummability.GrowingCut.magneticRefinementContraction_eq_projected
 #print axioms SpinSummability.GrowingCut.projectedRefinement_allGrowingTubes_summable
+
+#print axioms SpinSummability.GrowingCut.daughterCompactReanchor_measurePreserving
+#print axioms SpinSummability.GrowingCut.magneticDaughterAmplitude_eq_allProjected
+#print axioms SpinSummability.GrowingCut.coherentTensorKet_span
+#print axioms SpinSummability.GrowingCut.physicalInvariantProjector_orthogonal
+#print axioms SpinSummability.GrowingCut.physicalInvariantProjector_fixed_iff
+#print axioms SpinSummability.GrowingCut.boundaryTensorContraction_coherent
+#print axioms SpinSummability.GrowingCut.boundaryTensor_allGrowingTubes_summable
