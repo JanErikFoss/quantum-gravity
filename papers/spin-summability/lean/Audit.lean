@@ -1,3 +1,4 @@
+import GrowingCutPhysicalThickening
 import GrowingCutShortTriangle
 import GrowingCutShortSquare
 import GrowingCutShortPath
@@ -322,3 +323,12 @@ axioms of the principal declarations, including the compiled checks. -/
 #print axioms SpinSummability.GrowingCut.triangleRadialPath_lintegral
 #print axioms SpinSummability.GrowingCut.coherentDaughter_shortTriangle_lintegral
 #print axioms SpinSummability.GrowingCut.coherentDaughter_shortTriangle_shell
+
+#print axioms SpinSummability.GrowingCut.lorentzRapidity_continuous
+#print axioms SpinSummability.GrowingCut.lorentzChartHaar_shortRapidityBall_pos
+#print axioms SpinSummability.GrowingCut.centeredShortRapidityBall_measure
+#print axioms SpinSummability.GrowingCut.lorentzCompleteRadial_le_of_displacement
+#print axioms SpinSummability.GrowingCut.physicalCollapsedRadial_integrable
+#print axioms SpinSummability.GrowingCut.insertChildGroup_measurePreserving
+#print axioms SpinSummability.GrowingCut.oneLeafPhysicalRadial_le
+#print axioms SpinSummability.GrowingCut.oneLeafCollapsedRadial_integrable
