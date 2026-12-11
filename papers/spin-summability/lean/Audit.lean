@@ -1,3 +1,5 @@
+import GrowingCutAdmissibility
+import GrowingCutFaceVolume
 import GrowingCutCycleAssembly
 import GrowingCutSharedWindows
 import GrowingCutRetainedWindow
@@ -491,3 +493,12 @@ axioms of the principal declarations, including the compiled checks. -/
 #print axioms SpinSummability.GrowingCut.refinementRayIntegrand_cut_bound
 #print axioms SpinSummability.GrowingCut.cutDaughter_cycle_sum
 #print axioms SpinSummability.GrowingCut.coherentRefinementCoefficient_cut_bound
+
+#print axioms SpinSummability.GrowingCut.internalRayVolumeFactor_prod
+#print axioms SpinSummability.GrowingCut.sharedTetrahedron_card
+#print axioms SpinSummability.GrowingCut.tetraVolumeWeight_prod_le
+#print axioms SpinSummability.GrowingCut.refinementDimension_mul_tetraVolume_le
+#print axioms SpinSummability.GrowingCut.coherentRefinementCoefficient_cut_face_bound
+
+#print axioms SpinSummability.GrowingCut.physicalProjectedKet_norm_eq_zero_of_oversized
+#print axioms SpinSummability.GrowingCut.coherentRefinementCoefficient_eq_zero_of_not_admissible

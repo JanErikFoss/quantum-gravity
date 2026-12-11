@@ -44,7 +44,7 @@ private theorem sharedPair_injective : Function.Injective (fun t : SharedTetrahe
   · exact False.elim ((not_lt_of_ge hcd.le) (ha ▸ hb ▸ hab))
   · exact False.elim ((ne_of_lt hab) (ha.trans hb.symm))
 
-private theorem refinementRayFace_old_iff (t : SharedRayAddress) (v : SharedTetrahedron) :
+theorem refinementRayFace_old_iff (t : SharedRayAddress) (v : SharedTetrahedron) :
     refinementRayFace t = .inl v ↔ t = sharedOldRay v := by
   obtain ⟨⟨q, _ | r⟩, h⟩ := t
   · simp [refinementRayFace, sharedOldRay]

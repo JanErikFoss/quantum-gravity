@@ -775,7 +775,23 @@ cycle powers add to three times the crossing-face count s,
 using kernel-checked finite decisions rather than compiled
 decisions. The resulting coherent coefficient bound has
 the K^(-3s) Haar factor times the product of ten local volume
-weights, plus a separately suppressed discarded term. The
-remaining steps include converting the volume product into
-a per-face power and connecting this estimate to the
-admissible shell count and the infinite spin sum.
+weights, plus a separately suppressed discarded term. GrowingCutFaceVolume.lean converts the ten ray-volume factors
+into an inverse square root per internal leg, using the
+ordering of the largest and middle spins. Each internal face
+has three occurrences, so the exact fourth-power dimension
+weight is reduced to the five-halves power in the retained
+term. The theorem also verifies the twentieth power of the
+local window scale and keeps the full fourth-power weight
+only in the exponentially suppressed error.
+
+GrowingCutAdmissibility.lean verifies exact vanishing of the
+wired coherent coefficient if one spin on any shared
+tetrahedron exceeds the sum of its other three spins.
+Rotate the oversized coherent leg to the pole. In the exact
+product-binomial law it then has deterministic magnetic charge
+of magnitude equal to its doubled spin, so the permitted
+invariant band has zero mass. The compact cancellation and
+full daughter integrations carry that zero to the coefficient.
+The count needs only these inequalities, not the additional
+parity constraints. It remains to express them in old-edge
+coordinates, count the shells, and prove summability.

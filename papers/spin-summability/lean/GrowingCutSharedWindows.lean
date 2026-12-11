@@ -77,7 +77,7 @@ theorem canonicalAddress_spin (b : RefinementData) (t : SharedTetrahedron) (z : 
     · rfl
     · exact refinementLocalRay_spin_symm b d k p
 
-private theorem canonicalAddress_option (t : SharedTetrahedron) (j : Fin 4) :
+theorem canonicalAddress_option (t : SharedTetrahedron) (j : Fin 4) :
     (canonicalAddress t j).val.2 =
       Fin.cases none (fun i => some (refinementApex t.val.1 i))
         (daughterIncidenceNeighbor (canonicalIncidence t) j) := by
