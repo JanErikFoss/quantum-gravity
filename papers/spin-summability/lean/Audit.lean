@@ -1,3 +1,4 @@
+import GrowingCutTriangleFull
 import GrowingCutMixedTriangle
 import GrowingCutPhysicalThickening
 import GrowingCutShortTriangle
@@ -340,3 +341,11 @@ axioms of the principal declarations, including the compiled checks. -/
 #print axioms SpinSummability.GrowingCut.mixedTriangleLong_weighted
 #print axioms SpinSummability.GrowingCut.mixedTriangle_pointwise
 #print axioms SpinSummability.GrowingCut.mixedTriangle_full_lintegral
+
+#print axioms SpinSummability.GrowingCut.coherentLorentzWedge_inv_swap
+#print axioms SpinSummability.GrowingCut.daughterRelabelEquiv_measurePreserving
+#print axioms SpinSummability.GrowingCut.coherentDaughterIntegrand_norm_relabel
+#print axioms SpinSummability.GrowingCut.coherentDaughter_lintegral_relabel
+#print axioms SpinSummability.GrowingCut.mixedTriangle_lintegral_all_pairs
+#print axioms SpinSummability.GrowingCut.triangleMarking_cover
+#print axioms SpinSummability.GrowingCut.coherentDaughter_triangle_full_shell
