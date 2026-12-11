@@ -1,3 +1,4 @@
+import GrowingCutOutwardCovariance
 import GrowingCutMagneticGluing
 import GrowingCutMagneticDaughter
 import GrowingCutTubeConvergence
@@ -539,3 +540,8 @@ axioms of the principal declarations, including the compiled checks. -/
 #print axioms SpinSummability.GrowingCut.weighted_magRay_integral
 #print axioms SpinSummability.GrowingCut.coherentRefinementCoefficient_eq_magneticContraction
 #print axioms SpinSummability.GrowingCut.magneticRefinement_allGrowingTubes_summable
+
+#print axioms SpinSummability.GrowingCut.outwardMatrix_relative_split
+#print axioms SpinSummability.GrowingCut.daughterRightCompact_measurePreserving
+#print axioms SpinSummability.GrowingCut.magneticDaughterAmplitude_rightCompact
+#print axioms SpinSummability.GrowingCut.magneticDaughterAmplitude_average

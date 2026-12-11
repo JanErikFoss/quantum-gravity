@@ -855,11 +855,15 @@ and exactly one linear dimension weight per internal face.
 The coherent-to-magnetic equality transports the fifteen-tube
 convergence theorem to these explicitly contracted tables.
 
-The magnetic contraction here sums over full magnetic
-bases. To identify it with the invariant-space contraction,
-one still has to prove that the physical daughter tables
-are unchanged by inserting the invariant projectors at
-their shared tetrahedra, then restrict the pairing to the
-projector images. Neither fixed-relative-width cut
+GrowingCutOutwardCovariance.lean proves compact-frame covariance in the
+two-outward-leg magnetic convention and right-compact invariance of the
+fourfold Lorentz measure. It proves that the daughter table is unchanged
+by averaging the tensor action of the four independent compact node
+rotations. This uses mathlib's Haar invariance, product measures, compact
+integrability, and finite-product sum and integral identities. To make the
+invariant-space contraction explicit, the joint average still needs to be
+written as a product of four incidence projectors and the pairing
+restricted to their images. The magnetic contraction above uses the full
+magnetic bases. Neither fixed-relative-width cut
 neighborhoods nor the unrestricted ten-spin domain is
 covered by the growing-tube theorem.
