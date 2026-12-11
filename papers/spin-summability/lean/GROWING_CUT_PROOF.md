@@ -354,3 +354,15 @@ transport identity is stated for the actual wedge. This supplies
 the change of variables for the common inner-product argument;
 it does not yet identify the completed domain of the differentiated
 waves or justify differentiating the transported pairing.
+
+GrowingCutShortPairDiff.lean proves differentiation under the
+physical projective integral using a uniform derivative bound on the
+compact normalized spinor shell. The pointwise product rule applies to
+jets along the actual Lorentz path. The physical jet exponent ledger
+implies the same complex homogeneity for every depth, so pairs have
+degree −4 and the Lorentz transport identity applies to them.
+Differentiating that identity verifies the integrated skew-symmetry
+of the infinitesimal generator on every pair of physical jets.
+The common domain including transported jets, and the geometric
+gap and orbit-volume estimates, still need to be used to obtain
+decay of a general short wedge.
