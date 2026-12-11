@@ -377,3 +377,14 @@ spin-independent and is obtained directly from the two-by-two
 Cartan Gram trace. The repeated transported centered estimates,
 the comparison of the two phase means with bivector mismatch, and
 the orbit-tube bound still need to be assembled.
+
+GrowingCutShortJetProjective.lean lifts the radial estimates to
+the actual full projective norm. On the open pole chart the
+chosen chart spinor and the affine unit representative agree
+exactly. Fubini now integrates the uniform azimuth-wise bounds,
+and the homogeneity of each mixed profile proves that Lorentz
+transport preserves its full projective norm. The module bounds
+the transported physical mixed derivatives in the adjoint
+directions on every bounded-rapidity region. It does not yet
+iterate the integration-by-parts identity to bound the actual
+wedge by that norm and the gap of the two pole phase rates.

@@ -1,3 +1,4 @@
+import GrowingCutShortJetProjective
 import GrowingCutShortJetTransport
 import GrowingCutShortPairDiff
 import GrowingCutShortUnitary
@@ -260,3 +261,10 @@ axioms of the principal declarations, including the compiled checks. -/
 #print axioms SpinSummability.GrowingCut.physicalSpinJetPair_transported_skew
 #print axioms SpinSummability.GrowingCut.lorentzSpin_entry_norm_le_of_rapidity
 #print axioms SpinSummability.GrowingCut.JetDirection.ad_size_le_of_rapidity
+
+#print axioms SpinSummability.GrowingCut.spinRayUnitSection_chart
+#print axioms SpinSummability.GrowingCut.projective_integral_eq_poleChart
+#print axioms SpinSummability.GrowingCut.jetMixed_smul
+#print axioms SpinSummability.GrowingCut.jetProjectiveEnergy_transport
+#print axioms SpinSummability.GrowingCut.jetProjectiveEnergy_eq_angular
+#print axioms SpinSummability.GrowingCut.physicalJetProjectiveEnergy_ad_transport_le
