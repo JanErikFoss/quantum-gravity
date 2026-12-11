@@ -841,10 +841,25 @@ expands the five-daughter coherent integral as a finite
 sum of products of these coefficients. It also verifies
 that one shared ray in opposite orientations integrates
 to exactly the signed magnetic pairing, with one dimension
-factor. What remains is to assemble the shared endpoint
-incidences in this expansion and identify the resulting
-magnetic contraction with the contraction on the invariant
-spaces. The convergence theorem already applies to the
-coherent-integral coefficient defined here. It does not
-establish convergence on fixed-relative-width cut
-neighborhoods or on the unrestricted ten-spin domain.
+factor.
+
+GrowingCutMagneticGluing.lean verifies the bijection from
+the one hundred physical wedge endpoints to twenty fixed
+boundary endpoints and the two incidences of each of forty
+shared ray addresses. It verifies the spin label and
+orientation on this bijection, including the dependent
+magnetic-index transports. Fubini then resolves all
+independent ray integrals. The resulting finite contraction
+contains the signed magnetic pairing at each shared leg
+and exactly one linear dimension weight per internal face.
+The coherent-to-magnetic equality transports the fifteen-tube
+convergence theorem to these explicitly contracted tables.
+
+The magnetic contraction here sums over full magnetic
+bases. To identify it with the invariant-space contraction,
+one still has to prove that the physical daughter tables
+are unchanged by inserting the invariant projectors at
+their shared tetrahedra, then restrict the pairing to the
+projector images. Neither fixed-relative-width cut
+neighborhoods nor the unrestricted ten-spin domain is
+covered by the growing-tube theorem.

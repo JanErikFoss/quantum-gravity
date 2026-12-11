@@ -1,3 +1,4 @@
+import GrowingCutMagneticGluing
 import GrowingCutMagneticDaughter
 import GrowingCutTubeConvergence
 import GrowingCutOldLabels
@@ -530,3 +531,11 @@ axioms of the principal declarations, including the compiled checks. -/
 #print axioms SpinSummability.GrowingCut.refinementDaughter_magnetic_expansion
 #print axioms SpinSummability.GrowingCut.coherentRefinementCoefficient_magnetic_expansion
 #print axioms SpinSummability.GrowingCut.coherentResolution_oriented_leg
+
+#print axioms SpinSummability.GrowingCut.refinementEndRoute_bijective
+#print axioms SpinSummability.GrowingCut.refinementEndRoute_spinor
+#print axioms SpinSummability.GrowingCut.wedgeEnd_route_spin
+#print axioms SpinSummability.GrowingCut.magneticRefinementRayProduct_routed
+#print axioms SpinSummability.GrowingCut.weighted_magRay_integral
+#print axioms SpinSummability.GrowingCut.coherentRefinementCoefficient_eq_magneticContraction
+#print axioms SpinSummability.GrowingCut.magneticRefinement_allGrowingTubes_summable
