@@ -1,3 +1,4 @@
+import GrowingCutDaughterRejection
 import GrowingCutMagneticConcentration
 import GrowingCutMagneticWindow
 import GrowingCutRayCap
@@ -434,3 +435,6 @@ axioms of the principal declarations, including the compiled checks. -/
 #print axioms SpinSummability.GrowingCut.spinorBloch_surjective_unit
 #print axioms SpinSummability.GrowingCut.magneticClosure_align
 #print axioms SpinSummability.GrowingCut.physicalInvariantProjector_discarded_rays_le
+
+#print axioms SpinSummability.GrowingCut.coherentDaughter_compact_incidence_discarded_le
+#print axioms SpinSummability.GrowingCut.coherentDaughterAmplitude_discarded_le
