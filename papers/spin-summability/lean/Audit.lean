@@ -1,3 +1,4 @@
+import GrowingCutMagneticConcentration
 import GrowingCutMagneticWindow
 import GrowingCutRayCap
 import GrowingCutPhysicalIncidence
@@ -426,3 +427,10 @@ axioms of the principal declarations, including the compiled checks. -/
 #print axioms SpinSummability.GrowingCut.physicalInvariantProjector_norm_sq_le_partial_band
 #print axioms SpinSummability.GrowingCut.physicalInvariantProjector_coherent_rotate
 #print axioms SpinSummability.GrowingCut.physicalInvariantProjector_coherent_binomial_band
+
+#print axioms SpinSummability.GrowingCut.centeredMagneticCoin_mgf
+#print axioms SpinSummability.GrowingCut.magneticBinomial_mgf
+#print axioms SpinSummability.GrowingCut.partialMagneticBand_le
+#print axioms SpinSummability.GrowingCut.spinorBloch_surjective_unit
+#print axioms SpinSummability.GrowingCut.magneticClosure_align
+#print axioms SpinSummability.GrowingCut.physicalInvariantProjector_discarded_rays_le
