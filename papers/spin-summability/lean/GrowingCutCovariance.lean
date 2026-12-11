@@ -414,4 +414,22 @@ theorem coherentLorentzWedge_chart (n : ℕ) (ρ : ℝ) (g : LorentzSpin)
   exact lorentzWedgeIntegrand_same_ray n ρ g outgoing incoming
     (spinRayUnit_size _) hs (spinRayUnit_ray _)
 
+/-- The same normalized affine section used by the physical wedge. -/
+noncomputable def affineUnitSection (w : ℂ) : Spinor :=
+  (↑((Real.sqrt (1 + ‖w‖ ^ 2))⁻¹) : ℂ) • ((w,1) : Spinor)
+
+/-- A measurable normalized spinor representative of a projective ray. -/
+noncomputable def spinRayUnitSection : SpinRay → Spinor := spinRayUnit
+
+theorem spinRayUnitSection_measurable : Measurable spinRayUnitSection := spinRayUnit_measurable
+
+theorem spinRayUnitSection_coe (w : ℂ) : spinRayUnitSection (w : SpinRay) = affineUnitSection w := by
+  unfold spinRayUnitSection
+  rw [spinRayUnit_coe]
+  simp [affineUnitSection, affineUnit]
+
+theorem lorentzWedgeIntegrand_isMeasurable (n : ℕ) (ρ : ℝ) (g : LorentzSpin)
+    (v w : Spinor) : Measurable (lorentzWedgeIntegrand n ρ g v w) :=
+  lorentzWedgeIntegrand_measurable n ρ g v w
+
 end SpinSummability.GrowingCut

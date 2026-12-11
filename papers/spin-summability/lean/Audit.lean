@@ -1,3 +1,4 @@
+import GrowingCutShortUnitary
 import GrowingCutShortJetMixed
 import GrowingCutShortJetRow
 import GrowingCutShortJetNorm
@@ -234,3 +235,11 @@ axioms of the principal declarations, including the compiled checks. -/
 #print axioms SpinSummability.GrowingCut.jetMixed_energy_le
 #print axioms SpinSummability.GrowingCut.physicalJetMixed_energy_le
 #print axioms SpinSummability.GrowingCut.physicalJetMixed_energy_uniform
+
+#print axioms SpinSummability.GrowingCut.affineSpin_weyl_substitution
+#print axioms SpinSummability.GrowingCut.affineSpinIntegral_transport
+#print axioms SpinSummability.GrowingCut.lorentzWedgeIntegrand_weight_four
+#print axioms SpinSummability.GrowingCut.projectiveSpinIntegral_eq_affine
+#print axioms SpinSummability.GrowingCut.coherentLorentzWedge_eq_affine
+#print axioms SpinSummability.GrowingCut.projectiveSpinIntegral_transport
+#print axioms SpinSummability.GrowingCut.coherentLorentzWedge_simultaneous_transport

@@ -341,3 +341,16 @@ azimuth and choices of Lorentz directions. The next links are
 constructing the common projective inner-product domain, verifying
 symmetry and covariance under finite group transport, and converting
 the moment bounds to physical wedge suppression off the orbit tube.
+
+GrowingCutShortUnitary.lean proves the full Lorentz change of
+variables for the physical projective pairing. A measurable
+degree −4 product on spinors has the same projective integral as
+its flat affine integral divided by π. Translations preserve that
+flat integral and Weyl inversion contributes exactly |w|⁻⁴.
+These generate every determinant-one Lorentz matrix, proving
+simultaneous transport invariance. The coherent wedge integrand
+is proved to satisfy the degree condition and the resulting
+transport identity is stated for the actual wedge. This supplies
+the change of variables for the common inner-product argument;
+it does not yet identify the completed domain of the differentiated
+waves or justify differentiating the transported pairing.
