@@ -240,7 +240,7 @@ noncomputable def physicalSpinAction (n : ℕ) :
       physicalSpinMatrix_action, magneticSpinRotate_mul]
 
 
-private theorem magneticPair_adjoint {n : ℕ} (M : Matrix (Fin (n+1)) (Fin (n+1)) ℂ)
+theorem magneticPair_adjoint {n : ℕ} (M : Matrix (Fin (n+1)) (Fin (n+1)) ℂ)
     (v w : MagneticVector n) : magneticPair v (Mᴴ *ᵥ w) = magneticPair (M *ᵥ v) w := by
   simp only [magneticPair, Matrix.mulVec, dotProduct, Matrix.conjTranspose_apply,
     Finset.mul_sum, star_sum, StarMul.star_mul, Finset.sum_mul]
@@ -326,7 +326,7 @@ noncomputable def magneticVectorNorm {n : ℕ} (u : MagneticVector n) : ℝ :=
 theorem magneticVectorNorm_nonneg {n : ℕ} (u : MagneticVector n) :
     0 ≤ magneticVectorNorm u := Real.sqrt_nonneg _
 
-private theorem magneticPair_self_re {n : ℕ} (u : MagneticVector n) :
+theorem magneticPair_self_re {n : ℕ} (u : MagneticVector n) :
     (magneticPair u u).re = ∑ i, ‖u i‖ ^ 2 := by
   unfold magneticPair
   rw [Complex.re_sum]
