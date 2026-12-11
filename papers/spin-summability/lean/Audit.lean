@@ -1,3 +1,4 @@
+import GrowingCutCoherentResolution
 import GrowingCutSquareFull
 import GrowingCutMixedSquare
 import GrowingCutTriangleFull
@@ -368,3 +369,9 @@ axioms of the principal declarations, including the compiled checks. -/
 #print axioms SpinSummability.GrowingCut.squareMarking_full_cover
 #print axioms SpinSummability.GrowingCut.coherentDaughter_square_full_shell
 #print axioms SpinSummability.GrowingCut.coherentDaughterAmplitude_le_abs_lintegral
+
+#print axioms SpinSummability.GrowingCut.coherentChart_integrable
+#print axioms SpinSummability.GrowingCut.coherentResolution_one_leg
+#print axioms SpinSummability.GrowingCut.coherentResolution_tensor
+#print axioms SpinSummability.GrowingCut.projectedCoherentEntry_eq_ket
+#print axioms SpinSummability.GrowingCut.coherentResolution_projected
