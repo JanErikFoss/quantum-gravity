@@ -330,3 +330,14 @@ absolute row sum is at most
 The next link is to realize the iterated derivatives and their chart
 norms on the same function space, and then handle bounded group
 transport and symmetry.
+
+GrowingCutShortJetMixed.lean closes the repeated-derivative estimate
+at the physical coherent pole. It verifies that the finite row
+evolution equals actual successive phase-centered derivatives along
+the determinant-one paths, and uses Cauchy–Schwarz and the basis norms
+to bound the normalized squared chart norm by C_N (n+2)^N for
+every bounded word of length N. The bound holds uniformly in the
+azimuth and choices of Lorentz directions. The next links are
+constructing the common projective inner-product domain, verifying
+symmetry and covariance under finite group transport, and converting
+the moment bounds to physical wedge suppression off the orbit tube.

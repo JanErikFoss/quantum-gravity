@@ -1,3 +1,4 @@
+import GrowingCutShortJetMixed
 import GrowingCutShortJetRow
 import GrowingCutShortJetNorm
 import GrowingCutShortJet
@@ -227,3 +228,9 @@ axioms of the principal declarations, including the compiled checks. -/
 #print axioms SpinSummability.GrowingCut.jetBasis_hasDerivAt
 #print axioms SpinSummability.GrowingCut.jetCoeff_norm_le
 #print axioms SpinSummability.GrowingCut.jetCoeff_row_norm_le
+
+#print axioms SpinSummability.GrowingCut.jetMixed_hasDerivAt_append
+#print axioms SpinSummability.GrowingCut.physicalJetMixed_eq
+#print axioms SpinSummability.GrowingCut.jetMixed_energy_le
+#print axioms SpinSummability.GrowingCut.physicalJetMixed_energy_le
+#print axioms SpinSummability.GrowingCut.physicalJetMixed_energy_uniform
