@@ -809,8 +809,26 @@ and the separated crossing and within-class dimension
 powers. It also checks that the fifteen cut representatives
 consist of five 4+1 and ten 3+2 cuts, using kernel decisions.
 
-The remaining convergence step is to choose the dyadic tube
-width and the logarithmic rejection parameter, sum the
-resulting shells, and identify the finite union with the
-paper's tube domain. The separate invariant-space
-contraction identity remains to be checked.
+GrowingCutDyadic.lean takes K = 2^m and widens the shell to
+the integer floor of C(1+2K)^η. Eventually 4(w+B) ≤ K.
+With the ray-rejection parameter L = 120(1+m), the rejected
+shell mass has a summable K^(-10) majorant. The retained mass
+is bounded by a constant times (1+m)^20 K^e, where
+e = -1+24η for a 4+1 cut and e = -2+19η for a 3+2 cut.
+Mathlib's polynomial-geometric summability gives convergence
+at the strict thresholds.
+
+GrowingCutTubeConvergence.lean embeds each positive,
+admissible assignment in the physical max-dependent tube
+into its widened dyadic shell. Inadmissible assignments have
+zero coefficient and the all-zero assignment adds only one
+term. It proves absolute summability for the coherent
+coefficient over the exact tube and over the union of all
+fifteen cut representatives, with separate width constants
+and exponents if desired.
+
+The separate identity with the original invariant-space
+contraction remains to be checked. The convergence proof is
+for the coherent-integral coefficient defined here. It does
+not establish convergence on fixed-relative-width cut
+neighborhoods or on the unrestricted ten-spin domain.

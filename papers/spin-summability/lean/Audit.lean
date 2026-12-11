@@ -1,3 +1,4 @@
+import GrowingCutTubeConvergence
 import GrowingCutOldLabels
 import GrowingCutAdmissibility
 import GrowingCutFaceVolume
@@ -512,3 +513,10 @@ axioms of the principal declarations, including the compiled checks. -/
 #print axioms SpinSummability.GrowingCut.refinementOldShell_facePower_le
 #print axioms SpinSummability.GrowingCut.cut_representatives_kernel
 #print axioms SpinSummability.GrowingCut.refinementOldShell_sum_le
+
+#print axioms SpinSummability.GrowingCut.cutShellExponent_four
+#print axioms SpinSummability.GrowingCut.cutShellExponent_six
+#print axioms SpinSummability.GrowingCut.growingDyadic_majorant
+#print axioms SpinSummability.GrowingCut.summable_growingDyadic_shells
+#print axioms SpinSummability.GrowingCut.coherentRefinement_growingTube_summable
+#print axioms SpinSummability.GrowingCut.coherentRefinement_allGrowingTubes_summable
