@@ -9,14 +9,21 @@ The full-width results in `CutFullWidth.lean` concern a different budget.
 | --- | --- |
 | Active graph in a daughter is empty, a triangle or a square, and crossing faces have three incidences | `GrowingCutGraph.lean` models the complement-pair indexing and checks edge counts and degrees, as well as the five 4+1 and ten 3+2 cut representatives. |
 | Normalized wedge coefficient in a long boost, magnetic estimate, and coherent-state binomial averaging | `GrowingCutLong.lean` defines the diagonal magnetic pairing, derives the binomial endpoint factors from a bound on the boost diagonal, and proves their uniform pole average. The projective Haar-to-pole law is now verified in GrowingCutSU2Orbit.lean. `GrowingCutWedge.lean` isolates the projective radial density and its beta majorant for the off-middle magnetic modes and verifies the full normalized scalar-envelope bound for the middle mode, given the unit-modulus phase. `GrowingCutOffMiddle.lean` uses mathlib’s beta integral and combines both cases into the long magnetic bound for the supplied scalar formula. `GrowingCutSpinor.lean` derives the formula for the axis boost from the homogeneous monomial on the normalized spinor chart. It proves the diagonal normalization at zero rapidity and cancellation between distinct magnetic modes. `GrowingCutProjectiveMeasure.lean` and `GrowingCutProjectiveJoint.lean` identify the normalized affine projective area with the product of uniform pole and azimuth coordinates. GrowingCutCartan.lean proves the decomposition in the actual SL(2,C) group with both axis frames in SU(2). GrowingCutCovariance.lean proves covariance of the normalized coherent projective integral. GrowingCutWedgeTransfer.lean identifies its finite magnetic expansion with the diagonal pairing and obtains the pointwise physical long-wedge bound. `GrowingCutCoherent.lean` derives the binomial weights of unit coherent spinors, proves the pole-exchange identity, and checks the long coherent wedge bound in the axis chart. `GrowingCutMobius.lean` proves the projective change of variables and the inverse-boost identity for the positive gamma-zero envelope, so the long-wedge bound uses both poles without assuming a symmetry of the absolute diagonal coefficients. `GrowingCutBeta.lean` verifies the finite-product beta-normalization ratio and its uniform bound for the off-middle modes. |
-| Short-edge estimates at fixed rays | Requires uniform transport estimates and the bounded-chart orbit tube bound. |
-| One complete daughter integral | `GrowingCutRadial.lean` proves integrability of the complete ten-link radial envelope from a center-independent one-link integral. `GrowingCutDaughter.lean` combines this with separate rotation factors. Still needed: derive the remaining rotational hypotheses from the physical amplitude, justify the one-link Haar integral, verify the short forest and justify its thickening chart. `GrowingCutThickening.lean` verifies the collapsed integral comparison for product-ball fibers, given their uniform finite positive volume and the displacement inequalities. |
+| Short-edge estimates at fixed rays | Verified for the physical wedge in the short-jet, short-tube and short-integral modules. The integrated power is uniform in both unit coherent endpoints and in the fixed parent group element. |
+| One complete daughter integral | Verified for a complete physical all-long triangle or square in GrowingCutLongSelection.lean, and for the complete all-short square in GrowingCutShortSquare.lean, on the four-copy Lorentz Haar measure. The all-short triangle and mixed markings remain. GrowingCutThickening.lean gives a generic collapsed-kernel comparison for ball fibers. |
 | Shared tetrahedron ray volume and discarded-ray error | Formalize the coherent-state projector and the magnetic concentration bounds. |
 | Admissible label count and tail | Connect the tube count to the amplitude majorant. `LocalToGlobal.lean` already proves summability of polynomial times geometric shell envelopes. |
 
 The active graph alone supplies no bounds on wedge kernels or integrals.
 
-The first checkpoint is a uniform bound for a complete daughter integral. Reassess the rest of the end-to-end scope after that bound is verified.
+The complete daughter checkpoint is met in both the all-long and
+all-short square regimes. These sector bounds are local to one
+daughter. To turn them into the paper's convergence theorem, first
+cover the all-short triangle and the mixed markings, then verify the
+shared-tetrahedron projection and ray-volume estimates and connect the
+resulting spin envelope to the tube count. The short-square estimate
+does not supply the near-degenerate or non-cut estimates that the
+unrestricted ten-spin sum needs.
 
 
 ## Existing arguments to reuse
@@ -451,7 +458,16 @@ for physical radial links by comparing the exact Cartan Gram trace
 with the submultiplicative Frobenius norm from mathlib. It also proves
 the all-short square radial estimate. The four gauge-to-active
 links give a bound proportional to exp(-4a r(root)), using just the
-bounded rapidities of the three adjacent selected path edges. The
-next step in this sector is the pointwise domination of the
-ten-wedge integrand by this radial weight times the three physical
-short-edge factors, followed by the root-weighted Tonelli identity.
+bounded rapidities of the three adjacent selected path edges.
+
+GrowingCutShortSquare.lean uses this estimate to dominate the full
+ten-wedge integrand by the radial weight times the three physical
+short-edge factors. The four gauge links carry the radial weight and
+the three other links are bounded by one. The root-weighted Tonelli
+identity then bounds the absolute integral over all four group
+variables. For fixed gamma and threshold log(24), at eta = 1/12 the
+bound is C K^(-5) when the three selected doubled spins are positive
+and each doubled spin plus two is at least K > 0. The same C works
+for all unit coherent endpoints, and no cutoff on the root rapidity
+is imposed. The proof actually works without imposing shortness on
+the fourth, closing edge of the square.
