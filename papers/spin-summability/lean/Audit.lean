@@ -1,3 +1,4 @@
+import GrowingCutRetainedWindow
 import GrowingCutRareMagnetic
 import GrowingCutRayBandVolume
 import GrowingCutFaceWeights
@@ -466,3 +467,8 @@ axioms of the principal declarations, including the compiled checks. -/
 #print axioms SpinSummability.GrowingCut.partialMagneticBand_rare_le
 #print axioms SpinSummability.GrowingCut.physicalInvariantProjector_rare_exp_le
 #print axioms SpinSummability.GrowingCut.physicalInvariantProjector_deficit_rejection
+
+#print axioms SpinSummability.GrowingCut.tetraRetainedWindow_measurable
+#print axioms SpinSummability.GrowingCut.tetraRetainedWindow_projector_rejection
+#print axioms SpinSummability.GrowingCut.tetraRetainedWindow_volume
+#print axioms SpinSummability.GrowingCut.tetraRetainedWindow_fixed_boundary

@@ -741,6 +741,17 @@ rejection threshold is therefore
 B + τ²/a + 4(sqrt((c + τ²/(2a)) L) + L) for the absolute
 difference |a-r|. This is the spectator-dependent width
 needed for the growing tubes, not the stronger slack-dependent
-localization used elsewhere. It still needs to be combined
-with the geometric cap and interval estimate, including the
-c = 0 and small-a cases, and applied on the glued ray space.
+localization used elsewhere. GrowingCutRetainedWindow.lean combines both magnetic
+rejection estimates with the geometric bound. It defines a
+measurable retained set for largest, middle, and smallest
+doubled spins a ≥ b ≥ c. Its rejected complement has
+squared projector norm at most exp(-L), uniformly in the
+old ray. For L ≥ 1 and old doubled spin bounded by B, its
+volume is at most
+800 (2 B² + 12)² L² / ((1+a) sqrt(1+c)).
+This includes c = 0 (closure cap only) and small a
+(probability bound), even when all internal labels vanish.
+The next integration step is to pull these independently
+indexed windows back to the glued ray space, matching the
+projector at a chosen physical incidence, and multiply the
+ten retained volumes.
