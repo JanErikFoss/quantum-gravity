@@ -12,7 +12,7 @@ The full-width results in `CutFullWidth.lean` concern a different budget.
 | Short-edge estimates at fixed rays | Verified for the physical wedge in the short-jet, short-tube and short-integral modules. The integrated power is uniform in both unit coherent endpoints and in the fixed parent group element. |
 | One complete daughter integral | Verified for a complete physical all-long triangle or square in GrowingCutLongSelection.lean, and for the complete all-short square and triangle in GrowingCutShortSquare.lean and GrowingCutShortTriangle.lean, on the four-copy Lorentz Haar measure. GrowingCutTriangleFull.lean and GrowingCutSquareFull.lean cover all markings and prove the complete Haar bounds for the triangle and square respectively. GrowingCutPhysicalThickening.lean establishes the radial comparison in physical Lorentz Haar coordinates, including integrability after collapsing a single short leaf. |
 | Shared tetrahedron ray volume and discarded-ray error | GrowingCutCoherentResolution.lean verifies the weighted coherent identity on the shared legs before and after any orthogonal projection. GrowingCutHaarProjector.lean verifies the Haar projector and incidence bound for continuous unitary leg actions. GrowingCutPhysicalSpinAction.lean identifies the action on the physical magnetic ket, gives the physical projector and extends the wedge radial bound to arbitrary magnetic vectors. GrowingCutPhysicalIncidence.lean inserts that projector into one actual daughter rotation with the full radial envelope. GrowingCutRayCap.lean gives the retained local ray volume and its product bound in the two-large-spin regime. GrowingCutMagneticWindow.lean and GrowingCutMagneticConcentration.lean prove magnetic rejection for the physical projector. GrowingCutDaughterRejection.lean integrates this rejection over all four physical Lorentz Haar variables of one daughter. GrowingCutGluing.lean transfers one offending-incidence bound to the five-daughter coherent product and proves the retained/rejected partition bound. |
-| Admissible label count and tail | Connect the tube count to the amplitude majorant. `LocalToGlobal.lean` already proves summability of polynomial times geometric shell envelopes. |
+| Admissible label count and tail | GrowingCutOldLabels.lean and GrowingCutDyadic.lean derive the admissible old-edge count and dyadic majorant. GrowingCutTubeConvergence.lean sums the actual coefficient over all fifteen tubes. |
 
 The active graph alone supplies no bounds on wedge kernels or integrals.
 
@@ -860,10 +860,43 @@ two-outward-leg magnetic convention and right-compact invariance of the
 fourfold Lorentz measure. It proves that the daughter table is unchanged
 by averaging the tensor action of the four independent compact node
 rotations. This uses mathlib's Haar invariance, product measures, compact
-integrability, and finite-product sum and integral identities. To make the
-invariant-space contraction explicit, the joint average still needs to be
-written as a product of four incidence projectors and the pairing
-restricted to their images. The magnetic contraction above uses the full
-magnetic bases. Neither fixed-relative-width cut
+integrability, and finite-product sum and integral identities.
+
+GrowingCutIncidenceProjectors.lean groups the outward magnetic indices
+by tetrahedron and factors the joint average into the four actual
+physical Haar projectors and the identity action on the fixed boundary
+tetrahedron. Projector insertion leaves the coefficient unchanged, so
+absolute convergence also holds for the projected contraction. This
+version still computes the signed pairing in full magnetic coordinates
+with the projectors inserted. A change to explicit invariant-subspace
+coordinates is a separate formulation of the same contraction. Neither fixed-relative-width cut
 neighborhoods nor the unrestricted ten-spin domain is
 covered by the growing-tube theorem.
+
+## End-to-end theorem scope and reuse
+
+The pinned Lean build checks the theorem
+`projectedRefinement_allGrowingTubes_summable`. Its transitive axiom audit
+reports only `propext`, `Classical.choice` and `Quot.sound`. In particular, the
+tube theorem does not use the native decisions in the full-width audit.
+
+The theorem uses the normalized projective wedge with the minimal
+spin label and phase parameter rho = gamma n/2, for fixed real gamma.
+It fixes the exterior spins and normalized coherent boundary rays,
+uses the Lorentz Haar measure after fixing one node per daughter,
+and assigns one linear dimension factor per summed internal face.
+The signed magnetic pairing and compact invariant projectors are
+part of its coefficient. No regional majorant is a theorem input.
+An explicit Lean statement for the paper's general boundary-state
+extension would additionally connect this coefficient to finite
+linear combinations of projected boundary coherent products at the
+same exterior labels.
+
+The physical wedge, Haar measure, exact contraction, radial
+integrability, and shared-ray projector and rejection estimates
+do not depend on choosing a width exponent. Those constructions can
+be reused in the unrestricted problem. The complete triangle and
+square estimates and the closing shell argument use the comparable
+crossing-label hierarchy. Outside that hierarchy, these results do
+not supply a uniform summable majorant. Full-width and non-cut
+regions require their own estimates and coverage argument.

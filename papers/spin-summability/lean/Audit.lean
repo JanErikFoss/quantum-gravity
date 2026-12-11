@@ -1,3 +1,4 @@
+import GrowingCutIncidenceProjectors
 import GrowingCutOutwardCovariance
 import GrowingCutMagneticGluing
 import GrowingCutMagneticDaughter
@@ -545,3 +546,9 @@ axioms of the principal declarations, including the compiled checks. -/
 #print axioms SpinSummability.GrowingCut.daughterRightCompact_measurePreserving
 #print axioms SpinSummability.GrowingCut.magneticDaughterAmplitude_rightCompact
 #print axioms SpinSummability.GrowingCut.magneticDaughterAmplitude_average
+
+#print axioms SpinSummability.GrowingCut.compactDaughterChange_incidence
+#print axioms SpinSummability.GrowingCut.averagedDaughterProjector_incidence
+#print axioms SpinSummability.GrowingCut.magneticDaughterAmplitude_eq_projected
+#print axioms SpinSummability.GrowingCut.magneticRefinementContraction_eq_projected
+#print axioms SpinSummability.GrowingCut.projectedRefinement_allGrowingTubes_summable
