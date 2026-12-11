@@ -533,3 +533,22 @@ The constant is uniform in all unit coherent spinors, without
 a restriction on the spectator or radial coordinates. This
 closes the triangle daughter estimate for the growing-cut proof.
 The mixed square and the shared-tetrahedron inputs are separate.
+
+GrowingCutMixedSquare.lean verifies a complete mixed square
+daughter when (1,2) is long and (2,3), (3,4) are short. The
+short path is integrated at its original positions over two
+Haar variables, and its two relative-rapidity gains multiply.
+The two retained groups are unbounded. The collapsed radial
+kernel is integrable by thickening both discarded coordinates
+in independent bounded balls. The long link retains its two
+compact averages, each with factor 8/(n_long+2). The fourth
+edge is not constrained. At eta = 1/12 the resulting
+common-scale power is K^(-16/3). The binary marking
+classification proves there are only three types to cover:
+all short, a rotation of this mixed sector, or two opposite
+long edges. In particular adjacent long edges do not require
+a separate analytic estimate. The same file identifies
+the opposite-long marking as a valid selection of four
+long endpoints with a gain from both ends of each selected
+edge. Reindexing and integration over the finite cover still
+need to be assembled for the full square.

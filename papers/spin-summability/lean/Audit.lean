@@ -1,3 +1,4 @@
+import GrowingCutMixedSquare
 import GrowingCutTriangleFull
 import GrowingCutMixedTriangle
 import GrowingCutPhysicalThickening
@@ -349,3 +350,14 @@ axioms of the principal declarations, including the compiled checks. -/
 #print axioms SpinSummability.GrowingCut.mixedTriangle_lintegral_all_pairs
 #print axioms SpinSummability.GrowingCut.triangleMarking_cover
 #print axioms SpinSummability.GrowingCut.coherentDaughter_triangle_full_shell
+
+#print axioms SpinSummability.GrowingCut.mixedSquareFill_measurePreserving
+#print axioms SpinSummability.GrowingCut.mixedSquareRadial_integrable
+#print axioms SpinSummability.GrowingCut.mixedSquareRadial_replace
+#print axioms SpinSummability.GrowingCut.coherentDaughter_selected_envelope
+#print axioms SpinSummability.GrowingCut.mixedSquareLong_weighted
+#print axioms SpinSummability.GrowingCut.mixedSquare_pointwise
+#print axioms SpinSummability.GrowingCut.mixedSquare_full_lintegral
+#print axioms SpinSummability.GrowingCut.squareMarking_classification
+#print axioms SpinSummability.GrowingCut.squareOppositeLongSelection_weight
+#print axioms SpinSummability.GrowingCut.squareOppositeLongSelection_of_long

@@ -213,7 +213,7 @@ noncomputable def mixedTriangleConstant (a R : ℝ) : ℝ :=
   physicalWedgeRadialConstant a ^ 8 * Real.exp (a * R) *
     Real.exp (a * (25 * R) + 25 * a * Real.log 4)
 
-private theorem radial_eq_prod (a : ℝ) (x : Fin 4 → LorentzSpin) :
+theorem radial_eq_prod (a : ℝ) (x : Fin 4 → LorentzSpin) :
     physicalDaughterRadial a x = ∏ e ∈ daughterSlots,
       Real.exp (-a * relativeRapidity (daughterPosition x e.1) (daughterPosition x e.2)) := by
   rw [← Real.exp_sum]
