@@ -400,3 +400,16 @@ This is an estimate on the actual wedge. It does not yet
 identify the size of the gap with bivector mismatch, bound
 the measure of its complementary matching tube, or finish
 the mixed and all-short daughter integrals.
+
+GrowingCutShortBivectorGap.lean identifies the diagonal entry of
+the transported generator with one half of the trace pairing
+against the transported traceless pole involution. The dual
+generator i Aᴴ/‖A‖, where A is the difference of the pole
+involutions, gives an exact phase gap n‖A‖/2 with direction
+size at most four. Hence the actual wedge outside the tube of
+radius L/√(n+2) is bounded by a fixed-order constant times L⁻ᴺ.
+The module also proves that the pole centralizer is diagonal
+and that a small mismatch controls both complex off-diagonal
+matrix entries at bounded rapidity. This is the geometric
+reduction for the four-dimensional volume bound, not yet that
+Haar-volume bound itself.

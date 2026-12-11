@@ -1,3 +1,4 @@
+import GrowingCutShortBivectorGap
 import GrowingCutShortOverlap
 import GrowingCutShortJetProjective
 import GrowingCutShortJetTransport
@@ -275,3 +276,10 @@ axioms of the principal declarations, including the compiled checks. -/
 #print axioms SpinSummability.GrowingCut.transportedPoleOverlap_le_phaseGap
 #print axioms SpinSummability.GrowingCut.coherentLorentzWedge_poles_le_phaseGap
 #print axioms SpinSummability.GrowingCut.coherentLorentzWedge_le_frame_phaseGap
+
+#print axioms SpinSummability.GrowingCut.JetDirection.ad_a_eq_trace_pair
+#print axioms SpinSummability.GrowingCut.poleBivectorMismatch_exists_direction
+#print axioms SpinSummability.GrowingCut.coherentLorentzWedge_le_bivectorMismatch
+#print axioms SpinSummability.GrowingCut.coherentLorentzWedge_le_outside_bivectorTube
+#print axioms SpinSummability.GrowingCut.poleBivector_eq_pole_iff
+#print axioms SpinSummability.GrowingCut.poleBivectorMismatch_controls_offDiagonal
