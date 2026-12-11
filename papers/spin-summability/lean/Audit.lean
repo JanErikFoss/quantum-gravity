@@ -1,3 +1,4 @@
+import GrowingCutShortIntegral
 import GrowingCutShortTube
 import GrowingCutShortBivectorGap
 import GrowingCutShortOverlap
@@ -291,3 +292,9 @@ axioms of the principal declarations, including the compiled checks. -/
 #print axioms SpinSummability.GrowingCut.lorentzChartHaar_map_mul_right_rotation
 #print axioms SpinSummability.GrowingCut.framedPoleMismatch_eq_standard
 #print axioms SpinSummability.GrowingCut.lorentzChartHaar_framedPoleTube_le
+
+#print axioms SpinSummability.GrowingCut.framedShortTube_measurable
+#print axioms SpinSummability.GrowingCut.lorentzChartHaar_shortRapidityBall_lt_top
+#print axioms SpinSummability.GrowingCut.coherentLorentzWedge_short_lintegral_split
+#print axioms SpinSummability.GrowingCut.coherentLorentzWedge_short_lintegral
+#print axioms SpinSummability.GrowingCut.coherentLorentzWedge_short_relative_lintegral

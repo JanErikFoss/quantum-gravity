@@ -422,7 +422,18 @@ are uniformly bounded. The squared compact entry is uniform on
 (0,1). Left Haar invariance and right compact invariance move
 the actual two endpoint frames to the standard pole without
 changing rapidity or the Frobenius mismatch. The resulting tube
-bound applies to every pair of unit coherent endpoints. The
-next integration step is to combine it with the off-tube wedge
-estimate and use the gain on the short forest in the complete
-daughter integral.
+bound applies to every pair of unit coherent endpoints.
+
+GrowingCutShortIntegral.lean combines the tube volume with the
+off-tube decay for the actual Lorentzian coherent wedge. With a
+cutoff L the two terms are proportional to (L/sqrt(n+2))^4
+and L^(-N) times the finite mass of the relative-rapidity ball.
+Taking L=(n+2)^η and Nη≥2 proves a bound C(n+2)^(-2+4η),
+uniform in both endpoints and in the fixed parent Lorentz
+variable. The radius and the Barbero–Immirzi parameter are fixed,
+n is the positive doubled spin, and η can be any positive number
+(for a decay gain take η<1/2). The proof uses mathlib's restricted
+lower integrals, Haar translation, and real powers. This is a
+single physical edge estimate, not yet a bound on a complete
+daughter. Combining the selected short edges with the long and
+radial bounds in a common daughter integral remains to be done.
