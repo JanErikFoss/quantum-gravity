@@ -1,3 +1,4 @@
+import GrowingCutRayCap
 import GrowingCutPhysicalIncidence
 import GrowingCutPhysicalSpinAction
 import GrowingCutHaarProjector
@@ -407,3 +408,12 @@ axioms of the principal declarations, including the compiled checks. -/
 #print axioms SpinSummability.GrowingCut.physicalDaughterIncidence_evaluate
 #print axioms SpinSummability.GrowingCut.coherentDaughterIntegrand_at_incidence
 #print axioms SpinSummability.GrowingCut.coherentDaughter_compact_incidence_radial
+
+#print axioms SpinSummability.GrowingCut.spinorBloch_inner
+#print axioms SpinSummability.GrowingCut.rayBloch_norm
+#print axioms SpinSummability.GrowingCut.rayOverlap_cap_le
+#print axioms SpinSummability.GrowingCut.rayClosureWindow_measurable
+#print axioms SpinSummability.GrowingCut.rayClosureWindow_subset_cap
+#print axioms SpinSummability.GrowingCut.threeCoherentRayMeasure_closureWindow_le
+#print axioms SpinSummability.GrowingCut.rayClosureWindow_shell_le
+#print axioms SpinSummability.GrowingCut.independentRayClosureWindows_le

@@ -423,6 +423,12 @@ noncomputable def spinRayUnitSection : SpinRay → Spinor := spinRayUnit
 
 theorem spinRayUnitSection_measurable : Measurable spinRayUnitSection := spinRayUnit_measurable
 
+theorem spinRayUnitSection_size (x : SpinRay) : spinorSize (spinRayUnitSection x) = 1 :=
+  spinRayUnit_size x
+
+theorem spinRayUnitSection_ray (x : SpinRay) : spinorRay (spinRayUnitSection x) = x :=
+  spinRayUnit_ray x
+
 theorem spinRayUnitSection_coe (w : ℂ) : spinRayUnitSection (w : SpinRay) = affineUnitSection w := by
   unfold spinRayUnitSection
   rw [spinRayUnit_coe]
