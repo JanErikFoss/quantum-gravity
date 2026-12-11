@@ -1,3 +1,4 @@
+import GrowingCutPhysicalSpinAction
 import GrowingCutHaarProjector
 import GrowingCutCoherentResolution
 import GrowingCutSquareFull
@@ -384,3 +385,14 @@ axioms of the principal declarations, including the compiled checks. -/
 #print axioms SpinSummability.GrowingCut.compactTensorAction_mulVec
 #print axioms SpinSummability.GrowingCut.compactTensorAction_incidence_le
 #print axioms SpinSummability.GrowingCut.compactTensorAction_coherent_resolution
+
+#print axioms SpinSummability.GrowingCut.magneticPair_coherent
+#print axioms SpinSummability.GrowingCut.magneticPair_coherent_rotate
+#print axioms SpinSummability.GrowingCut.magneticKet_reproduces
+#print axioms SpinSummability.GrowingCut.physicalSpinMatrix_action
+#print axioms SpinSummability.GrowingCut.physicalSpinAction_inv
+#print axioms SpinSummability.GrowingCut.physicalSpinAction_continuous
+#print axioms SpinSummability.GrowingCut.physicalInvariantProjector_coherent_resolution
+#print axioms SpinSummability.GrowingCut.physicalInvariantProjector_coherent_incidence_le
+#print axioms SpinSummability.GrowingCut.physicalSpinAction_norm_preserving
+#print axioms SpinSummability.GrowingCut.coherentLorentzWedge_magnetic_extension
