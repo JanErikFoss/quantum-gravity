@@ -142,14 +142,14 @@ theorem triangleMarking_cover (x : Fin 4 → LorentzSpin) :
     · exact Or.inl ⟨(lt_of_not_ge h01).le, (lt_of_not_ge h12).le⟩
 
 
-private theorem triangleScale_inv (K : ℝ) (hK : 0 < K) (n : ℕ) (h : K ≤ (n : ℝ) + 2) :
+theorem endpointScale_inv (K : ℝ) (hK : 0 < K) (n : ℕ) (h : K ≤ (n : ℝ) + 2) :
     ENNReal.ofReal (8 / ((n : ℝ) + 2)) ≤ ENNReal.ofReal 8 * ENNReal.ofReal (K ^ (-1 : ℝ)) := by
   rw [Real.rpow_neg hK.le, Real.rpow_one, ← ENNReal.ofReal_mul (by norm_num : (0 : ℝ) ≤ 8)]
   exact ENNReal.ofReal_le_ofReal (by
     rw [← div_eq_mul_inv]
     exact div_le_div_of_nonneg_left (by norm_num) hK h)
 
-private theorem ofReal_rpow_mul (K : ℝ) (hK : 0 < K) (r s : ℝ) :
+theorem ofReal_rpow_mul (K : ℝ) (hK : 0 < K) (r s : ℝ) :
     ENNReal.ofReal (K ^ r) * ENNReal.ofReal (K ^ s) = ENNReal.ofReal (K ^ (r+s)) := by
   rw [← ENNReal.ofReal_mul (Real.rpow_nonneg hK.le _), Real.rpow_add hK]
 
@@ -176,7 +176,7 @@ theorem mixedTriangle_all_pairs_shell (γ : ℝ) :
   let e := sortedGroupSlot i.castSucc j.castSucc
   let s := sortedGroupSlot j.castSucc k.castSucc
   have hL : mixedLongGain (9/10) (data.doubledSpin e) ≤ A * P (-2) := by
-    have hbase := triangleScale_inv K hK0 (data.doubledSpin e) hl
+    have hbase := endpointScale_inv K hK0 (data.doubledSpin e) hl
     have hpow := pow_le_pow_left' hbase 2
     unfold mixedLongGain
     refine (mul_le_mul_right hpow _).trans_eq ?_
@@ -240,8 +240,8 @@ private theorem triangleLongShell :
         ENNReal.ofReal_mul (hw (1,2))]
     _ ≤ D * ((ENNReal.ofReal 8 * ENNReal.ofReal (K ^ (-1 : ℝ))) ^ 3) := by
       rw [pow_succ, pow_two]
-      exact mul_le_mul_right (mul_le_mul' (mul_le_mul' (triangleScale_inv K hK0 _ h01)
-        (triangleScale_inv K hK0 _ h12)) (triangleScale_inv K hK0 _ h02)) _
+      exact mul_le_mul_right (mul_le_mul' (mul_le_mul' (endpointScale_inv K hK0 _ h01)
+        (endpointScale_inv K hK0 _ h12)) (endpointScale_inv K hK0 _ h02)) _
     _ = _ := by rw [mul_pow, hpow, mul_assoc]
 
 /-- Complete daughter bound on an active triangle, with no
