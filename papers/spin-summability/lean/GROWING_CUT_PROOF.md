@@ -696,10 +696,17 @@ space. A rejection bound at any one incidence bounds this
 product, with a fixed radial bound on the other daughters.
 The partition theorem gives the two contributions to the
 coherent-integral coefficient with one resolution dimension
-per shared leg and one face weight per apex triangle. Still
-to verify are equality with the original invariant-space
-contraction, the explicit fourth-power dimension identity,
-and the application of the cut-specific bounds to this
-partition. In particular the simple two-large-spin cap does
+per shared leg and one face weight per apex triangle.
+GrowingCutFaceWeights.lean groups these factors by the actual
+physical labels. There is one shared ray per old triangle
+and three per apex triangle. The latter count follows from
+a bijection with the vertices in the omitted triple, so it
+does not use native computation. The net explicit dimension
+factor is the fixed old-triangle product times the fourth
+power of each internal dimension. Taking the complement of
+the omitted triple gives exactly the old-edge indexing used
+in the cut and shell counts. Still to verify are equality
+with the original invariant-space contraction and the
+application of the cut-specific bounds to this partition. In particular the simple two-large-spin cap does
 not yet recover the paper's refined spectator-dependent
 volume at all ten shared tetrahedra.

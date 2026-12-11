@@ -1,3 +1,4 @@
+import GrowingCutFaceWeights
 import GrowingCutGluing
 import GrowingCutDaughterRejection
 import GrowingCutMagneticConcentration
@@ -445,3 +446,8 @@ axioms of the principal declarations, including the compiled checks. -/
 #print axioms SpinSummability.GrowingCut.refinementRayIntegrand_integrable
 #print axioms SpinSummability.GrowingCut.refinementRayIntegrand_discarded_le
 #print axioms SpinSummability.GrowingCut.coherentRefinementCoefficient_partition_le
+
+#print axioms SpinSummability.GrowingCut.refinementRayFace_fiber_card
+#print axioms SpinSummability.GrowingCut.refinementDimension_eq
+#print axioms SpinSummability.GrowingCut.oldEdgeOmittedTriangle_bijective
+#print axioms SpinSummability.GrowingCut.refinementDimension_oldEdges
