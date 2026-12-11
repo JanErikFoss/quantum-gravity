@@ -110,7 +110,7 @@ def crossSpinLower (b : RefinementData) (cut : Cut) (K : ℝ) : Prop :=
     0 < b.internalSpin (oldEdgeOmittedTriangle e) ∧
       K ≤ (b.internalSpin (oldEdgeOmittedTriangle e) : ℝ) + 2
 
-private theorem oldEdgeOmittedTriangle_eq (d u v k l : OldVertex)
+theorem oldEdgeOmittedTriangle_eq (d u v k l : OldVertex)
     (hdu : d ≠ u) (hdv : d ≠ v) (huv : u ≠ v)
     (hkl : k ≠ l) (hkd : k ≠ d) (hku : k ≠ u) (hkv : k ≠ v)
     (hld : l ≠ d) (hlu : l ≠ u) (hlv : l ≠ v) :

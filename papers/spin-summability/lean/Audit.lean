@@ -1,3 +1,4 @@
+import GrowingCutOldLabels
 import GrowingCutAdmissibility
 import GrowingCutFaceVolume
 import GrowingCutCycleAssembly
@@ -502,3 +503,12 @@ axioms of the principal declarations, including the compiled checks. -/
 
 #print axioms SpinSummability.GrowingCut.physicalProjectedKet_norm_eq_zero_of_oversized
 #print axioms SpinSummability.GrowingCut.coherentRefinementCoefficient_eq_zero_of_not_admissible
+
+#print axioms SpinSummability.GrowingCut.refinementSpinAdmissible_triangle
+#print axioms SpinSummability.GrowingCut.crossingSpin_le_add_width
+#print axioms SpinSummability.GrowingCut.oldLabelAssignment_card_le
+#print axioms SpinSummability.GrowingCut.refinementOldShell_card_le
+#print axioms SpinSummability.GrowingCut.refinementOldShell_crossSpinLower
+#print axioms SpinSummability.GrowingCut.refinementOldShell_facePower_le
+#print axioms SpinSummability.GrowingCut.cut_representatives_kernel
+#print axioms SpinSummability.GrowingCut.refinementOldShell_sum_le

@@ -793,5 +793,24 @@ of magnitude equal to its doubled spin, so the permitted
 invariant band has zero mass. The compact cancellation and
 full daughter integrations carry that zero to the coefficient.
 The count needs only these inequalities, not the additional
-parity constraints. It remains to express them in old-edge
-coordinates, count the shells, and prove summability.
+parity constraints.
+
+GrowingCutOldLabels.lean transports the physical support
+inequalities to triangle inequalities with the additive
+old-spin allowance B in the old-edge labels. When
+within-cluster spins are at most w, any two crossing labels
+differ by at most 2(w+B). If the shell maximum is at least K
+and 4(w+B) ≤ K, all crossing labels are at least K/2.
+The finite admissible shell injects into one reference label
+and nine offsets or within-class labels. Its count is at
+most (2K)(4(w+B)+1)^9. The module verifies the finite shell
+sum bound from this count, the physical daughter estimate,
+and the separated crossing and within-class dimension
+powers. It also checks that the fifteen cut representatives
+consist of five 4+1 and ten 3+2 cuts, using kernel decisions.
+
+The remaining convergence step is to choose the dyadic tube
+width and the logarithmic rejection parameter, sum the
+resulting shells, and identify the finite union with the
+paper's tube domain. The separate invariant-space
+contraction identity remains to be checked.
