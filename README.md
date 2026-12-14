@@ -4,19 +4,19 @@ How much of a quantum geometry can be inferred from its boundary? These studies 
 
 ## Published preprints
 
-**[Absolute Spin Summability Near the Cuts of a Lorentzian EPRL Subdivision](papers/absolute-spin-summability/README.md)** · [PDF](papers/absolute-spin-summability/absolute-spin-summability-near-the-cuts-of-a-lorentzian-eprl-subdivision.pdf)
+**[Absolute Spin Summability Near the Cuts of a Lorentzian EPRL Subdivision](papers/absolute-spin-summability/README.md)** · [PDF](papers/absolute-spin-summability/absolute-spin-summability-near-the-cuts-of-a-lorentzian-eprl-subdivision.pdf) · [alphaXiv](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-spin-summability)
 
-**[What Four Tetrahedra Cannot See: Hidden Coherence in a Quantum Four-Simplex](papers/what-four-tetrahedra-cannot-see/README.md)** · [PDF](papers/what-four-tetrahedra-cannot-see/what-four-tetrahedra-cannot-see-hidden-coherence-in-a-quantum-four-simplex.pdf)
+**[What Four Tetrahedra Cannot See: Hidden Coherence in a Quantum Four-Simplex](papers/what-four-tetrahedra-cannot-see/README.md)** · [PDF](papers/what-four-tetrahedra-cannot-see/what-four-tetrahedra-cannot-see-hidden-coherence-in-a-quantum-four-simplex.pdf) · [alphaXiv](https://www.alphaxiv.org/abs/2612.quantum-four-simplex-hidden-coherence)
 
-## Geometry and measurement
-
-**[Directional curvature response from independent internal areas](papers/directional-curvature/README.md)** · [PDF](papers/directional-curvature/directional-curvature-response-from-independent-internal-areas.pdf)
+**[Directional curvature response from independent internal areas](papers/directional-curvature/README.md)** · [PDF](papers/directional-curvature/directional-curvature-response-from-independent-internal-areas.pdf) · [alphaXiv](https://www.alphaxiv.org/abs/2612.directional-curvature-independent-internal-areas)
 
 Why can changing the boundary direction reverse which filling damps more strongly?
 
-**[Coherent recovery across two overlapping Pachner moves](papers/coherent-recovery/README.md)** · [PDF](papers/coherent-recovery/coherent-recovery-across-two-overlapping-pachner-moves.pdf)
+**[Coherent recovery across two overlapping Pachner moves](papers/coherent-recovery/README.md)** · [PDF](papers/coherent-recovery/coherent-recovery-across-two-overlapping-pachner-moves.pdf) · [alphaXiv](https://www.alphaxiv.org/abs/2612.coherent-recovery-pachner-moves)
 
 Which two amplitudes let an observer distinguish preparations that look identical after coarse graining?
+
+## Measurement
 
 **[Intrinsic noise of a product coherent angle measurement](papers/angular-measurement-noise/README.md)** · [PDF](papers/angular-measurement-noise/intrinsic-noise-of-a-product-coherent-angle-measurement.pdf)
 

@@ -2,7 +2,7 @@
 
 [Collection](../README.md) · [Publication map](publication-map.md) · [Notebook inventory](inventory.md)
 
-The collection covers two published preprints, six research manuscripts and their associated technical studies. Each paper links to the calculations behind its results. Each supplement distinguishes checks of archived outputs from fresh computations. The geometric Regge tests require only Julia, while the microscopic calculations use a separate project.
+The collection covers four published preprints, four further research manuscripts and their associated technical studies. Each paper links to the calculations behind its results. Each supplement distinguishes checks of archived outputs from fresh computations. The geometric Regge tests require only Julia, while the microscopic calculations use a separate project.
 
 ## Check the collection
 

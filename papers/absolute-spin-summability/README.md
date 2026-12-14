@@ -2,7 +2,7 @@
 
 [Research collection](../../README.md) · Jan Erik Sola Foss · Preprint · 10 December 2026
 
-**[Read the full paper (PDF)](absolute-spin-summability-near-the-cuts-of-a-lorentzian-eprl-subdivision.pdf)**
+**[Read the full paper (PDF)](absolute-spin-summability-near-the-cuts-of-a-lorentzian-eprl-subdivision.pdf)** · [alphaXiv](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-spin-summability)
 
 *How fast may internal triangle spins grow while keeping the absolute sum under control?*
 

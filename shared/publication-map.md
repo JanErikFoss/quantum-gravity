@@ -4,7 +4,7 @@
 
 ## Scope of this edition
 
-The local tag `before-consolidation-2026-12-14` at `f053cc9` preserves the original two preprints and seventeen manuscripts. The integrated manuscripts were assembled in `12ce850` and `627723f`. The two leading manuscripts received additional sensitivity tests in `2fd5690`. The research references below identify a separate experimental archive. Each paper carries its own data record and assumptions.
+The local tag `before-consolidation-2026-12-14` at `f053cc9` preserves the original two preprints and seventeen manuscripts. The integrated manuscripts were assembled in `12ce850` and `627723f`. The two leading manuscripts received additional sensitivity tests in `2fd5690`. The alphaXiv curvature preprint includes the coordinate reconstruction in 9634512. The recovery preprint at 654cc48 links to the reconstruction and wider radial check in 0b1d8ae. The research references below identify a separate experimental archive. Each paper carries its own data record and assumptions.
 
 | Manuscript | What belongs together | When to revise |
 | --- | --- | --- |
