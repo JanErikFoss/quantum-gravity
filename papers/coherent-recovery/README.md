@@ -10,14 +10,14 @@ At spin $1/2$ a cut through two tetrahedra can carry at most five independent am
 
 Two normalized preparations can produce the same coarse output while giving orthogonal refined states. Even a record that keeps both blocks but discards their relative phase loses this distinction. Any single predicted state must have trace distance at least $1/2$ from at least one target in the exact construction.
 
-The [Julia check](supplement/julia/verify_maps.jl) on the [reference matrices](supplement/data/) gives a coarse distance below $10^{-14}$ and refined distance one within rounding. The inputs need not be orthogonal. With fixed inputs and hypothetical operator errors up to 0.001, the worst trace error of a deterministic coarse-only decoder remains above 0.484. This tests sensitivity and supplies no estimate of the actual quadrature error.
+The [reproduction instructions](supplement/README.md#rebuild-from-the-simplices) cover a fresh contraction and a wider radial rule. The [Julia check](supplement/julia/verify_maps.jl) on the [reference matrices](supplement/data/) gives a coarse distance below $10^{-14}$ and refined distance one within rounding. The inputs need not be orthogonal. With fixed inputs and hypothetical operator errors up to 0.001, the worst trace error of a deterministic coarse-only decoder remains above 0.484. This tests sensitivity and supplies no estimate of the actual quadrature error.
 
 | Preparation space | Coarse rank | Intermediate rank | Final rank | Directions missed by both earlier maps together |
 | --- | ---: | ---: | ---: | ---: |
 | Geometric tangent space | 5 | 7 | 7 | 0 |
 | Full spin-half exterior | 5 | 40 | 64 | 24 |
 
-The ranks are numerical results for regulated tensors. The separator bound and conditional distinguishability argument are analytic. The small decoder depends on the chosen preparations, and the tested spin-one example already has an injective coarse restriction.
+The ranks are numerical results for regulated tensors. The two initial fillings share an unchanged input simplex. Its five-dimensional cut limits the combined rank to 40, leaving at least 24 input directions invisible to both. The final matrix resolves all 64 numerically. The small decoder depends on the chosen preparations, and the tested spin-one example already has an injective coarse restriction.
 
 ## Research and authorship
 
