@@ -1,6 +1,6 @@
 # An exact three-face obstruction in parity coarse graining
 
-[Research collection](../../README.md) · Jan Erik Sola Foss · Working paper · 14 December 2026 · **[Download PDF](an-exact-three-face-obstruction-in-parity-coarse-graining.pdf)**
+[Research collection](../../README.md) · Jan Erik Sola Foss · 14 December 2026 · **[Download PDF](an-exact-three-face-obstruction-in-parity-coarse-graining.pdf)**
 
 *How many exterior face labels must a model couple to reproduce parity coarse graining?*
 

@@ -14,7 +14,7 @@ What can a boundary observer still measure after a region of spacetime has been 
 
 7 December 2026 · Jan Erik Sola Foss
 
-## Working papers
+## Research manuscripts
 
 The following short manuscripts are research drafts. Each includes a PDF and a technical supplement.
 
@@ -52,7 +52,7 @@ The following short manuscripts are research drafts. Each includes a PDF and a t
 
 ## About this collection
 
-The working papers report finite calculations, analytical reductions and tests of selected stationary branches. The physical integration cycle, the continuum limit and perturbative unitarity remain open. Each paper ends with links to its research record and supporting calculations.
+These manuscripts report finite calculations, analytical reductions and tests of selected stationary branches. The physical integration cycle, the continuum limit and perturbative unitarity remain open. Each paper ends with links to its research record and supporting calculations.
 
 [Shared research materials](shared/README.md) · [Notebook inventory](shared/inventory.md)
 

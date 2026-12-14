@@ -1,6 +1,6 @@
 # Source-sensitive cubic errors and a cutoff exchange
 
-[Research collection](../../README.md) · Jan Erik Sola Foss · Working paper · 14 December 2026 · **[Download PDF](source-sensitive-cubic-errors-and-a-cutoff-exchange.pdf)**
+[Research collection](../../README.md) · Jan Erik Sola Foss · 14 December 2026 · **[Download PDF](source-sensitive-cubic-errors-and-a-cutoff-exchange.pdf)**
 
 *Why can a small lattice mode dominate a cubic response?*
 

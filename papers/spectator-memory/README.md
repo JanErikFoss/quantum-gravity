@@ -1,6 +1,6 @@
 # Recursive compression of spectator return amplitudes
 
-[Research collection](../../README.md) · Jan Erik Sola Foss · Working paper · 14 December 2026 · **[Download PDF](recursive-compression-of-spectator-return-amplitudes.pdf)**
+[Research collection](../../README.md) · Jan Erik Sola Foss · 14 December 2026 · **[Download PDF](recursive-compression-of-spectator-return-amplitudes.pdf)**
 
 *How much information must cross a slab boundary to predict a signal that returns later?*
 

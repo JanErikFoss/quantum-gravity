@@ -2,7 +2,7 @@
 
 [Collection](../README.md) · [Notebook inventory](inventory.md)
 
-The collection covers two published preprints and 17 working papers. Each paper links to the calculations behind its results. The numerical comparisons in the supplements use archived outputs. They do not rerun the Julia solvers.
+The collection covers two published preprints and 17 research manuscripts. Each paper links to the calculations behind its results. The numerical comparisons in the supplements use archived outputs. They do not rerun the Julia solvers.
 
 ## Julia source layout
 
@@ -31,4 +31,4 @@ This snapshot includes project Julia sources found through explicit file referen
 
 ## Evidence
 
-Each working paper’s evidence file preserves the cited passages and SHA-256 fingerprints. The source line numbers describe the research snapshot of 14 December 2026. The [notebook inventory](inventory.md) lists additional records in the larger workspace.
+Each manuscript’s evidence file preserves the cited passages and SHA-256 fingerprints. The source line numbers describe the research snapshot of 14 December 2026. The [notebook inventory](inventory.md) lists additional records in the larger workspace.

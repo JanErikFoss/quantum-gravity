@@ -1,6 +1,6 @@
 # Intrinsic noise of a product coherent angle measurement
 
-[Research collection](../../README.md) · Jan Erik Sola Foss · Working paper · 14 December 2026 · **[Download PDF](intrinsic-noise-of-a-product-coherent-angle-measurement.pdf)**
+[Research collection](../../README.md) · Jan Erik Sola Foss · 14 December 2026 · **[Download PDF](intrinsic-noise-of-a-product-coherent-angle-measurement.pdf)**
 
 *Can entanglement remove the noise introduced by independent angle measurements?*
 

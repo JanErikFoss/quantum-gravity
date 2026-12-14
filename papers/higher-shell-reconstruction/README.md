@@ -1,6 +1,6 @@
 # Local vertex corrections for a six-cell higher-shell pairing
 
-[Research collection](../../README.md) · Jan Erik Sola Foss · Working paper · 14 December 2026 · **[Download PDF](local-vertex-corrections-for-a-six-cell-higher-shell-pairing.pdf)**
+[Research collection](../../README.md) · Jan Erik Sola Foss · 14 December 2026 · **[Download PDF](local-vertex-corrections-for-a-six-cell-higher-shell-pairing.pdf)**
 
 *How accurately can measured local tensors reconstruct a connected boundary pairing?*
 

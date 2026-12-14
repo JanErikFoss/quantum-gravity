@@ -1,6 +1,6 @@
 # Moving boundary normals and the Regge Hessian difference
 
-[Research collection](../../README.md) · Jan Erik Sola Foss · Working paper · 14 December 2026 · **[Download PDF](moving-boundary-normals-and-the-regge-hessian-difference.pdf)**
+[Research collection](../../README.md) · Jan Erik Sola Foss · 14 December 2026 · **[Download PDF](moving-boundary-normals-and-the-regge-hessian-difference.pdf)**
 
 *What must change on the boundary when an edge length changes?*
 

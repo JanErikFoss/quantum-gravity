@@ -1,6 +1,6 @@
 # Compact contour deformation after a finite spin sum
 
-[Research collection](../../README.md) · Jan Erik Sola Foss · Working paper · 14 December 2026 · **[Download PDF](compact-contour-deformation-after-a-finite-spin-sum.pdf)**
+[Research collection](../../README.md) · Jan Erik Sola Foss · 14 December 2026 · **[Download PDF](compact-contour-deformation-after-a-finite-spin-sum.pdf)**
 
 *Can a fixed-boundary deformation reduce cancellation while preserving the integral?*
 

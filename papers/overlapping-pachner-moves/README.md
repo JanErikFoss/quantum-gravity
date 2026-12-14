@@ -1,6 +1,6 @@
 # A rank-one boundary correction from overlapping local moves
 
-[Research collection](../../README.md) · Jan Erik Sola Foss · Working paper · 14 December 2026 · **[Download PDF](a-rank-one-boundary-correction-from-overlapping-local-moves.pdf)**
+[Research collection](../../README.md) · Jan Erik Sola Foss · 14 December 2026 · **[Download PDF](a-rank-one-boundary-correction-from-overlapping-local-moves.pdf)**
 
 *Why does a second local move change a boundary response that the first move leaves intact?*
 

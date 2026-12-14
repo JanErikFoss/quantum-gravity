@@ -1,6 +1,6 @@
 # Gaussian curvature reversal in a partially summed EPRL saddle
 
-[Research collection](../../README.md) · Jan Erik Sola Foss · Working paper · 14 December 2026 · **[Download PDF](gaussian-curvature-reversal-in-a-partially-summed-eprl-saddle.pdf)**
+[Research collection](../../README.md) · Jan Erik Sola Foss · 14 December 2026 · **[Download PDF](gaussian-curvature-reversal-in-a-partially-summed-eprl-saddle.pdf)**
 
 *Can the fluctuation determinant reverse the sign of a local response?*
 

@@ -1,6 +1,6 @@
 # Two tensor poles and a local gravitational cut
 
-[Research collection](../../README.md) · Jan Erik Sola Foss · Working paper · 14 December 2026 · **[Download PDF](two-tensor-poles-and-a-local-gravitational-cut.pdf)**
+[Research collection](../../README.md) · Jan Erik Sola Foss · 14 December 2026 · **[Download PDF](two-tensor-poles-and-a-local-gravitational-cut.pdf)**
 
 *How much of a gravitational cut follows directly from two poles of the microscopic inverse?*
 

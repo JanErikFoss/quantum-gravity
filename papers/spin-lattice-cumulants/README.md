@@ -1,6 +1,6 @@
 # Charge spacing and fourth cumulants on translation-closed spin rings
 
-[Research collection](../../README.md) · Jan Erik Sola Foss · Working paper · 14 December 2026 · **[Download PDF](charge-spacing-and-fourth-cumulants-on-translation-closed-spin-rings.pdf)**
+[Research collection](../../README.md) · Jan Erik Sola Foss · 14 December 2026 · **[Download PDF](charge-spacing-and-fourth-cumulants-on-translation-closed-spin-rings.pdf)**
 
 *Can a discrete Gaussian produce a fourth cumulant even when translation symmetry is exact?*
 

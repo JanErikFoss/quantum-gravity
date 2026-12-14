@@ -1,6 +1,6 @@
 # Tensor poles on a periodic Lorentzian saddle
 
-[Research collection](../../README.md) · Jan Erik Sola Foss · Working paper · 14 December 2026 · **[Download PDF](tensor-poles-on-a-periodic-lorentzian-saddle.pdf)**
+[Research collection](../../README.md) · Jan Erik Sola Foss · 14 December 2026 · **[Download PDF](tensor-poles-on-a-periodic-lorentzian-saddle.pdf)**
 
 *How closely do the two tensor poles follow the relativistic light cone?*
 

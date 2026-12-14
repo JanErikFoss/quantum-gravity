@@ -1,6 +1,6 @@
 # When two boundary displacement planes admit no common Gaussian vacuum
 
-[Research collection](../../README.md) · Jan Erik Sola Foss · Working paper · 14 December 2026 · **[Download PDF](when-two-boundary-displacement-planes-admit-no-common-gaussian-vacuum.pdf)**
+[Research collection](../../README.md) · Jan Erik Sola Foss · 14 December 2026 · **[Download PDF](when-two-boundary-displacement-planes-admit-no-common-gaussian-vacuum.pdf)**
 
 *Can one Gaussian vacuum work for two propagation times?*
 

@@ -1,6 +1,6 @@
 # What two stationary contributions can repair under refinement
 
-[Research collection](../../README.md) · Jan Erik Sola Foss · Working paper · 14 December 2026 · **[Download PDF](what-two-stationary-contributions-can-repair-under-refinement.pdf)**
+[Research collection](../../README.md) · Jan Erik Sola Foss · 14 December 2026 · **[Download PDF](what-two-stationary-contributions-can-repair-under-refinement.pdf)**
 
 *How much discrepancy can a second saddle remove if the mean must also agree?*
 

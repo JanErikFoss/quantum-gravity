@@ -1,6 +1,6 @@
 # A fold and two signed contacts in a Lorentzian saddle continuation
 
-[Research collection](../../README.md) · Jan Erik Sola Foss · Working paper · 14 December 2026 · **[Download PDF](a-fold-and-two-signed-contacts-in-a-lorentzian-saddle-continuation.pdf)**
+[Research collection](../../README.md) · Jan Erik Sola Foss · 14 December 2026 · **[Download PDF](a-fold-and-two-signed-contacts-in-a-lorentzian-saddle-continuation.pdf)**
 
 *When two stationary points exchange places, what happens to their intersection with the integration cycle?*
 

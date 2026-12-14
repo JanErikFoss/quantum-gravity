@@ -1,6 +1,6 @@
 # Directional curvature response from independent internal areas
 
-[Research collection](../../README.md) · Jan Erik Sola Foss · Working paper · 14 December 2026 · **[Download PDF](directional-curvature-response-from-independent-internal-areas.pdf)**
+[Research collection](../../README.md) · Jan Erik Sola Foss · 14 December 2026 · **[Download PDF](directional-curvature-response-from-independent-internal-areas.pdf)**
 
 *Can a single complex multiplier predict the change in curvature response under a local replacement of simplices?*
 
