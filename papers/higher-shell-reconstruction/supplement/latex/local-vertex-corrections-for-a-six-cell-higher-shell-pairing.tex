@@ -12,47 +12,80 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-With higher-shell tensors known locally, a degree-two expansion reconstructs the tested connected transfer to relative error \(8.49\times10^{-6}\). Predicting the local tensors from earlier shells is substantially harder.
+We compare two tasks for a connected six-cell spin-foam transfer. The first reconstructs the next virtual shell from measured local corrections. The second predicts it from lower shells. Across five sectors, retaining terms with at most two corrected vertices gives a maximum relative Frobenius error of $8.49\times10^{-6}$. A lower-shell extrapolation gives $0.128$. We also test the return metric after whitening the predicted transfer. The results quantify a finite contraction approximation and leave virtual-shell convergence open.
 \end{abstract}
 
-\section{Setting}
-Virtual-shell truncation can change both a transfer and its induced inner product. A good vacuum normalization alone does not ensure accurate contraction on weaker shape directions. We therefore test the transfer and the whitened return separately.
+\section{Which data are available?}
 
-\section{Local tensor expansion}
-For each nonzero lower tensor \(L\) and measured target tensor \(V\), set \(a=\langle L,V\rangle/\langle L,L\rangle\) and \(D=V-aL\). Multilinearity gives a polynomial in the local corrections,
-\begin{equation}
- F(t)=\operatorname{Contract}\!\left(\bigotimes_{i=1}^{6}
-       (a_iL_i+tD_i)\right)=\sum_{k=0}^{6}t^k F_k .
-\end{equation}
-Through degree two there are at most \(1+6+15\) subset contributions per history. If the predicted transfer after whitening is an isometry \(U\) and the operator error satisfies \(\|E\|\le\eta\), expanding the true Gram gives
-\begin{equation}
- \|(U+E)^\dagger(U+E)-I\|\le2\eta+\eta^2 .
-\end{equation}
+Gluing is central to the cost of computing amplitudes on several cells \cite{ass}. In a virtual-shell calculation one can have higher-cutoff data at individual vertices before contracting a full connected region. We ask whether a small number of simultaneous vertex corrections suffices to reconstruct the connected transfer. A different question arises when the higher-cutoff tensors themselves are unavailable. We test a lower-shell forecast separately.
 
-\newpage
-\section{Results}
-On five scale-8 sectors at physical cap 5, moving from shell 1 to 2 gives maximum errors 0.683 without correction, 0.0291 with local gains, 0.000578 at degree one and 0.00000849 at degree two. The largest pairing eigenvalue deviation at degree two is 0.0000254. Raising the cap to 7 gives transfer error 0.00000822.
+Our example is the six-cell side of a slab overlap. The calculation uses the matched projected boundary frames of the supplied driver, scale 8, physical cap $J=5$, packet width 1.25 and five sectors of 24 boundary labels each. The sector labels are supplied explicitly. The low and high virtual-shell cutoffs are 1 and 2. Each projected transfer is a complex $64\times64$ matrix. The comparison target $F$ is the directly contracted high-cutoff matrix in the same sector. We retain both parity contributions.
 
-\begin{center}\small
-\begin{tabular}{@{}lrr@{}}\toprule
-Correction & Transfer error & Pairing eigenvalue deviation\\\midrule
-None & 0.683 & 9.604\\
-Local gains & 0.0291 & 0.130\\
-One vertex & \(5.78\times10^{-4}\) & 0.00217\\
-Two vertices & \(8.49\times10^{-6}\) & \(2.54\times10^{-5}\)\\
-Three vertices & \(9.40\times10^{-8}\) & \(1.95\times10^{-7}\)\\
-\bottomrule\end{tabular}\par\smallskip\emph{Maximum errors on the five scale-eight sectors at physical cap five.}\end{center}
+\section{Multilinear reconstruction}
 
-\section{Scope and interpretation}
-Forecasting shell 2 from shells 0 and 1 instead gives error 0.128. Even measured local corrections leave a sixteen-return area error near 0.0702, also present with the exact fine frame. Neither failure can be fixed merely by improving the polynomial contraction at that shell.
+For a fixed internal history let $L_i,V_i$ denote projected low and high tensors at cell $i$. Using the Hermitian Frobenius inner product, put
+\[
+ a_i=\frac{\langle L_i,V_i\rangle}{\|L_i\|_F^2},\quad
+ A_i=a_iL_i,\qquad D_i=V_i-A_i .
+\]
+When $L_i=0$, set $a_i=1$. Otherwise $D_i$ is orthogonal to $L_i$ and $a_i$ minimizes the local squared residual. Contractions themselves are multilinear, with orientation already included in the tensors. For contraction map $\mathcal C_h$ and history weight $w_h$ define
+\[
+ P(t)=\sum_h w_h\,\mathcal C_h(A_1+tD_1,\ldots,A_6+tD_6).
+\]
+Indices on the factors suppress dependence on $h$. Then $P(1)=F$. Taking all coefficients through degree $k$ and evaluating at one gives $B_k$. The gain model is $B_0$. At degree two the expansion contains at most $1+6+15=22$ subsets per history, compared with 64 in the full expansion. This count alone gives no timing advantage over a direct contraction.
 
-\paragraph{Research record.} The \href{https://github.com/JanErikFoss/quantum-gravity/tree/main/papers/higher-shell-reconstruction/supplement}{companion materials} include source excerpts and selected Julia calculations. The numerical results are drawn from the archived studies.
+For a partial product with coefficients $C_d$ and tail norm bound $e_k$, adjoining $A+tD$ updates a retained coefficient to $C_d*A+C_{d-1}*D$, where $*$ contracts shared indices and $C_{-1}=0$. At $t=1$ the new omitted part is the old tail contracted with $A+D$, plus $C_k*D$. Reshaping the contraction as matrix multiplication gives the bound
+\[
+ e_k^{\rm new}\le e_k\|A+D\|_F+\|C_k*D\|_F
+\]
+when the left side denotes the actual remainder norm. Starting with $\|D_1\|_F$ for degree zero and zero for higher degrees, the driver uses the right side recursively and sums bounds with nonnegative history weights. This estimate can be loose when histories cancel.
+
+\section{Testing the pairing}
+
+Let $U$ contain the orthonormal frame columns for a sector. For any proposed matrix $B$ write $BU=X\Sigma Y^\dagger$ and keep singular values exceeding $10^{-6}\sigma_{\max}$. On this support define $W=UY_r\Sigma_r^{-1}$. Then $(BW)^\dagger BW=I$. The measured pairing defect is
+\[
+ \epsilon=\|(FW)^\dagger FW-I\|_2 .
+\]
+Writing $FW=BW+E$ and applying the triangle inequality gives
+$\epsilon\le 2\|E\|_2+\|E\|_2^2$ with
+$\|E\|_2\le\|F-B\|_F\|W\|_2$.
+This exposes amplification on weak directions. Each model defines its own whitening. A lost direction outside its support would escape this diagnostic, so we report a full-matrix error as well.
+
+For the forecast let $V_0$ be the shell-zero tensor and $\Delta=L-V_0$. The local extrapolation is
+$L+\Delta\langle V_0,\Delta\rangle/\|V_0\|_F^2$
+with zero increment if $V_0=0$. This uses no shell-two tensor in forming the prediction.
+
+\section{Five-sector comparison}
+
+Each column shows its own maximum over the same five sectors. The unscaled baseline contracts the $L_i$ directly.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Model & $\|B-F\|_F/\|F\|_F$ & $\epsilon$\\
+\midrule
+Unscaled shell one & 0.68313 & 9.60374\\
+Local gains & 0.029119 & 0.12956\\
+Through degree one & $5.780\,10^{-4}$ & $2.169\,10^{-3}$\\
+Through degree two & $8.489\,10^{-6}$ & $2.540\,10^{-5}$\\
+Through degree three & $9.399\,10^{-8}$ & $1.945\,10^{-7}$\\
+Lower-shell forecast & 0.12761 & 0.43405\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The gain model already uses measured high tensors. Adding the linear terms reduces the maximum transfer error by a further factor of about 50. The forecast improves on the unscaled baseline but misses the accuracy of even the gain fit. These data give no basis for assuming the observed reductions persist at higher cutoffs.
+
+\paragraph{A distinct packet test.}
+Repeated returns probe another source of discrepancy. The driver forms the normalized mean of the sector coordinates using squared vacuum amplitudes as weights. It differentiates this mean in two calibrated packet directions and compares the resulting matrix with the input moment target by relative Frobenius norm. After 16 returns the diagnostic is 0.070163 for degree two, 0.070193 for degree three and 0.070193 for the direct high-shell pairing. The forecast gives 0.61924. Even a perfect reconstruction of this pairing leaves a finite packet discrepancy. Agreement with the direct transfer and preservation of a prescribed moment are separate tests.
+
+\section{Reproducibility and limits}
+
+The supplement provides all full matrices, frames and sector labels. A standalone check uses the SVD above, independently of the driver's Gram eigendecomposition. It also checks the logged contraction bounds against measured residuals. The packet calculation requires the original driver and its solver environment. These five selected sectors constitute a deterministic benchmark. No sampling distribution, uniform accuracy over geometries, large-spin limit or bound on the omitted virtual shells follows from the table.
+
 
 \paragraph{Research and authorship.} Jan Erik Sola Foss initiated the project. GPT-6.2 was used through OpenAI Codex for research and code development. This manuscript was drafted with AI assistance from the project records. Independent specialist review is pending.
 
-\renewcommand{\refname}{Related literature}
 \begin{thebibliography}{9}
-\bibitem{ref1} P. Donà, P. Frisoni and E. Wilson-Ewing, \emph{Radiative corrections to the Lorentzian EPRL spin foam propagator}, \href{https://arxiv.org/abs/2206.14755}{arXiv:2206.14755}.
-\bibitem{ref2} S. Steinhaus, \emph{Coarse graining spin foam quantum gravity --- a review}, \href{https://arxiv.org/abs/2007.01315}{arXiv:2007.01315}.
+\bibitem{ass} S. K. Asante, J. D. Sim\~ao and S. Steinhaus, Spin-foams as semi-classical vertices: gluing constraints and a hybrid algorithm, \href{https://arxiv.org/abs/2206.13540}{arXiv:2206.13540} (2022).
 \end{thebibliography}
 \end{document}

@@ -2,33 +2,21 @@
 
 [Research collection](../../README.md) · Jan Erik Sola Foss · 14 December 2026 · **[Download PDF](local-vertex-corrections-for-a-six-cell-higher-shell-pairing.pdf)**
 
-*How accurately can measured local tensors reconstruct a connected boundary pairing?*
+*How accurately can local vertex measurements reconstruct a connected six-cell transfer?*
 
-With higher-shell tensors known locally, a degree-two expansion reconstructs the tested connected transfer to relative error 8.49 × 10⁻⁶. Predicting the local tensors from earlier shells is substantially harder.
+Across five sectors, the degree-two expansion gives a maximum relative matrix error of **8.49 × 10⁻⁶**. It needs the higher-shell vertex tensors. A forecast using only lower shells gives **0.128**.
 
-## Motivation
+## What the comparison measures
 
-Virtual-shell truncation can change both a transfer and its induced inner product. A good vacuum normalization alone does not ensure accurate contraction on weaker shape directions. We therefore test the transfer and the whitened return separately.
+Each local tensor is split into a fitted multiple of its lower-shell value and a residual. Degree two keeps contributions with residuals at up to two of the six cells. The paper compares the full matrix and the return metric on a whitened frame. The largest metric defect at degree two is 2.54 × 10⁻⁵.
 
-## Construction
+After 16 returns, even the directly contracted transfer misses the target packet moment by about 7%. Reconstructing the transfer accurately leaves that discrepancy intact. The experiment covers a single change of virtual cutoff from one to two.
 
-For each nonzero lower tensor L and measured target tensor V write a=⟨L,V⟩/⟨L,L⟩ and D=V−aL. Contract six factors aL+tD. Multilinearity makes the result a polynomial of degree at most six. Through degree two it contains at most 1+6+15 subset contributions per history. For a predicted isometry after whitening and operator error η, expanding the Gram gives a deviation bounded by 2η+η².
-
-## Results
-
-On five scale-8 sectors at physical cap 5, moving from shell 1 to 2 gives maximum errors 0.683 without correction, 0.0291 with local gains, 0.000578 at degree one and 0.00000849 at degree two. The largest pairing eigenvalue deviation at degree two is 0.0000254. Raising the cap to 7 gives transfer error 0.00000822.
-
-## Interpretation and limits
-
-Forecasting shell 2 from shells 0 and 1 instead gives error 0.128. Even measured local corrections leave a sixteen-return area error near 0.0702, also present with the exact fine frame. Neither failure can be fixed merely by improving the polynomial contraction at that shell.
-
-## Related literature
-
-[Radiative corrections to the Lorentzian EPRL spin foam propagator](https://arxiv.org/abs/2206.14755) · [Coarse graining spin foam quantum gravity — a review](https://arxiv.org/abs/2007.01315)
+The [reproduction guide](supplement/README.md) includes all five sectors and a standalone Julia check.
 
 ## Research and authorship
 
-Jan Erik Sola Foss initiated the project. GPT-6.2 was used through OpenAI Codex for research and code development. This manuscript was drafted with AI assistance from the project records. Independent specialist review is pending.
+Jan Erik Sola Foss initiated the project. GPT-6.2 was used through OpenAI Codex for the original research and code development. The revised analysis and manuscript were prepared with AI assistance. Independent specialist review is pending.
 
 ## Related papers
 

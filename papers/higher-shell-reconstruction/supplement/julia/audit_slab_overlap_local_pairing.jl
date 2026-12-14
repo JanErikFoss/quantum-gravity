@@ -162,7 +162,33 @@ function pc_local_pairing_packet(T,input,models,bank,depth_max)
     end
 end
 
-function audit_local_pairing(scale,J,S,width;slots=5,order=2,thin=false)
+using DelimitedFiles
+
+"""Export a sector's coherent frame, restricted transfers and full tensor norms."""
+function export_sector(directory, index, sector, names)
+    path = joinpath(directory, string(index))
+    mkpath(path)
+    V = sector.V
+    F = sector.stages[3]
+    save(label, A) = writedlm(joinpath(path, string(label) * ".tsv"), [real(A) imag(A)])
+    println("Sector ", index, " dimensions ", size(F), " frame ", size(V))
+    save("frame", V)
+    save("exact", F)
+    open(joinpath(path, "norms.tsv"), "w") do io
+        println(io, "name\tfull_norm\tresidual_norm\tremainder")
+        for (k, label) in enumerate(names)
+            B = sector.local_model[k]
+            save(label, B)
+            println(io, join((label,norm(F),norm(B-F),sector.bound[k]),'\t'))
+        end
+    end
+end
+
+function audit_local_pairing(scale,J,S,width;slots=5,order=2,thin=false,output=nothing)
+    if output !== nothing
+        ispath(output) && error("Choose a fresh output directory")
+        mkpath(output)
+    end
     BLAS.set_num_threads(2)
     setprecision(BigFloat,320)
     D=pc_packet_reference(thin ? pc24_rational_embedding() : pc_packet_geometry())
@@ -175,6 +201,12 @@ function audit_local_pairing(scale,J,S,width;slots=5,order=2,thin=false)
     input=pc_tensor_packet_input(D,bank,T,metric,pc_tensor_phase_jacobian(D),width;calibrated=true,mode=:moment)
     names=(:low,:gain,ntuple(i->Symbol("order",i),order)...)
     S>=2 && (names=(names...,:forecast))
+    if output !== nothing
+        writedlm(joinpath(output, "labels.tsv"), transpose(hcat(bank.data...)))
+        for (index, sector) in enumerate(T)
+            export_sector(output, index, sector, names)
+        end
+    end
     for (index,name) in enumerate((names...,:exact))
         models=map(T) do s
             B=name==:exact ? s.stages[3] : s.local_model[index]
@@ -193,5 +225,5 @@ if abspath(PROGRAM_FILE)==@__FILE__
     audit_local_pairing(parse.(Int,ARGS[1:3])...,parse(Float64,ARGS[4]);
         slots=length(ARGS)>4 ? parse(Int,ARGS[5]) : 5,
         order=length(ARGS)>5 ? parse(Int,ARGS[6]) : 2,
-        thin="thin-geometry" in ARGS)
+        thin="thin-geometry" in ARGS, output=get(ENV,"EPRL_PAIRING_OUTPUT",nothing))
 end
