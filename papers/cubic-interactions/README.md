@@ -2,33 +2,17 @@
 
 [Research collection](../../README.md) · Jan Erik Sola Foss · 14 December 2026 · **[Download PDF](source-sensitive-cubic-errors-and-a-cutoff-exchange.pdf)**
 
-*Why can a small lattice mode dominate a cubic response?*
+*Why can replacing a slab operator or its boundary force in isolation make the cubic response much worse?*
 
-A large cubic defect on a Lorentzian slab is sensitive to the pairing of the interior operator and its boundary force. A separate balanced bare Regge tree shows decreasing four-point and Ward discrepancies under mesh doubling.
+Eliminating auxiliary variables changes both the interior equations and the force. At 64 layers the matched metric cubic differs from the reference by 13.90%. Including the auxiliary contributions gives 13.96%. Either unmatched combination gives an error hundreds of times the reference or more.
 
-## Motivation
+## A separate four-point test
 
-Near a small eigenvalue a source perturbation can dominate a stationary interaction. Identifying the mode with the smallest eigenvalue alone misses the role of the forcing. We resolve the response by mode and track a reflected cutoff partner in exchange.
-
-## Construction
-
-In an equilibrated gauge-fixed eigenbasis a residual force f drives mode k by its projection divided by λₖ. Integrate the derivative of a trilinear functional along the straight interpolation of all three fields from sampled to stationary. The integrand is quadratic, so two Gauss nodes give the exact polynomial integral. This apportions cross terms without deciding which leg to replace first.
-
-## Results
-
-At 64 layers the reported bare and matched microscopic errors are 17.62% and 13.96%. Operator and source swaps give excursions of 3718 and 281 in Einstein units. In the separate reflected bare tree the combined error across sixteen balanced polarizations at the second transfer drops from 8.05% to 2.01% to 0.503%. The ratios are near four, consistent with an inverse-square mesh trend.
-
-## Interpretation and limits
-
-The four-point comparison includes contact and all three exchanges. The cutoff exchange and two Ward diagnostics decay over the tested meshes, but a negative-residue partner can still matter at finite spacing. The bare tree sequence cannot be assigned to the microscopic cubic calculation.
-
-## Related literature
-
-[Lorentzian spinfoam propagator](https://arxiv.org/abs/1109.6538) · [From spin foams to area metric dynamics to gravitons](https://arxiv.org/abs/2203.02409)
+On a reflected bare Regge mesh the combined discrepancy across sixteen locally balanced polarization choices falls from 8.05% to 2.01% to 0.503%. The [Julia check](supplement/README.md) recombines all 48 records. This trend applies to the bare tree. The microscopic cubic experiment has only two resolutions in the comparison.
 
 ## Research and authorship
 
-Jan Erik Sola Foss initiated the project. GPT-6.2 was used through OpenAI Codex for research and code development. This manuscript was drafted with AI assistance from the project records. Independent specialist review is pending.
+Jan Erik Sola Foss initiated the project. GPT-6.2 was used through OpenAI Codex for the original research and code development. The revised analysis and manuscript were prepared with AI assistance. Independent specialist review is pending.
 
 ## Related papers
 

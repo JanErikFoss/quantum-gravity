@@ -10,7 +10,7 @@ From this directory with Julia 1.12.3 run
 julia --startup-file=no julia/verify_pole.jl
 ~~~
 
-[The check](julia/verify_pole.jl) evaluates the successive orders, iteration ceiling at the smallest momentum, slopes and residual thresholds from [eight roots](data/roots.tsv). The final two slope columns are the real and imaginary components. [Original numerical rows](data/solver.txt) retain the solver output.
+[The check](julia/verify_pole.jl) evaluates the successive orders, iteration ceiling at the smallest momentum, slopes and residual thresholds from [eight roots](data/roots.tsv). The final two slope columns are the real and imaginary components. [Original numerical rows](data/solver.txt) retain the solver output. The [holonomy comparison](data/holonomy.txt) uses the same frequencies.
 
 ## Recompute roots
 

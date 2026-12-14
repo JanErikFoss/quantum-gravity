@@ -12,43 +12,79 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-A large cubic defect on a Lorentzian slab is sensitive to the pairing of the interior operator and its boundary force. A separate balanced bare Regge tree shows decreasing four-point and Ward discrepancies under mesh doubling.
+We examine two finite-spacing effects in Lorentzian lattice interactions. An operator and force exchange on a slab shows that a small cubic response error can depend strongly on matching the boundary forcing to the interior equations. In a separate bare Regge calculation we recombine all sixteen locally balanced polarization choices at a second spatial transfer. The relative four-point discrepancy falls from 8.05\% to 2.01\% to 0.503\% with mesh doubling. The latter trend concerns the bare tree only.
 \end{abstract}
 
-\section{Setting}
-Near a small eigenvalue a source perturbation can dominate a stationary interaction. Identifying the mode with the smallest eigenvalue alone misses the role of the forcing. We resolve the response by mode and track a reflected cutoff partner in exchange.
+\section{What changes in a microscopic reduction?}
 
-\section{Attribution by mode}
-In an equilibrated gauge-fixed eigenbasis a residual force \(f\) drives eigenvector \(v_k\) with amplitude \(v_k^\dagger f/\lambda_k\). Let \(T\) be the trilinear response, \(u_i\) the sampled fields and \(d_i\) their stationary corrections. For \(g(t)=T(u_1+td_1,u_2+td_2,u_3+td_3)\),
-\begin{equation}
- g(1)-g(0)=\int_0^1g'(t)\,dt
-   =\tfrac12\left[g'(t_-)+g'(t_+)\right],
- \qquad t_\pm=\tfrac12\pm\frac{1}{2\sqrt3}.
-\end{equation}
-The derivative is quadratic. The two-node integral therefore attributes the cross terms along one common interpolation without choosing which leg to replace first.
+A metric description of a spin foam requires eliminating additional degrees of freedom \cite{dk}. Even at the linearized level this changes how a boundary disturbance drives the interior. Write the gauge-fixed equations for metric variables $x$ and auxiliary variables $y$ as
+\[
+ Hx+By=f,\qquad Cx+Dy=g.
+\]
+When $D$ is invertible the reduced equation is
+\[
+ (H-BD^{-1}C)x=f-BD^{-1}g .
+\]
+This identity motivates replacing the operator and the residual force separately while holding the sampled reference field fixed. The two unmatched combinations are diagnostic calculations. There is no reason to interpret either as a consistent new action.
 
-\newpage
-\section{Results}
-At 64 layers the reported bare and matched microscopic errors are 17.62\% and 13.96\%. Operator and source swaps give excursions of 3718 and 281 in Einstein units. In the separate reflected bare tree the combined error across sixteen balanced polarizations at the second transfer drops from 8.05\% to 2.01\% to 0.503\%. The ratios are near four, consistent with an inverse-square mesh trend.
+In a Hermitian equilibrated basis a residual force drives an eigenvector $q_k$ with coefficient $q_k^\dagger f/\lambda_k$. A small eigenvalue matters together with its overlap with the force. For a general complex operator the corresponding analysis uses left and right singular vectors. The eigenvalues of the bare problem alone cannot quantify the dressed response.
 
-\begin{center}\small
-\begin{tabular}{@{}lrr@{}}\toprule
-Relative mesh density & Combined error & Error reduction\\\midrule
-\(1\) & \(8.05\%\) & ---\\
-\(2\) & \(2.01\%\) & \(4.00\)\\
-\(4\) & \(0.503\%\) & \(4.00\)\\
-\bottomrule\end{tabular}\par\smallskip\emph{Balanced bare four-point tree at the second spatial transfer.}\end{center}
+\section{A cubic accounting identity}
 
-\section{Scope and interpretation}
-The four-point comparison includes contact and all three exchanges. The cutoff exchange and two Ward diagnostics decay over the tested meshes, but a negative-residue partner can still matter at finite spacing. The bare tree sequence cannot be assigned to the microscopic cubic calculation.
+Let $x_i^0$ be the sampled continuum fields and $\Delta_i$ the stationary corrections on the three legs. For a trilinear functional $V$ set $x_i(t)=x_i^0+t\Delta_i$. Then
+\[
+ V(x_1(1),x_2(1),x_3(1))-V(x_1^0,x_2^0,x_3^0)
+ =\int_0^1\sum_{i=1}^3 V(x_1(t),\ldots,\Delta_i,\ldots,x_3(t))\,dt ,
+\]
+where the summand replaces exactly slot $i$. The integrand has degree at most two, so averaging at $t=(1\pm1/\sqrt3)/2$ is exact. Expanding each $\Delta_i$ in modes attributes this difference along the specified straight path. Individual contributions can cancel and depend on the interpolation choice.
 
-\paragraph{Research record.} The \href{https://github.com/JanErikFoss/quantum-gravity/tree/main/papers/cubic-interactions/supplement}{companion materials} include source excerpts and selected Julia calculations. The numerical results are drawn from the archived studies.
+\section{Operator and source exchange}
+
+The archived oblique triad is case 2 of the slab driver with signs $(1,1,-1)$, $\gamma=0.01$ and duration in steps equal to the layer count $n$. For the eight polarization components compare the metric cubic $V$ to the continuum response $V_E$ by $\|V-V_E\|/\|V_E\|$. Each entry is a ratio, so 1 means an error as large as the reference.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$n$ & Bare pair & Force only & Operator only & Matched metric\\
+\midrule
+48 & 9.19065 & 215.72 & 2788.02 & .19418\\
+64 & .17620 & 281.05 & 3717.86 & .13899\\
+\bottomrule
+\end{tabular}
+\end{center}
+The largest relative mismatch in reconstructing the three direct linear solves is below $3\times10^{-10}$ in the two records. At 48 layers the two reported bare eigenvalues near $8.53\times10^{-6}$ and $-9.55\times10^{-6}$ help explain sensitivity to forcing. At 64 layers the consistent bare error is much smaller while the swapped errors remain large. This is evidence of sensitivity to matching, with too few points for a continuum fit.
+
+At 64 layers the combined response including the auxiliary terms has error 0.139628. The auxiliary increment itself has norm 0.001923 in Einstein units. Its effect on the error is smaller because the two response vectors need not be parallel. The matched metric column and the combined response therefore answer different questions.
+
+\section{A separately balanced bare tree}
+
+On the reflected triangulation use the second transfer $\ell_B=(0.43,0.42,-0.38)$ in lattice coordinates. For each choice of the two polarizations on four legs, retune the outgoing radial momentum to balance the four pole frequencies. These sixteen values are sampled at locally adjusted kinematics. They need not be components of a single fixed-momentum amplitude.
+
+The connected value $T_b$ for branch $b$ is the contact plus the stored signed sum of three exchange channels. The isolated cutoff contribution is one part of that sum. Compare to the continuum target $E_b$ using
+\[
+ \mathcal E=\left(\frac{\sum_b|T_b-E_b|^2}{\sum_b|E_b|^2}\right)^{1/2}.
+\]
+This avoids dividing by an anomalously small individual polarization amplitude. We also report the aligned representative comparison and the absolute norm of the isolated contribution.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$n$ & $\mathcal E$ & Aligned error & Cutoff norm\\
+\midrule
+2048 & .080467 & .068054 & $1.2852\,10^{-3}$\\
+4096 & .020109 & .016948 & $3.2014\,10^{-4}$\\
+8192 & .005027 & .004233 & $7.9896\,10^{-5}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two successive ratios of $\mathcal E$ are both within one percent of four. The record uses high precision in the vertices as well as the pole and inverse calculations. Near cancellation a small solve residual alone is insufficient to bound the error of the connected tree.
+
+\section{Scope of the evidence}
+
+The public check reconstructs the three norm columns from all 48 saved branch records, checks closure and verifies the signed exchange convention. It also checks the swap ordering from recorded errors. It does not repeat the underlying stationary solves. The negative-residue partner can affect the finite-spacing exchange even as its measured contribution falls. Three resolutions at one transfer leave the uniform behavior in angle open. A microscopic four-point comparison would require its own consistent vertices, external states and precision study.
+
 
 \paragraph{Research and authorship.} Jan Erik Sola Foss initiated the project. GPT-6.2 was used through OpenAI Codex for research and code development. This manuscript was drafted with AI assistance from the project records. Independent specialist review is pending.
 
-\renewcommand{\refname}{Related literature}
 \begin{thebibliography}{9}
-\bibitem{ref1} E. Bianchi and Y. Ding, \emph{Lorentzian spinfoam propagator}, \href{https://arxiv.org/abs/1109.6538}{arXiv:1109.6538}.
-\bibitem{ref2} B. Dittrich and A. Kogios, \emph{From spin foams to area metric dynamics to gravitons}, \href{https://arxiv.org/abs/2203.02409}{arXiv:2203.02409}.
+\bibitem{dk} B. Dittrich and A. Kogios, From spin foams to area metric dynamics to gravitons, \href{https://arxiv.org/abs/2203.02409}{arXiv:2203.02409}.
 \end{thebibliography}
 \end{document}

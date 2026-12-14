@@ -12,42 +12,77 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We separate a local pinch calculation using a microscopic inverse from a precision test of a sewn Regge tree. Both support a two-polarization benchmark. They leave the complete optical theorem open.
+A local two-pole calculation and a separate sewn Regge tree probe different aspects of a two-graviton cut. For the regular Gaussian pair the energy integral reduces to a matrix resolvent whose radial discontinuity has the massless phase-space coefficient under explicit local assumptions. At inverse spacing 1024 the balanced tree differs from the Einstein reference by 0.0140\% on a shared angular grid when the external poles are refined in high precision. Two double-precision prescriptions give much larger differences of opposite sign. These checks leave completeness of the microscopic discontinuity open.
 \end{abstract}
 
-\section{Setting}
-For incoming polarization coefficients u and a tree matrix T into intermediate channels, the cut built with positive phase space is \(K=\int T^\dagger T\,d\Phi\). Thus \[u^\dagger Ku=\int\|Tu\|^2\,d\Phi\geq0.\] This property follows from the construction. The independent dynamical question is whether the loop discontinuity has that measure and exhausts the physical states.
+\section{The question posed by a cut}
 
-\section{Local energy integral}
-Near the regular pole pair, integrate loop energy before taking the narrow-width limit. With the numerator and leading dispersive coefficients frozen locally, the radial integral reduces to a difference of matrix logarithms. In the archive normalization the limit and the associated local contribution are
-\begin{equation}
- \Delta\log\longrightarrow-\frac{i\pi}{2}I,\qquad
- K_{\rm local}=\frac{1}{32\pi}\int T^\dagger T\,d\Omega .
-\end{equation}
-The second expression includes the operation \(-2\operatorname{Im}\), the radial measure and the identical-particle factor. It concerns the local two-line contribution. A separate calculation evaluates the sewn tree with a high-precision normalization of the nearly degenerate polarization subspace.
+If $T$ maps incident polarizations to intermediate states and $d\Phi$ is a positive measure, then
+\[
+ u^\dagger\left(\int T^\dagger T\,d\Phi\right)u
+ =\int\|Tu\|^2\,d\Phi\ge0 .
+\]
+Positivity here follows from the construction. The dynamical question is whether a loop calculation gives the same states, weights and normalization. Discontinuity methods in perturbative gravity motivate this comparison \cite{bern}. We keep the local energy calculation distinct from a tree sewn with an imposed on-shell measure.
 
-\newpage
-\section{Results}
-For the separate balanced Regge test at inverse spacing 1024 and angular order \(5\times10\), the high-precision lattice value is 0.0096450685 against 0.0096437179. Two lower-precision procedures give deviations of \(-0.43471\)\% and +1.11228\%. Near degeneracy, small pencil residuals alone fail to control the polarization basis. The frequency slope supplies a normalization on the two-dimensional subspace.
+\section{Local regular pair}
 
-\begin{center}\small
-\begin{tabular}{@{}lrrrr@{}}\toprule
-Inverse spacing & Angular rule & Lattice & Einstein & Difference\\\midrule
-512 & \(3\times6\) & 0.0096125331 & 0.0096131167 & \(-0.00607\%\)\\
-1024 & \(3\times6\) & 0.0096141172 & 0.0096131167 & \(+0.01041\%\)\\
-1024 & \(5\times10\) & 0.0096450685 & 0.0096437179 & \(+0.01400\%\)\\
-\bottomrule\end{tabular}\par\smallskip\emph{High-precision comparisons for the separate Regge cut.}\end{center}
+Use scaled center-of-mass energy $E=2$, radial momentum $r$ and a canonical polarization basis with leading inverse kernel $(\omega^2-r^2)I$. At opposite spatial momenta define $L_i=\partial_\omega K_i(r)$ and $P_i=-L_i^{-1}K_i(r)$, evaluating the frequency at $r$. The affine inverse is
+\[
+ [(\omega-r)I-P_i]^{-1}L_i^{-1}.
+\]
+Assume the eigenvalues of each shift lie below the real axis, the slopes are invertible and the numerator is frozen at the regular on-shell tree. The first factor has poles below the axis in $\omega$, the second above because its argument is $E-\omega$. Closing the $i\,d\omega/(2\pi)$ integral below gives
+\[
+ [(E-2r)I-P_1\otimes I-I\otimes P_2]^{-1}
+ (L_1^{-1}\otimes L_2^{-1}).
+\]
+One can first verify the identity on eigenvectors of two diagonalizable shifts and then use continuity away from the real contour. The two shifts act on different factors. The slope inverses remain on the right.
 
-\section{Scope and interpretation}
-The angular comparison measures a particular discretized integral. It cannot establish completeness of the microscopic poles. Remote pinch surfaces, the projected measure and analytic terms in the loop amplitude are outside the local calculation. Even exact agreement on a discontinuity leaves subtraction terms undetermined.
+Let $Q=P_1\otimes I+I\otimes P_2$. Freeze the leading shifts over $|r-1|\le R$, retaining the kinematic $1/r$ per residue. Writing $x=r-1$ the resolvent integral is
+\[
+ \int_{-R}^{R}(-2xI-Q)^{-1}\,dx
+ =\tfrac12\{\log(2RI-Q)-\log(-2RI-Q)\}.
+\]
+Take the logarithm continuously above the real axis. As $Q$ tends to zero from the indicated side the result tends to $-i\pi I/2$. With $L_i\sim2rI$, the radial measure $r^2dr$ cancels the two inverse powers. Applying $-2\Im$, the identical-particle factor $1/2$ and the spatial measure $(2\pi)^{-3}$ gives $1/(64\pi^2)$ per unit solid angle, or $1/(32\pi)$ per unit cosine after azimuthal averaging.
 
-\paragraph{Research record.} The \href{https://github.com/JanErikFoss/quantum-gravity/tree/main/papers/two-graviton-cut/supplement}{companion materials} include source excerpts and selected Julia calculations. The numerical results are drawn from the archived studies.
+The archived regular-branch test on $|\cos\theta|\le0.6$ obtains fractions 0.97675, 0.99409 and 0.99851 of the matched-node prediction on halving the mesh parameter from 0.035 to 0.00875. The finite-mesh comparison uses only two azimuths. Its extrapolation relies on the local affine approximation.
+
+\paragraph{Angular normalization check.}
+For the chosen incident states the analytic numerator in the regular-pair driver is $256/(1-c^2)^2$ with $c=\cos\theta$. Integration over $|c|\le a<1$ thus gives
+\[
+ \frac{1}{32\pi}\int_{-a}^{a}\frac{256\,dc}{(1-c^2)^2}
+ =\frac{8}{\pi}\left(\frac{a}{1-a^2}+\operatorname{artanh}a\right).
+\]
+The two azimuths in the driver contribute with equal weights. This expression checks the normalization and also shows why a finite angular band matters. The result grows without bound as the forward and backward endpoints are approached. The angular cutoffs in the two experiments are separate choices. Comparing their raw values without accounting for those choices would mix kinematic and discretization effects.
+
+\section{Sensitivity of a sewn tree}
+
+The independent bare Regge test uses a band $|\cos\theta|\le0.5$ and retunes the radius to enforce energy conservation with all external legs on their own poles. Near degeneracy, small full-pencil residuals can coexist with a poor polarization basis. The high-precision method assembles the geometry at 256 bits, forms a Hermitian two-dimensional constrained response and normalizes by a Cholesky factor of its frequency slope. It refines each branch using the determinant and its analytic derivative.
+
+At inverse spacing 1024 the following values use five cosine and ten azimuth nodes. The comparison in each row uses that row's own continuum reference.
+\begin{center}
+\small
+\begin{tabular}{lrrr}
+\toprule
+External poles & Sewn value & Reference & Relative error\\
+\midrule
+Double precision & .0096041878 & .0096461202 & $-0.43471\%$\\
+Slope orthogonalization & .0097509829 & .0096437179 & $+1.11228\%$\\
+High precision & .0096450685 & .0096437179 & $+0.01400\%$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Doubling the angular orders shifts the last reference by $2.82\times10^{-5}$ in relative units. On the separate $3\times6$ grid, increasing the precision of the internal inverse as well changes the result by less than $3.5\times10^{-7}$ of the reference at 512 and 1024. That control isolates a large sensitivity to the external poles. The sign of the small remaining difference changes between resolutions on this coarser grid.
+
+\section{A native energy check and its limits}
+
+A third calculation holds the implemented native stencil fixed and compares a real energy integral with a contour reconstruction on a local patch. At 1024 the reported relative closure is $8.37\times10^{-12}$ and the two-cluster comparison gives $1.15\times10^{-11}$. The pole-only response differs from the full patch by $5.67\times10^{-5}$. This measures local reconstruction accuracy and includes no integration over the complete loop momentum domain.
+
+The supplement recomputes the relative tree errors and precision comparisons from solver records and checks the scalar radial limit. Neither the frozen numerator nor a positive sewn tree determines the complete loop amplitude. Other pinch surfaces, the projected measure, additional modes and analytic terms still require independent control.
+
 
 \paragraph{Research and authorship.} Jan Erik Sola Foss initiated the project. GPT-6.2 was used through OpenAI Codex for research and code development. This manuscript was drafted with AI assistance from the project records. Independent specialist review is pending.
 
-\renewcommand{\refname}{Related literature}
 \begin{thebibliography}{9}
-\bibitem{ref1} Z. Bern, L. Dixon, M. Perelstein and J. S. Rozowsky, \emph{Multi-Leg One-Loop Gravity Amplitudes from Gauge Theory}, \href{https://arxiv.org/abs/hep-th/9811140}{arXiv:hep-th/9811140}.
-\bibitem{ref2} E. Bianchi and Y. Ding, \emph{Lorentzian spinfoam propagator}, \href{https://arxiv.org/abs/1109.6538}{arXiv:1109.6538}.
+\bibitem{bern} Z. Bern, L. Dixon, M. Perelstein and J. S. Rozowsky, Multi-Leg One-Loop Gravity Amplitudes from Gauge Theory, \href{https://arxiv.org/abs/hep-th/9811140}{arXiv:hep-th/9811140}.
 \end{thebibliography}
 \end{document}
