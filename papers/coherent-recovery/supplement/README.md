@@ -2,13 +2,15 @@
 
 [Read the paper](../README.md) · [Original research excerpts](evidence.md)
 
+## Reproduce the matrix analysis
+
+From this directory run `julia --startup-file=no julia/verify_maps.jl` with Julia 1.12.3, LinearAlgebra and DelimitedFiles. The [data](data/) are a fresh contraction for the reference case. Each tab-separated row lists all real parts followed by all imaginary parts. The three transfer matrices have unit Frobenius norm. The columns of tangent.tsv form the input basis.
+
+For a fresh contraction, [export_reference.jl](julia/export_reference.jl) accepts the assembled research source directory containing audit_slab_overlap_channel.jl and an existing output directory. Use the original Effective-Spinfoam project with one Julia thread and startup files disabled. Keep the comparison directory separate from data. Singular vectors can change phase across platforms. Compare subspaces and distances. The asymmetric, alternate cutoff and spin-one controls are archived observations.
+
 ## Numerical checks
 
-| Calculation | Result |
-| --- | --- |
-| Half the reported fine trace distance by the triangle inequality | Worst common prediction error at least 0.4917 |
-
-
+The original pair gives a lower bound of 0.4917. The optimized pair in the paper raises the exact conditional bound to 0.5.
 
 ## Julia sources for coherent recovery
 

@@ -81,3 +81,35 @@ The construction uses the decorated-network idea of storing interface data and s
 
 Attach the same reflected cap to both the coarse and final region. For an unreflected boundary matrix A and cap H, the glued amplitude is HA and the induced positive quadratic form on the original output is the adjoint of H times H. The three cap choices are the conjugate transposes of the coarse, intermediate and final native matrices. The intermediate cap is built without the final target. The cap and the initial region have independent internal spin histories. Each common-cap comparison preserves the native exterior basis and uses one cap for both histories. It supplies finite reflected norms. A physical inner product would require a regulator-independent gluing prescription, such as a controlled limit of the appropriate rigging map. [Operator spin-foam gluing](https://arxiv.org/abs/1010.4787) · [Boundary Hilbert spaces and evolution operators](https://arxiv.org/abs/1209.4539)
 ````
+
+## SPINFOAM_SLAB_OVERLAPPING_REFINEMENT.md lines 124–146
+
+Source file · output/SPINFOAM_SLAB_OVERLAPPING_REFINEMENT.md
+
+SHA-256 · e33787dcc3c0386968b078e1551b4a4b87c63a178db434f13b32a97df1ee8f37
+
+````text
+
+| Common cap at spin 1/2, reference (4,3) | Coarse rank | Final rank | Final rank on coarse kernel | Final contrast of a fixed coarse collision |
+|---|---:|---:|---:|---:|
+| None | 5 | 7 | 2 | .984 |
+| Coarse | 5 | 5 | 2 | .048 |
+| Intermediate | 5 | 7 | 2 | .746 |
+| Final | 5 | 7 | 2 | .938 |
+
+A coarse cap can make the **total** ranks equal by filtering the final outputs, while leaving a detectable response on the two input directions invisible to the coarse operator. It gives two different kernels of the same dimension. At the second embedding the contrasts with coarse, intermediate and final caps are .099, .565 and .940 for a fixed collision prepared on that embedding. The individual collision depends on the phase choice in a degenerate dark subspace. The kernel response and its singular values avoid that ambiguity.
+
+For a separator spin check, sum spin 1/2 and 3/2 on triangle (1,2,9), adjacent to two tetrahedra of the glued interface and to no tetrahedron of the exterior on either end. This is a coherent two-label internal face sum with one factor 2j+1 for the new internal face in the existing weight convention. All other shared labels stay fixed. A comparison retains the return amplitudes in two orthogonal record sectors. For coherent partial gluing the ranks are 5 and 7 with the intermediate and final caps, while the coarse cap has ranks 5 and 5. Both coarse kernel directions remain detectable in every case. Retaining the face label raises the coarse-cap final rank to seven, with a smallest-to-largest final singular value of .00280. Wider radial integration changes the relative norm of the final response on the coarse kernel by less than 3.3e-9 across these tests.
+
+### Repeated gluing and conditioning
+
+For fixed shared labels, compose additional pairs of the intermediate cap and its reflected partner. After the first cap the remaining layers apply HH* to the returned amplitude, with H the conjugate transpose of the intermediate tensor. A common scalar rescales the amplitudes together between layers. At spin 1/2, from one to twelve cap counts, the relative norm of F on the coarse kernel goes from .344 to .104, and its component outside the coarse output range goes from .319 to 2.22e-5. The fixed refined contrast goes from .746 to .051. Both dark directions remain visible by the relative singular-value criterion. Stabilizing a dominant vacuum amplitude under these powers would not establish stabilization of all geometric directions.
+
+At uniform spin 1 the same seven-dimensional preparation span has coarse rank seven. The exact rank-five obstruction was specific to the smaller separator. With three spin-one faces on each separator tetrahedron, the multiplicities of the shared triangle spins 0, 1, 2, 3 are 1, 3, 2, 1. The two-tetrahedron capacity rises from five to fifteen before applying the physical cap. For (2,1), which keeps the first two labels, the hypothetical common-scale recovery filter still has worst probability 1.08e-5 after one intermediate cap and 3.93e-13 after twelve. The numerical rank is seven throughout. These probabilities use the kinematic norm on the returned amplitudes and a unit-norm filter. They do not fix the physical probability of reaching the shared cap.
+
+### Shape-projected gluing at larger boundary spins
+
+At each exterior tetrahedron keep its coherent background ray and the orthogonal complex tangent to the four-valent coherent-intertwiner ray. The local derivative has one complex shape direction at the tested spins. The resulting tensor-product projection is applied directly to the open tetrahedron indices before high-dimensional contraction. Coherent histories and native dimensions are left intact on internal tetrahedra. For the spin-one control this agrees with projecting the full native tensor afterward to 7.3e-16 relative error in all three complexes. For larger spins this reduces a much larger boundary matrix to 64 by 64. The cap is sewn in this same projected space, so its quadratic form is a different norm from the full unprojected cap. [Freidel, Krasnov and Livine on the quantum tetrahedron](https://arxiv.org/abs/0905.3627)
+
+For the area-based sequence, scale the geometric triangle areas of the sibling embedding and take the nearest parity- and polygon-admissible assignments returned by the stencil. The relative errors in the doubled-spin proxy for area are 12.1%, 5.4% and 4.4% at scales 8, 16 and 24. At scale 24 the labels reach spin 7. The uncompressed fixed-label boundary matrix would have 72,900 rows and 94,080 columns in that calculation. They retain the same geometric shape generators. Higher spins make the coarse tangent map injective in these tests, but the coarse map can have an extremely weak direction. For example under the projected final cap the spin-3/2 run has coarse weakest-to-strongest amplitude ratio 9.33e-4 and a theoretical worst filter probability 2.15e-7. At scale 8 and (4,2), a fixed pair has coarse contrast .043 and fine contrast .576, with worst filter probability 1.08e-4. At scale 16 and (6,0), the respective values are .040 and .296, with worst probability 1.36e-4. At scale 24 and (8,0), the fixed contrasts are .013 and .305 and the worst filter probability is 6.75e-7 under the projected final cap. These results concern finite caps and a fixed-spin shape subspace. They do not establish a large-spin scaling law.
+````

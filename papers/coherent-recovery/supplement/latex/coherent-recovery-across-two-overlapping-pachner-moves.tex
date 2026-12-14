@@ -3,53 +3,138 @@
 \usepackage{amsmath,amssymb,amsthm,booktabs}
 \usepackage[hyphens]{url}
 \usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Coherent recovery across two overlapping Pachner moves},pdfauthor={Jan Erik Sola Foss}}
+\newtheorem{proposition}{Proposition}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ket}[1]{\lvert#1\rangle}
 \setlength{\emergencystretch}{1.5em}
 \raggedbottom
-\hypersetup{pdftitle={Coherent recovery across two overlapping Pachner moves},pdfauthor={Jan Erik Sola Foss},pdfsubject={Working paper on Lorentzian spin foams}}
 \title{Coherent recovery across\\two overlapping Pachner moves}
 \author{Jan Erik Sola Foss}
-\date{14 December 2026\\[3pt]\small\textit{Working paper}}
+\date{14 December 2026\\[3pt]\small Working paper}
 \begin{document}
 \maketitle
 \begin{abstract}
-Two preparations can produce identical coarse boundary data and nearly orthogonal refined rays. On a fixed-spin tangent space, two extra coherent amplitudes suffice for linear reconstruction. The same prescription fails on the full exterior space.
+We compare three regulated Lorentzian spin-foam boundary tensors on the same exterior before and after two overlapping Pachner moves. At exterior spin \(1/2\), a two-tetrahedron separator bounds the coarse transfer rank by five. On a seven-dimensional preparation space the intermediate and final maps have rank seven. Two additional complex amplitudes selected from the intermediate map suffice for exact linear recovery at the tested cutoff. We construct normalized preparations with identical coarse outputs, identical records after block dephasing, and orthogonal refined outputs. The same construction does not yield a universal two-amplitude register. On the full exterior space even the joint coarse and intermediate record misses 24 directions. We release the finite matrices and a standard-library verification of the rank, distinguishability and conditioning statements.
 \end{abstract}
 
-\section{Setting}
-A larger optimal signal after refinement need not mean information has been restored. The detector may have changed. We compare both optimized and frozen detectors, then ask a stricter question. Can any operation on the coarse output reproduce the two refined preparations?
+\section{What can a coarse boundary record predict?}
+Coarse graining in a spin foam involves a choice of retained variables and a rule for composing them~\cite{review,decorated}. A bulk-boundary correspondence can preserve some observables while losing relative phases~\cite{chen}. Here we fix a preparation space and ask a finite question. If two fillings have the same exterior, can the final boundary amplitude be computed from the original output alone? If not, how many additional coherent amplitudes from an intermediate filling are sufficient?
 
-\section{Linear recovery}
-Let \(C,M,F\) denote the coarse, intermediate and final contractions on a common input space. An exact linear decoder exists precisely when
+The transfer is a contraction of a boundary tensor, not an assumed trace-preserving quantum channel. We work in a fixed kinematic basis. A nonzero output \(y\) defines the conditional ray \(\rho(y)=yy^\dagger/\|y\|^2\), with trace distance
 \begin{equation}
-   F=DC\ \text{for some }D
-   \quad\Longleftrightarrow\quad \ker C\subseteq\ker F .
+ d(y,z)=\tfrac12\|\rho(y)-\rho(z)\|_1
+ =\sqrt{1-\frac{|y^\dagger z|^2}{\|y\|^2\|z\|^2}} .
 \end{equation}
-Necessity follows by applying \(D\) to zero. For sufficiency, set \(D(Cx)=Fx\) on the range of \(C\). The kernel condition makes this prescription independent of the preimage. Extend it linearly to the remaining output directions.
+We distinguish equality of amplitudes, equality of conditional rays, and the probability of a subsequent quantum filter. General physical transformations of pure states obey additional constraints~\cite{chefles}.
 
-For an auxiliary map \(A\), the same argument requires \(\ker C\cap\ker A\subseteq\ker F\). Thus \(\operatorname{rank} A\geq \operatorname{rank}(F|_{\ker C})\). With unrestricted linear encoders this is sharp. Choose coordinates on \(\ker C/(\ker C\cap\ker F)\) and extend them to the input space. Whether the intermediate contraction supplies these coordinates is a separate test.
+\section{A finite recovery criterion}
+Let \(C,M,F\) map a common finite-dimensional complex input space \(U\) into the coarse, intermediate and final output spaces. Write \(Z\) for an isometry onto \(\ker C\). A retained auxiliary block \(A\) encodes \(u\) as \(Eu=(Cu,Au)\) in a direct sum. In particular \(A\) is a set of linear amplitudes, with the phase relative to \(Cu\) retained.
 
-\newpage
-\section{Results}
-At physical and virtual cutoffs (4,3) the original two shape probes have optimal distances 0.55710 and 0.82490 on the coarse and final graphs. The frozen coarse detector gives only 0.11775 on the final graph. In the enlarged tangent space the ranks are 5, 7 and 7. Taking a bright input \(u\) and an orthogonal coarse-dark \(v\) gives identical coarse outputs for \((u\pm v)/\sqrt{2}\) and final distance 0.9834. Any common normalized prediction incurs worst-case trace error at least 0.4917 by the triangle inequality.
+\begin{proposition}\label{p:rank}
+There is a linear map \(D\) with \(F=DE\) if and only if
+\(\ker C\cap\ker A\subseteq\ker F\). With unrestricted \(A\) the least possible number of auxiliary complex coordinates is \(\rank(FZ)\). If the auxiliary must be extracted from \(M\), such recovery is possible precisely when \(\ker C\cap\ker M\subseteq\ker F\).
+\end{proposition}
+\begin{proof}
+For sufficiency define \(D(Eu)=Fu\) on the range of \(E\). The inclusion makes this independent of the preimage. Extend by zero off the range. Necessity follows by applying the factorization to a kernel vector. On \(\ker C\) a decoder must factor \(FZ\) through \(AZ\), which gives the lower bound. Choose coordinates on \(\ker C/(\ker C\cap\ker F)\) and extend them linearly to attain it. For the restricted version, every row of \(FZ\) must be in the row space of \(MZ\). If it is, a basis of these rows can be expressed as linear combinations of rows of \(MZ\); apply the same combinations to \(M\).
+\end{proof}
+
+The last construction can use \(F\). Our numerical encoder uses only \(C,M\). If \(MZ=L\Sigma R^\dagger\), retain \(A=L_k^\dagger M\), using the leading \(k\) left singular vectors. At \(k=\rank(MZ)\) this preserves all information accessible to \(M\) on the coarse kernel. This choice need not minimize conditioning loss.
+
+For the coarse map alone, \(K=FC^+\) gives \(F-KC=FZZ^\dagger\). Right multiplication by the kernel projector gives the same residual for every candidate on that subspace. Consequently the optimal errors in operator and Frobenius norm are exactly \(\|FZ\|\) in their respective norms. The minimum-rank problem and approximation error can thus be checked without choosing a particular pair of probes.
+
+\subsection{A collision that survives recording both block weights}
+For a block vector \(Eu\), let \(\mathcal D\) erase the off-diagonal blocks of \(Eu(Eu)^\dagger\). This operation preserves each within-block coherence and both unnormalized weights.
+
+\begin{proposition}\label{p:witness}
+Suppose \(F\) and \(E\) are injective, \(C\) has a nonzero kernel and \(\dim\ker A\ge3\). Then two unit inputs give the same nonzero coarse output and identical dephased block records while their final rays are orthogonal.
+\end{proposition}
+\begin{proof}
+Choose a unit \(v\in\ker C\). Within \(\ker A\) impose the two homogeneous complex equations
+\[
+ v^\dagger z=0,\qquad (Fv)^\dagger Fz=0.
+\]
+A nonzero solution exists by dimension. Since \(E\) is injective, \(Cz\ne0\). Put
+\begin{equation}
+ w=\frac{\|Fz\|}{\|Fv\|}v,\qquad
+ u_\pm=\frac{z\pm w}{\sqrt{\|z\|^2+\|w\|^2}} .
+\end{equation}
+The inputs have unit norm. Their coarse blocks agree and their auxiliary blocks differ by a sign. The dephased records coincide including normalization. The two components \(Fz,Fw\) are orthogonal with equal norm, so the sum and difference are orthogonal.
+\end{proof}
+
+The inputs need not be orthogonal. This distinction matters because conditional normalization can increase distinguishability. Any decoder that sees just the common record and succeeds with nonzero probability produces the same conditional output for both preparations. Its worst trace error is at least \(1/2\) by the triangle inequality, attained on this pair by the equal mixture of the two output projectors. More generally, if the normalized records have trace distance \(\epsilon\) and the target distance is \(d_*\), contractivity bounds the worst error of a deterministic channel below by \((d_*-\epsilon)/2\). The latter inequality requires a trace-preserving decoder. Arbitrarily rare postselection on nearly equal inputs requires separate control. The theorem excludes this block dephasing scheme, not all possible classical side information.
+
+\section{Geometry and numerical procedure}
+The initial simplices adjoin either 9 or 10 to each of \((1,5,6,8)\) and \((1,2,6,8)\). Replace the first pair by four simplices sharing edge \((9,10)\). Then exchange triangle \((1,6,8)\) for \((2,9,10)\) by a \(3\)-to-\(3\) move. The twelve exterior tetrahedra stay fixed. The six containing vertex 10 serve as inputs and those containing 9 as outputs. Each spin-half four-valent invariant space is two-dimensional, so the native matrices have size \(64\times64\).
+
+For reproducibility let spatial labels \(1,\ldots,8\) have coordinates the three bits of the label minus one, least significant bit first, at time zero. The metric is \(\operatorname{diag}(-1,G)\), with
+\[
+ G=\frac1{600}B^{\mathsf T}\operatorname{diag}(15,15,15,-1)B,\qquad
+ B=\begin{pmatrix}-5&-2&-3\\-4&4&-3\\-1&3&-4\\-2&-5&-5\end{pmatrix}.
+\]
+The two remaining vertices have coordinates
+\[
+(0.0002,0.41,0.29,0.64)\quad\text{and}\quad(-0.0003,0.454,0.343,0.581).
+\]
+We use the finite Lorentzian EPRL evaluation of the project~\cite{eprl,sl2}. The doubled internal spins run from zero to \(J=4\), with face factor \(2j+1\). The virtual shell cutoff is \(S=3\), \(\gamma=0.4\), with 76 radial nodes and radius 13. We sum amplitude tensors coherently before grouping exterior indices in lexicographic tetrahedron order. Each of the three matrices is divided by its own Frobenius norm. The retained history counts were \(2,94,97\) respectively. These independent scale choices leave ranks and ray distances invariant but enter the filter normalization.
+
+The preparation space is the complex span of one product of six coherent intertwiners and the six states obtained by replacing a single local normalized column \((a,b)\) by \((-\bar b,\bar a)\). The input convention conjugates the product. This is a tangent space of local shape variations, not a set of all physical boundary states. We supply its orthonormal columns \(V\) and restrict the maps by right multiplication.
+
+\subsection{Why the coarse rank cannot exceed five}
+Cut the coarse filling along the two original tetrahedra. The shared triangle has spin \(j\), with three other spin-half legs on each separator tetrahedron. The decomposition of three half-spins contains spin \(1/2\) twice and spin \(3/2\) once. The two tetrahedra share the same \(j\), so the intermediate dimension is bounded by
+\[
+ \sum_j \dim\operatorname{Inv}(V_{1/2}^{\otimes3}\otimes V_j)^2
+ =2^2+1^2=5 .
+\]
+Each history at fixed \(j\) factors across this cut. The sum factors through the direct sum of the two sectors. This gives an algebraic upper bound independent of the numerical rank threshold, with the stated spin labels and gluing prescription. The original seam contraction agrees with the assembled coarse matrix to relative error \(1.3\times10^{-16}\).
+
+\section{Numerical results and independent replay}
+The reference tensors were recomputed from the local vertex implementation and exported as real and imaginary arrays. The accompanying verification uses only those arrays and the Julia standard library. A rank is counted relative to the largest singular value of the map. Missing ranks use the largest singular value of the target. On the tangent space the coarse spectrum is
+\[
+ (0.274064,0.178319,0.136120,0.061996,0.002922,
+ 5.18\times10^{-17},3.87\times10^{-17}).
+\]
+The final singular values range from \(0.109985\) to \(0.138228\). The ranks below are unchanged at relative thresholds \(10^{-8},10^{-10},10^{-12}\) in the replay.
 
 \begin{center}\small
-\begin{tabular}{@{}lrrrr@{}}\toprule
-Preparation space & Coarse & Intermediate & Final & Missing\\\midrule
-Two probes &2&2&2&0\\
-Background and tangents &5&7&7&2\\
-Full fixed-spin exterior &5&40&64&59\\
-\bottomrule\end{tabular}\par\smallskip\emph{Ranks at physical and virtual cutoffs \((4,3)\).}\end{center}
+\begin{tabular}{lrrrrr}\toprule
+Inputs & \(C\)&\(M\)&\(F\)& \(\rank(F|_{\ker C})\)& \(\rank(F|_{\ker C\cap\ker M})\)\\\midrule
+Seven tangents including background &5&7&7&2&0\\
+Full exterior &5&40&64&59&24\\\bottomrule
+\end{tabular}
+\end{center}
+The normalized Frobenius and operator losses on the tangent space are \(0.496727\) and \(0.827548\). The full exterior losses are \(0.920807\) and \(0.777570\). The missing two directions on the tangent space cannot be identified with graviton polarizations on this evidence.
 
-\section{Scope and interpretation}
-Two amplitudes selected from \(M\) on the coarse kernel suffice here, though the reported worst filter success is about 0.000082 under the stated normalization. Dephasing the two blocks leaves a collision of distance 0.921. This excludes that record scheme. A preparation label supplied from outside could distinguish the inputs. In the full space \(F\) sees 59 missing directions and \(M\) supplies at most 35.
+For the original collision, take the leading right singular direction of the restricted coarse map and the leading direction of the final map on its kernel. The equal-weight sum and difference give orthogonal inputs with refined trace distance \(0.983378\) in the recorded phase convention. This value is sensitive to the chosen phase. For the witness of Proposition~\ref{p:witness}, take the same dark direction \(v\) and maximize \(\|Cz\|\) over unit solutions of the two constraints in \(\ker A\). In the replay the normalized coarse distance is \(6.2\times10^{-16}\) and the final distance equals one to rounding. The squared coarse, auxiliary and final norms per input are about \(0.02166,0.00497,0.01472\), respectively. These are amplitudes squared under the chosen normalization.
 
-\paragraph{Research record.} The \href{https://github.com/JanErikFoss/quantum-gravity/tree/main/papers/coherent-recovery/supplement}{companion materials} include source excerpts and selected Julia calculations. The numerical results are drawn from the archived studies.
+\subsection{Conditioning and the input domain}
+Retaining zero, one and two intermediate coordinates gives restricted ranks five, six and seven. When two are retained, \(D=FE^+\) satisfies \(DE=F\) to relative error below \(10^{-11}\). A single success operator \(D/\|D\|_{\rm op}\) acting on a normalized encoded ray has worst success probability on the encoded subspace
+\[
+ p_{\min}=\frac{\sigma_7(D)^2}{\sigma_1(D)^2}
+          =8.17029\times10^{-5}.
+\]
+This is conditional on preparation of that ray. It is not an absolute spin-foam probability or the rate of success of the encoding. On the full input space the intermediate transfer fails the kernel condition even before truncation.
 
-\paragraph{Research and authorship.} Jan Erik Sola Foss initiated the project. GPT-6.2 was used through OpenAI Codex for research and code development. This manuscript was drafted with AI assistance from the project records. Independent specialist review is pending.
+One can also apply the same reflected cap \(H\) to \(C\) and \(F\). For \(H=C^\dagger\) the restricted total ranks both become five, while the restriction of \(HF\) to the coarse kernel still has rank two. For \(H=M^\dagger,F^\dagger\) the two total ranks are five and seven and the missing rank remains two. Equal total ranks alone therefore do not diagnose recovery. The common caps define tested positive forms \(H^\dagger H\), not a derived physical inner product.
 
-\renewcommand{\refname}{Related literature}
+\section{Limits and controls}
+The archived wider radial rule, a physical cap of six and a shell cap of four retained a collision distance above \(0.9832\) for the original witness construction. An asymmetric exterior changes one outgoing spin to \(3/2\), retains the restricted ranks five and seven and gives a collision distance \(0.920\). The earlier two-block dephasing test there gives \(0.438\). Those values use different witnesses from Proposition~\ref{p:witness}. A decoder frozen across the two original embeddings leaves relative matrix errors \(0.994\) and \(0.991\) even after scalar adjustment. Relearning on their joint fourteen-dimensional span requires nine extra complex amplitudes in the recorded test.
+
+At uniform exterior spin one the multiplicities of the four possible separator labels are \(1,3,2,1\), and the uncapped capacity is fifteen. The seven-dimensional coarse restriction becomes injective in the tested example. The spin-half obstruction thus need not persist at higher spins. At larger spins conditioning can dominate even when a decoder exists. A continuation in cutoffs with a common gluing norm is needed to turn these finite statements into physical information bounds.
+
+\paragraph{Data and implementation.}
+The \href{https://github.com/JanErikFoss/quantum-gravity/tree/main/papers/coherent-recovery/supplement}{supplement} separates the reconstructed reference matrices from the other archived checks. The two rank statements for the intermediate and final maps are numerical, with explicit singular-value diagnostics. No interval bound on the microscopic quadrature is assumed.
+
+\paragraph{Research and authorship.}
+Jan Erik Sola Foss initiated the project. GPT-6.2 was used through OpenAI Codex for the research and code development. The revised witness, analysis and manuscript were developed with AI assistance. Independent specialist review is pending.
+
 \begin{thebibliography}{9}
-\bibitem{ref1} S. Steinhaus, \emph{Coarse graining spin foam quantum gravity --- a review}, \href{https://arxiv.org/abs/2007.01315}{arXiv:2007.01315}.
-\bibitem{ref2} Q. Chen, \emph{Spin network entanglement: coarse-graining}, \href{https://arxiv.org/abs/2205.11205}{arXiv:2205.11205}.
+\bibitem{review} S. Steinhaus, \emph{Coarse graining spin foam quantum gravity: a review}, \href{https://arxiv.org/abs/2007.01315}{arXiv:2007.01315}.
+\bibitem{decorated} B. Dittrich, S. Mizera and S. Steinhaus, \emph{Decorated tensor network renormalization for lattice gauge theories and spin foam models}, \href{https://arxiv.org/abs/1409.2407}{arXiv:1409.2407}.
+\bibitem{chen} Q. Chen, \emph{Spin network entanglement: coarse-graining}, \href{https://arxiv.org/abs/2205.11205}{arXiv:2205.11205}.
+\bibitem{chefles} A. Chefles, R. Jozsa and A. Winter, \emph{On the existence of physical transformations between sets of quantum states}, \href{https://arxiv.org/abs/quant-ph/0307227}{arXiv:quant-ph/0307227}.
+\bibitem{eprl} J. Engle, E. Livine, R. Pereira and C. Rovelli, \emph{LQG vertex with finite Immirzi parameter}, \href{https://arxiv.org/abs/0711.0146}{arXiv:0711.0146}.
+\bibitem{sl2} P. Donà, P. Frisoni and E. Wilson-Ewing, \emph{Radiative corrections to the Lorentzian EPRL spin foam propagator}, \href{https://arxiv.org/abs/2206.14755}{arXiv:2206.14755}.
 \end{thebibliography}
 \end{document}

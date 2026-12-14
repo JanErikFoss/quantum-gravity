@@ -2,33 +2,26 @@
 
 [Research collection](../../README.md) · Jan Erik Sola Foss · Working paper · 14 December 2026 · **[Download PDF](coherent-recovery-across-two-overlapping-pachner-moves.pdf)**
 
-*Can the same coarse boundary state come from two preparations that refinement can distinguish?*
+*Which information must survive a coarse description to predict the refined boundary state?*
 
-Two preparations can produce identical coarse boundary data and nearly orthogonal refined rays. On a fixed-spin tangent space, two extra coherent amplitudes suffice for linear reconstruction. The same prescription fails on the full exterior space.
+At spin $1/2$ a cut through two tetrahedra can carry at most five independent amplitudes. On a seven-dimensional family of preparations the final map distinguishes all seven directions at the tested cutoff. Keeping two complex amplitudes from the intermediate map restores linear recovery.
 
-## Motivation
+## Why coherence matters
 
-A larger optimal signal after refinement need not mean information has been restored. The detector may have changed. We compare both optimized and frozen detectors, then ask a stricter question. Can any operation on the coarse output reproduce the two refined preparations?
+Two normalized preparations can produce the same coarse output while giving orthogonal refined states. Even a record that keeps both blocks but discards their relative phase loses this distinction. Any single predicted state must have trace distance at least $1/2$ from at least one target in the exact construction.
 
-## Construction
+The [Julia check](supplement/julia/verify_maps.jl) on the [reference matrices](supplement/data/) gives a coarse distance below $10^{-14}$ and refined distance one within rounding. The inputs need not be orthogonal.
 
-Write C, M and F for coarse, intermediate and final contractions on a common input space. A decoder D with F=DC exists exactly when ker C ⊆ ker F. Necessity follows by applying D to zero. For sufficiency define D(Cx)=Fx on the range and extend linearly. An auxiliary map A must therefore have rank at least rank(F restricted to ker C). Without a restriction on A this bound is sharp by choosing coordinates on the quotient of ker C by its intersection with ker F and extending them to the input.
+| Preparation space | Coarse rank | Intermediate rank | Final rank | Directions missed by both earlier maps together |
+| --- | ---: | ---: | ---: | ---: |
+| Geometric tangent space | 5 | 7 | 7 | 0 |
+| Full spin-half exterior | 5 | 40 | 64 | 24 |
 
-## Results
-
-At physical and virtual cutoffs (4,3) the original two shape probes have optimal distances 0.55710 and 0.82490 on the coarse and final graphs. The frozen coarse detector gives only 0.11775 on the final graph. In the enlarged tangent space the ranks are 5, 7 and 7. Taking a bright input u and an orthogonal coarse-dark v gives identical coarse outputs for (u±v)/√2 and final distance 0.9834. Any common normalized prediction incurs worst-case trace error at least 0.4917 by the triangle inequality.
-
-## Interpretation and limits
-
-Two amplitudes selected from M on the coarse kernel suffice here, though the reported worst filter success is about 0.000082 under the stated normalization. Dephasing the two blocks leaves a collision of distance 0.921. This excludes that record scheme. A preparation label supplied from outside could distinguish the inputs. In the full space F sees 59 missing directions and M supplies at most 35.
-
-## Related literature
-
-[Coarse graining spin foam quantum gravity — a review](https://arxiv.org/abs/2007.01315) · [Spin network entanglement: coarse-graining](https://arxiv.org/abs/2205.11205)
+The ranks are numerical results for regulated tensors. The separator bound and conditional distinguishability argument are analytic. The small decoder depends on the chosen preparations, and the tested spin-one example already has an injective coarse restriction.
 
 ## Research and authorship
 
-Jan Erik Sola Foss initiated the project. GPT-6.2 was used through OpenAI Codex for research and code development. This manuscript was drafted with AI assistance from the project records. Independent specialist review is pending.
+Jan Erik Sola Foss initiated the project. GPT-6.2 was used through OpenAI Codex for the original research and code development. The revised analysis and manuscript were prepared with AI assistance. Independent specialist review is pending.
 
 ## Related papers
 
