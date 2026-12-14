@@ -12,45 +12,91 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Six retained spectator directions reproduce a tested 64-slab linear transfer with error below \(1.7\times10^{-7}\). The update uses previous sources and the current dynamics, without future detectors.
+A cut in a Gaussian slab calculation carries four tensor directions and 24 complementary directions. Eliminating the complement can erase signals that return to the tensor sector. We compare a causal, rank-limited reachability update with the unreduced tangent dynamics for two 64-slab sequences. At rank six the largest individual delayed-return error is $9.49\times10^{-9}$, while the complete tensor transfer differs by up to $1.65\times10^{-7}$ in operator norm. At rank four the latter error exceeds $0.036$ in both orders. These are finite-horizon measurements for a specified vacuum trajectory.
 \end{abstract}
 
-\section{Setting}
-Eliminating spectators after each slab loses paths that leave the tensor sector and return later. Writing tensor and spectator coordinates as t and s, take \(s_{k+1}=A_k s_k+B_k t_k\). A detector coupling \(C_{k+1}\) then receives \(C_{k+1}B_k t_k\) as the first delayed contribution. Longer paths insert ordered products of A.
+\section{A signal that leaves the observed sector}
 
-\section{Recursive reduction}
-For independent unit input directions the reachability Gram \(P\) evolves as
-\begin{equation}
- P'=APA^\dagger+BB^\dagger,\qquad
- P\simeq ZZ^\dagger .
-\end{equation}
-Store a thin factor \(Z\). Form the augmented matrix and take its singular value decomposition,
-\begin{equation}
- [AZ,\ B]=U\Sigma V^\dagger,\qquad Z'=U_r\Sigma_r .
-\end{equation}
-Here \(r\) is the retained rank. This truncation minimizes a local factor error. Later amplification can still make a discarded direction visible to the detector.
+A coarse description of a spin foam must specify which boundary data survive composition. Here the question concerns a particular Gaussian approximation. Suppose a tangent vector at cut $j$ has observed coordinates $t_j$ and complementary coordinates $s_j$. We call the latter spectators. In orthonormal coordinates write
+\[
+\binom{t_j}{s_j}=M_j\binom{t_{j-1}}{s_{j-1}},\qquad
+M_j=\begin{pmatrix}T_j&L_j\\ B_j&D_j\end{pmatrix}.
+\]
+The input has four tensor coordinates and no spectators. Eliminating the spectator variable gives
+\[
+ t_j=T_jt_{j-1}+\sum_{i=1}^{j-1}K_{ji}t_{i-1},
+\qquad K_{ji}=L_jD_{j-1}\cdots D_{i+1}B_i .
+\]
+Indeed, substitution of the second row into the first generates one term for every departure cut $i$. The empty product gives $L_{i+1}B_i$. Projecting onto tensors at every intermediate cut discards the whole sum.
 
-\newpage
-\section{Results}
-For two orders of unequal slabs, retaining six directions recursively yields worst reported delayed-return and full-transfer errors of \(9.49\times10^{-9}\) and \(1.65\times10^{-7}\). A four-cut history gives \(1.66\times10^{-7}\) for full transfer with six modes and below \(6\times10^{-11}\) with eight. The distinction between the update rules matters when comparing memory costs.
+Model reduction for time-dependent systems has a substantial literature. In particular, balanced truncation uses both reachability and observability information \cite{sr}. We test a simpler update using only past and current injections. The empirical question is how well this choice works on the slab data, including the effect of feedback through $t$.
 
-\begin{center}\small
-\begin{tabular}{@{}lrr@{}}\toprule
-Sequence & Delayed return error & Full transfer error\\\midrule
-Alternating & \(7.673\times10^{-9}\) & \(1.644\times10^{-7}\)\\
-Reverse & \(9.488\times10^{-9}\) & \(1.648\times10^{-7}\)\\
-\bottomrule\end{tabular}\par\smallskip\emph{Six recursive directions over 64 slabs. Values rounded to four significant figures.}\end{center}
+\section{From a Gaussian kernel to a tangent map}
 
-\section{Scope and interpretation}
-These errors concern the selected Gaussian transfer with a fixed preparation and window. A fit on driven directions gives no bound on an arbitrary initial spectator state. Singular directions need not form canonical oscillator pairs, and the calculation supplies no minimal quantum-channel dimension.
+For reproducibility we specify the calculation starting at the archived complex symmetric kernels. Partition a slab kernel into input, cross and output blocks $H,K,G$ with lower-left block $K$. Let $A$ be the incoming symmetric vacuum matrix. Completing the Gaussian contraction gives the update used here,
+\[
+ R=K(I-AH)^{-1},\qquad A_+=G+RAK^{\mathsf T},\qquad h_+=Rh .
+\]
+Here $h$ is the coefficient of a linear insertion. Transpose acts in the bilinear contraction. Roundoff asymmetry in $A_+$ is removed by averaging with its transpose.
 
-\paragraph{Research record.} The \href{https://github.com/JanErikFoss/quantum-gravity/tree/main/papers/spectator-memory/supplement}{companion materials} include source excerpts and selected Julia calculations. The numerical results are drawn from the archived studies.
+After dividing by the vacuum norm, the tangent inner product is $h^\dagger(I-AA^\dagger)^{-1}h$. Write $I-AA^\dagger=CC^\dagger$ with lower triangular $C$ and put $W=C^{-1}$. At each output cut complete a QR decomposition of the four whitened tensor columns to a unitary matrix $Q$. The remaining 24 columns span the spectator space. In these coordinates
+\[
+ M_j=Q_+^\dagger W_+ R W^{-1}Q .
+\]
+The input basis is the identity. All propagated vacua satisfy $\|A\|_2<1$ in the two runs. The vacuum evolves in the full space throughout. Only the tangent response is compressed.
+
+\section{Recursive choice of spectator directions}
+
+Stack the independent impulse responses through cut $j$ in
+$X_j=[B_j,D_jX_{j-1}]$, starting with an empty matrix. Consequently
+$P_j=X_jX_j^\dagger=B_jB_j^\dagger+D_jP_{j-1}D_j^\dagger$.
+To avoid storing a growing history, initialize $Z_0$ empty and compute
+\[
+ [B_j,D_j Z_{j-1}]=U\Sigma V^\dagger,\quad
+ Z_j=U_r\Sigma_r,\qquad \Pi_j=U_rU_r^\dagger .
+\]
+Keep at most $r$ available columns. The singular values weight earlier inputs in the next update. The projection itself uses the orthonormal columns alone. At the first cut there are only four input columns, even when $r>4$.
+
+This SVD minimizes the local squared Frobenius residual of the displayed matrix. It cannot anticipate a large later readout. For example a single discarded unit vector can be the only direction seen by a later detector. To see how losses accumulate, let $Y_j$ be the full map from the initial tensor input and $\widehat Y_j=E_jM_j\widehat Y_{j-1}$ with $E_j=\mathrm{diag}(I_4,\Pi_j)$ and $E_N=I$. Both maps start at $I_4$. Subtracting the two recursions and iterating gives
+\[
+ Y_N-\widehat Y_N=
+ \sum_{j=1}^{N-1}M_N\cdots M_{j+1}(I-E_j)M_j\widehat Y_{j-1}.
+\]
+Thus the sum of the norms of these terms bounds the final error. Small local residuals alone supply no horizon-independent guarantee.
+
+\section{Two ordered products}
+
+We use the compact unprobed data with $n=240$, 360 cells, $J=600000$ and window $1/16$. Both sequences start with the same incoming kernel and end with the same outgoing kernel. The 62 interior kernels alternate between durations 8 and 16. Order A begins the interior with 8 and order B with 16. The tangent basis is recomputed at each step, even when a kernel repeats.
+
+The first error is $\max_{i<j}\|K_{ji}-\widehat K_{ji}\|_2$ over all 2016 pairs. The reduced response inserts $\Pi_i$ immediately after injection and another projector after each spectator propagation. The second error is $\|[I_4\ 0](Y_{64}-\widehat Y_{64})\|_2$. It includes paths that return and leave again. Both errors are absolute.
+\begin{center}
+\begin{tabular}{crrr}
+\toprule
+Order & Rank & Worst return & Complete transfer\\
+\midrule
+A&4&$7.1821\,10^{-3}$&$3.7899\,10^{-2}$\\
+A&6&$7.6731\,10^{-9}$&$1.6440\,10^{-7}$\\
+A&8&$3.3317\,10^{-12}$&$6.0932\,10^{-11}$\\
+B&4&$6.4875\,10^{-3}$&$3.6512\,10^{-2}$\\
+B&6&$9.4876\,10^{-9}$&$1.6481\,10^{-7}$\\
+B&8&$4.9606\,10^{-12}$&$6.3079\,10^{-11}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+At rank six, reporting only the worst individual return would understate the complete error by factors of about 21 and 17. The large improvement between ranks four and six motivates testing intermediate ranks and other preparations before choosing a fixed memory budget.
+
+\section{Controls and scope}
+
+For the supplied source, the uncompressed two-slab output Gram agrees with the 24-step reference to relative Frobenius error below $10^{-12}$. At four slabs the two ordered compositions agree with a direct 48-step Gram to within $2\times10^{-10}$ in the original calculation. These comparisons check short compositions. The 64-slab baseline is itself a product of kernels.
+
+The supplement provides a second implementation that propagates all impulse columns together and verifies the table from nine text matrices. It checks the short products with tolerances allowing for different floating-point factorizations. The export from serialized checkpoints and the subsequent algebra are separate stages. Agreement of these implementations does not test the microscopic derivation of the kernels.
+
+The retained vectors depend on the preparation and the chosen metric. They need not occur in canonical oscillator pairs. The rank study establishes neither minimality nor a quantum-channel dimension. It also leaves arbitrary initial spectator states, changes of window and errors beyond the linear Gaussian approximation open.
+
 
 \paragraph{Research and authorship.} Jan Erik Sola Foss initiated the project. GPT-6.2 was used through OpenAI Codex for research and code development. This manuscript was drafted with AI assistance from the project records. Independent specialist review is pending.
 
-\renewcommand{\refname}{Related literature}
 \begin{thebibliography}{9}
-\bibitem{ref1} S. Steinhaus, \emph{Coarse graining spin foam quantum gravity --- a review}, \href{https://arxiv.org/abs/2007.01315}{arXiv:2007.01315}.
-\bibitem{ref2} Q. Chen, \emph{Spin network entanglement: coarse-graining}, \href{https://arxiv.org/abs/2205.11205}{arXiv:2205.11205}.
+\bibitem{sr} H. Sandberg and A. Rantzer, Balanced truncation of linear time-varying systems, IEEE Trans. Autom. Control \textbf{49}, 217--229 (2004). \href{https://doi.org/10.1109/TAC.2003.822862}{doi:10.1109/TAC.2003.822862}.
 \end{thebibliography}
 \end{document}

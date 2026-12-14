@@ -2,33 +2,27 @@
 
 [Research collection](../../README.md) · Jan Erik Sola Foss · 14 December 2026 · **[Download PDF](recursive-compression-of-spectator-return-amplitudes.pdf)**
 
-*How much information must cross a slab boundary to predict a signal that returns later?*
+*How many directions must cross a cut to preserve a signal that later returns?*
 
-Six retained spectator directions reproduce a tested 64-slab linear transfer with error below 1.7 × 10⁻⁷. The update uses previous sources and the current dynamics, without future detectors.
+A linearized Gaussian calculation tracks four tensor directions and 24 additional directions at each cut. A recursive singular value decomposition selects which of the latter to retain using only information available at that cut.
 
-## Motivation
+## What survives 64 slabs
 
-Eliminating spectators after each slab loses paths that leave the tensor sector and return later. Writing tensor and spectator coordinates as t and s, take sₖ₊₁=Aₖsₖ+Bₖtₖ. A detector coupling Cₖ₊₁ then receives Cₖ₊₁Bₖtₖ as the first delayed contribution. Longer paths insert ordered products of A.
+Each row gives the larger absolute operator error across the two orders of the alternating interior slabs.
 
-## Construction
+| Retained directions | Worst of 2,016 delayed returns per order | Complete tensor transfer |
+| ---: | ---: | ---: |
+| 4 | 0.00719 or less | 0.03790 or less |
+| 6 | 9.49 × 10⁻⁹ | 1.65 × 10⁻⁷ |
+| 8 | 4.96 × 10⁻¹² | 6.31 × 10⁻¹¹ |
 
-The reachability Gram evolves as P′=APA†+BB† for independent unit input directions. Store a thin factor Z with P≈ZZ†. Form [AZ,B], take its singular value decomposition and retain the leading left vectors multiplied by their singular values. Truncation minimizes a local factor error. Later amplification can make a discarded direction visible.
+Repeated departures and returns matter. At rank six the full error is more than 17 times the largest single-return error in each order. The vacuum continues to evolve at full dimension. The result concerns this preparation and window and leaves the minimum physical memory dimension open.
 
-## Results
-
-For two orders of unequal slabs, retaining six directions recursively yields worst reported delayed-return and full-transfer errors of 9.49 × 10⁻⁹ and 1.65 × 10⁻⁷. A four-cut history gives 1.66 × 10⁻⁷ for full transfer with six modes and below 6 × 10⁻¹¹ with eight. The distinction between the update rules matters when comparing memory costs.
-
-## Interpretation and limits
-
-These errors concern the selected Gaussian transfer with a fixed preparation and window. A fit on driven directions gives no bound on an arbitrary initial spectator state. Singular directions need not form canonical oscillator pairs, and the calculation supplies no minimal quantum-channel dimension.
-
-## Related literature
-
-[Coarse graining spin foam quantum gravity — a review](https://arxiv.org/abs/2007.01315) · [Spin network entanglement: coarse-graining](https://arxiv.org/abs/2205.11205)
+The [reproduction guide](supplement/README.md) includes the nine input matrices and a Julia check of every row.
 
 ## Research and authorship
 
-Jan Erik Sola Foss initiated the project. GPT-6.2 was used through OpenAI Codex for research and code development. This manuscript was drafted with AI assistance from the project records. Independent specialist review is pending.
+Jan Erik Sola Foss initiated the project. GPT-6.2 was used through OpenAI Codex for the original research and code development. The revised analysis and manuscript were prepared with AI assistance. Independent specialist review is pending.
 
 ## Related papers
 
