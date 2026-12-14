@@ -21,7 +21,7 @@ Moving the exterior normals with the metric recovers the classical Hessian diffe
 | Three to eighteen simplices | Cubic prediction improves 34 of 35 resolved cases | One counterexample, one unresolved target, changing exterior |
 | Nine fillings of one boundary | Relaxing unforced areas reduces the variation by factors of about 8, 10 and 27 | Residual mixed dependence survives |
 
-The calculation concerns a selected stationary branch. Physical cycle weights, determinant corrections, discrete sums and a continuum limit remain open. The [numerical replay](supplement/julia/verify_comparisons.jl) checks the accompanying output rows independently of the original project environment.
+The calculation concerns a selected stationary branch. Physical cycle weights, determinant corrections, discrete sums and a continuum limit remain open. The [central calculation](supplement/README.md#rebuild-the-central-result-from-coordinates) rebuilds both directions from rational coordinates and checks a smaller step pair. The [numerical replay](supplement/julia/verify_comparisons.jl) checks the accompanying output rows independently of the original project environment.
 
 ## Reusing an isolated patch
 

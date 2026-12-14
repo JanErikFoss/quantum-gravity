@@ -2,6 +2,30 @@
 
 [Paper](../README.md) · [Research excerpts](evidence.md) · [Output rows](data/) · [Julia source](julia/)
 
+## Rebuild the central result from coordinates
+
+The [mask-3 calculation](julia/rebuild_directional_response.jl) starts from the rational coordinates in spinfoam_overlap_boundary_packet_geometry.jl. It needs neither private checkpoints nor archived action rows. Use a checkout of this collection, Julia 1.12.3 and Git. Start at the repository root with a new sibling directory. Keep the working directory outside this collection so that the shared source checker does not scan the external project.
+
+~~~sh
+julia --startup-file=no shared/verify.jl --assemble directional-curvature ../curvature-run
+cd ../curvature-run
+git clone https://github.com/qudx54632/Effective-Spinfoam.git vendor/Effective-Spinfoam
+git -C vendor/Effective-Spinfoam checkout --detach ddfd832b8c2dc22d7a4df79d31a9d13371e0ede3
+julia --startup-file=no --project=vendor/Effective-Spinfoam -e "using Pkg; Pkg.instantiate()"
+julia --startup-file=no --project=vendor/Effective-Spinfoam -t1 -O1 rebuild_directional_response.jl
+~~~
+
+Use the unmodified [Effective-Spinfoam revision by Dongxue Qu](https://github.com/qudx54632/Effective-Spinfoam/tree/ddfd832b8c2dc22d7a4df79d31a9d13371e0ede3) with its tracked Project.toml, Manifest.toml and bundled LorentzianSimplexSolver. Initial setup requires network access unless dependencies are cached. The local test used an export of that commit with cached Julia dependencies. Only the historical sweeps below refer to the modified project.
+
+The script builds the two fillings, checks their common exterior, fixes the after-minus-before sign and divides by the positive classical trace (about 220.1129082). At gamma 0.3 it selects the extreme eigenvectors of the imaginary response, then recomputes the stationary actions at the center and six displacements per direction. Each displaced point gets its own geometry and four continuation steps. Geometry uses 384-bit BigFloat arithmetic where applicable. The solver and assembled response still use double precision.
+
+| Direction | Extrapolation at 2e−6 and 1e−6 | Extrapolation at 1e−6 and 5e−7 |
+| --- | --- | --- |
+| Minimum | 0.07944956714 − 0.04973656447 i | 0.07944956664 − 0.04973656470 i |
+| Maximum | 0.02649879811 + 0.01675355577 i | 0.02649879808 + 0.01675355579 i |
+
+The first pair gives distance 0.0279416330 to a rank-one matrix. The test checks both signs, the full complex responses and the distance by two formulas. The center magnitude was below 1e−33. The 7e−11 comparison in the paper refers to the first pair against the quadratic prediction. The shift between step pairs was below 6e−10. The script uses looser regression thresholds (1e−6 for raw differences and 1e−7 for extrapolation comparisons and distance) to allow numerical variation. Neither agreement bounds systematic errors in the shared wedge code, branch choice or matching conventions.
+
 ## Check the reported comparisons
 
 From this supplement directory use Julia 1.12.3 with the standard library.
