@@ -1,0 +1,58 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\hypersetup{pdftitle={Directional curvature response from independent internal areas},pdfauthor={Jan Erik Sola Foss},pdfsubject={Working paper on Lorentzian spin foams}}
+\title{Directional curvature response\\from independent internal areas}
+\author{Jan Erik Sola Foss}
+\date{14 December 2026\\[3pt]\small\textit{Working paper}}
+\begin{document}
+\maketitle
+\begin{abstract}
+On a finite refinement, the complex stationary response departs from every scalar multiple of the Regge Hessian difference. A homogeneous approximation trained on two displaced gradients improves on the fitted scalar in sixteen additional cases.
+\end{abstract}
+
+\section{Setting}
+Higher curvature terms already occur in complex saddle analyses. The question here is how much matrix information survives when the ratio of stationary actions is known. A successful fit to a single action value need not predict a directional second derivative.
+
+\section{A matrix predictor}
+Let \(S\) and \(A\) be the signed Regge and complex stationary action differences in normalized squared lengths \(x\). Away from \(S=0\), put \(c=A/S\), \(p=\nabla S\), \(D=\nabla^2 S\) and \(L=(\nabla A-cp)/S\). Differentiating the product gives
+\begin{equation}
+ Q=\nabla^2 A=cD+pL^{\mathsf T}+Lp^{\mathsf T}+S\nabla^2 c .
+\end{equation}
+Homogeneity gives \((\nabla^2 c)x=-L\), so simply dropping the last term violates the scale constraint. Project the mixed term on both sides perpendicular to \(x\). A second predictor avoids the local shifted saddle by differentiating \(S\widehat c\), where
+\begin{equation}
+ \widehat c(x)=c_0+\frac{\ell^{\mathsf T}(x-\mathbf 1)}{n^{\mathsf T}x},
+ \qquad n_i=\frac1{19}.
+\end{equation}
+Here \(\ell\) is the scale-projected average gradient from \(v=\pm0.5\).
+
+\newpage
+\section{Results}
+At \(\gamma=0.3\) and \((0,-1)\) the best complex scalar leaves error 0.02698 in units of \(\|D\|\). The local projected model leaves 0.001581. Rebuilding lengths in the most sensitive imaginary-residual direction gives \(2.86525682+5.29176887i\) versus \(2.86525665+5.29176898i\) from the pullback. The scalar misses 6.75\% in this deliberately selected direction.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+\(v\) & Displacement norm & Error in units of \(\|D\|\) & Ratio to scalar error\\\midrule
+\(-0.75\)&0.0005&0.002441&0.144\\
+\(0.75\)&0.0020&0.010229&0.530\\
+\(-1.25\)&0.0050&0.008151&0.292\\
+\(0.25\)&0.0050&0.001322&0.632\\
+\bottomrule\end{tabular}\par\smallskip\emph{Worst errors over four Immirzi parameters per additional shape.}\end{center}
+
+\section{Scope and interpretation}
+The two-gradient model beats the fitted scalar at four additional shapes for four \(\gamma\) values each. Its worst normalized error is 0.010229. Separately, expanding the stationary action through order six reduces the maximum observed coefficient error over 28 cases from 0.01507 at order two to \(9.19\times10^{-7}\). This scalar series does not supply a Hessian error bound. Near zeros of S the ratio requires a separate regularity analysis.
+
+\paragraph{Research record.} The \href{https://github.com/JanErikFoss/quantum-gravity/tree/main/papers/directional-curvature/supplement}{companion materials} include source excerpts and selected Julia calculations. The numerical results are drawn from the archived studies.
+
+\paragraph{Research and authorship.} Jan Erik Sola Foss initiated the project. GPT-6.2 was used through OpenAI Codex for research and code development. This manuscript was drafted with AI assistance from the project records. Independent specialist review is pending.
+
+\renewcommand{\refname}{Related literature}
+\begin{thebibliography}{9}
+\bibitem{ref1} M. Han, Z. Huang, H. Liu and D. Qu, \emph{Complex critical points and curved geometries in four-dimensional Lorentzian spinfoam quantum gravity}, \href{https://arxiv.org/abs/2110.10670}{arXiv:2110.10670}.
+\bibitem{ref2} B. Dittrich and A. Kogios, \emph{From spin foams to area metric dynamics to gravitons}, \href{https://arxiv.org/abs/2203.02409}{arXiv:2203.02409}.
+\end{thebibliography}
+\end{document}

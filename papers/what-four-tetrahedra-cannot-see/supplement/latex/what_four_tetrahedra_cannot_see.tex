@@ -1,0 +1,285 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{needspace}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={What Four Tetrahedra Cannot See: Hidden Coherence in a Quantum Four-Simplex},
+  pdfauthor={Jan Erik Sola Foss}
+}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Herm}{\operatorname{Herm}}
+\newcommand{\Inv}{\operatorname{Inv}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\setlength{\emergencystretch}{1.5em}
+\title{What Four Tetrahedra Cannot See:\\Hidden Coherence in a Quantum Four-Simplex}
+\author{Jan Erik Sola Foss}
+\date{7 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We determine which coherences of a four-simplex boundary state are lost when any one tetrahedron is traced out. We fix all triangle spins to \(j\) and impose symmetry under relabeling the five tetrahedra. At \(j=1\), the four-tetrahedron marginal map has rank \(45\) on the \(49\)-dimensional real space of Hermitian operators on the invariant sector. Its kernel consists exactly of the two complex coherences between a product line and a two-dimensional subspace with orthogonal local support at every site. We classify the pure states that share their marginals with another density operator in the sector and give the full set of compatible states. At \(j=1/2\), any three-tetrahedron marginal determines the state. For all \(j\ge1\) we give a lower bound on the kernel dimension. A finite-cutoff spin-foam calculation illustrates how to measure these coherences before and after subdivision.
+\end{abstract}
+
+\section{Introduction}
+
+How much of a four-simplex boundary state can we recover if we know the reduced state of each set of four tetrahedra? At triangle spin \(1\), consider the product \(a\) of the five locally permutation-invariant intertwiners. Choose a unit invariant state \(b\) supported, at each tetrahedron, in the subspace orthogonal to the local factor of \(a\). We show below that such states span a two-dimensional space. The two states \((a+b)/\sqrt{2}\) and \((a-b)/\sqrt{2}\) are orthogonal. Tracing out any tetrahedron removes the interference term and leaves identical marginals. We show that this relative phase accounts for every pure-state ambiguity in the invariant sector.
+
+The boundary spin network is the complete graph on five nodes, also called the pentagram. Its nodes are tetrahedra and its links are their shared triangles. Bayta\c{s}, Bianchi and Yokomizo studied how entanglement glues quantum polyhedra on this graph \cite{Baytas2018}. Bianchi, Donà and Vilensky computed reduced states and entropies for Bell-network states \cite{Bianchi2019}. Bayta\c{s} and Yokomizo constructed automorphism-invariant local observables on homogeneous graphs \cite{Baytas2023}. Here the unknown is an arbitrary density operator supported in a specified symmetry sector.
+
+For qubits, Walck and Lyons proved that the only pure states sharing every maximal proper marginal with another pure or mixed state are generalized Greenberger--Horne--Zeilinger states and their local unitary equivalents \cite{Walck2009}. In arbitrary local dimension, Feng, Duan and Ying characterized the relative phases left undetermined among pure states by generalized Schmidt decompositions \cite{Feng2009}. Our result identifies the two local representation types that carry the missing phase at spin \(1\) and determines the kernel for arbitrary density operators in the invariant sector.
+
+\section{The boundary sector and its marginals}
+\label{sec:sector}
+
+Label the tetrahedra \(1,\ldots,5\) and order the legs at each site by the labels of its neighbors. Give all triangles spin \(j=n/2\). With \(V_j\) the spin-\(j\) representation of \(\mathrm{SU}(2)\), the local intertwiner space and the joint boundary space are
+\begin{equation}
+ W_n=\Inv_{\mathrm{SU}(2)}(V_j^{\otimes4}),\qquad
+ \HH_n=W_n^{\otimes5},\qquad \dim W_n=n+1 .
+\end{equation}
+A permutation \(g\in S_5\) moves site \(i\) to \(g(i)\) and carries its leg labeled \(k\) to the leg labeled \(g(k)\). Write \(U_g\) for this action. With links oriented in increasing label order, each reversed link contributes the singlet sign \((-1)^n\) \cite{Baytas2023}. The number of reversed links is the inversion number of \(g\). We therefore use the sector \(\KK_n=\operatorname{im}P_n\) with
+\begin{equation}
+ P_n=\frac{1}{120}\sum_{g\in S_5}\sgn(g)^n U_g .
+ \label{eq:projector}
+\end{equation}
+Thus \(U_g\) acts trivially on \(\KK_n\) for even \(n\) and by the sign character for odd \(n\). We assume support in \(\KK_n\) throughout. An invariant mixed state on the full boundary space can have support in other sectors.
+
+For \(X\in\Herm(\KK_n)\), let \(\MM_k(X)\) collect its reduced operators on all \(k\)-site subsets. We extend \(X\) by zero to \(\HH_n\) before taking the partial traces. Since \(U_g X U_g^\dagger=X\) and \(S_5\) is transitive on these subsets, one labeled marginal determines the others by relabeling. For \(k=4\) it determines all smaller marginals by further partial traces.
+
+Write \([ik]\) for the antisymmetric contraction of the spinors on legs \(i\) and \(k\) \cite{Freidel2014}. Bracket monomials of degree \(n\) in each of the four legs span \(W_n\). Equal degrees force opposite brackets to have equal exponents, so each monomial is a degree-\(n\) product of the three pairings \([12][34]\), \([13][24]\), \([14][23]\). Writing these products as \(p,q,r\), the Pl\"ucker relation reads \(p-q+r=0\). Their span carries the standard representation \(E\) of \(S_4/V_4\simeq S_3\), where the Klein four-group \(V_4\) fixes the three pairings. We realize \(E\) as the sum-zero subspace of \(\mathbb C^3\). Multiplication maps \(\operatorname{Sym}^n E\) onto \(W_n\), and both have dimension \(n+1\). In particular,
+\begin{equation}
+ W_1\simeq E,\qquad W_2\simeq\mathbf 1\oplus E .
+ \label{eq:local}
+\end{equation}
+
+\section{The spin-\(1\) kernel}
+\label{sec:kernel}
+
+Choose a unit vector \(t\) on the trivial line in \(W_2\). Write \(a=t^{\otimes5}\), \(T=\mathbb C a\), and \(B=\KK_2\cap E^{\otimes5}\). Every state in \(B\) occupies the local doublet \(E\) at each tetrahedron.
+
+\begin{theorem}
+\label{thm:kernel}
+The spin-\(1\) sector \(\KK_2\) has dimension seven and \(B\) has dimension two. On the real space of Hermitian operators supported in \(\KK_2\),
+\begin{equation}
+ \ker\MM_4=\bigl\{\,|a\rangle\langle b|+|b\rangle\langle a| \ \big|\ b\in B\,\bigr\}.
+ \label{eq:kernel}
+\end{equation}
+In particular, \(\MM_4\) has rank \(45\) and nullity \(4\).
+\end{theorem}
+
+\begin{proof}
+Discard site \(5\). Its stabilizer \(S_4\) acts on that site as \(\mathbf 1\oplus E\), with each type occurring once. On the four retained sites let \(M_\mu\otimes\mu\) denote the sum of all copies of type \(\mu\). In an invariant vector, a discarded type can pair only with its dual on the retained side. Both types are real, and the invariant line in each \(\mu\otimes\mu\) is spanned by \(d_\mu^{-1/2}\sum_\ell e_\ell\otimes e_\ell\) in a real orthonormal basis, where \(d_\mu=\dim\mu\).
+
+Thus \(v\in\KK_2\) has one coefficient vector \(F_\mu v\in M_\mu\) for each discarded type. Tracing site \(5\) removes the cross terms between types and leaves two orthogonal blocks on the retained sites. For an operator \(X\) they are
+\begin{equation}
+ (F_\mu X F_\mu^\dagger)\otimes I_\mu/d_\mu,\qquad \mu=\mathbf 1,E .
+ \label{eq:blocks}
+\end{equation}
+If \(F_{\mathbf 1}v=0\), then site \(5\) lies entirely in \(E\). The permutation symmetry of \(v\) gives the same support at every site, so \(\ker F_{\mathbf 1}=B\). The same argument with the types interchanged gives \(\ker F_E=T\).
+
+For any \(F\), knowledge of \(F X F^\dagger\) determines the compression of \(X\) to \((\ker F)^\perp\), since \(F\) is injective there. Equation~\eqref{eq:blocks} thus gives the compressions of \(X\) to \(B^\perp\) and to \(T^\perp\), with complements taken in \(\KK_2\). With respect to \(T\oplus B\oplus(T\oplus B)^\perp\), the only blocks these compressions miss are the one from \(T\) to \(B\) and its adjoint. Conversely, tracing over any site kills \(|a\rangle\langle b|\) for \(b\in B\), since its two local supports are orthogonal. This proves \eqref{eq:kernel}.
+
+Averaging the characters in Table~\ref{tab:characters} gives \(\dim\KK_2=840/120=7\) and \(\dim B=240/120=2\). The vector \(b\) in \eqref{eq:kernel} supplies four real parameters, leaving rank \(7^2-4=45\).
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Cycle type in \(S_5\) & \(1^5\) & \(2\,1^3\) & \(2^2\,1\) & \(3\,1^2\) & \(3\,2\) & \(4\,1\) & \(5\)\\
+\midrule
+Class size             & 1 & 10 & 15 & 20 & 20 & 30 & 24\\
+Trace on \(W_2^{\otimes5}\) & 243 & 3 & 27 & 0 & 0 & 3 & 3\\
+Trace on \(E^{\otimes5}\)   & 32 & 0 & 8 & 2 & 0 & 0 & 2\\
+\bottomrule
+\end{tabular}
+\caption{Characters of the joint site and leg permutations. For a site cycle of length \(\ell\), take the local character of \(g^\ell\) on the four legs of a site in that cycle, then multiply over cycles. The identity, transpositions and three-cycles of \(S_3\) have characters \(3,1,0\) on \(W_2\) and \(2,0,-1\) on \(E\), respectively.}
+\label{tab:characters}
+\end{table}
+
+\subsection{Which pure states share their marginals?}
+
+\begin{proposition}
+\label{prop:pure}
+A pure state in \(\KK_2\) shares its four-tetrahedron marginals with another density operator in \(\KK_2\) exactly when it has a representative
+\begin{equation}
+ \psi_\theta=\sqrt p\,a+e^{i\theta}\sqrt{1-p}\,b,\qquad
+ 0<p<1,\quad b\in B,\quad \|b\|=1 .
+ \label{eq:phase}
+\end{equation}
+For fixed \(p\) and \(b\), all compatible density operators are supported on \(\operatorname{span}\{a,b\}\). In the ordered basis \((a,b)\) they form the disk
+\begin{equation}
+ \begin{pmatrix}p&z\\\bar z&1-p\end{pmatrix},\qquad |z|\le\sqrt{p(1-p)} .
+ \label{eq:disk}
+\end{equation}
+The boundary of the disk consists of the pure states in \eqref{eq:phase}.
+\end{proposition}
+
+\begin{proof}
+Write \(\psi=\alpha a+u+c\), with \(u\in B\) and \(c\perp T\oplus B\) in \(\KK_2\). Suppose first that \(c\ne0\), and put \(e=c/\|c\|\). Every compatible density operator \(\sigma\) has the same column on \(e\) as \(\rho=|\psi\rangle\langle\psi|\) by \eqref{eq:kernel}. In particular \(\langle e|\sigma|e\rangle=\|c\|^2\). Positivity and Cauchy--Schwarz give
+\[
+ \sigma\succeq \frac{\sigma|e\rangle\langle e|\sigma}{\langle e|\sigma|e\rangle}
+ =|\psi\rangle\langle\psi|.
+\]
+Both sides have trace one, so \(\sigma=\rho\). If \(c=0\), the diagonal blocks fixed by \eqref{eq:blocks} and positivity confine \(\sigma\) to \(\operatorname{span}\{\alpha a,u\}\). If either component vanishes, the remaining diagonal block fixes the state. Otherwise take \(b=u/\|u\|\) and \(p=|\alpha|^2\). Equation~\eqref{eq:kernel} leaves only \(z\) free, and positivity is exactly the bound in \eqref{eq:disk}.
+\end{proof}
+
+For a unit \(b\in B\), the observable \(X_b=|a\rangle\langle b|+|b\rangle\langle a|\) distinguishes \((a+b)/\sqrt2\) from \((a-b)/\sqrt2\) with certainty. Its eigenvalues on the pair are \(+1\) and \(-1\). Given an orthonormal basis \(b_1,b_2\) of \(B\), the expectation values of \(X_{b_1},X_{i b_1},X_{b_2},X_{i b_2}\) complete the proper-marginal data. Four additional real linear measurements are also necessary for arbitrary mixed states, since each kernel direction is traceless and can be varied about the maximally mixed state.
+
+\section{A lower bound at higher equal spins}
+\label{sec:higher}
+
+At higher spins the same local orthogonality produces invisible coherences. For \(\mu=\mathbf 1,\varepsilon,E\), where \(\varepsilon\) is the sign representation of \(S_3\), let \(m_\mu\) be its multiplicity in \(W_n\). Let \(r_\mu\) be the dimension of the subspace of \(\KK_n\) in which \emph{every} site has type \(\mu\), including all copies. Cross terms between two different such subspaces vanish under every proper partial trace. Their Hermitian parts give
+\begin{equation}
+ \dim_{\mathbb R}\ker\MM_4\ \ge\
+ 2\bigl(r_{\mathbf 1}r_\varepsilon+r_{\mathbf 1}r_E+r_\varepsilon r_E\bigr).
+ \label{eq:bound}
+\end{equation}
+
+The multiplicities follow from \(W_n\simeq\operatorname{Sym}^n E\). On \(x_1+x_2+x_3=0\), the symmetric polynomials are freely generated in degrees two and three. The alternating polynomials are their multiples by the degree-three Vandermonde. If \(d(t)\) counts nonnegative integer solutions of \(2u+3v=t\), with \(d(t)=0\) for \(t<0\), then
+\begin{equation}
+ m_{\mathbf 1}=d(n),\qquad m_\varepsilon=d(n-3),\qquad
+ m_E=(n+1-m_{\mathbf 1}-m_\varepsilon)/2 .
+ \label{eq:mult}
+\end{equation}
+For the trivial local type, the global projector selects the symmetric fifth power of the multiplicity space at even \(n\) and its exterior fifth power at odd \(n\). For the sign type, the roles reverse. Indeed, the permutation induced between the ordered neighbors at \(i\) and \(g(i)\) has sign \((-1)^{i+g(i)}\sgn(g)\), whose product over the five sites is \(\sgn(g)\). Hence
+\[
+ (r_{\mathbf 1},r_\varepsilon)=
+ \begin{cases}
+ \bigl(\binom{m_{\mathbf 1}+4}{5},\binom{m_\varepsilon}{5}\bigr)
+    & n\ \text{even},\\[3pt]
+ \bigl(\binom{m_{\mathbf 1}}{5},\binom{m_\varepsilon+4}{5}\bigr)
+    & n\ \text{odd}.
+ \end{cases}
+\]
+A binomial coefficient is zero if its upper index is less than five. For the standard type, each site cycle contributes an extra factor \(m_E\) to the last row of Table~\ref{tab:characters}. Its nonzero entries all come from even permutations. Averaging gives
+\begin{equation}
+ r_E=\frac{32m_E^5+160m_E^3+48m_E}{120}.
+ \label{eq:standard}
+\end{equation}
+The bound is sharp at \(j=1\) and gives at least \(40\) real directions at \(j=2\). It is positive for every \(n\ge2\), since \(E\) always occurs together with a trivial type at even \(n\) or a sign type at odd \(n\). Equation~\eqref{eq:mult} gives \(m_{\mathbf 1},m_\varepsilon=n/6+O(1)\) and \(m_E=n/3+O(1)\). Each \(r_\mu\) grows as \(n^5\), so the lower bound grows as \(n^{10}\).
+
+\section{A finite-cutoff subdivision}
+\label{sec:example}
+
+In a \(1\to5\) subdivision, an interior vertex splits one four-simplex into five without changing the boundary graph. A coarse-graining comparison requires an identification of the boundary data \cite{Dittrich2012}. Here both amplitudes use the same intertwiner basis. Large-spin calculations on this move probe curvature corrections to the Regge action \cite{Han2022,Qu2026}. At fixed boundary spin \(1\) we can instead ask how much of the change lies in the kernel of Theorem~\ref{thm:kernel}.
+
+Let \(A\) be the nonzero projection of either amplitude onto \(\KK_2\). We use the kinematical intertwiner inner product to form \(\rho=|A\rangle\langle A|/\|A\|^2\), which retains the relative boundary amplitudes. Let \(P_B\) be the orthogonal projector onto \(B\) and set \(v(\rho)=P_B\rho a\). For the coarse-minus-refined difference \(D=\rho_{\rm c}-\rho_{\rm f}\), the Frobenius-orthogonal projection \(\Pi\) onto \eqref{eq:kernel} satisfies
+\begin{equation}
+ \|\Pi D\|_{\rm F}=\sqrt2\,\|v(\rho_{\rm c})-v(\rho_{\rm f})\| .
+ \label{eq:diagnostic}
+\end{equation}
+We measure the angle between the two nonzero coherence vectors using the real inner product \(\operatorname{Re}\langle v(\rho_{\rm c}),v(\rho_{\rm f})\rangle\).
+
+The archived Lorentzian Engle--Pereira--Rovelli--Livine (EPRL) amplitudes use Barbero--Immirzi parameter \(\gamma=0.37\). The refinement sums the admissible spins of its ten internal triangles, including zero, with face weight \(2j_{\rm int}+1\) after converting from the archive's normalized wedges. The spin cutoff is \(2j_{\rm int}\le C\). A second cutoff \(R\) bounds the largest relative rapidity of any two tetrahedral frames within a simplex. At \(C=6\) the sum covers \(1{,}619{,}611\) spin assignments in \(16{,}533\) permutation orbits, each representative weighted by its multiplicity.
+
+Each of six independently randomized replicas uses 128 integration proposals per simplex. For each complex, the projected vectors \(A_s\) give the estimator
+\begin{equation}
+ H=\frac{1}{N(N-1)}\sum_{s\ne t}A_s A_t^\dagger,\qquad
+ \widehat\rho=H/\Tr H,\qquad N=6 .
+ \label{eq:cross}
+\end{equation}
+Independence makes \(H\) unbiased for the outer product of the mean amplitude. At finite sample size \(H\) can be indefinite. All reported traces are positive. Normalization by the estimated trace and the subsequent norms and angles can introduce bias.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Quantity & Unfiltered & Refined amplitude filtered\\
+\midrule
+Full difference \(\|\widehat D\|_{\rm F}\) & \(0.147\pm0.017\) & \(0.073\pm0.010\)\\
+Kernel component \(\|\Pi\widehat D\|_{\rm F}\) & \(0.0166\pm0.0020\) & \(0.0076\pm0.0024\)\\
+Coherence angle (rad) & \(0.037\pm0.014\) & \(0.037\pm0.014\)\\
+\bottomrule
+\end{tabular}
+\caption{Subdivision at \(C=6\) and \(R=8\) in the spin-\(1\) invariant sector, with \(\widehat D=\widehat\rho_{\rm c}-\widehat\rho_{\rm f}\). Errors are jackknife standard errors from deleting the same replica from both complexes.}
+\label{tab:refinement}
+\end{table}
+
+We calibrated the filter on separate replicas at \(C=4,\ R=8\). At site \(i\), \(G_{{\rm c},i}\) and \(G_{{\rm f},i}\) are the one-site densities of the normalized mean projected calibration amplitudes. The positive definite filter \(K_i\) solves \(K_i G_{{\rm f},i}K_i=G_{{\rm c},i}\). We apply \(\bigotimes_i K_i\) to each refined replica. The calibration densities commute with all face permutations, so each \(K_i\) acts by positive scalars on \(\mathbf 1\) and \(E\). The product rescales \(T\) and \(B\) separately and therefore preserves the direction of \(v(\widehat\rho_{\rm f})\) whenever the normalization trace stays positive. This explains the equal angles in Table~\ref{tab:refinement}.
+
+At \(R=8\) the unfiltered angle is \(0.076\) radians at \(C=2\) and ranges from \(0.036\) to \(0.038\) radians at \(C=3\) through \(6\). These estimates share the same integration randomizations.
+
+\Needspace{7\baselineskip}
+\section{Discussion}
+
+For the pure states in \eqref{eq:phase}, the four-tetrahedron marginals determine the two weights and the ray of \(b\). Purity fixes the magnitude of their coherence and leaves its phase free. Allowing mixed states fills the disk in \eqref{eq:disk}. A pure state with a component outside \(T\oplus B\) is determined even among mixed states. At higher spin, \eqref{eq:bound} counts coherences between homogeneous local types. Determining the full higher-spin kernel also requires analyzing the sectors with more than one local type.
+
+The full coarse-minus-refined estimate in Table~\ref{tab:refinement} exceeds its kernel component. The two estimated operators therefore also have different proper marginals. The projection isolates the part of that difference invisible to all proper-subset observables. Its behavior under further subdivisions or upon removal of the regulators remains to be determined.
+
+\appendix
+\section{Exact marginal ranks and reproducibility}
+\label{sec:verify}
+
+Table~\ref{tab:ranks} gives the ranks for both sectors. At \(j=1/2\), any three-tetrahedron marginal determines the state. The ranks include the trace coordinate. On trace-one operators the affine dimensions of the images are smaller by one.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{@{}lcrrrrr@{}}
+\toprule
+Triangle spin \(j\) & \(\dim\KK_{2j}\) & \(k=1\) & \(k=2\) & \(k=3\) & \(k=4\) & \(k=5\)\\
+\midrule
+\(1/2\) & 2 & 1 & 3 & 4 & 4 & 4\\
+\(1\)   & 7 & 2 & 10 & 39 & 45 & 49\\
+\bottomrule
+\end{tabular}
+\caption{Real ranks of \(\MM_k\) on Hermitian operators. The last column is the dimension of the operator space on the given symmetry sector.}
+\label{tab:ranks}
+\end{table}
+
+For \(j=1\), use the unitarily equivalent model of \(W_2\) with three orthonormal pairing labels. The \(S_5\) action permutes the \(3^5\) basis assignments, so the seven orbit indicators span \(\KK_2\). For \(j=1/2\), weight the orbit sum by the sign of each permutation and project each site onto the sum-zero plane using \(Q=3I-\boldsymbol{1}\boldsymbol{1}^{\mathsf T}\), three times its projector. In both cases retain independent integer basis columns \(v_p\). For assignments \(x,y\) on the retained sites and \(z\) on the discarded sites, tracing \(|v_p\rangle\langle v_q|\) gives
+\begin{equation}
+ L^{(k)}_{xy,pq}=\sum_z v_p(x,z)v_q(y,z) .
+ \label{eq:rankmatrix}
+\end{equation}
+Rational elimination on \((L^{(k)})^{\mathsf T}L^{(k)}\) gives Table~\ref{tab:ranks}. Complexification identifies the real rank on Hermitian operators with the complex rank on all operators. The \href{https://github.com/JanErikFoss/what-four-tetrahedra-cannot-see}{public GitHub supplement} contains the standalone verifier. Run \texttt{julia verify\_simplex.jl} to reproduce the ranks and check \(\Tr_i(|a\rangle\langle b|)=0\) at every site for a basis of \(B\). The verifier requires only Julia's standard library.
+
+\begingroup
+\raggedright
+Run the numerical scripts from \texttt{Quantum gravity research} with Julia's \path{--project=vendor/Effective-Spinfoam} option. Both use the six replicas in the numbered archives \path{.boundary-ray-nested-b2-orbits-cap6-1.jls} through \path{.boundary-ray-nested-b2-orbits-cap6-3.jls}. Each script takes an output filename, a basis file and the calibration file \path{.boundary-ray-local-cut-transfer.jls}, in that order.
+
+For the norms, use \path{boundary_ray_hidden_marginal_probe.jl} with basis file \path{.boundary-ray-local-support-rank.jls}. For the angles, use \path{boundary_ray_phase_transport_gate.jl} with \path{.boundary-ray-exact-marginal-rank.jls}. Adding \texttt{--ladder} includes the lower spin cutoffs.
+\par\endgroup
+
+\Needspace{7\baselineskip}
+\section*{AI use and contributions}
+Jan Erik Sola Foss commissioned the project. GPT-6.2 agents in OpenAI Codex performed the research and wrote the manuscript. One session formulated the problem, wrote the research code and generated the data. A second session reviewed the literature, derived the symmetry proof, verified the ranks with a separate implementation and recomputed the numerical estimates from the archived amplitudes. The proofs, numerical results and references await independent human review.
+
+\begin{thebibliography}{9}
+\bibitem{Baytas2018} B. Bayta\c{s}, E. Bianchi, and N. Yokomizo,
+Gluing polyhedra with entanglement in loop quantum gravity,
+\href{https://doi.org/10.1103/PhysRevD.98.026001}{Phys. Rev. D \textbf{98}, 026001 (2018)}.
+\bibitem{Bianchi2019} E. Bianchi, P. Don\`a, and I. Vilensky,
+Entanglement entropy of Bell-network states in loop quantum gravity: Analytical and numerical results,
+\href{https://doi.org/10.1103/PhysRevD.99.086013}{Phys. Rev. D \textbf{99}, 086013 (2019)}.
+\bibitem{Baytas2023} B. Bayta\c{s} and N. Yokomizo,
+Cosmological states in loop quantum gravity on homogeneous graphs,
+\href{https://doi.org/10.1103/PhysRevD.107.066009}{Phys. Rev. D \textbf{107}, 066009 (2023)}.
+\bibitem{Walck2009} S. N. Walck and D. W. Lyons,
+The parts determine the whole except for \(n\)-qubit Greenberger--Horne--Zeilinger states,
+\href{https://doi.org/10.1103/PhysRevA.79.032326}{Phys. Rev. A \textbf{79}, 032326 (2009)}.
+\bibitem{Feng2009} Y. Feng, R. Duan, and M. Ying,
+Locally undetermined states, generalized Schmidt decomposition, and an application in distributed computing,
+Quantum Inf. Comput. \textbf{9}, 997--1012 (2009),
+\href{https://arxiv.org/abs/0808.2938}{arXiv:0808.2938}.
+\bibitem{Freidel2014} L. Freidel and J. Hnybida,
+A discrete and coherent basis of intertwiners,
+\href{https://doi.org/10.1088/0264-9381/31/1/015019}{Class. Quantum Grav. \textbf{31}, 015019 (2014)}.
+\bibitem{Dittrich2012} B. Dittrich,
+From the discrete to the continuous: Towards a cylindrically consistent dynamics,
+\href{https://doi.org/10.1088/1367-2630/14/12/123004}{New J. Phys. \textbf{14}, 123004 (2012)}.
+\bibitem{Han2022} M. Han, Z. Huang, H. Liu, and D. Qu,
+Complex critical points and curved geometries in four-dimensional Lorentzian spinfoam quantum gravity,
+\href{https://doi.org/10.1103/PhysRevD.106.044005}{Phys. Rev. D \textbf{106}, 044005 (2022)}.
+\bibitem{Qu2026} D. Qu, S. Tobin, H. Liu, and M. Han,
+Numerical implementation and tests of the quadratic effective action for Lorentzian spinfoam amplitudes,
+\href{https://arxiv.org/abs/2611.25031}{arXiv:2611.25031 (2026)}.
+\end{thebibliography}
+\end{document}

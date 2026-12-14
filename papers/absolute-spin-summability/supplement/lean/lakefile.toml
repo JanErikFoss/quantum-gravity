@@ -1,0 +1,346 @@
+name = "SpinSummability"
+defaultTargets = ["RealTransfer", "CutFullWidth", "CutSignedTable", "BoostGeometry", "GrowingCutGraph", "GrowingCutLong", "GrowingCutWedge", "GrowingCutBeta", "GrowingCutRadial", "GrowingCutDaughter", "GrowingCutOffMiddle", "GrowingCutThickening", "GrowingCutSpinor", "GrowingCutMobius", "GrowingCutCoherent", "GrowingCutProjectiveMeasure", "GrowingCutProjectiveJoint", "GrowingCutProjectiveRotation", "GrowingCutOrbitMeasure", "GrowingCutSU2Orbit", "GrowingCutSpinorOrbit", "GrowingCutCartan", "GrowingCutCovariance", "GrowingCutWedgeTransfer", "GrowingCutWedgeBounded", "GrowingCutPhysicalDaughter", "GrowingCutUpperHalf", "GrowingCutUpperIntegral", "GrowingCutUpperJacobian", "GrowingCutUpperTransport", "GrowingCutLorentzGenerators", "GrowingCutUpperLeftInvariant", "GrowingCutHaar", "GrowingCutDaughterSplit", "GrowingCutLongSelection", "GrowingCutShortMoments", "GrowingCutShortCoefficients", "GrowingCutShortLadder", "GrowingCutShortBoost", "GrowingCutShortBoostPolynomial", "GrowingCutShortBoostNorm", "GrowingCutShortTransverse", "GrowingCutShortJet", "GrowingCutShortJetNorm", "GrowingCutShortJetRow", "GrowingCutShortJetMixed", "GrowingCutShortUnitary", "GrowingCutShortPairDiff", "GrowingCutShortJetTransport", "GrowingCutShortJetProjective", "GrowingCutShortOverlap", "GrowingCutShortBivectorGap", "GrowingCutShortTube", "GrowingCutShortIntegral", "GrowingCutShortPath", "GrowingCutShortDisplacement", "GrowingCutShortSquare", "GrowingCutShortTriangle", "GrowingCutPhysicalThickening", "GrowingCutMixedTriangle", "GrowingCutDaughterRelabel", "GrowingCutTriangleFull", "GrowingCutMixedSquare", "GrowingCutSquareFull", "GrowingCutCoherentResolution", "GrowingCutHaarProjector", "GrowingCutPhysicalSpinAction", "GrowingCutPhysicalIncidence", "GrowingCutRayCap", "GrowingCutMagneticWindow", "GrowingCutMagneticConcentration", "GrowingCutDaughterRejection", "GrowingCutGluing", "GrowingCutFaceWeights", "GrowingCutRayBandVolume", "GrowingCutRareMagnetic", "GrowingCutRetainedWindow", "GrowingCutProjectorReindex", "GrowingCutSharedWindows", "GrowingCutCycleAssembly", "GrowingCutFaceVolume", "GrowingCutAdmissibility", "GrowingCutOldLabels", "GrowingCutDyadic", "GrowingCutTubeConvergence", "GrowingCutMagneticWedge", "GrowingCutMagneticDaughter", "GrowingCutMagneticGluing", "GrowingCutOutwardCovariance", "GrowingCutIncidenceProjectors", "GrowingCutBoundaryStates"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "2df2f0150c275ad53cb3c90f7c98ec15a56a1a67"
+
+[[lean_lib]]
+name = "FourPoint"
+
+[[lean_lib]]
+name = "Chambers"
+
+[[lean_lib]]
+name = "RealTransfer"
+
+[[lean_lib]]
+name = "LocalToGlobal"
+
+[[lean_lib]]
+name = "CutRates"
+
+[[lean_lib]]
+name = "BoostGeometry"
+
+[[lean_lib]]
+name = "CutBudgets"
+
+[[lean_lib]]
+name = "CutLattice"
+
+[[lean_lib]]
+name = "CutCharts"
+
+[[lean_lib]]
+name = "CutMoves"
+
+[[lean_lib]]
+name = "CutOrderedCost"
+
+[[lean_lib]]
+name = "CutGraphRank"
+
+[[lean_lib]]
+name = "CutInterpolation"
+
+[[lean_lib]]
+name = "CutCast"
+
+[[lean_lib]]
+name = "CutSignedRank"
+
+[[lean_lib]]
+name = "CutLayout41"
+
+[[lean_lib]]
+name = "CutLedger41"
+
+[[lean_lib]]
+name = "CutSignedRankData"
+
+[[lean_lib]]
+name = "CutCast41"
+
+[[lean_lib]]
+name = "CutGridCoverage41"
+
+[[lean_lib]]
+name = "CutReal41"
+
+[[lean_lib]]
+name = "CutMemo"
+
+[[lean_lib]]
+name = "CutGridCoverage"
+
+[[lean_lib]]
+name = "CutReal32"
+
+[[lean_lib]]
+name = "CutSignedTable"
+
+[[lean_lib]]
+name = "CutFullWidth"
+
+[[lean_lib]]
+name = "GrowingCutGraph"
+
+[[lean_lib]]
+name = "GrowingCutLong"
+
+[[lean_lib]]
+name = "GrowingCutWedge"
+
+[[lean_lib]]
+name = "GrowingCutRadial"
+
+[[lean_lib]]
+name = "GrowingCutDaughter"
+
+[[lean_lib]]
+name = "GrowingCutBeta"
+
+[[lean_lib]]
+name = "GrowingCutOffMiddle"
+
+[[lean_lib]]
+name = "GrowingCutThickening"
+
+[[lean_lib]]
+name = "GrowingCutSpinor"
+
+[[lean_lib]]
+name = "GrowingCutMobius"
+
+[[lean_lib]]
+name = "GrowingCutCoherent"
+
+[[lean_lib]]
+name = "GrowingCutProjectiveMeasure"
+
+[[lean_lib]]
+name = "GrowingCutProjectiveJoint"
+
+[[lean_lib]]
+name = "GrowingCutProjectiveRotation"
+
+[[lean_lib]]
+name = "GrowingCutOrbitMeasure"
+
+[[lean_lib]]
+name = "GrowingCutSU2Orbit"
+
+[[lean_lib]]
+name = "GrowingCutSpinorOrbit"
+
+[[lean_lib]]
+name = "GrowingCutCartan"
+
+[[lean_lib]]
+name = "GrowingCutCovariance"
+
+[[lean_lib]]
+name = "GrowingCutWedgeTransfer"
+
+[[lean_lib]]
+name = "GrowingCutWedgeBounded"
+
+[[lean_lib]]
+name = "GrowingCutPhysicalDaughter"
+
+[[lean_lib]]
+name = "GrowingCutUpperHalf"
+
+[[lean_lib]]
+name = "GrowingCutUpperIntegral"
+
+[[lean_lib]]
+name = "GrowingCutUpperJacobian"
+
+[[lean_lib]]
+name = "GrowingCutUpperTransport"
+
+[[lean_lib]]
+name = "GrowingCutLorentzGenerators"
+
+[[lean_lib]]
+name = "GrowingCutUpperLeftInvariant"
+
+[[lean_lib]]
+name = "GrowingCutHaar"
+
+[[lean_lib]]
+name = "GrowingCutDaughterSplit"
+
+[[lean_lib]]
+name = "GrowingCutLongSelection"
+
+[[lean_lib]]
+name = "GrowingCutShortMoments"
+
+[[lean_lib]]
+name = "GrowingCutShortCoefficients"
+
+[[lean_lib]]
+name = "GrowingCutShortLadder"
+
+[[lean_lib]]
+name = "GrowingCutShortBoost"
+
+[[lean_lib]]
+name = "GrowingCutShortBoostPolynomial"
+
+[[lean_lib]]
+name = "GrowingCutShortBoostNorm"
+
+[[lean_lib]]
+name = "GrowingCutShortTransverse"
+
+[[lean_lib]]
+name = "GrowingCutShortJet"
+
+[[lean_lib]]
+name = "GrowingCutShortJetNorm"
+
+[[lean_lib]]
+name = "GrowingCutShortJetRow"
+
+[[lean_lib]]
+name = "GrowingCutShortJetMixed"
+
+[[lean_lib]]
+name = "GrowingCutShortUnitary"
+
+[[lean_lib]]
+name = "GrowingCutShortPairDiff"
+
+[[lean_lib]]
+name = "GrowingCutShortJetTransport"
+
+[[lean_lib]]
+name = "GrowingCutShortJetProjective"
+
+[[lean_lib]]
+name = "GrowingCutShortOverlap"
+
+[[lean_lib]]
+name = "GrowingCutShortBivectorGap"
+
+[[lean_lib]]
+name = "GrowingCutShortTube"
+
+[[lean_lib]]
+name = "GrowingCutShortIntegral"
+
+[[lean_lib]]
+name = "GrowingCutShortPath"
+
+[[lean_lib]]
+name = "GrowingCutShortDisplacement"
+
+[[lean_lib]]
+name = "GrowingCutShortSquare"
+
+[[lean_lib]]
+name = "GrowingCutShortTriangle"
+
+[[lean_lib]]
+name = "GrowingCutPhysicalThickening"
+
+[[lean_lib]]
+name = "GrowingCutMixedTriangle"
+
+[[lean_lib]]
+name = "GrowingCutDaughterRelabel"
+
+[[lean_lib]]
+name = "GrowingCutTriangleFull"
+
+[[lean_lib]]
+name = "GrowingCutMixedSquare"
+
+[[lean_lib]]
+name = "GrowingCutSquareFull"
+
+[[lean_lib]]
+name = "GrowingCutCoherentResolution"
+
+[[lean_lib]]
+name = "GrowingCutHaarProjector"
+
+[[lean_lib]]
+name = "GrowingCutPhysicalSpinAction"
+
+[[lean_lib]]
+name = "GrowingCutPhysicalIncidence"
+
+[[lean_lib]]
+name = "GrowingCutRayCap"
+
+[[lean_lib]]
+name = "GrowingCutMagneticWindow"
+
+[[lean_lib]]
+name = "GrowingCutMagneticConcentration"
+
+[[lean_lib]]
+name = "GrowingCutDaughterRejection"
+
+[[lean_lib]]
+name = "GrowingCutGluing"
+
+[[lean_lib]]
+name = "GrowingCutFaceWeights"
+
+[[lean_lib]]
+name = "GrowingCutRayBandVolume"
+
+[[lean_lib]]
+name = "GrowingCutRareMagnetic"
+
+[[lean_lib]]
+name = "GrowingCutRetainedWindow"
+
+[[lean_lib]]
+name = "GrowingCutProjectorReindex"
+
+[[lean_lib]]
+name = "GrowingCutSharedWindows"
+
+[[lean_lib]]
+name = "GrowingCutCycleAssembly"
+
+[[lean_lib]]
+name = "GrowingCutFaceVolume"
+
+[[lean_lib]]
+name = "GrowingCutAdmissibility"
+
+[[lean_lib]]
+name = "GrowingCutOldLabels"
+
+[[lean_lib]]
+name = "GrowingCutDyadic"
+
+[[lean_lib]]
+name = "GrowingCutTubeConvergence"
+
+[[lean_lib]]
+name = "GrowingCutMagneticWedge"
+
+[[lean_lib]]
+name = "GrowingCutMagneticDaughter"
+
+[[lean_lib]]
+name = "GrowingCutMagneticGluing"
+
+[[lean_lib]]
+name = "GrowingCutOutwardCovariance"
+
+[[lean_lib]]
+name = "GrowingCutIncidenceProjectors"
+
+[[lean_lib]]
+name = "GrowingCutBoundaryStates"

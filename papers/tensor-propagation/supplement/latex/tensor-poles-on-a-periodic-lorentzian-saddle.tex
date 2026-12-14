@@ -1,0 +1,52 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\hypersetup{pdftitle={Tensor poles on a periodic Lorentzian saddle},pdfauthor={Jan Erik Sola Foss},pdfsubject={Working paper on Lorentzian spin foams}}
+\title{Tensor poles on a periodic\\Lorentzian saddle}
+\author{Jan Erik Sola Foss}
+\date{14 December 2026\\[3pt]\small\textit{Working paper}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Two poles of a projected Gaussian kernel approach the relativistic cone as momentum decreases. The orientation ambiguity of the saddle limits any inference about the physical propagator.
+\end{abstract}
+
+\section{Setting}
+A boundary two-point function and a bulk dispersion relation probe different features of a discretization. Here the observable is a zero of an inverse transfer kernel in complex frequency. Its position alone does not determine the strength of the transmitted wave.
+
+\section{Projected inverse kernel}
+Write the gauge-fixed inverse kernel in tensor and auxiliary blocks. Provided the eliminated block \(H\) is regular on this slice, the tensor poles satisfy
+\begin{equation}
+ {\cal K}=\begin{pmatrix}K&B\\ C&H\end{pmatrix},
+ \qquad \det\left(K-BH^{-1}C\right)=0 .
+\end{equation}
+Continue the frequency \(\omega\) at fixed spatial momentum magnitude \(p\). Report the roots in \(c=\omega/p\) and monitor their normalized slopes. The latter enter the residues and distinguish a pole-location test from a prediction of transfer strength.
+
+\newpage
+\section{Results}
+On the uniform branch the two values at \(p=0.04\) are \(1.00662-0.02535i\) and \(0.99112-0.00945i\). At \(p=0.005\) they are \(1.000107-0.000398i\) and \(0.999861-0.000150i\). The imaginary magnitudes shrink by factors of approximately 64 and 63 for an eightfold reduction in p. This is consistent with quadratic corrections to c over this interval. The normalized slopes approach one half.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+Branch & \(|\operatorname{Im}c|\) at 0.04 & \(|\operatorname{Im}c|\) at 0.005 & Reduction\\\midrule
+First & 0.02535 & 0.000398 & \(63.69\)\\
+Second & 0.00945 & 0.000150 & \(63.00\)\\
+\bottomrule\end{tabular}\par\smallskip\emph{Distance of each pole from the real-frequency axis in \(c=\omega/p\).}\end{center}
+
+\section{Scope and interpretation}
+At \(\gamma=0.1\) the flat phase test admits eleven period-one assignments modulo reversal, ten with twelve flipped simplices. The test does not select the branch used for the quoted poles. Nor do two roots determine a physical norm or exclude another low-energy sector.
+
+\paragraph{Research record.} The \href{https://github.com/JanErikFoss/quantum-gravity/tree/main/papers/tensor-propagation/supplement}{companion materials} include source excerpts and selected Julia calculations. The numerical results are drawn from the archived studies.
+
+\paragraph{Research and authorship.} Jan Erik Sola Foss initiated the project. GPT-6.2 was used through OpenAI Codex for research and code development. This manuscript was drafted with AI assistance from the project records. Independent specialist review is pending.
+
+\renewcommand{\refname}{Related literature}
+\begin{thebibliography}{9}
+\bibitem{ref1} E. Bianchi and Y. Ding, \emph{Lorentzian spinfoam propagator}, \href{https://arxiv.org/abs/1109.6538}{arXiv:1109.6538}.
+\bibitem{ref2} B. Dittrich and A. Kogios, \emph{From spin foams to area metric dynamics to gravitons}, \href{https://arxiv.org/abs/2203.02409}{arXiv:2203.02409}.
+\end{thebibliography}
+\end{document}

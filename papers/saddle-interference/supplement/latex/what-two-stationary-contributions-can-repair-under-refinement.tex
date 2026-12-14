@@ -1,0 +1,57 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\hypersetup{pdftitle={What two stationary contributions can repair under refinement},pdfauthor={Jan Erik Sola Foss},pdfsubject={Working paper on Lorentzian spin foams}}
+\title{What two stationary contributions\\can repair under refinement}
+\author{Jan Erik Sola Foss}
+\date{14 December 2026\\[3pt]\small\textit{Working paper}}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a fixed principal and secondary fine saddle, allowing arbitrary complex mixing leaves a substantial edge-response discrepancy when the first derivative cannot worsen.
+\end{abstract}
+
+\section{Setting}
+A relative saddle weight affects the mean and the connected second derivative simultaneously. Optimizing only the second derivative admits mixtures that fail an independently observable first-order condition.
+
+\section{The feasible disk}
+Let \(B\) be the principal response, \(D\) the secondary difference, \(v\) the mean difference and \(d\) the coarse mean minus the principal mean. For source-independent external weights and normalized complex fraction \(z\) at the anchor, differentiating the log sum gives
+\begin{equation}
+ C(z)=B+zD+z(1-z)vv^{\mathsf T},\qquad r(z)=d-zv.
+\end{equation}
+Analytic derivatives use transpose. The norm uses the Hermitian product. For \(v\ne0\) the condition \(\|r(z)\|\le f\|d\|\) restricts \(z\) to a disk,
+\begin{equation}
+ |z-p|^2\le\frac{f^2\|d\|^2-\|d-pv\|^2}{\|v\|^2},
+ \qquad p=\frac{v^\dagger d}{v^\dagger v}.
+\end{equation}
+A negative right-hand side means no fraction meets the mean constraint.
+
+\newpage
+\section{Results}
+At the reference \(p=-0.59966-0.01855i\) retains 34.33\% of the original mean error but raises the edge discrepancy to 23.04\%. At \(f=1\) the archived disk calculation brackets the optimum between 21.43654\% and 21.43668\%, against 21.43801\% initially. At \(f=0.5\) the lower estimate rises to 22.41937\%.
+
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}\toprule
+Allowed mean fraction \(f\) & Lower estimate & Feasible discrepancy\\\midrule
+1.00 & \(21.43654\%\) & \(21.43668\%\)\\
+0.75 & \(21.90382\%\) & \(21.90510\%\)\\
+0.50 & \(22.41937\%\) & \(22.42449\%\)\\
+\bottomrule\end{tabular}\par\smallskip\emph{Numerical brackets for the minimum edge discrepancy at the reference.}\end{center}
+
+\section{Scope and interpretation}
+The edge observable involves inversion, so a projection bound on spin matrices alone would be insufficient. The numerical disk calculation uses a polynomial inverse expansion and residual control. Its inputs are stationary derivatives, without a bound here on all upstream numerical errors. A third saddle changes the feasible set.
+
+\paragraph{Research record.} The \href{https://github.com/JanErikFoss/quantum-gravity/tree/main/papers/saddle-interference/supplement}{companion materials} include source excerpts and selected Julia calculations. The numerical results are drawn from the archived studies.
+
+\paragraph{Research and authorship.} Jan Erik Sola Foss initiated the project. GPT-6.2 was used through OpenAI Codex for research and code development. This manuscript was drafted with AI assistance from the project records. Independent specialist review is pending.
+
+\renewcommand{\refname}{Related literature}
+\begin{thebibliography}{9}
+\bibitem{ref1} M. Han, Z. Huang, H. Liu, D. Qu and Y. Wan, \emph{Spinfoam on Lefschetz Thimble: Markov Chain Monte-Carlo Computation of Lorentzian Spinfoam Propagator}, \href{https://arxiv.org/abs/2012.11515}{arXiv:2012.11515}.
+\bibitem{ref2} M. Han, Z. Huang, H. Liu and D. Qu, \emph{Complex critical points and curved geometries in four-dimensional Lorentzian spinfoam quantum gravity}, \href{https://arxiv.org/abs/2110.10670}{arXiv:2110.10670}.
+\end{thebibliography}
+\end{document}

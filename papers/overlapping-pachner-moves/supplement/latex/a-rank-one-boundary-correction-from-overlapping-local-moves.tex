@@ -1,0 +1,57 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\hypersetup{pdftitle={A rank-one boundary correction from overlapping local moves},pdfauthor={Jan Erik Sola Foss},pdfsubject={Working paper on Lorentzian spin foams}}
+\title{A rank-one boundary correction\\from overlapping local moves}
+\author{Jan Erik Sola Foss}
+\date{14 December 2026\\[3pt]\small\textit{Working paper}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Two local rank-one changes coupled through one internal length produce a single boundary penalty. Two rational fixtures verify the formula, while independent areas give an additional response already at the intermediate stage.
+\end{abstract}
+
+\section{Setting}
+A local change of the extended Hessian can disappear when an internal edge relaxes. Overlap makes the problem different because the same edge must satisfy two preferred displacements. This provides a classical reference for the response of the spin sum.
+
+\section{Eliminating the internal edge}
+Let \(q\) denote boundary variations and \(x\) the internal variation. The additional action is
+\begin{equation}
+ S=\tfrac12\lambda_A(x-a^{\mathsf T}q)^2+
+   \tfrac12\lambda_B(x-b^{\mathsf T}q)^2.
+\end{equation}
+For \(\lambda_A+\lambda_B\ne0\), stationarity sets \(x=(\lambda_Aa+\lambda_Bb)^{\mathsf T}q/(\lambda_A+\lambda_B)\). Substituting the stationary value gives the boundary correction
+\begin{equation}
+ \Delta H=\frac{\lambda_A\lambda_B}{\lambda_A+\lambda_B}
+ (a-b)(a-b)^{\mathsf T}.
+\end{equation}
+This has rank one unless the prefactor or mismatch vanishes. With only the first term, \(x\) can always relax to \(a^{\mathsf T}q\).
+
+\newpage
+\section{Results}
+The unrestricted relative Hessian changes are 44.5\% and 23.2\%. The recorded high-precision comparisons agree with the formula below \(7\times10^{-50}\) in relative norm. The effective coefficient is negative despite positive final inner Hessians. The sign belongs to a difference of boundary forms.
+
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}\toprule
+Comparison & Minimum & Maximum\\\midrule
+Full correction norm & \(1.26\%\) & \(2.36\%\)\\
+Norm perpendicular to the classical form & \(2.44\%\) & \(19.15\%\)\\
+\bottomrule\end{tabular}\par\smallskip\emph{Relative size of the intermediate independent-area contribution.}\end{center}
+
+\section{Scope and interpretation}
+With independent areas the first move contributes 1.26--2.36\% of the total correction norm across 28 tests. Projecting away the classical matrix increases this fraction to as much as 19.15\%. The two contributions need not be orthogonal. Norm fractions cannot be read as additive probabilities.
+
+\paragraph{Research record.} The \href{https://github.com/JanErikFoss/quantum-gravity/tree/main/papers/overlapping-pachner-moves/supplement}{companion materials} include source excerpts and selected Julia calculations. The numerical results are drawn from the archived studies.
+
+\paragraph{Research and authorship.} Jan Erik Sola Foss initiated the project. GPT-6.2 was used through OpenAI Codex for research and code development. This manuscript was drafted with AI assistance from the project records. Independent specialist review is pending.
+
+\renewcommand{\refname}{Related literature}
+\begin{thebibliography}{9}
+\bibitem{ref1} B. Dittrich, W. Kamiński and S. Steinhaus, \emph{Discretization independence implies non-locality in 4D discrete quantum gravity}, \href{https://arxiv.org/abs/1404.5288}{arXiv:1404.5288}.
+\bibitem{ref2} B. Dittrich and A. Kogios, \emph{From spin foams to area metric dynamics to gravitons}, \href{https://arxiv.org/abs/2203.02409}{arXiv:2203.02409}.
+\end{thebibliography}
+\end{document}

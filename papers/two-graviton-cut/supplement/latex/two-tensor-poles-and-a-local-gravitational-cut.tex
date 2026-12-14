@@ -1,0 +1,53 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\hypersetup{pdftitle={Two tensor poles and a local gravitational cut},pdfauthor={Jan Erik Sola Foss},pdfsubject={Working paper on Lorentzian spin foams}}
+\title{Two tensor poles and a local\\gravitational cut}
+\author{Jan Erik Sola Foss}
+\date{14 December 2026\\[3pt]\small\textit{Working paper}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We separate a local pinch calculation using a microscopic inverse from a precision test of a sewn Regge tree. Both support a two-polarization benchmark. They leave the complete optical theorem open.
+\end{abstract}
+
+\section{Setting}
+For incoming polarization coefficients u and a tree matrix T into intermediate channels, the cut built with positive phase space is \(K=\int T^\dagger T\,d\Phi\). Thus \[u^\dagger Ku=\int\|Tu\|^2\,d\Phi\geq0.\] This property follows from the construction. The independent dynamical question is whether the loop discontinuity has that measure and exhausts the physical states.
+
+\section{Local energy integral}
+Near the regular pole pair, integrate loop energy before taking the narrow-width limit. With the numerator and leading dispersive coefficients frozen locally, the radial integral reduces to a difference of matrix logarithms. In the archive normalization the limit and the associated local contribution are
+\begin{equation}
+ \Delta\log\longrightarrow-\frac{i\pi}{2}I,\qquad
+ K_{\rm local}=\frac{1}{32\pi}\int T^\dagger T\,d\Omega .
+\end{equation}
+The second expression includes the operation \(-2\operatorname{Im}\), the radial measure and the identical-particle factor. It concerns the local two-line contribution. A separate calculation evaluates the sewn tree with a high-precision normalization of the nearly degenerate polarization subspace.
+
+\newpage
+\section{Results}
+For the separate balanced Regge test at inverse spacing 1024 and angular order \(5\times10\), the high-precision lattice value is 0.0096450685 against 0.0096437179. Two lower-precision procedures give deviations of \(-0.43471\)\% and +1.11228\%. Near degeneracy, small pencil residuals alone fail to control the polarization basis. The frequency slope supplies a normalization on the two-dimensional subspace.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Inverse spacing & Angular rule & Lattice & Einstein & Difference\\\midrule
+512 & \(3\times6\) & 0.0096125331 & 0.0096131167 & \(-0.00607\%\)\\
+1024 & \(3\times6\) & 0.0096141172 & 0.0096131167 & \(+0.01041\%\)\\
+1024 & \(5\times10\) & 0.0096450685 & 0.0096437179 & \(+0.01400\%\)\\
+\bottomrule\end{tabular}\par\smallskip\emph{High-precision comparisons for the separate Regge cut.}\end{center}
+
+\section{Scope and interpretation}
+The angular comparison measures a particular discretized integral. It cannot establish completeness of the microscopic poles. Remote pinch surfaces, the projected measure and analytic terms in the loop amplitude are outside the local calculation. Even exact agreement on a discontinuity leaves subtraction terms undetermined.
+
+\paragraph{Research record.} The \href{https://github.com/JanErikFoss/quantum-gravity/tree/main/papers/two-graviton-cut/supplement}{companion materials} include source excerpts and selected Julia calculations. The numerical results are drawn from the archived studies.
+
+\paragraph{Research and authorship.} Jan Erik Sola Foss initiated the project. GPT-6.2 was used through OpenAI Codex for research and code development. This manuscript was drafted with AI assistance from the project records. Independent specialist review is pending.
+
+\renewcommand{\refname}{Related literature}
+\begin{thebibliography}{9}
+\bibitem{ref1} Z. Bern, L. Dixon, M. Perelstein and J. S. Rozowsky, \emph{Multi-Leg One-Loop Gravity Amplitudes from Gauge Theory}, \href{https://arxiv.org/abs/hep-th/9811140}{arXiv:hep-th/9811140}.
+\bibitem{ref2} E. Bianchi and Y. Ding, \emph{Lorentzian spinfoam propagator}, \href{https://arxiv.org/abs/1109.6538}{arXiv:1109.6538}.
+\end{thebibliography}
+\end{document}

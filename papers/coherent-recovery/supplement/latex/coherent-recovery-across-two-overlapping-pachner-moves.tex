@@ -1,0 +1,55 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\hypersetup{pdftitle={Coherent recovery across two overlapping Pachner moves},pdfauthor={Jan Erik Sola Foss},pdfsubject={Working paper on Lorentzian spin foams}}
+\title{Coherent recovery across\\two overlapping Pachner moves}
+\author{Jan Erik Sola Foss}
+\date{14 December 2026\\[3pt]\small\textit{Working paper}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Two preparations can produce identical coarse boundary data and nearly orthogonal refined rays. On a fixed-spin tangent space, two extra coherent amplitudes suffice for linear reconstruction. The same prescription fails on the full exterior space.
+\end{abstract}
+
+\section{Setting}
+A larger optimal signal after refinement need not mean information has been restored. The detector may have changed. We compare both optimized and frozen detectors, then ask a stricter question. Can any operation on the coarse output reproduce the two refined preparations?
+
+\section{Linear recovery}
+Let \(C,M,F\) denote the coarse, intermediate and final contractions on a common input space. An exact linear decoder exists precisely when
+\begin{equation}
+   F=DC\ \text{for some }D
+   \quad\Longleftrightarrow\quad \ker C\subseteq\ker F .
+\end{equation}
+Necessity follows by applying \(D\) to zero. For sufficiency, set \(D(Cx)=Fx\) on the range of \(C\). The kernel condition makes this prescription independent of the preimage. Extend it linearly to the remaining output directions.
+
+For an auxiliary map \(A\), the same argument requires \(\ker C\cap\ker A\subseteq\ker F\). Thus \(\operatorname{rank} A\geq \operatorname{rank}(F|_{\ker C})\). With unrestricted linear encoders this is sharp. Choose coordinates on \(\ker C/(\ker C\cap\ker F)\) and extend them to the input space. Whether the intermediate contraction supplies these coordinates is a separate test.
+
+\newpage
+\section{Results}
+At physical and virtual cutoffs (4,3) the original two shape probes have optimal distances 0.55710 and 0.82490 on the coarse and final graphs. The frozen coarse detector gives only 0.11775 on the final graph. In the enlarged tangent space the ranks are 5, 7 and 7. Taking a bright input \(u\) and an orthogonal coarse-dark \(v\) gives identical coarse outputs for \((u\pm v)/\sqrt{2}\) and final distance 0.9834. Any common normalized prediction incurs worst-case trace error at least 0.4917 by the triangle inequality.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Preparation space & Coarse & Intermediate & Final & Missing\\\midrule
+Two probes &2&2&2&0\\
+Background and tangents &5&7&7&2\\
+Full fixed-spin exterior &5&40&64&59\\
+\bottomrule\end{tabular}\par\smallskip\emph{Ranks at physical and virtual cutoffs \((4,3)\).}\end{center}
+
+\section{Scope and interpretation}
+Two amplitudes selected from \(M\) on the coarse kernel suffice here, though the reported worst filter success is about 0.000082 under the stated normalization. Dephasing the two blocks leaves a collision of distance 0.921. This excludes that record scheme. A preparation label supplied from outside could distinguish the inputs. In the full space \(F\) sees 59 missing directions and \(M\) supplies at most 35.
+
+\paragraph{Research record.} The \href{https://github.com/JanErikFoss/quantum-gravity/tree/main/papers/coherent-recovery/supplement}{companion materials} include source excerpts and selected Julia calculations. The numerical results are drawn from the archived studies.
+
+\paragraph{Research and authorship.} Jan Erik Sola Foss initiated the project. GPT-6.2 was used through OpenAI Codex for research and code development. This manuscript was drafted with AI assistance from the project records. Independent specialist review is pending.
+
+\renewcommand{\refname}{Related literature}
+\begin{thebibliography}{9}
+\bibitem{ref1} S. Steinhaus, \emph{Coarse graining spin foam quantum gravity --- a review}, \href{https://arxiv.org/abs/2007.01315}{arXiv:2007.01315}.
+\bibitem{ref2} Q. Chen, \emph{Spin network entanglement: coarse-graining}, \href{https://arxiv.org/abs/2205.11205}{arXiv:2205.11205}.
+\end{thebibliography}
+\end{document}

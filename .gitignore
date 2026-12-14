@@ -1,0 +1,9 @@
+*.jls
+*.log
+*.aux
+*.out
+*.synctex.gz
+.env
+.env.*
+.DS_Store
+node_modules/

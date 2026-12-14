@@ -1,0 +1,58 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\hypersetup{pdftitle={Local vertex corrections for a six-cell higher-shell pairing},pdfauthor={Jan Erik Sola Foss},pdfsubject={Working paper on Lorentzian spin foams}}
+\title{Local vertex corrections\\for a six-cell higher-shell pairing}
+\author{Jan Erik Sola Foss}
+\date{14 December 2026\\[3pt]\small\textit{Working paper}}
+\begin{document}
+\maketitle
+\begin{abstract}
+With higher-shell tensors known locally, a degree-two expansion reconstructs the tested connected transfer to relative error \(8.49\times10^{-6}\). Predicting the local tensors from earlier shells is substantially harder.
+\end{abstract}
+
+\section{Setting}
+Virtual-shell truncation can change both a transfer and its induced inner product. A good vacuum normalization alone does not ensure accurate contraction on weaker shape directions. We therefore test the transfer and the whitened return separately.
+
+\section{Local tensor expansion}
+For each nonzero lower tensor \(L\) and measured target tensor \(V\), set \(a=\langle L,V\rangle/\langle L,L\rangle\) and \(D=V-aL\). Multilinearity gives a polynomial in the local corrections,
+\begin{equation}
+ F(t)=\operatorname{Contract}\!\left(\bigotimes_{i=1}^{6}
+       (a_iL_i+tD_i)\right)=\sum_{k=0}^{6}t^k F_k .
+\end{equation}
+Through degree two there are at most \(1+6+15\) subset contributions per history. If the predicted transfer after whitening is an isometry \(U\) and the operator error satisfies \(\|E\|\le\eta\), expanding the true Gram gives
+\begin{equation}
+ \|(U+E)^\dagger(U+E)-I\|\le2\eta+\eta^2 .
+\end{equation}
+
+\newpage
+\section{Results}
+On five scale-8 sectors at physical cap 5, moving from shell 1 to 2 gives maximum errors 0.683 without correction, 0.0291 with local gains, 0.000578 at degree one and 0.00000849 at degree two. The largest pairing eigenvalue deviation at degree two is 0.0000254. Raising the cap to 7 gives transfer error 0.00000822.
+
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}\toprule
+Correction & Transfer error & Pairing eigenvalue deviation\\\midrule
+None & 0.683 & 9.604\\
+Local gains & 0.0291 & 0.130\\
+One vertex & \(5.78\times10^{-4}\) & 0.00217\\
+Two vertices & \(8.49\times10^{-6}\) & \(2.54\times10^{-5}\)\\
+Three vertices & \(9.40\times10^{-8}\) & \(1.95\times10^{-7}\)\\
+\bottomrule\end{tabular}\par\smallskip\emph{Maximum errors on the five scale-eight sectors at physical cap five.}\end{center}
+
+\section{Scope and interpretation}
+Forecasting shell 2 from shells 0 and 1 instead gives error 0.128. Even measured local corrections leave a sixteen-return area error near 0.0702, also present with the exact fine frame. Neither failure can be fixed merely by improving the polynomial contraction at that shell.
+
+\paragraph{Research record.} The \href{https://github.com/JanErikFoss/quantum-gravity/tree/main/papers/higher-shell-reconstruction/supplement}{companion materials} include source excerpts and selected Julia calculations. The numerical results are drawn from the archived studies.
+
+\paragraph{Research and authorship.} Jan Erik Sola Foss initiated the project. GPT-6.2 was used through OpenAI Codex for research and code development. This manuscript was drafted with AI assistance from the project records. Independent specialist review is pending.
+
+\renewcommand{\refname}{Related literature}
+\begin{thebibliography}{9}
+\bibitem{ref1} P. Donà, P. Frisoni and E. Wilson-Ewing, \emph{Radiative corrections to the Lorentzian EPRL spin foam propagator}, \href{https://arxiv.org/abs/2206.14755}{arXiv:2206.14755}.
+\bibitem{ref2} S. Steinhaus, \emph{Coarse graining spin foam quantum gravity --- a review}, \href{https://arxiv.org/abs/2007.01315}{arXiv:2007.01315}.
+\end{thebibliography}
+\end{document}

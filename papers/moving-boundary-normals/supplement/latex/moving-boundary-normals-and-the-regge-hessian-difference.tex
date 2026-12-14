@@ -1,0 +1,60 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\hypersetup{pdftitle={Moving boundary normals and the Regge Hessian difference},pdfauthor={Jan Erik Sola Foss},pdfsubject={Working paper on Lorentzian spin foams}}
+\title{Moving boundary normals\\and the Regge Hessian difference}
+\author{Jan Erik Sola Foss}
+\date{14 December 2026\\[3pt]\small\textit{Working paper}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Across eight Lorentzian geometries a length-constrained fine-minus-coarse response agrees with its Regge counterpart within \(1.3\times10^{-9}\) in relative Frobenius norm. An enlarged quadratic form explains why freezing the exterior rays gives a large discrepancy.
+\end{abstract}
+
+\section{Setting}
+A change of edge lengths changes both areas and face normals. Treating the area derivative alone as a metric perturbation compares two different boundary preparations. The distinction can be tested without fitting normals to the desired Hessian.
+
+\section{Compatible boundary data}
+Recover the normal Gram matrix of each tetrahedron from its edge lengths. If \(N\) stores the normals as columns, the tangent constraint reads
+\begin{equation}
+  G=N^{\mathsf T}N,\qquad
+  \delta G=N^{\mathsf T}\delta N+\delta N^{\mathsf T}N .
+\end{equation}
+An infinitesimal frame rotation contributes nothing to \(\delta G\). Choose matched frames and lift the compatible normal variations to spinor rays. After internal edge elimination, let \(x\) contain 19 length changes and \(y\) contain 96 ray changes. Write \(R\) for the compatible tangent map and \(D\) for the Regge Hessian difference.
+
+The numerical test concerns the enlarged form \(\Delta\) and its ray block \(Q\). In compatible coordinates the proposed decomposition is
+\begin{equation}
+ \binom{x}{y}^{\!\mathsf T}\Delta\binom{x}{y}
+ \simeq x^{\mathsf T}Dx+(y-Rx)^{\mathsf T}Q(y-Rx).
+\end{equation}
+
+\newpage
+\section{Results}
+The measured form agrees with the decomposition above to a matrix residual below \(2\times10^{-9}\) in units of \(\|D\|\). Taking \(y=sRx\) predicts an error proportional to \((1-s)^2\). At \(s=0\), 0.5, 0.9 and 0.99 the errors are 670.172, 167.54, 6.70 and 0.0670. At \(s=1\) the reference error falls to \(2.67\times10^{-10}\).
+
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}\toprule
+\(s\) & Predicted error \(670.172(1-s)^2\) & Measured error\\\midrule
+0.50 & 167.543 & 167.54\\
+0.90 & 6.70172 & 6.70\\
+0.99 & 0.0670172 & 0.0670\\
+1.00 & 0 & \(2.67\times10^{-10}\)\\
+\bottomrule\end{tabular}\par\smallskip\emph{Sensitivity to the scale \(s\) of the compatible ray tangent.}\end{center}
+
+\section{Scope and interpretation}
+Each individual form retains a large exterior phase term. A common rotation changes the forms by about 2642.57 in norm while the difference retains relative error \(2.63\times10^{-10}\). The cancellation depends on using matched frames. Independent bulk areas and integration over boundary packets are separate problems.
+
+\paragraph{Research record.} The \href{https://github.com/JanErikFoss/quantum-gravity/tree/main/papers/moving-boundary-normals/supplement}{companion materials} include source excerpts and selected Julia calculations. The numerical results are drawn from the archived studies.
+
+\paragraph{Research and authorship.} Jan Erik Sola Foss initiated the project. GPT-6.2 was used through OpenAI Codex for research and code development. This manuscript was drafted with AI assistance from the project records. Independent specialist review is pending.
+
+\renewcommand{\refname}{Related literature}
+\begin{thebibliography}{9}
+\bibitem{ref1} E. Bianchi and Y. Ding, \emph{Lorentzian spinfoam propagator}, \href{https://arxiv.org/abs/1109.6538}{arXiv:1109.6538}.
+\bibitem{ref2} B. Dittrich, W. Kamiński and S. Steinhaus, \emph{Discretization independence implies non-locality in 4D discrete quantum gravity}, \href{https://arxiv.org/abs/1404.5288}{arXiv:1404.5288}.
+\end{thebibliography}
+\end{document}

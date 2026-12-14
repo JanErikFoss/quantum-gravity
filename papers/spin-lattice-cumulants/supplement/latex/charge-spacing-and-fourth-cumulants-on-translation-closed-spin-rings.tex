@@ -1,0 +1,55 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\hypersetup{pdftitle={Charge spacing and fourth cumulants on translation-closed spin rings},pdfauthor={Jan Erik Sola Foss},pdfsubject={Working paper on Lorentzian spin foams}}
+\title{Charge spacing and fourth cumulants\\on translation-closed spin rings}
+\author{Jan Erik Sola Foss}
+\date{14 December 2026\\[3pt]\small\textit{Working paper}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Two integer lattices can share exact translation symmetry while producing very different connected fourth responses. A primitive-spacing bound separates this effect from a change of source units on two finite rings.
+\end{abstract}
+
+\section{Setting}
+Restricting integer data to a Fourier sector risks breaking translation symmetry. An apparent interaction can then be caused by either the broken symmetry or the discreteness of the retained charges. The construction varies the latter at fixed symmetry.
+
+\section{Translation symmetry}
+On eight sites extend four integers by their negatives. On twelve sites use the cyclotomic recurrence. The two integer charts obey, respectively,
+\begin{equation}
+ x_{t+4}=-x_t,\qquad x_{t+4}=x_{t+2}-x_t .
+\end{equation}
+The first four entries give an integral inverse on the image. Check that the one-site shift permutes admissibility walls and preserves parity. For source characters \(\chi_i\), translation invariance of the log generator forces its fourth derivative \(K\) to satisfy
+\begin{equation}
+ (1-\chi_1\chi_2\chi_3\chi_4)K=0 .
+\end{equation}
+This selection rule allows balanced channels to survive on both carriers.
+
+\newpage
+\section{Results}
+For \(J=200000\) the primitive fourth-response bounds including walls are \(3.14\times10^{-15}\) and \(3.64\times10^{-16}\). The spaced carriers give \(1.31252\times10^{-10}\) and \(2.43590\times10^{-11}\) with omitted-moment bounds \(3.55\times10^{-15}\) and \(2.32\times10^{-14}\). Subtracting those bounds still gives separation factors above 40000 in both comparisons.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+Sites & Primitive upper bound & Spaced signal & Omitted-moment bound\\\midrule
+8 & \(3.14\times10^{-15}\) & \(1.31252\times10^{-10}\) & \(3.55\times10^{-15}\)\\
+12 & \(3.64\times10^{-16}\) & \(2.43590\times10^{-11}\) & \(2.32\times10^{-14}\)\\
+\bottomrule\end{tabular}\par\smallskip\emph{Fourth responses at \(J=200000\) in the energy-normalized chart.}\end{center}
+
+\section{Scope and interpretation}
+The drive rescales linearly and the precision quadratically, so energy normalization removes a common change of units. At \(J=100000\) the wall bounds are too loose for the same conclusion. A nonzero fourth cumulant of a discretized Gaussian cannot by itself identify an interaction vertex.
+
+\paragraph{Research record.} The \href{https://github.com/JanErikFoss/quantum-gravity/tree/main/papers/spin-lattice-cumulants/supplement}{companion materials} include source excerpts and selected Julia calculations. The numerical results are drawn from the archived studies.
+
+\paragraph{Research and authorship.} Jan Erik Sola Foss initiated the project. GPT-6.2 was used through OpenAI Codex for research and code development. This manuscript was drafted with AI assistance from the project records. Independent specialist review is pending.
+
+\renewcommand{\refname}{Related literature}
+\begin{thebibliography}{9}
+\bibitem{ref1} S. Steinhaus, \emph{Coarse graining spin foam quantum gravity --- a review}, \href{https://arxiv.org/abs/2007.01315}{arXiv:2007.01315}.
+\bibitem{ref2} B. Dittrich and A. Kogios, \emph{From spin foams to area metric dynamics to gravitons}, \href{https://arxiv.org/abs/2203.02409}{arXiv:2203.02409}.
+\end{thebibliography}
+\end{document}

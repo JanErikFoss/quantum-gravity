@@ -1,0 +1,54 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\hypersetup{pdftitle={Source-sensitive cubic errors and a cutoff exchange},pdfauthor={Jan Erik Sola Foss},pdfsubject={Working paper on Lorentzian spin foams}}
+\title{Source-sensitive cubic\\errors and a cutoff exchange}
+\author{Jan Erik Sola Foss}
+\date{14 December 2026\\[3pt]\small\textit{Working paper}}
+\begin{document}
+\maketitle
+\begin{abstract}
+A large cubic defect on a Lorentzian slab is sensitive to the pairing of the interior operator and its boundary force. A separate balanced bare Regge tree shows decreasing four-point and Ward discrepancies under mesh doubling.
+\end{abstract}
+
+\section{Setting}
+Near a small eigenvalue a source perturbation can dominate a stationary interaction. Identifying the mode with the smallest eigenvalue alone misses the role of the forcing. We resolve the response by mode and track a reflected cutoff partner in exchange.
+
+\section{Attribution by mode}
+In an equilibrated gauge-fixed eigenbasis a residual force \(f\) drives eigenvector \(v_k\) with amplitude \(v_k^\dagger f/\lambda_k\). Let \(T\) be the trilinear response, \(u_i\) the sampled fields and \(d_i\) their stationary corrections. For \(g(t)=T(u_1+td_1,u_2+td_2,u_3+td_3)\),
+\begin{equation}
+ g(1)-g(0)=\int_0^1g'(t)\,dt
+   =\tfrac12\left[g'(t_-)+g'(t_+)\right],
+ \qquad t_\pm=\tfrac12\pm\frac{1}{2\sqrt3}.
+\end{equation}
+The derivative is quadratic. The two-node integral therefore attributes the cross terms along one common interpolation without choosing which leg to replace first.
+
+\newpage
+\section{Results}
+At 64 layers the reported bare and matched microscopic errors are 17.62\% and 13.96\%. Operator and source swaps give excursions of 3718 and 281 in Einstein units. In the separate reflected bare tree the combined error across sixteen balanced polarizations at the second transfer drops from 8.05\% to 2.01\% to 0.503\%. The ratios are near four, consistent with an inverse-square mesh trend.
+
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}\toprule
+Relative mesh density & Combined error & Error reduction\\\midrule
+\(1\) & \(8.05\%\) & ---\\
+\(2\) & \(2.01\%\) & \(4.00\)\\
+\(4\) & \(0.503\%\) & \(4.00\)\\
+\bottomrule\end{tabular}\par\smallskip\emph{Balanced bare four-point tree at the second spatial transfer.}\end{center}
+
+\section{Scope and interpretation}
+The four-point comparison includes contact and all three exchanges. The cutoff exchange and two Ward diagnostics decay over the tested meshes, but a negative-residue partner can still matter at finite spacing. The bare tree sequence cannot be assigned to the microscopic cubic calculation.
+
+\paragraph{Research record.} The \href{https://github.com/JanErikFoss/quantum-gravity/tree/main/papers/cubic-interactions/supplement}{companion materials} include source excerpts and selected Julia calculations. The numerical results are drawn from the archived studies.
+
+\paragraph{Research and authorship.} Jan Erik Sola Foss initiated the project. GPT-6.2 was used through OpenAI Codex for research and code development. This manuscript was drafted with AI assistance from the project records. Independent specialist review is pending.
+
+\renewcommand{\refname}{Related literature}
+\begin{thebibliography}{9}
+\bibitem{ref1} E. Bianchi and Y. Ding, \emph{Lorentzian spinfoam propagator}, \href{https://arxiv.org/abs/1109.6538}{arXiv:1109.6538}.
+\bibitem{ref2} B. Dittrich and A. Kogios, \emph{From spin foams to area metric dynamics to gravitons}, \href{https://arxiv.org/abs/2203.02409}{arXiv:2203.02409}.
+\end{thebibliography}
+\end{document}

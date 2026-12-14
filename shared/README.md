@@ -1,0 +1,34 @@
+# Shared research materials
+
+[Collection](../README.md) · [Notebook inventory](inventory.md)
+
+The collection covers two published preprints and 17 working papers. Each paper links to the calculations behind its results. The numerical comparisons in the supplements use archived outputs. They do not rerun the Julia solvers.
+
+## Julia source layout
+
+[Shared Julia files](julia/) contain calculations used across papers. The [support archive](support.zip) contains the other Julia files referenced by more than one study. Files used by a single study live in that paper’s supplement. The archive format keeps the original source files together without adding hundreds of helper scripts to the reading view.
+
+To inspect a calculation, start with the Julia file named in its supplement. To reconstruct the original include paths, copy the shared Julia files and the paper’s Julia files into the same working directory. Extract the shared archive and any paper-specific support archive directly there. Keep the original filenames. Use that directory as Julia’s working directory. Some files are test drivers or function definitions, and some require command-line arguments.
+
+## Research environment
+
+The original calculations used [Effective-Spinfoam](https://github.com/qudx54632/Effective-Spinfoam/tree/ddfd832b8c2dc22d7a4df79d31a9d13371e0ede3) under `vendor/Effective-Spinfoam`. The local checkout had modifications in the files listed below. The upstream revision alone cannot reproduce that environment exactly.
+
+<details>
+<summary>Modified dependency files</summary>
+
+- packages/LorentzianSimplexSolver/src/pipeline/KappaOrientation.jl
+- packages/LorentzianSimplexSolver/src/workflow/InteractiveWorkflow.jl
+- src/effective_action/ActionDifference.jl
+- src/effective_action/SpinfoamData.jl
+- src/workflow/BoundaryTaylor.jl
+- src/workflow/EffectiveData.jl
+- src/workflow/SolverStage.jl
+
+</details>
+
+This snapshot includes project Julia sources found through explicit file references. It omits the vendor tree, binary solver checkpoints and dynamically supplied fixtures. Commands in source excerpts describe the original workspace. Review their inputs and output paths before running them.
+
+## Evidence
+
+Each working paper’s evidence file preserves the cited passages and SHA-256 fingerprints. The source line numbers describe the research snapshot of 14 December 2026. The [notebook inventory](inventory.md) lists additional records in the larger workspace.

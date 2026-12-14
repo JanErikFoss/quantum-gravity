@@ -1,0 +1,377 @@
+# Original notebook inventory
+
+Entries identify locations in the larger archive, grouped by title and filename. Only the [selected records](../README.md) are included here. Hidden files are omitted.
+
+## Refinement and boundary information · 01, 10, 15, 16
+
+- Quantum gravity research/FLRW_BOUNDARY_SUBDIVISION.md · 44 lines
+- Quantum gravity research/FLRW_OPTICAL_GLUING_PARITY.md · 45 lines
+- Quantum gravity research/FLRW_OPTICAL_SUBDIVISION.md · 53 lines
+- Quantum gravity research/FLRW_PROPER_FIXED_TIME.md · 43 lines
+- Quantum gravity research/FLRW_REGGE_PRINCIPAL_PHASE.md · 45 lines
+- Quantum gravity research/README.md · 27945 lines
+- Quantum gravity research/REGGE_EDGE_DIRICHLET_RESPONSE.md · 68 lines
+- Quantum gravity research/REGGE_ONLINE_CURVATURE_TRANSPORT.md · 28 lines
+- Quantum gravity research/REGGE_STREAMING_CURVATURE_TRANSPORT.md · 35 lines
+- Quantum gravity research/SPINFOAM_AUGMENTED_CARRIER.md · 65 lines
+- Quantum gravity research/SPINFOAM_BIVECTOR_OVERLAP_TUBES.md · 52 lines
+- Quantum gravity research/SPINFOAM_CORNER_FINITE_FLOW_AND_REGGE_SUPPORT.md · 101 lines
+- Quantum gravity research/SPINFOAM_CORNER_ITERATION_JOINT_LIMIT.md · 99 lines
+- Quantum gravity research/SPINFOAM_CORNER_PROPORTIONAL_SHELL_KERNEL.md · 88 lines
+- Quantum gravity research/SPINFOAM_CORNER_QUARTIC_REFINEMENT.md · 94 lines
+- Quantum gravity research/SPINFOAM_DISPLACEMENT_FLOW.md · 55 lines
+- Quantum gravity research/SPINFOAM_DYADIC_GAUGE_QUOTIENT.md · 65 lines
+- Quantum gravity research/SPINFOAM_EDGE_SUBDIVISION_BALANCED_CHAIN.md · 65 lines
+- Quantum gravity research/SPINFOAM_EDGE_SUBDIVISION_CONSECUTIVE_WALLS.md · 58 lines
+- Quantum gravity research/SPINFOAM_EDGE_SUBDIVISION_DENSE_CHAIN.md · 78 lines
+- Quantum gravity research/SPINFOAM_EDGE_SUBDIVISION_DOUBLE_SECTORS.md · 59 lines
+- Quantum gravity research/SPINFOAM_EDGE_SUBDIVISION_FIXED_BOUNDARY.md · 82 lines
+- Quantum gravity research/SPINFOAM_EDGE_SUBDIVISION_OVERLAPPING_WALLS.md · 71 lines
+- Quantum gravity research/SPINFOAM_EDGE_SUBDIVISION_SLICE_WALLS.md · 58 lines
+- Quantum gravity research/SPINFOAM_FIXED_CURVATURE_REFINEMENT.md · 41 lines
+- Quantum gravity research/SPINFOAM_MATCHED_AREA_REFINEMENT.md · 50 lines
+- Quantum gravity research/SPINFOAM_MATCHED_BOUNDARY_REFINEMENT.md · 49 lines
+- Quantum gravity research/SPINFOAM_MIXED_PACHNER_TRANSPORT.md · 33 lines
+- Quantum gravity research/SPINFOAM_REFINED_INTERFACE_DENSE_CORE.md · 65 lines
+- Quantum gravity research/SPINFOAM_REFINED_INTERFACE_DENSE_MIXED.md · 59 lines
+- Quantum gravity research/SPINFOAM_REFINED_INTERFACE_DENSE_STRATA.md · 48 lines
+- Quantum gravity research/SPINFOAM_REFINED_INTERFACE_DENSE_WALL.md · 72 lines
+- Quantum gravity research/SPINFOAM_REFINED_INTERFACE_FAST_COARSE_WALLS.md · 48 lines
+- Quantum gravity research/SPINFOAM_REFINED_INTERFACE_FOUR_SCALE.md · 40 lines
+- Quantum gravity research/SPINFOAM_REFINED_INTERFACE_MANY_SLOW.md · 57 lines
+- Quantum gravity research/SPINFOAM_REFINED_INTERFACE_ONE_SLOW.md · 56 lines
+- Quantum gravity research/SPINFOAM_REFINED_INTERFACE_POLYGON_CLOSURE.md · 48 lines
+- Quantum gravity research/SPINFOAM_REFINED_INTERFACE_RIM_SPARES.md · 56 lines
+- Quantum gravity research/SPINFOAM_REFINED_INTERFACE_SATURATED_TUBES.md · 64 lines
+- Quantum gravity research/SPINFOAM_REFINED_INTERFACE_SLOW_COARSE.md · 65 lines
+- Quantum gravity research/SPINFOAM_REFINED_INTERFACE_SLOW_COARSE_WALLS.md · 65 lines
+- Quantum gravity research/SPINFOAM_REFINED_INTERFACE_TWO_SLOW.md · 60 lines
+- Quantum gravity research/SPINFOAM_REFINED_INTERFACE_WALL_RATES.md · 51 lines
+- Quantum gravity research/SPINFOAM_REFINED_MEASURE_TRANSFER.md · 135 lines
+- Quantum gravity research/SPINFOAM_RETAINED_SOURCE_INFORMATION.md · 36 lines
+- Quantum gravity research/SPINFOAM_STAR_BOUNDARY_CUBE.md · 40 lines
+- Quantum gravity research/SPINFOAM_STAR_CORRELATED_WARD.md · 43 lines
+- Quantum gravity research/SPINFOAM_TRANSVERSE_PACHNER_PROBE.md · 42 lines
+- Quantum gravity research/SPINFOAM_UMBILIC_DISCRETE_SPIN_AUDIT.md · 47 lines
+- output/SPINFOAM_ADAPTIVE_VIRTUAL_REGULATOR.md · 73 lines
+- output/SPINFOAM_ALL_OVERLAP_STATIONARY_SUM.md · 45 lines
+- output/SPINFOAM_ASYMMETRIC_CUT_AND_SHELL_TRANSPORT.md · 81 lines
+- output/SPINFOAM_BICONE_DISCRETE_ADMISSIBILITY.md · 40 lines
+- output/SPINFOAM_BICONE_MICROSCOPIC_WARD.md · 76 lines
+- output/SPINFOAM_BICONE_PROPER_REFINEMENT.md · 46 lines
+- output/SPINFOAM_BICONE_REFINEMENT_CLUSTER.md · 77 lines
+- output/SPINFOAM_DISPLACEMENT_FLOW.md · 55 lines
+- output/SPINFOAM_DRESSED_LOOP_DISCONTINUITY.md · 71 lines
+- output/SPINFOAM_DYADIC_GAUGE_QUOTIENT.md · 65 lines
+- output/SPINFOAM_DYADIC_ON_SHELL_BLOCKING.md · 82 lines
+- output/SPINFOAM_ENDPOINT_PARITY_AND_UNIFORM_AXIS.md · 31 lines
+- output/SPINFOAM_EXACT_SHELL_AND_TWO_TENSOR_CUT.md · 229 lines
+- output/SPINFOAM_MATCHED_AREA_REFINEMENT.md · 50 lines
+- output/SPINFOAM_OPEN_TREE_REFINEMENT_AND_WARD.md · 69 lines
+- output/SPINFOAM_OVERLAP_ADMISSIBLE_BINS.md · 35 lines
+- output/SPINFOAM_OVERLAP_AREA_STATIONARITY.md · 45 lines
+- output/SPINFOAM_OVERLAP_BALANCED_WINDOW_REFINEMENT.md · 37 lines
+- output/SPINFOAM_OVERLAP_BOUNDARY_EMBEDDING.md · 44 lines
+- output/SPINFOAM_OVERLAP_BOUNDARY_SPIN_PACKET.md · 64 lines
+- output/SPINFOAM_OVERLAP_CANCELLATION_AWARE.md · 46 lines
+- output/SPINFOAM_OVERLAP_COARSE_ORIENTATION_CENSUS.md · 63 lines
+- output/SPINFOAM_OVERLAP_COMBINED_PAIR_PACKET.md · 36 lines
+- output/SPINFOAM_OVERLAP_COMMON_SPIN_WINDOW.md · 31 lines
+- output/SPINFOAM_OVERLAP_COMPLEX_BINS.md · 39 lines
+- output/SPINFOAM_OVERLAP_CONTOUR_AND_ORIENTATION.md · 39 lines
+- output/SPINFOAM_OVERLAP_CORRECTED_FOUR_PHASE_BOX.md · 36 lines
+- output/SPINFOAM_OVERLAP_DIRECT_PARITY.md · 38 lines
+- output/SPINFOAM_OVERLAP_DIRECT_VERTEX_PAIR.md · 35 lines
+- output/SPINFOAM_OVERLAP_DISCRETE_CONTRACTION.md · 54 lines
+- output/SPINFOAM_OVERLAP_EXACT_WEIGHTED_SPIN_SUM.md · 36 lines
+- output/SPINFOAM_OVERLAP_FINITE_REAL_GROUP_INTEGRATION.md · 39 lines
+- output/SPINFOAM_OVERLAP_FIXED_AREA_SCALE.md · 22 lines
+- output/SPINFOAM_OVERLAP_FLIP_INTERFACE_SEWING.md · 26 lines
+- output/SPINFOAM_OVERLAP_FLIP_SPIN_INTERFACE.md · 37 lines
+- output/SPINFOAM_OVERLAP_GAUSSIAN_OBSTRUCTION.md · 43 lines
+- output/SPINFOAM_OVERLAP_HELDOUT_SHELL.md · 57 lines
+- output/SPINFOAM_OVERLAP_ISOLATED_FLIP.md · 34 lines
+- output/SPINFOAM_OVERLAP_JOINT_REAL_RESPONSE.md · 81 lines
+- output/SPINFOAM_OVERLAP_LENGTH_APERTURE.md · 43 lines
+- output/SPINFOAM_OVERLAP_MATCHED_BOUNDARY_RESPONSE.md · 39 lines
+- output/SPINFOAM_OVERLAP_MEASURED_PROJECTION.md · 54 lines
+- output/SPINFOAM_OVERLAP_NATIVE_BOUNDARY_SHAPE.md · 53 lines
+- output/SPINFOAM_OVERLAP_NATIVE_MOVING_PACKET.md · 53 lines
+- output/SPINFOAM_OVERLAP_NONLINEAR_APERTURE.md · 45 lines
+- output/SPINFOAM_OVERLAP_NONLINEAR_SADDLE.md · 53 lines
+- output/SPINFOAM_OVERLAP_OCCUPIED_CONTACT.md · 31 lines
+- output/SPINFOAM_OVERLAP_ORIENTATION_SPIN_SUPPORT.md · 38 lines
+- output/SPINFOAM_OVERLAP_ORIENTATION_WIDTH.md · 44 lines
+- output/SPINFOAM_OVERLAP_OUTER_TRANSPORT.md · 36 lines
+- output/SPINFOAM_OVERLAP_PAIR_CONTOUR_TRACKING.md · 33 lines
+- output/SPINFOAM_OVERLAP_PHASE_COORDINATE.md · 31 lines
+- output/SPINFOAM_OVERLAP_PHASE_REPLAY_AND_VERTEX.md · 55 lines
+- output/SPINFOAM_OVERLAP_PHYSICAL_WINDOW.md · 50 lines
+- output/SPINFOAM_OVERLAP_PROJECTIVE_DENSITY.md · 38 lines
+- output/SPINFOAM_OVERLAP_PROJECTIVE_SEAM.md · 32 lines
+- output/SPINFOAM_OVERLAP_REAL_BOOST_INTEGRATION.md · 35 lines
+- output/SPINFOAM_OVERLAP_REAL_FOURIER_WINDOW.md · 36 lines
+- output/SPINFOAM_OVERLAP_REAL_MATCHED_BOUNDARY.md · 75 lines
+- output/SPINFOAM_OVERLAP_REFINEMENT_ATTRIBUTION.md · 40 lines
+- output/SPINFOAM_OVERLAP_ROOT_AND_GEOMETRIC_PACKET.md · 42 lines
+- output/SPINFOAM_OVERLAP_SEVEN_ABEL_TAIL.md · 43 lines
+- output/SPINFOAM_OVERLAP_SEVEN_MAGNETIC.md · 53 lines
+- output/SPINFOAM_OVERLAP_SEVEN_PROJECTIVE_BOUND.md · 23 lines
+- output/SPINFOAM_OVERLAP_SEVEN_SPECTATOR_SUPPORT.md · 59 lines
+- output/SPINFOAM_OVERLAP_SHARED_SPIN_PROJECTORS.md · 30 lines
+- output/SPINFOAM_OVERLAP_SPECTRAL_MATCHED.md · 32 lines
+- output/SPINFOAM_OVERLAP_STRATIFIED_HISTORY_CONTROL.md · 37 lines
+- output/SPINFOAM_OVERLAP_TRANSVERSE_CONTINUATION.md · 38 lines
+- output/SPINFOAM_OVERLAP_TRANSVERSE_EDGE_CONTOUR.md · 35 lines
+- output/SPINFOAM_OVERLAP_TRANSVERSE_FINITE_LABELS.md · 27 lines
+- output/SPINFOAM_OVERLAP_WEIGHTED_ORIENTATION_PACKET.md · 38 lines
+- output/SPINFOAM_OVERLAP_WHOLE_VERTEX_PAIR.md · 36 lines
+- output/SPINFOAM_REFINEMENT_DIAMOND_SOURCES.md · 45 lines
+- output/SPINFOAM_SLAB_OVERLAPPING_REFINEMENT.md · 3138 lines
+- output/SPINFOAM_SLAB_PACHNER24.md · 71 lines
+- output/SPINFOAM_SLAB_RUNNING_INTERFACE.md · 55 lines
+- output/SPINFOAM_TRIANGLE_GLUING_COMPOSITION.md · 63 lines
+- output/SPINFOAM_TRIANGLE_MATCH_AND_PARITY.md · 76 lines
+- output/SPINFOAM_UNIFORM_VIRTUAL_CUTOFF.md · 93 lines
+- output/SPINFOAM_VIRTUAL_SHELL_MOMENT_AND_ESCAPE_BOUNDS.md · 80 lines
+
+## Geometry and response · 02, 04, 05
+
+- Quantum gravity research/FLRW_CARRIER_MEMORY_CHANNEL.md · 159 lines
+- Quantum gravity research/FLRW_COMPLEX_AREA_SADDLE.md · 42 lines
+- Quantum gravity research/FLRW_REFLECTED_COMPLEX_KERNEL.md · 43 lines
+- Quantum gravity research/FLRW_REGGE_CARRIER_CONSTRAINTS.md · 139 lines
+- Quantum gravity research/REGGE_DIRECTIONAL_PORT_CERTIFICATE.md · 41 lines
+- Quantum gravity research/REGGE_EDIT_PORT_ARCHIVE.md · 35 lines
+- Quantum gravity research/SPINFOAM_AUGMENTED_DURATION.md · 62 lines
+- Quantum gravity research/SPINFOAM_BOUNDARY_CURVATURE_TAYLOR.md · 41 lines
+- Quantum gravity research/SPINFOAM_CORNER_REGGE_CENTERED_INTEGRAL.md · 74 lines
+- Quantum gravity research/SPINFOAM_CORNER_REGGE_DELTA3_SUM.md · 34 lines
+- Quantum gravity research/SPINFOAM_CORNER_REGGE_TWO_CELL.md · 32 lines
+- Quantum gravity research/SPINFOAM_DELTA3_TRANSVERSE_GEOMETRY_CONTROL.md · 68 lines
+- Quantum gravity research/SPINFOAM_EDGE_DIRICHLET_RESPONSE.md · 31 lines
+- Quantum gravity research/SPINFOAM_FINITE_CUT_REGGE.md · 45 lines
+- Quantum gravity research/SPINFOAM_FINITE_MEASUREMENT_FLOW.md · 81 lines
+- Quantum gravity research/SPINFOAM_FINITE_SPIN_GEOMETRIC_EFFECT.md · 49 lines
+- Quantum gravity research/SPINFOAM_GEOMETRIC_BICONE_VOLUME.md · 96 lines
+- Quantum gravity research/SPINFOAM_INDEPENDENT_SPIN_GLUE.md · 32 lines
+- Quantum gravity research/SPINFOAM_METRIC_CONE_LOCAL_TAIL.md · 61 lines
+- Quantum gravity research/SPINFOAM_OCT_REFLECTED_SECTORS.md · 42 lines
+- Quantum gravity research/SPINFOAM_OCT_TWO_FACE_UNIFORM_SUM.md · 24 lines
+- Quantum gravity research/SPINFOAM_OCT_UNIFORM_SPIN_PATCH.md · 28 lines
+- Quantum gravity research/SPINFOAM_PHYSICAL_WICK.md · 41 lines
+- Quantum gravity research/SPINFOAM_STAR_GEOMETRIC_SHAPE.md · 42 lines
+- Quantum gravity research/SPINFOAM_STAR_ORBIT_COAREA.md · 26 lines
+- Quantum gravity research/SPINFOAM_TWO_SOFT_VOLUME_CAUSTIC.md · 56 lines
+- Quantum gravity research/stationary_curvature_spectral_notes.md · 16 lines
+- output/SPINFOAM_COMPACT_BOUNDARY_COVARIANCE.md · 164 lines
+- output/SPINFOAM_CONDITIONAL_NONLINEAR_LENGTH.md · 36 lines
+- output/SPINFOAM_COUPLED_FACE_SOURCES.md · 66 lines
+- output/SPINFOAM_FINITE_CUT_REGGE.md · 45 lines
+- output/SPINFOAM_FINITE_MEASUREMENT_FLOW.md · 81 lines
+- output/SPINFOAM_FINITE_SPIN_GEOMETRIC_EFFECT.md · 49 lines
+- output/SPINFOAM_GEOMETRIC_BICONE_VOLUME.md · 96 lines
+- output/SPINFOAM_MATCHED_GEOMETRY_INCLUSIVE_CUT.md · 78 lines
+- output/SPINFOAM_METRIC_PACKET_BOUNDARY_PHASE.md · 90 lines
+- output/SPINFOAM_NONLINEAR_BOUNDARY_MOMENTUM.md · 54 lines
+- output/SPINFOAM_ORIENTATION_PAIR_CURVATURE.md · 47 lines
+- output/SPINFOAM_PREPARED_SHAPE_TRACE.md · 31 lines
+- output/SPINFOAM_PREPARED_TWO_BOUNDARY.md · 61 lines
+- output/SPINFOAM_REFERENCE_CONTROLLED_DISCRETE.md · 32 lines
+- output/SPINFOAM_REGGE_CAP_EMBEDDING.md · 38 lines
+- output/SPINFOAM_SOURCED_ENDPOINT_MATCHING.md · 67 lines
+- manuscript/finite_spinfoam_area_response.tex · 115 lines
+
+## Contours and stationary points · 03, 11, 12
+
+- Quantum gravity research/FLRW_PROPER_BRANCH_PHASE.md · 43 lines
+- Quantum gravity research/SPINFOAM_CORNER_DELTA3_CONTOUR_AND_FULL_SUM.md · 50 lines
+- Quantum gravity research/SPINFOAM_HARD_FIBER_AIRY.md · 41 lines
+- Quantum gravity research/SPINFOAM_OCT_CONTOUR_TAIL_TESTS.md · 20 lines
+- Quantum gravity research/SPINFOAM_OCT_SIGNED_INTERSECTION.md · 32 lines
+- Quantum gravity research/SPINFOAM_OCT_THIRD_SADDLE.md · 190 lines
+- Quantum gravity research/SPINFOAM_OCT_TWO_LABEL_STOKES.md · 24 lines
+- Quantum gravity research/SPINFOAM_OCT_UNIFORM_CONTOUR.md · 39 lines
+- Quantum gravity research/SPINFOAM_OCT_WIDENED_WINDOWS.md · 48 lines
+- Quantum gravity research/SPINFOAM_SATURATED_QUOTIENT_ENDPOINT.md · 49 lines
+- Quantum gravity research/SPINFOAM_STAR_PURE_SADDLE_PHASE.md · 40 lines
+- Quantum gravity research/SPINFOAM_UMBILIC_CONTOUR_SPIN_BENCHMARK.md · 62 lines
+- output/SPINFOAM_BICONE_ORIENTATION_AUDIT.md · 44 lines
+- output/SPINFOAM_COUPLED_ENDPOINT_CUBIC.md · 39 lines
+- output/SPINFOAM_ENDPOINT_ELLIPTIC_UMBILIC.md · 30 lines
+- output/SPINFOAM_ENDPOINT_HARD_MODE_RELAXATION.md · 53 lines
+- output/SPINFOAM_ENDPOINT_HOLOMORPHIC_CONTINUATION.md · 2680 lines
+- output/SPINFOAM_FIXED_BOUNDARY_CONTOUR_METHODS_DRAFT.md · 49 lines
+- output/SPINFOAM_FIXED_PIVOT_LATTICE_AND_ENDPOINTS.md · 51 lines
+- output/SPINFOAM_LOCAL_TENSOR_POLE_COMPLETENESS.md · 92 lines
+
+## Propagation and gluing · 06–09, 17
+
+- Quantum gravity research/FLRW_CLOSED_RAY_CHAIN.md · 108 lines
+- Quantum gravity research/FLRW_INTRINSIC_SHAPE_PHASE.md · 49 lines
+- Quantum gravity research/FLRW_TENSOR_DISPERSION_WARD.md · 141 lines
+- Quantum gravity research/SPINFOAM_ANGULAR_NOISE_AND_SCALE.md · 83 lines
+- Quantum gravity research/SPINFOAM_CALIBRATED_EPRL_BICONE.md · 66 lines
+- Quantum gravity research/SPINFOAM_CORNER_COMMON_GLUE.md · 65 lines
+- Quantum gravity research/SPINFOAM_FINITE_MICRO_CUBIC.md · 51 lines
+- Quantum gravity research/SPINFOAM_HOLONOMY_INTERFACE_GLUING.md · 22 lines
+- Quantum gravity research/SPINFOAM_INDEPENDENT_CHAIN.md · 36 lines
+- Quantum gravity research/SPINFOAM_OCT_SOURCE_SEWING.md · 42 lines
+- Quantum gravity research/SPINFOAM_RETAINED_PHASE_TRANSPORT.md · 39 lines
+- Quantum gravity research/SPINFOAM_SATURATED_QUOTIENT_INTEGRATED_SPECTATOR.md · 42 lines
+- Quantum gravity research/SPINFOAM_STAR_BOUNDARY_WARD.md · 36 lines
+- output/SPINFOAM_ANGULAR_NOISE_AND_SCALE.md · 83 lines
+- output/SPINFOAM_CALIBRATED_EPRL_BICONE.md · 66 lines
+- output/SPINFOAM_COMPACT_SLAB_SEWING.md · 67 lines
+- output/SPINFOAM_COMPACT_TENSOR_PREPARATION.md · 54 lines
+- output/SPINFOAM_CUT_PRECISION_AND_NATIVE_LOOP_ENERGY.md · 67 lines
+- output/SPINFOAM_FINITE_MICRO_CUBIC.md · 51 lines
+- output/SPINFOAM_NATIVE_DISCRETE_TENSOR_CURRENT.md · 56 lines
+- output/SPINFOAM_NATIVE_INTEGER_CARRIER_SEAM.md · 43 lines
+- output/SPINFOAM_NATIVE_MICROSCOPIC_FLUX.md · 55 lines
+- output/SPINFOAM_NATIVE_ONE_SIDED_TENSOR.md · 56 lines
+- output/SPINFOAM_NATIVE_OPTICAL_PORT_NORMALIZATION.md · 47 lines
+- output/SPINFOAM_NATIVE_RESIDUE_CAP.md · 48 lines
+- output/SPINFOAM_NATIVE_TERMINAL_FLUX.md · 30 lines
+- output/SPINFOAM_NATIVE_THREE_CUT_SEWING.md · 75 lines
+- output/SPINFOAM_OPEN_CARRIER_OPTICAL_WORK.md · 41 lines
+- output/SPINFOAM_OPEN_DESCRIPTOR_SEWING.md · 137 lines
+- output/SPINFOAM_SPECTRAL_FOURTH_WARD_AND_EINSTEIN.md · 70 lines
+- output/SPINFOAM_SPIN_FIBRE_AND_SPECTATOR_NORM.md · 63 lines
+- manuscript/source_resolved_spinfoam_cubics.tex · 133 lines
+- output/quantum-gravity-public/README.md · 25 lines
+
+## Measurement and carriers · 13, 14
+
+- Quantum gravity research/SPINFOAM_ANISOTROPIC_SLACK_CORRIDORS.md · 73 lines
+- Quantum gravity research/SPINFOAM_BOOST_ANGLE_MULTI_RAY.md · 78 lines
+- Quantum gravity research/SPINFOAM_CORRUGATED_MEASUREMENT.md · 49 lines
+- Quantum gravity research/SPINFOAM_CUT_32_ANNULI_AND_SPARES.md · 37 lines
+- Quantum gravity research/SPINFOAM_CUT_DIAMOND_TRIANGLE_SPARES.md · 30 lines
+- Quantum gravity research/SPINFOAM_HYPERBOLIC_ANGLE_SPLIT.md · 39 lines
+- Quantum gravity research/SPINFOAM_SINGLE_TRIANGLE_WALL.md · 38 lines
+- Quantum gravity research/SPINFOAM_SINGLE_WALL_STAR.md · 43 lines
+- Quantum gravity research/SPINFOAM_TWO_SLOW_SQUARE_SECTOR.md · 49 lines
+- Quantum gravity research/SPINFOAM_TWO_TRIANGLE_WALLS.md · 43 lines
+- output/SPINFOAM_ANGULAR_RADIAL_TAIL.md · 48 lines
+- output/SPINFOAM_CORRUGATED_MEASUREMENT.md · 49 lines
+- output/SPINFOAM_INTRINSIC_BOUNDARY_PREPARATION.md · 28 lines
+- output/SPINFOAM_OPEN_CARRIER_DIAGONAL_TRACE.md · 45 lines
+- output/SPINFOAM_TRANSLATION_CLOSED_CARRIER.md · 36 lines
+- output/SPINFOAM_TWO_BOUNDARY_SPIN_CARRIER.md · 37 lines
+
+## Summability and asymptotic estimates
+
+- Quantum gravity research/SPINFOAM_COMPARABLE_SPIN_SUMMABILITY.md · 43 lines
+- Quantum gravity research/SPINFOAM_CORNER_MIXED_AMPLITUDE.md · 63 lines
+- Quantum gravity research/SPINFOAM_CUT_ANISOTROPIC_32_WIDTH.md · 38 lines
+- Quantum gravity research/SPINFOAM_CUT_BALANCED_DIAMOND_WIDTH.md · 34 lines
+- Quantum gravity research/SPINFOAM_CUT_FAST_CYCLE_BOOSTS.md · 28 lines
+- Quantum gravity research/SPINFOAM_CUT_FULL_WIDTH_32.md · 43 lines
+- Quantum gravity research/SPINFOAM_CUT_FULL_WIDTH_41.md · 64 lines
+- Quantum gravity research/SPINFOAM_CUT_NESTED_QUOTIENT_COUNTS.md · 37 lines
+- Quantum gravity research/SPINFOAM_CUT_POLAR_SLACK_TUBES.md · 47 lines
+- Quantum gravity research/SPINFOAM_CUT_TUBE_VECTOR_CLOSURE.md · 34 lines
+- Quantum gravity research/SPINFOAM_CUT_WEIGHTED_DIAMOND_WIDTH.md · 36 lines
+- Quantum gravity research/SPINFOAM_EDGE_STAR_UNIFORM_TAIL.md · 69 lines
+- Quantum gravity research/SPINFOAM_FIXED_PATCH_SUMMABILITY.md · 23 lines
+- Quantum gravity research/SPINFOAM_FIXED_WIDTH_LINE_LAYER.md · 33 lines
+- Quantum gravity research/SPINFOAM_HOROSPHERICAL_WALL_CLUSTERS.md · 44 lines
+- Quantum gravity research/SPINFOAM_INTERFACE_EQUAL_WIDTH.md · 72 lines
+- Quantum gravity research/SPINFOAM_NORMALIZED_CUT_RAY_SUMMABILITY.md · 88 lines
+- Quantum gravity research/SPINFOAM_NULL_BRIDGE_TWO_WALLS.md · 41 lines
+- Quantum gravity research/SPINFOAM_POSITIVE_WALL_CATALOG.md · 61 lines
+- Quantum gravity research/SPINFOAM_SATURATED_QUOTIENT_FIXED_WALLS.md · 36 lines
+- Quantum gravity research/SPINFOAM_SATURATED_QUOTIENT_SCALES.md · 41 lines
+- Quantum gravity research/SPINFOAM_SATURATED_QUOTIENT_SHORT_GAIN.md · 33 lines
+- Quantum gravity research/SPINFOAM_SATURATED_QUOTIENT_SQUARE_ROOT.md · 52 lines
+- Quantum gravity research/SPINFOAM_SATURATED_QUOTIENT_STAR_GAIN.md · 41 lines
+- Quantum gravity research/SPINFOAM_SATURATED_THREE_POINT_FULL_WIDTH.md · 26 lines
+- Quantum gravity research/SPINFOAM_SATURATED_THREE_POINT_GRIDS.md · 68 lines
+- Quantum gravity research/SPINFOAM_STAR_CLEAN_INTEGRAL.md · 56 lines
+- Quantum gravity research/SPINFOAM_STAR_EXTERIOR_MEASURE.md · 47 lines
+- Quantum gravity research/SPINFOAM_STAR_ORBIT_POLYTOPE.md · 61 lines
+- Quantum gravity research/SPINFOAM_STRICT_COLLAPSED_QUOTIENTS.md · 54 lines
+- Quantum gravity research/SPINFOAM_STRICT_GRAM_RANK.md · 40 lines
+- Quantum gravity research/SPINFOAM_STRICT_INTERIOR_CONFINEMENT.md · 31 lines
+- Quantum gravity research/SPINFOAM_STRICT_QUOTIENT_FIXED_WIDTH.md · 32 lines
+- Quantum gravity research/SPINFOAM_STRICT_TRIPLE_FULL_WIDTH.md · 55 lines
+- Quantum gravity research/SPINFOAM_THREE_CLUSTER_SCALES.md · 53 lines
+- Quantum gravity research/SPINFOAM_UNBOUNDED_EDGE_STAR_GLUE.md · 41 lines
+- Quantum gravity research/SPINFOAM_UNIFORM_BOOST_AND_CUT_SECTORS.md · 80 lines
+- output/SPINFOAM_INTERFACE_EQUAL_WIDTH.md · 72 lines
+- output/SPINFOAM_PAIRED_FACE_SOURCES.md · 47 lines
+
+## Cosmology and clocks
+
+- Quantum gravity research/FLRW_HALL_RAY_CHART.md · 139 lines
+- Quantum gravity research/FLRW_JOINT_HALL_INSTRUMENT.md · 136 lines
+- Quantum gravity research/FLRW_NATIVE_EFFECT.md · 171 lines
+- Quantum gravity research/FLRW_SOFT_BOUNDARY_MEASURE.md · 46 lines
+- Quantum gravity research/FLRW_STATIONARY_BACKGROUND.md · 33 lines
+
+## Other research and general notes
+
+- Quantum gravity research/SPINFOAM_CHAIN_PORT_CERTIFICATE.md · 43 lines
+- Quantum gravity research/SPINFOAM_COMPACT_BACKGROUND_RESPONSE.md · 57 lines
+- Quantum gravity research/SPINFOAM_COMPACT_INTERFACE_CHANNELS.md · 71 lines
+- Quantum gravity research/SPINFOAM_COMPLEX_PORT_CERTIFICATE.md · 38 lines
+- Quantum gravity research/SPINFOAM_CONNECTED_GAIN_BLIND_PORTS.md · 35 lines
+- Quantum gravity research/SPINFOAM_CORNER_AUXILIARY_TRANSPORT.md · 60 lines
+- Quantum gravity research/SPINFOAM_CORNER_NONZERO_SHORT.md · 69 lines
+- Quantum gravity research/SPINFOAM_CUT_ALL_SLOW_DAUGHTER.md · 28 lines
+- Quantum gravity research/SPINFOAM_CUT_RAY_STATIONARY.md · 52 lines
+- Quantum gravity research/SPINFOAM_CUT_SPIN_PORTS.md · 46 lines
+- Quantum gravity research/SPINFOAM_DELTA3_CONDITIONAL_SOURCE.md · 45 lines
+- Quantum gravity research/SPINFOAM_DELTA3_PROTECTED_PINNED_SPIN_SUM.md · 44 lines
+- Quantum gravity research/SPINFOAM_DUAL_TREE_GAUGE.md · 43 lines
+- Quantum gravity research/SPINFOAM_EXACT_SPIN_MEASURE.md · 50 lines
+- Quantum gravity research/SPINFOAM_FINITE_CUT_FIBRES.md · 43 lines
+- Quantum gravity research/SPINFOAM_FINITE_CUT_WICK.md · 22 lines
+- Quantum gravity research/SPINFOAM_HARD_FIBER_CAUSTIC.md · 54 lines
+- Quantum gravity research/SPINFOAM_HINGE_DEFICIT_PREDICTION.md · 35 lines
+- Quantum gravity research/SPINFOAM_HOLONOMY_SPIN_IMAGES.md · 28 lines
+- Quantum gravity research/SPINFOAM_INDEPENDENT_LINE_RATES.md · 73 lines
+- Quantum gravity research/SPINFOAM_INTERFACE_RESPONSE_COMPRESSION.md · 37 lines
+- Quantum gravity research/SPINFOAM_INVERSE_BARGMANN_SEAM.md · 50 lines
+- Quantum gravity research/SPINFOAM_LOCAL_CHAIN_FRAMES.md · 30 lines
+- Quantum gravity research/SPINFOAM_LONGITUDINAL_CLOSURE_SLABS.md · 59 lines
+- Quantum gravity research/SPINFOAM_MIXED_NORMALIZED_TAIL.md · 64 lines
+- Quantum gravity research/SPINFOAM_OCT_HARD_PROJECTION_CAUSTIC.md · 32 lines
+- Quantum gravity research/SPINFOAM_OCT_PRIMARY_SOFT_DISK.md · 64 lines
+- Quantum gravity research/SPINFOAM_OCT_SPIN_CONTINUATION.md · 53 lines
+- Quantum gravity research/SPINFOAM_OCT_TRANSVERSE_PROFILE.md · 30 lines
+- Quantum gravity research/SPINFOAM_OCT_TWO_SOFT_FIBRES.md · 61 lines
+- Quantum gravity research/SPINFOAM_ONE_SLOW_APEX_FACE.md · 51 lines
+- Quantum gravity research/SPINFOAM_PHASE_SCALE_BRIDGE.md · 59 lines
+- Quantum gravity research/SPINFOAM_REGIONAL_MIXED_RESPONSE.md · 79 lines
+- Quantum gravity research/SPINFOAM_SUBLINEAR_LINE_LAYER.md · 39 lines
+- Quantum gravity research/SPINFOAM_WICK_WEAK_MODES.md · 41 lines
+- output/NULL_CONE_V4_CRITICISM.md · 13 lines
+- output/SPINFOAM_ASYMMETRIC_SLAB_PHYSICAL_SUM.md · 82 lines
+- output/SPINFOAM_BICONE_COHERENT_BOUNDARY.md · 70 lines
+- output/SPINFOAM_BICONE_COLLECTIVE_ORBIT.md · 42 lines
+- output/SPINFOAM_BICONE_FULL_COLLECTIVE_ORBIT.md · 51 lines
+- output/SPINFOAM_BICONE_INTERFACE_PORT.md · 51 lines
+- output/SPINFOAM_BICONE_MODE_EXCHANGE.md · 42 lines
+- output/SPINFOAM_BICONE_NATIVE_NONLINEAR.md · 62 lines
+- output/SPINFOAM_COHERENT_ROUNDED_BOUNDARY.md · 43 lines
+- output/SPINFOAM_COMPACT_BACKGROUND_RESPONSE.md · 57 lines
+- output/SPINFOAM_COMPACT_CORRELATED_BOUNDARY.md · 91 lines
+- output/SPINFOAM_COMPACT_INTERFACE_CHANNELS.md · 71 lines
+- output/SPINFOAM_COMPLETE_BOUNDARY_LATTICE.md · 71 lines
+- output/SPINFOAM_CUT_SPIN_PORTS.md · 46 lines
+- output/SPINFOAM_DOUBLED_INTEGER_SPIN_CONSTRAINT.md · 39 lines
+- output/SPINFOAM_FINITE_CUT_FIBRES.md · 43 lines
+- output/SPINFOAM_FINITE_CUT_WICK.md · 22 lines
+- output/SPINFOAM_MICROSCOPIC_EXTERIOR_STATES.md · 75 lines
+- output/SPINFOAM_NATIVE_OPEN_TREE_VERTEX.md · 55 lines
+- output/SPINFOAM_REFLECTED_MOVED_CUT_AND_REGULATORS.md · 84 lines
+- output/SPINFOAM_REGIONAL_MIXED_RESPONSE.md · 79 lines
+- manuscript/fixed_patch.tex · 263 lines
+- manuscript/fixed_patch_audit.tex · 316 lines
+- manuscript/fixed_patch_rays.tex · 223 lines
+- manuscript/fixed_patch_review.tex · 100 lines
+- manuscript/fixed_patch_sectors.tex · 170 lines
+- manuscript/what_four_tetrahedra_cannot_see.tex · 286 lines
+- what-four-tetrahedra-cannot-see/README.md · 25 lines

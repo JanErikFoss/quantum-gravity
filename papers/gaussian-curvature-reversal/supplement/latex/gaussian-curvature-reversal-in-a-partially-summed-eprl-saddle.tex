@@ -1,0 +1,53 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\hypersetup{pdftitle={Gaussian curvature reversal in a partially summed EPRL saddle},pdfauthor={Jan Erik Sola Foss},pdfsubject={Working paper on Lorentzian spin foams}}
+\title{Gaussian curvature reversal\\in a partially summed EPRL saddle}
+\author{Jan Erik Sola Foss}
+\date{14 December 2026\\[3pt]\small\textit{Working paper}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Adding the Gaussian density term to one stationary coefficient changes the sign of a common real source curvature on two geometries. The observable is a derivative of the log magnitude of a local contribution.
+\end{abstract}
+
+\section{Setting}
+A real probability measure would impose convexity on its log moment generator. A complex saddle coefficient carries no corresponding positivity guarantee. We therefore compare the same source direction before and after including fluctuations.
+
+\section{Stationary and Gaussian terms}
+Fix face 28 and sum the admissible doubled spins on faces \(13,29,19,25\) with source \(\exp[t^{\mathsf T}(n-n_0)/L]\), where \(L=524288/\gamma\) and \(\gamma=2\times10^{-7}\). Let \(x_*(t)\) solve the microscopic stationary equations and set \(H=S_{xx}(x_*(t),t)\). Differentiation along the branch gives
+\begin{align}
+ C&=S_{tt}-S_{tx}H^{-1}S_{xt},\\
+ M&=C+\frac{d^2}{dt^2}\left[
+      \log\mu(x_*(t))-\tfrac12\log\det H(t)\right]_{t=0}.
+\end{align}
+The density must transform together with the Hessian. A real unit direction \(u\) probes the curvature \(u^{\mathsf T}\operatorname{Re}(M)u\) of the log magnitude of the local coefficient.
+
+\newpage
+\section{Results}
+At \(v=0.002\) and 0.005 the same test direction gives leading curvatures \(1.13787\times10^{-13}\) and \(1.01344\times10^{-13}\). The corrected values are \(-8.22414\times10^{-11}\) and \(-3.25495\times10^{-11}\). On the first geometry twelve paired directions overdetermine ten independent entries. On the second, ten directions give a design condition number of 3.99.
+
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}\toprule
+Geometry \(v\)& Stationary action & Including the Gaussian term\\\midrule
+0.002 & \(1.13787\times10^{-13}\) & \(-8.22414\times10^{-11}\)\\
+0.005 & \(1.01344\times10^{-13}\) & \(-3.25495\times10^{-11}\)\\
+\bottomrule\end{tabular}\par\smallskip\emph{Real curvatures along the same source direction.}\end{center}
+
+\section{Scope and interpretation}
+A nonlinear coordinate change shifts the two component curvatures by about +314.967 and \(-314.967\) while their complex sum changes by \(6.40\times10^{-27}\). This checks the density convention. The large correction relative to the leading curvature also makes the next fluctuation order consequential. Cycle weights and other saddles remain unknown.
+
+\paragraph{Research record.} The \href{https://github.com/JanErikFoss/quantum-gravity/tree/main/papers/gaussian-curvature-reversal/supplement}{companion materials} include source excerpts and selected Julia calculations. The numerical results are drawn from the archived studies.
+
+\paragraph{Research and authorship.} Jan Erik Sola Foss initiated the project. GPT-6.2 was used through OpenAI Codex for research and code development. This manuscript was drafted with AI assistance from the project records. Independent specialist review is pending.
+
+\renewcommand{\refname}{Related literature}
+\begin{thebibliography}{9}
+\bibitem{ref1} M. Han, Z. Huang, H. Liu and D. Qu, \emph{Complex critical points and curved geometries in four-dimensional Lorentzian spinfoam quantum gravity}, \href{https://arxiv.org/abs/2110.10670}{arXiv:2110.10670}.
+\bibitem{ref2} M. Han, Z. Huang, H. Liu, D. Qu and Y. Wan, \emph{Spinfoam on Lefschetz Thimble: Markov Chain Monte-Carlo Computation of Lorentzian Spinfoam Propagator}, \href{https://arxiv.org/abs/2012.11515}{arXiv:2012.11515}.
+\end{thebibliography}
+\end{document}

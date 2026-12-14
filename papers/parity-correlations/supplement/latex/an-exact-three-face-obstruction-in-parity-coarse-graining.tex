@@ -1,0 +1,162 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={An exact three-face obstruction in parity coarse graining},pdfauthor={Jan Erik Sola Foss}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\E}{\mathbb E}
+\newcommand{\given}{\,\middle|\,}
+\setlength{\emergencystretch}{1.5em}
+\title{An exact three-face obstruction\\in parity coarse graining}
+\author{Jan Erik Sola Foss}
+\date{14 December 2026\\[3pt]\small\textit{Working paper}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We compute the boundary interaction produced by a \(2\)-to-\(4\) move followed by an overlapping \(3\)-to-\(3\) move in a binary face model. Each internal triangle of odd doubled spin contributes a positive weight \(z\). The logarithm of the final-to-initial partition ratio has a three-face Walsh coefficient exactly equal to \(\tfrac12\log z\). The coefficient persists for arbitrary positive reweightings depending only on the final internal parities. For equal fugacities we determine all sixteen nonconstant coefficients, their minimal boundary support, and the optimal mean-square error of a pair-factor approximation. An independent finite enumeration checks two labelled realizations. This calculation isolates the center constraint of the intertwiner problem. It omits the spin magnitudes and the complex vertex amplitudes of the EPRL model.
+\end{abstract}
+
+\section{Question and conventions}
+The central element of \(\mathrm{SU}(2)\) acts on the spin-\(j\) representation as \((-1)^{2j}\). Its action on an invariant tetrahedral tensor must be trivial. Thus the binary labels \(b_f=2j_f\bmod 2\) on the four faces of any tetrahedron obey
+\begin{equation}\label{eq:cocycle}
+ \sum_{f\subset t} b_f=0\quad\text{in }\F .
+\end{equation}
+We retain precisely this constraint. We count each internal assignment once, with weight \(z^k\) if \(k\) of its labels are odd. In particular we do not count the magnetic states or the intertwiner multiplicities. Any identical exterior factors cancel in the ratio.
+
+Eliminating local variables can induce interactions of higher order. General star transformations describe such expansions for Ising systems~\cite{strecka}, and coarse graining of spin nets and spin foams has been studied in particular in Refs.~\cite{spin,decorated}. Our question concerns the \emph{minimum number of exterior triangle labels} required to express a term on the constrained boundary. A product that looks nonlocal in one set of free binary coordinates could coincide with a single face sign. We therefore determine the character identities on the admissible space before interpreting the coefficients.
+
+\section{The two fillings}
+Let \(T=\{1,2,3\}\) in abstract labels. Introduce distinct vertices \(a,b,p,q\) outside \(T\). Juxtaposition denotes union. The four original 4-simplices are
+\[
+ Tap,\quad Taq,\quad Tbp,\quad Tbq .
+\]
+First replace the pair meeting at \(Ta\) by the four cells obtained by adjoining \(pq\) to its four triangular facets. The three cells containing \(T\) now meet along that triangle. Exchanging \(T\) for \(bpq\) gives the final six cells
+\begin{equation}
+ eapq,\quad ebpq,\qquad e\subset T,\quad |e|=2 .
+\end{equation}
+Both fillings have the same exterior. Write \(V=T\cup\{a,b\}\), and let \(G\) be the complete graph on \(V\) with edge \(ab\) removed. Its nine edges form the one-skeleton of the triangulated two-sphere with triangles \(ea,eb\) for the three edges of \(T\). The boundary consists of cones from \(p\) and \(q\) over that sphere. It has twelve tetrahedra and 24 triangles.
+
+\subsection{A parametrization without redundant constraints}
+Write \(u_{ij}\) and \(v_{ij}\) for the labels of \(pij\) and \(qij\) on edges \(ij\in G\). For each of the six base triangles \(f\), Eq.~\eqref{eq:cocycle} fixes the label
+\[
+ y_f=\sum_{e\subset f}u_e=\sum_{e\subset f}v_e.
+\]
+Consequently \(d=u+v\) has zero sum around every base triangle. The six triangle cycles span the cycle space of \(G\). Indeed, the cycle rank is \(9-5+1=5\), and any relation among the six cycles has equal coefficients across every shared edge, hence is constant by connectedness. Thus \(d_{ij}=r_i+r_j\) for some \(r\in\F^5\), unique up to a common flip. Equivalently one can integrate \(d\) along paths from a fixed root. We have obtained independent coordinates
+\begin{equation}\label{eq:coords}
+ (u,[r])\in\F^9\times(\F^5/\langle\mathbf1\rangle),\qquad
+ v_{ij}=u_{ij}+r_i+r_j .
+\end{equation}
+There are \(2^{13}=8192\) boundary configurations. All Fourier averages below use the uniform distribution on this space, independently of \(z\).
+
+\subsection{Internal extensions}
+In the coarse filling the sole internal triangle is \(T\). Its unique label is
+\begin{equation}
+ x=\sum_{e\subset T}u_e=\sum_{e\subset T}v_e
+   =\sum_{e\subset T}y_{eb}.
+\end{equation}
+The last identity follows because edges incident on \(b\) occur twice. The analogous identity holds for \(a\). These four expressions check the constraints at \(Tp,Tq,Tb,Ta\).
+
+In the fine filling, internal triangles are \(ipq\), one for each \(i\in V\). The internal tetrahedra \(ijpq\) impose \(r_i+r_j=d_{ij}\). The tetrahedra without the full edge \(pq\) add only the already satisfied cone equations. The two extensions are therefore \(r\) and \(r+\mathbf1\). If \(k=|r|\) is the number of ones in a representative, the fine-to-coarse ratio is
+\begin{equation}\label{eq:ratio}
+ R(u,[r])=\frac{z^k+z^{5-k}}{z^x}.
+\end{equation}
+The numerator is invariant under replacement of the representative. At unit fugacity \(R=2\).
+
+\section{A coefficient robust to changing the fine weights}
+For each exterior triangle \(f\) let \(\chi_f=(-1)^{b_f}\), and write \(\chi=(-1)^x\). The Walsh coefficient of a function \(h\) at character \(\psi\) is \(\widehat h(\psi)=\E[\psi h]\). The support order of a character is the least number of exterior face signs whose product equals it on the admissible space.
+
+\begin{theorem}\label{thm:robust}
+Let \(z>0\). Replace the fine numerator in Eq.~\eqref{eq:ratio} by any positive function \(W([r])\) independent of \(u\). Then
+\[
+ \widehat{\log R}(\chi)=\tfrac12\log z .
+\]
+The support order of \(\chi\) is three. If \(P\) is a product of positive factors each depending on at most two exterior faces, then
+\begin{equation}\label{eq:bound}
+ \|\log R-\log P\|_\infty\ \geq\
+ \|\log R-\log P\|_2\ \geq\ \tfrac12|\log z|.
+\end{equation}
+The \(L^2\) norm uses the uniform probability measure.
+\end{theorem}
+\begin{proof}
+Flip \(u_e\) on one edge of \(T\), holding \([r]\) fixed. In the exterior description this flips the two cone faces over that edge and the two incident base faces. The involution reverses \(\chi\) and preserves \(W\). Pairing boundary points shows that \(\E[\chi\log W]=0\). Since \(x=(1-\chi)/2\), the denominator supplies the stated coefficient.
+
+The representation by \(y_{eb}\) gives order at most three. To exclude lower orders, set \([r]=0\). Every single face then gives an odd-weight linear form in \(u\), supported on one edge or the three edges of a base triangle. None equals the cycle \(T\), and the sum of two such forms has even weight. This rules out representations of lengths zero, one and two even on that slice.
+
+The logarithm of each factor on two binary labels is a linear combination of a constant, two face signs and their product. None equals \(\chi\). Orthogonality and Cauchy--Schwarz prove Eq.~\eqref{eq:bound}.
+\end{proof}
+
+The assumption on \(W\) includes arbitrary positive weights \(w(r)\) on internal configurations, since the summed numerator is \(w(r)+w(r+\mathbf1)\). Boundary-dependent fine amplitudes can violate this assumption. A factor involving a retained internal bit also lies outside the theorem.
+
+\section{The entire equal-weight spectrum}
+Set \(\sigma_i=(-1)^{r_i}\), and define
+\[
+ g_k=\log(z^k+z^{5-k}),\qquad 0\le k\le2.
+\]
+Only even products of \(\sigma_i\) are well defined on the quotient. Permutation symmetry of the numerator gives one common coefficient for each even cardinality. Thus
+\begin{equation}\label{eq:spectrum}
+ \log R=A_0+\tfrac12\log z\,\chi
+ +A_2\sum_{i<j}\sigma_i\sigma_j
+ +A_4\sum_{|I|=4}\prod_{i\in I}\sigma_i .
+\end{equation}
+Choose representatives of weight at most two. Their counts are \(1,5,10\). A fixed pair character sums to \(1,1,-2\) over the three classes, and a fixed four-index character sums to \(1,-3,2\). Dividing by sixteen gives
+\begin{align}
+ A_0&=(g_0+5g_1+10g_2)/16-\tfrac12\log z,\\
+ A_2&=(g_0+g_1-2g_2)/16,\qquad
+ A_4=(g_0-3g_1+2g_2)/16 .
+\end{align}
+For \(z\ne1\), \(A_2>0\) because \(g_0>g_1>g_2\), as seen by writing the partition sums as \(2z^{5/2}\cosh((5-2k)\log(z)/2)\). Also \(A_4<0\). With \(u_*=\cosh^2(\log(z)/2)>1\),
+\[
+ e^{16A_4}=\frac{16u_*^2-20u_*+5}{(4u_*-3)^3}<1,
+\]
+since the denominator exceeds the numerator by \(32(u_*-1)^2(2u_*-1)\).
+
+\begin{proposition}
+For \(z\ne1\) the nonconstant terms have the support orders in Table~\ref{tab:orders}. The least possible \(L^2\) error in the log of a pair-factor model is
+\begin{equation}
+ \inf_P\|\log R-\log P\|_2
+   =\sqrt{\tfrac14(\log z)^2+A_2^2+5A_4^2}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+For any edge \(ij\in G\), \(\sigma_i\sigma_j=(-1)^{u_{ij}+v_{ij}}\). No single face gives this character because every face depends on \(u\). For the missing edge \(ab\), a path of length two gives a representation with four faces. For any four indices there is a perfect matching in the induced graph, again giving four faces.
+
+To see minimality, take any product of face signs independent of \(u\). Let \(P_p,P_q\) be the selected edge sets in the two cones. The sum of their incidence vectors equals a sum of base triangle cycles, so their odd-degree vertex sets coincide. This common set is precisely the support of the character in \(r\). Both edge sets must have at least two edges when the support is \(\{a,b\}\) or has four vertices. Hence at least four faces are necessary. The remaining term is covered by Theorem~\ref{thm:robust}. Orthogonal projection removes the constant and all nine order-two terms. Exponentiating that projection gives a positive pair-factor model attaining the residual norm.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lrrl}
+\toprule
+Origin & Multiplicity & Order & Coefficient\\
+\midrule
+Present edges of \(G\)&9&2&\(A_2\)\\
+Coarse triangle&1&3&\(\tfrac12\log z\)\\
+Missing edge \(ab\)&1&4&\(A_2\)\\
+Four-index characters&5&4&\(A_4\)\\
+\bottomrule
+\end{tabular}
+\caption{Minimal exterior support for the complete coarse-to-final log ratio.}
+\label{tab:orders}
+\end{table}
+
+\section{Finite check and scope}
+The accompanying \href{https://github.com/JanErikFoss/quantum-gravity/tree/main/papers/parity-correlations/supplement}{Julia verifier} builds tetrahedral incidence matrices directly from the simplex lists. It enumerates the kernel of the exterior parity equations and solves for the internal assignments separately, without using Eq.~\eqref{eq:coords}. A Walsh transform on four integer columns retains the coefficients of \(g_0,g_1,g_2,\log z\). Dynamic programming over the face masks computes the minimal number of face signs for each character. The two labellings are
+\[
+ (T,a,b,p,q)=(\{1,6,8\},5,2,9,10),\quad
+ (\{1,5,8\},6,7,9,10).
+\]
+They are isomorphic checks of the same combinatorics. In each labelling, for each coarse bit the three fine weight classes contain \(256,1280,2560\) configurations. All 24 grouped assertions pass. For example, the three-face coefficient is \(0.346574\) at \(z=2\) and \(0.693147\) at \(z=4\), to six decimals.
+
+The result concerns the full coarse-to-final ratio. Intermediate-stage coefficients need not equal those in Table~\ref{tab:orders}. The center constraint is necessary for an intertwiner but does not impose its full admissibility conditions. Amplitude zeros, interference and boundary-dependent magnitudes prevent direct transfer of this positive-weight argument to an EPRL spin sum. The obstruction concerns locality in the original exterior faces, and does not rule out a local description with additional variables.
+
+\paragraph{Research and authorship.}
+Jan Erik Sola Foss initiated the project. GPT-6.2 was used through OpenAI Codex for the original research and code development. The proof, independent enumeration and manuscript were developed with AI assistance. Independent specialist review is pending.
+\begin{thebibliography}{9}
+\bibitem{strecka} J. Strečka, \emph{Generalized algebraic transformations and exactly solvable classical-quantum models}, \href{https://arxiv.org/abs/1007.1870}{arXiv:1007.1870}.
+\bibitem{spin} B. Dittrich, F. C. Eckert and M. Martin-Benito, \emph{Coarse graining methods for spin net and spin foam models}, \href{https://arxiv.org/abs/1109.4927}{arXiv:1109.4927}.
+\bibitem{decorated} B. Dittrich, S. Mizera and S. Steinhaus, \emph{Decorated tensor network renormalization for lattice gauge theories and spin foam models}, \href{https://arxiv.org/abs/1409.2407}{arXiv:1409.2407}.
+\end{thebibliography}
+\end{document}

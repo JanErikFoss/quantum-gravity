@@ -1,0 +1,56 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\hypersetup{pdftitle={When two boundary displacement planes admit no common Gaussian vacuum},pdfauthor={Jan Erik Sola Foss},pdfsubject={Working paper on Lorentzian spin foams}}
+\title{When two boundary displacement planes\\admit no common Gaussian vacuum}
+\author{Jan Erik Sola Foss}
+\date{14 December 2026\\[3pt]\small\textit{Working paper}}
+\begin{document}
+\maketitle
+\begin{abstract}
+An adapted pure Gaussian can close one tested displacement plane yet fail across interval lengths. A spectral condition excludes a common compatible metric for two of the sampled axes.
+\end{abstract}
+
+\section{Setting}
+Positive-frequency preparation requires a consistent complex structure on the boundary phase space. Choosing a separate vacuum at each duration can absorb a mismatch into the preparation and obscure the gluing problem.
+
+\section{Compatibility test}
+For a nondegenerate plane \(U\) with orthonormal columns and symplectic form \(J\), take \(K_U=\sqrt{-(U^{\mathsf T}JU)^2}\) and perform the same construction on the symplectic complement. Transport the block metric back by congruence.
+
+If both planes are complex for one compatible positive metric, their symplectic projectors \(P,Q\) are orthogonal projectors in that metric. On the range of \(P\), the product \(PQ\) acts as the positive contraction \(PQP\). Hence
+\begin{equation}
+ 0\le \langle x,PQP x\rangle_G\le\langle x,x\rangle_G,\qquad
+ \operatorname{spec}(PQ|_{\operatorname{ran}P})\subseteq[0,1].
+\end{equation}
+A violation excludes a common metric, subject to the numerical sensitivity of the eigenvalues.
+
+
+\newpage
+\section{Results}
+A single-plane fit has reported off-diagonal excess below \(4\times10^{-27}\) but squared vacuum overlap only 0.18--1.7\%. Reusing the four-step fit at eight steps gives 26.0--28.2\% worst excess. On axis 2 an eigenvalue reaches 1.0277929562. On axis 3 the maximum imaginary magnitude is 0.00101313. Either violation excludes compatibility for the corresponding exact matrices if numerical uncertainties are sufficiently small.
+
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}\toprule
+Axis & Diagnostic & Outcome\\\midrule
+First & Spectrum in \([0,1]\) & Inconclusive\\
+Second & Eigenvalue \(1.0277929562\) & Above one\\
+Third & \(\max|\operatorname{Im}\lambda|=0.00101313\) & Nonreal\\
+\bottomrule\end{tabular}\par\smallskip\emph{Necessary spectral test for a common positive metric.}\end{center}
+
+\section{Scope and interpretation}
+The first axis passes the necessary test, which alone cannot construct a compatible vacuum. The probes use a fixed reference chart and truncated spin and shape response. Enlarging the boundary or changing the physical phase embedding changes the projectors.
+
+\paragraph{Research record.} The \href{https://github.com/JanErikFoss/quantum-gravity/tree/main/papers/gaussian-boundary-states/supplement}{companion materials} include source excerpts and selected Julia calculations. The numerical results are drawn from the archived studies.
+
+\paragraph{Research and authorship.} Jan Erik Sola Foss initiated the project. GPT-6.2 was used through OpenAI Codex for research and code development. This manuscript was drafted with AI assistance from the project records. Independent specialist review is pending.
+
+\renewcommand{\refname}{Related literature}
+\begin{thebibliography}{9}
+\bibitem{ref1} E. Bianchi and Y. Ding, \emph{Lorentzian spinfoam propagator}, \href{https://arxiv.org/abs/1109.6538}{arXiv:1109.6538}.
+\bibitem{ref2} E. Bianchi, P. Donà and S. Speziale, \emph{Polyhedra in loop quantum gravity}, \href{https://arxiv.org/abs/1009.3402}{arXiv:1009.3402}.
+\end{thebibliography}
+\end{document}

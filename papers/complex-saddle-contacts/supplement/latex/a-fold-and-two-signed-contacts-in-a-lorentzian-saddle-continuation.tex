@@ -1,0 +1,57 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\hypersetup{pdftitle={A fold and two signed contacts in a Lorentzian saddle continuation},pdfauthor={Jan Erik Sola Foss},pdfsubject={Working paper on Lorentzian spin foams}}
+\title{A fold and two signed contacts\\in a Lorentzian saddle continuation}
+\author{Jan Erik Sola Foss}
+\date{14 December 2026\\[3pt]\small\textit{Working paper}}
+\begin{document}
+\maketitle
+\begin{abstract}
+A numerical continuation resolves the exchange of a stationary pair and oppositely oriented contacts with a real integration slice. The pair of observed contacts has zero signed subtotal. Neither a complete intersection number nor a global Stokes jump follows.
+\end{abstract}
+
+\section{Setting}
+A fold concerns critical points of the action. A Stokes connection concerns trajectories between them. Contact with the integration slice asks a third question. Separating these tests prevents phase alignment alone from being counted as a change of cycle.
+
+\section{Local fold test}
+Augment the hard stationarity equations with a normalized Hessian null vector. Let \(w\) be the local soft coordinate and \(\delta\) the displacement from the fold. Keeping the first nonzero mixed and cubic terms gives
+\begin{equation}
+ S_{\rm soft}=bw\delta+\frac{c}{6}w^3,\qquad
+ w_\pm^2=-\frac{2b\delta}{c}.
+\end{equation}
+Evaluation on these branches gives the predicted leading splitting
+\begin{equation}
+ |S_+-S_-|\sim\frac{4}{3}|b|
+   \sqrt{\frac{2|b|}{|c|}}\,|\delta|^{3/2}.
+\end{equation}
+A small circle in the control plane tests the branch permutation. The subsequent flow calculation independently tracks a trajectory and the orientation of its contact with the real slice.
+
+\newpage
+\section{Results}
+The two smallest singular values at the candidate fold are approximately \(3.27\times10^{-10}\) and 0.31191. The discrepancy in the splitting law decreases from 2.23\% to 0.43\%. Near the phase crossing, a graded trajectory solve gives an incoming midpoint residual of \(2.87\times10^{-12}\) and join mismatch \(1.43\times10^{-14}\). A failed initial scan and changes of seed limit the interpretation of convergence.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+Trajectory & 96 steps & 128 steps & Projected floor at 128\\\midrule
+Direct & \(+1\) & \(+1\) & 0.14373\\
+Returning & \(-1\) & \(-1\) & 0.69320\\
+\bottomrule\end{tabular}\par\smallskip\emph{Signed contacts after boundary displacement.}\end{center}
+
+\section{Scope and interpretation}
+After boundary displacement the direct and returning contacts have signs +1 and \(-1\) at both 96 and 128 steps per interval. The projected floors at 128 are 0.14373 and 0.69320. Earlier transport near the launch point gave a direction cosine as low as 0.688. Stable endpoint signs alone cannot certify the intervening transport or exclude other contacts.
+
+\paragraph{Research record.} The \href{https://github.com/JanErikFoss/quantum-gravity/tree/main/papers/complex-saddle-contacts/supplement}{companion materials} include source excerpts and selected Julia calculations. The numerical results are drawn from the archived studies.
+
+\paragraph{Research and authorship.} Jan Erik Sola Foss initiated the project. GPT-6.2 was used through OpenAI Codex for research and code development. This manuscript was drafted with AI assistance from the project records. Independent specialist review is pending.
+
+\renewcommand{\refname}{Related literature}
+\begin{thebibliography}{9}
+\bibitem{ref1} M. Han, Z. Huang, H. Liu, D. Qu and Y. Wan, \emph{Spinfoam on Lefschetz Thimble: Markov Chain Monte-Carlo Computation of Lorentzian Spinfoam Propagator}, \href{https://arxiv.org/abs/2012.11515}{arXiv:2012.11515}.
+\bibitem{ref2} M. Han, Z. Huang, H. Liu and D. Qu, \emph{Complex critical points and curved geometries in four-dimensional Lorentzian spinfoam quantum gravity}, \href{https://arxiv.org/abs/2110.10670}{arXiv:2110.10670}.
+\end{thebibliography}
+\end{document}

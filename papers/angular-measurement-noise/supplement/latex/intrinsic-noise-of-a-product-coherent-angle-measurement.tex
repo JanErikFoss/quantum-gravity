@@ -1,0 +1,51 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\hypersetup{pdftitle={Intrinsic noise of a product coherent angle measurement},pdfauthor={Jan Erik Sola Foss},pdfsubject={Working paper on Lorentzian spin foams}}
+\title{Intrinsic noise of a product\\coherent angle measurement}
+\author{Jan Erik Sola Foss}
+\date{14 December 2026\\[3pt]\small\textit{Working paper}}
+\begin{document}
+\maketitle
+\begin{abstract}
+At fixed finite spins an unbiased angle reconstruction with diverging coefficient norm inherits a diverging variance floor under a specified product measurement. Entangling the measured tetrahedra cannot remove this intrinsic term.
+\end{abstract}
+
+\section{Setting}
+A well-conditioned tensor observable may have a poorly conditioned representation in angular variables. To distinguish measurement noise from state fluctuations, consider the positive operator \(N(f)=Q(f^2)-Q(f)^2\) for the quantization Q of a real outcome function f.
+
+\section{Coherent measurement moments}
+For a spin-\(j\) coherent measurement the first two moments are
+\begin{equation}
+ Q(n_i)=\frac{J_i}{j+1},\qquad
+ Q(n_i n_k)=\frac{\{J_i,J_k\}+(j+1)\delta_{ik}I}{(j+1)(2j+3)} .
+\end{equation}
+Evaluate the normal dot products with the product moments and project onto intertwiners. A zero-noise state would make multiplication by \(f\) coincide with a finite operator on its coherent amplitude. In a complex chart this makes \(f\) a real holomorphic ratio wherever that amplitude is nonzero, hence constant. Independent angular pair functions admit no nonzero constant combination on the product domain.
+
+\newpage
+\section{Results}
+Compactness then gives a positive minimum for unit real coefficients and normalized states at fixed labels. Reported lower spectral bounds on the stronger ordered covariance block are 0.12346, 0.05250, 0.03730 and 0.02748 for equal spins 1/2 through 2. Cross-site terms cancel in N for a sum because product measurements factorize. Thus a uniform local minimum m gives variance at least \(m\sum_t\|c_t\|^2\).
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Equal spin \(j\) & \(1/2\) & \(1\) & \(3/2\) & \(2\)\\\midrule
+Lower bound & 0.12346 & 0.05250 & 0.03730 & 0.02748\\
+\bottomrule\end{tabular}\par\smallskip\emph{Lower spectral bounds on the ordered covariance block.}\end{center}
+
+\section{Scope and interpretation}
+For normalized coefficients growing in aggregate as \(1/|ka|\), the floor scales at least as \(1/|ka|^2\). The argument assumes a uniform positive minimum over the allowed labels. It supplies no large-spin exponent. Collective measurements or an independent scale observable change the problem.
+
+\paragraph{Research record.} The \href{https://github.com/JanErikFoss/quantum-gravity/tree/main/papers/angular-measurement-noise/supplement}{companion materials} include source excerpts and selected Julia calculations. The numerical results are drawn from the archived studies.
+
+\paragraph{Research and authorship.} Jan Erik Sola Foss initiated the project. GPT-6.2 was used through OpenAI Codex for research and code development. This manuscript was drafted with AI assistance from the project records. Independent specialist review is pending.
+
+\renewcommand{\refname}{Related literature}
+\begin{thebibliography}{9}
+\bibitem{ref1} E. Bianchi, P. Donà and S. Speziale, \emph{Polyhedra in loop quantum gravity}, \href{https://arxiv.org/abs/1009.3402}{arXiv:1009.3402}.
+\bibitem{ref2} E. Bianchi and Y. Ding, \emph{Lorentzian spinfoam propagator}, \href{https://arxiv.org/abs/1109.6538}{arXiv:1109.6538}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,56 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\hypersetup{pdftitle={Recursive compression of spectator return amplitudes},pdfauthor={Jan Erik Sola Foss},pdfsubject={Working paper on Lorentzian spin foams}}
+\title{Recursive compression\\of spectator return amplitudes}
+\author{Jan Erik Sola Foss}
+\date{14 December 2026\\[3pt]\small\textit{Working paper}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Six retained spectator directions reproduce a tested 64-slab linear transfer with error below \(1.7\times10^{-7}\). The update uses previous sources and the current dynamics, without future detectors.
+\end{abstract}
+
+\section{Setting}
+Eliminating spectators after each slab loses paths that leave the tensor sector and return later. Writing tensor and spectator coordinates as t and s, take \(s_{k+1}=A_k s_k+B_k t_k\). A detector coupling \(C_{k+1}\) then receives \(C_{k+1}B_k t_k\) as the first delayed contribution. Longer paths insert ordered products of A.
+
+\section{Recursive reduction}
+For independent unit input directions the reachability Gram \(P\) evolves as
+\begin{equation}
+ P'=APA^\dagger+BB^\dagger,\qquad
+ P\simeq ZZ^\dagger .
+\end{equation}
+Store a thin factor \(Z\). Form the augmented matrix and take its singular value decomposition,
+\begin{equation}
+ [AZ,\ B]=U\Sigma V^\dagger,\qquad Z'=U_r\Sigma_r .
+\end{equation}
+Here \(r\) is the retained rank. This truncation minimizes a local factor error. Later amplification can still make a discarded direction visible to the detector.
+
+\newpage
+\section{Results}
+For two orders of unequal slabs, retaining six directions recursively yields worst reported delayed-return and full-transfer errors of \(9.49\times10^{-9}\) and \(1.65\times10^{-7}\). A four-cut history gives \(1.66\times10^{-7}\) for full transfer with six modes and below \(6\times10^{-11}\) with eight. The distinction between the update rules matters when comparing memory costs.
+
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}\toprule
+Sequence & Delayed return error & Full transfer error\\\midrule
+Alternating & \(7.673\times10^{-9}\) & \(1.644\times10^{-7}\)\\
+Reverse & \(9.488\times10^{-9}\) & \(1.648\times10^{-7}\)\\
+\bottomrule\end{tabular}\par\smallskip\emph{Six recursive directions over 64 slabs. Values rounded to four significant figures.}\end{center}
+
+\section{Scope and interpretation}
+These errors concern the selected Gaussian transfer with a fixed preparation and window. A fit on driven directions gives no bound on an arbitrary initial spectator state. Singular directions need not form canonical oscillator pairs, and the calculation supplies no minimal quantum-channel dimension.
+
+\paragraph{Research record.} The \href{https://github.com/JanErikFoss/quantum-gravity/tree/main/papers/spectator-memory/supplement}{companion materials} include source excerpts and selected Julia calculations. The numerical results are drawn from the archived studies.
+
+\paragraph{Research and authorship.} Jan Erik Sola Foss initiated the project. GPT-6.2 was used through OpenAI Codex for research and code development. This manuscript was drafted with AI assistance from the project records. Independent specialist review is pending.
+
+\renewcommand{\refname}{Related literature}
+\begin{thebibliography}{9}
+\bibitem{ref1} S. Steinhaus, \emph{Coarse graining spin foam quantum gravity --- a review}, \href{https://arxiv.org/abs/2007.01315}{arXiv:2007.01315}.
+\bibitem{ref2} Q. Chen, \emph{Spin network entanglement: coarse-graining}, \href{https://arxiv.org/abs/2205.11205}{arXiv:2205.11205}.
+\end{thebibliography}
+\end{document}

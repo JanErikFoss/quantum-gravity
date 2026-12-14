@@ -1,0 +1,2 @@
+SPECTATOR MEMORY (slabs = 64, sequence = :alternating, scheme = :recursive, modes = 6, worst_error = 7.673124366099915e-9, tensor_error = 1.6439852883222284e-7)
+SPECTATOR MEMORY (slabs = 64, sequence = :reverse, scheme = :recursive, modes = 6, worst_error = 9.487647389748859e-9, tensor_error = 1.6481482931626675e-7)
