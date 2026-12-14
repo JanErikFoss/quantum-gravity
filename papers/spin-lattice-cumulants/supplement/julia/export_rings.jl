@@ -28,14 +28,39 @@ function export_ring(prefix, cells, dir)
     writedlm(joinpath(dir, "stride.tsv"), [stride])
 end
 
+function primitive_row(prefix, cells, J)
+    orbit = primitive_closed_carrier(cells)
+    modes = [deserialize(prefix * ".$m.jls") for m in orbit.modes]
+    opposite = deserialize(prefix * ".-1.jls")
+    n = first(modes).n
+    cap = bloch_cap_area(continuum_fem_setup(), [0.,0.,2pi*n/cells], n)
+    support = cap_multiband_support(cap, orbit.F, Matrix{Int}(I,12,12), 3, J;
+                                    groups=((1,2,3,4),))
+    z = translation_closed_precision(modes, opposite, orbit.F, J)
+    drive = energy_scale_tensor_sources(z.A, z.d1).drive
+    b = reciprocal_wall_fourth_bound((; z.A, drive), support; projected=(cells==8))
+    return (cells, J, b.radius, b.alias_at_radius, b.wall_at_radius, b.unrestricted_logbound)
+end
+
 if abspath(PROGRAM_FILE) == @__FILE__
     BLAS.set_num_threads(1)
     setprecision(BigFloat,256)
     length(ARGS) == 3 || error("Usage: export_rings.jl prefix8 prefix12 directory")
+    ispath(ARGS[3]) && error("Choose a new output directory.")
+    rows = Tuple[]
     for (cells, prefix) in zip((8,12), ARGS[1:2])
         export_ring(prefix, cells, joinpath(ARGS[3], string(cells)))
         native_translation_closed(prefix,cells,[200_000],[104.]; target=40.,scaled=true)
         native_translation_closed(prefix,cells,[100_000,200_000],[84.];
                                   dual=true,scaled=true,projected=(cells==8))
+        for J in (100_000, 200_000)
+            push!(rows, primitive_row(prefix, cells, J))
+        end
+    end
+    open(joinpath(ARGS[3],"primitive.tsv"),"w") do io
+        println(io, "sites\tJ\tradius\tlogalias\tlogwall\tunrestricted_logbound")
+        for row in rows
+            println(io, join(row, '\t'))
+        end
     end
 end

@@ -32,4 +32,4 @@ Repeat the three commands replacing `bank8 4 16 12 8` with `bank12 6 16 12 12`. 
 julia -O1 --project=vendor/Effective-Spinfoam export_rings.jl bank8 bank12 exported
 ~~~
 
-The exporter writes the spaced inputs and prints both primitive runs. To replay with different inputs, update primitive.tsv using the balanced reciprocal rows for each ring and background. The radius is the field named radius, separate from the alias and wall log estimates at that radius.
+The exporter requires a new destination. It writes both spaced problems and the four primitive estimates, then the portable calculation can be run with `julia --startup-file=no verify_lattice.jl exported`. Keep the standard output as the solver record. A repeat export reproduced all 13 numerical files from the six stored Fourier inputs.
