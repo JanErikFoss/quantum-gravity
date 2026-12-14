@@ -1,0 +1,4 @@
+v2 residual 9.363528706951833e-50  |n|^2 = 9581762309//4394531250
+v7 residual 2.780483635102482e-50  |n|^2 = 203294645827//250000000000
+Test Summary:                           | Pass  Total  Time
+Affine normal and direct Regge response |   96     96  5.2s

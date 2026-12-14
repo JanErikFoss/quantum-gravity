@@ -4,7 +4,7 @@
 
 *Why does a second local move change a boundary response that the first move leaves intact?*
 
-Two local rank-one changes coupled through one internal length produce a single boundary penalty. Two rational fixtures verify the formula, while independent areas give an additional response already at the intermediate stage.
+Two local rank-one changes coupled through one internal length produce a single boundary penalty. Two rational geometries test the formula, while independent areas give an additional response already at the intermediate stage.
 
 ## Motivation
 
@@ -16,7 +16,7 @@ Let q be boundary variations and x the internal variation. The additional action
 
 ## Results
 
-The unrestricted relative Hessian changes are 44.5% and 23.2%. The recorded high-precision comparisons agree with the formula below 7 × 10⁻⁵⁰ in relative norm. The effective coefficient is negative despite positive final inner Hessians. The sign belongs to a difference of boundary forms.
+The unrestricted relative Hessian changes are 44.5% and 23.2%. With differenced completion slopes the residuals are below 7 × 10⁻⁵⁰ in units of the coarse Hessian norm. An [exact affine calculation](supplement/julia/verify_affine.jl) of both slopes gives residuals below 10⁻⁴⁹ with the same numerical Hessians. The effective coefficient is negative despite positive final inner Hessians. The sign belongs to a difference of boundary forms.
 
 ## Interpretation and limits
 
