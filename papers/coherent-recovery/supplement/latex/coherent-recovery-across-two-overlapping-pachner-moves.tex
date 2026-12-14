@@ -16,7 +16,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We compare three regulated Lorentzian spin-foam boundary tensors on the same exterior before and after two overlapping Pachner moves. At exterior spin \(1/2\), a two-tetrahedron separator bounds the coarse transfer rank by five. On a seven-dimensional preparation space the intermediate and final maps have rank seven. Two additional complex amplitudes selected from the intermediate map suffice for exact linear recovery at the tested cutoff. We construct normalized preparations with identical coarse outputs, identical records after block dephasing, and orthogonal refined outputs. The same construction does not yield a universal two-amplitude register. On the full exterior space even the joint coarse and intermediate record misses 24 directions. We release the finite matrices and a standard-library verification of the rank, distinguishability and conditioning statements.
+We compare three regulated Lorentzian spin-foam boundary tensors on the same exterior before and after two overlapping Pachner moves. At exterior spin \(1/2\), a two-tetrahedron separator bounds the coarse transfer rank by five. On a seven-dimensional preparation space the intermediate and final maps have numerical rank seven. Two additional complex amplitudes selected from the intermediate map suffice for linear recovery to numerical precision at the tested cutoff. We construct normalized preparations with identical coarse outputs, identical records after block dephasing, and orthogonal refined outputs. The same construction does not yield a universal two-amplitude register. An unchanged simplex limits the joint coarse and intermediate rank to 40 on the 64-dimensional exterior. The final matrix resolves all 24 missing directions numerically. We release the finite matrices and a standard-library verification of the rank, distinguishability and conditioning statements.
 \end{abstract}
 
 \section{What can a coarse boundary record predict?}
@@ -38,7 +38,7 @@ There is a linear map \(D\) with \(F=DE\) if and only if
 \(\ker C\cap\ker A\subseteq\ker F\). With unrestricted \(A\) the least possible number of auxiliary complex coordinates is \(\rank(FZ)\). If the auxiliary must be extracted from \(M\), such recovery is possible precisely when \(\ker C\cap\ker M\subseteq\ker F\).
 \end{proposition}
 \begin{proof}
-For sufficiency define \(D(Eu)=Fu\) on the range of \(E\). The inclusion makes this independent of the preimage. Extend by zero off the range. Necessity follows by applying the factorization to a kernel vector. On \(\ker C\) a decoder must factor \(FZ\) through \(AZ\), which gives the lower bound. Choose coordinates on \(\ker C/(\ker C\cap\ker F)\) and extend them linearly to attain it. For the restricted version, every row of \(FZ\) must be in the row space of \(MZ\). If it is, a basis of these rows can be expressed as linear combinations of rows of \(MZ\); apply the same combinations to \(M\).
+For sufficiency define \(D(Eu)=Fu\) on the range of \(E\). The inclusion makes this independent of the preimage. Extend by zero on its orthogonal complement. Necessity follows by applying the factorization to a kernel vector. On \(\ker C\) a decoder must factor \(FZ\) through \(AZ\), which gives the lower bound. Choose coordinates on \(\ker C/(\ker C\cap\ker F)\) and extend them linearly to attain it. For the restricted version, every row of \(FZ\) must be in the row space of \(MZ\). If it is, a basis of these rows can be expressed as linear combinations of rows of \(MZ\); apply the same combinations to \(M\).
 \end{proof}
 
 The last construction can use \(F\). Our numerical encoder uses only \(C,M\). If \(MZ=L\Sigma R^\dagger\), retain \(A=L_k^\dagger M\), using the leading \(k\) left singular vectors. At \(k=\rank(MZ)\) this preserves all information accessible to \(M\) on the coarse kernel. This choice need not minimize conditioning loss.
@@ -90,13 +90,24 @@ Cut the coarse filling along the two original tetrahedra. The shared triangle ha
 \]
 Each history at fixed \(j\) factors across this cut. The sum factors through the direct sum of the two sectors. This gives an algebraic upper bound independent of the numerical rank threshold, with the stated spin labels and gluing prescription. The original seam contraction agrees with the assembled coarse matrix to relative error \(1.3\times10^{-16}\).
 
+\subsection{Why the two earlier maps together miss at least 24 directions}
+The simplex \(s=(1,2,6,8,10)\) survives the first move. Three of its tetrahedra face the input, namely \((1,2,6,10),(1,2,8,10),(2,6,8,10)\). Its two remaining tetrahedra are \((1,2,6,8)\) and \((1,6,8,10)\). They meet on \((1,6,8)\), the only triangle of \(s\) whose spin is summed. As above, the two outgoing intertwiner spaces together have dimension four at \(j=1/2\) and one at \(j=3/2\).
+
+Order the inputs of \(s\) first. With the same vertex orientation, fixed gauge leg, spin weights and shell prescription in both fillings, the tensor of \(s\) gives a common map \(B_s:\mathbb C^8\to\mathbb C^5\) into this direct sum. The three other inputs are spectators at this cut. All remaining contractions, including the scalar normalization of each map, can be absorbed into \(L_C,L_M\). Hence
+\[
+ \begin{pmatrix} C\\M\end{pmatrix}
+ =\begin{pmatrix}L_C\\L_M\end{pmatrix}(B_s\otimes I_8),
+ \qquad \dim(\ker C\cap\ker M)\ge 64-5\cdot8=24 .
+\]
+The second move removes \(s\), so this argument no longer bounds \(F\). In the data, grouping the three indicated input indices as columns and stacking all other indices as rows gives joint local rank five for \(C,M\) and local rank eight for \(F\). The global rank test below checks saturation separately.
+
 \section{Numerical results and independent replay}
 The reference tensors were recomputed from the local vertex implementation and exported as real and imaginary arrays. The accompanying verification uses only those arrays and the Julia standard library. A rank is counted relative to the largest singular value of the map. Missing ranks use the largest singular value of the target. On the tangent space the coarse spectrum is
 \[
  (0.274064,0.178319,0.136120,0.061996,0.002922,
  5.18\times10^{-17},3.87\times10^{-17}).
 \]
-The final singular values range from \(0.109985\) to \(0.138228\). The ranks below are unchanged at relative thresholds \(10^{-8},10^{-10},10^{-12}\) in the replay.
+The final singular values range from \(0.109985\) to \(0.138228\). The individual map ranks below are unchanged at relative thresholds \(10^{-8},10^{-10},10^{-12}\) in the replay. We compute the two kernel restrictions at \(10^{-10}\). The full stacked map has numerical rank 40, with last retained singular value \(0.01781\) and first discarded value below \(2\times10^{-16}\). The least full singular value of \(F\) is \(0.09023\).
 
 \begin{center}\small
 \begin{tabular}{lrrrrr}\toprule
@@ -129,15 +140,18 @@ This is conditional on preparation of that ray. It is not an absolute spin-foam 
 One can also apply the same reflected cap \(H\) to \(C\) and \(F\). For \(H=C^\dagger\) the restricted total ranks both become five, while the restriction of \(HF\) to the coarse kernel still has rank two. For \(H=M^\dagger,F^\dagger\) the two total ranks are five and seven and the missing rank remains two. Equal total ranks alone therefore do not diagnose recovery. The common caps define tested positive forms \(H^\dagger H\), not a derived physical inner product.
 
 \section{Limits and controls}
+Keeping both optimized inputs fixed, we repeated the contraction with 100 radial nodes and radius 16. The operator norms of the changes in the normalized \(C,M,F\) were \(2.81\times10^{-11},3.76\times10^{-9},2.69\times10^{-9}\). The coarse distance was \(3.79\times10^{-12}\) and the final distance exceeded \(1-10^{-12}\). This checks sensitivity to two simultaneous changes in the radial rule at fixed cutoffs. Both runs share the vertex code.
+
+
 The archived wider radial rule, a physical cap of six and a shell cap of four retained a collision distance above \(0.9832\) for the original witness construction. An asymmetric exterior changes one outgoing spin to \(3/2\), retains the restricted ranks five and seven and gives a collision distance \(0.920\). The earlier two-block dephasing test there gives \(0.438\). Those values use different witnesses from Proposition~\ref{p:witness}. A decoder frozen across the two original embeddings leaves relative matrix errors \(0.994\) and \(0.991\) even after scalar adjustment. Relearning on their joint fourteen-dimensional span requires nine extra complex amplitudes in the recorded test.
 
 At uniform exterior spin one the multiplicities of the four possible separator labels are \(1,3,2,1\), and the uncapped capacity is fifteen. The seven-dimensional coarse restriction becomes injective in the tested example. The spin-half obstruction thus need not persist at higher spins. At larger spins conditioning can dominate even when a decoder exists. A continuation in cutoffs with a common gluing norm is needed to turn these finite statements into physical information bounds.
 
 \paragraph{Data and implementation.}
-The supplement separates the reconstructed reference matrices from the other archived checks. The two rank statements for the intermediate and final maps are numerical, with explicit singular-value diagnostics. No interval bound on the microscopic quadrature is assumed.
+The \href{https://github.com/JanErikFoss/quantum-gravity/tree/0b1d8ae5a6343de60c7a04f3f87460b74c267b03/papers/coherent-recovery/supplement}{versioned Julia supplement} contains the matrices, both radial rules and commands for reconstruction from the rational embedding. The two rank statements for the intermediate and final maps are numerical, with explicit singular-value diagnostics. No interval bound on the microscopic quadrature is assumed.
 
 \paragraph{Research and authorship.}
-Jan Erik Sola Foss initiated the project. GPT-6.2 was used through OpenAI Codex for the research and code development. The revised witness, analysis and manuscript were developed with AI assistance. Independent specialist review is pending.
+Jan Erik Sola Foss initiated the project. GPT-6.2 agents in OpenAI Codex conducted the computational research, developed the code and witness, reviewed the literature and wrote the manuscript. Independent specialist review is pending.
 
 \begin{thebibliography}{9}
 \bibitem{review} S. Steinhaus, \emph{Coarse graining spin foam quantum gravity: a review}, \href{https://arxiv.org/abs/2007.01315}{arXiv:2007.01315}.
