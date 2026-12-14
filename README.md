@@ -57,3 +57,10 @@ These manuscripts report finite calculations, analytical reductions and tests of
 [Shared research materials](shared/README.md) · [Notebook inventory](shared/inventory.md)
 
 Research snapshot of 14 December 2026. Jan Erik Sola Foss initiated the project. GPT-6.2 was used through OpenAI Codex for research and code development. This manuscript was drafted with AI assistance from the project records. Independent specialist review is pending.
+
+<details>
+<summary>Verify the calculations with Julia</summary>
+
+Run `julia --startup-file=no shared/verify.jl` from this directory. The [verification guide](shared/README.md) explains the tests, external dependencies and how to assemble one paper’s sources.
+
+</details>

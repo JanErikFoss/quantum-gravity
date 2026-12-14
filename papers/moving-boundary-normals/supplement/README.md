@@ -23,7 +23,7 @@ The [input file](julia/inputs.jl) gives the two prescribed directions and three 
 
 Use the [original modified Effective-Spinfoam environment](../../../shared/README.md). This dependency is external. The reconstruction was tested locally with that installation and one Julia thread. A clean checkout of the upstream dependency has not been validated.
 
-1. In a fresh scratch directory create a folder named src. Extract [shared/support.zip](../../../shared/support.zip) directly into src. Copy the files from [shared/julia](../../../shared/julia/) and [this paper’s Julia directory](julia/) alongside them.
+1. From the repository root run `julia --startup-file=no shared/verify.jl --assemble moving-boundary-normals ../src` if the parent folder is your scratch directory. Otherwise replace ../src with the full path to a new src directory in your scratch space.
 2. Place the modified solver project at src/vendor/Effective-Spinfoam, including its src and packages directories. The original code includes two derivative libraries by relative path. Use a depot with the project dependencies installed.
 3. From the scratch directory run the commands below. Choose a fresh output folder for each run. Only export Julia objects created by a trusted run.
 

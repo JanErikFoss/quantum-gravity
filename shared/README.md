@@ -4,6 +4,29 @@
 
 The collection covers two published preprints and 17 research manuscripts. Each paper links to the calculations behind its results. Each supplement distinguishes checks of archived outputs from fresh computations. The geometric Regge tests require only Julia, while the microscopic calculations use a separate project.
 
+## Check the collection
+
+From the repository root use Julia 1.12.3. The [collection verifier](verify.jl) uses the 7-Zip executable distributed with Julia to unpack the source archives in a temporary directory.
+
+~~~sh
+julia --startup-file=no shared/verify.jl --sources
+julia --startup-file=no shared/verify.jl
+~~~
+
+The first command checks unique filenames, Julia parsing and local includes with literal filenames. It also checks that each dependency is shared or belongs to the same paper. Dynamic fixture paths, external packages and numerical correctness require separate checks.
+
+The second command also runs standalone tests in separate processes. It lists papers that received source checks only. A passing test covers the claims identified in that paper’s supplement. Some tests recompute a geometric quantity from scratch, while others use archived rows or matrices.
+
+## Assemble an original calculation
+
+To collect the Julia files for a particular paper, supply its folder name and a destination that does not exist. For example, from the repository root run
+
+~~~sh
+julia --startup-file=no shared/verify.jl --assemble moving-boundary-normals ../normal-sources
+~~~
+
+This collects the named paper’s Julia sources and the shared code. It leaves the checked-in layout unchanged. The assembled folder is for running the original calculations. Run the standalone tests from the repository so their relative data paths resolve.
+
 ## Julia source layout
 
 [Shared Julia files](julia/) contain calculations used across papers. The [support archive](support.zip) contains the other Julia files referenced by more than one study. Files used by a single study live in that paper’s supplement. The archive format keeps the original source files together without adding hundreds of helper scripts to the reading view.
