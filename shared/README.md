@@ -17,6 +17,36 @@ The first command checks unique filenames, Julia parsing and local includes with
 
 The second command also runs standalone tests in separate processes. It lists papers that received source checks only. A passing test covers the claims identified in that paper’s supplement. Some tests recompute a geometric quantity from scratch, while others use archived rows or matrices.
 
+## What the checks establish
+
+The 14 December 2026 run passed all 24 test programs across 19 papers with Julia 1.12.3. The source scan covered 607 distinct Julia files and 704 local include references. The two counts refer to different things. Most source files support longer research calculations and are not executed by the test suite.
+
+The links below lead to each paper’s instructions. A matrix or record check starts from the supplied numerical inputs. A fresh microscopic solve may require the separate environment described below.
+
+| Paper | What the standard run checks |
+| --- | --- |
+| [Absolute spin summability](../papers/absolute-spin-summability/supplement/README.md) | Overlap cases, order patterns and shell certificates |
+| [What four tetrahedra cannot see](../papers/what-four-tetrahedra-cannot-see/supplement/README.md) | Marginal ranks and vanishing partial traces |
+| [Overlapping Pachner moves](../papers/overlapping-pachner-moves/supplement/README.md) | Affine identities and high-precision geometry |
+| [Moving boundary normals](../papers/moving-boundary-normals/supplement/README.md) | Block comparisons and response reconstruction |
+| [Directional curvature](../papers/directional-curvature/supplement/README.md) | Recorded sign comparisons, prediction and transfer errors |
+| [Gaussian curvature reversal](../papers/gaussian-curvature-reversal/supplement/README.md) | Curvature fits from exported source samples |
+| [Coherent recovery](../papers/coherent-recovery/supplement/README.md) | Ranks and recovery on supplied maps |
+| [Parity correlations](../papers/parity-correlations/supplement/README.md) | Exact finite enumeration and grouped weights |
+| [Higher-shell reconstruction](../papers/higher-shell-reconstruction/supplement/README.md) | Transfer and whitened Gram errors from full matrices |
+| [Spectator memory](../papers/spectator-memory/supplement/README.md) | Vacuum propagation and all delayed returns from nine matrices |
+| [Complex saddle contacts](../papers/complex-saddle-contacts/supplement/README.md) | Fold splitting and branch exchange from circle records |
+| [Saddle interference](../papers/saddle-interference/supplement/README.md) | Twelve constrained optimizations from stationary derivatives |
+| [Compact contour deformation](../papers/compact-contour-deformation/supplement/README.md) | Quadrature records, bounds and analytic controls |
+| [Tensor propagation](../papers/tensor-propagation/supplement/README.md) | Scaling and residuals of eight recorded complex roots |
+| [Cubic interactions](../papers/cubic-interactions/supplement/README.md) | Force swaps and recombination of 48 four-point records |
+| [Two-graviton cut](../papers/two-graviton-cut/supplement/README.md) | Precision comparisons and a scalar radial integral |
+| [Spin lattice cumulants](../papers/spin-lattice-cumulants/supplement/README.md) | Finite-lattice calculations and recorded comparisons |
+| [Gaussian boundary states](../papers/gaussian-boundary-states/supplement/README.md) | Reflection criterion on six supplied planes |
+| [Angular measurement noise](../papers/angular-measurement-noise/supplement/README.md) | Spin-pair bounds and tetrahedron examples |
+
+The Lean proofs, external solver environment and long checkpoint-based runs are outside the standard Julia command.
+
 ## Assemble an original calculation
 
 To collect the Julia files for a particular paper, supply its folder name and a destination that does not exist. For example, from the repository root run
