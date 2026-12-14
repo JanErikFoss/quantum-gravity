@@ -12,47 +12,106 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Across eight Lorentzian geometries a length-constrained fine-minus-coarse response agrees with its Regge counterpart within \(1.3\times10^{-9}\) in relative Frobenius norm. An enlarged quadratic form explains why freezing the exterior rays gives a large discrepancy.
+A metric deformation of a coherent spin-foam boundary changes its face areas and the rays defining its normals. We derive a lift of the normal Gram differential, identify the extra test needed beyond agreement on metric variations, and evaluate the resulting \(115\times115\) matrix relation for eight finite Lorentzian geometries. The length-restricted fine-minus-coarse Hessian agrees with the Regge difference to relative Frobenius error below \(1.3\times10^{-9}\). An independent-area control shows why a close match on the metric subspace alone cannot justify the larger identity.
 \end{abstract}
 
-\section{Setting}
-A change of edge lengths changes both areas and face normals. Treating the area derivative alone as a metric perturbation compares two different boundary preparations. The distinction can be tested without fitting normals to the desired Hessian.
+\section{Boundary comparison}
+The Lorentzian propagator calculation of Bianchi and Ding~\cite{ref1} motivates a comparison of geometric observables with Regge calculus. Here we compare local stationary Hessians for a pair of triangulations, before any boundary-state average. Triangulation dependence in the classical theory~\cite{ref2} means the target difference can itself be nonzero.
 
-\section{Compatible boundary data}
-Recover the normal Gram matrix of each tetrahedron from its edge lengths. If \(N\) stores the normals as columns, the tangent constraint reads
+Start with the four 4-simplices obtained by adjoining each of vertices 9 and 10 to each of \((1,5,6,8)\) and \((1,2,6,8)\). Insert edge \((9,10)\) across the first tetrahedron and then replace triangle \((1,6,8)\) by \((2,9,10)\). The exterior has nineteen edges and 24 triangular faces. Both ends of each face have a spinor ray with two real coordinates. We compare the same exterior on the same orientation branch, with matched frames, \(\gamma=0.0003125\) and identical exterior phase subtraction.
+
+Use the reference geometry in the companion study \emph{Directional curvature response from independent internal areas}. Denote its squared intervals by \(q^0_e\). The supplied vectors \(p,d\) prescribe
+\[
+ q_e=q^0_e\big[1+(u p_e+v d_e)/8\big].
+\]
+Use \(u=-1,0,0.05,1\) at \(v=-1\), and \(v=-0.5,0,0.5,1\) at \(u=0\). The flat center is \((0,0)\). The scaling and rotation example below uses \((0,-1)\). Length derivatives are in units of \(q^0_e\). Solve the interior length stationarity equation in the fine geometry.
+
+\section{Differentiating the boundary}
+For a spacelike tetrahedron put its four outward unit normals in the columns of \(N\). Obtain their Gram matrix \(G=N^{\mathsf T}N\) from the intrinsic squared lengths. In an edge basis with Gram matrix \(H\) based at one vertex, take \(U\) to be the identity with a row of minus ones prepended. Normalizing \(UH^{-1}U^{\mathsf T}\) to unit diagonal gives \(G\), with indices ordered by opposite vertex.
+
+\subsection{A lift and its ambiguity}
+Assume \(N\) has rank three. Write \(L=(N^{\mathsf T})^+\) and \(P=N^{\mathsf T}L\), the orthogonal projector onto the row space of \(N\). For a tangent \(\dot G\) to the rank-three Gram manifold, set
+\[
+ V=L\dot G(I-P/2).
+\]
+Indeed the null-null block \((I-P)\dot G(I-P)\) vanishes by differentiating the null relation at constant rank. Consequently
+\[
+ N^{\mathsf T}V+V^{\mathsf T}N
+ =P\dot G+\dot G P-P\dot G P=\dot G.
+\]
+The zero diagonal of \(\dot G\) ensures that the columns are tangent to their unit spheres. If two lifts differ by \(W\), then \(N^{\mathsf T}W+W^{\mathsf T}N=0\). Acting on \(\ker N\) and using injectivity of \(N^{\mathsf T}\) gives \(W\ker N=0\). Thus \(W=\Omega N\), and multiplying \(N^{\mathsf T}(\Omega+\Omega^{\mathsf T})N=0\) by right and left inverses forces \(\Omega\) to be antisymmetric. The ambiguity is exactly a frame rotation.
+
+\subsection{Spinor coordinates}
+For a unit spinor \(z\) with \(n_i=z^\dagger\sigma_i z\), lift a normal variation by \(\dot z=(\dot n\cdot\sigma)z/2\). Since \(n\cdot\dot n=0\), \(z^\dagger\dot z=0\). The Pauli anticommutator recovers the prescribed \(\dot n\) upon differentiating \(n_i\). Reverse the sign of the normal variation at dual ends. Taking the real and imaginary components along \((-\bar z_2,\bar z_1)\) gives the two ray coordinates. Collecting the derivatives gives a real \(96\times19\) map \(R\), determined without the target Hessian.
+
+\section{Microscopic and classical reductions}
+At a given expansion point, keep the coarse exterior angles fixed when differentiating both actions. The microscopic calculation uses the normalized spinor chart with transverse coordinate \(\zeta\), proportional to \(z+\zeta(-\bar z_2,\bar z_1)\) with normalization \(1/\sqrt{1+|\zeta|^2}\). Its second derivative contributes to the ray block. Eliminate gauge-fixed internal coordinates with Hessian \(H_m\) and cross block \(J\). For direct area and ray block \(Q_0\), use the negative reduced Hessian
+\[
+ E=J^{\mathsf T}H_m^{-1}J-Q_0 .
+\]
+With area Jacobian \(B\), \(R_+=R\) on the coarse side and \(R_+=[R\ \ 0]\) on the fine side, form
 \begin{equation}
-  G=N^{\mathsf T}N,\qquad
-  \delta G=N^{\mathsf T}\delta N+\delta N^{\mathsf T}N .
+ F=\frac{2i}{\gamma}Y^{\mathsf T}EY+
+ \sum_f\phi_f\nabla^2 A_f,\qquad Y=\begin{bmatrix}B\\R_+\end{bmatrix}.
 \end{equation}
-An infinitesimal frame rotation contributes nothing to \(\delta G\). Choose matched frames and lift the compatible normal variations to spinor rays. After internal edge elimination, let \(x\) contain 19 length changes and \(y\) contain 96 ray changes. Write \(R\) for the compatible tangent map and \(D\) for the Regge Hessian difference.
+Here \(\phi_f\) are first face phases in the subtracted convention. The area term comes from the chain rule, while the horizontal first ray derivatives vanish at the reference states. The transpose is bilinear. Eliminate the last fine length by its scalar Schur complement. The classical target \(D\) uses the same elimination on the Regge Hessian before subtraction of the coarse form.
 
-The numerical test concerns the enlarged form \(\Delta\) and its ray block \(Q\). In compatible coordinates the proposed decomposition is
-\begin{equation}
- \binom{x}{y}^{\!\mathsf T}\Delta\binom{x}{y}
- \simeq x^{\mathsf T}Dx+(y-Rx)^{\mathsf T}Q(y-Rx).
-\end{equation}
+\section{A stronger test than the metric restriction}
+Now retain the length and ray variations \(x,y\) independently during the pullback and eliminate only the interior length. Let \(\Delta\) be the resulting fine-minus-coarse matrix. Put \(T=[I\ \ R^{\mathsf T}]^{\mathsf T}\), \(U_y=[0\ \ I]^{\mathsf T}\), \(Q=U_y^{\mathsf T}\Delta U_y\), and define
+\[
+ A=T^{\mathsf T}\Delta T-D,\qquad C=U_y^{\mathsf T}\Delta T.
+\]
+For symmetric \(\Delta\), substitute \(y=Rx+\eta\) to obtain the exact relation
+\[
+ \begin{pmatrix}x\\y\end{pmatrix}^{\mathsf T}
+ \Delta\begin{pmatrix}x\\y\end{pmatrix}
+ = x^{\mathsf T}(D+A)x+2\eta^{\mathsf T}Cx+\eta^{\mathsf T}Q\eta .
+\]
+Agreement on compatible data bounds \(A\) alone. The additional mixed block \(C\) controls the first derivative transverse to compatibility. For a misspecified tangent \(R+Z\), the exact discrepancy is
+\[
+ A+Z^{\mathsf T}C+C^{\mathsf T}Z+Z^{\mathsf T}QZ .
+\]
+Thus an approximately quadratic error in a scale parameter follows when both \(A\) and \(C\) are small on the relevant scale. Cancellation for one direction alone cannot imply this conclusion.
 
-\newpage
-\section{Results}
-The measured form agrees with the decomposition above to a matrix residual below \(2\times10^{-9}\) in units of \(\|D\|\). Taking \(y=sRx\) predicts an error proportional to \((1-s)^2\). At \(s=0\), 0.5, 0.9 and 0.99 the errors are 670.172, 167.54, 6.70 and 0.0670. At \(s=1\) the reference error falls to \(2.67\times10^{-10}\).
-
+\section{Numerical checks}
+All discrepancies below use the Frobenius norm divided by \(\|D\|_F\). The first two error columns compare fixed and compatible normals. The last column uses a common infinitesimal rotation in the two descriptions.
 \begin{center}\small
-\begin{tabular}{@{}lrr@{}}\toprule
-\(s\) & Predicted error \(670.172(1-s)^2\) & Measured error\\\midrule
-0.50 & 167.543 & 167.54\\
-0.90 & 6.70172 & 6.70\\
-0.99 & 0.0670172 & 0.0670\\
-1.00 & 0 & \(2.67\times10^{-10}\)\\
-\bottomrule\end{tabular}\par\smallskip\emph{Sensitivity to the scale \(s\) of the compatible ray tangent.}\end{center}
+\begin{tabular}{rrrrr}\toprule
+\(u\)&\(v\)&Fixed&Compatible \((10^{-10})\)&Rotated \((10^{-10})\)\\\midrule
+$-1$&$-1$&670.48&8.17&8.17\\
+0&$-1$&670.17&2.67&2.63\\
+0&$-0.5$&654.61&12.58&12.58\\
+0&0&639.63&4.80&4.76\\
+0&0.5&625.24&7.77&7.81\\
+0&1&611.43&4.47&4.52\\
+0.05&$-1$&670.16&8.34&8.29\\
+1&$-1$&669.81&3.35&3.38\\\bottomrule
+\end{tabular}
+\end{center}
+At \((0,-1)\) the individual forms differ from their classical counterparts by about \(779.52\) in absolute norm. The rotation changes each form by about \(2642.57\). Applying it on only one side spoils cancellation. With \(Z=(s-1)R\), the leading prediction \(670.172(1-s)^2\) gives \(167.543,6.70172,0.0670172\) at \(s=0.5,0.9,0.99\). The measured errors round to \(167.54,6.70,0.0670\). A one percent overshoot gives the same leading error as a one percent undershoot.
 
-\section{Scope and interpretation}
-Each individual form retains a large exterior phase term. A common rotation changes the forms by about 2642.57 in norm while the difference retains relative error \(2.63\times10^{-10}\). The cancellation depends on using matched frames. Independent bulk areas and integration over boundary packets are separate problems.
+Across the eight examples the mixed residual is below \(1.3\times10^{-10}\). In the original coordinates the relative residual for
+\[
+ \Delta\simeq\begin{pmatrix}
+ D+R^{\mathsf T}QR&-R^{\mathsf T}Q\\
+ -QR&Q
+ \end{pmatrix}
+\]
+is below \(2\times10^{-9}\). These are finite numerical checks of an approximate cancellation. Neither bound follows from the Gram lift alone.
 
-\paragraph{Research record.} The \href{https://github.com/JanErikFoss/quantum-gravity/tree/main/papers/moving-boundary-normals/supplement}{companion materials} include source excerpts and selected Julia calculations. The numerical results are drawn from the archived studies.
+\section{An independent-area countercheck}
+At the flat center, free the single coarse and five fine internal areas and eliminate their fluctuations independently. No bulk deficit source is present there. In this case \(T^{\mathsf T}\Delta T\) is approximately
+\[
+ (1.000134235+0.001587951\,i)D,
+\]
+with relative Frobenius residual \(5.07\times10^{-10}\) after a scalar least-squares fit to \(D\). The original one-sided test used the unit classical mismatch direction \(w\). It gave \(\|T^{\mathsf T}\Delta T(I-ww^{\mathsf T})\|_F/\|D\|_F=4.41\times10^{-10}\). This test constrains only the input direction. Yet \(\|C\|_F/\|D\|_F\) is about \(0.493\). A nearly parallel metric response can therefore coexist with a large mixed block. The result is specific to the retained variables and branch. It does not determine packet-averaged correlations, orientation weights or physical integration cycles.
+
+\paragraph{Reproduction.}
+The supplement separates geometric tests, a matrix replay and a microscopic reconstruction. The matrices retain all 115 directions, allowing a different choice of ray perturbation without rebuilding the saddles. The reconstruction uses the two specified boundary directions and the modified solver environment documented with the code.
 
 \paragraph{Research and authorship.} Jan Erik Sola Foss initiated the project. GPT-6.2 was used through OpenAI Codex for research and code development. This manuscript was drafted with AI assistance from the project records. Independent specialist review is pending.
 
-\renewcommand{\refname}{Related literature}
+\renewcommand{\refname}{References}
 \begin{thebibliography}{9}
 \bibitem{ref1} E. Bianchi and Y. Ding, \emph{Lorentzian spinfoam propagator}, \href{https://arxiv.org/abs/1109.6538}{arXiv:1109.6538}.
 \bibitem{ref2} B. Dittrich, W. Kamiński and S. Steinhaus, \emph{Discretization independence implies non-locality in 4D discrete quantum gravity}, \href{https://arxiv.org/abs/1404.5288}{arXiv:1404.5288}.

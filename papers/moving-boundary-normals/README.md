@@ -6,6 +6,8 @@
 
 Across eight Lorentzian geometries a length-constrained fine-minus-coarse response agrees with its Regge counterpart within 1.3 × 10⁻⁹ in relative Frobenius norm. An enlarged quadratic form explains why freezing the exterior rays gives a large discrepancy.
 
+The [geometric check](supplement/julia/verify_normals.jl) tests the Gram and spinor lifts and reads [all eight sets of errors](../directional-curvature/supplement/data/MOVING_NORMALS.txt). The [full matrix replay](supplement/julia/check_blocks.jl) uses portable text data. The [microscopic reconstruction](supplement/README.md) rebuilds the inputs from two boundary directions and three scalars with the modified solver environment.
+
 ## Motivation
 
 A change of edge lengths changes both areas and face normals. Treating the area derivative alone as a metric perturbation compares two different boundary preparations. The distinction can be tested without fitting normals to the desired Hessian.
