@@ -80,7 +80,7 @@ function audit(cells,centers)
         incident=count(e->!isdisjoint(e,chosen),edges)
         adjacent=count(i->i+1 in chosen,chosen)
         @test incident==9length(chosen)-adjacent
-        @test incident-6length(chosen)>=2length(chosen)+1
+        @test 6incident-30length(chosen)>=18length(chosen)+6
     end
 end
 
@@ -97,25 +97,59 @@ end
     end
 end
 
-# Count the same dyadic block directly by faces and tetrahedra, then by cuts.
-@testset "Dyadic levels and loss of a scale margin" begin
+# Exponents in units of one fifth. Count shared cells from their maxima
+# directly, then compare with the independent level-set computation.
+@testset "Dyadic cuts on coupled chains" begin
     for m in 1:5, k in Iterators.product(ntuple(_ -> 0:3, m)...)
-        # Each shared tetrahedron replaces two single-group incidences.
-        direct = -3sum(k) + sum((min(k[i],k[i+1]) for i in 1:m-1); init=0)
+        individual = sum((9 - (i>1) - (i<m))*k[i] for i in 1:m)
+        shared = sum((max(k[i],k[i+1]) for i in 1:m-1); init=0)
+        direct = 6*(individual + shared) - 30sum(k)
         levels = 0
         for h in 1:maximum(k)
             active = findall(>=(h),collect(k))
             adj = count(i -> i+1 in active, active)
-            levels -= 3length(active) - adj
+            levels += 24length(active) - 6adj
         end
         @test direct == levels
-        @test direct <= -3maximum(k)
+        @test direct >= 24maximum(k)
+        @test direct >= 18sum(k) + 6maximum(k)
     end
-    # For a hypothetical pair with nested minimizing cuts, (K+1)^2-K^2 blocks attain
-    # the maximum scale. A shared cost producing exponent -3max(k) alone
-    # leaves a logarithm, in contrast to the actual coupled chain.
-    for K in 1:10
-        @test count(k -> maximum(k)==K, Iterators.product(0:K,0:K)) == 2K+1
-        @test sum((BigInt(d)^3 // BigInt(d)^4 for d in 2^K:2^(K+1)-1)) >= 1//2
+end
+
+# Each K5 edge is indexed by the two tetrahedra it connects.
+@testset "Bridge masks and forced propagation" begin
+    links = [(i,j) for i in 1:4 for j in i+1:5 if (i,j)!=(1,2)]
+    margins = Int[]
+    for mask in 1:511
+        active = links[findall(i->isodd(mask>>(i-1)),1:9)]
+        deg = [count(e -> i in e,active) for i in 1:5]
+        y = count(e -> e[1]>2, active)
+        x = length(active)-y
+        paid = 5length(active) + count(>(0),deg) - 2count(==(4),deg)
+        margin = paid - 5x - 4y
+        push!(margins,margin)
+        @test margin >= 2
+        if y==0 && deg[1]>=2 && deg[2]>=1 && any(==(2),deg[3:5])
+            @test margin >= 4
+        end
+    end
+    @test minimum(margins)==2
+    # A six-seam, three-connector face would have negative margin
+    # if every connecting label were charged at valence four.
+    @test last(margins)-3 < 0
+    # Enumerate link triangles on a bipyramid to test distinct neighbours.
+    # Its poles have valence five. Only the seam-only argument uses this mesh.
+    mesh = [(p,i,mod1(i+1,5)) for i in 1:5 for p in (6,7)]
+    incident(e) = findall(t -> all(in(t),e),mesh)
+    for i in 1:7, j in i+1:7
+        pair = incident((i,j))
+        isempty(pair) && continue
+        @test length(pair)==2
+        for f in pair
+            k = only(setdiff(mesh[f],(i,j)))
+            for other in ((i,k),(j,k))
+                @test length(union(pair,incident(other))) == 3
+            end
+        end
     end
 end

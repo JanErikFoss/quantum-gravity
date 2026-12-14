@@ -52,6 +52,9 @@ function localcheck(ns,rng)
         U*Diagonal(rand(rng,d))*U'
     end
     B=C'*reduce(kron,reverse(S))*C
+    # Keep one trace for the angular average in the fifth moment.
+    factor = prod(sqrt(real(tr(x)))*opnorm(x) / size(x,1)^0.25 for x in S)
+    @test norm(B)^2.5 <= real(tr(B))*factor/sqrt(maximum(dims)) + 1e-12
     largest=sort(collect(dims),rev=true)
     @test norm(B)^2<=prod(sum(abs2,s) for s in S)/prod(largest[1:2])+1e-12
     pairs=prod(real(tr(s))*opnorm(s) for s in S)
@@ -139,5 +142,47 @@ end
             iszero(r) && @test abs(direct-1) < 1e-12
             iszero(r) && n>0 && @test abs(direct/(n+1)-1) > 0.49
         end
+    end
+end
+
+# Test endpoint covariance using the actual diagonal boost coefficient.
+# Use independent directions on the sphere, then deliberately correlate them.
+function endpoint(n, r, theta, phi; dual=false)
+    _, y, z = generators(n)
+    U = exp(-im*phi*z) * exp(-im*theta*y)
+    diag = [euler_wedge(n,h,r,0.37n/2) for h in 0:n]
+    S = U * Diagonal(abs.(diag)) * U'
+    dual ? conj(S) : S
+end
+@testset "Independent angular average" begin
+    t, weights = rule(10)
+    for n in 0:6, dual in (true,false)
+        S0 = endpoint(n,0.75,0.0,0.0; dual)
+        mean = zeros(ComplexF64,n+1,n+1)
+        for (x,w) in zip(t,weights), k in 0:12
+            mean .+= (w/13) .* endpoint(n,0.75,acos(2x-1),2pi*k/13; dual)
+        end
+        @test norm(mean - tr(S0)/(n+1)*I) < 1e-12
+    end
+    # Four spin-one legs with the same direction have a constant invariant
+    # trace, different from the product of their independent means.
+    C = carrier((2,2,2,2))
+    trace4(S) = real(tr(C'*reduce(kron,fill(S,4))*C))
+    S = endpoint(2,0.83,0.0,0.0)
+    @test trace4(S) ≈ trace4(endpoint(2,0.83,1.2,0.8)) atol=1e-12
+    @test abs(trace4(S) - size(C,2)*(real(tr(S))/3)^4) > 1e-7
+end
+
+# Verify the local dimension inequality in integer
+# arithmetic after clearing half powers by raising everything to power 20.
+@testset "Admissibility and the second largest dimension" begin
+    for a in 0:24, b in 0:a, c in 0:b, d in 0:c
+        isodd(a+b+c+d) && continue
+        m = max(0, 1 + (min(a+b,c+d) - max(a-b,c-d)) ÷ 2)
+        m == 0 && continue
+        D, E, F, G = big.((a+1,b+1,c+1,d+1))
+        @test E*3 >= D && G >= m
+        @test D*E*F*G*3 >= D^2*m^2
+        @test m^4 * D^10 * m^6 <= 3^5 * (D*E*F*G)^5
     end
 end
