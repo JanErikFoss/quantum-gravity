@@ -1,0 +1,113 @@
+using LinearAlgebra, Random, Test
+BLAS.set_num_threads(1)
+
+# Integrate the uncentred and centred formulas separately with Gauss-Legendre.
+function rule(n)
+    k = 1:n-1
+    eig = eigen(SymTridiagonal(zeros(n), k ./ sqrt.(4k.^2 .- 1)))
+    (eig.values .+ 1) ./ 2, eig.vectors[1,:].^2
+end
+@testset "Magnetic envelope" begin
+    t, weights = rule(384)
+    for n in (0,1,2,5,9,13), r in (0.02,0.5,1.7,3.0)
+        b = 1 .- (1-exp(-2r)).*t
+        u = exp(-2r).*t ./ b
+        kernel = 1 .+ 4sinh(r/2)^2 .* t .* (1 .- t)
+        total = 0.0
+        for h in 0:n
+            mass(x) = binomial(n,h) .* x.^h .* (1 .- x).^(n-h)
+            uncentred = (n+1)*exp(-r).*sqrt.(mass(t).*mass(u))./b
+            centred = (n+1)*dot(weights,mass(t)./kernel.^(1+n/2))
+            @test dot(weights,uncentred) ≈ centred atol=2e-10
+            @test centred <= 1+1e-10
+            @test abs(dot(weights,uncentred.*cis.(0.4n.*log.(b)))) <= centred+1e-10
+            total += centred
+        end
+        @test total <= (n==0 ? r/sinh(r) : 4/sinh(r/2)^2)+1e-9
+    end
+end
+
+# Construct the invariant space directly from the total Casimir.
+function generators(n)
+    raising = diagm(1 => sqrt.([k*(n+1-k) for k in 1:n]))
+    ((raising+raising')/2, (raising-raising')/(2im), Diagonal(n/2:-1:-n/2))
+end
+function carrier(ns)
+    generators_by_leg = generators.(ns)
+    dims = ns .+ 1
+    total(axis) = sum(1:4) do k
+        factors = [j == k ? generators_by_leg[j][axis] : Matrix{Float64}(I,dims[j],dims[j]) for j in 1:4]
+        reduce(kron,reverse(factors))
+    end
+    eig = eigen(Hermitian(sum(total(a)^2 for a in 1:3)))
+    @test minimum(eig.values) > -1e-10
+    @test count(<(1e-10),eig.values) > 0
+    eig.vectors[:,eig.values .< 1e-10]
+end
+function localcheck(ns,rng)
+    C=carrier(ns)
+    dims=ns .+ 1
+    S=map(dims) do d
+        U=Matrix(qr(randn(rng,ComplexF64,d,d)).Q)
+        U*Diagonal(rand(rng,d))*U'
+    end
+    B=C'*reduce(kron,reverse(S))*C
+    largest=sort(collect(dims),rev=true)
+    @test norm(B)^2<=prod(sum(abs2,s) for s in S)/prod(largest[1:2])+1e-12
+    pairs=prod(real(tr(s))*opnorm(s) for s in S)
+    for i in 1:4
+        d=dims[i]
+        order=(i,filter(!=(i),1:4)...,5)
+        T=reshape(permutedims(reshape(C,dims...,size(C,2)),order),d,:,size(C,2))
+        partial=sum(T[j,:,:]*T[j,:,:]' for j in 1:d)
+        @test norm(d*partial^2-partial)<1e-11
+        @test tr(partial) ≈ size(C,2)
+        @test opnorm(B)<=real(tr(S[i]))/d*prod(opnorm(S[j]) for j in 1:4 if j!=i)+1e-12
+        @test real(tr(B))<=opnorm(S[i])/d*prod(real(tr(S[j])) for j in 1:4 if j!=i)+1e-12
+        @test norm(B)^2<=pairs/d^2+1e-12
+    end
+end
+
+@testset "partial trace and projected singular weights" begin
+    rng=Xoshiro(105)
+    for ns in ((0,2,2,2),(1,1,1,1),(2,2,2,2),(1,2,3,2),(3,3,2,4),(6,2,2,2))
+        localcheck(ns,rng)
+    end
+end
+
+# Full K5, doubled spin 1. Explicitly sum all 2^10 paired magnetic labels.
+# The SVD bases at the two ends need not agree. Absorb dual bridges in them.
+function k5check(rng,flat)
+    edges=[(i,j) for i in 1:5 for j in i+1:5]
+    incident=[[e for e in eachindex(edges) if v in edges[e]] for v in 1:5]
+    basis()=Matrix(qr(randn(rng,ComplexF64,2,2)).Q)
+    frames=[(basis(),basis()) for _ in edges]
+    sig=[flat ? ones(2) : rand(rng,2) for _ in edges]
+    C=carrier((1,1,1,1))
+    nodes=map(1:5) do i
+        legs=[frames[e][edges[e][1]==i ? 1 : 2] for e in incident[i]]
+        C'*reduce(kron,reverse(legs))
+    end
+    vertex=zeros(ComplexF64,32)
+    for m in CartesianIndices(ntuple(_->2,10))
+        columns=map(1:5) do i
+            idx=1+sum((m[e]-1)<<(j-1) for (j,e) in enumerate(incident[i]))
+            nodes[i][:,idx]
+        end
+        vertex .+= prod(sig[e][m[e]] for e in 1:10)*reduce(kron,columns)
+    end
+    localnorm=prod(1:5) do i
+        weights=reduce(kron,reverse(sig[incident[i]]))
+        norm(nodes[i]*Diagonal(weights)*nodes[i]')
+    end
+    bound=prod(maximum(t)*sum(t) for t in sig)/2^5
+    @test 0<norm(vertex)^2<=localnorm+1e-12
+    @test localnorm<=bound+1e-12
+    @test localnorm<=prod(sum(abs2,t) for t in sig)/2^5+1e-12
+end
+@testset "K5 contraction versus local bounds" begin
+    rng=Xoshiro(531)
+    for _ in 1:4, flat in (true,false)
+        k5check(rng,flat)
+    end
+end
