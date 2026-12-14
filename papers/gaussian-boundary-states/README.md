@@ -2,33 +2,27 @@
 
 [Research collection](../../README.md) · Jan Erik Sola Foss · 14 December 2026 · **[Download PDF](when-two-boundary-displacement-planes-admit-no-common-gaussian-vacuum.pdf)**
 
-*Can one Gaussian vacuum work for two propagation times?*
+*Can one pure Gaussian close the coherent frame at two different propagation durations?*
 
-An adapted pure Gaussian can close one tested displacement plane yet fail across interval lengths. A spectral condition excludes a common compatible metric for two of the sampled axes.
+For two symplectic displacement planes the criterion is that the product of their symplectic reflections be diagonalizable over the complex numbers with all eigenvalues on the unit circle. The proof uses a common invariant metric and a compatible complex structure.
 
-## Motivation
+## Three axes at two durations
 
-Positive-frequency preparation requires a consistent complex structure on the boundary phase space. Choosing a separate vacuum at each duration can absorb a mismatch into the preparation and obscure the gluing problem.
+The paper compares four and eight steps at a wavelength of 128 cells. The excess measures a normalized coherent overlap after transferring a metric fitted at four steps.
 
-## Construction
+| Axis | Transferred excess | Common metric with matched configurations |
+| --- | ---: | --- |
+| 1 | 28.15% | Exists for the supplied matched planes |
+| 2 | 26.35% | Excluded by an excessive trace |
+| 3 | 25.99% | Excluded by a negative trace of a square |
 
-For a nondegenerate plane U with orthonormal columns and symplectic form J, take Kᵤ=√[−(UᵀJU)²] and perform the same construction on its symplectic complement. Transport the block metric back by congruence. If two planes are complex for one compatible positive metric, their symplectic projectors P and Q are orthogonal projectors in that metric. On ran P the product PQ acts as PQP, a positive contraction. Its spectrum must lie in [0,1].
+On axis 1 the stored configuration subspaces differ by less than $2\times10^{-14}$ in projector norm. Replacing the second configuration basis by the first changes the exact verdict. The physical conclusion for this axis remains open. The two other exclusions survive this control.
 
-## Results
-
-A single-plane fit has reported off-diagonal excess below 4 × 10⁻²⁷ but squared vacuum overlap only 0.18–1.7%. Reusing the four-step fit at eight steps gives 26.0–28.2% worst excess. On axis 2 an eigenvalue reaches 1.0277929562. On axis 3 the maximum imaginary magnitude is 0.00101313. Either violation excludes compatibility for the corresponding exact matrices if numerical uncertainties are sufficiently small.
-
-## Interpretation and limits
-
-The first axis passes the necessary test, which alone cannot construct a compatible vacuum. The probes use a fixed reference chart and truncated spin and shape response. Enlarging the boundary or changing the physical phase embedding changes the projectors.
-
-## Related literature
-
-[Lorentzian spinfoam propagator](https://arxiv.org/abs/1109.6538) · [Polyhedra in loop quantum gravity](https://arxiv.org/abs/1009.3402)
+[Six regenerated planes](supplement/data/) and an [independent Julia check](supplement/julia/verify_planes.jl) make the exact signs reproducible. These tests concern a finite spin-and-shape model. They do not bound the error of the microscopic solver or determine a physical vacuum. See [Hackl and Bianchi on Gaussian structures](https://arxiv.org/abs/2010.15518).
 
 ## Research and authorship
 
-Jan Erik Sola Foss initiated the project. GPT-6.2 was used through OpenAI Codex for research and code development. This manuscript was drafted with AI assistance from the project records. Independent specialist review is pending.
+Jan Erik Sola Foss initiated the project. GPT-6.2 was used through OpenAI Codex for the original research and code development. The revised analysis and manuscript were prepared with AI assistance. Independent specialist review is pending.
 
 ## Related papers
 

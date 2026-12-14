@@ -12,45 +12,103 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-An adapted pure Gaussian can close one tested displacement plane yet fail across interval lengths. A spectral condition excludes a common compatible metric for two of the sampled axes.
+A pure Gaussian fitted to a boundary displacement plane at one duration need not close the coherent-state frame at another. We give a finite-dimensional criterion for two symplectic subspaces to admit a common compatible metric, using the product of their symplectic reflections. In a spin-and-shape boundary model we reproduce a 26--28 percent excess when transferring a four-step fit to eight steps. Two axes violate exact trace inequalities even after imposing a common configuration subspace. The first axis changes verdict under a configuration adjustment at roundoff scale. These tests concern a specified phase embedding and leave the physical vacuum undetermined.
 \end{abstract}
 
-\section{Setting}
-Positive-frequency preparation requires a consistent complex structure on the boundary phase space. Choosing a separate vacuum at each duration can absorb a mismatch into the preparation and obscure the gluing problem.
+\section{A frame comparison}
+A bosonic pure Gaussian defines compatible metric, symplectic and complex structures~\cite{hackl}. When one uses boundary states to compare different propagation intervals, changing the Gaussian at each interval also changes the boundary identification. We ask whether a single choice makes two specified families of displacements complex subspaces. This is a kinematic requirement in the present model, distinct from establishing a propagator from a spin-foam amplitude~\cite{bianchi}.
 
-\section{Compatibility test}
-For a nondegenerate plane \(U\) with orthonormal columns and symplectic form \(J\), take \(K_U=\sqrt{-(U^{\mathsf T}JU)^2}\) and perform the same construction on the symplectic complement. Transport the block metric back by congruence.
-
-If both planes are complex for one compatible positive metric, their symplectic projectors \(P,Q\) are orthogonal projectors in that metric. On the range of \(P\), the product \(PQ\) acts as the positive contraction \(PQP\). Hence
+In real coordinates \((\Re z,\Im z)\) put
+\[
+ J=\begin{pmatrix}0&-I\\ I&0\end{pmatrix},\qquad
+ \omega(x,y)=x^{\mathsf T}Jy .
+\]
+Start with the unit Gaussian and normalized overlaps
+\(\langle s|t\rangle=\exp[-(\|s\|^2+\|t\|^2)/2+s^\dagger t]\).
+For an intermediate coherent displacement in a real subspace \(U\), integrate the product of the overlaps from \(d/2\) to \(w\) and from \(w\) to \(-d/2\), with \(d\in U\). Normalize the Lebesgue measure by \(\int_U e^{-\|w\|^2}dw=1\). The integrand is \(e^{-\|d\|^2/4-\|w\|^2+i(Jd)\cdot w}\). Dividing the integral by the direct overlap gives
 \begin{equation}
- 0\le \langle x,PQP x\rangle_G\le\langle x,x\rangle_G,\qquad
- \operatorname{spec}(PQ|_{\operatorname{ran}P})\subseteq[0,1].
+ \exp\left(\|(I-\Pi_U)Jd\|^2/4\right)
 \end{equation}
-A violation excludes a common metric, subject to the numerical sensitivity of the eigenvalues.
+where \(\Pi_U\) is the Euclidean orthogonal projector. Equality for all \(d\) is equivalent to \(JU=U\). We report the maximum ratio minus one for unit displacements in a specified configuration subspace of \(U\). This restricted diagnostic alone need not test every direction.
 
+\section{One plane and two planes}
+A compatible metric is a symmetric positive matrix \(G\) with \(GJG=J\). The associated complex structure \(G^{-1}J\) squares to \(-I\). Applying \(G^{1/2}\) to all displacement columns restores the unit metric and standard complex structure, since the positive square root is symplectic.
 
-\newpage
-\section{Results}
-A single-plane fit has reported off-diagonal excess below \(4\times10^{-27}\) but squared vacuum overlap only 0.18--1.7\%. Reusing the four-step fit at eight steps gives 26.0--28.2\% worst excess. On axis 2 an eigenvalue reaches 1.0277929562. On axis 3 the maximum imaginary magnitude is 0.00101313. Either violation excludes compatibility for the corresponding exact matrices if numerical uncertainties are sufficiently small.
+For a symplectic subspace with full-rank basis \(A\), its symplectic projector and reflection are
+\[
+ P=A(A^{\mathsf T}JA)^{-1}A^{\mathsf T}J,\qquad R_P=2P-I .
+\]
+The kernel of \(P\) is the symplectic complement, so \(R_P\) preserves \(\omega\). To adapt the metric to this one plane, take Euclidean orthonormal bases \(U,V\) of the plane and its symplectic complement separately. Put \(S=[U\ V]\) and \(K(W)=\sqrt{-(W^{\mathsf T}JW)^2}\). Then
+\[
+ G=S^{-\mathsf T}\operatorname{diag}(K(U),K(V))S^{-1}.
+\]
+Indeed the form in this basis is block diagonal. In either block its skew matrix divided by its positive polar factor squares to \(-I\). The resulting complex structure preserves both blocks. This construction demonstrates existence for one plane, with no cost constraint on squeezing.
+
+\subsection{An exact joint criterion}
+\paragraph{Proposition.}
+Two real symplectic subspaces in finite dimension, with symplectic projectors \(P,Q\), admit a common compatible metric making both complex if and only if \(R_P R_Q\) is diagonalizable over \(\mathbb C\) with all eigenvalues of modulus one.
+
+\begin{proof}
+For a compatible metric, a complex subspace has the same symplectic and metric complements. Both reflections would therefore be isometries for that metric, as would their product.
+
+Conversely, write \(R=R_PR_Q\). The spectral condition makes all integer powers of \(R\) bounded in a fixed norm. Every word in the two involutions is \(R^k\) or \(R^k R_P\). Thus the generated group has compact closure in the symplectic group. Average a positive Euclidean form over this compact group with its normalized Haar measure to obtain an invariant positive form \(H\). The operator \(L=H^{-1}J\) is skew-adjoint for \(H\) and commutes with the group. Its positive polar factor \(D=(-L^2)^{1/2}\) in that metric also commutes with the group. Now \(G=HD\) is symmetric positive and \(G^{-1}J=D^{-1}L\) squares to \(-I\), equivalently \(GJG=J\). This complex structure preserves the positive eigenspaces of both reflections.
+\end{proof}
+
+The proof uses standard compact-group averaging and polar decomposition. In particular the unit circle test must include diagonalizability. A nontrivial Jordan block would allow unbounded powers.
+
+\subsection{Tests with small matrices}
+For plane bases \(A,B\), define \(D(A,B)=(A^{\mathsf T}JA)^{-1}A^{\mathsf T}JB\). The compression of \(PQP\) to the first plane is represented by
+\[
+ C=D(A,B)D(B,A).
+\]
+If the metric exists, this is a positive contraction in the induced metric, since for \(Px=x\), \(\langle x,PQPx\rangle_G=\|Qx\|_G^2\le\|x\|_G^2\).
+In dimension \(m\) two necessary inequalities are
+\begin{equation}
+ \operatorname{tr} C\le m,\qquad \operatorname{tr}((I-C)^2)\ge0 .
+\end{equation}
+They avoid having to distinguish nearly multiple eigenvalues numerically.
+
+We also use a sufficient test for equal-dimensional planes when \(C\) is diagonalizable with spectrum strictly inside \((0,1)\). The map \(Q\) from the first plane to the second is then bijective, and the planes have trivial intersection. For every eigenvector \(e\) of \(C\), the span of \(e,Qe\) is invariant under both projectors. In this basis \(R_PR_Q\) has determinant one and trace \(4\lambda-2\), hence two distinct unit-modulus eigenvalues. These two-dimensional blocks span the sum. The sum is symplectic since its block Gram matrix has invertible diagonal blocks and Schur complement congruent to a nonsingular form times \(I-C\) (equivalently, eliminate the second block to get \((A^{\mathsf T}JA)(I-C)\)). On its symplectic complement the product is the identity. The proposition applies.
+
+\section{Reconstruction in a fixed boundary chart}
+The example uses the periodic spin-and-shape calculation with mesh parameter \(n=8\), wavelength 128 cells, \(\gamma=0.01\), reference spin parameter \(1048576\), and intervals of four and eight steps. For each coordinate axis take the two transverse traceless polarizations with real cosine and sine components. Their lower-boundary configuration columns combine 24 spin components with twelve complex shape components. The phase columns use the imaginary spin response to upper-boundary probes and the complex lower shape response. The real spin tilt is omitted in this comparison. The microscopic calculation and the polarizations are fixed before fitting the metric.
+
+Realifying the four configuration and four phase columns gives one \(72\times8\) array per axis and duration. We supply all six arrays. The four-step metric is fitted to the entire eight-dimensional span. We then measure the excess for unit transformed configuration displacements at eight steps. Refitting at each duration reduces that diagnostic below \(10^{-19}\) in our replay.
 
 \begin{center}\small
-\begin{tabular}{@{}lrr@{}}\toprule
-Axis & Diagnostic & Outcome\\\midrule
-First & Spectrum in \([0,1]\) & Inconclusive\\
-Second & Eigenvalue \(1.0277929562\) & Above one\\
-Third & \(\max|\operatorname{Im}\lambda|=0.00101313\) & Nonreal\\
-\bottomrule\end{tabular}\par\smallskip\emph{Necessary spectral test for a common positive metric.}\end{center}
+\begin{tabular}{rrrr}\toprule
+Axis & Transferred excess & \(\operatorname{tr}C\) & \(\operatorname{tr}((I-C)^2)\)\\\midrule
+1&0.281501&7.207339&0.313629\\
+2&0.263506&8.055308&0.001545\\
+3&0.259922&7.999258&\(-3.96804\times10^{-6}\)\\\bottomrule
+\end{tabular}
+\end{center}
+A failed transfer only rejects one fitted metric. The second row violates the first trace inequality, and the third violates the second. These are exact sign tests on the supplied binary64 entries interpreted as rationals. They do not incorporate numerical error in forming those entries. The corresponding floating-point diagnostics include a real eigenvalue \(1.027793\) on axis 2 and an imaginary part of magnitude \(0.00101313\) on axis 3.
 
-\section{Scope and interpretation}
-The first axis passes the necessary test, which alone cannot construct a compatible vacuum. The probes use a fixed reference chart and truncated spin and shape response. Enlarging the boundary or changing the physical phase embedding changes the projectors.
+\section{Sensitivity to the common configuration}
+At the two durations the configuration subspaces are intended to describe the same intrinsic cap. Their Euclidean orthogonal projectors differ in spectral norm by \(1.89\times10^{-14}\), \(9.86\times10^{-15}\) and \(9.84\times10^{-15}\), respectively. We therefore compare two explicit interpretations of the data.
 
-\paragraph{Research record.} The \href{https://github.com/JanErikFoss/quantum-gravity/tree/main/papers/gaussian-boundary-states/supplement}{companion materials} include source excerpts and selected Julia calculations. The numerical results are drawn from the archived studies.
+\paragraph{Stored arrays.}
+On axis 1 the raw compression passes the two trace tests. For these rational inputs we compute a monic quartic \(f\) by Newton recursion on half the power traces, then verify that \(\det(tI-C)=f(t)^2\) by the full recursion. If all roots lay in \([0,1]\), the product rule would give \(f'(1)\ge0\). Instead \(f'(1)\simeq-3.09\times10^{-33}\). Its sign is exact for the parsed inputs. Such a small violation is unsuitable as evidence about the intended geometry.
+
+\paragraph{Matched configuration.}
+Replace the eight-step configuration by the four-step columns \(X\), keeping each phase block fixed. The common subspace is symplectic in the supplied arrays. Project both phase blocks into its symplectic complement by subtracting \(X D(X,\cdot)\). Each residual plane has dimension four. The trace obstructions persist there for axes 2 and 3. For axis 1 the reduced compression is annihilated by a monic quadratic with approximate coefficients
+\[
+ f(t)=t^2-1.603669395512185\,t+0.603801049409355 .
+\]
+The exact rational evaluations have signs \(+,-,+\) at \(0,4/5,1\), respectively. Thus there are two distinct roots inside \((0,1)\). The annihilating relation ensures diagonalizability. The sufficient test gives a common compatible metric on this complement, and the one-plane construction supplies the metric on \(X\). Combining the two gives existence on the full space.
+
+\section{Scope}
+The first axis changes verdict at the precision of configuration matching. No definite obstruction for its underlying physical data follows. On the other two axes both tests reject a common metric within the sampled model. We have no certified bound on displacement errors from the microscopic solver. The test is sensitive to the chosen shape and spin-phase embedding. A larger boundary space or a different boundary measure would require a separate calculation. Even a feasible common metric would still need a dynamical derivation and a gluing test.
+
+\paragraph{Reproduction.}
+The companion code regenerates the six planes with the modified solver and independently verifies the algebra and frame diagnostics from text matrices. The latter check requires no spin-foam installation.
+
 
 \paragraph{Research and authorship.} Jan Erik Sola Foss initiated the project. GPT-6.2 was used through OpenAI Codex for research and code development. This manuscript was drafted with AI assistance from the project records. Independent specialist review is pending.
 
-\renewcommand{\refname}{Related literature}
 \begin{thebibliography}{9}
-\bibitem{ref1} E. Bianchi and Y. Ding, \emph{Lorentzian spinfoam propagator}, \href{https://arxiv.org/abs/1109.6538}{arXiv:1109.6538}.
-\bibitem{ref2} E. Bianchi, P. Donà and S. Speziale, \emph{Polyhedra in loop quantum gravity}, \href{https://arxiv.org/abs/1009.3402}{arXiv:1009.3402}.
+\bibitem{hackl} L. Hackl and E. Bianchi, \emph{Bosonic and fermionic Gaussian states from Kähler structures}, \href{https://arxiv.org/abs/2010.15518}{arXiv:2010.15518}.
+\bibitem{bianchi} E. Bianchi and Y. Ding, \emph{Lorentzian spinfoam propagator}, \href{https://arxiv.org/abs/1109.6538}{arXiv:1109.6538}.
 \end{thebibliography}
 \end{document}
