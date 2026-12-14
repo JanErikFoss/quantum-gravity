@@ -12,42 +12,81 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Adding the Gaussian density term to one stationary coefficient changes the sign of a common real source curvature on two geometries. The observable is a derivative of the log magnitude of a local contribution.
+We reconstruct four real source derivatives of a local Lorentzian EPRL stationary contribution after a finite sum over four admissible bulk spins. On two nearby geometries, one fixed source direction has positive leading curvature and negative curvature after including the Gaussian density and determinant. The corrected real Hessians each have one negative and three positive numerical eigenvalues. Independent source directions test the reconstruction, and a chart change tests the density convention. The correction dominates the leading response along the selected direction. Without a bound on higher terms or a physical cycle coefficient the sign cannot be assigned to the full amplitude.
 \end{abstract}
 
-\section{Setting}
-A real probability measure would impose convexity on its log moment generator. A complex saddle coefficient carries no corresponding positivity guarantee. We therefore compare the same source direction before and after including fluctuations.
+\section{Which curvature is measured?}
+A positive probability law has a convex log moment generator. A complex spin weight evaluated on one stationary branch has no corresponding positivity property. We study a derivative of the log magnitude of one contribution to the Lorentzian EPRL model~\cite{eprl}. Previous work analyzes complex critical points on curved backgrounds~\cite{han} and the quadratic effective action under geometric variation~\cite{qu}. Here the exterior geometry is fixed during differentiation. We probe four independent internal spin sources and keep the Gaussian prefactor.
 
-\section{Stationary and Gaussian terms}
-Fix face 28 and sum the admissible doubled spins on faces \(13,29,19,25\) with source \(\exp[t^{\mathsf T}(n-n_0)/L]\), where \(L=524288/\gamma\) and \(\gamma=2\times10^{-7}\). Let \(x_*(t)\) solve the microscopic stationary equations and set \(H=S_{xx}(x_*(t),t)\). Differentiation along the branch gives
+\subsection{Region and spin source}
+Use the six-simplex filling of the overlapping moves in the accompanying curvature study. The initial cells adjoin vertices 9 and 10 separately to \((1,5,6,8)\) and \((1,2,6,8)\). The first move inserts edge \((9,10)\), and the second replaces \((1,6,8)\) by \((2,9,10)\). In the supplied geometry routine the exterior squared intervals are \(q_e^0(1+v\,m_e)\), with the reference packet's mismatch direction \(m\) and zero flat displacement. Solve the classical interior edge equation at each \(v\) before constructing the microscopic data. We use \(v=0.002,0.005\), \(\gamma=2\times10^{-7}\) and 237 microscopic coordinates. The pivot spin label \(n_{28}\) is respectively \(567898563180\) and \(568103673058\).
+
+Let \(n=2j\) denote the four integer spin labels in face order \((13,29,19,25)\). Insert
+\begin{equation}
+ \exp[t^{\mathsf T}(n-n_0)/L],\qquad
+ L=524288/\gamma,\quad t\in\mathbb R^4 .
+\end{equation}
+Here \(n_0\) is the fixed reference label vector. The sum retains the finite tetrahedral parity and polygon restrictions and the spin weights of the reference calculation. The logarithm of this sum, together with the remaining microscopic action, defines \(S(x,t)\) locally where the sum is nonzero. The centering changes the linear source term only.
+
+\section{Reduction and chart dependence}
+Assume a nonsingular gauge-fixed saddle with \(S_x(x_*(t),t)=0\). Write \(H=S_{xx}\) on this branch. Differentiation gives \(x_*'=-H^{-1}S_{xt}\) and
 \begin{align}
- C&=S_{tt}-S_{tx}H^{-1}S_{xt},\\
- M&=C+\frac{d^2}{dt^2}\left[
-      \log\mu(x_*(t))-\tfrac12\log\det H(t)\right]_{t=0}.
+ C&=\partial_t^2 S_*(0)=S_{tt}-S_{tx}H^{-1}S_{xt},\\
+ P&=\partial_t^2\big[\log\mu(x_*(t))-\tfrac12\log\det H(t)\big]_{t=0},
+ \qquad M=C+P .
 \end{align}
-The density must transform together with the Hessian. A real unit direction \(u\) probes the curvature \(u^{\mathsf T}\operatorname{Re}(M)u\) of the log magnitude of the local coefficient.
+The density includes the Haar, orbit and projective factors in the native chart. The determinant logarithm is relative to the anchor and uses a local continuous branch. All stationary derivatives use transpose without conjugation. For real unit \(d\), the reported curvature is \(d^{\mathsf T}\Re(M)d\). This is neither a probability variance nor an eigenvalue of the physical Hamiltonian.
 
-\newpage
-\section{Results}
-At \(v=0.002\) and 0.005 the same test direction gives leading curvatures \(1.13787\times10^{-13}\) and \(1.01344\times10^{-13}\). The corrected values are \(-8.22414\times10^{-11}\) and \(-3.25495\times10^{-11}\). On the first geometry twelve paired directions overdetermine ten independent entries. On the second, ten directions give a design condition number of 3.99.
+The fixed-geometry covariance \(S_{tt}\) and its geometry correction almost cancel. The ratios \(\|S_{tt}\|_F/\|C\|_F\) are about \(5.65\times10^{10}\) and \(6.28\times10^{10}\). We retain the anchor matrices at high precision and separately compare the directional action fits with the saved Schur complements.
 
+\subsection{A coordinate control}
+For an analytic chart \(x=x(z)\) with nonsingular Jacobian \(B\), stationarity kills the term in the Hessian proportional to \(S_x\). Hence \(H_z=B^{\mathsf T}H_x B\) and the transformed density is \(\mu_z=\mu_x\det B\) in an oriented local chart. The two logarithmic Jacobians cancel. This accounts for the combined prefactor's invariance through the Gaussian order.
+
+At \(v=0.005\), the recorded test changes coordinate 107 by \(x_p=z_p+c z_p^2/2\) in displacements from the anchor. The code chooses the coordinate with largest initial response slope and sets \(c=1/(16h|x'_p|)\), \(h=0.005\). The determinant and density curvatures shift by approximately \(+314.967\) and \(-314.967\) in their real parts. The norm of the separately recorded complex sum of changes is \(6.40\times10^{-27}\). Rounded component values alone cannot resolve this remainder. This test checks a convention and does not estimate higher fluctuation orders.
+
+\section{Reconstructing the quadratic forms}
+Use a Frobenius-orthonormal basis of real symmetric four-by-four matrices. Each unit direction \(d\) gives a design row with diagonal entries \(d_i^2\) and off-diagonal entries \(\sqrt2\,d_id_j\). Fit the complex directional action and prefactor data separately by least squares. We add the fitted prefactor to the anchor \(C\) and use the action fit as a cross-check.
+
+For a log contribution \(F\) subtract its zero-source value and put
+\(D_h=[F(hd)+F(-hd)-2F(0)]/h^2\). At the first geometry use all twelve \((e_i\pm e_j)/\sqrt2\) with \(i<j\) and \(h=0.005\). The stationary predictor uses the linear tangent and a quadratic correction from the even force. The six signed differences determine the off-diagonals. Pair sums determine the four diagonal entries with two redundant trace relations. The design condition number is \(\sqrt3\). Holding out the twelfth prefactor response and fitting the first eleven gives absolute error below \(10^{-24}\).
+
+At the second geometry orthogonalize the two supplied seeds and complete them to a basis by QR. Measure the four basis directions and the six normalized pair sums. Use independent stationary solves at offsets \(\pm h,\pm h/2\), \(h=0.05\), with Richardson estimate \((4D_{h/2}-D_h)/3\). The design condition number is \(3.99215\). The Euclidean norm of the ten prefactor step changes divided by the least design singular value is \(5.94\times10^{-24}\). This measures observed step sensitivity under inversion. It is not a bound on a missing asymptotic order.
+
+\subsection{A failed validation and its resolution}
+The original second-geometry run emitted all ten rows and then failed a validation assertion. The fifth row, the second QR axis, had been compared directly with the original second seed. The absolute inner product of these unit vectors is \(0.951392\). Their prefactor responses differ by \(3.79\times10^{-12}\), well above the asserted tolerance. We retain the rows and evaluate the fitted form on the actual seed. In a basis with columns \(B\), this requires coordinates \(B^{\mathsf T}d\), rather than the second coordinate vector. A separate source solve on that direction agrees with the corrected complex prediction within \(1.33\times10^{-27}\). An additional mixed direction gives an independent check on the interpolation.
+
+\section{Signs and numerical controls}
+For both geometries the same original direction is used, displayed here to seven decimal places and supplied at full recorded precision.
+\[
+ d=(-0.2475509,-0.8465429,-0.1534004,0.4455916)^{\mathsf T}.
+\]
 \begin{center}\small
-\begin{tabular}{@{}lrr@{}}\toprule
-Geometry \(v\)& Stationary action & Including the Gaussian term\\\midrule
-0.002 & \(1.13787\times10^{-13}\) & \(-8.22414\times10^{-11}\)\\
-0.005 & \(1.01344\times10^{-13}\) & \(-3.25495\times10^{-11}\)\\
-\bottomrule\end{tabular}\par\smallskip\emph{Real curvatures along the same source direction.}\end{center}
+\begin{tabular}{lrr}\toprule
+Quantity & \(v=0.002\) & \(v=0.005\)\\\midrule
+\(d^{\mathsf T}\Re C d\)&\(1.13787\,10^{-13}\)&\(1.01344\,10^{-13}\)\\
+\(d^{\mathsf T}\Re M d\)&\(-8.22414\,10^{-11}\)&\(-3.25495\,10^{-11}\)\\
+Negative eigenvalue of \(\Re M\)&\(-1.51408\,10^{-10}\)&\(-5.94690\,10^{-11}\)\\
+Smallest positive eigenvalue&\(4.07465\,10^{-15}\)&\(3.88171\,10^{-15}\)\\
+Middle positive eigenvalue&\(2.36483\,10^{-14}\)&\(2.07566\,10^{-14}\)\\
+Largest positive eigenvalue&\(1.08270\,10^{-12}\)&\(9.52215\,10^{-13}\)\\
+Relative action fit discrepancy&\(4.67\,10^{-17}\)&\(3.86\,10^{-16}\)\\\bottomrule
+\end{tabular}
+\end{center}
+The sign-aligned negative eigenvectors make an angle of \(0.5882^\circ\) in the common ordered face chart. The smallest numerical leading eigenvalues are \(7.74\times10^{-24}\) and \(3.69\times10^{-24}\). We do not infer exact positive definiteness from them. The direct positive leading curvatures in the table are much larger than those small eigenvalues.
 
-\section{Scope and interpretation}
-A nonlinear coordinate change shifts the two component curvatures by about +314.967 and \(-314.967\) while their complex sum changes by \(6.40\times10^{-27}\). This checks the density convention. The large correction relative to the leading curvature also makes the next fluctuation order consequential. Cycle weights and other saddles remain unknown.
+The portable fit uses printed directional values, explaining its larger first action discrepancy compared with \(7.15\times10^{-20}\) from the original high-precision predictor records. Three separate checks at the first geometry and two at the second give absolute errors below \(5.2\times10^{-25}\) for the complex corrected curvature. In particular the first geometry has a positive corrected control of \(6.05\times10^{-13}\) along the normalized direction proportional to \((0.283989,-0.323313,0.902673,0)\). The response is indefinite, even though the largest mode in absolute value is negative.
 
-\paragraph{Research record.} The \href{https://github.com/JanErikFoss/quantum-gravity/tree/main/papers/gaussian-curvature-reversal/supplement}{companion materials} include source excerpts and selected Julia calculations. The numerical results are drawn from the archived studies.
+\section{Limits and reproduction}
+The supplement contains 84 nonzero-source nodes, 27 directional reports and the three anchor matrices per geometry. The replay differences the printed nodes, accounts for their limited decimal precision and fits the two forms. It does not reconstruct the microscopic action or establish a uniform stationary-phase expansion.
+
+The large prefactor response relative to the leading curvature makes control of the next term essential for a prediction about the full sum. Moreover the selected saddle could have zero cycle coefficient or interfere with other contributions. The physical integration cycle, higher-order remainder and stability across triangulations remain open.
+
 
 \paragraph{Research and authorship.} Jan Erik Sola Foss initiated the project. GPT-6.2 was used through OpenAI Codex for research and code development. This manuscript was drafted with AI assistance from the project records. Independent specialist review is pending.
 
-\renewcommand{\refname}{Related literature}
 \begin{thebibliography}{9}
-\bibitem{ref1} M. Han, Z. Huang, H. Liu and D. Qu, \emph{Complex critical points and curved geometries in four-dimensional Lorentzian spinfoam quantum gravity}, \href{https://arxiv.org/abs/2110.10670}{arXiv:2110.10670}.
-\bibitem{ref2} M. Han, Z. Huang, H. Liu, D. Qu and Y. Wan, \emph{Spinfoam on Lefschetz Thimble: Markov Chain Monte-Carlo Computation of Lorentzian Spinfoam Propagator}, \href{https://arxiv.org/abs/2012.11515}{arXiv:2012.11515}.
+\bibitem{eprl} J. Engle, E. Livine, R. Pereira and C. Rovelli, \emph{LQG vertex with finite Immirzi parameter}, \href{https://arxiv.org/abs/0711.0146}{arXiv:0711.0146}.
+\bibitem{han} M. Han, Z. Huang, H. Liu and D. Qu, \emph{Complex critical points and curved geometries in four-dimensional Lorentzian spinfoam quantum gravity}, \href{https://arxiv.org/abs/2110.10670}{arXiv:2110.10670}.
+\bibitem{qu} D. Qu, S. Tobin, H. Liu and M. Han, \emph{Numerical implementation and tests of the quadratic effective action for Lorentzian spinfoam amplitudes}, \href{https://arxiv.org/abs/2611.25031}{arXiv:2611.25031}.
 \end{thebibliography}
 \end{document}

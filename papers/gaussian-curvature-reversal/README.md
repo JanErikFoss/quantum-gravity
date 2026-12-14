@@ -2,33 +2,28 @@
 
 [Research collection](../../README.md) · Jan Erik Sola Foss · 14 December 2026 · **[Download PDF](gaussian-curvature-reversal-in-a-partially-summed-eprl-saddle.pdf)**
 
-*Can the fluctuation determinant reverse the sign of a local response?*
+*Can the Gaussian contribution reverse the sign of a source curvature?*
 
-Adding the Gaussian density term to one stationary coefficient changes the sign of a common real source curvature on two geometries. The observable is a derivative of the log magnitude of a local contribution.
+At two geometries the same real four-face direction gives a positive curvature for the stationary action and a negative curvature after the determinant and measure are included. The observable is a derivative of the log magnitude of a local stationary coefficient.
 
-## Motivation
+| Geometry | Leading | Including Gaussian term |
+| --- | ---: | ---: |
+| 0.002 | 1.13787 × 10⁻¹³ | −8.22414 × 10⁻¹¹ |
+| 0.005 | 1.01344 × 10⁻¹³ | −3.25495 × 10⁻¹¹ |
 
-A real probability measure would impose convexity on its log moment generator. A complex saddle coefficient carries no corresponding positivity guarantee. We therefore compare the same source direction before and after including fluctuations.
+The corrected response has one negative and three positive numerical eigenvalues in both cases. The [portable reconstruction](supplement/julia/verify_source.jl) uses [84 recorded source nodes](supplement/data/) and tests five separately solved directions.
 
-## Construction
+## A control that initially failed
 
-Fix face 28 and sum admissible doubled spins on faces 13, 29, 19 and 25 with source exp[tᵀ(n−n₀)/L], L=524288/γ and γ=2 × 10⁻⁷. Eliminate the microscopic coordinates via stationarity. Differentiation gives C=S_tt−S_tx H⁻¹ S_xt. Add the total second derivative along the branch of log μ−½ log det H. The density must transform with the Hessian.
+The second basis vector after QR orthogonalization differs from the original source. Comparing their diagonal curvatures led to a failed assertion. Evaluating the full fitted matrix in the original direction gives a discrepancy below 1.33 × 10⁻²⁷ against a separate solve. The paper reports both comparisons.
 
-## Results
+## What remains open
 
-At v=0.002 and 0.005 the same test direction gives leading curvatures 1.13787 × 10⁻¹³ and 1.01344 × 10⁻¹³. The corrected values are −8.22414 × 10⁻¹¹ and −3.25495 × 10⁻¹¹. On the first geometry twelve paired directions overdetermine ten independent entries. On the second, ten directions give a design condition number of 3.99.
-
-## Interpretation and limits
-
-A nonlinear coordinate change shifts the two component curvatures by about +314.967 and −314.967 while their complex sum changes by 6.40 × 10⁻²⁷. This checks the density convention. The large correction relative to the leading curvature also makes the next fluctuation order consequential. Cycle weights and other saddles remain unknown.
-
-## Related literature
-
-[Complex critical points and curved geometries in four-dimensional Lorentzian spinfoam quantum gravity](https://arxiv.org/abs/2110.10670) · [Spinfoam on Lefschetz Thimble](https://arxiv.org/abs/2012.11515)
+The Gaussian correction is much larger than the leading curvature along this direction. Higher orders and the weight of this saddle in the physical integration cycle remain unknown. The result complements the [study of quadratic effective actions by Qu and collaborators](https://arxiv.org/abs/2611.25031).
 
 ## Research and authorship
 
-Jan Erik Sola Foss initiated the project. GPT-6.2 was used through OpenAI Codex for research and code development. This manuscript was drafted with AI assistance from the project records. Independent specialist review is pending.
+Jan Erik Sola Foss initiated the project. GPT-6.2 was used through OpenAI Codex for the original research and code development. The revised analysis and manuscript were prepared with AI assistance. Independent specialist review is pending.
 
 ## Related papers
 
