@@ -12,46 +12,73 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-For a fixed principal and secondary fine saddle, allowing arbitrary complex mixing leaves a substantial edge-response discrepancy when the first derivative cannot worsen.
+Can an additional stationary contribution repair both the mean and the projected response under refinement? We allow an arbitrary complex fraction of a measured secondary fine saddle. A mean constraint gives a disk of feasible fractions. A harmonic projection and a controlled polynomial residual bound the response error on the entire disk. At the reference geometry the initial edge discrepancy is 21.43801\%. Requiring the mean error to fall by half puts the estimated minimum edge discrepancy above 22.419\%. The result is conditional on the supplied stationary derivatives and the chosen two contributions.
 \end{abstract}
 
-\section{Setting}
-A relative saddle weight affects the mean and the connected second derivative simultaneously. Optimizing only the second derivative admits mixtures that fail an independently observable first-order condition.
+\section{Two stationary terms}
 
-\section{The feasible disk}
-Let \(B\) be the principal response, \(D\) the secondary difference, \(v\) the mean difference and \(d\) the coarse mean minus the principal mean. For source-independent external weights and normalized complex fraction \(z\) at the anchor, differentiating the log sum gives
-\begin{equation}
- C(z)=B+zD+z(1-z)vv^{\mathsf T},\qquad r(z)=d-zv.
-\end{equation}
-Analytic derivatives use transpose. The norm uses the Hermitian product. For \(v\ne0\) the condition \(\|r(z)\|\le f\|d\|\) restricts \(z\) to a disk,
-\begin{equation}
- |z-p|^2\le\frac{f^2\|d\|^2-\|d-pv\|^2}{\|v\|^2},
- \qquad p=\frac{v^\dagger d}{v^\dagger v}.
-\end{equation}
-A negative right-hand side means no fraction meets the mean constraint.
+The occurrence of complex critical points in Lorentzian spin foams \cite{complex} raises a practical question about comparisons between discretizations. Even without knowing a global contour coefficient, one can ask whether \emph{any} coefficient of a specified second saddle would suffice. We fix the coarse contribution and the identification of 24 standardized spin sources. The two fine contributions have external coefficients independent of the sources. Their sum at the anchor must be nonzero.
 
-\newpage
-\section{Results}
-At the reference \(p=-0.59966-0.01855i\) retains 34.33\% of the original mean error but raises the edge discrepancy to 23.04\%. At \(f=1\) the archived disk calculation brackets the optimum between 21.43654\% and 21.43668\%, against 21.43801\% initially. At \(f=0.5\) the lower estimate rises to 22.41937\%.
+Write $A,B$ for the coarse and principal fine log Hessians. The secondary fine Hessian is $B+D$. Let $d$ be the coarse minus principal mean and $v$ the secondary minus principal mean. If $z$ is the secondary fraction of the total complex amplitude at the anchor, differentiation of the logarithm gives
+\[
+ d_{\rm residual}=d-zv,\qquad C(z)=B+zD+z(1-z)vv^{\mathsf T}.
+\]
+Indeed the second derivative of each term divided by that term is its log Hessian plus the outer product of its log gradient. Subtracting the outer product of the combined gradient yields the last term. Transpose is bilinear here. Norms use the Hermitian inner product.
 
-\begin{center}\small
-\begin{tabular}{@{}lrr@{}}\toprule
-Allowed mean fraction \(f\) & Lower estimate & Feasible discrepancy\\\midrule
-1.00 & \(21.43654\%\) & \(21.43668\%\)\\
-0.75 & \(21.90382\%\) & \(21.90510\%\)\\
-0.50 & \(22.41937\%\) & \(22.42449\%\)\\
-\bottomrule\end{tabular}\par\smallskip\emph{Numerical brackets for the minimum edge discrepancy at the reference.}\end{center}
+For $v\ne0$ let $p=v^\dagger d/(v^\dagger v)$. Orthogonality of $d-pv$ to $v$ gives
+\[
+ \|d-zv\|^2=\|d-pv\|^2+|z-p|^2\|v\|^2 .
+\]
+To retain at most a fraction $f$ of the initial mean error, the squared disk radius is $R^2=(f^2\|d\|^2-\|d-pv\|^2)/\|v\|^2$. Negative values mean infeasibility. At the reference point $p=-0.59966-0.01855i$ leaves 34.33\% of the mean discrepancy, but the edge error there is 23.04\%.
 
-\section{Scope and interpretation}
-The edge observable involves inversion, so a projection bound on spin matrices alone would be insufficient. The numerical disk calculation uses a polynomial inverse expansion and residual control. Its inputs are stationary derivatives, without a bound here on all upstream numerical errors. A third saddle changes the feasible set.
+\section{A bound after inversion}
 
-\paragraph{Research record.} The \href{https://github.com/JanErikFoss/quantum-gravity/tree/main/papers/saddle-interference/supplement}{companion materials} include source excerpts and selected Julia calculations. The numerical results are drawn from the archived studies.
+Let $U$ be the 19-column left singular frame of the boundary Jacobian $J$ and $F=(W/\|W\|_2)^{-1}U$ for the supplied width matrix $W$. Define
+\[
+ K(X)=F^\dagger(X^{-1}-I)F,\quad M=K(B)-K(A),\quad
+ e(z)=\|K(C(z))-K(A)\|_F/\|K(A)\|_F .
+\]
+Inversion can amplify a small spin discrepancy. We therefore bound this observable directly.
+
+Write $z=p+Rt$, $L=vv^{\mathsf T}$ and
+\[
+ T_1=C(p)^{-1}R[D+(1-2p)L],\qquad T_2=-C(p)^{-1}R^2 L.
+\]
+Since $C(z)=C(p)(I+T_1t+T_2t^2)$, having $\eta=\|T_1\|_2+\|T_2\|_2<1$ ensures invertibility on the closed unit disk if the center is invertible. Project the edge difference onto $M/\|M\|_F$ using the real part of the Hermitian inner product. This is a lower bound on the numerator of $e$ and is harmonic. Its minimum occurs on the boundary.
+
+For $C(z)^{-1}F$ use $Y_{-1}=0$, $Y_0=C(p)^{-1}F$ and $Y_j=-T_1Y_{j-1}-T_2Y_{j-2}$. Multiplying the degree-12 approximation by the quadratic factor leaves only degrees 13 and 14 in the residual. The resulting edge error is bounded by
+\[
+ \frac{\|F\|_2}{1-\eta}
+ \left(\|T_1Y_{12}+T_2Y_{11}\|_F+\|T_2Y_{12}\|_F\right).
+\]
+For projected polynomial coefficients $b_j$ the second angular derivative has magnitude at most $\sum j^2|b_j|$. On $N=8192$ equally spaced phases subtract $(\pi/N)^2\sum j^2|b_j|/2$ from the sampled minimum, since the first derivative vanishes at a periodic minimum. Subtract the residual bound as well and divide by $\|K(A)\|_F$. Direct evaluation of $e$ at the selected phase gives a feasible upper estimate.
+
+\section{Reference geometry and replication}
+
+The secondary point is seeded from a held-source continuation and updated in matched charts with degree-eight Wick corrections. The recorded stationarity residuals are below $4\times10^{-12}$ for $u=-1,0,0.05,1$. The Hessian condition numbers near $1.4\times10^8$ warrant caution. At $u=0$, $\|D\|_F=0.0114230$ and $\|v\|=0.0311804$.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$f$ & $\eta$ & Lower estimate & Feasible error\\
+\midrule
+1 & .04096 & 21.43654\% & 21.43667\%\\
+.75 & .02870 & 21.90382\% & 21.90510\%\\
+.50 & .01542 & 22.41938\% & 22.42449\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+The baseline is 21.43801\%. Across all four geometries the maximum possible improvement for $f=1$ is below 0.0016 percentage points according to these estimates. Both tighter constraints raise the lower estimate above the initial error for every geometry.
+
+\section{Interpretation}
+
+The supplement recomputes all twelve disks from text matrices and checks the expansion by 33 direct inversions per disk. The estimates include angular and polynomial truncation errors. Rounding in the table, machine arithmetic and the stationary input uncertainty are outside this analytic bound. The data cover stationary derivatives. A separate prefactor-gradient test leaves a 34.63\% mean floor, but the corresponding secondary prefactor Hessian is unavailable. The disk calculation therefore cannot be extended to that corrected response without further data.
+
+The result concerns one measured secondary saddle. It neither fixes its physical weight nor excludes additional saddles, changes in the coarse amplitude or a different source identification.
+
 
 \paragraph{Research and authorship.} Jan Erik Sola Foss initiated the project. GPT-6.2 was used through OpenAI Codex for research and code development. This manuscript was drafted with AI assistance from the project records. Independent specialist review is pending.
 
-\renewcommand{\refname}{Related literature}
 \begin{thebibliography}{9}
-\bibitem{ref1} M. Han, Z. Huang, H. Liu, D. Qu and Y. Wan, \emph{Spinfoam on Lefschetz Thimble: Markov Chain Monte-Carlo Computation of Lorentzian Spinfoam Propagator}, \href{https://arxiv.org/abs/2012.11515}{arXiv:2012.11515}.
-\bibitem{ref2} M. Han, Z. Huang, H. Liu and D. Qu, \emph{Complex critical points and curved geometries in four-dimensional Lorentzian spinfoam quantum gravity}, \href{https://arxiv.org/abs/2110.10670}{arXiv:2110.10670}.
+\bibitem{complex} M. Han, Z. Huang, H. Liu and D. Qu, Complex critical points and curved geometries in four-dimensional Lorentzian spinfoam quantum gravity, \href{https://arxiv.org/abs/2110.10670}{arXiv:2110.10670}.
 \end{thebibliography}
 \end{document}

@@ -2,10 +2,24 @@
 
 [Read the paper](../README.md) · [Original research excerpts](evidence.md)
 
-## Julia sources for periodic poles
+## Reproduce the scaling analysis
 
-- [spinfoam_uniform_mesh_graviton.jl](../../../shared/julia/spinfoam_uniform_mesh_graviton.jl)
+From this directory with Julia 1.12.3 run
 
-[Shared dependencies and environment](../../../shared/README.md)
+~~~sh
+julia --startup-file=no julia/verify_pole.jl
+~~~
 
-These files document selected calculations. The research excerpts retain the original commands and filenames where available. Some runs require external packages, saved states or additional inputs.
+[The check](julia/verify_pole.jl) evaluates the successive orders, iteration ceiling at the smallest momentum, slopes and residual thresholds from [eight roots](data/roots.tsv). The final two slope columns are the real and imaginary components. [Original numerical rows](data/solver.txt) retain the solver output.
+
+## Recompute roots
+
+[Assemble the sources](../../../shared/README.md) for tensor-propagation and activate the modified solver environment. In the assembled directory run
+
+~~~sh
+julia --startup-file=no spinfoam_uniform_mesh_bloch.jl 0.1 --dispersion
+~~~
+
+Use the rows with bare = false. The periodic driver constructs the microscopic correction and runs the complex search. [The metric reduction](../../../shared/julia/spinfoam_uniform_mesh_graviton.jl) supplies the tensor Schur complement. Running that file alone gives a different dispersion test.
+
+The [historical phase enumeration](evidence.md) is separate from the numerical search.

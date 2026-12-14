@@ -12,41 +12,59 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Two poles of a projected Gaussian kernel approach the relativistic cone as momentum decreases. The orientation ambiguity of the saddle limits any inference about the physical propagator.
+We locate two complex zeros of a projected inverse Gaussian kernel on a periodic Lorentzian spin-foam saddle. For four axial momenta between 0.04 and 0.005, successive halving exponents for the real and imaginary shifts of the normalized frequency lie between 1.96 and 2.01. We report numerical residuals and the iteration ceiling alongside this scaling test. The calculation selects the uniform orientation. Flat spin phases alone leave other periodic assignments available.
 \end{abstract}
 
-\section{Setting}
-A boundary two-point function and a bulk dispersion relation probe different features of a discretization. Here the observable is a zero of an inverse transfer kernel in complex frequency. Its position alone does not determine the strength of the transmitted wave.
+\section{Observable and choice of saddle}
 
-\section{Projected inverse kernel}
-Write the gauge-fixed inverse kernel in tensor and auxiliary blocks. Provided the eliminated block \(H\) is regular on this slice, the tensor poles satisfy
-\begin{equation}
- {\cal K}=\begin{pmatrix}K&B\\ C&H\end{pmatrix},
- \qquad \det\left(K-BH^{-1}C\right)=0 .
-\end{equation}
-Continue the frequency \(\omega\) at fixed spatial momentum magnitude \(p\). Report the roots in \(c=\omega/p\) and monitor their normalized slopes. The latter enter the residues and distinguish a pole-location test from a prediction of transfer strength.
+The relation between a boundary propagator \cite{bd} and metric dynamics derived from spin foams \cite{dk} motivates a bulk test. On a periodic background a tensor wave should encounter a nearly singular kinetic matrix near the light cone. We follow two zeros at fixed real spatial momentum and complex frequency. A response on a chosen saddle requires less information than a propagator obtained by summing all contributing sectors.
 
-\newpage
-\section{Results}
-On the uniform branch the two values at \(p=0.04\) are \(1.00662-0.02535i\) and \(0.99112-0.00945i\). At \(p=0.005\) they are \(1.000107-0.000398i\) and \(0.999861-0.000150i\). The imaginary magnitudes shrink by factors of approximately 64 and 63 for an eightfold reduction in p. This is consistent with quadratic corrections to c over this interval. The normalized slopes approach one half.
+The benchmark uses the uniform-orientation 24-simplex cell of the supplied periodic mesh, with Barbero--Immirzi parameter $\gamma=0.1$. The cell matrix $S$ maps lattice directions to physical directions. For positive $p$ write $c=\omega/p$ and $k=S^{\mathsf T}(0,0,p,pc)^{\mathsf T}$. All momenta are in the mesh units of the supplied geometry. The real positive-frequency reference cone is $c=1$.
 
-\begin{center}\small
-\begin{tabular}{@{}lrrr@{}}\toprule
-Branch & \(|\operatorname{Im}c|\) at 0.04 & \(|\operatorname{Im}c|\) at 0.005 & Reduction\\\midrule
-First & 0.02535 & 0.000398 & \(63.69\)\\
-Second & 0.00945 & 0.000150 & \(63.00\)\\
-\bottomrule\end{tabular}\par\smallskip\emph{Distance of each pole from the real-frequency axis in \(c=\omega/p\).}\end{center}
+\section{Reduction and search}
 
-\section{Scope and interpretation}
-At \(\gamma=0.1\) the flat phase test admits eleven period-one assignments modulo reversal, ten with twelve flipped simplices. The test does not select the branch used for the quoted poles. Nor do two roots determine a physical norm or exclude another low-energy sector.
+After eliminating the non-length fluctuations on the gauge slice, let $H(k)$ denote the effective matrix on 15 edge types. The ten constant metric components lift through $E$, whose row on an edge $d$ evaluates $(Sd)^{\mathsf T}h(Sd)$. The line-averaged lift multiplies this row by $\sin(k\cdot d/2)/(k\cdot d/2)$, continued through zero. Denote the resulting matrix by $R$ and an orthonormal real complement of $E$ by $N$. Solving for the five additional edge variables gives
+\[
+ C=R^{\mathsf T}HR-R^{\mathsf T}HN(N^{\mathsf T}HN)^{-1}N^{\mathsf T}HR .
+\]
+The transpose preserves analytic dependence on frequency. All reductions presume nonsingular eliminated blocks.
 
-\paragraph{Research record.} The \href{https://github.com/JanErikFoss/quantum-gravity/tree/main/papers/tensor-propagation/supplement}{companion materials} include source excerpts and selected Julia calculations. The numerical results are drawn from the archived studies.
+In synchronous gauge $h_{\mu4}=0$, the two tensor columns are the normalized difference of the 11 and 22 components and the off-diagonal 12 polarization. The remaining spatial trace and longitudinal components are eliminated by a second Schur complement. Divide the resulting matrix by $|\det S|p^2$ to obtain $T(c)$. This gauge is used at nonzero frequency.
+
+For each eigenvalue $\lambda$ of $T(1)$ the initial guess is $1-2\lambda$, motivated by a local slope of one half. Newton iteration on $\det T$ uses centered differences with step $10^{-6}$ and stops on a correction smaller than $2\times10^{-10}$ or at 14 steps. We record the smallest singular value separately. The reported slope is $v^\dagger T'(c)v$ with right singular vector $v$ for that value and difference step $10^{-5}$. This diagnostic need not coincide with the left--right residue of a nonnormal matrix.
+
+\section{Complex roots}
+
+The two entries in the steps column correspond to the roots in order. The final column gives the larger minimum singular value across the pair.
+\begin{center}
+\small
+\begin{tabular}{rcccr}
+\toprule
+$p$ & $c_1$ & $c_2$ & Steps & Max.\ residual\\
+\midrule
+.040 & $1.006624-.025351i$ & $.991124-.009446i$ & 4,4 & $8.41\,10^{-11}$\\
+.020 & $1.001697-.006356i$ & $.997778-.002393i$ & 5,14 & $1.87\,10^{-10}$\\
+.010 & $1.000427-.001590i$ & $.999444-.000600i$ & 14,14 & $2.06\,10^{-9}$\\
+.005 & $1.000107-.000398i$ & $.999861-.000150i$ & 14,14 & $6.03\,10^{-9}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The determinant residual is below $2\times10^{-12}$ in every row of the recorded run. Five of the eight solves reach the last permitted iteration. The residuals quantify near-singularity at the reported points. They provide no rigorous enclosure of the roots. Both projected slopes at the smallest momentum are within $4\times10^{-4}$ of one half.
+
+For $x=\Re c-1$ or $\Im c$ define the empirical order
+$\log_2|x(p)/x(p/2)|$. The three successive orders for the first real shift are 1.9651, 1.9914 and 1.9979. For the second imaginary shift they are 1.9806, 1.9951 and 1.9988. Both other sequences stay within 0.005 of two. Thus a quadratic correction to $c$ describes the observed window, corresponding to a cubic frequency shift. Four momenta in a single direction cannot establish a uniform expansion.
+
+\section{Orientation and scope}
+
+The archived period-one enumeration tests vanishing signed boost sums at each hinge. At the chosen $\gamma$ the allowed sums in that test cannot reach another phase period. The enumeration reports eleven assignments modulo global reversal, ten reversing twelve simplices. The supplied root check reproduces the uniform branch only. The other assignments could affect which poles survive a contour sum.
+
+The numerical experiment therefore concerns dispersion on one Gaussian background. Establishing a physical spectral weight requires control of residues, gauge and boundary identification, and the inclusion of the contributing orientations. A search from two initial guesses also cannot exclude other nearby singularities.
+
 
 \paragraph{Research and authorship.} Jan Erik Sola Foss initiated the project. GPT-6.2 was used through OpenAI Codex for research and code development. This manuscript was drafted with AI assistance from the project records. Independent specialist review is pending.
 
-\renewcommand{\refname}{Related literature}
 \begin{thebibliography}{9}
-\bibitem{ref1} E. Bianchi and Y. Ding, \emph{Lorentzian spinfoam propagator}, \href{https://arxiv.org/abs/1109.6538}{arXiv:1109.6538}.
-\bibitem{ref2} B. Dittrich and A. Kogios, \emph{From spin foams to area metric dynamics to gravitons}, \href{https://arxiv.org/abs/2203.02409}{arXiv:2203.02409}.
+\bibitem{bd} E. Bianchi and Y. Ding, Lorentzian spinfoam propagator, \href{https://arxiv.org/abs/1109.6538}{arXiv:1109.6538}.
+\bibitem{dk} B. Dittrich and A. Kogios, From spin foams to area metric dynamics to gravitons, \href{https://arxiv.org/abs/2203.02409}{arXiv:2203.02409}.
 \end{thebibliography}
 \end{document}

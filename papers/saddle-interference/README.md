@@ -2,33 +2,19 @@
 
 [Research collection](../../README.md) · Jan Erik Sola Foss · 14 December 2026 · **[Download PDF](what-two-stationary-contributions-can-repair-under-refinement.pdf)**
 
-*How much discrepancy can a second saddle remove if the mean must also agree?*
+*Can a second stationary contribution repair both the mean and the edge response?*
 
-For a fixed principal and secondary fine saddle, allowing arbitrary complex mixing leaves a substantial edge-response discrepancy when the first derivative cannot worsen.
+For the measured secondary saddle, even allowing an arbitrary complex weight gives little room for improvement. With no worsening of the mean, the possible edge improvement is below 0.0016 percentage points across four geometries. Requiring the reference mean error to fall by half raises the estimated minimum edge error from a baseline of 21.438% to above 22.419%.
 
-## Motivation
+## Why the weight is constrained
 
-A relative saddle weight affects the mean and the connected second derivative simultaneously. Optimizing only the second derivative admits mixtures that fail an independently observable first-order condition.
+The mean condition confines the complex weight to a disk. A harmonic projection bounds the response throughout that disk, including the matrix inversion needed for the edge comparison. The [Julia calculation](supplement/README.md) reconstructs all twelve disks from the supplied stationary derivatives.
 
-## Construction
-
-Let B be the principal response, D the secondary difference, v the mean difference and d the coarse mean minus the principal mean. Twice differentiating the logarithm of the weighted sum gives C(z)=B+zD+z(1−z)vvᵀ for normalized complex fraction z at the anchor and source-independent external weights. Analytic derivatives use transpose. The norm uses the Hermitian product. Completing the square restricts z to a disk centered at p=v†d/(v†v), with squared radius (f²‖d‖²−‖d−pv‖²)/‖v‖² for residual fraction f and v≠0.
-
-## Results
-
-At the reference p=−0.59966−0.01855i retains 34.33% of the original mean error but raises the edge discrepancy to 23.04%. At f=1 the archived disk calculation brackets the optimum between 21.43654% and 21.43668%, against 21.43801% initially. At f=0.5 the lower estimate rises to 22.41937%.
-
-## Interpretation and limits
-
-The edge observable involves inversion, so a projection bound on spin matrices alone would be insufficient. The numerical disk calculation uses a polynomial inverse expansion and residual control. Its inputs are stationary derivatives, without a bound here on all upstream numerical errors. A third saddle changes the feasible set.
-
-## Related literature
-
-[Spinfoam on Lefschetz Thimble](https://arxiv.org/abs/2012.11515) · [Complex critical points and curved geometries in four-dimensional Lorentzian spinfoam quantum gravity](https://arxiv.org/abs/2110.10670)
+The calculation leaves additional saddles and the full prefactor Hessian open. It assigns no physical contour coefficient.
 
 ## Research and authorship
 
-Jan Erik Sola Foss initiated the project. GPT-6.2 was used through OpenAI Codex for research and code development. This manuscript was drafted with AI assistance from the project records. Independent specialist review is pending.
+Jan Erik Sola Foss initiated the project. GPT-6.2 was used through OpenAI Codex for the original research and code development. The revised analysis and manuscript were prepared with AI assistance. Independent specialist review is pending.
 
 ## Related papers
 
