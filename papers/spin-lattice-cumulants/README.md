@@ -2,33 +2,28 @@
 
 [Research collection](../../README.md) · Jan Erik Sola Foss · 14 December 2026 · **[Download PDF](charge-spacing-and-fourth-cumulants-on-translation-closed-spin-rings.pdf)**
 
-*Can a discrete Gaussian produce a fourth cumulant even when translation symmetry is exact?*
+*Can a quadratic spin action give a connected fourth derivative while respecting translation symmetry?*
 
-Two integer lattices can share exact translation symmetry while producing very different connected fourth responses. A primitive-spacing bound separates this effect from a change of source units on two finite rings.
+Yes. The momentum selection rule fixes which channels can contribute. It leaves the strength of the balanced channel undetermined. The paper compares two charge spacings on each of two translation-invariant rings and derives a closed example on 81 points.
 
-## Motivation
+## What changes when charges are spaced farther apart?
 
-Restricting integer data to a Fourier sector risks breaking translation symmetry. An apparent interaction can then be caused by either the broken symmetry or the discreteness of the retained charges. The construction varies the latter at fixed symmetry.
+At $J=200000$ the spaced signal after its truncation allowance exceeds the estimated primitive upper bound by more than 40,000 on each ring.
 
-## Construction
+| Sites | Stride | Retained points | Balanced signal | Tail allowance | Primitive upper estimate |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 8 | 5495 | 193 | 1.313 × 10⁻¹⁰ | 3.55 × 10⁻¹⁵ | 3.14 × 10⁻¹⁵ |
+| 12 | 3841 | 481 | 2.436 × 10⁻¹¹ | 2.32 × 10⁻¹⁴ | 3.64 × 10⁻¹⁶ |
 
-On eight sites extend four integers by their negatives. On twelve sites extend them by x[t+4]=x[t+2]−x[t]. The first four entries give an integral inverse on the image. Check that the one-site shift permutes the admissibility walls and preserves parity. Translation forces a joint derivative of the invariant log generator to vanish unless the product of the source characters is one.
+The [independent enumeration](supplement/julia/verify_lattice.jl) reads the [finite matrices](supplement/data/) and recomputes the spaced sums and tail estimates. For the primitive case it uses four recorded estimates on complex source balls. The comparison is inconclusive at $J=100000$.
 
-## Results
+## Interpretation
 
-For J=200000 the primitive fourth-response bounds including walls are 3.14 × 10⁻¹⁵ and 3.64 × 10⁻¹⁶. The spaced carriers give 1.31252 × 10⁻¹⁰ and 2.43590 × 10⁻¹¹ with omitted-moment bounds 3.55 × 10⁻¹⁵ and 2.32 × 10⁻¹⁴. Subtracting those bounds still gives separation factors above 40000 in both comparisons.
-
-## Interpretation and limits
-
-The drive rescales linearly and the precision quadratically, so energy normalization removes a common change of units. At J=100000 the wall bounds are too loose for the same conclusion. A nonzero fourth cumulant of a discretized Gaussian cannot by itself identify an interaction vertex.
-
-## Related literature
-
-[Coarse graining spin foam quantum gravity — a review](https://arxiv.org/abs/2007.01315) · [From spin foams to area metric dynamics to gravitons](https://arxiv.org/abs/2203.02409)
+The calculation illustrates the dependence of [discrete Gaussian cumulants](https://arxiv.org/abs/1801.02373) on charge spacing. Changing the stride changes the ensemble. A surviving fourth cumulant in this finite control cannot by itself establish a microscopic interaction or a continuum scattering amplitude.
 
 ## Research and authorship
 
-Jan Erik Sola Foss initiated the project. GPT-6.2 was used through OpenAI Codex for research and code development. This manuscript was drafted with AI assistance from the project records. Independent specialist review is pending.
+Jan Erik Sola Foss initiated the project. GPT-6.2 was used through OpenAI Codex for the original research and code development. The revised analysis and manuscript were prepared with AI assistance. Independent specialist review is pending.
 
 ## Related papers
 

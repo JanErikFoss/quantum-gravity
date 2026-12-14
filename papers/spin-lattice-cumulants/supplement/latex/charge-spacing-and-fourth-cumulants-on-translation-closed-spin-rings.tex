@@ -12,44 +12,107 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Two integer lattices can share exact translation symmetry while producing very different connected fourth responses. A primitive-spacing bound separates this effect from a change of source units on two finite rings.
+We compare two spacings of an integer spin lattice within the same translation-invariant Fourier subspace. A fourth derivative that carries net momentum vanishes exactly on both lattices. In a momentum-balanced channel, by contrast, a complex quadratic weight gives a resolved connected response on deliberately spaced charges. At background parameter \(J=200000\) the response after a tail allowance exceeds the estimated primitive upper bound by a factor greater than 40000 on each of two rings. We give the finite summation problems, identify the role of the admissibility walls and show where the comparison becomes inconclusive. A nonzero connected response alone does not identify a nonquadratic microscopic action.
 \end{abstract}
 
-\section{Setting}
-Restricting integer data to a Fourier sector risks breaking translation symmetry. An apparent interaction can then be caused by either the broken symmetry or the discreteness of the retained charges. The construction varies the latter at fixed symmetry.
+\section{Separating two sources of a fourth response}
+Discrete Gaussian cumulants can be expressed through derivatives of theta functions~\cite{theta}. Thus a fourth cumulant in a spin computation may reflect the support of the sum even when the action is quadratic. A second potential artifact is a Fourier restriction that breaks translation symmetry. We isolate the first mechanism by retaining integer subspaces that are closed under translation. The application is a finite control for area-based calculations~\cite{area}. Its coarse modes and fixed exterior spins limit its physical interpretation.
 
-\section{Translation symmetry}
-On eight sites extend four integers by their negatives. On twelve sites use the cyclotomic recurrence. The two integer charts obey, respectively,
+We distinguish a \emph{primitive} lattice, containing all integer points of a selected Fourier subspace before parity and wall restrictions, from a \emph{spaced} lattice, obtained by multiplying that embedding by an odd positive integer \(s\). Neither is the unrestricted spin space of the underlying complex.
+
+\section{Integer charts and admissibility}
+For each of twelve face coordinates specify the first four entries of a length-\(N\) sequence. Extend it by
 \begin{equation}
- x_{t+4}=-x_t,\qquad x_{t+4}=x_{t+2}-x_t .
+ x_{t+4}=-x_t\quad(N=8),\qquad
+ x_{t+4}=x_{t+2}-x_t\quad(N=12).
 \end{equation}
-The first four entries give an integral inverse on the image. Check that the one-site shift permutes admissibility walls and preserves parity. For source characters \(\chi_i\), translation invariance of the log generator forces its fourth derivative \(K\) to satisfy
+The characteristic polynomials \(z^4+1\) and \(z^4-z^2+1\) have roots at modes \(\pm1,\pm3\) and \(\pm1,\pm5\) of the corresponding rings. Their roots are distinct and primitive, so the recurrence generates exactly the indicated real Fourier subspace. The initial identity block makes the integer embedding saturated. Write \(F\) for the resulting \(N\times4\) matrix. Take \(T_0\) to be the top four rows of \(F\) shifted cyclically down by one site. Then \(FT_0\) equals the shifted \(F\) by uniqueness of extension. Also \(T_0^{N/2}=-I\). The action on the 48 seed coordinates is \(T=T_0\otimes I_{12}\).
+
+Let \(x=Bz\), \(z\in\mathbb Z^{48}\), impose the even incidence constraints, and keep the points satisfying the integer positivity and polygon inequalities \(Wx\le b\). The physical displacement uses \(sF\), and the wall data are regenerated at each spacing. For odd \(s\) the parity test is unchanged. We check \(B^{-1}TB\) for integrality, the transformed incidence for evenness and the wall rows with offsets for permutation. Finite order turns inclusion under the shift into equality. The checks concern the actual restricted support, before evaluating the response.
+
+\section{Source derivatives and the selection rule}
+For complex symmetric precision \(A\) with \(\Re A>0\) and four drive columns \(D=(D_L,D_R)\), define
 \begin{equation}
- (1-\chi_1\chi_2\chi_3\chi_4)K=0 .
+ Z(h)=\sum_{\substack{x\in B\mathbb Z^{48}\\Wx\le b}}
+ \exp\big(-x^{\mathsf T}Ax/2+x^{\mathsf T}Dh\big),\qquad
+ K_{ijkl}=\partial_i\partial_j\partial_k\partial_l\log Z(0).
 \end{equation}
-This selection rule allows balanced channels to survive on both carriers.
+We require \(Z(0)\ne0\) and use the local logarithm. Products in derivatives are bilinear. Averages below use complex weights normalized by \(Z(0)\). On this centrally symmetric support \(y=D^{\mathsf T}x\) has zero mean. With \(Q_{ij}=\langle y_i y_j\rangle\),
+\[
+ K_{ijkl}=\langle y_i y_j y_k y_l\rangle-
+ Q_{ij}Q_{kl}-Q_{ik}Q_{jl}-Q_{il}Q_{jk}.
+\]
+The response reported is the largest singular value of the \(3\times3\) matrix on symmetric pairs \((11,12,22)\) and \((33,34,44)\), with weights \(1,\sqrt2,1\) on each side. The weights implement the orthonormal symmetric tensor convention.
 
-\newpage
-\section{Results}
-For \(J=200000\) the primitive fourth-response bounds including walls are \(3.14\times10^{-15}\) and \(3.64\times10^{-16}\). The spaced carriers give \(1.31252\times10^{-10}\) and \(2.43590\times10^{-11}\) with omitted-moment bounds \(3.55\times10^{-15}\) and \(2.32\times10^{-14}\). Subtracting those bounds still gives separation factors above 40000 in both comparisons.
+If \(T^{\mathsf T}AT=A\) and \(T^{\mathsf T}D_i=\chi_i D_i\), change variables by \(T\) and differentiate to obtain
+\[
+ (1-\chi_i\chi_j\chi_k\chi_l)K_{ijkl}=0 .
+\]
+Four copies of \(\chi=\exp(2\pi i/N)\) have product different from one on both rings. Two copies each of \(\chi,\bar\chi\) have product one. The latter derivative is allowed, with no implication that it is nonzero. Exact support symmetry is checked in integer arithmetic. Precision and drive covariance hold numerically to relative errors below \(10^{-12}\) in the released examples.
 
+\subsection{A finite control with a closed formula}
+Take the eight-site shift on four seeds, each restricted to \(-1,0,1\), with \(A=(1.7+0.2i)I\) and \(d_t=e^{i\pi t/4}/2\), \(0\le t<4\). Set \(w=e^{-(1.7+0.2i)/2}\), \(q=2w/(1+2w)\). A single seed has second and fourth moments \(q\), so its fourth cumulant is \(q-3q^2\). Independence gives the balanced derivative \((q-3q^2)\sum_t|d_t|^4=(q-3q^2)/4\), whereas \(\sum_t d_t^4=0\). The original test enumerates all 81 points. This example separates momentum conservation from Gaussianity without any solver inputs.
+
+\section{Fixing the comparison}
+The numerical model sums the middle spin between fixed end data. The input to the finite sum consists of the precision, drives and support matrices. To describe their origin, let \(n=N/2\), \(m\) run over positive primitive modes, and let \(V_m\) map a seed to the cosine and sine coefficients of \(sF\) with Fourier normalization \(2/N\) and scale \(2/(Jn^2)\). Each mode has a supplied three-slice quadratic kernel \(H_m\) in real Fourier coordinates, constructed from the negative inverse of its response matrix. With \(M\) the middle slice,
+\[
+ A=\frac{Jn^2N}{4}\sum_m V_m^{\mathsf T}(H_m)_{MM}V_m.
+\]
+The drives use the middle rows of the same kernel applied to incident fields at \(m=1\) and the opposite mode for the balanced right pair. Each incident field is referenced to its own end of the slab. The two polarizations are selected by their tensor readout in the coarse transfer problem. Strong damping of a branch prevents a continuum interpretation of this convention.
+
+Writing \(U^{\mathsf T}U=\Re A\), divide each raw drive pair by \(\|U^{-\mathsf T}D_{\rm side}\|_2\), the spectral norm in the energy metric. Under \(A\mapsto s^2 A,\ D\mapsto sD\) this divisor is unchanged for \(s>0\). Rescaling a continuous integration variable would undo the transformation. Rescaling an integer lattice by \(s>1\) omits points. We choose an odd stride targeting first-shell energy 40 using the primitive shortest energy, independently of the fourth derivative.
+
+\section{Two error estimates}
+\subsection{Spaced charges}
+Enumerate \(E=x^{\mathsf T}\Re A\,x\le104\) by Cholesky back substitution after an integer basis change. At a row with diagonal \(h>0\), let \(a\) be the absolute value of the first excluded residual on one side. For \(\beta>0\) the discarded half-line contributes at most
+\[
+ \sum_{m\ge0}e^{-\beta(a+mh)^2}
+ \le\frac{e^{-\beta a^2}}{1-e^{-\beta(2ah+h^2)}} .
+\]
+Bound each remaining unrestricted shifted row by the centered Gaussian sum, maximal by Poisson summation. The replay uses the smaller of the geometric bound \(g(t)=1+2e^{-t}/(1-e^{-3t})\) and its Poisson version \(\sqrt{\pi/t}\,g(\pi^2/t)\), with \(t=\beta h^2\). Dropping the walls only increases this absolute estimate.
+
+Let \(T_\beta\) be the resulting tail and \(k=\|U^{-\mathsf T}D\|_2^2\). Since \(\|y\|^2\le kE\), bounds on the unnormalized omitted mass and second and fourth moments are
+\[
+ t_0=T_{0.5},\quad t_2=T_{0.45}k/(0.05e),\quad
+ t_4=T_{0.4}\big(2k/(0.1e)\big)^2 .
+\]
+For truncated partition sum \(Z_c\), second moment \(Q_c\) and pair fourth moment \(M_c\), put \(l=|Z_c|-t_0>0\). The triangle inequality gives \(e_2=(t_2+\|Q_c\|_F t_0)/l\) and \(e_4=(t_4+\|M_c\|_F t_0)/l\). Each disconnected pairing changes by at most \(2\|Q_c\|_Fe_2+e_2^2\) in Frobenius norm, since projection to symmetric pairs is contractive. Add three such terms to \(e_4\) to bound the error in the largest singular value.
+
+\subsection{Primitive charges}
+Before imposing walls, put \(C=(B^{\mathsf T}AB)^{-1}\) and \(L=B^{\mathsf T}D\). Poisson summation gives a source-independent factor times
+\[
+ e^{h^{\mathsf T}L^{\mathsf T}CLh/2}
+ \sum_{m\in\mathbb Z^{48}}
+ \exp(-2\pi^2 m^{\mathsf T}Cm-2\pi i m^{\mathsf T}CLh).
+\]
+The prefactor has zero fourth log derivative. On the complex source ball \(\|h\|\le r\), let \(a\) bound the nonzero reciprocal terms and \(w\) the removed wall contribution relative to the continuous Gaussian. If \(a+w<1\), the change in the logarithm due to the walls is bounded by \(w/(1-a-w)\), by integrating along the segment from the unrestricted sum to the restricted one.
+
+The polydisc of coordinate radius \(r/2\) lies in the ball. The multi-index factorial for two derivatives per side is at most four, and the two pair-weight vectors each have norm two. Cauchy's estimate therefore permits a factor \(256/r^4\). We retain the more conservative \(384/r^4\) used by the calculation. Add the separately optimized reciprocal bound to this wall estimate. The solver bounds shifted Gaussian sums along constraint normals, including a projected estimate for the eight-site case. The portable replay starts from the recorded source-ball estimates. It does not recompute these geometric majorants. Exponentially small reciprocal terms are tracked in logarithms.
+
+\section{Results and limits}
 \begin{center}\small
-\begin{tabular}{@{}lrrr@{}}\toprule
-Sites & Primitive upper bound & Spaced signal & Omitted-moment bound\\\midrule
-8 & \(3.14\times10^{-15}\) & \(1.31252\times10^{-10}\) & \(3.55\times10^{-15}\)\\
-12 & \(3.64\times10^{-16}\) & \(2.43590\times10^{-11}\) & \(2.32\times10^{-14}\)\\
-\bottomrule\end{tabular}\par\smallskip\emph{Fourth responses at \(J=200000\) in the energy-normalized chart.}\end{center}
+\begin{tabular}{lrr}\toprule
+\(J=200000\)&Eight sites&Twelve sites\\\midrule
+Odd stride &5495&3841\\
+First energy &39.9878&40.0086\\
+Retained points &193&481\\
+Balanced response &\(1.31252\,10^{-10}\)&\(2.43590\,10^{-11}\)\\
+Omitted-moment allowance &\(3.55\,10^{-15}\)&\(2.32\,10^{-14}\)\\
+Primitive upper estimate &\(3.14\,10^{-15}\)&\(3.64\,10^{-16}\)\\\bottomrule
+\end{tabular}
+\end{center}
+Subtracting the tail allowances and dividing by the primitive estimates gives factors exceeding 41000 and 66000, respectively. These compare the spaced signal to an upper estimate, without dividing by a measured primitive signal. They rely on numerical linear algebra and the supplied finite kernels. The error analysis controls truncation, with no directed-rounding certificate for the matrix inputs.
 
-\section{Scope and interpretation}
-The drive rescales linearly and the precision quadratically, so energy normalization removes a common change of units. At \(J=100000\) the wall bounds are too loose for the same conclusion. A nonzero fourth cumulant of a discretized Gaussian cannot by itself identify an interaction vertex.
+At \(J=100000\) the primitive estimates are about \(2.13\times10^{-8}\) and \(3.16\times10^{-4}\). They are larger than the recorded spaced signals \(1.30\times10^{-10}\) and \(2.47\times10^{-11}\), so the same comparison is inconclusive. The odd stride is a deliberate change of the discrete ensemble. These examples cannot establish a physical four-graviton interaction, or its absence, in a continuum limit.
 
-\paragraph{Research record.} The \href{https://github.com/JanErikFoss/quantum-gravity/tree/main/papers/spin-lattice-cumulants/supplement}{companion materials} include source excerpts and selected Julia calculations. The numerical results are drawn from the archived studies.
+\paragraph{Reproduction.}
+The supplement supplies the finite matrices and an independent enumeration. The original calculation was rerun from six saved Fourier inputs for the two \(J=200000\) spaced sums and both primitive backgrounds. The lower-background spaced values are historical controls.
+
 
 \paragraph{Research and authorship.} Jan Erik Sola Foss initiated the project. GPT-6.2 was used through OpenAI Codex for research and code development. This manuscript was drafted with AI assistance from the project records. Independent specialist review is pending.
 
-\renewcommand{\refname}{Related literature}
 \begin{thebibliography}{9}
-\bibitem{ref1} S. Steinhaus, \emph{Coarse graining spin foam quantum gravity --- a review}, \href{https://arxiv.org/abs/2007.01315}{arXiv:2007.01315}.
-\bibitem{ref2} B. Dittrich and A. Kogios, \emph{From spin foams to area metric dynamics to gravitons}, \href{https://arxiv.org/abs/2203.02409}{arXiv:2203.02409}.
+\bibitem{theta} D. Agostini and C. Améndola, \emph{Discrete Gaussian distributions via theta functions}, \href{https://arxiv.org/abs/1801.02373}{arXiv:1801.02373}.
+\bibitem{area} B. Dittrich and A. Kogios, \emph{From spin foams to area metric dynamics to gravitons}, \href{https://arxiv.org/abs/2203.02409}{arXiv:2203.02409}.
 \end{thebibliography}
 \end{document}
