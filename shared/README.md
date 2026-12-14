@@ -2,13 +2,19 @@
 
 [Collection](../README.md) · [Notebook inventory](inventory.md)
 
-The collection covers two published preprints and 17 research manuscripts. Each paper links to the calculations behind its results. The numerical comparisons in the supplements use archived outputs. They do not rerun the Julia solvers.
+The collection covers two published preprints and 17 research manuscripts. Each paper links to the calculations behind its results. Each supplement distinguishes checks of archived outputs from fresh computations. The geometric Regge tests require only Julia, while the microscopic calculations use a separate project.
 
 ## Julia source layout
 
 [Shared Julia files](julia/) contain calculations used across papers. The [support archive](support.zip) contains the other Julia files referenced by more than one study. Files used by a single study live in that paper’s supplement. The archive format keeps the original source files together without adding hundreds of helper scripts to the reading view.
 
 To inspect a calculation, start with the Julia file named in its supplement. To reconstruct the original include paths, copy the shared Julia files and the paper’s Julia files into the same working directory. Extract the shared archive and any paper-specific support archive directly there. Keep the original filenames. Use that directory as Julia’s working directory. Some files are test drivers or function definitions, and some require command-line arguments.
+
+## Running the calculations
+
+Start with the small verification programs linked by the papers. Use Julia 1.12.3 with startup files disabled. Keep the repository layout intact when running these checks. For a reconstruction, use a fresh scratch directory and a sibling output directory. Several research drivers write checkpoints and assume relative paths. Run each driver in its own Julia process to avoid reusing definitions. Only deserialize files you generated or trust.
+
+The archives use unique filenames across the collection. The directional curvature drivers and moving-normal calculation share the same implementations of the stationary equations and high-precision derivatives. The paper-specific instructions identify additional inputs and any ordering constraints.
 
 ## Research environment
 

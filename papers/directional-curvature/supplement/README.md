@@ -33,7 +33,7 @@ Each text file contains selected result lines from the corresponding SPINFOAM lo
 
 Run `julia --startup-file=no julia/verify_transfer.jl` from this directory for 82 additional checks. The [transfer verifier](julia/verify_transfer.jl) checks the parameter grids, recomputes quadratic errors from the complex changes and compares all 54 paired errors. The cubic errors and direct contraction discrepancies are archived solver outputs.
 
-The [driver archive](julia/curvature_drivers.zip) collects the additional Julia sources for the experiments in research sections 69–77. Extract alongside the source files from this supplement and the shared Julia directory in a separate scratch directory. The commands in [the research excerpts](evidence.md) assume a sibling output directory and the modified solver project. Binary checkpoints and the solver project are outside the archive.
+The [driver archive](julia/curvature_drivers.zip) collects the additional Julia sources for the experiments in research sections 69–77. Use an empty scratch directory. Extract this archive, the [paper dependencies](support.zip) and the [shared dependencies](../../../shared/support.zip) there. Copy in the individual Julia files from this supplement and the shared Julia directory. The commands in [the research excerpts](evidence.md) assume a sibling output directory and the modified solver project. Binary checkpoints and the solver project are outside the archive.
 
 ## Selection and failures
 
