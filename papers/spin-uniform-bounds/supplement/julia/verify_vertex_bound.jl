@@ -216,3 +216,17 @@ end
         @test abs(density(w)/density(z)-1) > 1e-5
     end
 end
+
+@testset "One fixed leg after averaging the other directions" begin
+    rng = Xoshiro(139)
+    for ns in ((0,2,2,2),(1,1,1,1),(2,2,2,2),(1,2,3,2))
+        C = carrier(ns)
+        for k in 1:4
+            d = ns[k]+1
+            X = randn(rng,ComplexF64,d,d)
+            S = X'*X
+            ops = [i==k ? S : Matrix{ComplexF64}(I,ns[i]+1,ns[i]+1) for i in 1:4]
+            @test norm(C'*reduce(kron,reverse(ops))*C - tr(S)/d*I) < 1e-11
+        end
+    end
+end

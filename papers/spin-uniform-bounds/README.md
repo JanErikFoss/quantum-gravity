@@ -9,7 +9,7 @@ A single angular estimate controls the direct Lorentzian vertex with all five in
 | Application | Conclusion at fixed size |
 | --- | --- |
 | Chains of coupled internal edges with fixed boundary | Tail O(J⁻²⁴ᐟ⁵) up to logarithms in the doubled-spin cutoff. Absolute area moments through degree four converge. |
-| Segment joined to a triangulated sphere of minimum valence five | The matrix of absolute histories is Hilbert–Schmidt on unrestricted ends, with tail O(M⁻¹) up to logarithms in the maximum variable dimension. Sphere triangle spins remain fixed. |
+| Segment joined to a triangulated sphere of minimum valence five | The matrix of absolute histories is Hilbert–Schmidt on unrestricted ends, with tail O(M⁻⁵ᐟ²) up to logarithms in the maximum variable dimension. This includes a quadratic spin insertion. Sphere triangle spins remain fixed. |
 
 The second result takes a square sum over the ends. It does not give absolute summability across both ends. Constants may grow with complex size. Neither application gives a numerical error certificate at a small cutoff or a continuum limit.
 

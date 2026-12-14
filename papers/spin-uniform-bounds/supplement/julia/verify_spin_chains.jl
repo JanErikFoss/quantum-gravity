@@ -120,6 +120,7 @@ end
 @testset "Bridge masks and forced propagation" begin
     links = [(i,j) for i in 1:4 for j in i+1:5 if (i,j)!=(1,2)]
     margins = Int[]
+    best = fill(typemax(Int),4)
     for mask in 1:511
         active = links[findall(i->isodd(mask>>(i-1)),1:9)]
         deg = [count(e -> i in e,active) for i in 1:5]
@@ -128,28 +129,61 @@ end
         paid = 5length(active) + count(>(0),deg) - 2count(==(4),deg)
         margin = paid - 5x - 4y
         push!(margins,margin)
+        if 1 ∉ deg
+            # A central node meets at least one seam exactly when some
+            # active edge joins it to node 1 or 2.
+            pairs = count(k -> deg[k]==2 && any(e -> e[1]<=2 && e[2]==k, active),3:5)
+            best[y+1] = min(best[y+1],2margin + 5pairs)
+        end
         @test margin >= 2
         if y==0 && deg[1]>=2 && deg[2]>=1 && any(==(2),deg[3:5])
             @test margin >= 4
         end
     end
     @test minimum(margins)==2
-    # A six-seam, three-connector face would have negative margin
-    # if every connecting label were charged at valence four.
-    @test last(margins)-3 < 0
-    # Enumerate link triangles on a bipyramid to test distinct neighbours.
-    # Its poles have valence five. Only the seam-only argument uses this mesh.
-    mesh = [(p,i,mod1(i+1,5)) for i in 1:5 for p in (6,7)]
-    incident(e) = findall(t -> all(in(t),e),mesh)
-    for i in 1:7, j in i+1:7
-        pair = incident((i,j))
-        isempty(pair) && continue
-        @test length(pair)==2
-        for f in pair
-            k = only(setdiff(mesh[f],(i,j)))
-            for other in ((i,k),(j,k))
-                @test length(union(pair,incident(other))) == 3
-            end
-        end
+
+    @test best == [18,10,10,4]
+    @test last(margins)-3 < 0  # uniform valence four loses the local margin
+end
+
+# Count allowed pairs by parity and the polygon inequality without
+# constructing a basis or an intermediate angular momentum.
+function paircount(u,v,i,j)
+    hits = 0
+    for x in (2^u-1):(2^(u+1)-2), z in (2^v-1):(2^(v+1)-2)
+        total = x+z+i+j
+        hits += iseven(total) && 2max(x,z,i,j)<=total
     end
+    hits
+end
+@testset "Conditional pair savings" begin
+    for i in 0:62, j in 0:i, u in 0:5, v in 0:u
+        scales = sort([u,v,ndigits(i+1;base=2)-1,ndigits(j+1;base=2)-1],rev=true)
+        a,b,c,d = scales
+        b>c && u>=b || continue
+        @test paircount(u,v,i,j)*2^(b-c) <= 9*2^(u+v)
+    end
+    @test paircount(0,0,31,31)==1 && 2^5>9
+end
+
+# Construct an icosahedron from two pentagonal caps and a zigzag strip.
+function sphere_faces()
+    faces = NTuple{3,Int}[]
+    for i in 1:5
+        j = mod1(i+1,5)
+        append!(faces,[(11,i,j),(12,i+5,j+5),(i,j,i+5),(j,i+5,j+5)])
+    end
+    faces
+end
+@testset "Minimum mixed cut on the icosahedron" begin
+    fs = sphere_faces()
+    @test all(v -> count(f -> v in f,fs)==5,1:12)
+    # A global bit flip leaves the mixed faces unchanged.
+    counts = Int[]
+    for bits in 1:(2^11-1)
+        mixed = count(f -> 0<count(v -> isodd(bits>>(v-1)),f)<3,fs)
+        push!(counts,mixed)
+        @test mixed>=5
+    end
+    @test minimum(counts)==5
 end

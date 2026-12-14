@@ -15,7 +15,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We prove an angular estimate for the Lorentzian EPRL four-simplex tensor with all intertwiner channels open. Applying H\"older's inequality before averaging separates five integrals, each with four independent directions. The resulting estimate gains three fifths of a power of the largest incident magnetic dimension at each tetrahedron, up to logarithms. With identity sewing and one dimension per internal face, we obtain absolute convergence for chains of coupled internal edges with a tail of order \(J^{-24/5}\) up to logarithms at each fixed length. For a segment joined to a finite triangulated two-sphere of minimum valence five, the matrix of absolute histories between the two ends is Hilbert--Schmidt even with both ends unrestricted. Our estimates use the direct physical vertex and do not take a refinement limit.
+We prove an angular estimate for the Lorentzian EPRL four-simplex tensor with all intertwiner channels open. Applying H\"older's inequality before averaging separates five integrals, each with four independent directions. The resulting estimate gains three fifths of a power of the largest incident magnetic dimension at each tetrahedron, up to logarithms. With identity sewing and one dimension per internal face, we obtain absolute convergence for chains of coupled internal edges with a tail of order \(J^{-24/5}\) up to logarithms at each fixed length. For a segment joined to a finite triangulated two-sphere of minimum valence five, the matrix of absolute histories between the two ends is Hilbert--Schmidt even with both ends unrestricted and a quadratic spin insertion. Our estimates use the direct physical vertex and do not take a refinement limit.
 
 \end{abstract}
 
@@ -125,6 +125,8 @@ In this one integral the four other points now have independent uniform directio
 \]
 The integrands are nonnegative, so reordering is justified before proving finiteness. Each wedge occurs twice. Taking fifth roots proves \eqref{star}. Independence of directions across the five different centers is never assumed.
 
+One may alternatively leave the original root fixed. Condition on a free center and integrate only its three free neighbors about it. For invariant basis vectors \(u_i,u_j\), the one-leg reduction of \(|u_i\rangle\langle u_j|\) is \(\delta_{ij}I/d\) by Schur's lemma and its trace. Hence the fourth endpoint operator compresses to \(tI/d\) on the entire invariant space. Integrating the center about the original root supplies the last radial integral with exactly the same factor.
+
 \paragraph{Reduction by admissibility.}
 Order the four dimensions \(D\ge E\ge F\ge G\). An invariant requires \(D-1\le3(E-1)\). Coupling the smallest leg to another gives at most \(G\) pair spins, hence \(G\ge m\). Split each \(d_e^{-1/2}\) equally between its two nodes. Since \(DEFG\ge D^2m^2/3\),
 \[
@@ -193,7 +195,7 @@ A different application needs the individual edge factors of \eqref{star}. Let \
 \begin{theorem}\label{bridge}
 In each cell integrate the absolute values of the entries of the direct tensor \(T\). Multiply these nonnegative tensors with the indicated weights, sum internal channels and connecting spins, and retain the two seam indices as matrix indices. For the part \(A_{\ge M}\) in which any variable dimension reaches \(M\),
 \[
- \|A_{\ge M}\|_{\rm HS}=O\big(M^{-1}(1+\log M)^{h+4s}\big),
+ \|A_{\ge M}\|_{\rm HS}=O\big(M^{-5/2}(1+\log M)^{h+4s}\big),
 \]
 where \(h\) counts variable spin labels and \(s\) counts cells. Thus both the absolute history matrix and the complex transfer are Hilbert--Schmidt. This is a square sum over open ends, with an absolute sum in each entry.
 \end{theorem}
@@ -207,12 +209,36 @@ In the cell graph number the two end nodes 1 and 2. The edge \(12\) is fixed. Th
 \]
 per level, apart from the overall logarithms. Each touched cell contributes at least \(1/5\). For \(b=0\) this follows from \(a\ge2\). For \(b>0\) one has \(a=5\), with \(Y\ge2\) for \(b=1\) and \(Y=3\) for \(b\ge2\).
 
-Let \(K\) be the largest bin exponent. Omit the last two levels and the finitely many levels below or equal to the largest fixed dimension in the sense \(2^j\le d_{\rm fixed,max}\). At each remaining level any active connecting label touches at least five cells, giving unit total decay. Otherwise a largest seam dimension is at least \(4\cdot2^j\). On either incident cell its central node has both connecting dimensions below \(2^j\). The sum of the three other dimensions must dominate the largest, so the opposite seam is active. At the original end another seam must be active too, since the exterior dimension is below threshold. Each of the two incident cells therefore has both ends and at least two central nodes touched, paying at least \(4/10\). An additional active seam corresponds to a different edge of the sphere triangle. Its other incident triangle is distinct from the first two by simpliciality. This supplies the remaining \(2/10\).
+\paragraph{Conditional counts on a sphere edge.}
+Fix the connecting labels first. For each sphere edge the two seam spins and the two endpoint connecting spins must admit an invariant. Sort their four bin exponents \(u\ge v\ge w\ge z\), assigning zero to pinned labels and absorbing their dimensions in constants. When \(v>w\) and one of the top two is a variable seam, choose such a seam and hold the other three labels fixed. The largest two doubled spins by bin differ by at most the sum of the two lower ones, by the polygon inequality. Thus there are at most \(C2^w\) choices instead of at least \(2^v\) unconstrained choices. With no pinned labels \(C=9\) suffices. Different sphere edges use disjoint seam pairs, so multiply these savings before taking the square root of the seam count. Only then sum over connecting assignments. Two fast connecting labels alone yield no such saving. For example equal doubled spins 31 admit both seam spins zero.
 
-Each bin therefore costs at most \(C(1+K)^{4s}2^{-K}\). Sum by the triangle inequality over at most \((1+K)^h\) bins at a given maximum and then over \(K\ge\lfloor\log_2 M\rfloor\). This gives the claim.
+Each level \(w<j\le v\) thus saves half a power when the two active legs include a seam. Divide this saving equally between the two incident triangles. Let \(K\) be the largest bin exponent. Ignore the bounded number of levels at or below the fixed data, and levels with degree one at any node. At a node the largest dimension is at most three times the second, so at most two levels there have degree one. There are finitely many nodes. The earlier nonnegative estimate controls all omitted levels.
+
+\paragraph{Local margins.}
+Let \(q_2\) count degree-two central nodes touching an active seam. In twentieths of a power the gain per triangle is at least
+\[
+ 2(Y+a-2b)+5q_2.
+\]
+For clarity we specify a finite enumeration of the minima for touched triangles. Let \(x_i,z_i\) indicate the two seam links opposite sphere vertex \(i\), and let \(y_i\) indicate its connecting link. Then \(Y=\sum_i y_i\). The end degrees are \(\sum_i x_i,\sum_i z_i\) and central degrees are \(x_i+z_i+Y-y_i\). Reject the empty assignment and any degree one. Count positive degrees for \(a\), central degrees four for \(b\), and central degrees two with \(x_i+z_i>0\) for \(q_2\).
+\[
+ \begin{array}{c|rrrr}
+ Y&0&1&2&3\\ \hline
+ \text{minimum in twentieths}&18&10&10&4
+ \end{array}
+\]
+
+\paragraph{Global margin.}
+If no sphere vertex is active, a touched edge has both seams active, since its central node cannot have degree one. Each touched triangle has at least two such edges. Their dual subgraph has minimum degree two, hence a cycle with at least three triangles. This gives at least \(54\) twentieths.
+
+If both active and inactive sphere vertices occur, edges joining different classes exist by connectedness. Each mixed triangle has two such edges. In the dual graph they form cycles. The shortest cycle in the full dual graph has length at least five. Indeed in a three-cycle of dual nodes the corresponding three primal triangles share a vertex, since two edges of the first meet and the other two faces must also share an edge. In a shortest four-cycle without a chord, opposite primal triangles share at most one vertex. Each intermediate triangle shares an edge with both, forcing this same common vertex. In either case the cycle exhausts the link of that vertex, contradicting minimum valence five. Thus at least five mixed triangles contribute \(10\) twentieths each.
+
+If every vertex is active, Euler's relation and minimum valence five imply at least twenty triangles, giving at least \(80\) twentieths. In every case a retained level supplies at least \(50/20=5/2\) powers of decay.
+
+
+Each bin therefore costs at most \(C(1+K)^{4s}2^{-5K/2}\). Sum by the triangle inequality over at most \((1+K)^h\) bins at a given maximum and then over \(K\ge\lfloor\log_2 M\rfloor\). This gives the claim.
 \end{proof}
 
-The same argument works on a triangulated disk when rim data are pinned, all variable seam edges have two incident faces and all variable connecting sites have valence at least five. A pinned label cannot carry the required large neighboring seam. The estimate allows moments of the maximum dimension below order one in Hilbert--Schmidt norm. It gives no uniform lower bound for the overlap of a chosen boundary state with a limiting spectral subspace.
+The same argument works on a triangulated disk when the rim spins and channels are pinned, all variable seam edges have two incident faces and all variable connecting sites have valence at least five. Mixed edges cannot lie on the fixed rim. A short dual cycle cannot surround a boundary vertex because its link is a path. The estimate allows moments of the maximum dimension of order \(p<5/2\) in Hilbert--Schmidt norm, including a single factor \(j(j+1)\), since an insertion costs at most \(C2^{pK}\) per bin. It gives no uniform lower bound for the overlap of a chosen boundary state with a limiting spectral subspace.
 
 \section{Scope and checks}
 Absolute convergence permits arbitrary exhaustions and uniformly bounded regulators tending pointwise to one. Normalized expectations still need a nonzero denominator. The argument treats the direct physical vertex. It does not justify interchanging the physical sum with an arbitrary virtual-shell truncation, a joint limit of refined complexes, or an unrestricted sum on a general triangulation. The constants can grow with the chain length.
