@@ -16,6 +16,16 @@ Why can changing the boundary direction reverse which filling damps more strongl
 
 Which two amplitudes let an observer distinguish preparations that look identical after coarse graining?
 
+## Spin sums and refinement
+
+**[Spin-uniform bounds and absolute summability for coupled Lorentzian EPRL complexes](papers/spin-uniform-bounds/README.md)** · [PDF](papers/spin-uniform-bounds/spin-uniform-bounds-and-absolute-summability-for-coupled-lorentzian-eprl-complexes.pdf)
+
+When do the dimensions of shared tetrahedra give enough decay to sum all internal spins?
+
+**[Complementary spin resonances in a Lorentzian three-to-three move](papers/complementary-resonance/README.md)** · [PDF](papers/complementary-resonance/complementary-spin-resonances-in-a-lorentzian-three-to-three-move.pdf)
+
+Two probes distinguish the matched phases. The comparison of complete amplitudes remains conditional.
+
 ## Measurement
 
 **[Intrinsic noise of a product coherent angle measurement](papers/angular-measurement-noise/README.md)** · [PDF](papers/angular-measurement-noise/intrinsic-noise-of-a-product-coherent-angle-measurement.pdf)
@@ -40,7 +50,7 @@ What must be checked before using a pair of tensor poles to infer an interacting
 
 [Technical notes and section studies](studies/README.md) · [Verification guide](shared/README.md) · [Notebook inventory](shared/inventory.md)
 
-Jan Erik Sola Foss initiated this research. GPT-6.2 was used through OpenAI Codex for research, implementation, analysis and manuscript preparation. The six research manuscripts are awaiting independent specialist review.
+Jan Erik Sola Foss initiated this research. GPT-6.2 was used through OpenAI Codex for research, implementation, analysis and manuscript preparation. Independent specialist review is pending.
 
 <details>
 <summary>Verify the calculations with Julia</summary>

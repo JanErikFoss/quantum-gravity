@@ -111,3 +111,33 @@ end
         k5check(rng,flat)
     end
 end
+
+# Compare the physical magnetic coefficient with a separate Euler series.
+# The series is used only in the rapidly converging small-distance region.
+function euler_wedge(n, h, r, rho)
+    a, b, c = 1+n/2+im*rho, h+1, n+2
+    z = -expm1(-2r)
+    value = term = 1.0 + 0.0im
+    for k in 0:1000
+        term *= (a+k)*(b+k)*z/((c+k)*(k+1))
+        value += term
+        abs(term) < 1e-16*abs(value) && return exp(-(b+im*rho)*r)*value
+    end
+    error("Euler series failed to settle")
+end
+
+@testset "Physical dimension and boost phase" begin
+    t, weights = rule(192)
+    for n in (0,1,2,5,9), r in (0.0,0.06,0.45,0.85), gamma in (-1.2,0.0,0.4)
+        rho = gamma*n/2
+        b = 1 .- (-expm1(-2r)).*t
+        for h in 0:n
+            mass = binomial(n,h).*t.^h.*(1 .- t).^(n-h)
+            direct = (n+1)*exp(-(h+1+im*rho)*r) *
+                     dot(weights, mass ./ b.^(1+n/2+im*rho))
+            @test direct ≈ euler_wedge(n,h,r,rho) atol=2e-12
+            iszero(r) && @test abs(direct-1) < 1e-12
+            iszero(r) && n>0 && @test abs(direct/(n+1)-1) > 0.49
+        end
+    end
+end

@@ -2,7 +2,7 @@
 
 [Collection](../README.md) · [Publication map](publication-map.md) · [Notebook inventory](inventory.md)
 
-The collection covers four published preprints, four further research manuscripts and their associated technical studies. Each paper links to the calculations behind its results. Each supplement distinguishes checks of archived outputs from fresh computations. The geometric Regge tests require only Julia, while the microscopic calculations use a separate project.
+The collection covers four published preprints, six further research manuscripts and their associated technical studies. Each paper links to the calculations behind its results. Each supplement distinguishes checks of archived outputs from fresh computations. The geometric Regge tests require only Julia, while the microscopic calculations use a separate project.
 
 ## Check the collection
 
@@ -19,12 +19,14 @@ The second command also runs standalone tests in separate processes. It flags an
 
 ## What the checks establish
 
-The 14 December 2026 run passed all 24 test programs across 19 calculation sets with Julia 1.12.3. The source scan covered 607 distinct Julia files and 704 local include references. The two counts refer to different things. Most source files support longer research calculations and are not executed by the test suite.
+The 14 December 2026 run passed all 27 test programs across 21 calculation sets with Julia 1.12.3. The source scan covered 611 distinct Julia files and 704 local include references. The two counts refer to different things. Most source files support longer research calculations and are not executed by the test suite.
 
 The links below lead to each paper’s instructions. A matrix or record check starts from the supplied numerical inputs. A fresh microscopic solve may require the separate environment described below.
 
 | Paper | What the standard run checks |
 | --- | --- |
+| [Spin-uniform bounds](../papers/spin-uniform-bounds/supplement/README.md) | Magnetic envelope, invariant projections, contractions, chain incidences and scale counting |
+| [Complementary resonances](../papers/complementary-resonance/supplement/README.md) | Rational Gram data, orientation masks, step multipliers and two-probe conditioning |
 | [Absolute spin summability](../papers/absolute-spin-summability/supplement/README.md) | Overlap cases, order patterns and shell certificates |
 | [What four tetrahedra cannot see](../papers/what-four-tetrahedra-cannot-see/supplement/README.md) | Marginal ranks and vanishing partial traces |
 | [Overlapping Pachner moves](../studies/overlapping-pachner-moves/supplement/README.md) | Affine identities and high-precision geometry |
@@ -90,4 +92,4 @@ This snapshot includes project Julia sources found through explicit file referen
 
 ## Evidence
 
-Each manuscript’s evidence file preserves the cited passages and SHA-256 fingerprints. The source line numbers describe the research snapshot of 14 December 2026. The [notebook inventory](inventory.md) lists additional records in the larger workspace.
+Where present, the evidence file preserves the cited passages and SHA-256 fingerprints. The source line numbers describe the research snapshot of 14 December 2026. The [notebook inventory](inventory.md) lists additional records in the larger workspace.

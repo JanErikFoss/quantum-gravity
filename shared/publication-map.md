@@ -23,13 +23,20 @@ Three independent notes remain available. [Parity](../studies/parity-correlation
 
 ## Research checkpoints
 
-The upstream scientific review was frozen at `7e83388` through R127. Follow-ups at `a803768` and `fdc47ee` add R128–130 to the review queue only. No coefficient from that calculation enters the six manuscripts.
+The earlier scientific review was frozen at `7e83388` through R127. Follow-ups at `a803768` and `fdc47ee` add R128–130 to the review queue only. No coefficient from the disk calculation enters these manuscripts.
 
-| Candidate | Relevant results | Decision before a separate manuscript |
+| Candidate | Relevant results | Scope of the earlier decision |
 | --- | --- | --- |
 | P19, complementary fillings | R038–041, R048–052 | Check the original-cycle localization, seam phases and the two-probe lower bound independently. A directional stationary exponent cannot replace this argument. |
-| P21, spin-uniform bounds | R053–057, R063–065, R081–082 | Establish the full vertex normalization and common-bin estimates before extending fixed-patch convergence to chains. |
+| P21, spin-uniform bounds | R053–057, R063–065, R081–082 | Review vertex normalization for direct chains. Common-bin estimates are needed for the broader cone argument. |
 | P22, persistent volume | R083–085, R118–130 | Keep the reflected measure fixed. Under the R130 sampling assumptions, one omitted diagonal exceeds the R129 tolerance for the whole operator. Bound coupling between low and high spins separately before claiming stability under cutoff removal. |
+
+## Review of the two new manuscripts
+
+The frozen research revision for this review is 3320fd94a0cd5013bd9195ae88bd0ede3cc0fc75. Later work on the reflected disk is outside the manuscripts.
+
+- **P21, R005 and R053–054.** [Spin-uniform bounds](../papers/spin-uniform-bounds/README.md) is the first candidate for outside review. Check the physical wedge dimension, the reverse partial trace, simultaneous contraction of parallel bonds and induction of the link graph. The proof uses direct vertices only. Reopen for a different seam metric, a virtual-selector claim or an unbounded refinement limit. R081–082 require separate review before extending to cones.
+- **P19, R038–041.** [Complementary resonances](../papers/complementary-resonance/README.md) proves the specified phase separation. Hold the full-amplitude claim until the original-cycle hypotheses in section 4 are established. A seam sign, extra critical family or failed uniform estimate changes the result. The parity obstruction P05 concerns a positive binary model. Spin-ring cumulants test a translation-invariant ensemble. Keep both studies separate. A reduction preserving the actual face weights, lattice and phases would justify revisiting this choice.
 
 ## Revision policy
 

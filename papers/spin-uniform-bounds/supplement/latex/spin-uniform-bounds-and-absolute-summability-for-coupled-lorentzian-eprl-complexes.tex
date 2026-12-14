@@ -1,0 +1,167 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Spin-uniform bounds and absolute summability for coupled Lorentzian EPRL complexes},pdfauthor={Jan Erik Sola Foss}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\title{Spin-uniform bounds and absolute summability for coupled Lorentzian EPRL complexes}
+\author{Jan Erik Sola Foss}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We bound the Hilbert norm of the Lorentzian EPRL four-simplex tensor simultaneously over all five intertwiner indices. With the physical wedge normalized as a compression of a unitary principal-series representation, the bound gains the inverse square root of the largest incident magnetic dimension at each tetrahedron. The estimate holds before cancellations in the noncompact group integral. Its two ingredients are a centered magnetic integral and complementary partial traces of the invariant projection. For identity gluing and one dimension factor per internal face we derive a sufficient incidence criterion for absolute physical spin summation. We apply it to four-balls with arbitrarily many coupled internal edges. At each fixed chain length the tail beyond doubled spin \(J\) is \(O((1+J)^{-3})\), including a corresponding moment estimate below degree three. No uniform refinement limit is assumed.
+\end{abstract}
+
+\section{Question and scope}
+Does decay of a single vertex suffice to sum physical labels even when an unbounded number of intertwiner channels can participate at a shared tetrahedron? We address this question for the direct Lorentzian EPRL vertex \cite{eprl,barrett}. A bound on each entry separately would still have to pay for the multiplicities. We place all five intertwiner indices in the same Hilbert norm and keep that norm through gluing.
+
+Fixed-label integrability of relativistic networks is known in much greater graph generality \cite{kaminski}. Mikovi\'c and Vojinovi\'c \cite{mikovic} prove finiteness using a dimension rescaling. We keep the specified weights and restrict the incidence pattern instead. Our earlier subdivision analysis \cite{cuts} treated special regions near cuts. Here the local bound does not require fixed spectator spins. Spectators enter later when counting correlated face labels. Numerical studies of other complexes \cite{radiative} concern different incidence patterns. Our result is compatible with divergent sums on other graphs.
+
+\section{The vertex and its normalization}
+Write \(n=2j\in\mathbb N_0\), \(d=n+1\), and let \(V_j\) carry the unitary spin-\(j\) representation of \(\mathrm{SU}(2)\). Each edge of the complete graph on five nodes represents a triangle. Each node represents a tetrahedron. Use orthonormal bases of the invariant subspaces of the four incident legs, identifying duals by unitary bridges. Give each group variable the Haar measure whose compact fiber has mass one and whose quotient on hyperbolic space is
+\[
+ d\mu=\sinh^2r\,dr\,d\Omega/(4\pi).
+\]
+Fix one group variable to the identity. Contract the five bases along the ten physical wedges to obtain the tensor \(T(g)\) of all intertwiner coefficients, and put \(V=\int T(g)\,dg\) over the other four variables.
+
+A wedge is \(Y_j^\dagger U(g_v^{-1}g_w)Y_j\), up to unitary endpoint factors, with \(Y_j\) the isometric inclusion of the lowest compact type and \(U\) the unitary principal series with real boost parameter. Orientation reversal can exchange the two ends. We give the radial formula below to specify the normalization independently of representation labels. In particular the dimension in that formula occurs once. There is no edge amplitude multiplying an intertwiner sum. Internal face weights are inserted only after forming vertices.
+
+\begin{theorem}\label{vertex}
+Set \(D_v=\max_{e\ni v}d_e\). There is a finite constant \(M\), independent of physical spins and real Immirzi parameter, such that
+\[
+ \|V\|_2\le\int\|T(g)\|_2\,dg\le M^4\prod_{v=1}^5 D_v^{-1/2}.
+\]
+Here \(\|\cdot\|_2\) is the Euclidean norm of all tensor entries. Empty invariant spaces give zero.
+\end{theorem}
+
+\subsection{A magnetic bound uniform in the spin}
+By compact rotations it suffices to take the boost diagonal with entries \(e^{r/2},e^{-r/2}\). Axial symmetry makes its compression diagonal. Write \(h=0,\ldots,n\), \(P_h(t)=\binom nh t^h(1-t)^{n-h}\), and
+\[
+ b=1-(1-e^{-2r})t,\qquad u=e^{-2r}t/b,\qquad u'=e^{-2r}/b^2.
+\]
+In the unit spinor section \((\sqrt{1-t},e^{i\lambda}\sqrt t)\), the normalized magnetic wave function has modulus \(\sqrt{dP_h(t)}\) with measure \(dt\,d\lambda/(2\pi)\). This follows from the degree-\(n\) monomial basis and \(\int P_h=1/d\). The boost takes the ratio of the squared components to \(e^{-2r}t/(1-t)\) and preserves the azimuth. The unitary projective action pulls back the wave function with square root Jacobian and a phase of modulus one, including the real principal-series parameter. Equivalently the spinor norm squared becomes \(e^r b\) and its inverse gives \(\sqrt{u'}\). Thus the magnetic singular value satisfies
+\[
+ \sigma_h\le d\int_0^1\sqrt{P_h(t)P_h(u)u'}\,dt\le1.
+\]
+The last inequality is Cauchy--Schwarz. At \(r=0\) the identity has all singular values one.
+
+For a convention check take the radial phase \(\exp[-i\rho(r+\log b)]\) with \(\rho=\gamma n/2\). The coefficient before taking moduli is then
+\[
+ d e^{-(h+1+i\rho)r}\int_0^1 P_h(t)b^{-1-n/2-i\rho}\,dt
+ =e^{-(h+1+i\rho)r}\,{}_2F_1(1+n/2+i\rho,h+1;n+2;1-e^{-2r}).
+\]
+Expanding the binomial and integrating each beta moment gives the equality. At zero distance the right side is one. A convention dividing this hypergeometric expression by \(d\) requires restoring \(d\) once at the wedge. Complex conjugation of the radial phase or reversal of magnetic order leaves the estimates unchanged.
+
+For \(r>0\), set \(t/(1-t)=e^r p/(1-p)\). The odds for \(u\) are then \(e^{-r}p/(1-p)\). The product of the two denominators \(1-p+e^{\pm r}p\) is \(1+4A p(1-p)\), with \(A=\sinh^2(r/2)\). Multiplication of the two monomial factors and their Jacobians gives
+\[
+ \sigma_h\le d\int_0^1 P_h(p)[1+4Ap(1-p)]^{-1-n/2}\,dp .
+\]
+Sum over \(h\) first. For \(n\ge1\), symmetry and \(p(1-p)\ge p/2\) on the first half give
+\[
+ \sum_h\sigma_h\le2d\int_0^\infty(1+2Ap)^{-1-n/2}\,dp
+ =\frac{2d}{nA}\le\frac4A .
+\]
+For \(n=0\) the first integral gives \(r/\sinh r\) as an upper bound. With \(S\) the diagonal matrix of singular values, \(a=4/A\), define
+\[
+ H(r)=\max\{r/\sinh r,\sqrt{a\min(1,a)}\}.
+ \qquad \sqrt{\tr S\,\|S\|_{\rm op}}\le H(r).
+\]
+Near zero \(H=O(r^{-1})\), while at infinity \(H=O((1+r)e^{-r})\). The singularity at zero results from taking an envelope over all labels.
+
+\subsection{Complementary traces of the singlet projector}
+At one node write \(P\) for the projection onto the invariant space after the four singular frames are absorbed into the legs. Choose a leg of dimension \(D=D_v\). For every unit vector in the range of \(P\), its reduced density on that leg is \(I/D\), by irreducibility. In the other direction,
+\[
+ \tr_{\rm leg}P=\Pi/D
+\]
+where \(\Pi\) projects onto the copies of the dual representation in the remaining three legs. Indeed each copy gives one normalized maximally entangled singlet with the chosen leg. Summing their projectors and tracing the leg proves the formula. Independent changes of basis on the four legs conjugate the reduced projections and preserve both assertions.
+
+Let \(S_i\) be the four positive singular matrices and \(B=P(\bigotimes_i S_i)P\). Denote the chosen leg by \(k\). In a unit invariant vector bound all other factors by their operator norms. In the trace bound just \(S_k\) this way and use \(\Pi\le I\). The two estimates give
+\begin{align*}
+ \|B\|_{\rm op}&\le D^{-1}\tr S_k\prod_{i\ne k}\|S_i\|_{\rm op},\\
+ \tr B&\le D^{-1}\|S_k\|_{\rm op}\prod_{i\ne k}\tr S_i,\\
+ \tr B^2&\le\|B\|_{\rm op}\tr B\le D^{-2}\prod_i(\tr S_i\,\|S_i\|_{\rm op}).
+\end{align*}
+
+\begin{proof}[Completion of Theorem~\ref{vertex}]
+Split each wedge into singular frames and give its ends the square roots of the singular values. In the squared tensor norm the intertwiner sum inserts the projection \(P\). Writing \(S=\bigotimes_i S_i\), the resulting local tensor has Frobenius norm \(\|\sqrt S P\sqrt S\|_2=(\tr B^2)^{1/2}\) by cyclicity. Transposition or conjugation of an endpoint preserves this norm.
+
+Any loop-free contraction with pairwise bonds is bounded by the product of local Frobenius norms. Merge adjacent nodes along all their common bonds, viewing the contraction as a matrix product. The Frobenius inequality applies at each merge, and contracting all common bonds prevents a self-loop. Applying this to the doubled graph and taking a square root yields
+\[
+ \|T(g)\|_2\le\prod_v D_v^{-1/2}\prod_e H(r_e)
+\]
+since every edge occurs at two ends. Here \(r_e\) is the distance of its endpoints in hyperbolic space.
+
+A uniform spanning tree of \(K_5\) contains each edge with probability \(4/10\) by symmetry. The product of the ten envelopes is the geometric mean over trees of the products of \(H^{5/2}\) on their edges. Bound this by the arithmetic mean and remove nonroot leaves one at a time by homogeneity. Each leaf gives
+\[
+ M=\int_0^\infty H(r)^{5/2}\sinh^2r\,dr<\infty .
+\]
+The integrand is \(O(r^{-1/2})\) at zero and \(O((1+r)^{5/2}e^{-r/2})\) at infinity. Four leaves are integrated successively, proving the estimate.
+\end{proof}
+
+\section{From the vertex to physical spin sums}
+Fix a finite simplicial four-complex with a loop-free dual graph, each internal tetrahedron incident to two distinct four-simplices. Keep all boundary labels fixed. Glue by the identity in matched orthonormal intertwiner bases and include \(n_f+1\) per internal triangle. The following sufficient criterion handles simultaneous large labels.
+
+Partition the internal faces into nonempty groups \(G_i\), \(1\le i\le m\), of sizes \(b_i\). Assume that on admissible assignments the doubled spins in each group differ by at most a fixed constant. For example, a tetrahedron with two variable labels \(n,n'\) and fixed labels \(c,d\) requires \(|n-n'|\le c+d\). Connecting the labels in a group by such tetrahedra suffices. For a set \(A\) of groups let \(N(A)\) count the distinct internal tetrahedra incident to at least one face in those groups. Put
+\[
+ \delta(A)=N(A)-\sum_{i\in A}(b_i+1),\qquad
+ \delta_*=\min_{A\ne\varnothing}\delta(A).
+\]
+
+\begin{theorem}\label{incidence}
+If \(\delta_*>0\), the sum of absolute contributions over internal spins and intertwiner indices converges. For insertions bounded by \(C(1+\max_f n_f)^p\), \(0\le p<\delta_*\), the tail with some \(n_f>J\) is
+\[
+ O\big((1+J)^{p-\delta_*}(1+\log(1+J))^{m-1}\big).
+\]
+If no two distinct minimizing sets are nested, the logarithmic factor may be dropped.
+\end{theorem}
+\begin{proof}
+At fixed spins contract entrywise absolute values of the vertex tensors. The same Frobenius inequality sums internal intertwiner indices without an additional multiplicity. Each shared tetrahedron contributes two inverse square roots of its largest incident dimension. Write \(d_i=1+\max_{f\in G_i} n_f\). For fixed maxima the number of offsets is bounded by a constant. A tetrahedron meeting groups \(I_t\ne\varnothing\) has largest dimension at least a fixed positive multiple of \(\max_{i\in I_t} d_i\), including small labels by increasing the constant. The bound before the insertion is therefore
+\[
+ C\prod_i d_i^{b_i}\prod_{t:I_t\ne\varnothing}(\max_{i\in I_t}d_i)^{-1}.
+\]
+
+In the block \(2^{k_i}\le d_i<2^{k_i+1}\) there are at most \(2^{k_i}\) choices for each maximum. Write \(K=\max_i k_i\) and \(A_h=\{i:k_i\ge h\}\). Counting each power of two by levels bounds the block by
+\[
+ C_p 2^{pK-\sum_{h=1}^K\delta(A_h)} .
+\]
+There are at most \(m(K+1)^{m-1}\) choices at height \(K\). A tail requires \(2^{K+1}>J+1\), giving the first estimate by a geometric sum. For the improvement, fix the strictly decreasing chain of distinct nonempty sets visited by \(A_h\). There are only finitely many chains. Each set appears for a positive integer duration and the durations sum to \(K\). After extracting \(2^{(p-\delta_*)K}\), each nonminimizing duration has a summable geometric weight. At most one minimizing duration remains, determined by \(K\). This proves the improvement.
+\end{proof}
+
+The criterion controls a positive majorant. Failure of a cut inequality does not prove divergence. For an edge joined to a triangulated two-sphere with \(v\) vertices, the \(v\) variable triangles form one group and the \(3v-6\) link edges label shared tetrahedra. Thus \(\delta_*=2v-7\), already positive for the tetrahedral sphere.
+
+\section{Four-balls with coupled internal edges}
+Start with the join of edge \(e=(0,1)\) and the suspension of the cycle on \(2,3,4\) with poles \(5,6\). This is a four-ball with six four-simplices. Its five internal triangles and nine internal tetrahedra join \(e\) to the vertices and edges of the link sphere. Choose \(f=(2,3)\). Its link is the join of \(e\) and the two isolated poles. In particular the boundary star of \(f\) is \(f\) joined to the square alternating endpoints of \(e\) and poles.
+
+Attach a cone with new vertex \(z\) on this boundary three-ball. Gluing a four-ball along the entire base three-ball preserves the four-ball. The four base tetrahedra become internal and the cone adds four internal tetrahedra over the interior triangles of the base. Precisely five more triangles are internal, namely \(f\) joined to each square vertex or to \(z\). Indeed the rest of the base lies on its boundary and the only interior edge of the base is \(f\). Its new link consists of the two old triangles sharing \(e\) and the cone on their boundary square. Its graph is \(K_5\) minus the pole edge. For the next attachment use \(f\) as center and the edge from \(z\) to the first endpoint of \(e\) as next edge. Only the two newly added simplices containing that endpoint and \(z\) meet this edge, giving exactly the required link for induction.
+
+After \(m-1\) attachments there are \(4m+2\) simplices, \(5m\) internal faces and \(8m+1\) internal tetrahedra. Each group consists of the five faces of a center. Consecutive groups share one tetrahedron, the union of their centers. Indeed only the two old simplices containing the chosen next edge can supply an earlier center, and their common tetrahedron is that union. Each subsequent choice includes a fresh vertex and its two incident cells contain only the current center among the earlier centers. Thus no further overlaps arise. Removing the at most two shared link edges at each center leaves a connected graph since deleting three edges from \(K_5\) cannot disconnect it. The remaining link edges give the fixed-spectator inequalities of Theorem~\ref{incidence}.
+
+For \(a(A)\) adjacent pairs inside a nonempty subset of the path,
+\[
+ N(A)=9|A|-a(A),\qquad
+ \delta(A)=3|A|-a(A)\ge 2|A|+1 .
+\]
+Only singletons minimize, so the tail is \(O((1+J)^{p-3})\) for \(0\le p<3\). This includes the first two moments of an area growing linearly with spin. The separate scales are genuine. With zero exterior labels and one constant label per group the tetrahedral pairing conditions hold independently, while at the shared tetrahedron the common channel count can grow without bound.
+
+\section{Scope and checks}
+Absolute convergence permits arbitrary exhaustions and uniformly bounded regulators tending pointwise to one. Normalized expectations still need a nonzero denominator. The argument treats the direct physical vertex. It does not justify interchanging the physical sum with an arbitrary virtual-shell truncation, a joint limit of refined complexes, or an unrestricted sum on a general triangulation. The constants can grow with the chain length.
+
+The Julia supplement compares both magnetic integrals, constructs invariant spaces by diagonalizing the total Casimir and sums a spin-half vertex in independent singular frames. The incidence check reconstructs the balls through eight centers and tests every nonempty subset. The proof for unrestricted finite length is the induction above.
+
+\paragraph{Research and authorship.} Jan Erik Sola Foss initiated the project. GPT-6.2 agents in OpenAI Codex developed the arguments and code, performed computational checks, reviewed literature and drafted this manuscript. Independent specialist review is pending.
+
+\begin{thebibliography}{9}
+\bibitem{eprl} J. Engle, E. Livine, R. Pereira and C. Rovelli, \emph{LQG vertex with finite Immirzi parameter}, \arx{0711.0146}.
+\bibitem{barrett} J. W. Barrett et al., \emph{Lorentzian spin foam amplitudes: graphical calculus and asymptotics}, \arx{0907.2440}.
+\bibitem{kaminski} W. Kami\'nski, \emph{All 3-edge-connected relativistic BC and EPRL spin-networks are integrable}, \arx{1010.5384}.
+\bibitem{mikovic} A. Mikovi\'c and M. Vojinovi\'c, \emph{A finiteness bound for the EPRL/FK spin foam model}, \arx{1101.3294}.
+\bibitem{cuts} J. E. S. Foss, \href{https://www.alphaxiv.org/abs/2612.lorentzian-eprl-spin-summability}{\emph{Absolute Spin Summability Near the Cuts of a Lorentzian EPRL Subdivision}}, alphaXiv (2026).
+\bibitem{radiative} P. Don\`a, P. Frisoni and E. Wilson-Ewing, \emph{Radiative corrections to the Lorentzian EPRL spin foam propagator}, \arx{2206.14755}.
+\end{thebibliography}
+\end{document}

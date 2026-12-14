@@ -64,3 +64,67 @@ end
     end
     @test (3*44+3*8-9+1)÷2 - (30+12+1+1) == 30
 end
+
+# Reconstruct the axial lift explicitly. Conjugating the inverse swaps
+# the rapidities while preserving the compact half-turn. This is an
+# aligned-axis model, not the full seam contraction.
+@testset "Lift signs, offsets and destructive interference" begin
+    a,b = 12//7,25//13
+    r0,u0 = axial(a,b)
+    s0,_ = axial(b,a)
+    r,s,u = acosh.(Float64.((r0,s0,u0)))
+    gamma = pi/(3r)
+    for rho in (r,s), mask in 0:7
+        step = 1.0 + 0im
+        for j in 0:2
+            g = Diagonal([im*exp(rho/2),-im*exp(-rho/2)])
+            @test det(g) ≈ 1
+            h = isodd(mask >> j) ? inv(g') : g
+            z = h[1,1]
+            step *= z/abs(z) * cis(gamma*log(abs(z)))
+        end
+        @test step^2 ≈ -cis(gamma*rho*(3-2count_ones(mask)))
+        @test abs((-step)^2-step^2) < 1e-13
+        # An alternating weight on allowed labels changes the selection.
+        if rho==r && mask in (0,7)
+            @test abs(1-step^2)<1e-12
+            @test abs(1+step^2)>1.99
+        end
+    end
+    P = ComplexF64[1 1; cis(gamma*u) cis(-gamma*u)]
+    cancelled = P*[1,-1]
+    @test iszero(cancelled[1]) && abs(cancelled[2]) > 1e-3
+    @test rank(ones(2,2)) == 1
+    for t in range(0,2pi,length=101)
+        x = [1,cis(t)]
+        @test norm(P*x)+1e-12 >= sqrt(2-2abs(cos(gamma*u)))*norm(x)
+    end
+end
+
+using Random, Test
+function checkangular()
+    rng=Xoshiro(982)
+    for r in (0.,1e-9,0.25,6.,20.), n in (1,2,6,18), i in 1:20
+        a,b,p=rand(rng,3)
+        q=p/(p+(1-p)*exp(-2r))
+        A,B,C,D=cis.(2pi*rand(rng,4)).*sqrt.([(1-a)*(1-p),a*p,(1-b)*(1-q),b*q])
+        u,v=A*C,B*D
+        h=max(abs2(sqrt(u)+sqrt(v)),abs2(sqrt(u)-sqrt(v)))
+        t=2asin.(sqrt.([a,b,p,q]))
+        f(z)=((A+B*z)*(C+D*conj(z)))^n
+        avg=sum(f(cis(2pi*k/(n+1))) for k in 0:n)/(n+1)
+        coef=sum(binomial(n,k)^2*u^(n-k)*v^k for k in 0:n)
+        @test abs(avg-coef)<2e-14
+        @test abs(coef)<=h^n+2e-14
+        @test h<=cos((maximum(t)-minimum(t))/2)+2e-14
+    end
+    # Equal probabilities, phase difference 0 or pi.
+    for (phase,target) in ((1.,1.),(-1.,.5))
+        u,v=0.25+0im,0.25*phase+0im
+        @test max(abs2(sqrt(u)+sqrt(v)),abs2(sqrt(u)-sqrt(v))) ≈ target
+    end
+end
+
+@testset "Angular coefficient including the zero-boost phase control" begin
+    checkangular()
+end

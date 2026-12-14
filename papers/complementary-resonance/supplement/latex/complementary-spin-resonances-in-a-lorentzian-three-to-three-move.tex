@@ -1,0 +1,158 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Complementary spin resonances in a Lorentzian three-to-three move},pdfauthor={Jan Erik Sola Foss}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\title{Complementary spin resonances in a Lorentzian three-to-three move}
+\author{Jan Erik Sola Foss}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We compare two fillings of the same nine boundary tetrahedra. For each fixed nonzero real Immirzi parameter we construct squared lengths for which the signed hinge phases satisfy the even doubled-spin resonance condition on one filling and miss it on the other. Two common boundary probes separate the two matched orientation coefficients, even if either probe alone could suffer destructive interference. We prove the phase separation and a conditional asymptotic comparison, specifying the original-cycle hypotheses needed to obtain an amplitude bound. The existence and exhaustion of the required real critical orbits, the seam phase and the uniform remainder for the full EPRL integral remain separate verification problems.
+\end{abstract}
+
+\section{The comparison}
+Partition six vertices into \(U=(1,2,3)\) and \(V=(4,5,6)\). On the left join each edge of \(U\) to the triangle \(V\). On the right interchange the roles. Both exteriors consist of the nine tetrahedra with two vertices of each kind. There is one internal triangle per filling. It is \(V\) on the left and \(U\) on the right. We ask whether the same boundary data can discriminate the two interior spin sums.
+
+The single-simplex Lorentzian asymptotics \cite{barrett}, the accidental curvature condition \cite{eko}, complex critical points \cite{han} and gluing constraints \cite{perini} motivate this question. A spin resonance by itself gives no lower bound when several orientations interfere. Our comparison specifies complementary geometries and a second boundary measurement that separates the candidate leading terms. The analytical distinction between the phase calculation and the real integral is essential here.
+
+\section{One boundary and two hinge angles}
+Let squared lengths be \(a\) within \(U\), \(b\) within \(V\) and one across the two triples. On each tetrahedron place the two pairs on perpendicular lines with midpoint separation \(h\) normal to both. Then \(4h^2=4-a-b\). Write
+\[
+ A=\sqrt{a(4-a)},\qquad B=\sqrt{b(4-b)},\qquad X=\sqrt3\,b .
+\]
+These are four times the areas of a \(UUV\), a \(UVV\) and the \(VVV\) triangle respectively. Interchanging \(a,b\) gives the right parameters. Choose outward normal rays in the same exterior frames for both fillings. Order each retained pair cyclically after the omitted vertex in its triple. Exchanging the two pairs has even parity.
+
+Take \(L\) through positive even integers. Round \(LA,LB\) to nearest even doubled spins consistently on both sides. In addition to this base probe, shift the doubled label of \((1,2,4)\) by two, keeping the rays fixed. The shifted face spans a single wedge on the left. We consider unnormalized invariant projections of unit coherent products. Nondegenerate exterior tetrahedra have strict polygon inequalities by area closure and noncollinearity, which persist under the bounded shifts for large \(L\). At an internal tetrahedron three exterior doubled labels couple to \(x\). Thus the internal sum runs in steps of two, from zero to \(3LB+O(1)\) on the left and analogously on the right. The intermediate coupling of two nearly equal labels can match the third one, which gives the lower endpoint. The internal label is summed, never set to \(LX\).
+
+For the left cell define
+\[
+ p=\frac{2b}{4-a}-1,\qquad q=\frac{2a}{4-b}-1,\qquad c=\frac{X}{3B}.
+\]
+The two pairs of outward face normals of the exterior tetrahedron have respective dots \(p,q\). For example the normals to faces containing the \(U\) edge have dot \((b-4h^2)/(b+4h^2)\) by the perpendicular cross section. Define the positive hinge rapidity \(r\), complementary rapidity \(s\) and exterior rapidity \(u\) by
+\begin{align}
+ \cosh r&=\frac{q+c^2}{1-c^2}=\frac{a}{2(1-b/3)}-1,\qquad
+ \cosh s=\frac{b}{2(1-a/3)}-1,\\
+ \cosh u&=\frac{p}{1-p}.
+\end{align}
+In the aligned axial construction the hinge normals have opposite axial components of magnitude \(c\) and opposite transverse directions before transport. The transported bilinear dot satisfies \(q=-c^2-(1-c^2)\cos\theta\), so \(\theta=\pi\pm ir\) modulo \(2\pi\). Similarly \(p=-p^2+(1-p^2)\cosh u\). These identities describe the candidate transport. They do not classify all solutions of the integral.
+
+\section{A phase theorem at fixed coupling}
+For three signs \(\epsilon_i\in\{-1,1\}\) define the step multiplier for a rapidity \(\rho\) by
+\[
+ m_\rho(\epsilon)=-\exp\left(i\gamma\rho\sum_{i=1}^3\epsilon_i\right).
+\]
+This is the square of the proposed single-step hinge phase. In a lift of the above complex rotation a compact half-turn contributes \(\pm i\) per wedge per doubled spin. Squaring a three-wedge product leaves the minus sign. A boost norm contributes the factor with signed rapidity. This prescription assumes cancellation of the seam ray phases and no additional spin-dependent sign. We call \(m_\rho=1\) a match.
+
+\begin{theorem}
+For each real \(\gamma\ne0\) put
+\[
+ r=\frac{\pi}{3|\gamma|},\quad R=\cosh^2(r/2),\quad
+ a=\frac{12R}{14R-7},\quad b=\frac{42R-30}{14R-7}.
+\]
+Both fillings have spacelike nondegenerate tetrahedra and Lorentzian four-simplices. Exactly the two constant sign choices match on the left. None matches on the right. The matrix
+\[
+ P=\begin{pmatrix}1&1\\e^{i\gamma u}&e^{-i\gamma u}\end{pmatrix}
+\]
+has least singular value \(\sqrt{2-2|\cos(\gamma u)|}>0\).
+\end{theorem}
+
+\begin{proof}
+Write \(D=14R-7\). Then \(0<a<b<3\), \(4-a-b=2(R+1)/D\), and
+\[
+ a/4+b/3-1=3(R-1)/D,\qquad b/4+a/3-1=(R-1)/(2D).
+\]
+Place the hinge triangle about its centroid in a spacelike plane and the outer edge along a perpendicular spatial axis. The squared time separation of their centers is the first positive excess above, giving the required signature. The hinge tetrahedra have squared heights \(1-b/3>0\) and the remaining tetrahedra use \(h^2>0\). The exchanged argument uses the second excess. Also \(0<X<3B\).
+
+Substitution gives
+\[
+ \cosh r=2R-1,\qquad \cosh s=1+\frac{R-1}{10R-7},\qquad
+ \cosh u=1+\frac{9(R-1)}{R+1}.
+\]
+Thus \(0<s<r\). The signed sum is \(\pm3\) or \(\pm1\), and a match needs an odd multiple of \(\pi\). The left mixed choices have angle magnitude \(\pi/3\), while all right choices have magnitude at most \(3|\gamma|s<\pi\). Finally \(\cosh(3r)-1\ge9(\cosh r-1)>\cosh u-1\), so \(0<|\gamma|u<\pi\). Diagonalizing \(PP^\dagger\) proves the claim.
+\end{proof}
+
+This construction changes the geometry with \(\gamma\). It gives no uniform separation as \(\gamma\) tends to zero or infinity. For a rational check independent of this family take \(a=12/7,b=25/13\), multiplying all area labels above by \(91/\sqrt3\). The four doubled labels per \(L\) in order \(UUU,UUV,UVV,VVV\) are \(156,104,105,175\). Here \(\cosh r=68/49,\cosh s=97/78\). Choosing \(\gamma=\pi/(3r)\) gives the same separation. Interchanging the length assignments and shifting \((1,4,5)\) instead reverses the role of the fillings.
+
+\section{What the two probes would imply for the integral}
+Consider the gauge-fixed direct Lorentzian vertex with one physical dimension per wedge, identity invariant seams, face weight \(x+1\) and no virtual truncation. Let \(\mathcal A_L^\ell,\mathcal A_L^r\) be the vectors of the base and shifted amplitudes. We state sufficient hypotheses explicitly.
+
+\begin{enumerate}
+\item On the original real cycle the contribution outside finitely many interior neighborhoods is \(O(L^{-N})\) for every \(N\), for both probes. This includes escaping group frames, zeros of spinor factors and both ends of the spin interval.
+\item In each neighborhood use a smooth transverse slice with nonzero density and a compact cutoff. With \(\tau=x/L\), the leading phase \(\Phi(y,\tau)\) is smooth, affine in \(\tau\), with nonpositive real part. Before Poisson summation the prefactor is \(L^{43}\) times a smooth amplitude with uniformly bounded derivatives and an expansion through relative order \(L^{-1}\). The leading coefficient may depend on the bounded rounding errors. There are 147 continuous slice coordinates \(y\).
+\item At real-part zero, the continuous critical equations have precisely the eight stated orientation solutions per filling, modulo equivalent lifts. Their spin derivatives obey \(\exp(2\partial_\tau\Phi)=m_\rho\). At each match the full Hessian including \(\tau\) is invertible. After summing equivalent lifts, leading densities at the matched points have modulus bounded below. The shift multiplies their leading values by the two entries of the second row of \(P\), up to a common unit phase.
+\end{enumerate}
+
+\begin{proposition}
+Under these hypotheses, for each fixed coupling in the theorem there is a constant \(c_\gamma>0\) with
+\[
+ \|\mathcal A_L^\ell\|_2\ge c_\gamma L^{-30},\qquad
+ \|\mathcal A_L^r\|_2=O(L^{-N})\quad\text{for every }N
+\]
+for all sufficiently large even \(L\).
+\end{proposition}
+\begin{proof}
+Apply Poisson summation only to the interior patches. The spacing \(2/L\) contributes \(L/2\) and shifts the phase by \(-i\pi k\tau\). Since the spin derivative is bounded on each compact patch, integration by parts in \(\tau\) for large \(|k|\) gains \(O(L^{-1}|k|^{-1})\) per iteration. The tail is summable after sufficiently many iterations. Among bounded modes, nonstationary patches give rapid decay by integration by parts or a negative real-part gap. A stationary mode needs \(m_\rho=1\), and the derivative selects a unique integer there.
+
+The right side has no matches. For the two left matches use complex stationary phase on the real slice \cite{hormander}. The power is \(43+1-148/2=-30\). Up to a diagonal unitary on the rows, the leading vector after multiplication by \(L^{30}\) is \(P(b_+(L),b_-(L))^{\mathsf T}+O(L^{-1})\). Each \(b_\pm\) includes its oscillating phase, slice density and Gaussian determinant. The uniform lower bound on its modulus and the least singular value of \(P\) give the claim without a relative phase assumption between the two coefficients.
+\end{proof}
+
+\section{Audit of the reduction}
+The proposed dimension count starts with three cells, each with four free Lorentz frames and ten projective spinors, hence \(3(4\cdot6+10\cdot2)=132\) real parameters. Three coherent seam resolutions add \(3\cdot4\cdot2=24\), and simultaneous compact frame rotations remove nine. With the spin coordinate the total is 148. The proposed prefactor counts thirty physical wedge dimensions, twelve coherent resolution dimensions and one internal face weight. A residual stabilizer, a missing Jacobian or a different label normalization could change the estimate.
+
+\paragraph{Rounding and endpoints.}
+On a patch with nonzero factors, \(f^{L\alpha+\delta}=e^{L\alpha\log f}e^{\delta\log f}\) with \(|\delta|\le3\). The second factor has bounded derivatives of any fixed order on a smaller compact patch. At a saturated point its modulus is one. This handles interior rounding but cannot extend a logarithm through zero. When \(|f|\le q<1\), derivatives of \(f^x\) of order \(k\) with respect to continuous variables are bounded uniformly in nonnegative integer \(x\), by a constant times \((1+x)^k q^{x-k}\) for \(x\ge k\) and by a finite bound otherwise. At \(x=0\) the hinge equations disappear. One must exclude stationarity using only the remaining equations. The interior Poisson argument alone says nothing about this endpoint.
+
+\paragraph{The exterior Gram test.}
+A useful check on the candidate frames takes \(G\) with diagonal one and off-diagonal \(-p\). Let \(S\) cyclically shift the standard basis forward, \(W=A(S^{-1}-I)/(2B)\), \(D_0=G^{-1}S\), and
+\[
+ \kappa^2=\frac{1-(A/B)^2(1+p)/2}{1-p^2}.
+\]
+The cyclic identities give \(W^{\mathsf T}GD_0+D_0^{\mathsf T}GW=0\). Thus the two choices of square root of \(\det G\) give the same Gram matrix for columns \(T(W+\kappa\det(T)D_0)\), where \(T^{\mathsf T}T=G\). Its diagonal is one and its off-diagonal is \((b-2)/(4-b)\), as follows by multiplication. Its entry sum is \((X/B)^2\). Therefore this candidate port triple cannot close without a fourth vector, and its required fourth length lies strictly in the spin interior. Extending this calculation to all saturated configurations requires the oriented transport equations. In particular the Gram test alone cannot exclude configurations at infinity.
+
+\subsection{An angular test for escaping frames}
+A noncompact difficulty is that a spinor overlap can remain large near a boost pole. Here is a sufficient test for the escaping part of hypothesis 1. In the singular frames let \(a_0,b_0\) be second-component probabilities for the endpoint rays after dualizing one end. Write \(p_0,q_0\) for the corresponding probabilities of an integration spinor and its boosted image, so the odds differ by a factor \(e^{2d}\) for boost distance \(d\). At fixed \(p_0\) the two overlaps have product
+\[
+ (A_0+B_0e^{i\lambda})(C_0+D_0e^{-i\lambda}),
+\]
+with moduli \(\sqrt{(1-a_0)(1-p_0)},\sqrt{a_0p_0},
+\sqrt{(1-b_0)(1-q_0)},\sqrt{b_0q_0}\) respectively. The boost norm and its phase are azimuth independent. Put \(x=A_0 C_0,\ y=B_0D_0\). The constant Fourier coefficient of the \(n\)-th power is
+\[
+ \sum_{k=0}^n\binom nk^2 x^{n-k}y^k
+ =\int_0^{2\pi}(x+y+2\sqrt{xy}\cos t)^n\,\frac{dt}{2\pi}.
+\]
+Expand both sides or multiply the two binomials with coefficients \(\sqrt x,\sqrt y\). Taking the maximum modulus at the two endpoints of the cosine interval bounds the coefficient by \(H^n\) for \(H=\max_\pm|\sqrt x\pm\sqrt y|^2\).
+
+Pair the four probabilities in any two pairs. Cauchy--Schwarz bounds \(H\) by the product of \(\sqrt{uv}+\sqrt{(1-u)(1-v)}\) over those pairs. In angular coordinates \(2\arcsin\sqrt u\) each factor is the cosine of half the difference. Pairing the extremes gives \(H\le\cos(\Delta/2)\), where \(\Delta\) is the range of all four angles. Thus if \(d\) diverges while \(H\to1\), both endpoints approach the same singular pole along a subsequence. For bounded \(d\), exact equality requires the same pole if \(d>0\), or equal rays in the singular frames if \(d=0\) by equality of the phases of \(x,y\) away from the poles.
+
+Suppose the exterior transport at equality enforces the Gram test above in each cell. Then outside a sufficiently large cell diameter, one of the nine wedges touching an exterior node has \(H\) bounded away from one uniformly in the spinor coordinate. Otherwise take a sequence with all nine maxima tending to one. If the exterior triangle diverges, let its sides be \(l\ge m\ge n'\). The two larger sides diverge and the angle \(\alpha\) at their common endpoint satisfies
+\[
+ 1-\cos\alpha=\frac{\cosh n'-\cosh(l-m)}{\sinh l\,\sinh m}
+ \le \frac{\coth m}{\sinh l}\longrightarrow0.
+\]
+Both exterior rays there would lie on one unoriented line, contrary to \(p<1\). Otherwise reanchor at an exterior frame and extract convergent exterior frames. An escaping port has a limiting attracting line, given by the rank-one limit of its positive frame matrix \(gg^\dagger/\tr(gg^\dagger)\). Pulling the line back by each exterior frame gives its relative singular axis. The three transported port normals, represented by conjugates of Pauli matrices along unit vectors, must consequently share this eigenline. In a common triangular basis the half-trace of each pair product is \(1\) or \(-1\), inconsistent with the off-diagonal Gram entry of modulus less than one.
+
+For the stated angular representation the remaining radial spinor integral costs at most \((n+1)d/\sinh d\) per wedge, by integrating the inverse squared spinor norm. The product of \(d/\sinh d\) over a cell is integrable by averaging over spanning trees of \(K_5\), with each tree edge raised to \(5/2\) and integrated against \(\sinh^2d\,dd\). Each outer spin grows linearly, so the angular gap beats all polynomial factors including the spin count. This argument requires a group-only cutoff before angular integration. It leaves the exact identification of the oriented seam transport and compact stationary classification as independent checks.
+
+\paragraph{What would falsify the comparison.}
+A further real stationary family, an extra seam factor changing the step multiplier, or a vanishing sum of lift coefficients would defeat the stated inference. A direct test should contract the magnetic tensors on each oriented seam and compare both probe ratios, then check the transverse determinant with the orbit density in two slices. Numerical agreement at one geometry would still leave the uniform localization problem. In particular, convergence of a group integral at fixed labels does not establish rapid large-label suppression of its escaping part.
+
+The Julia supplement checks the rational Gram identities, both signs of the coupling, all orientation masks and the two-probe separation. It evaluates no full spin-foam amplitude. The unconditional result concerns the specified resonance phases. It does not decide invariance of a renormalized amplitude or persistence of a physical geometry under refinement.
+
+\paragraph{Research and authorship.} Jan Erik Sola Foss initiated the project. GPT-6.2 agents in OpenAI Codex developed the calculations and code, reviewed literature and drafted this manuscript. The original-cycle hypotheses remain under review.
+
+\begin{thebibliography}{9}
+\bibitem{barrett} J. W. Barrett et al., \emph{Lorentzian spin foam amplitudes: graphical calculus and asymptotics}, \arx{0907.2440}.
+\bibitem{eko} J. S. Engle, W. Kami\'nski and J. R. Oliveira, \emph{Addendum: EPRL/FK Asymptotics and the Flatness Problem}, \arx{2012.14822}.
+\bibitem{han} M. Han, Z. Huang, H. Liu and D. Qu, \emph{Complex critical points and curved geometries in four-dimensional Lorentzian spinfoam quantum gravity}, \arx{2110.10670}.
+\bibitem{perini} C. Perini, \emph{What the flatness constraint of EPRL really constrains}, \arx{2611.36633}.
+\bibitem{hormander} L. H\"ormander, \emph{The Analysis of Linear Partial Differential Operators I}, Springer, Theorem 7.7.5.
+\end{thebibliography}
+\end{document}

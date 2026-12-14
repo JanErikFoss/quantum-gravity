@@ -96,3 +96,26 @@ end
         end
     end
 end
+
+# Count the same dyadic block directly by faces and tetrahedra, then by cuts.
+@testset "Dyadic levels and loss of a scale margin" begin
+    for m in 1:5, k in Iterators.product(ntuple(_ -> 0:3, m)...)
+        # Each shared tetrahedron replaces two single-group incidences.
+        direct = -3sum(k) + sum((min(k[i],k[i+1]) for i in 1:m-1); init=0)
+        levels = 0
+        for h in 1:maximum(k)
+            active = findall(>=(h),collect(k))
+            adj = count(i -> i+1 in active, active)
+            levels -= 3length(active) - adj
+        end
+        @test direct == levels
+        @test direct <= -3maximum(k)
+    end
+    # For a hypothetical pair with nested minimizing cuts, (K+1)^2-K^2 blocks attain
+    # the maximum scale. A shared cost producing exponent -3max(k) alone
+    # leaves a logarithm, in contrast to the actual coupled chain.
+    for K in 1:10
+        @test count(k -> maximum(k)==K, Iterators.product(0:K,0:K)) == 2K+1
+        @test sum((BigInt(d)^3 // BigInt(d)^4 for d in 2^K:2^(K+1)-1)) >= 1//2
+    end
+end
