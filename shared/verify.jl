@@ -63,7 +63,7 @@ end
 
 function check_sources(dir, owners)
     count = 0
-    pattern = r"""\binclude\(\s*(?:joinpath\(\s*(?:@__DIR__|pwd\(\)|ARGS\[1\])\s*,\s*)?"([^"]+\.jl)["]"""
+    pattern = r"""\binclude\(\s*(?:\w+\s*,\s*)?(?:joinpath\(\s*(?:@__DIR__|pwd\(\)|ARGS\[1\])\s*,\s*)?"([^"]+\.jl)["]"""
     for name in readdir(dir)
         source = read(joinpath(dir, name), String)
         tree = Meta.parseall(source; filename=name)
@@ -97,6 +97,9 @@ function run_checks(src)
                     push!(tests, joinpath(dir, f))
                 end
             end
+        end
+        if name == "angular-measurement-noise"
+            push!(tests, joinpath(src, "test_tetra_angular_noise_floor.jl"))
         end
         if isempty(tests)
             push!(remaining, name)
