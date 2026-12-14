@@ -26,6 +26,14 @@ Each text file contains selected result lines from the corresponding SPINFOAM lo
 | DAMPING_CROSSINGS, CUBIC_RESPONSE, CUBIC_SCORE | Tuned cancellations, derivative decomposition and finite displacements |
 | DISK_SWEEP, DISK_QUARTIC, DISK_ADAPTIVE | Changing region size, the exception and the stopped continuation |
 | FIXED_DISK, RING_KERNEL, RING_TRANSFER | Common exterior, relaxing other areas and changing perturbation |
+| RING_INTERFACE, RING_CROSS, RING_GAP | Two cuts, geometric reduction and displaced cubic comparison |
+| OPEN_PATCH, PATCH_ENVIRONMENTS, PATCH_CUBIC, PATCH_INTERIOR | Isolated updates, new surroundings and changed interiors |
+
+## Check the transfer results
+
+Run `julia --startup-file=no julia/verify_transfer.jl` from this directory for 82 additional checks. The [transfer verifier](julia/verify_transfer.jl) checks the parameter grids, recomputes quadratic errors from the complex changes and compares all 54 paired errors. The cubic errors and direct contraction discrepancies are archived solver outputs.
+
+The [driver archive](julia/curvature_drivers.zip) collects the additional Julia sources for the experiments in research sections 69–77. Extract alongside the source files from this supplement and the shared Julia directory in a separate scratch directory. The commands in [the research excerpts](evidence.md) assume a sibling output directory and the modified solver project. Binary checkpoints and the solver project are outside the archive.
 
 ## Selection and failures
 

@@ -17,7 +17,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We compare the boundary response of two Lorentzian triangulations on a selected EPRL stationary branch. Allowing the exterior normals to follow the lengths recovers the classical Hessian difference in a length-restricted control. With independent internal areas the difference depends on the full matrix of deficit slopes. On one fixed geometry two boundary directions reverse the relative damping of the two triangulations. We reconstruct both signs from displaced stationary actions. A decomposition into cell and interface solves recovers the dense quadratic kernel and separates three contributions to the cubic response. The local cubic term changes the predicted sign at one tuned cancellation. On growing regions it improves 34 of 35 resolved stationary corrections, with a counterexample explained by a fourth-order diagnostic. One additional target remains unresolved. On nine fillings of one fixed boundary, relaxation of unforced areas reduces but does not remove the variation across fillings. The comparisons concern stationary exponents before the sum over orientations and integration cycles.
+We compare the boundary response of two Lorentzian triangulations on a selected EPRL stationary branch. Allowing the exterior normals to follow the lengths recovers the classical Hessian difference in a length-restricted control. With independent internal areas the difference depends on the full matrix of deficit slopes. On one fixed geometry two boundary directions reverse the relative damping of the two triangulations. We reconstruct both signs from displaced stationary actions. A decomposition into cell and interface solves recovers the dense quadratic kernel and separates three contributions to the cubic response. The local cubic term changes the predicted sign at one tuned cancellation. On growing regions it improves 34 of 35 resolved stationary corrections, with a counterexample explained by a fourth-order diagnostic. One additional target remains unresolved. On nine fillings of one fixed boundary, relaxation of unforced areas reduces but does not remove the variation across fillings. An isolated matrix correction predicts changes across 54 modified surroundings. Changing the patch while preserving its two cuts defeats reuse. The comparisons concern stationary exponents before the sum over orientations and integration cycles.
 \end{abstract}
 
 \section{Question and relation to prior work}
@@ -233,8 +233,68 @@ For a different boundary path \(h\cos(13i-7j)\), average \(-8F_*/(\gamma\theta_{
 \end{center}
 The first two columns after \(\gamma\) give absolute spreads for the sine perturbation. The last three give the maximum relative errors of changes under the cosine perturbation over the four combined refinements. The inverse update was closer than the direct sum in all twelve tests. Both leave a mixed response. The full prediction uses the kernel of the combined triangulation. Its success does not establish that the combined kernel can be inferred from the two separate scalar responses.
 
-This example separates a shift of the local stationary exponent from the one-loop measure question studied in Refs.~\cite{dittrich,borissova}. An important remaining comparison is to retain the interface variables through the two updates and predict the mixed difference without rebuilding the joint kernel.
+This example separates a shift of the local stationary exponent from the one-loop measure question studied in Refs.~\cite{dittrich,borissova}.
 
+\section{What must cross the cut?}
+\subsection{From a scalar to a matrix}
+Cut at the tetrahedra with vertices \((3,8,9,10)\) and \((4,8,9,10)\).
+On each retain five of the six pairwise dot products of the four unit normals, ordered by face label. The Gram determinant fixes the sixth locally. Include the common ring area as coordinate eleven. Let \(Y\) be this differential after gauge fixing and \(\mathcal H\) the corresponding microscopic Hessian including the internal area rows and columns, with zero area--area block. For a prescribed variation \(y\), stationarity subject to \(Yx=y\) gives
+\[
+ A=(Y\mathcal H^{-1}Y\T)^{-1},\qquad
+ x=\mathcal H^{-1}Y\T A y,\qquad
+ \chi=-e\T A^{-1}e ,
+\]
+where \(e\) selects the ring area. We assume the displayed inverses exist on the chosen slice. Substitution gives the reduced quadratic form \(y\T A y/2\). All transposes in this calculation are bilinear.
+
+If the two regions have independent private variables at fixed cut data, eliminating them adds their reduced actions. In a common chart, this gives
+\begin{equation}
+ A_{lr}=A_{l5}+A_{1r}-A_{15}.
+\end{equation}
+Taking the scalar response before addition loses the mixed term. For instance, let \(R=A_{15}^{-1}\) and perturb the baseline by \(sL+tD\). The coefficient of \(st\) in \(\chi\) is
+\(-e\T R(LRD+DRL)Re\), which need not vanish. Using only the baseline and four single changes predicts all four double changes at each of the three values of \(\gamma\). Relative Frobenius errors were below \(3.51\times10^{-13}\). The maximum scalar error divided by the absolute change from baseline was \(2.27\times10^{-11}\).
+
+\subsection{Five geometric variables}
+For each cut use two differentials of logarithmic cross ratios of the normal spinors, following the tetrahedral shape description of Ref.~\cite{shape},
+\[
+ d\log\left|\frac{[12][34]}{[13][24]}\right|,\qquad
+ d\log\left|\frac{[14][23]}{[13][24]}\right|,
+ \qquad |[ij]|^2=(1-n_i\cdot n_j)/2 .
+\]
+Here brackets denote antisymmetric pairings of normalized spinors. For the omitted Gram entry use \(a\T(dG)a=0\), obtained from the Gram determinant at rank three with face areas \(a\) spanning the null space by closure. Write \(B\) for these four rows together with the area row and \(\widehat A=(BA^{-1}B\T)^{-1}\).
+
+There is a sufficient condition for reduction to commute with the update.
+If \(\Delta=B\T D B\), then at fixed \(By=u\) the added quadratic form is the constant \(u\T D u/2\). Stationary elimination therefore gives
+\(\widehat{A+\Delta}=\widehat A+D\), with \(D=(B^+)\T\Delta B^+\) for full row rank \(B\). This condition need not hold for arbitrary patches. Applying the reduction to each input separately before addition gives a maximum relative error in the change of \(\chi\) of \(2.62\times10^{-11}\) in the twelve tests. This checks the scalar prediction. It does not prove the factorization or the minimality of five variables.
+
+\subsection{The cost of changing coordinates at cubic order}
+Move the cuts to vertices 4 and 5. Rebuild the five input geometries at each cosine displacement \(h=\pm10^{-6}\). Use the linear combination of Gram coordinates fixed by \(B\) at that expansion point. With \(J=BY\), lift the same source response \(y=-\widehat A_{lr}^{-1}e\) into each input by \(x=\mathcal H^{-1}J\T\widehat A y\). Here \(e\) selects the last of five coordinates. If the retained coordinates along \(t x\) have quadratic coefficient \(g_2\), the second-order lift obeys \(Jx_2=-g_2\). The cross term \(x\T\mathcal H x_2\) thus gives
+\[
+ C(y)=C_{\rm wedge}(x)-(\widehat A y)\T g_2.
+\]
+Combine these three coefficients with the same signs as the Hessians. With \(f=i\gamma\theta_{r_0}/2\) the normalized response through cubic order is \(\chi+2fC\). In 24 comparisons the largest relative discrepancy in the cubic coefficient against direct contraction was below \(9.08\times10^{-12}\). Omitting the coordinate term raised it to \(0.02665\). Against nonlinear stationary solutions, the largest relative error in the change from baseline fell from \(0.001356\) to \(1.13\times10^{-6}\).
+
+\section{When can an isolated correction be reused?}
+Return to the cuts at 3 and 4. Restrict the left patch to vertices \(1,2,3,4,8,9,10\), with three simplices before replacement and five or seven afterwards. Vary the eight open spinor rays at the ends, recomputing the affected wedges. Keep their sixteen real tangent components and the ring area. After eliminating private variables on the gauge slice, use the pseudoinverse of the Gram differential to represent the eleven coordinates. Subtract the baseline patch Hessian from the new one to obtain \(\Delta_l=P_l-P_1\). Common end conventions cancel. Across eighteen original settings the isolated difference matched the whole-region Hessian difference to relative Frobenius error below \(2.56\times10^{-11}\).
+
+For disks of three, four and five triangles, shift the first spatial coordinate of vertex 5 by \(0.12,-0.08,0.15\), respectively. Set the right endpoint equal to the disk size. Change the squared interval \((3,5)\) fractionally by \(10^{-5},-10^{-5},10^{-4}\) in separate runs. The patch intervals stay fixed. For each of two replacements and three values of \(\gamma\), add \((B^+)\T\Delta_l B^+\) to the new reduced coarse matrix. We score against independently assembled refined systems. For the cubic term use all eleven coordinates, with \(y=-(A+\Delta_l)^{-1}e\), and evaluate
+\[
+ C_{\rm ambient}(y)+C_{{\rm patch},l}(y)-C_{{\rm patch},1}(y).
+\]
+Each term uses its own lift and coordinate correction.
+
+\begin{center}\small
+\begin{tabular}{lr}\toprule
+Comparison across 54 settings & Maximum relative error\\\midrule
+Reuse scalar shift against quadratic change & 1.110\\
+Five-variable update against quadratic change & \(3.44\times10^{-11}\)\\
+Cubic coefficient against direct contraction & \(1.48\times10^{-11}\)\\
+Quadratic prediction against nonlinear change & 0.014971\\
+Through cubic against nonlinear change & 0.0001681\\\bottomrule
+\end{tabular}
+\end{center}
+For changes the denominator is the magnitude of the reference difference between refined and coarse responses. Cubic order improves every nonlinear comparison. Agreement of expansion coefficients is a separate check of assembly accuracy.
+
+Finally, shift vertex 1 along its first spatial coordinate by \(0.16\) or \(-0.12\), keeping both cuts intrinsically unchanged. On the flat five-triangle disk probe with a unit ring source, with right endpoint 4 or 5. Across 24 settings the old correction incurs errors from \(1.72\%\) to \(7.44\%\) of the change. Recomputing the patch difference reduces the maximum below \(3.39\times10^{-11}\). The cuts transmit a correction, but their intrinsic geometry alone does not specify it. Transfer with moving cuts and multiple curvature sources remains open.
 
 \section{Scope and reproduction}
 The comparisons establish a directional response on finite complexes for the chosen branch. The kernel condition number reaches order \(10^7\) in the size sweep. Boundary geometry and the distribution of deficits vary with \(n\), so the sweep is not a continuum extrapolation. None of the tests supplies a physical cycle coefficient, a determinant correction, a sum over orientations or a bound on the discrete spin sum. The fixed-boundary comparison tests a finite family. It does not give a convergent sequence of physical amplitudes.
@@ -250,5 +310,6 @@ Jan Erik Sola Foss initiated the project. GPT-6.2 was used through OpenAI Codex 
 \bibitem{pure} M. Han, \emph{Pure integral formula of spinfoam amplitude and curvature corrections in effective theory}, \href{https://arxiv.org/abs/2611.25033}{arXiv:2611.25033}.
 \bibitem{dittrich} B. Dittrich, W. Kamiński and S. Steinhaus, \emph{Discretization independence implies non-locality in 4D discrete quantum gravity}, \href{https://arxiv.org/abs/1404.5288}{arXiv:1404.5288}.
 \bibitem{borissova} J. N. Borissova and B. Dittrich, \emph{Lorentzian quantum gravity via Pachner moves: one-loop evaluation}, \href{https://arxiv.org/abs/2303.07367}{arXiv:2303.07367}.
+\bibitem{shape} L. Freidel, K. Krasnov and E. R. Livine, \emph{Holomorphic factorization for a quantum tetrahedron}, \href{https://arxiv.org/abs/0905.3627}{arXiv:0905.3627}.
 \end{thebibliography}
 \end{document}

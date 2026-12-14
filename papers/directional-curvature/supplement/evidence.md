@@ -457,3 +457,117 @@ Run from the research directory. The text logs have the same stems as the output
     julia --project=vendor/Effective-Spinfoam  --threads=6 -O1 test_ring_transfer.jl ../output/SPINFOAM_RING_KERNEL.jls ../output/SPINFOAM_RING_TRANSFER.jls
 
 ````
+
+## SPINFOAM_SLAB_OVERLAPPING_REFINEMENT.md lines 3331–3435
+
+Source file · output/SPINFOAM_SLAB_OVERLAPPING_REFINEMENT.md
+
+SHA-256 · b04e6d5c540e07e923e010704bb95d0f967368247d48d21054bf9383c35c7381
+
+````text
+## 76. Combining refinements through two tetrahedra
+
+### What the separate regions predict
+
+The scalar addition tests in §75 missed a mixed contribution. To test whether it can be recovered, cut the interval configurations through tetrahedra (3,8,9,10) and (4,8,9,10). The cuts intersect at the ring triangle. On each cut take the four outward normals ordered by lexicographic face label. Five of the six pairwise dot products provide coordinates near this geometry, with the last fixed by the vanishing Gram determinant. Keep the ring area as the eleventh coordinate. All other internal areas can vary.
+
+Let H be the joint sewn Hessian including the bulk area columns and a zero area-area block. Pin independent gauge coordinates by pivoted QR and let Y be the differential of the retained coordinates on that slice. The Schur complement in those coordinates is
+
+    A = (Y H⁻¹ Yᵀ)⁻¹,    χ = −e_lastᵀ A⁻¹ e_last .
+
+Here the subscript denotes the last diagonal entry. We checked that the full Gram differential and area couplings annihilate the rotation gauge directions. At fixed cut data the left and right changes affect separate terms of the stationary action. The prediction is
+
+    A(l,r) = A(l,5) + A(1,r) − A(1,5).
+
+The baseline and four single-sided triangulations supply the prediction. We only use the four combined configurations to check the result. Inputs are reduced from complete single-sided calculations, so this test does not yet demonstrate faster execution. At γ = 0.1, 0.3, 1 all 12 predicted matrices agreed with direct reduction within 3.5 × 10⁻¹³ relative Frobenius error. The largest error of χ relative to the change from baseline was 2.27 × 10⁻¹¹. This explains how nonadditivity arises when eliminating the shared variables.
+
+### A smaller geometric description
+
+At each γ the two left changes of A concatenated side by side have numerical rank three. The two right changes also have rank three and the four together have rank five at absolute singular value threshold 10⁻⁸. We tested a geometric basis independent of the singular vectors. For each cut take the differentials of
+
+    log |[12][34]/([13][24])|,    log |[14][23]/([13][24])|,
+
+where [ij] is the antisymmetric spinor pairing. Its squared modulus for unit spinors is (1 − nᵢ·nⱼ)/2. This uses established tetrahedral shape coordinates, related to [Freidel, Krasnov and Livine's holomorphic description](https://arxiv.org/abs/0905.3627). The differential of the omitted Gram entry follows from aᵀ δG a = 0 with a the four face areas, since closure gives G a = 0 at the geometric point. This only uses closure at the expansion point.
+
+Let B map the 11 variations to these four differentials and the area variation. Reduce each input separately to (B A⁻¹ Bᵀ)⁻¹ and then combine. The maximum relative error in the change of χ was 2.62 × 10⁻¹¹. This tests sufficiency for the measured family. No minimality or universal rank claim follows.
+
+### Cubic calculation and change of cut
+
+We moved the cuts to vertices 4 and 5 with the same ring and used both signs of the §75 cosine displacement at magnitude 10⁻⁶. We recomputed the five inputs at each displaced geometry. We use the fixed linear combinations B of the Gram coordinates at each expansion point. The coordinates are therefore linearized cross ratios, without taking the nonlinear logarithms at a displaced saddle.
+
+For a unit source on the ring choose y = −A_combined⁻¹ e_last. For each input with five-variable Hessian A and coordinate Jacobian J = B Y, lift this same y to x = H⁻¹ Jᵀ A y. Write g₂ for the coefficient of t² in the retained coordinates along t x, including the normalization of the spinors. In these coordinates the cubic stationary term is
+
+    C(y) = C_wedge(x) − (A y)ᵀ g₂.
+
+Indeed the order-two correction x₂ obeys J x₂ = −g₂. Its cross term xᵀ H x₂ gives the second term above. Combine the three values of C with the same plus, plus, minus signs. This needs only directional contractions of the local wedge expansion of §73. The unit-source sign convention gives χ + 2 f C as the response through cubic order, where f = iγ θᵣ/2.
+
+| Comparison over 24 tests | Largest relative error |
+|---|---:|
+| Quadratic response against direct kernel | 1.31 × 10⁻¹² |
+| Cubic coefficient against direct vertex contraction | 9.07 × 10⁻¹² |
+| Cubic coefficient omitting coordinate correction | 0.02665 |
+| Quadratic response against nonlinear solve | 2.63 × 10⁻⁴ |
+| Through cubic against nonlinear solve | 7.98 × 10⁻⁸ |
+| Change from baseline, quadratic against nonlinear | 0.001356 |
+| Change from baseline, through cubic against nonlinear | 1.13 × 10⁻⁶ |
+
+The final two rows compare the predicted response difference with the saved §75 nonlinear difference, dividing by its magnitude. The cubic error in that change was smaller in every comparison. Direct coefficients and nonlinear references share microscopic assumptions with the prediction. We use the common measured ring deficit when converting unit-source coefficients to finite-displacement responses.
+
+### Implication for the goal
+
+The five coordinates reproduce the triangulation dependence. They do not erase it. A purely scalar description discards information needed to combine these refinements. A useful next test is whether the response of an individual replacement can be computed on an isolated patch and transported to a new surrounding geometry with matching intrinsic cut data. That would remove the need to reduce complete single-sided triangulations and test whether a correction constructed on a patch transfers without retuning. Neither the full state sum nor the continuum limit has been controlled.
+
+From the research directory after §75, run these commands in order. The logs are SPINFOAM_RING_INTERFACE.txt, SPINFOAM_RING_RANK.txt, SPINFOAM_RING_CROSS.txt and SPINFOAM_RING_GAP.txt.
+
+    julia --project=vendor/Effective-Spinfoam  --threads=6 -O1 test_ring_interface.jl ../output/SPINFOAM_RING_KERNEL.jls ../output/SPINFOAM_RING_INTERFACE.jls
+    julia --project=vendor/Effective-Spinfoam  --threads=6 -O1 inspect_ring_rank.jl ../output/SPINFOAM_RING_INTERFACE.jls
+    julia --project=vendor/Effective-Spinfoam  --threads=6 -O1 test_ring_cross_ratios.jl ../output/SPINFOAM_RING_INTERFACE.jls
+    julia --project=vendor/Effective-Spinfoam  --threads=6 -O1 test_ring_cubic.jl ../output/SPINFOAM_RING_TRANSFER.jls
+
+
+## 77. Transporting an isolated patch correction
+
+### Constructing the patch
+
+In §76 the inputs for each side came from whole triangulations. Here the left calculation uses only cells with vertices in {1,2,3,4,8,9,10} and their own intervals. The coarse patch has three 4-simplices. The two alternatives have five and seven. The tetrahedra (3,8,9,10) and (4,8,9,10) are open ends, and the ring triangle is on the patch boundary. Promote the two ends' eight spinor rays to variables by recomputing the affected end wedges. Retain their 16 real tangent coordinates and the common ring area, pin the internal rotation gauges and eliminate private variables and internal areas. Use the pseudoinverse of the Gram differential on each cut to choose representatives for the eleven coordinates of §76.
+
+Write Pₗ for the resulting patch Hessian. The proposal is to store Δₗ = Pₗ − P₁ and update an ambient coarse Hessian A by A + Δₗ before computing the susceptibility χ = −eᵀ A⁻¹ e, where e selects the ring area. Only differences between patches with the same ends enter, so common boundary conventions cancel. The matrix update agreed with the independently assembled whole-region difference to relative error below 2.56 × 10⁻¹¹ for the original 18 combinations of left replacement, right triangulation and γ. We supplied no whole-region matrices to the patch solver.
+
+### Changing the surroundings
+
+We truncated the disk to n = 3, 4 and 5 triangles, leaving ring labels 8–10 unchanged, and shifted the first spatial coordinate of vertex 5 by +0.12, −0.08 and +0.15 respectively. The right endpoint of the interval is n. For each geometry we changed only the squared interval (3,5) by a fractional h of +10⁻⁵, −10⁻⁵ or +10⁻⁴. This produces a nonzero deficit at the ring while keeping the left patch fixed. The calculation verifies unchanged local intervals, matching boundary data, equal classical actions within 10⁻⁴⁵ and other bulk deficits below 10⁻³⁵. Together with two replacements and three γ values this gives 54 comparisons.
+
+For each new coarse background we used the same saved patch matrices. Reduce A to five variables using §76's B and add (B⁺)ᵀ Δₗ B⁺ there, where B⁺ denotes the pseudoinverse. For scoring, assemble the refined triangulation independently. All errors below divide by the magnitude of the change between fine and coarse responses.
+
+| Quadratic test | Largest relative error |
+|---|---:|
+| Reuse the original change of scalar susceptibility | 1.110 |
+| Predict from the reduced coarse matrix and patch update | 3.44 × 10⁻¹¹ |
+| Subtract the patch update from the full refined Hessian and recover the coarse response | 2.90 × 10⁻¹¹ |
+
+The smallest scalar error was 0.0771. The inverse check is algebraic once additivity holds. It shows how to match the coarse response at this order. It does not select a preferred physical action or establish refinement invariance of the unmodified theory.
+
+### Cubic transfer
+
+We also retained the lifts from the eleven Gram and area coordinates into each patch. With y = −(A + Δₗ)⁻¹e, the combined cubic prediction is
+
+    C_ambient(y) + C_patch,l(y) − C_patch,1(y).
+
+Each C includes the second-order coordinate correction of §76. The isolated calculation promotes the external ring area to a source coordinate and includes the end wedges with the varying open rays. Unlike the five-coordinate quadratic test, this calculation uses all eleven coordinates. It evaluates directional contractions with reusable lifts, without constructing a tensor table. The independent direct vertex contraction on the combined geometry agreed within 1.48 × 10⁻¹¹ relative error across the 54 tests.
+
+Against nonlinear stationary solutions, the largest relative error in the change of response was 0.014971 at quadratic order and 0.0001681 through cubic order. The cubic improved all 54 predictions. This is a comparison with the nonlinear interface solver on the same microscopic model. It is separate from the machine precision checks of the expansion coefficients.
+
+### What has to be recalculated?
+
+In a control, we changed the first spatial coordinate of vertex 1 by +0.16 or −0.12. This changes the patch on the side away from the cut, including its external boundary. Both cut tetrahedra retain exactly the same intrinsic intervals. We used the original five-triangle disk with right endpoint 4 or 5, two left changes and three γ values. On these flat geometries we probed susceptibility to a unit source rather than dividing by a zero deficit. In the 24 tests, using the old Δₗ caused relative errors of 1.72% to 7.44% of the response change. Recomputing only the two isolated patches forming the difference gave maximum error 3.38 × 10⁻¹¹. Thus the two cut shapes alone cannot determine which update to use.
+
+These tests support reuse under changes outside a fixed patch. They do not cover overlapping replacements with changing cut geometry, multiple independent curvature sources, prefactors, or the sum over spins and stationary branches. A next falsifier is to compose isolated replacements in different orders with a shared, changing cut and check the resulting boundary action against direct elimination.
+
+Run in the research directory after §76. Output logs are SPINFOAM_OPEN_PATCH.txt, SPINFOAM_PATCH_ENVIRONMENTS.txt, SPINFOAM_PATCH_CUBIC.txt and SPINFOAM_PATCH_INTERIOR.txt.
+
+    julia --project=vendor/Effective-Spinfoam  --threads=6 -O1 test_open_patch.jl ../output/SPINFOAM_RING_INTERFACE.jls ../output/SPINFOAM_OPEN_PATCH.jls
+    julia --project=vendor/Effective-Spinfoam  --threads=6 -O1 test_patch_environments.jl ../output/SPINFOAM_OPEN_PATCH.jls ../output/SPINFOAM_RING_INTERFACE.jls ../output/SPINFOAM_PATCH_ENVIRONMENTS.jls
+    julia --project=vendor/Effective-Spinfoam  --threads=6 -O1 test_patch_cubic.jl ../output/SPINFOAM_PATCH_ENVIRONMENTS.jls
+    julia --project=vendor/Effective-Spinfoam  --threads=6 -O1 test_patch_interior.jl ../output/SPINFOAM_OPEN_PATCH.jls
+
+````

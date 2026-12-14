@@ -21,6 +21,12 @@ Moving the exterior normals with the metric recovers the classical Hessian diffe
 
 The calculation concerns a selected stationary branch. Physical cycle weights, determinant corrections, discrete sums and a continuum limit remain open. The [numerical replay](supplement/julia/verify_comparisons.jl) checks the accompanying output rows independently of the original project environment.
 
+## Reusing an isolated patch
+
+Holding the patch fixed while changing its surroundings gave 54 tests. A five-variable matrix update predicted the change in quadratic response to a maximum relative error of $3.44 × 10^{-11}$. Reusing the scalar shift alone gave errors up to 111%. Including the cubic correction with eleven variables reduced the largest error against nonlinear solutions from 1.50% to 0.017%.
+
+Changing the patch interior while preserving both cuts produced errors of 1.72% to 7.44% with the old update. The [transfer checks](supplement/julia/verify_transfer.jl) include these controls.
+
 ## Context
 
 The paper builds on [Han’s effective-action derivation](https://arxiv.org/abs/2611.25033) and [the numerical tests of Qu and collaborators](https://arxiv.org/abs/2611.25031). [Perini’s analysis](https://arxiv.org/abs/2611.36633) concerns the width of the gluing constraint. Here the observable is the change in the matrix of boundary derivatives and the first odd damping term at a quadratic cancellation.
