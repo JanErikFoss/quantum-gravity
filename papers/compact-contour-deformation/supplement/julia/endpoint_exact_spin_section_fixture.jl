@@ -1,4 +1,4 @@
-include(joinpath(pwd(), "audit_endpoint_exact_spin_slice.jl"))
+include("audit_endpoint_exact_spin_slice.jl")
 function section_sample(coords)
     z, w = coords
     weight = exp(-z^2/2-w^2+big"0.8"*z*w+big"0.3"*z^3+big"0.7"*im*z)

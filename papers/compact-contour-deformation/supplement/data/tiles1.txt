@@ -1,0 +1,1 @@
+JOINT WEIGHT TILE (label = "z00_z00", rate_bound = 0.5714899012968823, condition = 1.225723408016073, ratio_bound = 0.9449145368375295, local_modulus_lower = 0.028241319817794923, taylor_order = 10, relative_taylor_tail = 2.0964708693423445e-9, projected_weight_error = 3.9396226643670763e-10)

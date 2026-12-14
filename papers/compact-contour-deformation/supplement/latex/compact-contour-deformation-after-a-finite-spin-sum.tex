@@ -12,43 +12,68 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-A compact deformation improves the average phase magnitude on two three-dimensional sections while refined quadrature brings complex amplitudes and source covariances into closer agreement.
+We test fixed-boundary contour deformations on two three-coordinate sections of a Lorentzian EPRL calculation. Four spin labels are summed over a finite sector before integration. On one section the average phase magnitude increases from 0.97334 to 0.99287 and the straight--bent amplitude discrepancy falls from $4.37\times10^{-3}$ to $2.98\times10^{-5}$ under quadrature refinement. On the second section a signed quadrature combination gives a discrepancy of $7.37\times10^{-6}$. We distinguish the holomorphic integral identity, a numerical test for a zero-free logarithm chart and the finite-rule comparisons.
 \end{abstract}
 
-\section{Setting}
-A gain in average phase is useful only if deformation preserves the target integral. A finite spin sum permits a direct comparison in which cancellations inside that sum are retained throughout the continuous deformation.
+\section{The local integral}
 
-\section{A fixed boundary homotopy}
-Write \(W(z)=\sum_j a_j\exp[(j-j_0)\cdot r(z)]\) over four admissible doubled spins. On the parameter cube deform the section by
-\begin{equation}
- z_k=R_k t_k+i\tau h_k t_k\prod_m(1-t_m^2),
- \qquad |t_m|\le1,\quad 0\le\tau\le1.
-\end{equation}
-Every boundary point stays fixed. For a holomorphic density the swept boundary contributes zero. The integral includes the complex Jacobian. A local bound \(|W/W_{\rm ref}-1|<1\) additionally protects a logarithm chart. Zeros alone would not obstruct integration of \(W\) itself.
+Complex continuation of Lorentzian spin-foam amplitudes provides the setting for this calculation \cite{hl}. Fix all but four doubled spin labels and three continuous coordinates. For finite admissible support $S$, nonnegative coefficients $a_j$, central labels $j_0$ and complex rates $r$, write
+\[
+ W(z)=\sum_{j\in S}a_j\exp[(j-j_0)\cdot r(z)] .
+\]
+The integrand is $G(z)W(z)$ with $G$ containing the other factors. Taking the modulus after summation retains cancellations within the finite spin sum.
 
-\newpage
-\section{Results}
-At \(v=0.002\) the (5,5,8) rule changes the phase magnitude from 0.97333698 to 0.99287013. The amplitude discrepancy falls from 0.00437 on (3,3,8) to 0.0000298, with covariance discrepancy 0.0000135 on the finer rule. At \(v=0.005\) a signed combination gives amplitude discrepancy 0.00000737 and covariance discrepancy 0.0000249.
+Let $t\in[-1,1]^3$, $b=\prod_m(1-t_m^2)$ and $0\le\tau\le1$. With real depths $h_k$ and positive radii $R_k$, set
+\[
+ d_k=R_k+i\tau h_k b,\qquad z_k=t_kd_k,\qquad
+ J=\prod_k d_k\left(1+i\tau\sum_k\frac{h_kt_k\partial_k b}{d_k}\right).
+\]
+The determinant follows by a rank-one update of the diagonal derivative. The displacement vanishes on every face. If the factors and insertions are holomorphic on a neighborhood of the swept chain, their product times $dz_1\wedge dz_2\wedge dz_3$ is closed. Stokes' theorem on the parameter prism gives equal endpoint integrals because the side faces have zero three-dimensional image volume.
 
-\begin{center}\small
-\begin{tabular}{@{}lrrrr@{}}\toprule
-Geometry & Rule & Straight & Deformed & Discrepancy\\\midrule
-0.002 & \((3,3,8)\) & 0.97225830 & 0.99250720 & \(4.37\times10^{-3}\)\\
-0.002 & \((5,5,8)\) & 0.97333698 & 0.99287013 & \(2.98\times10^{-5}\)\\
-0.005 & \((6,6,6)\) & 0.95057475 & 0.98691639 & \(1.16\times10^{-4}\)\\
-0.005 & Signed & 0.95057049 & 0.98679284 & \(7.37\times10^{-6}\)\\
-\bottomrule\end{tabular}\par\smallskip\emph{Average phase magnitude and relative complex amplitude discrepancy.}\end{center}
+Write $A=\int GWJ\,dt$ and $P=|A|/\int|GWJ|\,dt$. The identity fixes $A$ while the denominator of $P$ may change. For boost vector $u$, the connected covariance uses normalized complex moments $\langle uu^{\mathsf T}\rangle-\langle u\rangle\langle u\rangle^{\mathsf T}$. No conjugation enters this derivative observable.
 
-\section{Scope and interpretation}
-The starting phases are already large. A signed quadrature is also different from a positive Monte Carlo sampling law. These tests do not estimate variance per unit time for the full integral. The zero exclusion pertains to the spin factor and requires separate regularity of the remaining density.
+\section{When a logarithm is safe}
 
-\paragraph{Research record.} The \href{https://github.com/JanErikFoss/quantum-gravity/tree/main/papers/compact-contour-deformation/supplement}{companion materials} include source excerpts and selected Julia calculations. The numerical results are drawn from the archived studies.
+A zero of $W$ need not obstruct integration of $W$. It does obstruct a logarithm there. Take a reference $z_a$ at the same spectator coordinate and choose $s_i\ge\max_{j\in S}|j_i-j_{0,i}|$. Define
+\[
+ \epsilon=\sum_i s_i|r_i(z)-r_i(z_a)|,\qquad
+ \kappa=\frac{\sum_j a_j|\exp[(j-j_0)\cdot r(z_a)]|}{|W(z_a)|}.
+\]
+If $W(z_a)\ne0$, the exponential series and triangle inequality give
+$|W(z)/W(z_a)-1|\le\kappa(e^\epsilon-1)$.
+A uniform upper bound below one excludes zeros on a tile. Scaling imaginary displacements to zero contracts the swept region onto the real box, allowing continuation of a branch from a fixed origin under these hypotheses.
+
+The archived calculation uses a polydisk rate approximation with remainders at both endpoints. It bounds the numerator by interpolation using convexity of the logarithm of positive exponential mass in real rates. The denominator uses an approximation to the reference weight with an error allowance. The largest recorded ratios are 0.944915 on one tile for $v=0.002$ and 0.972882 over six tiles for $v=0.005$. Here $v$ labels the two boundary geometries. The supplementary check recomputes the ratios from the supplied rate and condition bounds. The upstream uniform estimates and floating-point errors have not been independently enclosed.
+
+\section{Two numerical comparisons}
+
+The table compares straight and deformed rules with exact finite spin weights at the quadrature nodes. Errors are relative differences in amplitude and connected boost covariance, respectively.
+\begin{center}
+\begin{tabular}{llrrrr}
+\toprule
+$v$ & Rule & $P_0$ & $P_1$ & Amplitude & Covariance\\
+\midrule
+0.002 & $(3,3,8)$ & .97226 & .99251 & $4.37\,10^{-3}$ & $1.02\,10^{-3}$\\
+0.002 & $(5,5,8)$ & .97334 & .99287 & $2.98\,10^{-5}$ & $1.35\,10^{-5}$\\
+0.005 & $(6,6,6)$ & .95057 & .98692 & $1.16\,10^{-4}$ & $1.92\,10^{-4}$\\
+0.005 & Combined & .95057 & .98679 & $7.37\,10^{-6}$ & $2.49\,10^{-5}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The combined rule adds the $(4,4,8)$ result and subtracts the $(4,4,6)$ result from the weighted $(6,6,6)$ result before normalizing the raw moments. Signed quadrature can amplify cancellation. Its phase estimate is a diagnostic of that rule.
+
+On the first geometry the separately refined straight and deformed amplitudes drift by $1.07\times10^{-3}$ and $3.26\times10^{-3}$. Both exceed the final discrepancy between contours. Agreement at a shared quadrature order therefore cannot serve as a bound on the individual integration errors.
+
+\section{Implementation controls and scope}
+
+An independent analytic test density in two variables uses a scalar displacement of the first coordinate with the same boundary taper. At order 24 the relative amplitude discrepancy was $6.1\times10^{-17}$. Deliberately omitting the Jacobian raised it to 0.0543. A separate four-dimensional box test compares the determinant with a numerical derivative. These controls check conventions. They do not reproduce the microscopic node evaluations.
+
+A higher average phase on a restricted section establishes neither a reduction in total sampling cost nor the absence of zeros in the full integration domain. Extending the test requires control of the other continuous directions and of the spin support as it grows.
+
 
 \paragraph{Research and authorship.} Jan Erik Sola Foss initiated the project. GPT-6.2 was used through OpenAI Codex for research and code development. This manuscript was drafted with AI assistance from the project records. Independent specialist review is pending.
 
-\renewcommand{\refname}{Related literature}
 \begin{thebibliography}{9}
-\bibitem{ref1} M. Han, Z. Huang, H. Liu, D. Qu and Y. Wan, \emph{Spinfoam on Lefschetz Thimble: Markov Chain Monte-Carlo Computation of Lorentzian Spinfoam Propagator}, \href{https://arxiv.org/abs/2012.11515}{arXiv:2012.11515}.
-\bibitem{ref2} M. Han, Z. Huang, H. Liu and D. Qu, \emph{Complex critical points and curved geometries in four-dimensional Lorentzian spinfoam quantum gravity}, \href{https://arxiv.org/abs/2110.10670}{arXiv:2110.10670}.
+\bibitem{hl} M. Han and H. Liu, Analytic continuation of spinfoam models, \href{https://arxiv.org/abs/2104.06902}{arXiv:2104.06902}.
 \end{thebibliography}
 \end{document}

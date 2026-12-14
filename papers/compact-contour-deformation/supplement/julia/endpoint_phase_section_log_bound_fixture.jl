@@ -1,8 +1,5 @@
-using LinearAlgebra
-source=read("audit_overlap_endpoint_real_spin_benchmark.jl",String)
-start=first(findfirst("function endpoint_phase_section_log_bound",source))
-stop=first(findfirst("function endpoint_phase_section_hessian_bound",source))
-include_string(Main,source[start:prevind(source,stop)])
+include("endpoint_phase_bounds.jl")
+
 r=big"0.12"
 left=BigFloat[1,2]
 right=BigFloat[2,1]

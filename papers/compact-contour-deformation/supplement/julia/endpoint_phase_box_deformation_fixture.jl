@@ -1,8 +1,5 @@
-using LinearAlgebra
-source=read("audit_overlap_endpoint_real_spin_benchmark.jl",String)
-start=first(findfirst("function endpoint_phase_box_deformation",source))
-stop=first(findfirst("function endpoint_complete_spin_phase_integral",source))
-include_string(Main,source[start:prevind(source,stop)])
+include("endpoint_phase_bounds.jl")
+
 r=big"0.5"
 direction=normalize(BigFloat[1,-2,3,1])
 alpha=big"0.15"
@@ -14,8 +11,8 @@ for axis in 1:4, sign in (-1,1)
 end
 selected=endpoint_phase_box_deformation(q,r,direction,alpha)
 h=big"1e-20"
-map(z)=endpoint_phase_box_deformation(z,r,direction,alpha).point
-numerical=hcat([(map(q+h*Matrix{BigFloat}(I,4,4)[:,i])-map(q-h*Matrix{BigFloat}(I,4,4)[:,i]))/(2h) for i in 1:4]...)
+deform(z)=endpoint_phase_box_deformation(z,r,direction,alpha).point
+numerical=hcat([(deform(q+h*Matrix{BigFloat}(I,4,4)[:,i])-deform(q-h*Matrix{BigFloat}(I,4,4)[:,i]))/(2h) for i in 1:4]...)
 @assert abs(det(numerical)-selected.jacobian)<big"1e-35"
 n=10
 i=1:n-1

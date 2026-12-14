@@ -2,12 +2,24 @@
 
 [Read the paper](../README.md) · [Original research excerpts](evidence.md)
 
-## Julia sources for contour quadrature
+## Check the comparison
 
-- [endpoint_exact_spin_section_fixture.jl](julia/endpoint_exact_spin_section_fixture.jl)
-- [endpoint_phase_box_deformation_fixture.jl](julia/endpoint_phase_box_deformation_fixture.jl)
-- [endpoint_phase_section_log_bound_fixture.jl](julia/endpoint_phase_section_log_bound_fixture.jl)
+From this directory run Julia 1.12.3 with standard libraries.
 
-[Supporting Julia files](support.zip) · [Shared dependencies and environment](../../../shared/README.md)
+~~~sh
+julia --startup-file=no julia/verify_contour.jl
+~~~
 
-These files document selected calculations. The research excerpts retain the original commands and filenames where available. Some runs require external packages, saved states or additional inputs.
+[This check](julia/verify_contour.jl) reads the [first](data/first.txt) and [second](data/second.txt) quadrature records. It recomputes the gains, refinement ratios, second complex discrepancy and seven tile inequalities from [one](data/tiles1.txt) and [six](data/tiles2.txt) reference bounds. It does not regenerate microscopic overlap data.
+
+## Analytic controls
+
+The [collection verifier](../../../shared/README.md) also runs the [box determinant](julia/endpoint_phase_box_deformation_fixture.jl) and [logarithm bound](julia/endpoint_phase_section_log_bound_fixture.jl) examples from assembled sources. Both use the same helper functions as the benchmark.
+
+For the [two-dimensional Jacobian control](julia/endpoint_exact_spin_section_fixture.jl), assemble compact-contour-deformation and activate the modified solver environment. Run the following command in the assembled directory.
+
+~~~sh
+julia --startup-file=no endpoint_exact_spin_section_fixture.jl
+~~~
+
+[Supporting Julia files](support.zip) · [Original section and limitations](evidence.md)

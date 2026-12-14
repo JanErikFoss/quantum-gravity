@@ -101,6 +101,12 @@ function run_checks(src)
         if name == "angular-measurement-noise"
             push!(tests, joinpath(src, "test_tetra_angular_noise_floor.jl"))
         end
+        if name == "compact-contour-deformation"
+            for file in ("endpoint_phase_box_deformation_fixture.jl",
+                         "endpoint_phase_section_log_bound_fixture.jl")
+                push!(tests, joinpath(src, file))
+            end
+        end
         if isempty(tests)
             push!(remaining, name)
             continue
