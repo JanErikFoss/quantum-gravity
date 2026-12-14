@@ -25,7 +25,7 @@ The links below lead to each paper’s instructions. A matrix or record check st
 
 | Paper | What the standard run checks |
 | --- | --- |
-| [Spin-uniform bounds](../papers/spin-uniform-bounds/supplement/README.md) | Magnetic envelope, invariant projections, contractions, chain incidences and scale counting |
+| [Spin-uniform bounds](../papers/spin-uniform-bounds/supplement/README.md) | Magnetic normalization, angular averages, reanchoring, chain cuts and bridge masks |
 | [Complementary resonances](../papers/complementary-resonance/supplement/README.md) | Rational Gram data, orientation masks, step multipliers and two-probe conditioning |
 | [Absolute spin summability](../papers/absolute-spin-summability/supplement/README.md) | Overlap cases, order patterns and shell certificates |
 | [What four tetrahedra cannot see](../papers/what-four-tetrahedra-cannot-see/supplement/README.md) | Marginal ranks and vanishing partial traces |

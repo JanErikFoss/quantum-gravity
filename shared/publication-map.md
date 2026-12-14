@@ -28,14 +28,14 @@ The earlier scientific review was frozen at `7e83388` through R127. Follow-ups a
 | Candidate | Relevant results | Scope of the earlier decision |
 | --- | --- | --- |
 | P19, complementary fillings | R038–041, R048–052 | Check the original-cycle localization, seam phases and the two-probe lower bound independently. A directional stationary exponent cannot replace this argument. |
-| P21, spin-uniform bounds | R053–057, R063–065, R081–082 | Review vertex normalization for direct chains. Common-bin estimates are needed for the broader cone argument. |
+| P21, spin-uniform bounds | R053–057, R063–065, R081–082 | See the superseding angular estimate and its direct applications below. |
 | P22, persistent volume | R083–085, R118–130 | Keep the reflected measure fixed. Under the R130 sampling assumptions, one omitted diagonal exceeds the R129 tolerance for the whole operator. Bound coupling between low and high spins separately before claiming stability under cutoff removal. |
 
 ## Review of the two new manuscripts
 
 The frozen research revision for this review is 3320fd94a0cd5013bd9195ae88bd0ede3cc0fc75. Later work on the reflected disk is outside the manuscripts.
 
-- **P21, R005 and R053–054.** [Spin-uniform bounds](../papers/spin-uniform-bounds/README.md) is the first candidate for outside review. Check the physical wedge dimension, the reverse partial trace, simultaneous contraction of parallel bonds and induction of the link graph. The proof uses direct vertices only. Reopen for a different seam metric, a virtual-selector claim or an unbounded refinement limit. R081–082 require separate review before extending to cones.
+- **P21 and P23, R005, R053–054 and R138.** [Spin-uniform bounds](../papers/spin-uniform-bounds/README.md) uses the angular estimate from research revision 2f59c39 as its sole vertex proof. The earlier manuscript remains at c1a9a23. The full edge bound gives the fixed bridge result without the R081 localization argument. Its reduction by admissibility improves the chain exponent to 24/5 up to logarithms. Fixed exterior spins and finite size are essential. Hold public release until the ongoing covariance, reanchoring and counting audit is committed and checked. Rebuild if it changes a hypothesis or exponent. Numerical constants alone need not delay a qualitative theorem. No visibility or refinement conclusion follows.
 - **P19, R038–041.** [Complementary resonances](../papers/complementary-resonance/README.md) proves the specified phase separation. Hold the full-amplitude claim until the original-cycle hypotheses in section 4 are established. A seam sign, extra critical family or failed uniform estimate changes the result. The parity obstruction P05 concerns a positive binary model. Spin-ring cumulants test a translation-invariant ensemble. Keep both studies separate. A reduction preserving the actual face weights, lattice and phases would justify revisiting this choice.
 
 ## Revision policy

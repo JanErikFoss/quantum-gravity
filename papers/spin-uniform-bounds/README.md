@@ -4,9 +4,14 @@
 
 *When can the full intertwiner tensor control the physical spin sum?*
 
-Each tetrahedron supplies an inverse square root of its largest incident magnetic dimension. The bound applies to the integrated direct Lorentzian vertex and to the integral of its tensor norm. Counting all active scales then gives a sufficient convergence criterion for identity seams and one dimension per face.
+A single angular estimate controls the direct Lorentzian vertex with all five intertwiner indices open. For the largest incident dimension D and positive invariant multiplicity m at each node, the bound gains D⁻³ᐟ⁵ m⁻³ᐟ¹⁰ up to logarithms. The earlier inverse-square-root estimate follows by weakening this inequality.
 
-For a family of four-balls with any fixed finite number of coupled internal edges the tail beyond doubled spin J is O((1+J)⁻³). First and second area moments are absolutely summable at fixed boundary. Constants may grow with chain length. The theorem leaves virtual-shell exchanges, general subdivisions and the continuum limit open.
+| Application | Conclusion at fixed size |
+| --- | --- |
+| Chains of coupled internal edges with fixed boundary | Tail O(J⁻²⁴ᐟ⁵) up to logarithms in the doubled-spin cutoff. Absolute area moments through degree four converge. |
+| Segment joined to a triangulated sphere of minimum valence five | The matrix of absolute histories is Hilbert–Schmidt on unrestricted ends, with tail O(M⁻¹) up to logarithms in the maximum variable dimension. Sphere triangle spins remain fixed. |
+
+The second result takes a square sum over the ends. It does not give absolute summability across both ends. Constants may grow with complex size. Neither application gives a numerical error certificate at a small cutoff or a continuum limit.
 
 The [earlier subdivision paper](../absolute-spin-summability/README.md) treats a different set of spin regions. This paper derives a bound for all intertwiner entries together.
 

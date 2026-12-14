@@ -186,3 +186,33 @@ end
         @test m^4 * D^10 * m^6 <= 3^5 * (D*E*F*G)^5
     end
 end
+
+# Spatial coordinates of the future unit hyperboloid have density
+# proportional to 1/sqrt(1+|x|^2). Move the fixed point to the free center.
+function reanchor(z)
+    x = z[1:3]
+    energy = sqrt(1+dot(x,x))
+    y = copy(z)
+    y[1:3] = -x
+    for i in (4,7,10)
+        v = z[i:i+2]
+        y[i:i+2] = v + (dot(x,v)/(1+energy)-sqrt(1+dot(v,v)))*x
+    end
+    y
+end
+function density(z)
+    prod(i -> inv(sqrt(1+sum(abs2,z[i:i+2]))), 1:3:10)
+end
+@testset "Reanchoring the hyperbolic product measure" begin
+    rng = Xoshiro(138)
+    directions = eachcol(Matrix{Float64}(I,12,12))
+    for trial in 1:16
+        z = randn(rng,12)
+        w = reanchor(z)
+        @test reanchor(w) ≈ z atol=1e-11
+        h = 1e-5
+        jac = hcat([ (reanchor(z+h*v)-reanchor(z-h*v))/(2h) for v in directions ]...)
+        @test density(w)*abs(det(jac)) ≈ density(z) rtol=1e-8
+        @test abs(density(w)/density(z)-1) > 1e-5
+    end
+end
