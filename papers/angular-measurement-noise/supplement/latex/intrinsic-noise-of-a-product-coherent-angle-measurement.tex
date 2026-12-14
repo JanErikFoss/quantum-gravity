@@ -12,40 +12,120 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-At fixed finite spins an unbiased angle reconstruction with diverging coefficient norm inherits a diverging variance floor under a specified product measurement. Entangling the measured tetrahedra cannot remove this intrinsic term.
+We derive a state-independent lower bound on the ordered noise matrix of all pairwise face-normal dot products measured with independent spin coherent measurements. It applies to unequal spins, survives restriction to intertwiners, and controls linear readouts on entangled collections of tetrahedra. The bound follows by projecting the measurement amplitudes onto mutually orthogonal sectors indexed by pairs of faces. Numerical integration on four equal-spin tetrahedra reproduces the bound for spins \(1/2\) and 1 to numerical precision and gives larger minimum eigenvalues at spins \(3/2\) and 2. The result separates intrinsic measurement noise from any dynamical source of fluctuations.
 \end{abstract}
 
-\section{Setting}
-A well-conditioned tensor observable may have a poorly conditioned representation in angular variables. To distinguish measurement noise from state fluctuations, consider the positive operator \(N(f)=Q(f^2)-Q(f)^2\) for the quantization Q of a real outcome function f.
+\section{The measurement and the question}
+Intertwiners describe quantum polyhedra~\cite{poly}. Extracting classical shape information depends on which generalized measurement is used~\cite{terno}. Here we fix a product measurement and ask how noisy a linear combination of angle cosines must be, even if its quantum state can be chosen freely. We use the additional variance operator for a positive operator valued measure (POVM)~\cite{massar}. This is a kinematic question. No spin-foam weights enter the bound.
 
-\section{Coherent measurement moments}
-For a spin-\(j\) coherent measurement the first two moments are
+On a spin-\(j\) space use the coherent POVM
+\[
+ E_j(dn)=(2j+1)|j,n\rangle\langle j,n|\,d\Omega/(4\pi)
+\]
+on the unit sphere. Let \(V_j\) take a state to the coherent amplitude
+\(\sqrt{2j+1}\langle j,n|\psi\rangle\) with measure \(d\Omega/(4\pi)\). The resolution of the identity makes this an isometry. Take a tensor product of these maps over the legs and restrict its domain to a nonzero subspace \(\mathcal H\), such as the invariant space. Denote the resulting isometry by \(V\), multiplication by an outcome function by \(M_f\), and set \(Q(f)=V^*M_fV\).
+
+For each unordered pair \(p=\{\ell,m\}\) of distinct legs define \(g_p=n_\ell\cdot n_m\). These are cosines of angles between outward normals. The ordered matrix on the direct sum of copies of \(\mathcal H\) is
 \begin{equation}
- Q(n_i)=\frac{J_i}{j+1},\qquad
- Q(n_i n_k)=\frac{\{J_i,J_k\}+(j+1)\delta_{ik}I}{(j+1)(2j+3)} .
+ K_{pq}=Q(g_pg_q)-Q(g_p)Q(g_q).
 \end{equation}
-Evaluate the normal dot products with the product moments and project onto intertwiners. A zero-noise state would make multiplication by \(f\) coincide with a finite operator on its coherent amplitude. In a complex chart this makes \(f\) a real holomorphic ratio wherever that amplitude is nonzero, hence constant. Independent angular pair functions admit no nonzero constant combination on the product domain.
+Although individual blocks need not be Hermitian, \(K_{pq}^*=K_{qp}\). For real coefficients \(c_p\), contraction of \(K\) gives \(N(f)=Q(f^2)-Q(f)^2\) with \(f=\sum_p c_pg_p\).
 
-\newpage
-\section{Results}
-Compactness then gives a positive minimum for unit real coefficients and normalized states at fixed labels. Reported lower spectral bounds on the stronger ordered covariance block are 0.12346, 0.05250, 0.03730 and 0.02748 for equal spins 1/2 through 2. Cross-site terms cancel in N for a sum because product measurements factorize. Thus a uniform local minimum m gives variance at least \(m\sum_t\|c_t\|^2\).
+\section{An explicit bound for all spin pairs}
+\paragraph{Theorem.}
+For \(u=j_\ell+1\), \(v=j_m+1\), define
+\[
+ b_{\ell m}=\frac{(u+v-1)(2u+2v-1)}
+ {u^2v^2(2u+1)(2v+1)}.
+\]
+Then \(K\succeq\operatorname{diag}_p(b_p I_{\mathcal H})\) for any finite set of distinct pairs. In particular
+\(N(f)\succeq(\sum_p b_pc_p^2)I_{\mathcal H}\).
 
-\begin{center}\small
-\begin{tabular}{@{}lrrrr@{}}\toprule
-Equal spin \(j\) & \(1/2\) & \(1\) & \(3/2\) & \(2\)\\\midrule
-Lower bound & 0.12346 & 0.05250 & 0.03730 & 0.02748\\
-\bottomrule\end{tabular}\par\smallskip\emph{Lower spectral bounds on the ordered covariance block.}\end{center}
+\subsection{Separating the pairs}
+Let \(P_i=V_iV_i^*\) be the full single-leg range projector, before restricting the domain. For any family of vectors \(\psi_p\in\mathcal H\),
+\begin{equation}
+ \sum_{p,q}\langle\psi_p,K_{pq}\psi_q\rangle
+ =\left\|(I-VV^*)\sum_p M_{g_p}V\psi_p\right\|^2 .
+\end{equation}
+For pair \(p\) project onto the tensor product of the complementary ranges \(I-P_i\) for its two legs and \(P_i\) on every other leg. Denote this projector by \(\Pi_p\). The projectors are mutually orthogonal and annihilate the range of \(V\). If \(p\ne q\), at least one leg in \(p\) is untouched by \(M_{g_q}\), whence \(\Pi_p M_{g_q}V=0\). The squared norm therefore dominates
+\(\sum_p\|\Pi_p M_{g_p}V\psi_p\|^2\).
+No factorization of the vectors \(\psi_p\) was used.
 
-\section{Scope and interpretation}
-For normalized coefficients growing in aggregate as \(1/|ka|\), the floor scales at least as \(1/|ka|^2\). The argument assumes a uniform positive minimum over the allowed labels. It supplies no large-spin exponent. Collective measurements or an independent scale observable change the problem.
+Write \(Q_j\) for the single-leg quantization and introduce
+\[
+ C^{(j)}_{ab}=Q_j(n_an_b)-Q_j(n_a)Q_j(n_b)
+ =V_j^*M_{n_a}(I-P_j)M_{n_b}V_j.
+\]
+Expanding the dot product shows that the squared norm for pair \(p\) is the expectation, before restriction, of
+\begin{equation}
+ W_{\ell m}=\sum_{a,b=1}^3 C^{(j_\ell)}_{ab}\otimes C^{(j_m)}_{ab}
+\end{equation}
+tensored with identities elsewhere. Both blocks have the same index order. Reversing one of them would change the commutator contribution below.
 
-\paragraph{Research record.} The \href{https://github.com/JanErikFoss/quantum-gravity/tree/main/papers/angular-measurement-noise/supplement}{companion materials} include source excerpts and selected Julia calculations. The numerical results are drawn from the archived studies.
+\subsection{Evaluating the two-leg operator}
+Use angular momentum units \(\hbar=1\). With \(u=j+1\) the moments are
+\[
+ Q_j(n_a)=J_a/u,\qquad
+ Q_j(n_an_b)=\frac{\{J_a,J_b\}+u\delta_{ab}I}{u(2u+1)}.
+\]
+For a derivation, in the highest-weight state \(s=(1+n_3)/2\) has density \((2j+1)s^{2j}\) on the unit interval. Its first two moments are \((2j+1)/(2j+2)\) and \((2j+1)/(2j+3)\). Thus the displayed operators give the correct longitudinal moments. Axial symmetry and the unit trace over spatial indices fix the transverse second moments. Rotating gives all coherent-state diagonal matrix elements. These determine the operators, since after removal of the common normalization the coherent symbol is a polynomial in the chart variable and its conjugate with the matrix entries as weighted coefficients.
+
+Put \(S_{ab}=\{J_a,J_b\}/2\). Subtracting the ordered product gives
+\[
+ u^2(2u+1)C^{(j)}_{ab}
+ =u^2\delta_{ab}I-S_{ab}-i(u+\tfrac12)\sum_c\epsilon_{abc}J_c .
+\]
+Let \(X=\sum_a J_a\otimes J'_a\) with primes for the second spin. The symmetric and antisymmetric terms do not mix under summation. Expanding \(X^2\) gives
+\(\sum_{ab}S_{ab}\otimes S'_{ab}=X^2+X/2\), since
+\(\sum_{ab}\epsilon_{abc}\epsilon_{abd}=2\delta_{cd}\).
+Using \(\sum_a S_{aa}=u(u-1)I\) now yields
+\begin{equation}
+ W_{\ell m}=\frac{(uvI-X)((uv+u+v)I-X)}
+ {u^2v^2(2u+1)(2v+1)}.
+\end{equation}
+Coupling the two spins shows that the largest eigenvalue of \(X\) is \(j_\ell j_m=(u-1)(v-1)\). Both factors are positive and decreasing up to this endpoint. Substitution gives \(W_{\ell m}\succeq b_{\ell m} I\). Restricting to \(\mathcal H\) preserves the inequality, completing the proof. \hfill\(\square\)
+
+\section{Numerical checks on a tetrahedron}
+For four equal spins the singlet space has dimension \(2j+1\) by coupling the first and second pair to the same intermediate spin. Form the six-by-six block matrix \(K\) there. On each leg the code integrates the moments independently using \(\lceil(2j+3)/2\rceil\) Gauss--Legendre nodes in polar cosine and \(2j+3\) equally spaced azimuths. The coherent projector with two insertions has angular degree at most \(2j+2\). Azimuthal averaging removes the nonzero harmonics and leaves a polynomial within the polar rule's degree of exactness.
+
+\begin{center}
+\begin{tabular}{rrrr}\toprule
+\(j\)&Dimension of \(K\)&Proved floor \(b_{jj}\)&Computed minimum\\\midrule
+\(1/2\)&12&0.12345679&0.12345679\\
+1&18&0.05250000&0.05250000\\
+\(3/2\)&24&0.02560000&0.03729619\\
+2&30&0.01385739&0.02747767\\\bottomrule
+\end{tabular}
+\end{center}
+The columns are rounded for display. The minimum eigenvalues are floating-point estimates. The analytic guarantee is the exact formula for \(b\). Equality in the first two rows is numerical evidence only. The projection discards sectors in which just one leg leaves its coherent range, so a gap is possible. A separate check builds all 81 ordered spin pairs from 0 to 4 in half-integer steps, comparing the direct operator contraction with the polynomial and its lowest eigenvalue.
+
+\section{Entangled inputs and conditioning}
+For a collection of tetrahedra with separate measured legs, use a single list of pairs \(p\) within tetrahedra and apply the theorem to the whole tensor product. For any density matrix \(\rho\),
+\begin{align}
+ \operatorname{Var}_{\rm out}(f)
+ &=\operatorname{Var}_{\rho}(Q(f))+\operatorname{tr}(\rho N(f))\\
+ &\ge \sum_p b_p c_p^2 .
+\end{align}
+The first term can depend on correlations between tetrahedra. The lower bound remains valid for entangled states. It requires a product POVM on distinct measured legs. Repeated use of the same measured pair must first be collected into one coefficient.
+
+For a linear reconstruction, let \(A\) be the response of the mean cosines to small perturbations and let \(h\) be the desired scalar response. First-order unbiasedness requires \(c^{\mathsf T}A=h^{\mathsf T}\). For a test direction \(z\) with \(Az\ne0\), Cauchy--Schwarz gives
+\[
+ \operatorname{Var}_{\rm out}(f)\ge
+ \min_p b_p\,\frac{|h^{\mathsf T}z|^2}{\|Az\|^2}.
+\]
+Thus if a family of unit directions has \(\|Az\|\le C|ka|\) and \(|h^{\mathsf T}z|\ge c_0>0\), the floor grows at least as \(|ka|^{-2}\) for a fixed finite spin set. Here \(k\) is a wave number and \(a\) a lattice spacing. The theorem does not assert that every reconstruction has such a direction. An independent scale measurement changes \(A\) and can remove this conditioning problem.
+
+For equal large spins the explicit bound behaves as \(2j^{-4}\). It is a lower estimate, not the asymptotic rate of the true minimum. A joint spin and wavelength limit needs separate control. Collective measurements, nonlinear estimators and optimal information extraction across all POVMs lie outside this result.
+
+\paragraph{Reproduction.}
+The supplement gives the independent two-leg check, the original tetrahedron quadrature and the recorded eigenvalues. Both calculations use only Julia standard libraries.
+
 
 \paragraph{Research and authorship.} Jan Erik Sola Foss initiated the project. GPT-6.2 was used through OpenAI Codex for research and code development. This manuscript was drafted with AI assistance from the project records. Independent specialist review is pending.
 
-\renewcommand{\refname}{Related literature}
 \begin{thebibliography}{9}
-\bibitem{ref1} E. Bianchi, P. Donà and S. Speziale, \emph{Polyhedra in loop quantum gravity}, \href{https://arxiv.org/abs/1009.3402}{arXiv:1009.3402}.
-\bibitem{ref2} E. Bianchi and Y. Ding, \emph{Lorentzian spinfoam propagator}, \href{https://arxiv.org/abs/1109.6538}{arXiv:1109.6538}.
+\bibitem{poly} E. Bianchi, P. Donà and S. Speziale, \emph{Polyhedra in loop quantum gravity}, \href{https://arxiv.org/abs/1009.3402}{arXiv:1009.3402}.
+\bibitem{terno} D. R. Terno, \emph{Quantum tetrahedron and its classical limit}, \href{https://arxiv.org/abs/0808.2533}{arXiv:0808.2533}.
+\bibitem{massar} S. Massar, \emph{Uncertainty relations for positive operator valued measures}, \href{https://arxiv.org/abs/quant-ph/0703036}{arXiv:quant-ph/0703036}.
 \end{thebibliography}
 \end{document}

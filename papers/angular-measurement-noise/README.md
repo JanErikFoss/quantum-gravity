@@ -2,33 +2,36 @@
 
 [Research collection](../../README.md) · Jan Erik Sola Foss · 14 December 2026 · **[Download PDF](intrinsic-noise-of-a-product-coherent-angle-measurement.pdf)**
 
-*Can entanglement remove the noise introduced by independent angle measurements?*
+*Can entanglement remove the noise introduced by independent measurements of face normals?*
 
-At fixed finite spins an unbiased angle reconstruction with diverging coefficient norm inherits a diverging variance floor under a specified product measurement. Entangling the measured tetrahedra cannot remove this intrinsic term.
+No, for a linear combination of distinct pairwise dot products measured with a product coherent POVM. The paper proves a positive lower bound for the entire ordered noise matrix, including unequal finite spins and arbitrary restrictions to nonzero state subspaces.
 
-## Motivation
+## The bound
 
-A well-conditioned tensor observable may have a poorly conditioned representation in angular variables. To distinguish measurement noise from state fluctuations, consider the positive operator N(f)=Q(f²)−Q(f)² for the quantization Q of a real outcome function f.
+For each pair of legs set $u=j_\ell+1$ and $v=j_m+1$. The contribution to the variance floor is the squared coefficient of that pair times
 
-## Construction
+$$
+b_{\ell m}=\frac{(u+v-1)(2u+2v-1)}{u^2v^2(2u+1)(2v+1)}.
+$$
 
-For a spin-j coherent measurement, Q(nᵢ)=Jᵢ/(j+1) and Q(nᵢnₖ)=({Jᵢ,Jₖ}+(j+1)δᵢₖI)/[(j+1)(2j+3)]. Evaluate pairwise normal dot products with the product moments and project onto intertwiners. A zero-noise state would make multiplication by f coincide with a finite operator on its coherent amplitude. In a complex chart this makes f a real holomorphic ratio wherever that amplitude is nonzero, hence constant. Independent angular pair functions admit no nonzero constant combination on the product domain.
+The proof projects the measured amplitude onto the part outside the coherent ranges of both legs. Distinct pairs produce orthogonal contributions. This gives a bound even when the states of different tetrahedra are entangled.
 
-## Results
+| Equal spin | Analytic floor | Computed minimum |
+| --- | ---: | ---: |
+| 1/2 | 0.12345679 | 0.12345679 |
+| 1 | 0.05250000 | 0.05250000 |
+| 3/2 | 0.02560000 | 0.03729619 |
+| 2 | 0.01385739 | 0.02747767 |
 
-Compactness then gives a positive minimum for unit real coefficients and normalized states at fixed labels. Reported lower spectral bounds on the stronger ordered covariance block are 0.12346, 0.05250, 0.03730 and 0.02748 for equal spins 1/2 through 2. Cross-site terms cancel in N for a sum because product measurements factorize. Thus a uniform local minimum m gives variance at least mΣ‖cₜ‖².
+The estimates come from [independent sphere quadrature](supplement/data/spectrum.txt). A [second check](supplement/julia/verify_noise.jl) tests the polynomial for 81 ordered spin pairs.
 
-## Interpretation and limits
+## Scope
 
-For normalized coefficients growing in aggregate as 1/|ka|, the floor scales at least as 1/|ka|². The argument assumes a uniform positive minimum over the allowed labels. It supplies no large-spin exponent. Collective measurements or an independent scale observable change the problem.
-
-## Related literature
-
-[Polyhedra in loop quantum gravity](https://arxiv.org/abs/1009.3402) · [Lorentzian spinfoam propagator](https://arxiv.org/abs/1109.6538)
+A readout whose coefficient norm must grow as the inverse wave number has a divergent variance floor at fixed spins. The proof leaves open the optimal large-spin rate, collective measurements and nonlinear estimation. It complements [Terno’s study of tetrahedral information](https://arxiv.org/abs/0808.2533) and uses [Massar’s POVM variance operator](https://arxiv.org/abs/quant-ph/0703036).
 
 ## Research and authorship
 
-Jan Erik Sola Foss initiated the project. GPT-6.2 was used through OpenAI Codex for research and code development. This manuscript was drafted with AI assistance from the project records. Independent specialist review is pending.
+Jan Erik Sola Foss initiated the project. GPT-6.2 was used through OpenAI Codex for the original research and code development. The revised analysis and manuscript were prepared with AI assistance. Independent specialist review is pending.
 
 ## Related papers
 
