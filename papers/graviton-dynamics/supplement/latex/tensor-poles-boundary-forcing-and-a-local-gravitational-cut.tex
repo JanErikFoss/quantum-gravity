@@ -1,0 +1,230 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\hypersetup{pdfauthor={Jan Erik Sola Foss},pdftitle={Tensor Poles, Boundary Forcing and a Local Gravitational Cut}}
+\title{Tensor Poles, Boundary Forcing and a Local Gravitational Cut}
+\author{Jan Erik Sola Foss}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+What must be checked before two near-null tensor modes can be used in a gravitational cut? We examine dispersion on a periodic Lorentzian saddle, the effect of consistent boundary forcing on a cubic response, and polarization sensitivity in a sewn tree. The real and imaginary shifts in normalized frequency are consistent with quadratic scaling over four momenta. Mismatching a reduced operator and its source can produce large interaction errors. A local two-pole reduction gives the massless phase-space weight with the numerator frozen. Separate bare Regge and native energy tests delimit the comparison. A complete microscopic optical theorem remains open.
+\end{abstract}
+\section{The comparison}
+For a matrix kinetic operator $K(\omega)$ with a simple zero at $\omega_*$, let $v$ and $u$ be right and left null vectors. The singular part of a driven response is
+\[
+ K(\omega)^{-1}f =
+ \frac{v\,u^\dagger f}{(\omega-\omega_*)u^\dagger K'(\omega_*)v}+O(1).
+\]
+This follows by matching the singular coefficient to the right kernel and projecting the constant term of the equation onto the left kernel. It requires nonzero slope between the two null vectors. The formula identifies three independent inputs: the pole location, the applied force and the residue normalization. Near a collision of two modes the individual scalar formula may be ill conditioned. The two-dimensional kernel is then the appropriate object to keep.
+
+The following tests address these inputs in different discretizations. The periodic calculation uses $\gamma=0.1$, the microscopic slab comparison uses $\gamma=0.01$, and the separately balanced Regge tree has no microscopic spin sum. No numerical residue or vertex is transported between them. We use the bare comparisons to isolate numerical sensitivities of the proposed measurement.
+
+\section{Dispersion on a periodic background}
+We first ask where the regular pair is nearly singular.
+
+\subsection{Observable and choice of saddle}
+
+The relation between a boundary propagator \cite{bd} and metric dynamics derived from spin foams \cite{dk} motivates a bulk test. On a periodic background a tensor wave should encounter a nearly singular kinetic matrix near the light cone. We follow two zeros at fixed real spatial momentum and complex frequency. A response on a chosen saddle requires less information than a propagator obtained by summing all contributing sectors.
+
+The benchmark uses the uniform-orientation 24-simplex cell of the supplied periodic mesh, with Barbero--Immirzi parameter $\gamma=0.1$. The cell matrix $S$ maps lattice directions to physical directions. For positive $p$ write $c=\omega/p$ and $k=S^{\mathsf T}(0,0,p,pc)^{\mathsf T}$. All momenta are in the mesh units of the supplied geometry. The real positive-frequency reference cone is $c=1$.
+
+\subsection{Reduction and search}
+
+After eliminating the non-length fluctuations on the gauge slice, let $H(k)$ denote the effective matrix on 15 edge types. The ten constant metric components lift through $E$, whose row on an edge $d$ evaluates $(Sd)^{\mathsf T}h(Sd)$. The line-averaged lift multiplies this row by $\sin(k\cdot d/2)/(k\cdot d/2)$, continued through zero. Denote the resulting matrix by $R$ and an orthonormal real complement of $E$ by $N$. Solving for the five additional edge variables gives
+\[
+ C=R^{\mathsf T}HR-R^{\mathsf T}HN(N^{\mathsf T}HN)^{-1}N^{\mathsf T}HR .
+\]
+The transpose preserves analytic dependence on frequency. All reductions presume nonsingular eliminated blocks.
+
+In synchronous gauge $h_{\mu4}=0$, the two tensor columns are the normalized difference of the 11 and 22 components and the off-diagonal 12 polarization. The remaining spatial trace and longitudinal components are eliminated by a second Schur complement. Divide the resulting matrix by $|\det S|p^2$ to obtain $T(c)$. This gauge is used at nonzero frequency.
+
+For each eigenvalue $\lambda$ of $T(1)$ the initial guess is $1-2\lambda$, motivated by a local slope of one half. Newton iteration on $\det T$ uses centered differences with step $10^{-6}$ and stops on a correction smaller than $2\times10^{-10}$ or at 14 steps. We record the smallest singular value separately. The reported slope is $v^\dagger T'(c)v$ with right singular vector $v$ for that value and difference step $10^{-5}$. This diagnostic need not coincide with the left--right residue of a nonnormal matrix.
+
+\subsection{Complex roots}
+
+The two entries in the steps column correspond to the roots in order. The final column gives the larger minimum singular value across the pair.
+\begin{center}
+\small
+\begin{tabular}{rcccr}
+\toprule
+$p$ & $c_1$ & $c_2$ & Steps & Max.\ residual\\
+\midrule
+.040 & $1.006624-.025351i$ & $.991124-.009446i$ & 4,4 & $8.41\,10^{-11}$\\
+.020 & $1.001697-.006356i$ & $.997778-.002393i$ & 5,14 & $1.87\,10^{-10}$\\
+.010 & $1.000427-.001590i$ & $.999444-.000600i$ & 14,14 & $2.06\,10^{-9}$\\
+.005 & $1.000107-.000398i$ & $.999861-.000150i$ & 14,14 & $6.03\,10^{-9}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The determinant residual is below $2\times10^{-12}$ in every row of the recorded run. Five of the eight solves reach the last permitted iteration. The residuals quantify near-singularity at the reported points. They provide no rigorous enclosure of the roots. Both projected slopes at the smallest momentum are within $4\times10^{-4}$ of one half.
+
+For $x=\Re c-1$ or $\Im c$ define the empirical order
+$\log_2|x(p)/x(p/2)|$. The three successive orders for the first real shift are 1.9651, 1.9914 and 1.9979. For the second imaginary shift they are 1.9806, 1.9951 and 1.9988. Both other sequences stay within 0.005 of two. Thus a quadratic correction to $c$ describes the observed window, corresponding to a cubic frequency shift. Four momenta in a single direction cannot establish a uniform expansion.
+
+\subsection{Sensitivity to the kernel and the search}
+
+One can also evaluate the holonomy variant of the kernel at the roots obtained above. This changes the operator while leaving the trial frequencies fixed. The larger minimum singular values in that check are approximately $8.40\times10^{-11}$, $4.20\times10^{-10}$, $1.09\times10^{-9}$ and $6.88\times10^{-9}$ in descending momentum order. The small residuals are evidence of near-singularity at the tested resolution. The calculation does not independently locate the variant's roots.
+
+Near a simple zero, the conversion of a residual into a frequency uncertainty involves the derivative between the left and right null vectors. At a pair of nearly coincident zeros the determinant also contains the other small eigenvalue. The worsening singular residuals at smaller $p$ therefore motivate a higher-precision calculation with independent initial guesses before interpreting subleading powers. The supplementary records include both the Newton histories in summary form and the fixed-frequency comparison.
+
+\subsection{Orientation and scope}
+
+The archived period-one enumeration tests vanishing signed boost sums at each hinge. At the chosen $\gamma$ the allowed sums in that test cannot reach another phase period. The enumeration reports eleven assignments modulo global reversal, ten reversing twelve simplices. The supplied root check reproduces the uniform branch only. The other assignments could affect which poles survive a contour sum.
+
+The numerical experiment therefore concerns dispersion on one Gaussian background. Establishing a physical spectral weight requires control of residues, gauge and boundary identification, and the inclusion of the contributing orientations. A search from two initial guesses also cannot exclude other nearby singularities.
+
+\section{Boundary forcing and interaction tests}
+We next examine the numerator of a driven response. The operator reduction must also be applied to boundary forcing. A separate four-point test tracks how a cutoff contribution enters a connected tree.
+
+\subsection{What changes in a microscopic reduction?}
+
+A metric description of a spin foam requires eliminating additional degrees of freedom \cite{dk}. Even at the linearized level this changes how a boundary disturbance drives the interior. Write the gauge-fixed equations for metric variables $x$ and auxiliary variables $y$ as
+\[
+ Hx+By=f,\qquad Cx+Dy=g.
+\]
+When $D$ is invertible the reduced equation is
+\[
+ (H-BD^{-1}C)x=f-BD^{-1}g .
+\]
+This identity motivates replacing the operator and the residual force separately while holding the sampled reference field fixed. The two unmatched combinations are diagnostic calculations. There is no reason to interpret either as a consistent new action.
+
+In a Hermitian equilibrated basis a residual force drives an eigenvector $q_k$ with coefficient $q_k^\dagger f/\lambda_k$. A small eigenvalue matters together with its overlap with the force. For a general complex operator the corresponding analysis uses left and right singular vectors. The eigenvalues of the bare problem alone cannot quantify the dressed response.
+
+\subsection{A cubic accounting identity}
+
+Let $x_i^0$ be the sampled continuum fields and $\Delta_i$ the stationary corrections on the three legs. For a trilinear functional $V$ set $x_i(t)=x_i^0+t\Delta_i$. Then
+\[
+ V(x_1(1),x_2(1),x_3(1))-V(x_1^0,x_2^0,x_3^0)
+ =\int_0^1\sum_{i=1}^3 V(x_1(t),\ldots,\Delta_i,\ldots,x_3(t))\,dt ,
+\]
+where the summand replaces exactly slot $i$. The integrand has degree at most two, so averaging at $t=(1\pm1/\sqrt3)/2$ is exact. Expanding each $\Delta_i$ in modes attributes this difference along the specified straight path. Individual contributions can cancel and depend on the interpolation choice.
+
+\subsection{Operator and source exchange}
+
+The archived oblique triad is case 2 of the slab driver with signs $(1,1,-1)$, $\gamma=0.01$ and duration in steps equal to the layer count $n$. For the eight polarization components compare the metric cubic $V$ to the continuum response $V_E$ by $\|V-V_E\|/\|V_E\|$. Each entry is a ratio, so 1 means an error as large as the reference.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$n$ & Bare pair & Force only & Operator only & Matched metric\\
+\midrule
+48 & 9.19065 & 215.72 & 2788.02 & .19418\\
+64 & .17620 & 281.05 & 3717.86 & .13899\\
+\bottomrule
+\end{tabular}
+\end{center}
+The largest relative mismatch in reconstructing the three direct linear solves is below $3\times10^{-10}$ in the two records. At 48 layers the two reported bare eigenvalues near $8.53\times10^{-6}$ and $-9.55\times10^{-6}$ help explain sensitivity to forcing. At 64 layers the consistent bare error is much smaller while the swapped errors remain large. This is evidence of sensitivity to matching, with too few points for a continuum fit.
+
+At 64 layers the combined response including the auxiliary terms has error 0.139628. The auxiliary increment itself has norm 0.001923 in Einstein units. Its effect on the error is smaller because the two response vectors need not be parallel. The matched metric column and the combined response therefore answer different questions.
+
+\subsection{A separately balanced bare tree}
+
+On the reflected triangulation use the second transfer $\ell_B=(0.43,0.42,-0.38)$ in lattice coordinates. For each choice of the two polarizations on four legs, retune the outgoing radial momentum to balance the four pole frequencies. These sixteen values are sampled at locally adjusted kinematics. They need not be components of a single fixed-momentum amplitude.
+
+The connected value $T_b$ for branch $b$ is the contact plus the stored signed sum of three exchange channels. The isolated cutoff contribution is one part of that sum. Compare to the continuum target $E_b$ using
+\[
+ \mathcal E=\left(\frac{\sum_b|T_b-E_b|^2}{\sum_b|E_b|^2}\right)^{1/2}.
+\]
+This avoids dividing by an anomalously small individual polarization amplitude. We also report the aligned representative comparison and the absolute norm of the isolated contribution.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$n$ & $\mathcal E$ & Aligned error & Cutoff norm\\
+\midrule
+2048 & .080467 & .068054 & $1.2852\,10^{-3}$\\
+4096 & .020109 & .016948 & $3.2014\,10^{-4}$\\
+8192 & .005027 & .004233 & $7.9896\,10^{-5}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two successive ratios of $\mathcal E$ are both within one percent of four. The record uses high precision in the vertices as well as the pole and inverse calculations. Near cancellation a small solve residual alone is insufficient to bound the error of the connected tree.
+
+\subsection{Scope of the evidence}
+
+The public check reconstructs the three norm columns from all 48 saved branch records, checks closure and verifies the signed exchange convention. It also checks the swap ordering from recorded errors. It does not repeat the underlying stationary solves. The negative-residue partner can affect the finite-spacing exchange even as its measured contribution falls. Three resolutions at one transfer leave the uniform behavior in angle open. A microscopic four-point comparison would require its own consistent vertices, external states and precision study.
+
+\section{What a local energy integral determines}
+The final test asks how the normalization of a pair of modes appears in an energy discontinuity. The numerator is supplied independently of the slab experiment.
+
+\subsection{The question posed by a cut}
+
+If $T$ maps incident polarizations to intermediate states and $d\Phi$ is a positive measure, then
+\[
+ u^\dagger\left(\int T^\dagger T\,d\Phi\right)u
+ =\int\|Tu\|^2\,d\Phi\ge0 .
+\]
+Positivity here follows from the construction. The dynamical question is whether a loop calculation gives the same states, weights and normalization. Discontinuity methods in perturbative gravity motivate this comparison \cite{bern}. We keep the local energy calculation distinct from a tree sewn with an imposed on-shell measure.
+
+\subsection{Local regular pair}
+
+Use scaled center-of-mass energy $E=2$, radial momentum $r$ and a canonical polarization basis with leading inverse kernel $(\omega^2-r^2)I$. At opposite spatial momenta define $L_i=\partial_\omega K_i(r)$ and $P_i=-L_i^{-1}K_i(r)$, evaluating the frequency at $r$. The affine inverse is
+\[
+ [(\omega-r)I-P_i]^{-1}L_i^{-1}.
+\]
+Assume the eigenvalues of each shift lie below the real axis, the slopes are invertible and the numerator is frozen at the regular on-shell tree. The first factor has poles below the axis in $\omega$, the second above because its argument is $E-\omega$. Closing the $i\,d\omega/(2\pi)$ integral below gives
+\[
+ [(E-2r)I-P_1\otimes I-I\otimes P_2]^{-1}
+ (L_1^{-1}\otimes L_2^{-1}).
+\]
+One can first verify the identity on eigenvectors of two diagonalizable shifts and then use continuity away from the real contour. The two shifts act on different factors. The slope inverses remain on the right.
+
+Let $Q=P_1\otimes I+I\otimes P_2$. Freeze the leading shifts over $|r-1|\le R$, retaining the kinematic $1/r$ per residue. Writing $x=r-1$ the resolvent integral is
+\[
+ \int_{-R}^{R}(-2xI-Q)^{-1}\,dx
+ =\tfrac12\{\log(2RI-Q)-\log(-2RI-Q)\}.
+\]
+Take the logarithm continuously above the real axis. As $Q$ tends to zero from the indicated side the result tends to $-i\pi I/2$. With $L_i\sim2rI$, the radial measure $r^2dr$ cancels the two inverse powers. Applying $-2\Im$, the identical-particle factor $1/2$ and the spatial measure $(2\pi)^{-3}$ gives $1/(64\pi^2)$ per unit solid angle, or $1/(32\pi)$ per unit cosine after azimuthal averaging.
+
+The archived regular-branch test on $|\cos\theta|\le0.6$ obtains fractions 0.97675, 0.99409 and 0.99851 of the matched-node prediction on halving the mesh parameter from 0.035 to 0.00875. The finite-mesh comparison uses only two azimuths. Its extrapolation relies on the local affine approximation.
+
+\paragraph{Angular normalization check.}
+For the chosen incident states the analytic numerator in the regular-pair driver is $256/(1-c^2)^2$ with $c=\cos\theta$. Integration over $|c|\le a<1$ thus gives
+\[
+ \frac{1}{32\pi}\int_{-a}^{a}\frac{256\,dc}{(1-c^2)^2}
+ =\frac{8}{\pi}\left(\frac{a}{1-a^2}+\operatorname{artanh}a\right).
+\]
+The two azimuths in the driver contribute with equal weights. This expression checks the normalization and also shows why a finite angular band matters. The result grows without bound as the forward and backward endpoints are approached. The angular cutoffs in the two experiments are separate choices. Comparing their raw values without accounting for those choices would mix kinematic and discretization effects.
+
+\subsection{Sensitivity of a sewn tree}
+
+The independent bare Regge test uses a band $|\cos\theta|\le0.5$ and retunes the radius to enforce energy conservation with all external legs on their own poles. Near degeneracy, small full-pencil residuals can coexist with a poor polarization basis. The high-precision method assembles the geometry at 256 bits, forms a Hermitian two-dimensional constrained response and normalizes by a Cholesky factor of its frequency slope. It refines each branch using the determinant and its analytic derivative.
+
+At inverse spacing 1024 the following values use five cosine and ten azimuth nodes. The comparison in each row uses that row's own continuum reference.
+\begin{center}
+\small
+\begin{tabular}{lrrr}
+\toprule
+External poles & Sewn value & Reference & Relative error\\
+\midrule
+Double precision & .0096041878 & .0096461202 & $-0.43471\%$\\
+Slope orthogonalization & .0097509829 & .0096437179 & $+1.11228\%$\\
+High precision & .0096450685 & .0096437179 & $+0.01400\%$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Doubling the angular orders shifts the last reference by $2.82\times10^{-5}$ in relative units. On the separate $3\times6$ grid, increasing the precision of the internal inverse as well changes the result by less than $3.5\times10^{-7}$ of the reference at 512 and 1024. That control isolates a large sensitivity to the external poles. The sign of the small remaining difference changes between resolutions on this coarser grid.
+
+\subsection{A native energy check and its limits}
+
+A third calculation holds the implemented native stencil fixed and compares a real energy integral with a contour reconstruction on a local patch. At 1024 the reported relative closure is $8.37\times10^{-12}$ and the two-cluster comparison gives $1.15\times10^{-11}$. The pole-only response differs from the full patch by $5.67\times10^{-5}$. This measures local reconstruction accuracy and includes no integration over the complete loop momentum domain.
+
+The supplement recomputes the relative tree errors and precision comparisons from solver records and checks the scalar radial limit. Neither the frozen numerator nor a positive sewn tree determines the complete loop amplitude. Other pinch surfaces, the projected measure, additional modes and analytic terms still require independent control.
+
+\section{What the tests jointly establish}
+The three comparisons identify a sequence of requirements for an interacting calculation. A near-null tensor branch needs a stable residue normalization. Its couplings require consistent source reduction. A cut then requires a contour and a complete set of intermediate states. A decisive further test would compute the numerator, residues and loop discontinuity on the same regulated complex, including the remaining channels.
+
+\paragraph{Data and reproducibility.}
+The accompanying study guides identify the source records, numerical inputs and Julia checks for each section. A replay from matrices or recorded rows tests the indicated calculations downstream of those inputs. The full microscopic runs have separate dependencies.
+
+\paragraph{Research and authorship.}
+Jan Erik Sola Foss initiated this project. GPT-6.2 was used through OpenAI Codex for research, code development, analysis and manuscript preparation. Independent specialist review is pending.
+\begin{thebibliography}{99}
+\bibitem{bd} E. Bianchi and Y. Ding, Lorentzian spinfoam propagator, \href{https://arxiv.org/abs/1109.6538}{arXiv:1109.6538}.
+\bibitem{dk} B. Dittrich and A. Kogios, From spin foams to area metric dynamics to gravitons, \href{https://arxiv.org/abs/2203.02409}{arXiv:2203.02409}.
+\bibitem{bern} Z. Bern, L. Dixon, M. Perelstein and J. S. Rozowsky, Multi-Leg One-Loop Gravity Amplitudes from Gauge Theory, \href{https://arxiv.org/abs/hep-th/9811140}{arXiv:hep-th/9811140}.
+\end{thebibliography}
+\end{document}

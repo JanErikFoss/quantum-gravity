@@ -35,7 +35,7 @@ Jan Erik Sola Foss initiated the project. GPT-6.2 was used through OpenAI Codex 
 
 ## Related papers
 
-[Spin lattice cumulants](../../papers/spin-lattice-cumulants/README.md)
+[Spin lattice cumulants](../../studies/spin-lattice-cumulants/README.md)
 
 <details>
 <summary>Research notes, data and Julia code</summary>

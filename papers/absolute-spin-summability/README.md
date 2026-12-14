@@ -21,7 +21,7 @@ For the unrestricted ten-spin sum, the paper gives a criterion that links local 
 
 ## Related papers
 
-[Overlapping Pachner moves](../overlapping-pachner-moves/README.md) · [Higher-shell reconstruction](../higher-shell-reconstruction/README.md)
+[Overlapping Pachner moves](../../studies/overlapping-pachner-moves/README.md) · [Higher-shell reconstruction](../../studies/higher-shell-reconstruction/README.md)
 
 <details>
 <summary>Research notes, source and verification</summary>

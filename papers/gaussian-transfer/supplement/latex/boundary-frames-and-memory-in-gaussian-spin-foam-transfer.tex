@@ -1,0 +1,210 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\hypersetup{pdfauthor={Jan Erik Sola Foss},pdftitle={Boundary Frames and Memory in Gaussian Spin-Foam Transfer}}
+\title{Boundary Frames and Memory in Gaussian Spin-Foam Transfer}
+\author{Jan Erik Sola Foss}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A reduced description of a Gaussian slab needs a boundary metric and a prescription for directions that leave the observed sector. We first characterize when two symplectic displacement planes admit a common pure Gaussian frame. Two of three measured axes fail the matched-configuration test. We then allow the metric to evolve and measure the cost of retaining complementary tangent directions. For two ordered 64-slab sequences, six retained directions give an absolute transfer error below $1.7\times10^{-7}$. These are distinct tests of a fixed frame and a causal linear reduction.
+\end{abstract}
+\section{The comparison}
+Identifying tensor coordinates on two slices requires specifying the inner product used to compare them. Even with a common metric, projecting after each step may remove a trajectory that later returns. In an orthogonal decomposition with projector $P$ and two maps $M_1,M_2$, the difference between a full return and a return with an intermediate projection is exactly
+\[
+ PM_2M_1P-PM_2PM_1P=PM_2(I-P)M_1P .
+\]
+Thus compatibility of a metric cannot by itself guarantee closure under evolution. Conversely a good low-rank approximation to a driven response need not produce a compatible complex structure. We investigate these two questions on separate sets of boundary data.
+
+\section{Can the same vacuum be used twice?}
+The first test seeks a fixed compatible metric. It concerns a pair of displacement planes for each of three axes.
+
+\subsection{A frame comparison}
+A bosonic pure Gaussian defines compatible metric, symplectic and complex structures~\cite{hackl}. When one uses boundary states to compare different propagation intervals, changing the Gaussian at each interval also changes the boundary identification. We ask whether a single choice makes two specified families of displacements complex subspaces. This is a kinematic requirement in the present model, distinct from establishing a propagator from a spin-foam amplitude~\cite{bianchi}.
+
+In real coordinates \((\Re z,\Im z)\) put
+\[
+ J=\begin{pmatrix}0&-I\\ I&0\end{pmatrix},\qquad
+ \omega(x,y)=x^{\mathsf T}Jy .
+\]
+Start with the unit Gaussian and normalized overlaps
+\(\langle s|t\rangle=\exp[-(\|s\|^2+\|t\|^2)/2+s^\dagger t]\).
+For an intermediate coherent displacement in a real subspace \(U\), integrate the product of the overlaps from \(d/2\) to \(w\) and from \(w\) to \(-d/2\), with \(d\in U\). Normalize the Lebesgue measure by \(\int_U e^{-\|w\|^2}dw=1\). The integrand is \(e^{-\|d\|^2/4-\|w\|^2+i(Jd)\cdot w}\). Dividing the integral by the direct overlap gives
+\begin{equation}
+ \exp\left(\|(I-\Pi_U)Jd\|^2/4\right)
+\end{equation}
+where \(\Pi_U\) is the Euclidean orthogonal projector. Equality for all \(d\) is equivalent to \(JU=U\). We report the maximum ratio minus one for unit displacements in a specified configuration subspace of \(U\). This restricted diagnostic alone need not test every direction.
+
+\subsection{One plane and two planes}
+A compatible metric is a symmetric positive matrix \(G\) with \(GJG=J\). The associated complex structure \(G^{-1}J\) squares to \(-I\). Applying \(G^{1/2}\) to all displacement columns restores the unit metric and standard complex structure, since the positive square root is symplectic.
+
+For a symplectic subspace with full-rank basis \(A\), its symplectic projector and reflection are
+\[
+ P=A(A^{\mathsf T}JA)^{-1}A^{\mathsf T}J,\qquad R_P=2P-I .
+\]
+The kernel of \(P\) is the symplectic complement, so \(R_P\) preserves \(\omega\). To adapt the metric to this one plane, take Euclidean orthonormal bases \(U,V\) of the plane and its symplectic complement separately. Put \(S=[U\ V]\) and \(K(W)=\sqrt{-(W^{\mathsf T}JW)^2}\). Then
+\[
+ G=S^{-\mathsf T}\operatorname{diag}(K(U),K(V))S^{-1}.
+\]
+Indeed the form in this basis is block diagonal. In either block its skew matrix divided by its positive polar factor squares to \(-I\). The resulting complex structure preserves both blocks. This construction demonstrates existence for one plane, with no cost constraint on squeezing.
+
+\subsubsection{An exact joint criterion}
+\paragraph{Proposition.}
+Two real symplectic subspaces in finite dimension, with symplectic projectors \(P,Q\), admit a common compatible metric making both complex if and only if \(R_P R_Q\) is diagonalizable over \(\mathbb C\) with all eigenvalues of modulus one.
+
+\begin{proof}
+For a compatible metric, a complex subspace has the same symplectic and metric complements. Both reflections would therefore be isometries for that metric, as would their product.
+
+Conversely, write \(R=R_PR_Q\). The spectral condition makes all integer powers of \(R\) bounded in a fixed norm. Every word in the two involutions is \(R^k\) or \(R^k R_P\). Thus the generated group has compact closure in the symplectic group. Average a positive Euclidean form over this compact group with its normalized Haar measure to obtain an invariant positive form \(H\). The operator \(L=H^{-1}J\) is skew-adjoint for \(H\) and commutes with the group. Its positive polar factor \(D=(-L^2)^{1/2}\) in that metric also commutes with the group. Now \(G=HD\) is symmetric positive and \(G^{-1}J=D^{-1}L\) squares to \(-I\), equivalently \(GJG=J\). This complex structure preserves the positive eigenspaces of both reflections.
+\end{proof}
+
+The proof uses standard compact-group averaging and polar decomposition. In particular the unit circle test must include diagonalizability. A nontrivial Jordan block would allow unbounded powers.
+
+\subsubsection{Tests with small matrices}
+For plane bases \(A,B\), define \(D(A,B)=(A^{\mathsf T}JA)^{-1}A^{\mathsf T}JB\). The compression of \(PQP\) to the first plane is represented by
+\[
+ C=D(A,B)D(B,A).
+\]
+If the metric exists, this is a positive contraction in the induced metric, since for \(Px=x\), \(\langle x,PQPx\rangle_G=\|Qx\|_G^2\le\|x\|_G^2\).
+In dimension \(m\) two necessary inequalities are
+\begin{equation}
+ \operatorname{tr} C\le m,\qquad \operatorname{tr}((I-C)^2)\ge0 .
+\end{equation}
+They avoid having to distinguish nearly multiple eigenvalues numerically.
+
+We also use a sufficient test for equal-dimensional planes when \(C\) is diagonalizable with spectrum strictly inside \((0,1)\). The map \(Q\) from the first plane to the second is then bijective, and the planes have trivial intersection. For every eigenvector \(e\) of \(C\), the span of \(e,Qe\) is invariant under both projectors. In this basis \(R_PR_Q\) has determinant one and trace \(4\lambda-2\), hence two distinct unit-modulus eigenvalues. These two-dimensional blocks span the sum. The sum is symplectic since its block Gram matrix has invertible diagonal blocks and Schur complement congruent to a nonsingular form times \(I-C\) (equivalently, eliminate the second block to get \((A^{\mathsf T}JA)(I-C)\)). On its symplectic complement the product is the identity. The proposition applies.
+
+\subsection{Reconstruction in a fixed boundary chart}
+The example uses the periodic spin-and-shape calculation with mesh parameter \(n=8\), wavelength 128 cells, \(\gamma=0.01\), reference spin parameter \(1048576\), and intervals of four and eight steps. For each coordinate axis take the two transverse traceless polarizations with real cosine and sine components. Their lower-boundary configuration columns combine 24 spin components with twelve complex shape components. The phase columns use the imaginary spin response to upper-boundary probes and the complex lower shape response. The real spin tilt is omitted in this comparison. The microscopic calculation and the polarizations are fixed before fitting the metric.
+
+Realifying the four configuration and four phase columns gives one \(72\times8\) array per axis and duration. We supply all six arrays. The four-step metric is fitted to the entire eight-dimensional span. We then measure the excess for unit transformed configuration displacements at eight steps. Refitting at each duration reduces that diagnostic below \(10^{-19}\) in our replay.
+
+\begin{center}\small
+\begin{tabular}{rrrr}\toprule
+Axis & Transferred excess & \(\operatorname{tr}C\) & \(\operatorname{tr}((I-C)^2)\)\\\midrule
+1&0.281501&7.207339&0.313629\\
+2&0.263506&8.055308&0.001545\\
+3&0.259922&7.999258&\(-3.96804\times10^{-6}\)\\\bottomrule
+\end{tabular}
+\end{center}
+A failed transfer only rejects one fitted metric. The second row violates the first trace inequality, and the third violates the second. These are exact sign tests on the supplied binary64 entries interpreted as rationals. They do not incorporate numerical error in forming those entries. The corresponding floating-point diagnostics include a real eigenvalue \(1.027793\) on axis 2 and an imaginary part of magnitude \(0.00101313\) on axis 3.
+
+\subsection{Sensitivity to the common configuration}
+At the two durations the configuration subspaces are intended to describe the same intrinsic cap. Their Euclidean orthogonal projectors differ in spectral norm by \(1.89\times10^{-14}\), \(9.86\times10^{-15}\) and \(9.84\times10^{-15}\), respectively. We therefore compare two explicit interpretations of the data.
+
+\paragraph{Stored arrays.}
+On axis 1 the raw compression passes the two trace tests. For these rational inputs we compute a monic quartic \(f\) by Newton recursion on half the power traces, then verify that \(\det(tI-C)=f(t)^2\) by the full recursion. If all roots lay in \([0,1]\), the product rule would give \(f'(1)\ge0\). Instead \(f'(1)\simeq-3.09\times10^{-33}\). Its sign is exact for the parsed inputs. Such a small violation is unsuitable as evidence about the intended geometry.
+
+\paragraph{Matched configuration.}
+Replace the eight-step configuration by the four-step columns \(X\), keeping each phase block fixed. The common subspace is symplectic in the supplied arrays. Project both phase blocks into its symplectic complement by subtracting \(X D(X,\cdot)\). Each residual plane has dimension four. The trace obstructions persist there for axes 2 and 3. For axis 1 the reduced compression is annihilated by a monic quadratic with approximate coefficients
+\[
+ f(t)=t^2-1.603669395512185\,t+0.603801049409355 .
+\]
+The exact rational evaluations have signs \(+,-,+\) at \(0,4/5,1\), respectively. Thus there are two distinct roots inside \((0,1)\). The annihilating relation ensures diagonalizability. The sufficient test gives a common compatible metric on this complement, and the one-plane construction supplies the metric on \(X\). Combining the two gives existence on the full space.
+
+\subsection{Scope}
+The first axis changes verdict at the precision of configuration matching. No definite obstruction for its underlying physical data follows. On the other two axes both tests reject a common metric within the sampled model. We have no certified bound on displacement errors from the microscopic solver. The test is sensitive to the chosen shape and spin-phase embedding. A larger boundary space or a different boundary measure would require a separate calculation. Even a feasible common metric would still need a dynamical derivation and a gluing test.
+
+\paragraph{Reproduction.}
+The companion code regenerates the six planes with the modified solver and independently verifies the algebra and frame diagnostics from text matrices. The latter check requires no spin-foam installation.
+
+\section{What must survive an intermediate projection?}
+For this second experiment the full Gaussian vacuum is propagated. At each boundary we use its own tangent metric, so the test does not assume a common vacuum. We ask how many complementary directions are needed to approximate a specified driven transfer.
+
+\subsection{A signal that leaves the observed sector}
+
+A coarse description of a spin foam must specify which boundary data survive composition. Here the question concerns a particular Gaussian approximation. Suppose a tangent vector at cut $j$ has observed coordinates $t_j$ and complementary coordinates $s_j$. We call the latter spectators. In orthonormal coordinates write
+\[
+\binom{t_j}{s_j}=M_j\binom{t_{j-1}}{s_{j-1}},\qquad
+M_j=\begin{pmatrix}T_j&L_j\\ B_j&D_j\end{pmatrix}.
+\]
+The input has four tensor coordinates and no spectators. Eliminating the spectator variable gives
+\[
+ t_j=T_jt_{j-1}+\sum_{i=1}^{j-1}K_{ji}t_{i-1},
+\qquad K_{ji}=L_jD_{j-1}\cdots D_{i+1}B_i .
+\]
+Indeed, substitution of the second row into the first generates one term for every departure cut $i$. The empty product gives $L_{i+1}B_i$. Projecting onto tensors at every intermediate cut discards the whole sum.
+
+Model reduction for time-dependent systems has a substantial literature. In particular, balanced truncation uses both reachability and observability information \cite{sr}. We test a simpler update using only past and current injections. The empirical question is how well this choice works on the slab data, including the effect of feedback through $t$.
+
+\subsection{From a Gaussian kernel to a tangent map}
+
+For reproducibility we specify the calculation starting at the archived complex symmetric kernels. Partition a slab kernel into input, cross and output blocks $H,K,G$ with lower-left block $K$. Let $A$ be the incoming symmetric vacuum matrix. Completing the Gaussian contraction gives the update used here,
+\[
+ R=K(I-AH)^{-1},\qquad A_+=G+RAK^{\mathsf T},\qquad h_+=Rh .
+\]
+Here $h$ is the coefficient of a linear insertion. Transpose acts in the bilinear contraction. Roundoff asymmetry in $A_+$ is removed by averaging with its transpose.
+
+After dividing by the vacuum norm, the tangent inner product is $h^\dagger(I-AA^\dagger)^{-1}h$. Write $I-AA^\dagger=CC^\dagger$ with lower triangular $C$ and put $W=C^{-1}$. At each output cut complete a QR decomposition of the four whitened tensor columns to a unitary matrix $Q$. The remaining 24 columns span the spectator space. In these coordinates
+\[
+ M_j=Q_+^\dagger W_+ R W^{-1}Q .
+\]
+The input basis is the identity. All propagated vacua satisfy $\|A\|_2<1$ in the two runs. The vacuum evolves in the full space throughout. Only the tangent response is compressed.
+
+\subsection{Recursive choice of spectator directions}
+
+Stack the independent impulse responses through cut $j$ in
+$X_j=[B_j,D_jX_{j-1}]$, starting with an empty matrix. Consequently
+$P_j=X_jX_j^\dagger=B_jB_j^\dagger+D_jP_{j-1}D_j^\dagger$.
+To avoid storing a growing history, initialize $Z_0$ empty and compute
+\[
+ [B_j,D_j Z_{j-1}]=U\Sigma V^\dagger,\quad
+ Z_j=U_r\Sigma_r,\qquad \Pi_j=U_rU_r^\dagger .
+\]
+Keep at most $r$ available columns. The singular values weight earlier inputs in the next update. The projection itself uses the orthonormal columns alone. At the first cut there are only four input columns, even when $r>4$.
+
+This SVD minimizes the local squared Frobenius residual of the displayed matrix. It cannot anticipate a large later readout. For example a single discarded unit vector can be the only direction seen by a later detector. To see how losses accumulate, let $Y_j$ be the full map from the initial tensor input and $\widehat Y_j=E_jM_j\widehat Y_{j-1}$ with $E_j=\mathrm{diag}(I_4,\Pi_j)$ and $E_N=I$. Both maps start at $I_4$. Subtracting the two recursions and iterating gives
+\[
+ Y_N-\widehat Y_N=
+ \sum_{j=1}^{N-1}M_N\cdots M_{j+1}(I-E_j)M_j\widehat Y_{j-1}.
+\]
+Thus the sum of the norms of these terms bounds the final error. Small local residuals alone supply no horizon-independent guarantee.
+
+\subsection{Two ordered products}
+
+We use the compact unprobed data with $n=240$, 360 cells, $J=600000$ and window $1/16$. Both sequences start with the same incoming kernel and end with the same outgoing kernel. The 62 interior kernels alternate between durations 8 and 16. Order A begins the interior with 8 and order B with 16. The tangent basis is recomputed at each step, even when a kernel repeats.
+
+The first error is $\max_{i<j}\|K_{ji}-\widehat K_{ji}\|_2$ over all 2016 pairs. The reduced response inserts $\Pi_i$ immediately after injection and another projector after each spectator propagation. The second error is $\|[I_4\ 0](Y_{64}-\widehat Y_{64})\|_2$. It includes paths that return and leave again. Both errors are absolute.
+\begin{center}
+\begin{tabular}{crrr}
+\toprule
+Order & Rank & Worst return & Complete transfer\\
+\midrule
+A&4&$7.1821\,10^{-3}$&$3.7899\,10^{-2}$\\
+A&6&$7.6731\,10^{-9}$&$1.6440\,10^{-7}$\\
+A&8&$3.3317\,10^{-12}$&$6.0932\,10^{-11}$\\
+B&4&$6.4875\,10^{-3}$&$3.6512\,10^{-2}$\\
+B&6&$9.4876\,10^{-9}$&$1.6481\,10^{-7}$\\
+B&8&$4.9606\,10^{-12}$&$6.3079\,10^{-11}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+At rank six, reporting only the worst individual return would understate the complete error by factors of about 21 and 17. The large improvement between ranks four and six motivates testing intermediate ranks and other preparations before choosing a fixed memory budget.
+
+\subsection{Controls and scope}
+
+For the supplied source, the uncompressed two-slab output Gram agrees with the 24-step reference to relative Frobenius error below $10^{-12}$. At four slabs the two ordered compositions agree with a direct 48-step Gram to within $2\times10^{-10}$ in the original calculation. These comparisons check short compositions. The 64-slab baseline is itself a product of kernels.
+
+The supplement provides a second implementation that propagates all impulse columns together and verifies the table from nine text matrices. It checks the short products with tolerances allowing for different floating-point factorizations. The export from serialized checkpoints and the subsequent algebra are separate stages. Agreement of these implementations does not test the microscopic derivation of the kernels.
+
+The retained vectors depend on the preparation and the chosen metric. They need not occur in canonical oscillator pairs. The rank study establishes neither minimality nor a quantum-channel dimension. It also leaves arbitrary initial spectator states, changes of window and errors beyond the linear Gaussian approximation open.
+
+\section{What the tests jointly establish}
+A failure of the joint frame criterion rules out a particular fixed preparation. The recursive transfer calculation instead spends the cost of evolving the full vacuum while compressing tangent data. Applying both tests to identical slabs and constraining the retained space to canonical pairs would be required to relate the reported rank to a number of physical oscillators.
+
+\paragraph{Data and reproducibility.}
+The accompanying study guides identify the source records, numerical inputs and Julia checks for each section. A replay from matrices or recorded rows tests the indicated calculations downstream of those inputs. The full microscopic runs have separate dependencies.
+
+\paragraph{Research and authorship.}
+Jan Erik Sola Foss initiated this project. GPT-6.2 was used through OpenAI Codex for research, code development, analysis and manuscript preparation. Independent specialist review is pending.
+\begin{thebibliography}{99}
+\bibitem{hackl} L. Hackl and E. Bianchi, \emph{Bosonic and fermionic Gaussian states from Kähler structures}, \href{https://arxiv.org/abs/2010.15518}{arXiv:2010.15518}.
+\bibitem{bianchi} E. Bianchi and Y. Ding, \emph{Lorentzian spinfoam propagator}, \href{https://arxiv.org/abs/1109.6538}{arXiv:1109.6538}.
+\bibitem{sr} H. Sandberg and A. Rantzer, Balanced truncation of linear time-varying systems, IEEE Trans. Autom. Control \textbf{49}, 217--229 (2004). \href{https://doi.org/10.1109/TAC.2003.822862}{doi:10.1109/TAC.2003.822862}.
+\end{thebibliography}
+\end{document}

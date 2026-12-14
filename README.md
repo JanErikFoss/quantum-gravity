@@ -1,66 +1,50 @@
 # Lorentzian spin foams under refinement
 
-What can a boundary observer still measure after a region of spacetime has been retriangulated? These studies follow that question from finite spin sums and boundary geometry to candidate graviton modes in the Lorentzian Engle–Pereira–Rovelli–Livine (EPRL) model.
-
-**Where to start** · [Coherent recovery](papers/coherent-recovery/README.md) gives a concrete example of two preparations with identical coarse outputs. For the geometry behind the comparisons, start with [Overlapping Pachner moves](papers/overlapping-pachner-moves/README.md) and follow the argument through [Moving boundary normals](papers/moving-boundary-normals/README.md) to [Directional curvature](papers/directional-curvature/README.md).
+How much of a quantum geometry can be inferred from its boundary? These studies compare different fillings of a region, the information visible across a cut and the dynamics of selected gravitational modes in the Lorentzian EPRL model.
 
 ## Published preprints
 
 **[Absolute Spin Summability Near the Cuts of a Lorentzian EPRL Subdivision](papers/absolute-spin-summability/README.md)** · [PDF](papers/absolute-spin-summability/absolute-spin-summability-near-the-cuts-of-a-lorentzian-eprl-subdivision.pdf)
 
-10 December 2026 · Jan Erik Sola Foss
-
 **[What Four Tetrahedra Cannot See: Hidden Coherence in a Quantum Four-Simplex](papers/what-four-tetrahedra-cannot-see/README.md)** · [PDF](papers/what-four-tetrahedra-cannot-see/what-four-tetrahedra-cannot-see-hidden-coherence-in-a-quantum-four-simplex.pdf)
 
-7 December 2026 · Jan Erik Sola Foss
+## Geometry and measurement
 
-## Research manuscripts
+**[Directional curvature response from independent internal areas](papers/directional-curvature/README.md)** · [PDF](papers/directional-curvature/directional-curvature-response-from-independent-internal-areas.pdf)
 
-The following short manuscripts are research drafts. Each includes a PDF and a technical supplement.
+Why can changing the boundary direction reverse which filling damps more strongly?
 
-### Boundary geometry
+**[Coherent recovery across two overlapping Pachner moves](papers/coherent-recovery/README.md)** · [PDF](papers/coherent-recovery/coherent-recovery-across-two-overlapping-pachner-moves.pdf)
 
-- **[Overlapping Pachner moves](papers/overlapping-pachner-moves/README.md)** · [PDF](papers/overlapping-pachner-moves/a-rank-one-boundary-correction-from-overlapping-local-moves.pdf) — Why does a second local move change a boundary response that the first move leaves intact?
-- **[Moving boundary normals](papers/moving-boundary-normals/README.md)** · [PDF](papers/moving-boundary-normals/moving-boundary-normals-and-the-regge-hessian-difference.pdf) — What must change on the boundary when an edge length changes?
-- **[Directional curvature](papers/directional-curvature/README.md)** · [PDF](papers/directional-curvature/directional-curvature-response-from-independent-internal-areas.pdf) — Can a single complex multiplier predict how a curved geometry responds in every direction?
-- **[Gaussian curvature reversal](papers/gaussian-curvature-reversal/README.md)** · [PDF](papers/gaussian-curvature-reversal/gaussian-curvature-reversal-in-a-partially-summed-eprl-saddle.pdf) — Can the fluctuation determinant reverse the sign of a local response?
+Which two amplitudes let an observer distinguish preparations that look identical after coarse graining?
 
-### Information and gluing
+**[Intrinsic noise of a product coherent angle measurement](papers/angular-measurement-noise/README.md)** · [PDF](papers/angular-measurement-noise/intrinsic-noise-of-a-product-coherent-angle-measurement.pdf)
 
-- **[Coherent recovery](papers/coherent-recovery/README.md)** · [PDF](papers/coherent-recovery/coherent-recovery-across-two-overlapping-pachner-moves.pdf) — Can the same coarse boundary state come from two preparations that refinement can distinguish?
-- **[Parity correlations](papers/parity-correlations/README.md)** · [PDF](papers/parity-correlations/an-exact-three-face-obstruction-in-parity-coarse-graining.pdf) — When does summing over internal parities force a three-face interaction?
-- **[Higher-shell reconstruction](papers/higher-shell-reconstruction/README.md)** · [PDF](papers/higher-shell-reconstruction/local-vertex-corrections-for-a-six-cell-higher-shell-pairing.pdf) — How accurately can measured local tensors reconstruct a connected boundary pairing?
-- **[Spectator memory](papers/spectator-memory/README.md)** · [PDF](papers/spectator-memory/recursive-compression-of-spectator-return-amplitudes.pdf) — How much information must cross a slab boundary to predict a signal that returns later?
+Can entanglement eliminate the noise of independent face-normal measurements?
 
-### Complex stationary points
+## Stationary points and dynamics
 
-- **[Complex saddle contacts](papers/complex-saddle-contacts/README.md)** · [PDF](papers/complex-saddle-contacts/a-fold-and-two-signed-contacts-in-a-lorentzian-saddle-continuation.pdf) — When two stationary points exchange places, what happens to their intersection with the integration cycle?
-- **[Compact contour deformation](papers/compact-contour-deformation/README.md)** · [PDF](papers/compact-contour-deformation/compact-contour-deformation-after-a-finite-spin-sum.pdf) — Can a fixed-boundary deformation reduce cancellation while preserving the integral?
-- **[Saddle interference](papers/saddle-interference/README.md)** · [PDF](papers/saddle-interference/what-two-stationary-contributions-can-repair-under-refinement.pdf) — How much discrepancy can a second saddle remove if the mean must also agree?
+**[What Local Saddles Can Predict in Lorentzian Spin Foams](papers/complex-saddles/README.md)** · [PDF](papers/complex-saddles/what-local-saddles-can-predict-in-lorentzian-spin-foams.pdf)
 
-### Tensor propagation and interactions
+Can local stationary data predict the integrated response when the prefactor, interference and contour all matter?
 
-- **[Tensor propagation](papers/tensor-propagation/README.md)** · [PDF](papers/tensor-propagation/tensor-poles-on-a-periodic-lorentzian-saddle.pdf) — How closely do the two tensor poles follow the relativistic light cone?
-- **[Gaussian boundary states](papers/gaussian-boundary-states/README.md)** · [PDF](papers/gaussian-boundary-states/when-two-boundary-displacement-planes-admit-no-common-gaussian-vacuum.pdf) — Can one Gaussian vacuum work for two propagation times?
-- **[Cubic interactions](papers/cubic-interactions/README.md)** · [PDF](papers/cubic-interactions/source-sensitive-cubic-errors-and-a-cutoff-exchange.pdf) — Why can a small lattice mode dominate a cubic response?
-- **[Two-graviton cut](papers/two-graviton-cut/README.md)** · [PDF](papers/two-graviton-cut/two-tensor-poles-and-a-local-gravitational-cut.pdf) — How much of a gravitational cut follows directly from two poles of the microscopic inverse?
+**[Boundary Frames and Memory in Gaussian Spin-Foam Transfer](papers/gaussian-transfer/README.md)** · [PDF](papers/gaussian-transfer/boundary-frames-and-memory-in-gaussian-spin-foam-transfer.pdf)
 
-### Measurement and discreteness
+Can different slabs share one vacuum, and how much information must cross an intermediate cut?
 
-- **[Angular measurement noise](papers/angular-measurement-noise/README.md)** · [PDF](papers/angular-measurement-noise/intrinsic-noise-of-a-product-coherent-angle-measurement.pdf) — Can entanglement remove the noise introduced by independent angle measurements?
-- **[Spin lattice cumulants](papers/spin-lattice-cumulants/README.md)** · [PDF](papers/spin-lattice-cumulants/charge-spacing-and-fourth-cumulants-on-translation-closed-spin-rings.pdf) — Can a discrete Gaussian produce a fourth cumulant even when translation symmetry is exact?
+**[Tensor Poles, Boundary Forcing and a Local Gravitational Cut](papers/graviton-dynamics/README.md)** · [PDF](papers/graviton-dynamics/tensor-poles-boundary-forcing-and-a-local-gravitational-cut.pdf)
 
-## About this collection
+What must be checked before using a pair of tensor poles to infer an interacting gravitational cut?
 
-These manuscripts report finite calculations, analytical reductions and tests of selected stationary branches. The physical integration cycle, the continuum limit and perturbative unitarity remain open. Each paper ends with links to its research record and supporting calculations.
+## Research record
 
-[Shared research materials](shared/README.md) · [Notebook inventory](shared/inventory.md)
+[Technical notes and section studies](studies/README.md) · [Verification guide](shared/README.md) · [Notebook inventory](shared/inventory.md)
 
-Research snapshot of 14 December 2026. Jan Erik Sola Foss initiated the project. GPT-6.2 was used through OpenAI Codex for research and code development. This manuscript was drafted with AI assistance from the project records. Independent specialist review is pending.
+Jan Erik Sola Foss initiated this research. GPT-6.2 was used through OpenAI Codex for research, implementation, analysis and manuscript preparation. The six research manuscripts are awaiting independent specialist review.
 
 <details>
 <summary>Verify the calculations with Julia</summary>
 
-Run `julia --startup-file=no shared/verify.jl` from this directory. The [verification guide](shared/README.md) explains the tests, external dependencies and how to assemble one paper’s sources.
+Run `julia --startup-file=no shared/verify.jl` from this directory using Julia 1.12.3. The guide distinguishes calculations from first principles, matrix reconstructions and checks of recorded results.
 
 </details>

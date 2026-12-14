@@ -44,3 +44,8 @@ The early growing-disk development runs stopped with errors. The scored sweep us
 ## Original computations
 
 The [shared project notes](../../../shared/README.md) describe the modified solver environment. The source archive contains selected research drivers and their explicit include dependencies. Some computations also require binary inputs that are absent here. Use the text replay for an independent check of the reported comparisons.
+
+## Appendix calculations
+
+- [Appendix A, affine dependence and the rank-one correction](../../../studies/overlapping-pachner-moves/supplement/README.md)
+- [Appendix B, the moving-normal lift and the enlarged Hessian](../../../studies/moving-boundary-normals/supplement/README.md)

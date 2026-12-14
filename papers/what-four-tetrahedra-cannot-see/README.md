@@ -16,7 +16,7 @@ The paper characterizes the compatible states and gives a lower bound on the ker
 
 ## Related papers
 
-[Coherent recovery](../coherent-recovery/README.md) · [Parity correlations](../parity-correlations/README.md)
+[Coherent recovery](../coherent-recovery/README.md) · [Parity correlations](../../studies/parity-correlations/README.md)
 
 <details>
 <summary>Research notes, source and verification</summary>

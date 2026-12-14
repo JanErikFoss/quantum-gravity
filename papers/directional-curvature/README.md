@@ -37,7 +37,7 @@ Jan Erik Sola Foss initiated the project. GPT-6.2 was used through OpenAI Codex 
 
 ## Related papers
 
-[Overlapping Pachner moves](../../papers/overlapping-pachner-moves/README.md) · [Moving boundary normals](../../papers/moving-boundary-normals/README.md) · [Gaussian curvature reversal](../../papers/gaussian-curvature-reversal/README.md)
+[Overlapping Pachner moves](../../studies/overlapping-pachner-moves/README.md) · [Moving boundary normals](../../studies/moving-boundary-normals/README.md) · [Gaussian curvature reversal](../../studies/gaussian-curvature-reversal/README.md)
 
 <details>
 <summary>Research notes, data and Julia code</summary>

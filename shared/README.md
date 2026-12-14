@@ -2,7 +2,7 @@
 
 [Collection](../README.md) · [Notebook inventory](inventory.md)
 
-The collection covers two published preprints and 17 research manuscripts. Each paper links to the calculations behind its results. Each supplement distinguishes checks of archived outputs from fresh computations. The geometric Regge tests require only Julia, while the microscopic calculations use a separate project.
+The collection covers two published preprints, six research manuscripts and their associated technical studies. Each paper links to the calculations behind its results. Each supplement distinguishes checks of archived outputs from fresh computations. The geometric Regge tests require only Julia, while the microscopic calculations use a separate project.
 
 ## Check the collection
 
@@ -19,7 +19,7 @@ The second command also runs standalone tests in separate processes. It lists pa
 
 ## What the checks establish
 
-The 14 December 2026 run passed all 24 test programs across 19 papers with Julia 1.12.3. The source scan covered 607 distinct Julia files and 704 local include references. The two counts refer to different things. Most source files support longer research calculations and are not executed by the test suite.
+The 14 December 2026 run passed all 24 test programs across 19 calculation sets with Julia 1.12.3. The source scan covered 607 distinct Julia files and 704 local include references. The two counts refer to different things. Most source files support longer research calculations and are not executed by the test suite.
 
 The links below lead to each paper’s instructions. A matrix or record check starts from the supplied numerical inputs. A fresh microscopic solve may require the separate environment described below.
 
@@ -27,22 +27,22 @@ The links below lead to each paper’s instructions. A matrix or record check st
 | --- | --- |
 | [Absolute spin summability](../papers/absolute-spin-summability/supplement/README.md) | Overlap cases, order patterns and shell certificates |
 | [What four tetrahedra cannot see](../papers/what-four-tetrahedra-cannot-see/supplement/README.md) | Marginal ranks and vanishing partial traces |
-| [Overlapping Pachner moves](../papers/overlapping-pachner-moves/supplement/README.md) | Affine identities and high-precision geometry |
-| [Moving boundary normals](../papers/moving-boundary-normals/supplement/README.md) | Block comparisons and response reconstruction |
+| [Overlapping Pachner moves](../studies/overlapping-pachner-moves/supplement/README.md) | Affine identities and high-precision geometry |
+| [Moving boundary normals](../studies/moving-boundary-normals/supplement/README.md) | Block comparisons and response reconstruction |
 | [Directional curvature](../papers/directional-curvature/supplement/README.md) | Recorded sign comparisons, prediction and transfer errors |
-| [Gaussian curvature reversal](../papers/gaussian-curvature-reversal/supplement/README.md) | Curvature fits from exported source samples |
+| [Gaussian curvature reversal](../studies/gaussian-curvature-reversal/supplement/README.md) | Curvature fits from exported source samples |
 | [Coherent recovery](../papers/coherent-recovery/supplement/README.md) | Ranks and recovery on supplied maps |
-| [Parity correlations](../papers/parity-correlations/supplement/README.md) | Exact finite enumeration and grouped weights |
-| [Higher-shell reconstruction](../papers/higher-shell-reconstruction/supplement/README.md) | Transfer and whitened Gram errors from full matrices |
-| [Spectator memory](../papers/spectator-memory/supplement/README.md) | Vacuum propagation and all delayed returns from nine matrices |
-| [Complex saddle contacts](../papers/complex-saddle-contacts/supplement/README.md) | Fold splitting and branch exchange from circle records |
-| [Saddle interference](../papers/saddle-interference/supplement/README.md) | Twelve constrained optimizations from stationary derivatives |
-| [Compact contour deformation](../papers/compact-contour-deformation/supplement/README.md) | Quadrature records, bounds and analytic controls |
-| [Tensor propagation](../papers/tensor-propagation/supplement/README.md) | Scaling and residuals of eight recorded complex roots |
-| [Cubic interactions](../papers/cubic-interactions/supplement/README.md) | Force swaps and recombination of 48 four-point records |
-| [Two-graviton cut](../papers/two-graviton-cut/supplement/README.md) | Precision comparisons and a scalar radial integral |
-| [Spin lattice cumulants](../papers/spin-lattice-cumulants/supplement/README.md) | Finite-lattice calculations and recorded comparisons |
-| [Gaussian boundary states](../papers/gaussian-boundary-states/supplement/README.md) | Reflection criterion on six supplied planes |
+| [Parity correlations](../studies/parity-correlations/supplement/README.md) | Exact finite enumeration and grouped weights |
+| [Higher-shell reconstruction](../studies/higher-shell-reconstruction/supplement/README.md) | Transfer and whitened Gram errors from full matrices |
+| [Spectator memory](../studies/spectator-memory/supplement/README.md) | Vacuum propagation and all delayed returns from nine matrices |
+| [Complex saddle contacts](../studies/complex-saddle-contacts/supplement/README.md) | Fold splitting and branch exchange from circle records |
+| [Saddle interference](../studies/saddle-interference/supplement/README.md) | Twelve constrained optimizations from stationary derivatives |
+| [Compact contour deformation](../studies/compact-contour-deformation/supplement/README.md) | Quadrature records, bounds and analytic controls |
+| [Tensor propagation](../studies/tensor-propagation/supplement/README.md) | Scaling and residuals of eight recorded complex roots |
+| [Cubic interactions](../studies/cubic-interactions/supplement/README.md) | Force swaps and recombination of 48 four-point records |
+| [Two-graviton cut](../studies/two-graviton-cut/supplement/README.md) | Precision comparisons and a scalar radial integral |
+| [Spin lattice cumulants](../studies/spin-lattice-cumulants/supplement/README.md) | Finite-lattice calculations and recorded comparisons |
+| [Gaussian boundary states](../studies/gaussian-boundary-states/supplement/README.md) | Reflection criterion on six supplied planes |
 | [Angular measurement noise](../papers/angular-measurement-noise/supplement/README.md) | Spin-pair bounds and tetrahedron examples |
 
 The Lean proofs, external solver environment and long checkpoint-based runs are outside the standard Julia command.
@@ -55,11 +55,11 @@ To collect the Julia files for a particular paper, supply its folder name and a 
 julia --startup-file=no shared/verify.jl --assemble moving-boundary-normals ../normal-sources
 ~~~
 
-This collects the named paper’s Julia sources and the shared code. It leaves the checked-in layout unchanged. The assembled folder is for running the original calculations. Run the standalone tests from the repository so their relative data paths resolve.
+This collects the named calculation’s Julia sources and the shared code. It leaves the checked-in layout unchanged. The assembled folder is for running the original calculations. Run the standalone tests from the repository so their relative data paths resolve.
 
 ## Julia source layout
 
-[Shared Julia files](julia/) contain calculations used across papers. The [support archive](support.zip) contains the other Julia files referenced by more than one study. Files used by a single study live in that paper’s supplement. The archive format keeps the original source files together without adding hundreds of helper scripts to the reading view.
+[Shared Julia files](julia/) contain calculations used across papers. The [support archive](support.zip) contains the other Julia files referenced by more than one study. Files used by a single study live in its supplement under papers or studies. The archive format keeps the original source files together without adding hundreds of helper scripts to the reading view.
 
 To inspect a calculation, start with the Julia file named in its supplement. To reconstruct the original include paths, copy the shared Julia files and the paper’s Julia files into the same working directory. Extract the shared archive and any paper-specific support archive directly there. Keep the original filenames. Use that directory as Julia’s working directory. Some files are test drivers or function definitions, and some require command-line arguments.
 

@@ -15,16 +15,29 @@ using p7zip_jll
 const ROOT = normpath(joinpath(@__DIR__, ".."))
 const PAPERS = joinpath(ROOT, "papers")
 
-paper_names() = filter(name -> isdir(joinpath(PAPERS, name, "supplement")), readdir(PAPERS))
+const STUDIES = joinpath(ROOT, "studies")
+
+# Combined papers link to the component calculations in studies/.
+function calculation_dirs()
+    result = Dict{String,String}()
+    for top in (PAPERS, STUDIES), name in readdir(top)
+        supp = joinpath(top, name, "supplement")
+        any(isdir(joinpath(supp, sub)) for sub in ("julia", "checks")) || continue
+        haskey(result, name) && error("Duplicate calculation: $name")
+        result[name] = supp
+    end
+    result
+end
+paper_names() = sort!(collect(keys(calculation_dirs())))
 
 function inventory()
     files = Dict{String, String}()
-    for top in (joinpath(ROOT, "shared"), PAPERS)
+    for top in (joinpath(ROOT, "shared"), PAPERS, STUDIES)
         for (dir, _, names) in walkdir(top), name in names
             path = joinpath(dir, name)
             path == (@__FILE__) && continue
             if endswith(name, ".jl") || endswith(name, ".zip")
-                files[path] = top == PAPERS ? first(splitpath(relpath(path, top))) : "shared"
+                files[path] = top != joinpath(ROOT, "shared") ? first(splitpath(relpath(path, top))) : "shared"
             end
         end
     end
@@ -87,7 +100,7 @@ function run_checks(src)
     checked = String[]
     remaining = String[]
     for name in paper_names()
-        supp = joinpath(PAPERS, name, "supplement")
+        supp = calculation_dirs()[name]
         tests = String[]
         for sub in ("checks", "julia")
             dir = joinpath(supp, sub)
@@ -120,7 +133,7 @@ function run_checks(src)
         end
         push!(checked, name)
     end
-    println("\nStandalone checks passed for ", length(checked), " of ", length(paper_names()), " papers.")
+    println("\nStandalone checks passed for ", length(checked), " of ", length(paper_names()), " calculation sets.")
     isempty(remaining) || println("Source checks only: ", join(remaining, ", "))
 end
 

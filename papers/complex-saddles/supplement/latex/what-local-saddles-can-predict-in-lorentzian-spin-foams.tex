@@ -1,0 +1,297 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\hypersetup{pdfauthor={Jan Erik Sola Foss},pdftitle={What Local Saddles Can Predict in Lorentzian Spin Foams}}
+\title{What Local Saddles Can Predict in Lorentzian Spin Foams}
+\author{Jan Erik Sola Foss}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We ask which features of a boundary response follow from local stationary data. A fold calculation detects exchange of two conditional roots, while two observed real contacts have opposite signs. On separate source sections a determinant and measure correction reverses the sign of a directional curvature. In a two-term comparison even an arbitrary complex coefficient cannot halve the mean discrepancy without worsening the projected response. Finally we compare real and bent integration on finite spin sections. Each calculation tests a necessary step in going from stationary data to an integrated observable. None assigns a global contour coefficient to a saddle.
+\end{abstract}
+\section{The comparison}
+For external sources $s$, suppose a proposed approximation has terms $Z_j(s)$ and locally fixed coefficients $n_j$. Away from zeros set $p_j=n_j Z_j/\sum_i n_i Z_i$, $m_j=\partial_s\log Z_j$ and $C_j=\partial_s^2\log Z_j$. Direct differentiation yields
+\[
+ \partial_s^2\log\sum_j n_jZ_j
+ =\sum_j p_j C_j +\sum_j p_j(m_j-\bar m)(m_j-\bar m)^{\mathsf T},
+ \qquad \bar m=\sum_j p_jm_j .
+\]
+There is no positivity condition on these complex fractions. Four separate uncertainties enter this formula. Which terms occur? How accurately do we know a single term's derivatives? Can mixing compensate for an incorrect response? Can we check the integral directly on a restricted section? We organize the calculations in that order.
+
+The geometries, sources and truncations differ between the four tests. In particular the two contacts in the first calculation do not determine the weights in the third. The last calculation integrates a finite spin factor on a restricted continuous section and provides an independent numerical control on contour conventions.
+
+\section{Conditional roots and real contacts}
+We begin with the distinction between local branch exchange and intersection with the original integration cycle.
+
+\subsection{Critical points and integration cycles}
+
+Complex stationary points and thimble calculations have distinct roles in Lorentzian spin foams \cite{complex,thimble}. A local stationary solution need not occur in the decomposition of the original integration cycle. Our example keeps a soft selector $s$ fixed while solving for the other, or hard, variables $h$. A conditional root satisfies $S_h=0$. A fold of this projection can occur even when the full gradient is nonzero.
+
+The negative-curvature calculation solves the augmented equations
+\[
+ S_h(h,s)=0,\qquad S_{hh}(h,s)v=0,\qquad \ell(v)=1
+\]
+for a fixed linear normalization. The archived Newton solution has
+$s_*=1.0384882743-0.3311144345i$ and maximum defect $2.20\times10^{-9}$. The two smallest hard singular values are $3.27\times10^{-10}$ and $0.31191$. This numerical separation motivates a one-dimensional local reduction. It does not prove existence of a singular point by itself.
+
+\subsection{A test independent of the soft coordinate scale}
+
+Assume a simple hard null direction and eliminate the remaining regular variables. With $\delta=s-s_*$ and soft amplitude $w$ along $v$, the lowest terms affecting the branch difference are
+\[
+ S_{\rm red}=S_0(\delta)+bw\delta+cw^3/6+\cdots .
+\]
+In the recorded normalization $b=-1.082631+0.354887i$ and $c=0.000333732+0.0000750054i$. Stationarity gives $w_\pm=\pm\sqrt{-2b\delta/c}$ to leading order. Substitution gives the magnitude prediction
+\[
+ |\Delta S|\sim \frac43 |b|\sqrt{2|b|/|c|}\,|\delta|^{3/2}.
+\]
+Under $w=\alpha\widetilde w$, $b$ picks up $\alpha$ and $c$ picks up $\alpha^3$, so this coefficient is invariant. One circuit should exchange the branches and a second should restore the starting root.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Radius & Initial root gap & Predicted $|\Delta S|$ & Relative discrepancy\\
+\midrule
+.020 & 14.069 & .350683 & 2.226\%\\
+.010 & 10.041 & .123985 & .950\%\\
+.005 & 7.129 & .043835 & .425\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+For every radius the mismatches to the expected roots after one and two circuits are below $2\times10^{-5}$ of the alternative distances. At the smallest radius they are $6.09\times10^{-5}$ and $2.59\times10^{-5}$ in chart units. The supplement recomputes these comparisons and the splitting prediction from the complex coefficients and action gaps.
+
+\subsection{Matching near a phase crossing}
+
+Equality of imaginary actions is a necessary phase condition for a connecting flow on the chosen sheet. A separate calculation compares trajectories at a common real selector $x=0.05404803763856$. The returning solution uses incoming and outgoing intervals with a free duration and a real endpoint. The outgoing mesh grades a Chebyshev coordinate $q$ by $q/[g+(1-g)q]$. The trajectory comparison uses 193 incoming points and 257 outgoing samples in a common logarithmic time coordinate.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Panels & $g$ & Maximum outgoing distance & Endpoint distance\\
+\midrule
+144/224 & 1 & $3.47\,10^{-5}$ & $4.18\,10^{-9}$\\
+144/192 & 6 & $1.64\,10^{-7}$ & $2.99\,10^{-11}$\\
+176/320 & 4 & $2.77\,10^{-8}$ & $1.37\,10^{-12}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first trial failed its flow checks. The starting scan index also changed before the second run, so grading alone cannot explain the improvement. The last incoming midpoint residual was $2.87\times10^{-12}$ and the join mismatch $1.43\times10^{-14}$. A fresh initial guess was needed late in the continuation. This leaves branch identity along the entire path conditional.
+
+\subsection{Contacts under a boundary change}
+
+The recorded shape variation fixes $v_{\rm shape}=-1$ and changes the flat packet coefficient $u$ from zero to 0.05 with displacement divided by eight. It keeps the conditional chart and aperture 32 fixed while rebuilding the geometry and weights. A direct parameter jump failed. Smaller continuation steps found phase crossings at 23 samples. At the final shape the endpoint comparison used $x=0.05521636099444$ at positive offset from the crossing.
+
+The two real contacts start from the same changed lower saddle and finish 8.287665 chart units apart. With a common orientation convention the direct contact has sign $+1$ and the returning contact $-1$ at both 96 and 128 steps per interval. Their reported minimum projected values at 128 steps are 0.14373 and 0.69320. The signed subtotal is zero.
+
+An earlier transport trial retained its sign despite a first-step direction cosine of only 0.688. Refined launches improved this diagnostic, but the small-time error remains unbounded. The orientation results are archived comparisons, separate from the reproducible fold calculation. They leave additional intersections, boundary contributions and any connecting orbit exactly at the displaced crossing unresolved. The subtotal cannot fix a thimble coefficient or a physical amplitude.
+
+\section{Within a branch: the prefactor}
+Even an assigned cycle coefficient would leave the derivatives of the stationary prefactor to be determined. Here the source changes a partially summed spin sector. The curvature below is a derivative of a log magnitude, distinct from the boundary metric Hessian of a stationary action.
+
+\subsection{Which curvature is measured?}
+A positive probability law has a convex log moment generator. A complex spin weight evaluated on one stationary branch has no corresponding positivity property. We study a derivative of the log magnitude of one contribution to the Lorentzian EPRL model~\cite{eprl}. Previous work analyzes complex critical points on curved backgrounds~\cite{complex} and the quadratic effective action under geometric variation~\cite{qu}. Here the exterior geometry is fixed during differentiation. We probe four independent internal spin sources and keep the Gaussian prefactor.
+
+\subsubsection{Region and spin source}
+Use the six-simplex filling of the overlapping moves in the accompanying curvature study. The initial cells adjoin vertices 9 and 10 separately to \((1,5,6,8)\) and \((1,2,6,8)\). The first move inserts edge \((9,10)\), and the second replaces \((1,6,8)\) by \((2,9,10)\). In the supplied geometry routine the exterior squared intervals are \(q_e^0(1+v\,m_e)\), with the reference packet's mismatch direction \(m\) and zero flat displacement. Solve the classical interior edge equation at each \(v\) before constructing the microscopic data. We use \(v=0.002,0.005\), \(\gamma=2\times10^{-7}\) and 237 microscopic coordinates. The pivot spin label \(n_{28}\) is respectively \(567898563180\) and \(568103673058\).
+
+Let \(n=2j\) denote the four integer spin labels in face order \((13,29,19,25)\). Insert
+\begin{equation}
+ \exp[t^{\mathsf T}(n-n_0)/L],\qquad
+ L=524288/\gamma,\quad t\in\mathbb R^4 .
+\end{equation}
+Here \(n_0\) is the fixed reference label vector. The sum retains the finite tetrahedral parity and polygon restrictions and the spin weights of the reference calculation. The logarithm of this sum, together with the remaining microscopic action, defines \(S(x,t)\) locally where the sum is nonzero. The centering changes the linear source term only.
+
+\subsection{Reduction and chart dependence}
+Assume a nonsingular gauge-fixed saddle with \(S_x(x_*(t),t)=0\). Write \(H=S_{xx}\) on this branch. Differentiation gives \(x_*'=-H^{-1}S_{xt}\) and
+\begin{align}
+ C&=\partial_t^2 S_*(0)=S_{tt}-S_{tx}H^{-1}S_{xt},\\
+ P&=\partial_t^2\big[\log\mu(x_*(t))-\tfrac12\log\det H(t)\big]_{t=0},
+ \qquad M=C+P .
+\end{align}
+The density includes the Haar, orbit and projective factors in the native chart. The determinant logarithm is relative to the anchor and uses a local continuous branch. All stationary derivatives use transpose without conjugation. For real unit \(d\), the reported curvature is \(d^{\mathsf T}\Re(M)d\). This is neither a probability variance nor an eigenvalue of the physical Hamiltonian.
+
+The fixed-geometry covariance \(S_{tt}\) and its geometry correction almost cancel. The ratios \(\|S_{tt}\|_F/\|C\|_F\) are about \(5.65\times10^{10}\) and \(6.28\times10^{10}\). We retain the anchor matrices at high precision and separately compare the directional action fits with the saved Schur complements.
+
+\subsubsection{A coordinate control}
+For an analytic chart \(x=x(z)\) with nonsingular Jacobian \(B\), stationarity kills the term in the Hessian proportional to \(S_x\). Hence \(H_z=B^{\mathsf T}H_x B\) and the transformed density is \(\mu_z=\mu_x\det B\) in an oriented local chart. The two logarithmic Jacobians cancel. This accounts for the combined prefactor's invariance through the Gaussian order.
+
+At \(v=0.005\), the recorded test changes coordinate 107 by \(x_p=z_p+c z_p^2/2\) in displacements from the anchor. The code chooses the coordinate with largest initial response slope and sets \(c=1/(16h|x'_p|)\), \(h=0.005\). The determinant and density curvatures shift by approximately \(+314.967\) and \(-314.967\) in their real parts. The norm of the separately recorded complex sum of changes is \(6.40\times10^{-27}\). Rounded component values alone cannot resolve this remainder. This test checks a convention and does not estimate higher fluctuation orders.
+
+\subsection{Reconstructing the quadratic forms}
+Use a Frobenius-orthonormal basis of real symmetric four-by-four matrices. Each unit direction \(d\) gives a design row with diagonal entries \(d_i^2\) and off-diagonal entries \(\sqrt2\,d_id_j\). Fit the complex directional action and prefactor data separately by least squares. We add the fitted prefactor to the anchor \(C\) and use the action fit as a cross-check.
+
+For a log contribution \(F\) subtract its zero-source value and put
+\(D_h=[F(hd)+F(-hd)-2F(0)]/h^2\). At the first geometry use all twelve \((e_i\pm e_j)/\sqrt2\) with \(i<j\) and \(h=0.005\). The stationary predictor uses the linear tangent and a quadratic correction from the even force. The six signed differences determine the off-diagonals. Pair sums determine the four diagonal entries with two redundant trace relations. The design condition number is \(\sqrt3\). Holding out the twelfth prefactor response and fitting the first eleven gives absolute error below \(10^{-24}\).
+
+At the second geometry orthogonalize the two supplied seeds and complete them to a basis by QR. Measure the four basis directions and the six normalized pair sums. Use independent stationary solves at offsets \(\pm h,\pm h/2\), \(h=0.05\), with Richardson estimate \((4D_{h/2}-D_h)/3\). The design condition number is \(3.99215\). The Euclidean norm of the ten prefactor step changes divided by the least design singular value is \(5.94\times10^{-24}\). This measures observed step sensitivity under inversion. It is not a bound on a missing asymptotic order.
+
+\subsubsection{A failed validation and its resolution}
+The original second-geometry run emitted all ten rows and then failed a validation assertion. The fifth row, the second QR axis, had been compared directly with the original second seed. The absolute inner product of these unit vectors is \(0.951392\). Their prefactor responses differ by \(3.79\times10^{-12}\), well above the asserted tolerance. We retain the rows and evaluate the fitted form on the actual seed. In a basis with columns \(B\), this requires coordinates \(B^{\mathsf T}d\), rather than the second coordinate vector. A separate source solve on that direction agrees with the corrected complex prediction within \(1.33\times10^{-27}\). An additional mixed direction gives an independent check on the interpolation.
+
+\subsection{Signs and numerical controls}
+For both geometries the same original direction is used, displayed here to seven decimal places and supplied at full recorded precision.
+\[
+ d=(-0.2475509,-0.8465429,-0.1534004,0.4455916)^{\mathsf T}.
+\]
+\begin{center}\small
+\begin{tabular}{lrr}\toprule
+Quantity & \(v=0.002\) & \(v=0.005\)\\\midrule
+\(d^{\mathsf T}\Re C d\)&\(1.13787\,10^{-13}\)&\(1.01344\,10^{-13}\)\\
+\(d^{\mathsf T}\Re M d\)&\(-8.22414\,10^{-11}\)&\(-3.25495\,10^{-11}\)\\
+Negative eigenvalue of \(\Re M\)&\(-1.51408\,10^{-10}\)&\(-5.94690\,10^{-11}\)\\
+Smallest positive eigenvalue&\(4.07465\,10^{-15}\)&\(3.88171\,10^{-15}\)\\
+Middle positive eigenvalue&\(2.36483\,10^{-14}\)&\(2.07566\,10^{-14}\)\\
+Largest positive eigenvalue&\(1.08270\,10^{-12}\)&\(9.52215\,10^{-13}\)\\
+Relative action fit discrepancy&\(4.67\,10^{-17}\)&\(3.86\,10^{-16}\)\\\bottomrule
+\end{tabular}
+\end{center}
+The sign-aligned negative eigenvectors make an angle of \(0.5882^\circ\) in the common ordered face chart. The smallest numerical leading eigenvalues are \(7.74\times10^{-24}\) and \(3.69\times10^{-24}\). We do not infer exact positive definiteness from them. The direct positive leading curvatures in the table are much larger than those small eigenvalues.
+
+The portable fit uses printed directional values, explaining its larger first action discrepancy compared with \(7.15\times10^{-20}\) from the original high-precision predictor records. Three separate checks at the first geometry and two at the second give absolute errors below \(5.2\times10^{-25}\) for the complex corrected curvature. In particular the first geometry has a positive corrected control of \(6.05\times10^{-13}\) along the normalized direction proportional to \((0.283989,-0.323313,0.902673,0)\). The response is indefinite, even though the largest mode in absolute value is negative.
+
+\subsection{Limits and reproduction}
+The supplement contains 84 nonzero-source nodes, 27 directional reports and the three anchor matrices per geometry. The replay differences the printed nodes, accounts for their limited decimal precision and fits the two forms. It does not reconstruct the microscopic action or establish a uniform stationary-phase expansion.
+
+The large prefactor response relative to the leading curvature makes control of the next term essential for a prediction about the full sum. Moreover the selected saddle could have zero cycle coefficient or interfere with other contributions. The physical integration cycle, higher-order remainder and stability across triangulations remain open.
+
+\section{Between branches: constrained interference}
+We now allow two terms to interfere. We use stationary derivatives at matched sources and leave the secondary prefactor Hessian out of this calculation. The previous section explains why that omission matters.
+
+\subsection{Two stationary terms}
+
+The occurrence of complex critical points in Lorentzian spin foams \cite{complex} raises a practical question about comparisons between discretizations. Even without knowing a global contour coefficient, one can ask whether \emph{any} coefficient of a specified second saddle would suffice. We fix the coarse contribution and the identification of 24 standardized spin sources. The two fine contributions have external coefficients independent of the sources. Their sum at the anchor must be nonzero.
+
+Write $A,B$ for the coarse and principal fine log Hessians. The secondary fine Hessian is $B+D$. Let $d$ be the coarse minus principal mean and $v$ the secondary minus principal mean. If $z$ is the secondary fraction of the total complex amplitude at the anchor, differentiation of the logarithm gives
+\[
+ d_{\rm residual}=d-zv,\qquad C(z)=B+zD+z(1-z)vv^{\mathsf T}.
+\]
+Indeed the second derivative of each term divided by that term is its log Hessian plus the outer product of its log gradient. Subtracting the outer product of the combined gradient yields the last term. Transpose is bilinear here. Norms use the Hermitian inner product.
+
+For $v\ne0$ let $p=v^\dagger d/(v^\dagger v)$. Orthogonality of $d-pv$ to $v$ gives
+\[
+ \|d-zv\|^2=\|d-pv\|^2+|z-p|^2\|v\|^2 .
+\]
+To retain at most a fraction $f$ of the initial mean error, the squared disk radius is $R^2=(f^2\|d\|^2-\|d-pv\|^2)/\|v\|^2$. Negative values mean infeasibility. At the reference point $p=-0.59966-0.01855i$ leaves 34.33\% of the mean discrepancy, but the edge error there is 23.04\%.
+
+\subsection{A bound after inversion}
+
+Let $U$ be the 19-column left singular frame of the boundary Jacobian $J$ and $F=(W/\|W\|_2)^{-1}U$ for the supplied width matrix $W$. Define
+\[
+ K(X)=F^\dagger(X^{-1}-I)F,\quad M=K(B)-K(A),\quad
+ e(z)=\|K(C(z))-K(A)\|_F/\|K(A)\|_F .
+\]
+Inversion can amplify a small spin discrepancy. We therefore bound this observable directly.
+
+Write $z=p+Rt$, $L=vv^{\mathsf T}$ and
+\[
+ T_1=C(p)^{-1}R[D+(1-2p)L],\qquad T_2=-C(p)^{-1}R^2 L.
+\]
+Since $C(z)=C(p)(I+T_1t+T_2t^2)$, having $\eta=\|T_1\|_2+\|T_2\|_2<1$ ensures invertibility on the closed unit disk if the center is invertible. Project the edge difference onto $M/\|M\|_F$ using the real part of the Hermitian inner product. This is a lower bound on the numerator of $e$ and is harmonic. Its minimum occurs on the boundary.
+
+For $C(z)^{-1}F$ use $Y_{-1}=0$, $Y_0=C(p)^{-1}F$ and $Y_j=-T_1Y_{j-1}-T_2Y_{j-2}$. Multiplying the degree-12 approximation by the quadratic factor leaves only degrees 13 and 14 in the residual. The resulting edge error is bounded by
+\[
+ \frac{\|F\|_2}{1-\eta}
+ \left(\|T_1Y_{12}+T_2Y_{11}\|_F+\|T_2Y_{12}\|_F\right).
+\]
+For projected polynomial coefficients $b_j$ the second angular derivative has magnitude at most $\sum j^2|b_j|$. On $N=8192$ equally spaced phases subtract $(\pi/N)^2\sum j^2|b_j|/2$ from the sampled minimum, since the first derivative vanishes at a periodic minimum. Subtract the residual bound as well and divide by $\|K(A)\|_F$. Direct evaluation of $e$ at the selected phase gives a feasible upper estimate.
+
+\subsection{Reference geometry and replication}
+
+The secondary point is seeded from a held-source continuation and updated in matched charts with degree-eight Wick corrections. The recorded stationarity residuals are below $4\times10^{-12}$ for $u=-1,0,0.05,1$. The Hessian condition numbers near $1.4\times10^8$ warrant caution. At $u=0$, $\|D\|_F=0.0114230$ and $\|v\|=0.0311804$.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$f$ & $\eta$ & Lower estimate & Feasible error\\
+\midrule
+1 & .04096 & 21.43654\% & 21.43667\%\\
+.75 & .02870 & 21.90382\% & 21.90510\%\\
+.50 & .01542 & 22.41938\% & 22.42449\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+The baseline is 21.43801\%. Across all four geometries the maximum possible improvement for $f=1$ is below 0.0016 percentage points according to these estimates. Both tighter constraints raise the lower estimate above the initial error for every geometry.
+
+\subsection{Interpretation}
+
+The supplement recomputes all twelve disks from text matrices and checks the expansion by 33 direct inversions per disk. The estimates include angular and polynomial truncation errors. Rounding in the table, machine arithmetic and the stationary input uncertainty are outside this analytic bound. The data cover stationary derivatives. A separate prefactor-gradient test leaves a 34.63\% mean floor, but the corresponding secondary prefactor Hessian is unavailable. The disk calculation therefore cannot be extended to that corrected response without further data.
+
+The result concerns one measured secondary saddle. It neither fixes its physical weight nor excludes additional saddles, changes in the coarse amplitude or a different source identification.
+
+\section{An integration control with a fixed boundary}
+One can test the integration prescription without deciding which saddle dominates. We preserve a finite spin sum and compare contours on the same compact box.
+
+\subsection{The local integral}
+
+Complex continuation of Lorentzian spin-foam amplitudes provides the setting for this calculation \cite{hl}. Fix all but four doubled spin labels and three continuous coordinates. For finite admissible support $S$, nonnegative coefficients $a_j$, central labels $j_0$ and complex rates $r$, write
+\[
+ W(z)=\sum_{j\in S}a_j\exp[(j-j_0)\cdot r(z)] .
+\]
+The integrand is $G(z)W(z)$ with $G$ containing the other factors. Taking the modulus after summation retains cancellations within the finite spin sum.
+
+Let $t\in[-1,1]^3$, $b=\prod_m(1-t_m^2)$ and $0\le\tau\le1$. With real depths $h_k$ and positive radii $R_k$, set
+\[
+ d_k=R_k+i\tau h_k b,\qquad z_k=t_kd_k,\qquad
+ J=\prod_k d_k\left(1+i\tau\sum_k\frac{h_kt_k\partial_k b}{d_k}\right).
+\]
+The determinant follows by a rank-one update of the diagonal derivative. The displacement vanishes on every face. If the factors and insertions are holomorphic on a neighborhood of the swept chain, their product times $dz_1\wedge dz_2\wedge dz_3$ is closed. Stokes' theorem on the parameter prism gives equal endpoint integrals because the side faces have zero three-dimensional image volume.
+
+Write $A=\int GWJ\,dt$ and $P=|A|/\int|GWJ|\,dt$. The identity fixes $A$ while the denominator of $P$ may change. For boost vector $u$, the connected covariance uses normalized complex moments $\langle uu^{\mathsf T}\rangle-\langle u\rangle\langle u\rangle^{\mathsf T}$. No conjugation enters this derivative observable.
+
+\subsection{When a logarithm is safe}
+
+A zero of $W$ need not obstruct integration of $W$. It does obstruct a logarithm there. Take a reference $z_a$ at the same spectator coordinate and choose $s_i\ge\max_{j\in S}|j_i-j_{0,i}|$. Define
+\[
+ \epsilon=\sum_i s_i|r_i(z)-r_i(z_a)|,\qquad
+ \kappa=\frac{\sum_j a_j|\exp[(j-j_0)\cdot r(z_a)]|}{|W(z_a)|}.
+\]
+If $W(z_a)\ne0$, the exponential series and triangle inequality give
+$|W(z)/W(z_a)-1|\le\kappa(e^\epsilon-1)$.
+A uniform upper bound below one excludes zeros on a tile. Scaling imaginary displacements to zero contracts the swept region onto the real box, allowing continuation of a branch from a fixed origin under these hypotheses.
+
+The archived calculation uses a polydisk rate approximation with remainders at both endpoints. It bounds the numerator by interpolation using convexity of the logarithm of positive exponential mass in real rates. The denominator uses an approximation to the reference weight with an error allowance. The largest recorded ratios are 0.944915 on one tile for $v=0.002$ and 0.972882 over six tiles for $v=0.005$. Here $v$ labels the two boundary geometries. The supplementary check recomputes the ratios from the supplied rate and condition bounds. The upstream uniform estimates and floating-point errors have not been independently enclosed.
+
+\subsection{Two numerical comparisons}
+
+The table compares straight and deformed rules with exact finite spin weights at the quadrature nodes. Errors are relative differences in amplitude and connected boost covariance, respectively.
+\begin{center}
+\begin{tabular}{llrrrr}
+\toprule
+$v$ & Rule & $P_0$ & $P_1$ & Amplitude & Covariance\\
+\midrule
+0.002 & $(3,3,8)$ & .97226 & .99251 & $4.37\,10^{-3}$ & $1.02\,10^{-3}$\\
+0.002 & $(5,5,8)$ & .97334 & .99287 & $2.98\,10^{-5}$ & $1.35\,10^{-5}$\\
+0.005 & $(6,6,6)$ & .95057 & .98692 & $1.16\,10^{-4}$ & $1.92\,10^{-4}$\\
+0.005 & Combined & .95057 & .98679 & $7.37\,10^{-6}$ & $2.49\,10^{-5}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The combined rule adds the $(4,4,8)$ result and subtracts the $(4,4,6)$ result from the weighted $(6,6,6)$ result before normalizing the raw moments. Signed quadrature can amplify cancellation. Its phase estimate is a diagnostic of that rule.
+
+On the first geometry the separately refined straight and deformed amplitudes drift by $1.07\times10^{-3}$ and $3.26\times10^{-3}$. Both exceed the final discrepancy between contours. Agreement at a shared quadrature order therefore cannot serve as a bound on the individual integration errors.
+
+\subsection{Implementation controls and scope}
+
+An independent analytic test density in two variables uses a scalar displacement of the first coordinate with the same boundary taper. At order 24 the relative amplitude discrepancy was $6.1\times10^{-17}$. Deliberately omitting the Jacobian raised it to 0.0543. A separate four-dimensional box test compares the determinant with a numerical derivative. These controls check conventions. They do not reproduce the microscopic node evaluations.
+
+A higher average phase on a restricted section establishes neither a reduction in total sampling cost nor the absence of zeros in the full integration domain. Extending the test requires control of the other continuous directions and of the spin support as it grows.
+
+\section{What the tests jointly establish}
+The response identity separates a change within a term from a change due to mixing. In the examples these effects can be large even when the local equations are solved accurately. Combining them into one physical prediction would require the derivatives, coefficients and remaining integral on the same geometry with the same source convention. The local contact count cannot supply that missing information.
+
+\paragraph{Data and reproducibility.}
+The accompanying study guides identify the source records, numerical inputs and Julia checks for each section. A replay from matrices or recorded rows tests the indicated calculations downstream of those inputs. The full microscopic runs have separate dependencies.
+
+\paragraph{Research and authorship.}
+Jan Erik Sola Foss initiated this project. GPT-6.2 was used through OpenAI Codex for research, code development, analysis and manuscript preparation. Independent specialist review is pending.
+\begin{thebibliography}{99}
+\bibitem{complex} M. Han, Z. Huang, H. Liu and D. Qu, Complex critical points and curved geometries in four-dimensional Lorentzian spinfoam quantum gravity, \href{https://arxiv.org/abs/2110.10670}{arXiv:2110.10670}.
+\bibitem{thimble} M. Han, Z. Huang, H. Liu, D. Qu and Y. Wan, Spinfoam on Lefschetz Thimble, \href{https://arxiv.org/abs/2012.11515}{arXiv:2012.11515}.
+\bibitem{eprl} J. Engle, E. Livine, R. Pereira and C. Rovelli, \emph{LQG vertex with finite Immirzi parameter}, \href{https://arxiv.org/abs/0711.0146}{arXiv:0711.0146}.
+\bibitem{qu} D. Qu, S. Tobin, H. Liu and M. Han, \emph{Numerical implementation and tests of the quadratic effective action for Lorentzian spinfoam amplitudes}, \href{https://arxiv.org/abs/2611.25031}{arXiv:2611.25031}.
+\bibitem{hl} M. Han and H. Liu, Analytic continuation of spinfoam models, \href{https://arxiv.org/abs/2104.06902}{arXiv:2104.06902}.
+\end{thebibliography}
+\end{document}
