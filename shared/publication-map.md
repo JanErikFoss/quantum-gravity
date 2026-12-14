@@ -23,13 +23,13 @@ Three independent notes remain available. [Parity](../studies/parity-correlation
 
 ## Research checkpoints
 
-The upstream scientific review was frozen at `7e83388` through R127. A follow-up at `a803768` adds R128–129 to the review queue only. No coefficient from that calculation enters the six manuscripts.
+The upstream scientific review was frozen at `7e83388` through R127. Follow-ups at `a803768` and `fdc47ee` add R128–130 to the review queue only. No coefficient from that calculation enters the six manuscripts.
 
 | Candidate | Relevant results | Decision before a separate manuscript |
 | --- | --- | --- |
 | P19, complementary fillings | R038–041, R048–052 | Check the original-cycle localization, seam phases and the two-probe lower bound independently. A directional stationary exponent cannot replace this argument. |
 | P21, spin-uniform bounds | R053–057, R063–065, R081–082 | Establish the full vertex normalization and common-bin estimates before extending fixed-patch convergence to chains. |
-| P22, persistent volume | R083–085, R118–129 | Keep the reflected measure fixed. Compare omitted-spin effects with a quantitative visibility bound before claiming stability under cutoff removal. |
+| P22, persistent volume | R083–085, R118–130 | Keep the reflected measure fixed. Under the R130 sampling assumptions, one omitted diagonal exceeds the R129 tolerance for the whole operator. Bound coupling between low and high spins separately before claiming stability under cutoff removal. |
 
 ## Revision policy
 
