@@ -1,58 +1,254 @@
 \documentclass[11pt]{article}
 \usepackage[letterpaper,margin=1.05in]{geometry}
-\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{amsmath,amssymb,booktabs}
 \usepackage[hyphens]{url}
 \usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Directional curvature response from independent internal areas},pdfauthor={Jan Erik Sola Foss}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\norm}[1]{\left\|#1\right\|_{\mathrm F}}
 \setlength{\emergencystretch}{1.5em}
 \raggedbottom
-\hypersetup{pdftitle={Directional curvature response from independent internal areas},pdfauthor={Jan Erik Sola Foss},pdfsubject={Working paper on Lorentzian spin foams}}
 \title{Directional curvature response\\from independent internal areas}
 \author{Jan Erik Sola Foss}
-\date{14 December 2026\\[3pt]\small\textit{Working paper}}
+\date{14 December 2026\\[2pt]\small Working paper}
 \begin{document}
 \maketitle
 \begin{abstract}
-On a finite refinement, the complex stationary response departs from every scalar multiple of the Regge Hessian difference. A homogeneous approximation trained on two displaced gradients improves on the fitted scalar in sixteen additional cases.
+We compare the boundary response of two Lorentzian triangulations on a selected EPRL stationary branch. Allowing the exterior normals to follow the lengths recovers the classical Hessian difference in a length-restricted control. With independent internal areas the difference depends on the full matrix of deficit slopes. On one fixed geometry two boundary directions reverse the relative damping of the two triangulations. We reconstruct both signs from displaced stationary actions. A decomposition into cell and interface solves recovers the dense quadratic kernel and separates three contributions to the cubic response. The local cubic term changes the predicted sign at one tuned cancellation. On growing regions it improves 34 of 35 resolved stationary corrections, with a counterexample explained by a fourth-order diagnostic. One additional target remains unresolved. On nine fillings of one fixed boundary, relaxation of unforced areas reduces but does not remove the variation across fillings. The comparisons concern stationary exponents before the sum over orientations and integration cycles.
 \end{abstract}
 
-\section{Setting}
-Higher curvature terms already occur in complex saddle analyses. The question here is how much matrix information survives when the ratio of stationary actions is known. A successful fit to a single action value need not predict a directional second derivative.
+\section{Question and relation to prior work}
+A local replacement of simplices can have a classical boundary response of rank one. Does the complex correction to that response merely multiply the same form? A positive answer would reduce the comparison of two fillings to one complex number. A negative answer raises a second question: can the information lost in the scalar reduction be computed from smaller blocks?
 
-\section{A matrix predictor}
-Let \(S\) and \(A\) be the signed Regge and complex stationary action differences in normalized squared lengths \(x\). Away from \(S=0\), put \(c=A/S\), \(p=\nabla S\), \(D=\nabla^2 S\) and \(L=(\nabla A-cp)/S\). Differentiating the product gives
-\begin{equation}
- Q=\nabla^2 A=cD+pL^{\mathsf T}+Lp^{\mathsf T}+S\nabla^2 c .
-\end{equation}
-Homogeneity gives \((\nabla^2 c)x=-L\), so simply dropping the last term violates the scale constraint. Project the mixed term on both sides perpendicular to \(x\). A second predictor avoids the local shifted saddle by differentiating \(S\widehat c\), where
-\begin{equation}
- \widehat c(x)=c_0+\frac{\ell^{\mathsf T}(x-\mathbf 1)}{n^{\mathsf T}x},
- \qquad n_i=\frac1{19}.
-\end{equation}
-Here \(\ell\) is the scale-projected average gradient from \(v=\pm0.5\).
+Complex critical points near curved Regge data are established in the Lorentzian model~\cite{han}. Han~\cite{pure} develops a pure integral representation for the curvature expansion. Qu et al.~\cite{qu} implement quadratic effective actions and test corrections in the bulk deficits on several complexes. Perini~\cite{perini} analyzes the gluing width and the joint constraint on curvature and twist. These works motivate retaining independent area directions. Our observable is the \emph{difference} of two pulled-back boundary Hessians and, at a quadratic cancellation, the first odd term of the relative damping. The comparison uses elements of the numerical implementation in Ref.~\cite{qu}. Agreement between two solves using those elements is a consistency test with shared inputs.
 
-\newpage
-\section{Results}
-At \(\gamma=0.3\) and \((0,-1)\) the best complex scalar leaves error 0.02698 in units of \(\|D\|\). The local projected model leaves 0.001581. Rebuilding lengths in the most sensitive imaginary-residual direction gives \(2.86525682+5.29176887i\) versus \(2.86525665+5.29176898i\) from the pullback. The scalar misses 6.75\% in this deliberately selected direction.
+\section{Local observable and classical control}
+Take signature \((-+++)\), squared intervals \(q_e\), and coordinates \(x_e=q_e/q_e^0\) referenced to non-null flat intervals. Adopt \(k=\gamma/2\) for doubled spins. The sign convention for the local exponent is \(ik\mathcal A\), with positive \(k\). A positive imaginary action contributes damping. For a pair of fillings write \(\Delta\) for after minus before. Let \(S\) be their signed stationary Regge action difference, \(A=\Delta\mathcal A\), and
+\[
+ D=\nabla_x^2 S,\qquad Q=\nabla_x^2 A.
+\]
+At each center we subtract a common exterior phase using the coarse exterior angles held fixed during differentiation. We compare matched spinor frames, orientations and logarithm branches. A change of frame on just one boundary changes the observable.
+
+\subsection{Geometry and the length restriction}
+The initial four 4-simplices adjoin vertices 9 and 10 separately to each of \(A_0=(1,5,6,8)\) and \(B_0=(1,2,6,8)\). A \(2\)-to-\(4\) move inserts the edge \((9,10)\) across \(A_0\). The subsequent \(3\)-to-\(3\) move replaces triangle \((1,6,8)\) by \((2,9,10)\). The rational reference coordinates used for the packet geometry are given below, multiplied by \(10^6\).
+\begin{center}\small
+\begin{tabular}{rrrrr}\toprule
+Vertex & Time & First spatial & Second spatial & Third spatial\\\midrule
+1&0&0&0&0\\
+2&0&530000&300000&$-830000$\\
+5&0&450000&290000&800000\\
+6&0&1000000&0&0\\
+8&0&480000&860000&0\\
+9&99038&246000&$-340000$&304000\\
+10&$-116262$&1115000&584000&$-253000$\\\bottomrule
+\end{tabular}
+\end{center}
+
+The boundary has nineteen length coordinates. Let \(u\) be their variation and \(s\) the variation of the internal squared interval, in mutually consistent units. The two central tetrahedra determine flat completion tangents \(a,b\). For a sum of local penalties \(\lambda_A(s-a\T u)^2/2+\lambda_B(s-b\T u)^2/2\), eliminating \(s\) gives
+\begin{equation}\label{rank}
+ D=\frac{\lambda_A\lambda_B}{\lambda_A+\lambda_B}(a-b)(a-b)\T ,
+ \qquad \lambda_A+\lambda_B\ne0 .
+\end{equation}
+This formula uses the two local rank-one changes at the flat center. It predicts no correction from the first penalty alone and a correction along the mismatch after overlap. Singular internal blocks require a separate treatment.
+
+A metric variation also changes the four unit normals of each boundary tetrahedron. Write \(N\) for the matrix of normals, \(G=N\T N\), and \(L=(N\T)^+\). For a tangent to a rank-three Gram matrix,
+\begin{equation}
+ \delta N=L\,\delta G(I-N\T L/2),\qquad
+ N\T\delta N+\delta N\T N=\delta G .
+\end{equation}
+Indeed \(P=N\T L\) is the range projector and \((I-P)\delta G(I-P)=0\). Differentiate the tetrahedral length Gram matrix to obtain \(\delta G\), then lift to a horizontal spinor chart. A common frame rotation is permitted. For exterior coordinates \(y(x)\) with Jacobian \(Y\), a stationary microscopic elimination leaves exterior gradient \(g\) and Hessian \(M\). Its metric pullback is
+\begin{equation}\label{pull}
+ Y\T M Y+\sum_j g_j\,\nabla_x^2 y_j .
+\end{equation}
+The last term matters at a displaced stationary point, where the external data are prescribed.
+
+Over eight boundary centers the length-restricted Hessian \emph{difference} with moving rays has relative Frobenius error below \(1.3\times10^{-9}\) against \(D\). At the reference curved probe the fixed-ray error is \(670.172\), falling to \(2.67\times10^{-10}\) for compatible rays. This large change does not mean either individual Hessian agrees with the individual Regge form. They share a large exterior offset. In the enlarged test the measured difference on length and ray tangents \((u,y)\) has the form
+\[
+ u\T D u+(y-Ru)\T Q_y(y-Ru)
+\]
+within \(2\times10^{-9}\norm D\) in matrix norm. Here \(R\) maps lengths to compatible ray tangents. Scaling the ray tangent by \(0.99\) therefore predicts \(670.172(0.01)^2=0.0670172\), compared with \(0.0670\) measured. This is a numerical control on this family.
+
+\section{Independent internal areas}
+At a flat geometric center let \(K\) be the remaining bulk area block of the negative microscopic Hessian at fixed boundary after gauge reduction and microscopic elimination. Let \(T\) differentiate the bulk signed deficits along the classical solution. For an internal length \(s\) with invertible block \(H_{ss}\), the constrained derivative is \(T_{\rm ext}-T_s H_{ss}^{-1}H_{s,{\rm ext}}\). Centered length differences at step \(10^{-25}\) use 320-bit arithmetic before conversion to the working linear algebra precision.
+
+In Regge units the area block is \(iK/k\). Completing the square with mixed block \(T\) gives the stationary correction
+\begin{equation}\label{predict}
+ R_{\rm area}=ik\,T\T K^{-1}T,\qquad
+ Q_{\rm pred}=D+\Delta R_{\rm area}.
+\end{equation}
+These are analytic derivatives with ordinary transpose. Hermitian products are reserved for norms, fits and numerical factorizations. If both slope matrices have row space contained in the line spanned by \(a-b\), the correction is proportional to Eq.~\eqref{rank}. That special alignment occurs at the full reference flat geometry. The independent reconstruction agrees within \(1.5\times10^{-9}\norm D\) at nine values of \(\gamma\). It need not survive a change of neighborhood.
+
+\subsection{A fixed-geometry reversal}
+Isolate the three simplices on each side of the \(3\)-to-\(3\) move. This six-vertex core has fifteen exterior edges and one bulk triangle on each side. Restore any subset of the following identical neighboring cells on both sides,
+\[
+ (1,5,6,9,10),\qquad(1,5,8,9,10),\qquad(5,6,8,9,10).
+\]
+The respective bit weights are \(1,2,4\). Thus mask 3 includes the first two neighbors. Only mask 7 requires eliminating edge \((9,10)\). The two endpoints are the original flat shape and a second flat projection described below. Vertex 5 is transported by its reference affine coordinates in simplex \((1,6,8,9,10)\). Changing the mask changes the exterior problem.
+
+For the eight masks, two endpoints and \(\gamma\in\{0.0003125,0.1,0.3,1\}\), Eq.~\eqref{predict} agrees with direct moving-ray elimination to within \(3\times10^{-9}\norm D\) in all 64 cases. The best complex scalar is
+\[
+ \alpha_*=\frac{\operatorname{tr}(D^\dagger Q)}{\norm D^2}.
+\]
+For the six two-neighbor comparisons at \(\gamma=0.3\), its residual \(\norm{Q-\alpha_*D}/\norm D\) ranges from \(0.06026\) to \(0.09884\). Both computations use the same geometric and microscopic inputs.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{rll}\toprule
+Mask & Original flat geometry & Second flat geometry\\\midrule
+0 & \(+0.107932\)&\(-0.058580\)\\
+1 & \(+0.114595\)&\(-0.048635\)\\
+2 & \(+0.068401\)&\(-0.099500\)\\
+4 & \(+0.098830\)&\(-0.074661\)\\
+3 & \(-0.049737,\ +0.016754\)&\(-0.066314,\ +0.008388\)\\
+5 & \(-0.000216,\ +0.036170\)&\(-0.000256,\ +0.020297\)\\
+6 & \(-0.234306,\ +0.016783\)&\(-0.350086,\ +0.011718\)\\
+7 & \(+0.373523\)&\(+0.367265\)\\\bottomrule
+\end{tabular}
+\caption{Resolved eigenvalues of \(\im Q/\tr D\) at \(\gamma=0.3\), with \(\tr D>0\) on these comparisons. Positive means greater local damping after the move.}
+\label{signs}
+\end{table}
+
+Opposite signs occur in 21 of 24 two-neighbor comparisons. The exceptions are at \(\gamma=1\) for mask 3 at the original endpoint and mask 5 at both endpoints. To test Table~\ref{signs} without differentiating the assembled Hessian, rebuild the two nonlinear stationary actions along each predicted eigenvector for mask 3 at the original endpoint and \(\gamma=0.3\). Extrapolating centered second differences at steps \(10^{-6}\) and \(2\times10^{-6}\) gives imaginary parts \(-0.04973656447\) and \(+0.01675355577\), with complex errors below \(7\times10^{-11}\). Thus the direction alone changes the ordering. A negative difference between damping rates does not imply growth of an individual contribution.
+
+\section{Curved data and transfer of a fitted model}
+At a curved geometric center, turn on the signed deficit source continuously from zero to \(ik\theta\) in the bulk area slots. Use tangent prediction and Newton correction on one gauge-fixed branch. With \(F_\pm\) the exponent increments on the two sides, \(A=S+(F_+-F_-)/(ik)\). The increment includes the wedge logarithm ratios and the source paired with the area displacements. The comparison keeps fixed exterior data during each solve and varies them consistently for Eq.~\eqref{pull}.
+
+Where \(S\ne0\), let \(c=A/S,\ p=\nabla S,\ L=(\nabla A-cp)/S\). Then
+\begin{equation}\label{product}
+ Q=cD+pL\T+Lp\T+S\nabla^2 c .
+\end{equation}
+Scale homogeneity implies \((\nabla^2 c)x=-L\). Dropping the last term violates this identity. Projecting the mixed term perpendicular to \(x\) on both sides yields a local approximation that still uses the target gradient. Across 28 cases it beats the scalar by factors of 13.47 to 121.09, with worst normalized error \(0.001722\). For the original curved probe at \(\gamma=0.3\) the scalar error is \(0.02698\). Along the deliberately selected largest imaginary residual direction, rebuilt action differences give \(2.86525682+5.29176887i\) against \(2.86525665+5.29176898i\) by pullback. The scalar misses \(6.75\%\) of the observed magnitude in that direction.
+
+\subsection{Calibration and a failed prediction}
+For a prediction before the target solve, write \(n_i=1/\dim x\), \(\xi=x/(n\T x)-\mathbf 1\). Differentiate \(S\widehat c\) twice with
+\[
+ \widehat c=c_0+\ell\T\xi+\tfrac12\xi\T B\xi .
+\]
+Here \(c_0\) is the flat Hessian ratio. The projected mean of the two half-step gradients gives \(\ell\). The gradient model uses \(B=0\). The quadratic variant averages the restricted ratio Hessians recovered from Eq.~\eqref{product}, enforcing the radial null condition before division by \(S\). The gradient model beat a target-fitted scalar in all sixteen comparisons on four additional shapes of the original complex. The quadratic variant was developed after these data were inspected.
+
+We then recalibrated both models on the isolated core. With \(w\) the unit reference rank-one direction, largest component positive, take displacements \(0.0003vw+\delta_\perp\) with \(\|\delta_\perp\|=h\) and seed 6915. The training points are \((v,h)=(0,0),(\pm0.5,0)\). The six test points are \((\pm1,0),(-0.75,0.0005),(0.75,0.002),(-1.25,0.005),(0.25,0.005)\). The gradient and quadratic models beat the fitted scalar in 18 and 20 of 24 comparisons respectively. The quadratic model improved on the gradient model in all 24, with maximum error \(0.0199801\) in units of \(\norm D\).
+
+All four quadratic losses occur at the last shape. Its classical action difference was \(1.25\times10^{-10}\), versus \(5.32\times10^{-6}\) to \(1.71\times10^{-5}\) elsewhere. Solving for zero determinant of the five-vector Gram matrix along \(w\) placed a flat embedding only \(8.75\times10^{-7}\) away. This is the second endpoint of Table~\ref{signs}. Recomputing the coefficient there lowered the \(\gamma=0.3\) error from \(0.01998\) to \(0.000824\). That diagnostic used a fresh microscopic calculation after seeing the failure. It does not validate a rule for choosing a new expansion center.
+
+\section{Composing the microscopic response}
+The direct microscopic Hessian before elimination has a useful low-rank structure. In a chart respecting the cell split, write \(a(x),b(y)\) for left and right two-component wedge spinors on the analytic continuation. Normalization logarithms depending on just one cell have zero mixed derivative. For \(a\T b\ne0\), expanding the two determinants gives
+\[
+ \partial_x\partial_y\log(a\T b)=
+ \frac{\det[a,\partial_xa]\det[b,\partial_y b]}{(a\T b)^2}.
+\]
+Each triangle contributes at most one outer product. Thus one shared tetrahedron couples the cells by a block of complex rank at most four. This bound refers to one direct block before elimination. It does not count physical polarizations or bound the rank of a coarse-grained interaction.
+
+Pin a set of independent gauge coordinates chosen by pivoted QR of the transposed generators. With \(A_{\rm cell}\) the block-diagonal local matrix, write the microscopic Hessian as \(H=A_{\rm cell}+U S_{\rm ex} U\T\), where \(S_{\rm ex}\) exchanges the ends of every link. In a complex singular-value factorization conjugate the right vectors so that the product uses ordinary transpose. For area sources \(J\) and invertible local and interface systems the Woodbury identity gives
+\begin{align}
+ P&=U\T A_{\rm cell}^{-1}U,\qquad C=U\T A_{\rm cell}^{-1}J,\\
+ K&=J\T H^{-1}J=J\T A_{\rm cell}^{-1}J
+       -C\T(S_{\rm ex}+P)^{-1}C .
+\end{align}
+In the six-cell case there are nine tetrahedral links, hence 72 interface coordinates versus 237 joint variables. The local systems have at most 44 rows. This count omits global geometry and gauge work. No timing advantage is inferred.
+
+At a relative singular-value threshold of \(10^{-12}\), every link had rank four in 128 side comparisons. The maximum relative kernel discrepancy against the dense orthogonal gauge was \(3.66\times10^{-12}\). Capping each link at three singular directions gave errors up to \(3.56\) in the area correction divided by \(\tr D\). This is a test of a particular truncation in these coordinates.
+
+For a curved check take masks \(0,3,5,6\) at the original endpoint. Displace along both signs of the leading classical direction by \(3\times10^{-5}\). A trial at ten times that step violated a Lorentzian signature test, so both signs were reduced for every case. Recompute the local blocks through Newton iteration. The interface and dense solves use different gauge slices and respectively two and three continuation steps. Across 64 side comparisons the kernel error is below \(6.27\times10^{-10}\) and the relative exponent increment error below \(1.28\times10^{-8}\). Eight raw area comparisons exceeded \(10^{-7}\), with maximum \(3.24\times10^{-7}\). One correction using an extended-precision residual reduced the maximum to \(8.65\times10^{-9}\). The kernel and exponent comparisons use the uncorrected roots.
+
+\section{Cubic damping at a quadratic cancellation}
+For a boundary path \(hv\), let \(F(h)=ik\theta(h)/h\) be the scaled source with its limiting value at zero. Write \(K(h)\) for the area kernel on the corresponding geometric branch. Put \(a=K(0)^{-1}F(0)\) and \(x=-H^{-1}Ja\), so the first stationary shift is \(h(x,a)\). Under smoothness and invertibility the true shift differs by \(O(h^2)\). Stationarity makes the effect of this difference on the value \(O(h^4)\). Differentiating the quadratic stationary correction and retaining the local third-order coefficient gives
+\begin{equation}\label{third}
+ a\T F'(0)-\tfrac12 a\T K'(0)a+C_{\rm loc}(x,a).
+\end{equation}
+Here \(C_{\rm loc}\) is the coefficient of the third power, including its factorial. For a spinor leg \(\exp(tM)(u+tp)\) with \(M^2=zI\), the coefficients through degree three are \(u,p+Mu,Mp+zu/2,z(p/2+Mu/6)\). Convolve the two legs, divide by the constant pairing, and use the log coefficient \(d-bc+b^3/3\) for \(1+bt+ct^2+dt^3\). The geometric derivatives still use Richardson extrapolation at steps \(2\times10^{-6}\) and \(10^{-6}\).
+
+Let \(\Delta F_*(h)\) denote the after-minus-before difference of stationary exponent increments. Define
+\[
+ d(h)=\frac{-4\re\Delta F_*(h)}{\gamma\tr(D) h^2},
+ \qquad c_3(h)=\frac{d(h)-d(-h)}{2h}.
+\]
+For masks 3 and 5 bisect in \(\gamma\in[0.3,1]\) on the smaller eigenvalue of the normalized imaginary correction restricted to the joint two-dimensional deficit-slope span. Take the null direction at the selected crossing, largest component positive. The choices \(0.7400085972\) and \(0.3242679136\) respectively are tuned parameters. No preferred physical value is implied. For mask 7 use \(\gamma=0.3\) and the leading classical direction. Solve for the internal Regge edge separately on each side at every displacement.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{rrrrrr}\toprule
+Mask & Source & Kernel & Local cubic & Sum & Dense reference\\\midrule
+3 & 3.943636 & $-7.965226$ & 4.241711 & 0.220121 & 0.220121\\
+5 & 10.813564 & $-26.350449$ & 15.297176 & $-0.239709$ & $-0.239710$\\
+7 & 9.258007 & $-47.337762$ & $-1.755336$ & $-39.835091$ & $-39.835053$\\\bottomrule
+\end{tabular}
+\caption{Real after-minus-before contributions of Eq.~\eqref{third} scaled by \(-4/(\gamma\tr D)\). Sums use unrounded values. The dense reference extrapolates \(c_3(h)\) from \(10^{-5}\) and \(5\times10^{-6}\).}
+\end{table}
+
+For mask 3 the local cubic reverses the sign of the first two terms combined. For mask 5 it nearly cancels them. Both sides individually damp. Reversing the gauge pivot order changes the reported local terms by less than \(5\times10^{-11}\). The absolute discrepancies in the three totals are \(7.25\times10^{-7},6.23\times10^{-7},3.86\times10^{-5}\), respectively. The dense and interface gauges share the wedge implementation.
+
+On the separate finite-displacement sample of the preceding section, use the unscaled actual source and evaluate the cubic on the first linear step at the displaced geometry. Adding the cubic reduces all 64 single-side errors and all 32 relative damping-difference errors. Median errors in the damping difference fall from \(0.01713\) to \(0.0003263\), maxima from \(0.2982\) to \(0.009448\). Both approximations get all 32 signs correct. This sample does not test the sign at a tuned cancellation.
+
+\section{Changing the region: a failure and a missing target}
+To test transfer across different incidence patterns, join a disk of \(n\) triangles to a three-edge circle. Use consecutive triples of the \(n+2\) vertices \((0,i-4,(-1)^i,0)\), starting at \(i=1\). The three circle vertices are
+\[
+ \pm(0.05,0.4,0.37,0)+(0,0,0,1),\quad (0,0,0,-1).
+\]
+Each disk triangle joined to each circle edge gives a 4-simplex. There are \(3n\) simplices, \(n-1\) internal edges and \(4n-3\) internal triangles. Perturb each exterior squared interval by a factor \(1+h\sin(17i+11j)\) for ordered endpoints \(i<j\), assigning the circle labels 11 through 13. Solve the internal Regge equations at 320-bit precision with gradient norm below \(10^{-35}\), checking Lorentzian signatures and spacelike tetrahedra. Tune \(h\) until the peak absolute deficit has relative error below \(10^{-6}\). A negative target denotes negative \(h\).
+
+At \(\gamma=0.3\), use the six targets \(0.0005,0.001,0.002,0.006,0.012,-0.006\) for \(n=1,\ldots,6\). We report all resolved comparisons against the nonlinear dense stationary increment. For \(n=3\) at \(+0.012\) the continuation stopped at peak \(0.01149780159\). The smallest volume factor \(\sqrt{-\det G}\) fell from \(0.192\) near peak \(0.0002\) to \(4.88\times10^{-8}\). The remaining trials violated the Lorentzian condition. The calculation leaves other branches open.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{rrrrr}\toprule
+Simplices & Bulk triangles & Cubic at .002 & Quadratic at .006 & Cubic at .006\\\midrule
+3&1&0.00000352&0.02166&0.0000361\\
+6&5&0.0000125&0.01468&0.0001097\\
+9&9&0.000115&0.000329&0.000500\\
+12&13&0.000259&0.01219&0.001692\\
+15&17&0.000269&0.01349&0.001844\\
+18&21&0.000262&0.01326&0.001967\\\bottomrule
+\end{tabular}
+\caption{Relative errors in the complex stationary increment at positive displacement. The nine-simplex row at .006 is the exception to cubic improvement.}
+\end{table}
+
+The cubic approximation improves 34 of the 35 resolved cases. For the exception, let \(M\) be the full joint Hessian, \(z\) the first-order shift and \(b_2\) the coefficient of \(t^2\) in the gradient along \(tz\). The order-two displacement \(w\) satisfies \(Mw=-b_2\). The fourth-order contribution from relaxation is \(b_2\T w+w\T Mw/2\), hence the full coefficient is
+\[
+ F_4(z)-\tfrac12 b_2\T M^{-1}b_2 .
+\]
+At peak \(0.006\) the quadratic error of \(3.29\times10^{-4}\) rises to \(5.00\times10^{-4}\) through cubic order. The direct quartic alone reduces the error to \(1.38\times10^{-4}\), and including relaxation gives \(3.95\times10^{-5}\). The full fourth-order estimate also improves on the direct fourth term at \(0.0005,0.001,0.002\). This diagnostic uses the dense system on a selected region.
+
+\section{Fixed boundary and the response of a shared triangle}
+The growing-disk experiment changes the boundary. We therefore perform a separate comparison with identical exterior data. Use the five-triangle disk and replace the circle offsets \((0.4,0.37)\) by \((0.6,0.4)\) to keep the additional tetrahedra spacelike. For an interval \([l,r]\) containing the third disk triangle, join the boundary edges of the subdisk to the filled circle triangle. Outside this interval keep the joins of disk triangles to circle edges. There are nine choices, \(l=1,2,3\) and \(r=3,4,5\). The unmodified disk gives a tenth comparison. All boundaries have 31 edges and 42 triangles. The boundary spinors were matched to ray mismatch below \(10^{-25}\), with a check on the projected parity class.
+
+Use the same sine displacement at \(h=-10^{-6},10^{-6},5\times10^{-6}\) with \(\gamma=0.1,0.3,1\). Among the nine interval triangulations, only the common circle triangle carries a resolved classical deficit. The other deficits and the variation of that common deficit across the triangulations stay below \(10^{-32}\). The tenth configuration changes the source of curvature and is excluded from this one-source comparison. Across all 90 finite-displacement solves, the largest relative error of the cubic approximation to the exponent correction was below \(2.18\times10^{-6}\).
+
+Denote the common triangle by \(r_0\) and the other area indices by \(u\). With only that deficit active, the quadratic exponent increment is
+\begin{equation}
+ F_2=-\frac{\gamma^2\theta_{r_0}^2}{8}\chi,\qquad
+ \chi=(K^{-1})_{r_0r_0}
+ =\left(K_{r_0r_0}-K_{r_0u}K_{uu}^{-1}K_{ur_0}\right)^{-1}.
+\end{equation}
+Holding all the other area shifts at zero instead replaces \(\chi\) by \(1/K_{r_0r_0}\). Even unforced area directions can therefore change the coefficient. For deficit slope \(s\), compare the action coefficient \(i\gamma s^2\chi/4\). Its largest absolute difference from \([1,5]\) is smaller by factors of \(8.04,10.42,26.68\), respectively, when the additional areas can relax. The residual dependence on triangulation remains measurable.
+
+For a different boundary path \(h\cos(13i-7j)\), average \(-8F_*/(\gamma\theta_{r_0})^2\) from the two nonlinear solves at \(h=\pm10^{-6}\). Compare each change from \([1,5]\) to the prediction from the full flat inverse, and to two independent-update approximations. Write \(a=\chi_{l5}, b=\chi_{1r}, c=\chi_{15}\). The latter two predict \(\chi_{lr}\) by \(a+b-c\) or \((a^{-1}+b^{-1}-c^{-1})^{-1}\). The first uses addition of responses, the second addition of inverse responses.
 
 \begin{center}\small
-\begin{tabular}{@{}lrrr@{}}\toprule
-\(v\) & Displacement norm & Error in units of \(\|D\|\) & Ratio to scalar error\\\midrule
-\(-0.75\)&0.0005&0.002441&0.144\\
-\(0.75\)&0.0020&0.010229&0.530\\
-\(-1.25\)&0.0050&0.008151&0.292\\
-\(0.25\)&0.0050&0.001322&0.632\\
-\bottomrule\end{tabular}\par\smallskip\emph{Worst errors over four Immirzi parameters per additional shape.}\end{center}
+\begin{tabular}{rrrrrr}\toprule
+\(\gamma\)& Free spread & Fixed spread & Full kernel & Additive & Inverse additive\\\midrule
+0.1&0.008071&0.064888&\(6.54\times10^{-7}\)&8.15\%&4.29\%\\
+0.3&0.018254&0.190282&\(7.78\times10^{-7}\)&7.23\%&3.66\%\\
+1&0.021539&0.574754&\(3.46\times10^{-6}\)&7.84\%&6.38\%\\\bottomrule
+\end{tabular}
+\end{center}
+The first two columns after \(\gamma\) give absolute spreads for the sine perturbation. The last three give the maximum relative errors of changes under the cosine perturbation over the four combined refinements. The inverse update was closer than the direct sum in all twelve tests. Both leave a mixed response. The full prediction uses the kernel of the combined triangulation. Its success does not establish that the combined kernel can be inferred from the two separate scalar responses.
 
-\section{Scope and interpretation}
-The two-gradient model beats the fitted scalar at four additional shapes for four \(\gamma\) values each. Its worst normalized error is 0.010229. Separately, expanding the stationary action through order six reduces the maximum observed coefficient error over 28 cases from 0.01507 at order two to \(9.19\times10^{-7}\). This scalar series does not supply a Hessian error bound. Near zeros of S the ratio requires a separate regularity analysis.
+This example separates a shift of the local stationary exponent from the one-loop measure question studied in Refs.~\cite{dittrich,borissova}. An important remaining comparison is to retain the interface variables through the two updates and predict the mixed difference without rebuilding the joint kernel.
 
-\paragraph{Research record.} The \href{https://github.com/JanErikFoss/quantum-gravity/tree/main/papers/directional-curvature/supplement}{companion materials} include source excerpts and selected Julia calculations. The numerical results are drawn from the archived studies.
 
-\paragraph{Research and authorship.} Jan Erik Sola Foss initiated the project. GPT-6.2 was used through OpenAI Codex for research and code development. This manuscript was drafted with AI assistance from the project records. Independent specialist review is pending.
+\section{Scope and reproduction}
+The comparisons establish a directional response on finite complexes for the chosen branch. The kernel condition number reaches order \(10^7\) in the size sweep. Boundary geometry and the distribution of deficits vary with \(n\), so the sweep is not a continuum extrapolation. None of the tests supplies a physical cycle coefficient, a determinant correction, a sum over orientations or a bound on the discrete spin sum. The fixed-boundary comparison tests a finite family. It does not give a convergent sequence of physical amplitudes.
 
-\renewcommand{\refname}{Related literature}
+The \href{https://github.com/JanErikFoss/quantum-gravity/tree/main/papers/directional-curvature/supplement}{supplement} contains the archived numeric rows and a standard-library Julia replay of the comparisons. It checks counts, signs, errors, extrapolations and the coverage of the size sweep. It does not regenerate the microscopic saddles. The reference implementation and the historical geometric and solver inputs are described separately in the supplement.
+
+\paragraph{Research and authorship.}
+Jan Erik Sola Foss initiated the project. GPT-6.2 was used through OpenAI Codex for the research and code development. The analysis, replay and manuscript were prepared with AI assistance. Independent specialist review is pending.
 \begin{thebibliography}{9}
-\bibitem{ref1} M. Han, Z. Huang, H. Liu and D. Qu, \emph{Complex critical points and curved geometries in four-dimensional Lorentzian spinfoam quantum gravity}, \href{https://arxiv.org/abs/2110.10670}{arXiv:2110.10670}.
-\bibitem{ref2} B. Dittrich and A. Kogios, \emph{From spin foams to area metric dynamics to gravitons}, \href{https://arxiv.org/abs/2203.02409}{arXiv:2203.02409}.
+\bibitem{han} M. Han, Z. Huang, H. Liu and D. Qu, \emph{Complex critical points and curved geometries in four-dimensional Lorentzian spinfoam quantum gravity}, \href{https://arxiv.org/abs/2110.10670}{arXiv:2110.10670}.
+\bibitem{qu} D. Qu, S. Tobin, H. Liu and M. Han, \emph{Numerical implementation and tests of the quadratic effective action for Lorentzian spinfoam amplitudes}, \href{https://arxiv.org/abs/2611.25031}{arXiv:2611.25031}.
+\bibitem{perini} C. Perini, \emph{What the flatness constraint of EPRL really constrains}, \href{https://arxiv.org/abs/2611.36633}{arXiv:2611.36633}.
+\bibitem{pure} M. Han, \emph{Pure integral formula of spinfoam amplitude and curvature corrections in effective theory}, \href{https://arxiv.org/abs/2611.25033}{arXiv:2611.25033}.
+\bibitem{dittrich} B. Dittrich, W. Kamiński and S. Steinhaus, \emph{Discretization independence implies non-locality in 4D discrete quantum gravity}, \href{https://arxiv.org/abs/1404.5288}{arXiv:1404.5288}.
+\bibitem{borissova} J. N. Borissova and B. Dittrich, \emph{Lorentzian quantum gravity via Pachner moves: one-loop evaluation}, \href{https://arxiv.org/abs/2303.07367}{arXiv:2303.07367}.
 \end{thebibliography}
 \end{document}

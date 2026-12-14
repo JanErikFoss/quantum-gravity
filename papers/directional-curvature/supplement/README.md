@@ -1,24 +1,38 @@
-# Directional curvature · Supporting calculations
+# Directional curvature · Evidence and replay
 
-[Read the paper](../README.md) · [Original research excerpts](evidence.md)
+[Paper](../README.md) · [Research excerpts](evidence.md) · [Output rows](data/) · [Julia source](julia/)
 
-## Numerical checks
+## Check the reported comparisons
 
-| Calculation | Result |
+From this supplement directory use Julia 1.12.3 with the standard library.
+
+~~~sh
+julia --startup-file=no julia/verify_comparisons.jl
+~~~
+
+The [verifier](julia/verify_comparisons.jl) reads numeric fields from plain text without executing log contents. It passed 63 checks. It recomputes counts, maxima, signs, the cubic sums and the fixed-boundary predictions from individual complex entries. It cannot establish the correctness of the underlying microscopic solver.
+
+## How to read the files
+
+Each text file contains selected result lines from the corresponding SPINFOAM log, with its prefix removed and encoding converted to UTF-8. The original line numbers and research commands are recorded in the evidence file.
+
+| Records | Comparison |
 | --- | --- |
-| Divide the predicted error by the fitted scalar error for each unique shape and γ | All 16 ratios below one. Maximum 0.631011. Largest error in units of the Regge norm 0.0102284 |
-| Divide the off-axis residual magnitude by the independently rebuilt magnitude | 0.0675252 in the selected direction |
+| MOVING_NORMALS | Error of the matched boundary Hessian difference |
+| EXTERNAL_SHAPES, CURVED_OFFAXIS | Independent boundary perturbations on the first complex |
+| ISOLATED_PREDICTIONS, ISOLATED_SCORES | Results after recalibration on a second complex |
+| ATTACHMENT_MATRIX, ATTACHMENT_ACTIONS | Full matrix versus scalar and direct nonlinear directional check |
+| CELL_INTERFACES_ANALYTIC, CURVED_REFINED | Dense versus interface systems in two gauges |
+| DAMPING_CROSSINGS, CUBIC_RESPONSE, CUBIC_SCORE | Tuned cancellations, derivative decomposition and finite displacements |
+| DISK_SWEEP, DISK_QUARTIC, DISK_ADAPTIVE | Changing region size, the exception and the stopped continuation |
+| FIXED_DISK, RING_KERNEL, RING_TRANSFER | Common exterior, relaxing other areas and changing perturbation |
 
-Four shapes crossed with four Immirzi parameters yield sixteen correlated comparisons on one triangulation. A subsequent quadratic predictor used the same shapes after inspection and additional training Hessians. Its worst reported error of 0.003110 is exploratory.
+## Selection and failures
 
-[Additional shapes](data/EXTERNAL_SHAPES.txt) · [Off-axis reconstruction](data/CURVED_OFFAXIS.txt)
+The first gradient fit used two local calibration gradients. The second-order variant was developed after examining the four additional shapes. For the isolated move both were recalibrated before scoring. A new flat expansion center was tried after observing poor transfer. Its improved error does not count as an independent prediction.
 
-## Julia sources for curved geometries
+The early growing-disk development runs stopped with errors. The scored sweep uses the later 35-row bank, and preserves the failed positive 0.012 target for the nine-simplex region as missing. The adaptive log ends with STOP. No comparison at that target has been imputed.
 
-- [test_external_shapes.jl](julia/test_external_shapes.jl)
-- [test_curved_offaxis.jl](julia/test_curved_offaxis.jl)
-- [test_action_transport.jl](julia/test_action_transport.jl)
+## Original computations
 
-[Supporting Julia files](support.zip) · [Shared dependencies and environment](../../../shared/README.md)
-
-These files document selected calculations. The research excerpts retain the original commands and filenames where available. Some runs require external packages, saved states or additional inputs.
+The [shared project notes](../../../shared/README.md) describe the modified solver environment. The source archive contains selected research drivers and their explicit include dependencies. Some computations also require binary inputs that are absent here. Use the text replay for an independent check of the reported comparisons.

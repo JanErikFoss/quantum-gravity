@@ -2,33 +2,32 @@
 
 [Research collection](../../README.md) · Jan Erik Sola Foss · Working paper · 14 December 2026 · **[Download PDF](directional-curvature-response-from-independent-internal-areas.pdf)**
 
-*Can a single complex multiplier predict how a curved geometry responds in every direction?*
+*Can a single complex multiplier predict the change in curvature response under a local replacement of simplices?*
 
-On a finite refinement, the complex stationary response departs from every scalar multiple of the Regge Hessian difference. A homogeneous approximation trained on two displaced gradients improves on the fitted scalar in sixteen additional cases.
+At one fixed geometry and Immirzi parameter 0.3, two matched boundary directions give normalized imaginary responses of −0.04973656 and +0.01675356. The direction switches which filling damps more strongly. Rebuilding the nonlinear stationary actions reproduces the complex directional predictions to within 7 × 10⁻¹¹.
 
-## Motivation
+## What the comparison tests
 
-Higher curvature terms already occur in complex saddle analyses. The question here is how much matrix information survives when the ratio of stationary actions is known. A successful fit to a single action value need not predict a directional second derivative.
+Moving the exterior normals with the metric recovers the classical Hessian difference in the length-restricted control. When internal areas vary independently, the relevant correction involves the full matrix of deficit slopes. Projecting onto the leading classical direction discards part of this response.
 
-## Construction
+| Experiment | Finding | Limitation |
+| --- | --- | --- |
+| Additional shapes on the original complex | Gradient model beats the best fitted scalar in 16 of 16 comparisons | Four shapes crossed with four parameter values |
+| Isolated three-to-three move | Gradient model wins 18 of 24, quadratic model 20 of 24 | All four quadratic losses lie near another flat embedding |
+| Common neighboring simplices | Full matrix prediction agrees in 64 comparisons | The two calculations share microscopic inputs |
+| Curved interfaces | Cubic correction improves all 32 tested damping differences | The two tuned sign crossings are separate tests |
+| Three to eighteen simplices | Cubic prediction improves 34 of 35 resolved cases | One counterexample, one unresolved target, changing exterior |
+| Nine fillings of one boundary | Relaxing unforced areas reduces the variation by factors of about 8, 10 and 27 | Residual mixed dependence survives |
 
-In normalized squared lengths x let S and A be the signed Regge and complex stationary action differences. Away from S=0 set c=A/S, p=∇S and L=(∇A−cp)/S. Then Q=∇²A=cD+pLᵀ+Lpᵀ+S∇²c with D=∇²S. Homogeneity implies (∇²c)x=−L. Simply dropping the last term violates the scale constraint. Project the mixed term on both sides perpendicular to x, or predict c by c₀+ℓᵀ(x−1)/(nᵀx) with nᵢ=1/19 and ℓ the scale-projected average gradient from v=±0.5.
+The calculation concerns a selected stationary branch. Physical cycle weights, determinant corrections, discrete sums and a continuum limit remain open. The [numerical replay](supplement/julia/verify_comparisons.jl) checks the accompanying output rows independently of the original project environment.
 
-## Results
+## Context
 
-At γ=0.3 and (0,−1) the best complex scalar leaves error 0.02698 in units of ‖D‖. The local projected model leaves 0.001581. Rebuilding lengths in the most sensitive imaginary-residual direction gives 2.86525682+5.29176887i versus 2.86525665+5.29176898i from the pullback. The scalar misses 6.75% in this deliberately selected direction.
-
-## Interpretation and limits
-
-The two-gradient model beats the fitted scalar at four additional shapes for four γ values each. Its worst normalized error is 0.010229. Separately, expanding the stationary action through order six reduces the maximum observed coefficient error over 28 cases from 0.01507 at order two to 9.19 × 10⁻⁷. This scalar series does not supply a Hessian error bound. Near zeros of S the ratio requires a separate regularity analysis.
-
-## Related literature
-
-[Complex critical points and curved geometries in four-dimensional Lorentzian spinfoam quantum gravity](https://arxiv.org/abs/2110.10670) · [From spin foams to area metric dynamics to gravitons](https://arxiv.org/abs/2203.02409)
+The paper builds on [Han’s effective-action derivation](https://arxiv.org/abs/2611.25033) and [the numerical tests of Qu and collaborators](https://arxiv.org/abs/2611.25031). [Perini’s analysis](https://arxiv.org/abs/2611.36633) concerns the width of the gluing constraint. Here the observable is the change in the matrix of boundary derivatives and the first odd damping term at a quadratic cancellation.
 
 ## Research and authorship
 
-Jan Erik Sola Foss initiated the project. GPT-6.2 was used through OpenAI Codex for research and code development. This manuscript was drafted with AI assistance from the project records. Independent specialist review is pending.
+Jan Erik Sola Foss initiated the project. GPT-6.2 was used through OpenAI Codex for the original research and code development. The revised analysis and manuscript were prepared with AI assistance. Independent specialist review is pending.
 
 ## Related papers
 
