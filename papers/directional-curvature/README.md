@@ -6,6 +6,8 @@
 
 At one fixed geometry and Immirzi parameter 0.3, two matched boundary directions give normalized imaginary responses of −0.04973656 and +0.01675356. The direction switches which filling damps more strongly. Rebuilding the nonlinear stationary actions reproduces the complex directional predictions to within 7 × 10⁻¹¹.
 
+The real and imaginary parts give a second test. A single complex multiplier times any real form predicts two collinear rows. The measured matrix has distance 0.02794 from the closest rank-one matrix in the stated normalization.
+
 ## What the comparison tests
 
 Moving the exterior normals with the metric recovers the classical Hessian difference in the length-restricted control. When internal areas vary independently, the relevant correction involves the full matrix of deficit slopes. Projecting onto the leading classical direction discards part of this response.

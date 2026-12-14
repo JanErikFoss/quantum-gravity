@@ -1,6 +1,6 @@
 # Shared research materials
 
-[Collection](../README.md) · [Notebook inventory](inventory.md)
+[Collection](../README.md) · [Publication map](publication-map.md) · [Notebook inventory](inventory.md)
 
 The collection covers two published preprints, six research manuscripts and their associated technical studies. Each paper links to the calculations behind its results. Each supplement distinguishes checks of archived outputs from fresh computations. The geometric Regge tests require only Julia, while the microscopic calculations use a separate project.
 
@@ -15,7 +15,7 @@ julia --startup-file=no shared/verify.jl
 
 The first command checks unique filenames, Julia parsing and local includes with literal filenames. It also checks that each dependency is shared or belongs to the same paper. Dynamic fixture paths, external packages and numerical correctness require separate checks.
 
-The second command also runs standalone tests in separate processes. It lists papers that received source checks only. A passing test covers the claims identified in that paper’s supplement. Some tests recompute a geometric quantity from scratch, while others use archived rows or matrices.
+The second command also runs standalone tests in separate processes. It flags any calculation set that received source checks only. A passing test covers the claims identified in that paper’s supplement. Some tests recompute a geometric quantity from scratch, while others use archived rows or matrices.
 
 ## What the checks establish
 

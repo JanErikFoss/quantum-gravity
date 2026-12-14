@@ -1,0 +1,36 @@
+# Publication map
+
+[Collection](../README.md) · [Study index](../studies/README.md) · [Checks](README.md)
+
+## Scope of this edition
+
+The local tag `before-consolidation-2026-12-14` at `f053cc9` preserves the original two preprints and seventeen manuscripts. The integrated manuscripts were assembled in `12ce850` and `627723f`. The two leading manuscripts received additional sensitivity tests in `2fd5690`. The research references below identify a separate experimental archive. Each paper carries its own data record and assumptions.
+
+| Manuscript | What belongs together | When to revise |
+| --- | --- | --- |
+| [Directional curvature](../papers/directional-curvature/README.md) | Independent areas with the affine and moving-normal controls in appendices A and B | A changed orientation, boundary pullback or branch invalidates the comparison until the paired action checks are repeated. A full spin sum requires its own argument. |
+| [Coherent recovery](../papers/coherent-recovery/README.md) | Factorization through a boundary record, a witness and a restricted decoder | Recheck after changes to the cutoff, input family, normalizations or access to the intermediate map. |
+| [Angular measurement noise](../papers/angular-measurement-noise/README.md) | The product measurement and its state-independent lower bound | Reopen for a different measurement, a correlated detector or a sharpened saturation argument. |
+| [Complex saddles](../papers/complex-saddles/README.md) | Conditional contacts, within-branch curvature, interference and compact integration | Combine numerical coefficients only when the geometry, contour, sources, weights and regulator agree. |
+| [Tensor poles and interactions](../papers/graviton-dynamics/README.md) | Pole locations, consistent forcing, residue normalization and the local cut | A microscopic loop claim needs all ingredients computed on the same regulated complex. |
+| [Gaussian transfer](../papers/gaussian-transfer/README.md) | Common frames and loss through repeated projection | Reopen the first axis with controlled subspace error. A physical memory dimension needs a canonical realization. |
+
+## Other results
+
+The published [summability preprint](../papers/absolute-spin-summability/README.md) stays intact as the fixed-patch reference for a possible extension to larger complexes. [Hidden coherence](../papers/what-four-tetrahedra-cannot-see/README.md) concerns partial traces on a fixed state. Its observable differs from reconstructing a changed transfer, so the paper on coherent recovery cites it separately.
+
+Three independent notes remain available. [Parity](../studies/parity-correlations/README.md) concerns a binary reduction. [Charge spacing](../studies/spin-lattice-cumulants/README.md) concerns a translation-closed ring. Neither model establishes a resonance obstruction for the Lorentzian spin sum. [Higher shells](../studies/higher-shell-reconstruction/README.md) compares measured vertex corrections with forecasts. Its matrix reconstruction is distinct from recovery of unknown preparations.
+
+## Research checkpoints
+
+The upstream scientific review was frozen at `7e83388` through R127. A follow-up at `a803768` adds R128–129 to the review queue only. No coefficient from that calculation enters the six manuscripts.
+
+| Candidate | Relevant results | Decision before a separate manuscript |
+| --- | --- | --- |
+| P19, complementary fillings | R038–041, R048–052 | Check the original-cycle localization, seam phases and the two-probe lower bound independently. A directional stationary exponent cannot replace this argument. |
+| P21, spin-uniform bounds | R053–057, R063–065, R081–082 | Establish the full vertex normalization and common-bin estimates before extending fixed-patch convergence to chains. |
+| P22, persistent volume | R083–085, R118–129 | Keep the reflected measure fixed. Compare omitted-spin effects with a quantitative visibility bound before claiming stability under cutoff removal. |
+
+## Revision policy
+
+Freeze the research revision, claim, observable, hypotheses, failed controls and replay inputs together. Reopen immediately for a correction to an input, convention or bound. For an extension, revise only if it changes a conclusion or removes an assumption and passes the associated control. Retain unsuccessful comparisons. Record the precise change in Git and rerun the affected tests. A tagged local revision records provenance. Public priority depends on what has actually been disclosed.

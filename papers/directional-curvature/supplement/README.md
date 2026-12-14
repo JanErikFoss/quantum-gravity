@@ -10,7 +10,7 @@ From this supplement directory use Julia 1.12.3 with the standard library.
 julia --startup-file=no julia/verify_comparisons.jl
 ~~~
 
-The [verifier](julia/verify_comparisons.jl) reads numeric fields from plain text without executing log contents. It passed 63 checks. It recomputes counts, maxima, signs, the cubic sums and the fixed-boundary predictions from individual complex entries. It cannot establish the correctness of the underlying microscopic solver.
+The [verifier](julia/verify_comparisons.jl) reads numeric fields from plain text without executing log contents. It passed 65 checks. It recomputes counts, maxima, signs, the cubic sums and the fixed-boundary predictions from individual complex entries. It cannot establish the correctness of the underlying microscopic solver.
 
 ## How to read the files
 
