@@ -21,11 +21,14 @@ We compare the boundary response of two Lorentzian triangulations on a selected 
 \end{abstract}
 
 \section{Question and relation to prior work}
-A local replacement of simplices can have a classical boundary response of rank one. Does the complex correction to that response merely multiply the same form? A positive answer would reduce the comparison of two fillings to one complex number. A negative answer raises a second question: can the information lost in the scalar reduction be computed from smaller blocks?
+A local replacement of simplices can have a classical boundary response of rank one. Does the complex correction to that response merely multiply the same form? A positive answer would reduce the comparison of two fillings to one complex number. If the scalar reduction fails, can smaller blocks recover the missing information?
 
 Complex critical points near curved Regge data are established in the Lorentzian model~\cite{han}. Han~\cite{pure} develops a pure integral representation for the curvature expansion. Qu et al.~\cite{qu} implement quadratic effective actions and test corrections in the bulk deficits on several complexes. Perini~\cite{perini} analyzes the gluing width and the joint constraint on curvature and twist. These works motivate retaining independent area directions. Our observable is the \emph{difference} of two pulled-back boundary Hessians and, at a quadratic cancellation, the first odd term of the relative damping. The comparison uses elements of the numerical implementation in Ref.~\cite{qu}. Agreement between two solves using those elements is a consistency test with shared inputs.
 
-\section{Local observable and classical control}
+\paragraph{Strategy.}
+First we isolate the exterior direction left by classical elimination. Appendix~\ref{affine} derives that direction from affine dependence and tests it on two thin geometries. A second control asks whether the boundary variations used in the microscopic calculation actually describe metric variations. Appendix~\ref{rays} gives the lift and a test transverse to the metric subspace. The main comparison then changes one assumption, allowing internal areas to vary independently. The sign reversal tests the scalar model at a fixed geometry. The later patch experiments test whether the replacement can be reused when its surroundings change.
+
+\section{Local observable and classical control}\label{metric}
 Take signature \((-+++)\), squared intervals \(q_e\), and coordinates \(x_e=q_e/q_e^0\) referenced to non-null flat intervals. Adopt \(k=\gamma/2\) for doubled spins. The sign convention for the local exponent is \(ik\mathcal A\), with positive \(k\). A positive imaginary action contributes damping. For a pair of fillings write \(\Delta\) for after minus before. Let \(S\) be their signed stationary Regge action difference, \(A=\Delta\mathcal A\), and
 \[
  D=\nabla_x^2 S,\qquad Q=\nabla_x^2 A.
@@ -299,11 +302,189 @@ Finally, shift vertex 1 along its first spatial coordinate by \(0.16\) or \(-0.1
 \section{Scope and reproduction}
 The comparisons establish a directional response on finite complexes for the chosen branch. The kernel condition number reaches order \(10^7\) in the size sweep. Boundary geometry and the distribution of deficits vary with \(n\), so the sweep is not a continuum extrapolation. None of the tests supplies a physical cycle coefficient, a determinant correction, a sum over orientations or a bound on the discrete spin sum. The fixed-boundary comparison tests a finite family. It does not give a convergent sequence of physical amplitudes.
 
-The \href{https://github.com/JanErikFoss/quantum-gravity/tree/main/papers/directional-curvature/supplement}{supplement} contains the archived numeric rows and a standard-library Julia replay of the comparisons. It checks counts, signs, errors, extrapolations and the coverage of the size sweep. It does not regenerate the microscopic saddles. The reference implementation and the historical geometric and solver inputs are described separately in the supplement.
+The directional curvature supplement contains the archived numeric rows and a standard-library Julia replay of the comparisons. It checks counts, signs, errors, extrapolations and the coverage of the size sweep. It does not regenerate the microscopic saddles. The reference implementation and the historical geometric and solver inputs are described separately in the supplement.
+
+\paragraph{Relation to full-amplitude comparisons.}
+The comparison is made after choosing a critical branch and before summing over internal spins. The sign of a local imaginary Hessian difference alone cannot determine which filling dominates on the original contour. In particular an internal spin sum can suppress a stationary term through destructive interference. A test of that mechanism requires the spin lattice and a bound on the other contributions for the same boundary probe.
+
+\appendix
+\section{Classical control from two overlapping moves}\label{affine}
+The Hessian changes of individual Pachner moves have been studied in linearized Regge calculus~\cite{ds,dittrich,borissova}. We use them to construct a classical control for a comparison with independent areas. Our question is which exterior variation detects two overlapping changes after solving for their common interior edge.
+
+Let \(A=(1,5,6,8)\) and take either \(B=(1,2,6,8)\) or \(B=(1,5,7,8)\). Attach vertices 9 and 10 separately to each tetrahedron. This gives the four initial 4-simplices. A \(2\to4\) move across \(A\) inserts edge \((9,10)\). A \(3\to3\) move replaces the triangle \(A\cap B\) by the triangle formed from \(B\setminus A\) and the two apices. The final region has six 4-simplices. Its nineteen exterior squared intervals \(q\) and one interior squared interval \(x\) provide the coordinates.
+
+For each \(T=A,B\), the two apices and \(T\) admit a local flat completion \(x_T(q)\) on the branch where the apices are on opposite time sides of \(T\). The apices' projections into the hyperplane of \(T\) are fixed by differences of squared intervals. Subtract the squared sum of their time heights from the squared spatial separation of those projections. This determines \(x_T\) smoothly for nonzero heights and nondegenerate \(T\).
+
+\subsection{An affine formula for the normal}
+Write \(X_i\) for the embedded points. For the six vertices of each completion choose coefficients \(w_i\) with
+\(\sum w_i=0\), \(\sum w_i X_i=0\), and \(w_{10}=1\). Set all other coefficients to zero. Assume \(w_9\ne0\). In a fixed Lorentzian metric the identity
+\[
+ \sum_{i<j}w_i w_j (X_i-X_j)^2
+ =-\left(\sum_i w_iX_i\right)^2
+\]
+holds whenever the weights sum to zero. Keep the weights fixed at the base point and differentiate the positions along the local flat completion. The right hand side has zero first variation. Solving for \(dx\) gives
+\begin{equation}
+ (a_T)_{ij}=\frac{\partial x_T}{\partial q_{ij}}
+ =-\frac{w_iw_j}{w_9w_{10}},\quad (i,j)\ne(9,10).
+\end{equation}
+In particular \(n=a_A-a_B\) annihilates all exterior variations generated by displacing the embedded vertices. Conversely, \(n^{\mathsf T}dq=0\) is precisely the linear compatibility condition for the two values of \(dx\). For \(n\ne0\) it imposes one constraint.
+
+\subsection{Stationary elimination}
+Extend the coarse Hessian by a zero row and column for the absent edge. Assume the two successive changes are \(\lambda_T w'_T(w'_T)^{\mathsf T}\), with \(w'_T=(-a_T,1)\). These are testable assumptions on the action. The affine identity alone does not establish them. For \(u=dq\) and \(v=dx\) the additional quadratic action is
+\[
+ \tfrac12\lambda_A(v-a_A^{\mathsf T}u)^2+
+ \tfrac12\lambda_B(v-a_B^{\mathsf T}u)^2 .
+\]
+If \(L=\lambda_A+\lambda_B\ne0\), completing the square in \(v\) separates a stationary point \(v_*=(\lambda_A a_A+\lambda_B a_B)^{\mathsf T}u/L\) and a boundary Hessian
+\begin{equation}
+ D=\lambda_E nn^{\mathsf T},\qquad \lambda_E=\lambda_A\lambda_B/L.
+\end{equation}
+The sole possible nonzero eigenvalue is \(\lambda_E\|n\|^2\). For \(\lambda_B=0\) the change disappears. If \(L=0\) and \(\lambda_A\ne0\), stationarity instead requires \(n^{\mathsf T}u=0\) and leaves \(v\) undetermined. There is no regular Schur complement in that case.
+
+\subsection{Two rational geometries}
+For vertices \(i=1,\dots,8\) take time zero and the three binary digits of \(i-1\), least significant first. Set
+\[
+ X_9=(0.0002,0.41,0.29,0.64),\quad X_{10}=(-0.0003,0.454,0.343,0.581).
+\]
+The metric is \(\operatorname{diag}(-1,G)\), with
+\[
+ G=M^{\mathsf T}\operatorname{diag}(15,15,15,-1)M/600,\qquad
+ M=\begin{pmatrix}-5&-2&-3\\-4&4&-3\\-1&3&-4\\-2&-5&-5\end{pmatrix}.
+\]
+These thin geometries differ from the packet geometry in the main text.
+
+For each simplex let \(H\) be the four-edge Gram matrix based at its first vertex, \(U\) the identity with a row of four minus ones prepended and \(N=UH^{-1}U^{\mathsf T}\). For face \(f\) opposite vertices \(i,j\), the signed boost convention is
+\[
+ \theta_f=-\operatorname{sgn}(N_{ij})
+ \operatorname{arsinh}\frac{2A_f}{\sqrt{-\det H\,N_{ii}N_{jj}}}.
+\]
+Sum the area-weighted boosts over simplices and faces. The simplex Schläfli identity gives the gradient as the sum of \(\theta_f\,dA_f\). We difference that gradient symmetrically with relative step \(10^{-31}\) using 384-bit arithmetic. Let \(H_0,H_1,H_2\) denote the resulting extended Hessians. Read \(\lambda_A,\lambda_B\) from the last diagonal entries of \(H_1-H_0,H_2-H_1\), respectively. Compare the prediction with the actual Schur complement of \(H_2\) minus the exterior block of \(H_0\).
+
+\begin{center}\small
+\begin{tabular}{lrr}\toprule
+Quantity & \(B=(1,2,6,8)\) & \(B=(1,5,7,8)\)\\\midrule
+\(\lambda_A\)&57543.46&57543.46\\
+\(L\)&36225.61&33924.24\\
+\(\lambda_E\)&$-33862.87$&$-40063.73$\\
+Observed change divided by \(\|H_0\|_F\)&0.4450705&0.2317981\\
+Residual, differenced slopes&\(6.40\,10^{-50}\)&\(2.53\,10^{-50}\)\\
+Residual, affine slopes&\(9.36\,10^{-50}\)&\(2.78\,10^{-50}\)\\\bottomrule
+\end{tabular}
+\end{center}
+Both residuals divide the Frobenius norm of the discrepancy by \(\|H_0\|_F\). Differencing the flat completions and using the affine formula are separate ways of finding the normal. Both use the same Hessians. The action code also tests the local rank-one hypotheses before elimination, with relative errors below \(7.1\times10^{-50}\). These are numerical consistency checks at a particular precision.
+
+\subsection{Finite displacement and scope}
+Move the boundary along \(n/\|n\|\) by a step \(t\), solve the final interior stationarity equation by Newton iteration and compare the resulting action difference with \(\lambda_E(x_A-x_B)^2/2\) using the displaced completions. The predictions and action differences are negative in both cases.
+\begin{center}\small
+\begin{tabular}{lrrr}\toprule
+Relative error against prediction & \(10^{-10}\)&\(10^{-12}\)&\(10^{-14}\)\\\midrule
+First geometry & \(3.41\,10^{-5}\)&\(3.42\,10^{-7}\)&\(3.42\,10^{-9}\)\\
+Second geometry & \(5.59\,10^{-5}\)&\(5.58\,10^{-7}\)&\(5.58\,10^{-9}\)\\\bottomrule
+\end{tabular}
+\end{center}
+The decrease is consistent with a cubic remainder in the action. A negative eigenvalue of the \emph{difference} is compatible with positive interior stiffness \(L\). It gives no stability criterion for either theory separately.
+
+Independent area variables change the elimination problem~\cite{kogios}. In a separate archived set of 28 comparisons, the intermediate correction had \(1.26\)--\(2.36\%\) of the norm of the total area correction. Projecting both matrices off the classical direction using the Hermitian Frobenius inner product gave \(2.44\)--\(19.15\%\). Those ranges come from the research record. The classical rerun does not verify the area solver. Its role is to locate the direction on which a length-only response can survive.
+
+\paragraph{Reproduction.} The affine supplement contains the two rerun logs, a rational affine check and instructions for extracting the three Julia dependencies. The affine check tests the null response to every coordinate displacement before comparing against the numerical Hessians.
+
+\section{Moving normals and the enlarged Hessian test}\label{rays}
+The Lorentzian propagator calculation of Bianchi and Ding~\cite{bianchi} motivates a comparison of geometric observables with Regge calculus. Here we compare local stationary Hessians for a pair of triangulations, before any boundary-state average. Triangulation dependence in the classical theory~\cite{dittrich} means the target difference can itself be nonzero.
+
+Start with the four 4-simplices obtained by adjoining each of vertices 9 and 10 to each of \((1,5,6,8)\) and \((1,2,6,8)\). Insert edge \((9,10)\) across the first tetrahedron and then replace triangle \((1,6,8)\) by \((2,9,10)\). The exterior has nineteen edges and 24 triangular faces. Both ends of each face have a spinor ray with two real coordinates. We compare the same exterior on the same orientation branch, with matched frames, \(\gamma=0.0003125\) and identical exterior phase subtraction.
+
+Use the reference geometry in Section~\ref{metric}. Denote its squared intervals by \(q^0_e\). The supplied vectors \(p,d\) prescribe
+\[
+ q_e=q^0_e\big[1+(u p_e+v d_e)/8\big].
+\]
+Use \(u=-1,0,0.05,1\) at \(v=-1\), and \(v=-0.5,0,0.5,1\) at \(u=0\). The flat center is \((0,0)\). The scaling and rotation example below uses \((0,-1)\). Length derivatives are in units of \(q^0_e\). Solve the interior length stationarity equation in the fine geometry.
+
+\subsection{Differentiating the boundary}
+For a spacelike tetrahedron put its four outward unit normals in the columns of \(N\). Obtain their Gram matrix \(G=N^{\mathsf T}N\) from the intrinsic squared lengths. In an edge basis with Gram matrix \(H\) based at one vertex, take \(U\) to be the identity with a row of minus ones prepended. Normalizing \(UH^{-1}U^{\mathsf T}\) to unit diagonal gives \(G\), with indices ordered by opposite vertex.
+
+\subsubsection{A lift and its ambiguity}
+Assume \(N\) has rank three. Write \(L=(N^{\mathsf T})^+\) and \(P=N^{\mathsf T}L\), the orthogonal projector onto the row space of \(N\). For a tangent \(\dot G\) to the rank-three Gram manifold, set
+\[
+ V=L\dot G(I-P/2).
+\]
+Indeed the null-null block \((I-P)\dot G(I-P)\) vanishes by differentiating the null relation at constant rank. Consequently
+\[
+ N^{\mathsf T}V+V^{\mathsf T}N
+ =P\dot G+\dot G P-P\dot G P=\dot G.
+\]
+The zero diagonal of \(\dot G\) ensures that the columns are tangent to their unit spheres. If two lifts differ by \(W\), then \(N^{\mathsf T}W+W^{\mathsf T}N=0\). Acting on \(\ker N\) and using injectivity of \(N^{\mathsf T}\) gives \(W\ker N=0\). Thus \(W=\Omega N\), and multiplying \(N^{\mathsf T}(\Omega+\Omega^{\mathsf T})N=0\) by right and left inverses forces \(\Omega\) to be antisymmetric. The ambiguity is exactly a frame rotation.
+
+\subsubsection{Spinor coordinates}
+For a unit spinor \(z\) with \(n_i=z^\dagger\sigma_i z\), lift a normal variation by \(\dot z=(\dot n\cdot\sigma)z/2\). Since \(n\cdot\dot n=0\), \(z^\dagger\dot z=0\). The Pauli anticommutator recovers the prescribed \(\dot n\) upon differentiating \(n_i\). Reverse the sign of the normal variation at dual ends. Taking the real and imaginary components along \((-\bar z_2,\bar z_1)\) gives the two ray coordinates. Collecting the derivatives gives a real \(96\times19\) map \(R\), determined without the target Hessian.
+
+\subsection{Microscopic and classical reductions}
+At a given expansion point, keep the coarse exterior angles fixed when differentiating both actions. The microscopic calculation uses the normalized spinor chart with transverse coordinate \(\zeta\), proportional to \(z+\zeta(-\bar z_2,\bar z_1)\) with normalization \(1/\sqrt{1+|\zeta|^2}\). Its second derivative contributes to the ray block. Eliminate gauge-fixed internal coordinates with Hessian \(H_m\) and cross block \(J\). For direct area and ray block \(Q_0\), use the negative reduced Hessian
+\[
+ E=J^{\mathsf T}H_m^{-1}J-Q_0 .
+\]
+With area Jacobian \(B\), \(R_+=R\) on the coarse side and \(R_+=[R\ \ 0]\) on the fine side, form
+\begin{equation}
+ F=\frac{2i}{\gamma}Y^{\mathsf T}EY+
+ \sum_f\phi_f\nabla^2 A_f,\qquad Y=\begin{bmatrix}B\\R_+\end{bmatrix}.
+\end{equation}
+Here \(\phi_f\) are first face phases in the subtracted convention. The area term comes from the chain rule, while the horizontal first ray derivatives vanish at the reference states. The transpose is bilinear. Eliminate the last fine length by its scalar Schur complement. The classical target \(D\) uses the same elimination on the Regge Hessian before subtraction of the coarse form.
+
+\subsection{A stronger test than the metric restriction}
+Now retain the length and ray variations \(x,y\) independently during the pullback and eliminate only the interior length. Let \(\Delta\) be the resulting fine-minus-coarse matrix. Put \(T=[I\ \ R^{\mathsf T}]^{\mathsf T}\), \(U_y=[0\ \ I]^{\mathsf T}\), \(Q=U_y^{\mathsf T}\Delta U_y\), and define
+\[
+ A=T^{\mathsf T}\Delta T-D,\qquad C=U_y^{\mathsf T}\Delta T.
+\]
+For symmetric \(\Delta\), substitute \(y=Rx+\eta\) to obtain the exact relation
+\[
+ \begin{pmatrix}x\\y\end{pmatrix}^{\mathsf T}
+ \Delta\begin{pmatrix}x\\y\end{pmatrix}
+ = x^{\mathsf T}(D+A)x+2\eta^{\mathsf T}Cx+\eta^{\mathsf T}Q\eta .
+\]
+Agreement on compatible data bounds \(A\) alone. The additional mixed block \(C\) controls the first derivative transverse to compatibility. For a misspecified tangent \(R+Z\), the exact discrepancy is
+\[
+ A+Z^{\mathsf T}C+C^{\mathsf T}Z+Z^{\mathsf T}QZ .
+\]
+Thus an approximately quadratic error in a scale parameter follows when both \(A\) and \(C\) are small on the relevant scale. Cancellation for one direction alone cannot imply this conclusion.
+
+\subsection{Numerical checks}
+All discrepancies below use the Frobenius norm divided by \(\|D\|_F\). The first two error columns compare fixed and compatible normals. The last column uses a common infinitesimal rotation in the two descriptions.
+\begin{center}\small
+\begin{tabular}{rrrrr}\toprule
+\(u\)&\(v\)&Fixed&Compatible \((10^{-10})\)&Rotated \((10^{-10})\)\\\midrule
+$-1$&$-1$&670.48&8.17&8.17\\
+0&$-1$&670.17&2.67&2.63\\
+0&$-0.5$&654.61&12.58&12.58\\
+0&0&639.63&4.80&4.76\\
+0&0.5&625.24&7.77&7.81\\
+0&1&611.43&4.47&4.52\\
+0.05&$-1$&670.16&8.34&8.29\\
+1&$-1$&669.81&3.35&3.38\\\bottomrule
+\end{tabular}
+\end{center}
+At \((0,-1)\) the individual forms differ from their classical counterparts by about \(779.52\) in absolute norm. The rotation changes each form by about \(2642.57\). Applying it on only one side spoils cancellation. With \(Z=(s-1)R\), the leading prediction \(670.172(1-s)^2\) gives \(167.543,6.70172,0.0670172\) at \(s=0.5,0.9,0.99\). The measured errors round to \(167.54,6.70,0.0670\). A one percent overshoot gives the same leading error as a one percent undershoot.
+
+Across the eight examples the mixed residual is below \(1.3\times10^{-10}\). In the original coordinates the relative residual for
+\[
+ \Delta\simeq\begin{pmatrix}
+ D+R^{\mathsf T}QR&-R^{\mathsf T}Q\\
+ -QR&Q
+ \end{pmatrix}
+\]
+is below \(2\times10^{-9}\). These are finite numerical checks of an approximate cancellation. Neither bound follows from the Gram lift alone.
+
+\subsection{An independent-area countercheck}
+At the flat center, free the single coarse and five fine internal areas and eliminate their fluctuations independently. No bulk deficit source is present there. In this case \(T^{\mathsf T}\Delta T\) is approximately
+\[
+ (1.000134235+0.001587951\,i)D,
+\]
+with relative Frobenius residual \(5.07\times10^{-10}\) after a scalar least-squares fit to \(D\). The original one-sided test used the unit classical mismatch direction \(w\). It gave \(\|T^{\mathsf T}\Delta T(I-ww^{\mathsf T})\|_F/\|D\|_F=4.41\times10^{-10}\). This test constrains only the input direction. Yet \(\|C\|_F/\|D\|_F\) is about \(0.493\). A nearly parallel metric response can therefore coexist with a large mixed block. The result is specific to the retained variables and branch. It does not determine packet-averaged correlations, orientation weights or physical integration cycles.
+
+\paragraph{Reproduction.}
+The moving-normal supplement separates geometric tests, a matrix replay and a microscopic reconstruction. The matrices retain all 115 directions, allowing a different choice of ray perturbation without rebuilding the saddles. The reconstruction uses the two specified boundary directions and the modified solver environment documented with the code.
 
 \paragraph{Research and authorship.}
 Jan Erik Sola Foss initiated the project. GPT-6.2 was used through OpenAI Codex for the research and code development. The analysis, replay and manuscript were prepared with AI assistance. Independent specialist review is pending.
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \bibitem{han} M. Han, Z. Huang, H. Liu and D. Qu, \emph{Complex critical points and curved geometries in four-dimensional Lorentzian spinfoam quantum gravity}, \href{https://arxiv.org/abs/2110.10670}{arXiv:2110.10670}.
 \bibitem{qu} D. Qu, S. Tobin, H. Liu and M. Han, \emph{Numerical implementation and tests of the quadratic effective action for Lorentzian spinfoam amplitudes}, \href{https://arxiv.org/abs/2611.25031}{arXiv:2611.25031}.
 \bibitem{perini} C. Perini, \emph{What the flatness constraint of EPRL really constrains}, \href{https://arxiv.org/abs/2611.36633}{arXiv:2611.36633}.
@@ -311,5 +492,8 @@ Jan Erik Sola Foss initiated the project. GPT-6.2 was used through OpenAI Codex 
 \bibitem{dittrich} B. Dittrich, W. Kamiński and S. Steinhaus, \emph{Discretization independence implies non-locality in 4D discrete quantum gravity}, \href{https://arxiv.org/abs/1404.5288}{arXiv:1404.5288}.
 \bibitem{borissova} J. N. Borissova and B. Dittrich, \emph{Lorentzian quantum gravity via Pachner moves: one-loop evaluation}, \href{https://arxiv.org/abs/2303.07367}{arXiv:2303.07367}.
 \bibitem{shape} L. Freidel, K. Krasnov and E. R. Livine, \emph{Holomorphic factorization for a quantum tetrahedron}, \href{https://arxiv.org/abs/0905.3627}{arXiv:0905.3627}.
+\bibitem{ds} B. Dittrich and S. Steinhaus, \emph{Path integral measure and triangulation independence in discrete gravity}, \href{https://arxiv.org/abs/1110.6866}{arXiv:1110.6866}.
+\bibitem{kogios} B. Dittrich and A. Kogios, \emph{From spin foams to area metric dynamics to gravitons}, \href{https://arxiv.org/abs/2203.02409}{arXiv:2203.02409}.
+\bibitem{bianchi} E. Bianchi and Y. Ding, \emph{Lorentzian spinfoam propagator}, \href{https://arxiv.org/abs/1109.6538}{arXiv:1109.6538}.
 \end{thebibliography}
 \end{document}
