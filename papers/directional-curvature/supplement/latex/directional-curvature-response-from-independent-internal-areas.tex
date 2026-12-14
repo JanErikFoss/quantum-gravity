@@ -115,6 +115,18 @@ Mask & Original flat geometry & Second flat geometry\\\midrule
 
 Opposite signs occur in 21 of 24 two-neighbor comparisons. The exceptions are at \(\gamma=1\) for mask 3 at the original endpoint and mask 5 at both endpoints. To test Table~\ref{signs} without differentiating the assembled Hessian, rebuild the two nonlinear stationary actions along each predicted eigenvector for mask 3 at the original endpoint and \(\gamma=0.3\). Extrapolating centered second differences at steps \(10^{-6}\) and \(2\times10^{-6}\) gives imaginary parts \(-0.04973656447\) and \(+0.01675355577\), with complex errors below \(7\times10^{-11}\). Thus the direction alone changes the ordering. A negative difference between damping rates does not imply growth of an individual contribution.
 
+\paragraph{A two-direction test of every scalar model.}
+Opposite imaginary signs alone could also arise from a scalar multiplying an indefinite real form. A stronger test uses both components of the two complex directional responses. In the same normalization let $z_1,z_2$ be the extrapolated action curvatures just described. Form
+\[
+ B=\begin{pmatrix}\re z_1 & \im z_1\\ \re z_2 & \im z_2\end{pmatrix}
+   \simeq\begin{pmatrix}
+ 0.07944957&-0.04973656\\0.02649880&0.01675356
+ \end{pmatrix}.
+\]
+For \emph{any} real form times one complex scalar, the rows must be real multiples of the same vector. The resulting matrix has rank at most one. Its distance from $B$ in Frobenius norm is therefore at least $\sigma_2(B)$, by projecting onto a unit vector in its right kernel. The measured value is $0.0279416$. Even allowing arbitrary real responses in the two directions, at least one complex prediction must miss by $0.0279416/\sqrt{2}$ up to rounding. This test concerns the total complex response $Q$ in the fixed phase convention. It does not rule out a real background plus a separately fitted complex multiple of another real form.
+
+An unknown perturbation of Frobenius norm $\eta$ in $B$ can decrease this distance by at most $\eta$. The agreement of the two numerical routes measures consistency with shared microscopic inputs. It supplies no rigorous bound on $\eta$.
+
 \section{Curved data and transfer of a fitted model}
 At a curved geometric center, turn on the signed deficit source continuously from zero to \(ik\theta\) in the bulk area slots. Use tangent prediction and Newton correction on one gauge-fixed branch. With \(F_\pm\) the exponent increments on the two sides, \(A=S+(F_+-F_-)/(ik)\). The increment includes the wedge logarithm ratios and the source paired with the area displacements. The comparison keeps fixed exterior data during each solve and varies them consistently for Eq.~\eqref{pull}.
 

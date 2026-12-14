@@ -19,3 +19,7 @@ The original pair gives a lower bound of 0.4917. The optimized pair in the paper
 [Shared dependencies and environment](../../../shared/README.md)
 
 These files document selected calculations. The research excerpts retain the original commands and filenames where available. Some runs require external packages, saved states or additional inputs.
+
+## Sensitivity check
+
+The sensitivity check keeps the witness pair fixed and uses the smaller coarse and refined output norms. An operator perturbation of 0.001 is a hypothetical input to the bound. It is not an estimated solver error.

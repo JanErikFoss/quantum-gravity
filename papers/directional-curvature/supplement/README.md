@@ -49,3 +49,7 @@ The [shared project notes](../../../shared/README.md) describe the modified solv
 
 - [Appendix A, affine dependence and the rank-one correction](../../../studies/overlapping-pachner-moves/supplement/README.md)
 - [Appendix B, the moving-normal lift and the enlarged Hessian](../../../studies/moving-boundary-normals/supplement/README.md)
+
+## Sensitivity check
+
+The two-direction singular-value check uses both complex extrapolations in ATTACHMENT_ACTIONS.txt. It tests a scalar times a real form in the common phase convention. The lower bound concerns the normalized measured responses.

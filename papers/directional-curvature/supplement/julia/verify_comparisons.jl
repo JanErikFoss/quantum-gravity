@@ -1,5 +1,5 @@
 # Read only the supplied text rows. No eval, saved Julia objects or packages.
-using Test, Statistics
+using Test, Statistics, LinearAlgebra
 rows(name, prefix)=filter(l->startswith(l,prefix*" ("),readlines(joinpath(@__DIR__,"..","data",name*".txt")))
 num(s,key)=parse(Float64,split(split(split(s,key*" = ";limit=2)[2],",")[1],")")[1])
 vecfield(s,key)=parse.(Float64,split(replace(split(split(s,key*" = [")[2],"]")[1],r"[,;]"=>" ")))
@@ -30,6 +30,12 @@ end
     values=[parse(ComplexF64,replace(split(split(x,"result = ")[2],",")[1]," "=>"")) for x in acts]
     @test length(acts)==2 && imag(values[1])*imag(values[2])<0
     @test maximum(num(x,"err") for x in acts)<7e-11
+    # A common complex scalar times any real form gives two collinear rows.
+    response = hcat(real.(values), imag.(values))
+    distance = minimum(svdvals(response))
+    @test distance ≈ 0.027941633 atol=1e-9
+    @test distance/sqrt(2) > 0.01975
+    println("Distance from the closest rank-one response ", distance)
     joins=rows("CELL_INTERFACES_ANALYTIC","JOIN")
     @test length(joins)==128
     @test all(x->all(==(4),vecfield(x,"ranks")),joins)

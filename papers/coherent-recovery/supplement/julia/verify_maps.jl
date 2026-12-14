@@ -65,6 +65,13 @@ for (label,B) in (("tangent",V),("full",Matrix{ComplexF64}(I,64,64)))
     @test pairdist(c,z,w)<1e-12
     println("Orthogonal witness ",pairdist(f,z,w)," coarse distance ",pairdist(c,z,w))
     println("Squared norms on each input: ",[norm(T*Vpair[:,1])^2 for T in (c,A,f)])
+    # Conditional robustness for a deterministic coarse-only decoder.
+    cmin, fmin = (minimum(norm.(eachcol(t*Vpair))) for t in (c, f))
+    @test cmin > 0.146 && fmin > 0.120
+    gap = pairdist(f,z,w) - pairdist(c,z,w)
+    floor_at_eta = gap/2 - 1e-3*(inv(cmin) + inv(fmin))
+    @test floor_at_eta > 0.484
+    println("Trace error lower bound at operator perturbation 0.001 ", floor_at_eta)
     for H in (C',M',F')
         @test lost(H*f,Z)==2
         println("Cap ranks ",ranks(H*c)," ",ranks(H*f)," missing ",lost(H*f,Z))

@@ -20,6 +20,7 @@ We compare three regulated Lorentzian spin-foam boundary tensors on the same ext
 \end{abstract}
 
 \section{What can a coarse boundary record predict?}
+Refinement maps have been studied as dynamics that add and entangle degrees of freedom~\cite{refining}. The earlier preprint \emph{What Four Tetrahedra Cannot See} asks which coherences survive partial traces of a fixed simplex state. Here the maps themselves change. We compare different fillings and ask when one output factors through another on a prescribed input space. A failure of marginal tomography alone cannot settle this question.
 Coarse graining in a spin foam involves a choice of retained variables and a rule for composing them~\cite{review,decorated}. A bulk-boundary correspondence can preserve some observables while losing relative phases~\cite{chen}. Here we fix a preparation space and ask a finite question. If two fillings have the same exterior, can the final boundary amplitude be computed from the original output alone? If not, how many additional coherent amplitudes from an intermediate filling are sufficient?
 
 The transfer is a contraction of a boundary tensor, not an assumed trace-preserving quantum channel. We work in a fixed kinematic basis. A nonzero output \(y\) defines the conditional ray \(\rho(y)=yy^\dagger/\|y\|^2\), with trace distance
@@ -108,6 +109,15 @@ The normalized Frobenius and operator losses on the tangent space are \(0.496727
 
 For the original collision, take the leading right singular direction of the restricted coarse map and the leading direction of the final map on its kernel. The equal-weight sum and difference give orthogonal inputs with refined trace distance \(0.983378\) in the recorded phase convention. This value is sensitive to the chosen phase. For the witness of Proposition~\ref{p:witness}, take the same dark direction \(v\) and maximize \(\|Cz\|\) over unit solutions of the two constraints in \(\ker A\). In the replay the normalized coarse distance is \(6.2\times10^{-16}\) and the final distance equals one to rounding. The squared coarse, auxiliary and final norms per input are about \(0.02166,0.00497,0.01472\), respectively. These are amplitudes squared under the chosen normalization.
 
+\subsection{How much perturbation can the collision tolerate?}
+
+Keep the two normalized witness inputs fixed and perturb each of the restricted maps $C,F$ by an operator of norm at most $\eta$ in the stated normalization. Let $c_*,f_*$ be the smaller of the two original output norms for each map. For $y'=y+e\ne0$, the trace distance between the two pure rays is the sine of the angle between their complex lines. Projecting $y$ perpendicular to $y'$ bounds it by $\|e\|/\|y\|$. Thus, for $\eta<\min(c_*,f_*)$, the coarse distance increases by at most $2\eta/c_*$ and the refined distance decreases by at most $2\eta/f_*$. The deterministic decoder bound above becomes
+\[
+ \text{worst trace error}\ \ge\
+ \tfrac12-\eta(1/c_*+1/f_*)
+\]
+for an ideal collision. For the numerical replay we replace the half by half the measured difference of the two distances. With $c_*>0.146$ and $f_*>0.120$, even $\eta=10^{-3}$ gives a lower bound above 0.484. This is a conditional sensitivity calculation. It assigns no error bar to the quadrature. It applies to the coarse record alone and does not constrain a decoder allowed to postselect arbitrarily rare successes.
+
 \subsection{Conditioning and the input domain}
 Retaining zero, one and two intermediate coordinates gives restricted ranks five, six and seven. When two are retained, \(D=FE^+\) satisfies \(DE=F\) to relative error below \(10^{-11}\). A single success operator \(D/\|D\|_{\rm op}\) acting on a normalized encoded ray has worst success probability on the encoded subspace
 \[
@@ -124,7 +134,7 @@ The archived wider radial rule, a physical cap of six and a shell cap of four re
 At uniform exterior spin one the multiplicities of the four possible separator labels are \(1,3,2,1\), and the uncapped capacity is fifteen. The seven-dimensional coarse restriction becomes injective in the tested example. The spin-half obstruction thus need not persist at higher spins. At larger spins conditioning can dominate even when a decoder exists. A continuation in cutoffs with a common gluing norm is needed to turn these finite statements into physical information bounds.
 
 \paragraph{Data and implementation.}
-The \href{https://github.com/JanErikFoss/quantum-gravity/tree/main/papers/coherent-recovery/supplement}{supplement} separates the reconstructed reference matrices from the other archived checks. The two rank statements for the intermediate and final maps are numerical, with explicit singular-value diagnostics. No interval bound on the microscopic quadrature is assumed.
+The supplement separates the reconstructed reference matrices from the other archived checks. The two rank statements for the intermediate and final maps are numerical, with explicit singular-value diagnostics. No interval bound on the microscopic quadrature is assumed.
 
 \paragraph{Research and authorship.}
 Jan Erik Sola Foss initiated the project. GPT-6.2 was used through OpenAI Codex for the research and code development. The revised witness, analysis and manuscript were developed with AI assistance. Independent specialist review is pending.
@@ -136,5 +146,6 @@ Jan Erik Sola Foss initiated the project. GPT-6.2 was used through OpenAI Codex 
 \bibitem{chefles} A. Chefles, R. Jozsa and A. Winter, \emph{On the existence of physical transformations between sets of quantum states}, \href{https://arxiv.org/abs/quant-ph/0307227}{arXiv:quant-ph/0307227}.
 \bibitem{eprl} J. Engle, E. Livine, R. Pereira and C. Rovelli, \emph{LQG vertex with finite Immirzi parameter}, \href{https://arxiv.org/abs/0711.0146}{arXiv:0711.0146}.
 \bibitem{sl2} P. Donà, P. Frisoni and E. Wilson-Ewing, \emph{Radiative corrections to the Lorentzian EPRL spin foam propagator}, \href{https://arxiv.org/abs/2206.14755}{arXiv:2206.14755}.
+\bibitem{refining} B. Dittrich and S. Steinhaus, \emph{Time evolution as refining, coarse graining and entangling}, \href{https://arxiv.org/abs/1311.7565}{arXiv:1311.7565}.
 \end{thebibliography}
 \end{document}
