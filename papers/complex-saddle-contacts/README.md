@@ -2,33 +2,19 @@
 
 [Research collection](../../README.md) · Jan Erik Sola Foss · 14 December 2026 · **[Download PDF](a-fold-and-two-signed-contacts-in-a-lorentzian-saddle-continuation.pdf)**
 
-*When two stationary points exchange places, what happens to their intersection with the integration cycle?*
+*What does a local fold reveal about which saddles contribute?*
 
-A numerical continuation resolves the exchange of a stationary pair and oppositely oriented contacts with a real integration slice. The pair of observed contacts has zero signed subtotal. Neither a complete intersection number nor a global Stokes jump follows.
+The two conditional roots exchange after one circuit and return after two. The discrepancy between the measured action splitting and the cubic prediction falls from 2.23% to 0.43% over three radii.
 
-## Motivation
+## What the contact signs tell us
 
-A fold concerns critical points of the action. A Stokes connection concerns trajectories between them. Contact with the integration slice asks a third question. Separating these tests prevents phase alignment alone from being counted as a change of cycle.
+After a small boundary change two recorded trajectories reach distinct real endpoints with opposite signs. Their signed subtotal is zero. Other intersections and boundary contributions remain uncounted, so the total intersection number is unknown.
 
-## Construction
-
-Augment the hard stationarity equations by a normalized Hessian null vector. In a local soft coordinate w with displacement δ the leading action is bwδ+cw³/6. Its critical branches satisfy w²=−2bδ/c. Their action separation has magnitude (4/3)|b|√(2|b|/|c|)|δ|^(3/2). Following a small circle also tests the permutation of the branches.
-
-## Results
-
-The two smallest singular values at the candidate fold are approximately 3.27 × 10⁻¹⁰ and 0.31191. The discrepancy in the splitting law decreases from 2.23% to 0.43%. Near the phase crossing, a graded trajectory solve gives an incoming midpoint residual of 2.87 × 10⁻¹² and join mismatch 1.43 × 10⁻¹⁴. A failed initial scan and changes of seed limit the interpretation of convergence.
-
-## Interpretation and limits
-
-After boundary displacement the direct and returning contacts have signs +1 and −1 at both 96 and 128 steps per interval. The projected floors at 128 are 0.14373 and 0.69320. Earlier transport near the launch point gave a direction cosine as low as 0.688. Stable endpoint signs alone cannot certify the intervening transport or exclude other contacts.
-
-## Related literature
-
-[Spinfoam on Lefschetz Thimble](https://arxiv.org/abs/2012.11515) · [Complex critical points and curved geometries in four-dimensional Lorentzian spinfoam quantum gravity](https://arxiv.org/abs/2110.10670)
+The [Julia check](supplement/README.md) recomputes the splitting and endpoint comparisons. The trajectory matches and orientation tests are reported from the archived runs.
 
 ## Research and authorship
 
-Jan Erik Sola Foss initiated the project. GPT-6.2 was used through OpenAI Codex for research and code development. This manuscript was drafted with AI assistance from the project records. Independent specialist review is pending.
+Jan Erik Sola Foss initiated the project. GPT-6.2 was used through OpenAI Codex for the original research and code development. The revised analysis and manuscript were prepared with AI assistance. Independent specialist review is pending.
 
 ## Related papers
 

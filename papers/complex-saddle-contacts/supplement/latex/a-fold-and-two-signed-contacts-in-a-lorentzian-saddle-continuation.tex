@@ -12,46 +12,75 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-A numerical continuation resolves the exchange of a stationary pair and oppositely oriented contacts with a real integration slice. The pair of observed contacts has zero signed subtotal. Neither a complete intersection number nor a global Stokes jump follows.
+We separate three numerical questions in a Lorentzian spin-foam continuation. Does a pair of conditional critical points exchange around a fold? Can a returning trajectory be matched near phase alignment? What signs occur where the trajectories reach a real slice? Three circles exhibit exchange and the relative discrepancy of the cubic action splitting decreases from 2.23\% to 0.43\%. After a small boundary change, two recorded contacts have opposite signs. These local data leave the global intersection number undetermined.
 \end{abstract}
 
-\section{Setting}
-A fold concerns critical points of the action. A Stokes connection concerns trajectories between them. Contact with the integration slice asks a third question. Separating these tests prevents phase alignment alone from being counted as a change of cycle.
+\section{Critical points and integration cycles}
 
-\section{Local fold test}
-Augment the hard stationarity equations with a normalized Hessian null vector. Let \(w\) be the local soft coordinate and \(\delta\) the displacement from the fold. Keeping the first nonzero mixed and cubic terms gives
-\begin{equation}
- S_{\rm soft}=bw\delta+\frac{c}{6}w^3,\qquad
- w_\pm^2=-\frac{2b\delta}{c}.
-\end{equation}
-Evaluation on these branches gives the predicted leading splitting
-\begin{equation}
- |S_+-S_-|\sim\frac{4}{3}|b|
-   \sqrt{\frac{2|b|}{|c|}}\,|\delta|^{3/2}.
-\end{equation}
-A small circle in the control plane tests the branch permutation. The subsequent flow calculation independently tracks a trajectory and the orientation of its contact with the real slice.
+Complex stationary points and thimble calculations have distinct roles in Lorentzian spin foams \cite{complex,thimble}. A local stationary solution need not occur in the decomposition of the original integration cycle. Our example keeps a soft selector $s$ fixed while solving for the other, or hard, variables $h$. A conditional root satisfies $S_h=0$. A fold of this projection can occur even when the full gradient is nonzero.
 
-\newpage
-\section{Results}
-The two smallest singular values at the candidate fold are approximately \(3.27\times10^{-10}\) and 0.31191. The discrepancy in the splitting law decreases from 2.23\% to 0.43\%. Near the phase crossing, a graded trajectory solve gives an incoming midpoint residual of \(2.87\times10^{-12}\) and join mismatch \(1.43\times10^{-14}\). A failed initial scan and changes of seed limit the interpretation of convergence.
+The negative-curvature calculation solves the augmented equations
+\[
+ S_h(h,s)=0,\qquad S_{hh}(h,s)v=0,\qquad \ell(v)=1
+\]
+for a fixed linear normalization. The archived Newton solution has
+$s_*=1.0384882743-0.3311144345i$ and maximum defect $2.20\times10^{-9}$. The two smallest hard singular values are $3.27\times10^{-10}$ and $0.31191$. This numerical separation motivates a one-dimensional local reduction. It does not prove existence of a singular point by itself.
 
-\begin{center}\small
-\begin{tabular}{@{}lrrr@{}}\toprule
-Trajectory & 96 steps & 128 steps & Projected floor at 128\\\midrule
-Direct & \(+1\) & \(+1\) & 0.14373\\
-Returning & \(-1\) & \(-1\) & 0.69320\\
-\bottomrule\end{tabular}\par\smallskip\emph{Signed contacts after boundary displacement.}\end{center}
+\section{A test independent of the soft coordinate scale}
 
-\section{Scope and interpretation}
-After boundary displacement the direct and returning contacts have signs +1 and \(-1\) at both 96 and 128 steps per interval. The projected floors at 128 are 0.14373 and 0.69320. Earlier transport near the launch point gave a direction cosine as low as 0.688. Stable endpoint signs alone cannot certify the intervening transport or exclude other contacts.
+Assume a simple hard null direction and eliminate the remaining regular variables. With $\delta=s-s_*$ and soft amplitude $w$ along $v$, the lowest terms affecting the branch difference are
+\[
+ S_{\rm red}=S_0(\delta)+bw\delta+cw^3/6+\cdots .
+\]
+In the recorded normalization $b=-1.082631+0.354887i$ and $c=0.000333732+0.0000750054i$. Stationarity gives $w_\pm=\pm\sqrt{-2b\delta/c}$ to leading order. Substitution gives the magnitude prediction
+\[
+ |\Delta S|\sim \frac43 |b|\sqrt{2|b|/|c|}\,|\delta|^{3/2}.
+\]
+Under $w=\alpha\widetilde w$, $b$ picks up $\alpha$ and $c$ picks up $\alpha^3$, so this coefficient is invariant. One circuit should exchange the branches and a second should restore the starting root.
 
-\paragraph{Research record.} The \href{https://github.com/JanErikFoss/quantum-gravity/tree/main/papers/complex-saddle-contacts/supplement}{companion materials} include source excerpts and selected Julia calculations. The numerical results are drawn from the archived studies.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Radius & Initial root gap & Predicted $|\Delta S|$ & Relative discrepancy\\
+\midrule
+.020 & 14.069 & .350683 & 2.226\%\\
+.010 & 10.041 & .123985 & .950\%\\
+.005 & 7.129 & .043835 & .425\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+For every radius the mismatches to the expected roots after one and two circuits are below $2\times10^{-5}$ of the alternative distances. At the smallest radius they are $6.09\times10^{-5}$ and $2.59\times10^{-5}$ in chart units. The supplement recomputes these comparisons and the splitting prediction from the complex coefficients and action gaps.
+
+\section{Matching near a phase crossing}
+
+Equality of imaginary actions is a necessary phase condition for a connecting flow on the chosen sheet. A separate calculation compares trajectories at a common real selector $x=0.05404803763856$. The returning solution uses incoming and outgoing intervals with a free duration and a real endpoint. The outgoing mesh grades a Chebyshev coordinate $q$ by $q/[g+(1-g)q]$. The trajectory comparison uses 193 incoming points and 257 outgoing samples in a common logarithmic time coordinate.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Panels & $g$ & Maximum outgoing distance & Endpoint distance\\
+\midrule
+144/224 & 1 & $3.47\,10^{-5}$ & $4.18\,10^{-9}$\\
+144/192 & 6 & $1.64\,10^{-7}$ & $2.99\,10^{-11}$\\
+176/320 & 4 & $2.77\,10^{-8}$ & $1.37\,10^{-12}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first trial failed its flow checks. The starting scan index also changed before the second run, so grading alone cannot explain the improvement. The last incoming midpoint residual was $2.87\times10^{-12}$ and the join mismatch $1.43\times10^{-14}$. A fresh initial guess was needed late in the continuation. This leaves branch identity along the entire path conditional.
+
+\section{Contacts under a boundary change}
+
+The recorded shape variation fixes $v_{\rm shape}=-1$ and changes the flat packet coefficient $u$ from zero to 0.05 with displacement divided by eight. It keeps the conditional chart and aperture 32 fixed while rebuilding the geometry and weights. A direct parameter jump failed. Smaller continuation steps found phase crossings at 23 samples. At the final shape the endpoint comparison used $x=0.05521636099444$ at positive offset from the crossing.
+
+The two real contacts start from the same changed lower saddle and finish 8.287665 chart units apart. With a common orientation convention the direct contact has sign $+1$ and the returning contact $-1$ at both 96 and 128 steps per interval. Their reported minimum projected values at 128 steps are 0.14373 and 0.69320. The signed subtotal is zero.
+
+An earlier transport trial retained its sign despite a first-step direction cosine of only 0.688. Refined launches improved this diagnostic, but the small-time error remains unbounded. The orientation results are archived comparisons, separate from the reproducible fold calculation. They leave additional intersections, boundary contributions and any connecting orbit exactly at the displaced crossing unresolved. The subtotal cannot fix a thimble coefficient or a physical amplitude.
+
 
 \paragraph{Research and authorship.} Jan Erik Sola Foss initiated the project. GPT-6.2 was used through OpenAI Codex for research and code development. This manuscript was drafted with AI assistance from the project records. Independent specialist review is pending.
 
-\renewcommand{\refname}{Related literature}
 \begin{thebibliography}{9}
-\bibitem{ref1} M. Han, Z. Huang, H. Liu, D. Qu and Y. Wan, \emph{Spinfoam on Lefschetz Thimble: Markov Chain Monte-Carlo Computation of Lorentzian Spinfoam Propagator}, \href{https://arxiv.org/abs/2012.11515}{arXiv:2012.11515}.
-\bibitem{ref2} M. Han, Z. Huang, H. Liu and D. Qu, \emph{Complex critical points and curved geometries in four-dimensional Lorentzian spinfoam quantum gravity}, \href{https://arxiv.org/abs/2110.10670}{arXiv:2110.10670}.
+\bibitem{complex} M. Han, Z. Huang, H. Liu and D. Qu, Complex critical points and curved geometries in four-dimensional Lorentzian spinfoam quantum gravity, \href{https://arxiv.org/abs/2110.10670}{arXiv:2110.10670}.
+\bibitem{thimble} M. Han, Z. Huang, H. Liu, D. Qu and Y. Wan, Spinfoam on Lefschetz Thimble, \href{https://arxiv.org/abs/2012.11515}{arXiv:2012.11515}.
 \end{thebibliography}
 \end{document}
