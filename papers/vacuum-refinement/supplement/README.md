@@ -2,10 +2,10 @@
 
 [Proof audit, counterexamples and remaining review](review.md) · [Paper overview](../README.md)
 
-The tested paper and Julia sources are in papers-repository commit `undefined`. The Julia sources are unchanged from `252c3b79c9b11b1c7ad6c860248813745c312f72`, the code revision cited in the PDF. These are local Git identifiers. For a copy containing that history, the following commands export the exact paper into a fresh directory without changing branches. A standalone copy of the supplement can skip this step.
+The tested paper and Julia sources are in papers-repository commit `c8d9dd6a87ad38bf87303dac0f11db7d266baba3`. The Julia sources are unchanged from `252c3b79c9b11b1c7ad6c860248813745c312f72`, the code revision cited in the PDF. These are local Git identifiers. For a copy containing that history, the following commands export the exact paper into a fresh directory without changing branches. A standalone copy of the supplement can skip this step.
 
 ~~~sh
-git archive --format=zip --output=vacuum-c8d9dd6.zip undefined -- papers/vacuum-refinement
+git archive --format=zip --output=vacuum-c8d9dd6.zip c8d9dd6a87ad38bf87303dac0f11db7d266baba3 -- papers/vacuum-refinement
 ~~~
 
 Extract the ZIP into an empty directory and enter `papers/vacuum-refinement/supplement`. The verified rebuild used Tectonic 0.15.0 with a cached TeX bundle. All 41 pages matched the saved PDF in extracted text and rendered pixels in the same PyMuPDF environment. PDF bytes may differ because of metadata. The [three diagrams](latex/figures.tex) are LaTeX source and require no artwork download.
