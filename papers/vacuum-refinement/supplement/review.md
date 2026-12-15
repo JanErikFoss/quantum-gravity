@@ -34,9 +34,15 @@ The recurrence counterexample in the code isolates the two inequalities alone. E
 2. Check the unshifted radial magnetic formula and compact-fiber normalization against an independent physical realization. In particular inspect the common normalization of the Gram vector and the tested leaf, angular reanchoring, and the scalar floor in Section 13. The numerical Fourier comparison in the supplement is a check of the stated formula, not of an external implementation.
 3. Verify the full singular-sector comparison on the integrated tensor and the order of the limits in the regional lower bound. In the large-parameter theorem check the separate positive-center estimate at the first join and the denominator for complex activity. A failed large-parameter constant need not change the growth theorem.
 
-## Active reference-coupling question
+## Conditional results at the reference coupling
 
-The original, unsuppressed experiment at γ = 0.37 remains open in the reviewed evidence. Keep it independent of the main rate proof. Entry into the contraction region at a common depth, with rigorous control of the entire cutoff tail, would justify extending the vector estimate. Failure of a sufficient inequality alone is inconclusive. A persistence result would require an actual lower bound on a surviving connected observable for the normalized law, with its boundary data, shared labels, separation and regulator path specified. Either outcome merits a revision. Finite-box profiles, partial tail bounds and a strictly positive but decaying covariance are insufficient.
+R292 replaces the previously unresolved large-label comparison with a conditional upper bound. The [input ledger](reference.md) identifies the upstream assumptions. Check the crossed-map order, radial envelopes, absolute normalization and sampling error before treating the profile as established. A failed sufficient bound would leave factorization undecided.
+
+R293 requires uniform minimum gain after projecting the pinned output. In the even-ring argument, reverse a spoke or change the sewing basis and recheck the entries before using the determinant. For unmatched local filters an alternating preparation can have zero covariance in the counting basis. For a matched pair, changing to a product input removes the prepared correlation. The covariance conclusion is specific to this experiment.
+
+R294 needs a nested address for convergence of the relative Gram matrix. The spin test follows a renewed site. Its size is independent of depth and cutoff, with no calibrated upper estimate. The central limit theorem centers at the actual cutoff. The aging bound alone fails to give that theorem because its cost grows like two to the power of the age.
+
+R295–R296 at research revision `8a0b1be39ad32c414abf6c2766f98662611f75fc` develop the fixed-birth rate beyond the present proof. R296 matches the pinned column exponent to the open marked rate conditionally. An alternating return also needs separation from the vacuum column. Check ordered block signs and the exchange determinant before extending Section 15. The sign of the rate is a separate question. Neither rate enters the renewed-loop theorem.
 
 ## Literature and priority
 
