@@ -18,6 +18,10 @@ Which two amplitudes let an observer distinguish preparations that look identica
 
 ## Spin sums and refinement
 
+**[Refinement and spin cutoff removal for the Lorentzian EPRL vacuum transfer](papers/vacuum-refinement/README.md)** · [PDF](papers/vacuum-refinement/refinement-and-spin-cutoff-removal-for-the-lorentzian-eprl-vacuum-transfer.pdf) · Draft
+
+Can the growth per triangle forget the order of the two limits while retaining a measurable contribution from older spins?
+
 **[Spin-uniform bounds and absolute summability for coupled Lorentzian EPRL complexes](papers/spin-uniform-bounds/README.md)** · [PDF](papers/spin-uniform-bounds/spin-uniform-bounds-and-absolute-summability-for-coupled-lorentzian-eprl-complexes.pdf)
 
 When do the dimensions of shared tetrahedra give enough decay to sum all internal spins?

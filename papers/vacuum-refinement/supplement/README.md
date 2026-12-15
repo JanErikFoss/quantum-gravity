@@ -1,0 +1,37 @@
+# Reproducing the finite checks
+
+Run from this supplement directory with Julia 1.12.3. The checks use only standard libraries, fixed seeds and local includes. Run each entry point in its own process.
+
+~~~sh
+julia --startup-file=no julia/r266_validate.jl
+julia --startup-file=no julia/r267_validate.jl
+~~~
+
+| Entry point | Assertions | Scope |
+| --- | ---: | --- |
+| [Reflection](julia/r266_validate.jl) | 559 | 186 base tests, 132 nested reflections, 180 tensor comparisons, 13 exponent and tree checks, 48 operator comparisons |
+| [Occupation](julia/r267_validate.jl) | 4,154 | 3,942 seam and source checks, 212 checks of signs, degeneracy and response |
+
+The tests share [disk contractions](julia/r262_disk.jl). The [reflected examples](julia/r265_caps.jl) and [source functions](julia/r267_response.jl) load through the entry points. Floating comparisons in the nested reflection test use absolute and relative tolerances of 1e-12. The finite grid illustrates the determinant argument. The proof in Section 4 uses the full compact set of unit vector pairs.
+
+## Evidence and remaining checks
+
+The manuscript follows the research archive at revision `c7411d7`, including the corrected induction on the auxiliary sequence in Section 5. The archive identifiers below locate the derivations for review. No archive checkout is required for the Julia checks.
+
+| Input | Research notes | What needs independent review |
+| --- | --- | --- |
+| H1 | R083, R178, R261, R265, R266 | Reconstruct the integrated Gram identity, normalization, channel order and end exchange with the stated dualities. |
+| H2 | R250, R253, R262 | Verify the single-vertex Frobenius estimate with all channels open and the stated face weights. |
+| H3 | R253, R262 | Check the absolute history majorant on both ends after subdivision and for fixed rims. |
+| H4 | R254, R258, R261, R262 | Establish nonzero overlap after summing the signed histories for each maximizing connector, including zero and infinite cutoff. |
+| Repeated factors | R266, R267 | Verify reflection with identical factors on each leaf and separate left and right vectors. |
+
+These checks do not integrate a Lorentzian vertex, certify numerical values of the density constants or establish that physical boundary conditions select extremal eigenstates.
+
+## Building the paper
+
+Run from this directory with Tectonic 0.15.0 and its TeX bundle.
+
+~~~sh
+tectonic --outdir .. latex/refinement-and-spin-cutoff-removal-for-the-lorentzian-eprl-vacuum-transfer.tex
+~~~
