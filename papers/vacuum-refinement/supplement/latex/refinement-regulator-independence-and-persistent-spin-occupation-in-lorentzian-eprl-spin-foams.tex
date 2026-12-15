@@ -18,7 +18,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-A bound on a spin sum at fixed triangulation can deteriorate each time a triangle is subdivided. We study this problem for a real, ordered Lorentzian EPRL transfer with vacuum exterior under simultaneous one-to-three subdivision of a triangulated two-sphere. Under explicit local estimates and sewing identities we prove that the logarithm of the operator norm per final triangle has the same limit along every joint removal of the spin cutoff and refinement regulator. The limit is independent of the initial sphere. The proof reflects a disk against a test chosen for its open channel. This compares arbitrary boundary labels with a disk whose boundary spins vanish, even when a local Gram matrix is singular. Under an additional nine-triangle overlap condition, every extremal transfer eigenstate has positive mean density of faces carrying bounded nonzero spins from two generations. For a two-step return with empty ends, an additional column condition yields exponential suppression of low occupation. We bound the classical mutual information across any fixed original cut independently of the spin cutoff. Convergence of physical transition amplitudes remains open.
+A bound on a spin sum at fixed triangulation can deteriorate each time a triangle is subdivided. We study this problem for a real, ordered Lorentzian EPRL transfer with vacuum exterior under simultaneous one-to-three subdivision of a triangulated two-sphere. Under explicit local estimates and sewing identities we prove that the logarithm of the operator norm per final triangle has the same limit along every joint removal of the spin cutoff and refinement regulator. The limit is independent of the initial sphere. The proof reflects a disk against a test chosen for its open channel. This compares arbitrary boundary labels with a disk whose boundary spins vanish, even when a local Gram matrix is singular. Under an additional nine-triangle overlap condition, every extremal transfer eigenstate has positive mean density of faces carrying bounded nonzero spins from two generations. For a two-step return with empty ends, an additional column condition yields exponential suppression of low occupation. We bound the classical mutual information across any fixed original cut independently of the spin cutoff. Factorization holds at sufficiently small activity and at unit activity for $|\gamma|\ge10^4$ under the specified wedge conventions. Convergence of physical transition amplitudes remains open.
 \end{abstract}
 
 \section{Two questions about a growing triangulation}
@@ -300,8 +300,16 @@ Prescribing boundary data would change the question. For example, the normalized
 \input{midpoint}
 \input{information}
 
+\input{factorization}
+\input{large-gamma}
+
+\section{Discussion}\label{sec:discussion}
+The order of the two limits is immaterial for the leading log norm in this family. The lower tests explain why a projection onto the newest stars can nevertheless change that rate. For an empty two-step return the full column also gives information about the distribution of spins inside a region. In contrast, a bound on the information across a fixed cut still permits a collective signal. The factorization estimates give a concrete regime in which even that signal disappears.
+
+The empty input, fixed exterior, ordered sewing and specified subdivision rule matter throughout. No comparison here identifies states on successively refined boundaries as the same physical state. The analysis does not select a saddle, determine a global integration cycle, or derive a physical Hamiltonian. Nondegenerate volume, unitarity and a long-distance gravitational limit remain separate questions. At the reference parameter $\gamma=0.37$, a uniform test on the full integrated column at some depth would settle the sufficient criterion for decay. The finite examples below cannot replace that test.
+
 \paragraph{Computational checks.}
-The companion Julia files test reflected contractions, the passage from product tests to operator bounds, the exponent margins, the hard projection and signed response examples. Separate checks cover the prescribed input, reflected pairs, truncation of the connector sums and conditional information. They use finite examples and synthetic tensors. They neither integrate the physical Lorentzian vertex nor certify H1--H4, $\Delta$ or $M$.
+The companion Julia files test reflected contractions, the passage from product tests to operator bounds, the exponent margins, the hard projection and signed response examples. Separate checks cover the prescribed input, reflected pairs, truncation of the connector sums and conditional information. The activity checks use rational inequalities, synthetic recursions and numerical quadrature of individual physical wedge entries. They neither integrate the physical Lorentzian vertex nor certify H1--H4, $\Delta$ or $M$.
 
 \paragraph{Research and authorship.}
 Jan Erik Sola Foss initiated the project. GPT-6.3 agents in OpenAI Codex developed the arguments and code, performed computational checks, reviewed literature and drafted this manuscript. Independent specialist review is pending.

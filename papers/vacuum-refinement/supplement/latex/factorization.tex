@@ -1,0 +1,63 @@
+\section{When occupation and factorization coexist}\label{sec:factor}
+Write $H$ for the number of final triangles incident to a positive intermediate edge. Give a seam configuration weight $y^H$ in the probability numerator of \eqref{eq:return} and normalize by
+\[
+ \mathcal R_{j,N}(y)=\sum_x y^{H(x)}|(S\Omega)_x|^2 .
+\]
+The activity $y=1$ is the original experiment. Suppressing activity changes the measure. We ask whether even one bounded score can stay correlated across the original partition.
+
+\begin{theorem}[A dilute interval]\label{th:dilute}
+Assume the absolute disk bound, the empty-column sewing conventions and the strict scalar comparison below. For some $y_0>0$ uniform in $N$ and $0\le y<y_0$, the law converges in total variation to a product of depth-dependent disk laws on the original faces with empty original edges, with error $O_\Sigma(\exp(-c2^j))$. The limiting log return per face $\pi_N(y)$ is analytic near zero and has expansion
+\begin{equation}\label{eq:cubic}
+ \pi_N(y)=b_Ny^3+O(y^4),\qquad b_N=\tfrac13\sum_{n=1}^N(n+1)^2 A_n^6 ,
+\end{equation}
+where $A_n$ is the absolute normalized empty triangle entry defined below. If the $n=2$ entry is nonzero then both the mean and variance of $H$ per face have positive limits for sufficiently small fixed $y>0$.
+\end{theorem}
+
+\subsection{A criterion involving a single depth}
+For a connector triple $a$ let $D(a)=\prod_i(a_i+1)$ and $o=(0,0,0)$. Let $X_j(a)$ be the Euclidean norm of the empty-input disk column, including the sum of squares over its rim outputs, with factor $y^{H/2}$ in the amplitude and no corner dimensions. At fixed connectors the rim outputs range over finite fusion intervals. Define
+\[
+ r_j(a)=D(a)X_j(a)/X_j(o),\qquad
+ R_k=\sup_{\#\{i:a_i>0\}=k}r_j(a)^2,\qquad h_j=\max_{1\le k\le3}\sqrt{R_k}.
+\]
+The zero-spoke output forces a zero center at $o$, giving $X_{j+1}(o)\ge X_j(o)^3\ge1$. At fixed center $s$ of dimension $U$, identifying the paired spoke labels in the squared norm takes a subsum of a product of three sums. Restoring dimensions leaves $1/[D(a)U^2]$ multiplying the three child ratios. If any parent corner is zero, its spoke equals $s$, so different centers are orthogonal. Otherwise use the triangle inequality. For $(A,B,C)=(R_1,R_2,R_3)$ this gives
+\[
+ A'\le\frac{A^2+AB^2/10}{4},\qquad
+ B'\le\frac{A^2B+B^2C/10}{16},\qquad
+ C'\le\frac{(B^{3/2}+\tfrac23 C^{3/2})^2}{64},
+\]
+using $\sum_{U\ge2}U^{-4}<1/10$ and $\sum_{U\ge2}U^{-2}<2/3$. Starting with all three entries at most $9/4$, four iterations give maximum below $1/16$ (the supplied rational comparison replaces $(BC)^{3/2}$ by $\max(B,C)^3$). Once $h_j\le1/2$ these inequalities give $h_{j+1}\le h_j^2$. A uniform test at one depth therefore suffices.
+
+On the original skeleton the term with all connectors zero is a product of independent disk columns with empty rim, of norm $X_j(o)^F$. For every other term restrict paired rim labels to agree as above. A vertex of valence $v$ contributes dimension power $1-v$. A disk with $k>0$ nonzero corners costs at most $h_j^{k/3}$ when $h_j\le1$. Relative to the product norm the sum of the remainder norms is at most
+\[
+ \prod_v\left(1+h_j^{v/3}\sum_{d\ge2}d^{1-v}\right)-1
+ \le \exp(2Vh_j/3)-1
+\]
+where $V$ counts original vertices. Normalizing the two vectors costs at most twice this error, and taking counting-basis probabilities cannot increase that distance in total variation. Thus all bounded scores on distinct groups of original disks have vanishing connected correlation, uniformly for scores bounded by one.
+
+\subsection{Entering the region at small activity}
+Let $C_n$ be the unweighted integrated vertex with a single triangular cycle of label $n$ and all other labels zero. Put $A_n=\sqrt{n+1}|C_n|/C_0$. The strict comparison needed here is $\sup_{n>0}A_n<1$. A sufficient local input is that each nontrivial wedge after dividing out $\phi$ has norm at most $u(r)=\tanh(r/2)/(r/2)$. Contracting the three bivalent tensors gives a trace divided by $(n+1)^{3/2}$. Bound this trace by dimension times the product of operator norms. Integrating against the all-scalar probability measure gives $A_n\le\mathbb E u(r)<1$, since coincidence has measure zero. This argument needs no numerical value for the strict bound.
+
+At $y=0$ all seam edges vanish and fusion forces every connector to equal a common $m$. Counting the $(3^j-1)/2$ internal vertices gives
+\[
+ X_j(m,m,m)=(m+1)^{-1/2} A_m^{3^j}.
+\]
+The weighted ratios are bounded at depth five by the absolute estimate of Theorem~\ref{th:cut}, retaining the large corner powers and summing the finitely many rim outputs by fusion. From that depth onward they acquire the uniform factor $(\sup_{m>0} A_m)^{3^j-3^5}$. Fix $J$ with $h_J(0)<1/8$. At this depth the weighted corner tail is uniformly small, since the number of possible rim outputs is at most $D(a)^2$. For the remaining finitely many triples the squared norms are polynomials of bounded degree with coefficients bounded uniformly by the absolute estimate at one. Consequently $h_J(y)<1/4$ on some common real interval starting at zero.
+
+\subsection{Analyticity without a spectral simplicity assumption}
+For two empty-input disk copies with corner triples $a,b$, fix their common output rim $z$ and sum the product of the two amplitudes over identical interiors, weighting each occupied output face by $y$ once. Denote this polynomial by $G_j(z,a,b)$. For complex $y$ use the same coefficients without conjugating the activity. Set $P_j=G_j(0,o,o)$ and $g_j=G_j/P_j$. At zero $P_J=1$. Cauchy--Schwarz at real $y$ and the same uniform finite-depth polynomial bounds give, on a common complex neighborhood of zero,
+\begin{equation}\label{eq:doubled}
+ \sum_z|g_j(z,a,b)|\le
+ \frac{h^{[a\ne o]+[b\ne o]}}{[D(a)D(b)]^\beta}
+\end{equation}
+where brackets denote indicators, initially at $j=J$, with $\beta=1$, $h=1/2$. For $a=b=o$ the only rim is zero.
+
+At the next split drop equality constraints on duplicated child labels in the absolute sum. The two center sums separate. After restoring the parent dimension power, the cost per triple is at most $1+2h^3/3$ for $o$ and $(h^2+2h^3/3)/2$ otherwise. Indeed at zero center a nonzero corner touches two children, while a positive center touches all three. In $\lambda_j=P_{j+1}/P_j^3$ the centers must coincide because the spokes agree and all parent corners vanish. Thus $|\lambda_j-1|\le h^6/10$. Dividing the product of the two costs by $1-h^6/10$ preserves \eqref{eq:doubled} with $h'=h^2$ for $h\le1/2$. The case of two empty triples follows by normalization. No denominator vanishes in this iteration.
+
+Closing both copies gives $|\mathcal R_{j,N}/P_j^F-1|\le\exp(4Vh_j/3)-1$ with the iterated bound $h_j$. Taking local logarithms real at zero yields
+\[
+ \pi_N(y)=\lim_j f^{-1}\log\mathcal R_{j,N}(y)
+ =3^{-J}\log P_J+\sum_{i\ge J}3^{-i-1}\log\lambda_i .
+\]
+Convergence is locally uniform, as is the cutoff limit by fixed-depth domination followed by the uniform series bound. Cauchy's formula gives convergence of derivatives on smaller disks.
+
+A nonempty configuration of the pinned disk has at least three occupied faces. In the dual graph the occupied edges have no vertex of degree one. With three vertices they form a triangle, necessarily the three children of one newest split. Each child has at most one external neighbor and two parents share at most one edge. The spokes all have one common positive label $n$. The other zero edges connect the remaining vertices to the rim, so the center is forced to $n$ and all other connectors vanish. Each child supplies the triangular cycle with its quarter weights, giving total amplitude of magnitude $(n+1)A_n^3$. There are $3^{j-1}$ possible centers. Since $P_j(0)=1$ and the lower coefficients vanish, extracting the cubic coefficient of $3^{-j}\log P_j$ proves \eqref{eq:cubic}. The mean and variance per face follow by applying $y\partial_y$ and $(y\partial_y)^2$ to $\pi_N$. Their leading terms are $3b_N y^3$ and $9b_N y^3$. This proves Theorem~\ref{th:dilute}.

@@ -1,0 +1,77 @@
+\section{The original activity at large Immirzi parameter}\label{sec:large}
+We give a sufficient regime where the argument reaches $y=1$. The constants are deliberately coarse. Throughout this section use the unshifted principal-series parameter $\gamma n/2$, including zero on scalar links. The specific magnetic integral and the independent angular averages below are essential physical inputs.
+
+\begin{theorem}[Large real parameter]\label{th:large}
+For $|\gamma|\ge10^4$ under the physical wedge and angular conventions specified here, the empty-boundary return at $y=1$ factorizes across the original faces with total variation error $O_\Sigma(e^{-c2^j})$, uniformly in cutoff. Its limiting log return per face is analytic for $|y|<26/25$.
+\end{theorem}
+The proof constructs bounds directly on the pinned column. This regime does not decide the same question at $\gamma=0.37$.
+
+\subsection{An oscillatory trace bound}
+Let $G=|\gamma|$, $d=n+1$, $r_0=\min(1,r)$ and write $t,o$ for trace and operator norms of one unstripped wedge. Up to unitary endpoint rotations the magnetic entry $k$ divided by $\phi$ is
+\[
+ d\int_0^1 f_k(s)e^{i\gamma nr(s-1/2)}\,ds,\qquad
+ f_k(s)=\binom nk u(s)^k u(1-s)^{n-k},\qquad
+ u(s)=\frac{\sinh(rs)}{\sinh r}.
+\]
+Since $u(s)\le s$, the beta integral gives $o\le\phi$. For $n>0$ the stronger $o/\phi\le\tanh(r/2)/(r/2)$ used in Section~\ref{sec:factor} follows by H\"older interpolation between the two equal endpoint integrals. At an endpoint substitute $v=u(s)$ to obtain the expectation of $\sinh r/[r\sqrt{1+v^2\sinh^2r}]$ against $d v^n\,dv$ (here $d=n+1$). The integrand decreases and the probability shifts to larger $v$ as $n$ increases. At $n=1$ the expectation is $2\tanh(r/2)/r$.
+
+Log concavity gives total variation $2\max f_k$ after extension by zero. Integration by parts therefore bounds the absolute stripped entry by $2d\max f_k/(Gnr)$. Put $H_r=\log(\sinh r/r)\ge r_0^2/7$, using $\sinh r/r\ge1+r^2/6$. Convexity of $\log(\sinh x/x)$ follows from $x^{-2}-\sinh^{-2}x\ge0$. Thus $u(s)\le s\exp(-(1-s)H_r)$, and for $k\le n/2$ the resulting penalty is at least $kH_r$ in the exponent. The maximum binomial probability at $p=k/n$ is bounded for $k\ge1$ by $k^{-1/2}$. Indeed Fourier inversion bounds it by the average of $\exp(-2np(1-p)\sin^2(\theta/2))$ on $[-\pi,\pi]$. Using $\sin(|\theta|/2)\ge|\theta|/\pi$ and extending the Gaussian integral gives $\sqrt\pi/(2\sqrt{2np(1-p)})\le k^{-1/2}$. Reflecting $k$ and integrating the decreasing majorant gives
+\[
+ \sum_k\max f_k\le 2+2\sqrt{\pi/H_r}
+ \le(2+2\sqrt{7\pi})/r_0<12/r_0 .
+\]
+Since $d/n\le2$, for $n>0$ we have
+\begin{equation}\label{eq:tracecap}
+ t\le\phi\min\{d,48/(Grr_0)\}.
+\end{equation}
+The scalar wedge has $t=o=\phi$.
+
+\subsection{Two scalar estimates}
+We record constants to specify the measure dependence of the argument. For $x\ge1$,
+$\phi(\operatorname{arcosh}x)=\int_0^\infty (x+\cosh t)^{-1}dt=:f(x)$
+by the half-angle substitution. Hence $f$ is log convex by H\"older. At fixed radii around the pinned frame, Jensen applied to the log of the six remaining factors and then to the exponential gives a lower bound by their product at mean coshes $\cosh r_i\cosh r_k$. Also $xf(x)\ge\log(2x)$ since $r\coth r-\log(2\cosh r)$ decreases to zero. Applying the arithmetic-geometric mean inequality to $\log2+\log\cosh r_i+\log\cosh r_k$ yields
+\[
+ C_0\ge\left[\int_0^\infty
+ \frac{r\sinh r}{\cosh^3 r}(\log2+2\log\cosh r)^{3/2}dr\right]^4
+ \ge(3-\log2)^6/16>9.
+\]
+The radial weight has integral $1/2$ by parts and normalized mean of $\log\cosh r$ equal to $3/2-\log2$ by substituting $\tanh r$.
+
+Under the normalized scalar law the expectation of $1/(rr_0)$ on any edge is at most 12. To see this condition on all frames except one endpoint, taking a free endpoint. Its distance to the other has density proportional to $r\sinh r\,F(r)$ where $F$ is the rotation average of the product of the other three incident scalar factors. For $h=r\coth r-1$ the radial Laplacian gives $\Delta h=2$ and $\Delta\log\phi=-1-(\coth r-1/r)^2\ge-2$. The log of a positive average has Laplacian equal to a weighted mean of log Laplacians plus a nonnegative gradient variance. Thus $\Delta\log F\ge-6$, and radial integration from zero shows $F e^{3h}$ is nondecreasing. The expectation of the decreasing weight is at most that under density proportional to $r\sinh r\,e^{-3h}$. Its mass on $[0,1]$ exceeds $1/9$ by $h\le r^2/3$ (differentiate $(1+r^2/3)\sinh r-r\cosh r$). The weighted numerator there is at most $\sinh 1<1.2$, and elsewhere the weight is at most one. This proves the assertion.
+
+\subsection{The pinned leaf}
+Only a four-node subgraph can carry nonzero labels. Split each wedge by singular values between its endpoints. At a node with normalized singlet $v$ and positive endpoint operators $S_i$ the squared node norm is $b=\langle v,(\otimes_i S_i)v\rangle$. Designate one scalar leg. For each of the other three, Schur reduction gives $b\le(t_i/d_i)\prod_{k\ne i}o_k$. Use the geometric mean of these bounds for $b^{3/2}$, leaving one factor $b$ in $b^{5/2}$. Pin this node by simultaneous group invariance. The remaining four radial directions are independent under the product frame measure, so the angular average of the last $b$ is $\prod_i t_i/d_i$ by irreducibility. The scalar spectator has $d=1$ and $t=o=\phi$. H\"older over the five nodes, each with its own pinning, gives the absolute entry before quarter weights divided by $C_0$ at most
+\[
+ C_0^{-1}\prod_{\text{ten edges}}d^{-3/5}J_d^{2/5},\qquad
+ J_d=\int_0^\infty t^{3/2}o\,\sinh^2 r\,dr .
+\]
+Here each edge occurs twice. We have $J_1\le60$ by integrating $r^{5/2}/\sqrt{\sinh r}$, using $r^2$ below one and $\sqrt{2/(1-e^{-2})}\,r^{5/2}e^{-r/2}$ above. For $d>1$ use powers $1/8$ and $11/8$ on the two bounds in \eqref{eq:tracecap}. This gives $J_d\le15d^{1/8}(48/G)^{11/8}$. After removing these parameters the integrand is bounded by $r^{-3/4}$ below one and $2r^{9/8}e^{-r/2}$ above, costing at most $4+11$ by $r^{9/8}\le(7r+r^2)/8$.
+
+No active node has degree one. Five or six positive edges give at most $90000(48/G)^{11/4}\prod d^{-11/20}$ over the six available dimensions, since $15^2 60^2/9=90000$. After squaring and restoring quarter powers each output costs $d^{-3/5}$. A fusion range between dimensions $A,B$ contains at most $\min(A,B)$ labels, so the sum costs at most $(5/2)(AB)^{1/5}$. Taking a square root gives a norm bound $360000(48/G)^{11/4}D(a)^{-7/20}$.
+
+With three or four positive edges the graph is one cycle of common dimension $d$. A cycle of length $k$ gives a trace divided by $d^{k/2}$. Use \eqref{eq:tracecap} once and stripped operator norms elsewhere. The scalar expectation gives $576/G$ before the dimension and quarter powers. A triangle containing the output node retains $d^{-1}$, a triangle avoiding it $d^{-3/2}$ and a four-cycle $d^{-3/2}$. For given corners there is at most one such sparse output because the occupied edges opposite the output node fix the rest of the cycle. These rows are disjoint from the dense ones. At $G\ge10^4$,
+\[
+ (576/G)^2+[360000(48/G)^{11/4}]^2<1/36 .
+\]
+Thus $X_0(a)\le D(a)^{-7/20}/6$ for $a\ne o$ at unit activity, while $X_0(o)=1$.
+
+\subsection{The first join}
+The preceding estimate by itself would require summing $U^{1-3(.35)}$ over centers. Retain both copies of every spoke weight instead. For $|y|\le26/25$ put $|y|^{1/2}$ on occupied faces in a one-copy majorant. For a nonzero corner triple the preceding estimates give the following entrywise bounds with $d_e$ the three output dimensions.
+\[
+ \begin{array}{ll}
+ pD(a)^{-1/2}\prod_e d_e^{-1/4}&\text{on the sparse output},\\
+ qD(a)^{-11/20}\prod_e d_e^{-3/10}&\text{on dense outputs},
+ \end{array}
+ \qquad p=.059,\quad q=.039 .
+\]
+The constants include $\sqrt{26/25}$ even if the output is empty. For $U>1$ all children have a nonzero connector. Choose $k$ dense children and sum the squared product counting each distinct output once. A dense outer edge costs at most $(5/2)(AB)^{1/5}$ as before. Sparse ones are fixed. A spoke from dimension $A$ to $U$ joining two dense children costs at most $8(A/U)^{.4}$. For $U\le2A$ use $\sum d^{-1.2}\le6$, and for $U>2A$ use at most $A$ choices with $d\ge U/2$. Any spoke touching a sparse child is fixed and costs at most $2(A/U)^{.4}$ since the combined squared exponent is at least one.
+
+After square roots, each old corner retains at least $2(.55-.1)-.2=.7$. The three spokes give $U^{-.6}$, the child connectors $U^{-1.5-.05k}$. Summing with weight $U$ costs at most $1/(.1+.05k)$. There are $\binom k2$ spokes between dense children. Using $\sqrt8<3$ and $\sqrt{5/2}<1.6$ bounds the positive-center norm by $C D(a)^{-.7}$ where
+\[
+ C=\sum_{k=0}^3\binom3k
+ \frac{3(1.6)^k 2^{\binom k2} p^{3-k}q^k}{.1+.05k}<.07 .
+\]
+At $U=1$ a nonzero parent has at least two children with nonzero corner triples. Dropping spoke identifications and using $\sqrt{26/25}/6<.17$ costs at most $.17^2D(a)^{-.7}$. At $a=o$ the empty term is orthogonal to all positive centers by fusion. Hence $|P_1-1|\le C^2$ even for complex activity. Cauchy--Schwarz yields \eqref{eq:doubled} with $\beta=.7,h=.11$, since $(C+.17^2)(1+C)/(1-C^2)<.11$ and $(C+.17^2)^2/(1-C^2)<.11^2$.
+
+\subsection{Propagation of the complex bound}
+Restore $D^{2\beta}$ at each subsequent split. The cost per triple is at most $1+20h^3$ if zero, and $h^2+20h^3$ otherwise, by $\sum_{U\ge2}U^{1-3\beta}\le10$. In $\lambda_j$ the centers coincide and $|\lambda_j-1|\le h^6\sum_{U\ge2}U^{2-6\beta}\le h^6$. Dividing the two costs by $1-h^6$ preserves \eqref{eq:doubled} with $\beta'=2\beta$ and $h'=5h^2$ for $h\le.11$. Indeed $(1+20h)(1+20h^3)<5(1-h^6)$ and $(1+20h)^2<25(1-h^6)$ there. Thus $5h$ decays by repeated squaring. From depth two $\beta\ge1$, so the diagonal bound at $y=1$ implies the product estimate of Section~\ref{sec:factor}. The doubled closure and log series there apply throughout the disk with $J=1$. The fixed-depth sums converge by the first-join and center estimates. This proves Theorem~\ref{th:large}. Failure of these sufficient inequalities at smaller $G$ would leave both persistence and decay possible.
