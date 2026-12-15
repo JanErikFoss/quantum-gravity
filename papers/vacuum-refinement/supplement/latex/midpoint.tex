@@ -14,6 +14,9 @@ Put $v_m=K_m\Omega$ on the one-step disk. We will use the following conditions i
 \end{itemize}
 The candidate row in (P) is the six-spoke loop described in H4. The maximizing connector for a column can differ from the one maximizing the operator norm. Even at the same connector a row can annihilate one vector and couple to another. We therefore keep (P) distinct from H4. Condition (B) concerns two fixed-label entries, a triangle and a four-cycle. No lower bound uniform in $n$ is required.
 
+\paragraph{A check on the logic of the overlap tests.}
+Take a two-state kernel with all entries one. Its tensor cube has a unique maximizing direction proportional to $(1,\ldots,1)$. In the eight-dimensional input space append the row $(1,-1,0,\ldots,0)$ to the cube. Its empty entry is nonzero, yet it kills the maximizing direction and its norm $\sqrt2$ is below the original singular value $8$. The operator norm is unchanged. Conversely the row $(0,1,0,\ldots,0)$ increases the norm while leaving the empty column unchanged. These are algebraic counterexamples to deriving either row test from the other. For the ordered physical disk it is the additional sign and positivity argument in Section~\ref{sec:routing} that connects them.
+
 \begin{theorem}[Intermediate seam]\label{th:mid}
 Assume H1--H3 and (P). For some fixed finite $M$ and positive $d,c$, uniformly in the common cutoff and for sufficiently large depth,
 \[

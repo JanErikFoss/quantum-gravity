@@ -1,0 +1,89 @@
+% Native LaTeX picture geometry. Coordinates are in points.
+\newcommand{\inkold}{\special{color push rgb 0.12 0.19 0.29}\linethickness{.85pt}}
+\newcommand{\inknew}{\special{color push rgb 0.02 0.40 0.48}\linethickness{1.2pt}}
+\newcommand{\inklight}{\special{color push rgb 0.56 0.61 0.66}\linethickness{.62pt}}
+\newcommand{\inkend}{\special{color pop}}
+\newcommand{\ptnode}[2]{\put(#1,#2){\makebox(0,0){$\bullet$}}}
+\newcommand{\pttext}[3]{\put(#1,#2){\makebox(0,0){#3}}}
+\newcommand{\edgeline}[6]{\qbezier(#1,#2)(#3,#4)(#5,#6)}
+\newcommand{\rimtriangle}{%
+\edgeline{4}{6}{60}{6}{116}{6}\edgeline{4}{6}{32}{54}{60}{102}\edgeline{60}{102}{88}{54}{116}{6}}
+\newcommand{\rimnodes}{\ptnode{4}{6}\ptnode{116}{6}\ptnode{60}{102}}
+\newcommand{\threelegs}{%
+\edgeline{4}{6}{32}{22}{60}{38}\edgeline{116}{6}{88}{22}{60}{38}\edgeline{60}{102}{60}{70}{60}{38}}
+\newcommand{\splitfigure}{%
+\begin{figure}[htbp]
+\centering\small
+\setlength{\unitlength}{1pt}
+\begin{picture}(426,140)(0,-19)
+\put(2,0){\begin{picture}(120,113)
+\inkold\rimtriangle\inkend\rimnodes
+\pttext{60}{112}{$c$}\pttext{2}{-3}{$a$}\pttext{118}{-3}{$b$}
+\pttext{60}{-12}{One face}
+\end{picture}}
+\put(153,0){\begin{picture}(120,113)
+\inkold\rimtriangle\inkend\inknew\threelegs\inkend\rimnodes\ptnode{60}{38}
+\pttext{51}{46}{$p$}\pttext{60}{17}{$X_3$}\pttext{82}{35}{$X_1$}\pttext{38}{35}{$X_2$}
+\pttext{60}{-12}{Three children}
+\end{picture}}
+\put(304,0){\begin{picture}(120,113)
+\inkold\rimtriangle\inkend
+\inklight
+\edgeline{4}{6}{32}{11.33}{60}{16.67}\edgeline{116}{6}{88}{11.33}{60}{16.67}
+\edgeline{4}{6}{22.67}{27.33}{41.33}{48.67}\edgeline{60}{102}{50.67}{75.33}{41.33}{48.67}
+\edgeline{116}{6}{97.33}{27.33}{78.67}{48.67}\edgeline{60}{102}{69.33}{75.33}{78.67}{48.67}
+\inkend\inknew\threelegs
+\edgeline{60}{38}{60}{27.33}{60}{16.67}
+\edgeline{60}{38}{50.67}{43.33}{41.33}{48.67}
+\edgeline{60}{38}{69.33}{43.33}{78.67}{48.67}\inkend
+\rimnodes\ptnode{60}{38}\ptnode{60}{16.67}\ptnode{41.33}{48.67}\ptnode{78.67}{48.67}
+\pttext{60}{-12}{Nine grandchildren}
+\end{picture}}
+\end{picture}
+\caption{Two simultaneous subdivisions. In the middle panel $X_1,X_2,X_3$ refer to the lower child, in opposite-vertex order. The right panel highlights all six edges incident on $p$. The corresponding dual edges form a loop and supply the extra output row used for the occupation estimates.}\label{fig:split}
+\end{figure}}
+\newcommand{\vertexfigure}{%
+\begin{figure}[htbp]
+\centering\small\setlength{\unitlength}{1pt}
+\begin{picture}(412,138)(0,-8)
+\inklight
+\edgeline{20}{73}{53}{94}{86}{115}\edgeline{86}{115}{119}{94}{152}{73}
+\edgeline{20}{73}{86}{73}{152}{73}\inkend
+\inkold
+\edgeline{20}{73}{32}{41}{44}{9}\edgeline{20}{73}{74}{41}{128}{9}
+\edgeline{86}{115}{65}{62}{44}{9}\edgeline{86}{115}{107}{62}{128}{9}
+\edgeline{152}{73}{98}{41}{44}{9}\edgeline{152}{73}{140}{41}{128}{9}\inkend
+\inknew\edgeline{44}{9}{86}{9}{128}{9}\inkend
+\ptnode{20}{73}\ptnode{86}{115}\ptnode{152}{73}\ptnode{44}{9}\ptnode{128}{9}
+\pttext{11}{78}{$p$}\pttext{86}{125}{$l$}\pttext{161}{78}{$o$}
+\pttext{34}{5}{$u$}\pttext{138}{5}{$v$}\pttext{86}{0}{$c$}
+\put(188,101){\small Input path $u$--$p$--$v$ carries $x$}
+\put(188,81){\small Output path $u$--$l$--$v$ carries $z$}
+\put(188,61){\small Base path $u$--$o$--$v$ carries $b$}
+\put(188,41){\small Direct link $u$--$v$ carries $c$}
+\put(188,21){\small Scalar triangle $p$--$l$--$o$--$p$}
+\end{picture}
+\caption{The complete five-node vertex in the reflected cell. The two four-leg channels are at $u,v$. The three light edges supply the scalar measure in H1. The direct link gives the inner product of two transported lowest-type inclusions. Only dots indicate nodes.}\label{fig:vertex}
+\end{figure}}
+\newcommand{\reflectionfigure}{%
+\begin{figure}[htbp]
+\centering\small\setlength{\unitlength}{1pt}
+\begin{picture}(420,148)(0,-18)
+\put(23,3){\begin{picture}(120,120)
+\inkold\rimtriangle\inkend\inknew\threelegs\inkend
+\rimnodes\ptnode{60}{38}\pttext{60}{114}{$c$}\pttext{-6}{5}{$b$}\pttext{126}{5}{$b$}
+\pttext{36}{42}{$T_k$}\pttext{84}{42}{$T_k$}
+\pttext{60}{17}{$W_j(s)$}\pttext{60}{29}{$s$}
+\pttext{22}{62}{$h$}\pttext{98}{62}{$h$}\pttext{67}{72}{$k$}
+\pttext{60}{-13}{Reflected pair}
+\end{picture}}
+\pttext{210}{58}{$\Longrightarrow$}
+\put(276,3){\begin{picture}(120,120)
+\inkold\rimtriangle\inkend\inknew\threelegs\inkend
+\rimnodes\ptnode{60}{38}\pttext{60}{114}{$b$}\pttext{-6}{5}{$b$}\pttext{126}{5}{$b$}
+\pttext{39}{42}{$W$}\pttext{81}{42}{$W$}\pttext{60}{17}{$W$}\pttext{60}{29}{$c$}
+\pttext{60}{-13}{Three copies, empty rim}
+\end{picture}}
+\end{picture}
+\caption{Adaptive reflection. Left, the two tested children share channel $k$ and contribute $T_k^\top W_j(s)T_k$. The lower test can depend on the target vector $T_kh$ but must stay positive at every center in the sum. Right, applying the same gluing pattern to three copies of $W=W_j(c)$ gives the trace of a cube. The two panels illustrate the lower and upper comparisons of \eqref{eq:reflect}, respectively.}\label{fig:reflection}
+\end{figure}}
