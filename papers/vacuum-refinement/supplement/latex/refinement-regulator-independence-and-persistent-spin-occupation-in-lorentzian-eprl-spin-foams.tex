@@ -2,7 +2,7 @@
 \usepackage[letterpaper,margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs}
 \usepackage[hidelinks]{hyperref}
-\newcommand{\papername}{Refinement and spin cutoff removal for the Lorentzian EPRL vacuum transfer}
+\newcommand{\papername}{Refinement, regulator independence and persistent spin occupation in Lorentzian EPRL spin foams}
 \hypersetup{pdftitle={\papername},pdfauthor={Jan Erik Sola Foss}}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -18,7 +18,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-A bound on a spin sum at fixed triangulation can deteriorate each time a triangle is subdivided. We study this problem for a real, ordered Lorentzian EPRL transfer with vacuum exterior under simultaneous one-to-three subdivision of a triangulated two-sphere. Under explicit local estimates and sewing identities we prove that the logarithm of the operator norm per final triangle has the same limit along every joint removal of the spin cutoff and refinement regulator. The limit is independent of the initial sphere. The proof reflects a disk against a test chosen for its open channel. This compares arbitrary boundary labels with a disk whose boundary spins vanish, even when a local Gram matrix is singular. Under an additional nine-triangle overlap condition, every extremal transfer eigenstate has positive mean density of faces carrying bounded nonzero spins from two generations. The result controls a growth rate and a seam statistic. Convergence of physical transition amplitudes remains open.
+A bound on a spin sum at fixed triangulation can deteriorate each time a triangle is subdivided. We study this problem for a real, ordered Lorentzian EPRL transfer with vacuum exterior under simultaneous one-to-three subdivision of a triangulated two-sphere. Under explicit local estimates and sewing identities we prove that the logarithm of the operator norm per final triangle has the same limit along every joint removal of the spin cutoff and refinement regulator. The limit is independent of the initial sphere. The proof reflects a disk against a test chosen for its open channel. This compares arbitrary boundary labels with a disk whose boundary spins vanish, even when a local Gram matrix is singular. Under an additional nine-triangle overlap condition, every extremal transfer eigenstate has positive mean density of faces carrying bounded nonzero spins from two generations. For a two-step return with empty ends, an additional column condition yields exponential suppression of low occupation. We bound the classical mutual information across any fixed original cut independently of the spin cutoff. Convergence of physical transition amplitudes remains open.
 \end{abstract}
 
 \section{Two questions about a growing triangulation}
@@ -245,7 +245,7 @@ Multiply each leaf by $a(X)b(Y)$ for input $X$ and output $Y$, with the same two
 
 For pointwise convergence of such factors, H3 gives convergence at fixed depth uniformly in $N$. Indeed each subbox difference is bounded entrywise by the full absolute history sum weighted by the absolute difference of the two products of factors. This tends to zero by domination, also in the square sum over ends. Approximate the limiting rates first at one large depth. Their convergence under pointwise changes of the factors is therefore uniform in cutoff. This completes Theorem~\ref{th:rate}.
 
-\section{The cost of freezing earlier edges}
+\section{The cost of freezing earlier edges}\label{sec:freeze}
 Suppress the depth and write $S=S_{j,N}$. Freeze all older edges to zero on both slices. Each newest star then has three equal spokes by trivalent admissibility. The compressed operator is exactly \eqref{eq:close} with $D_{j,m}$ replaced by $K_m$ and $F$ by $f/3$. Its limiting log norm per face is
 \[
  h_N=\tfrac13\log\max_m\norm{K_m}.
@@ -297,13 +297,18 @@ The symmetric rate is $t/2$ and the one-sided rate is $\max(0,t/2)$. Each extrem
 
 Prescribing boundary data would change the question. For example, the normalized intermediate seam in a two-step return from a fixed vector $\chi$ has probabilities proportional to $|\langle x,S\chi\rangle|^2$. This distribution need not coincide with that of an extremal eigenstate. Trivalent occupation alone fixes neither a nondegenerate volume nor a physical area scale. The transfer eigenvalue equation has not been identified with the physical constraints.
 
+\input{midpoint}
+\input{information}
+
 \paragraph{Computational checks.}
-The companion Julia files test reflected contractions, the passage from product tests to operator bounds, the exponent margins, the hard projection and signed response examples. The two suites contain 559 and 4,154 assertions respectively. They use finite examples and synthetic tensors. They neither integrate the physical Lorentzian vertex nor certify H1--H4, $\Delta$ or $M$.
+The companion Julia files test reflected contractions, the passage from product tests to operator bounds, the exponent margins, the hard projection and signed response examples. Separate checks cover the prescribed input, reflected pairs, truncation of the connector sums and conditional information. They use finite examples and synthetic tensors. They neither integrate the physical Lorentzian vertex nor certify H1--H4, $\Delta$ or $M$.
 
 \paragraph{Research and authorship.}
 Jan Erik Sola Foss initiated the project. GPT-6.3 agents in OpenAI Codex developed the arguments and code, performed computational checks, reviewed literature and drafted this manuscript. Independent specialist review is pending.
 
 \begin{thebibliography}{9}
+\bibitem{wolf} M. M. Wolf, F. Verstraete, M. B. Hastings and J. I. Cirac,
+\emph{Area laws in quantum systems: mutual information and correlations}, \arx{0704.3906}.
 \bibitem{refine} S. K. Asante, B. Dittrich and S. Steinhaus,
 \emph{Spin foams, Refinement limit and Renormalization}, \arx{2211.09578}.
 \bibitem{eprl} J. Engle, E. Livine, R. Pereira and C. Rovelli,

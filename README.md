@@ -18,7 +18,7 @@ Which two amplitudes let an observer distinguish preparations that look identica
 
 ## Spin sums and refinement
 
-**[Refinement and spin cutoff removal for the Lorentzian EPRL vacuum transfer](papers/vacuum-refinement/README.md)** · [PDF](papers/vacuum-refinement/refinement-and-spin-cutoff-removal-for-the-lorentzian-eprl-vacuum-transfer.pdf) · Draft
+**[Refinement, regulator independence and persistent spin occupation in Lorentzian EPRL spin foams](papers/vacuum-refinement/README.md)** · [PDF](papers/vacuum-refinement/refinement-regulator-independence-and-persistent-spin-occupation-in-lorentzian-eprl-spin-foams.pdf) · Draft
 
 Can the growth per triangle forget the order of the two limits while retaining a measurable contribution from older spins?
 

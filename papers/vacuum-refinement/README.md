@@ -1,6 +1,6 @@
-# Refinement and spin cutoff removal for the Lorentzian EPRL vacuum transfer
+# Refinement, regulator independence and persistent spin occupation in Lorentzian EPRL spin foams
 
-[Research collection](../../README.md) · Jan Erik Sola Foss · 15 December 2026 · **[Read the PDF](refinement-and-spin-cutoff-removal-for-the-lorentzian-eprl-vacuum-transfer.pdf)**
+[Research collection](../../README.md) · Jan Erik Sola Foss · 15 December 2026 · **[Read the PDF](refinement-regulator-independence-and-persistent-spin-occupation-in-lorentzian-eprl-spin-foams.pdf)**
 
 *Does the order of taking the spin cutoff away and refining the sphere change the growth per triangle?*
 
@@ -13,6 +13,6 @@ Freezing all edges from earlier rounds costs a strictly positive amount in this 
 <details>
 <summary>Source and computational checks</summary>
 
-[LaTeX source](supplement/latex/refinement-and-spin-cutoff-removal-for-the-lorentzian-eprl-vacuum-transfer.tex) · [Reproduction guide and evidence](supplement/README.md)
+[LaTeX source](supplement/latex/refinement-regulator-independence-and-persistent-spin-occupation-in-lorentzian-eprl-spin-foams.tex) · [Reproduction guide and evidence](supplement/README.md)
 
 </details>

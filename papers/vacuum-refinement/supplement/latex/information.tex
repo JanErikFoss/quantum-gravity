@@ -1,0 +1,60 @@
+\section{Information across an old cut}\label{sec:cut}
+Positive occupation need not imply transmission of information. Partition the original faces into two groups. Let $Z$ denote the labels on their shared edges and $X,Y$ the remaining observed seam labels on the respective sides of the cut, all measured under \eqref{eq:return}. The letter $Z$ in this section denotes a tuple, distinct from the count $Z_M$. Use natural logarithms. The distinction between total information and individual correlations also occurs in the study of area laws \cite{wolf}. Here the cut is combinatorial and no physical area is assigned.
+
+\subsection{What a reflected pair measures}
+For a diagnostic, glue two identical ordered disks along the rim with reflected identifications. After the first split this gives a triangular bipyramid. At fixed shared labels $z$ form the matrix
+\[
+ L_z(x,a)=\sqrt{\prod_{i=1}^3(a_i+1)}\,
+ B_j(\Omega\to x;\ z,a)
+\]
+with columns indexed by corner connectors. Vacuum input leaves each allowed edge channel unique. The amplitude on the pair is $(L_z L_z^\top)_{xy}$. For the same bounded real score $u_z$ on each side put
+\[
+ G_z=L_z^\top L_z,\quad H_z=L_z^\top\operatorname{diag}(u_z)L_z,\quad
+ \mathcal Z=\sum_z\norm{G_z}_F^2,\quad p_z=\norm{G_z}_F^2/\mathcal Z .
+\]
+On nonempty sectors define $m_z=\langle G_z,H_z\rangle_F/\norm{G_z}_F^2$ and $m=\sum_z p_zm_z$. Expanding the squared amplitude gives one-score numerator $\langle G_z,H_z\rangle_F$ and two-score numerator $\norm{H_z}_F^2$ in each sector. Hence
+\[
+ \operatorname{Cov}(u_{\rm left},u_{\rm right})
+ =\mathcal Z^{-1}\sum_z\norm{H_z-m_zG_z}_F^2
+   +\sum_z p_z(m_z-m)^2 .
+\]
+The second term is entirely explained by the labels read on both sides. The first survives conditioning on them and retains off-diagonal connector terms. The identities hold in finite boxes and extend at sufficiently large fixed depth by the absolute bounds below. Even a strictly positive finite-depth covariance could vanish in the limit.
+
+\begin{theorem}[Information in the seam measurement]\label{th:cut}
+Under the absolute disk estimates and the real vacuum conventions, for a fixed partition and all sufficiently large $j$,
+\[
+ I((Z,X);(Z,Y))=H(Z)+I(X;Y\mid Z)\le C_\Sigma(3/2)^j .
+\]
+The constant is independent of cutoff. Neither a uniform bound on the number of labels nor the adaptive reflection argument is needed.
+\end{theorem}
+\begin{proof}
+View $S\Omega$ as a matrix $A$ on row indices $(Z,X)$ and column indices $(Z,Y)$ with different $Z$ blocks set to zero. This duplicates a measured label isometrically. We have $\norm A_F\ge1$. Retaining both corner powers in each absolute join bounds a disk column at rim dimensions $d_i$ by
+$\exp(C3^j)\prod_i d_i^{-b_j}$ with $b_j=.79\cdot2^{j-1}$.
+Fix all original connectors and edge outputs. The matrix is then an outer product because each original channel is unique. Its nuclear norm (sum of singular values) is the product of vector norms including the vertex weights. At fixed connectors an edge $uv$ allows at most $d_ud_v$ outputs. Thus the sum of nuclear norms over original edge labels is bounded by
+\[
+ \exp(C_\Sigma3^j)\prod_v d_v^{1+\operatorname{val}(v)-b_j\operatorname{val}(v)} .
+\]
+For $j\ge5$ one may remove $d_v^{-b_j}$ at any single vertex and retain summability at every vertex. Let $A_B$ keep only original connectors through label $B$, leaving all interior sums unchanged. By the triangle inequality and a union bound,
+\[
+ \norm{A-A_B}_*/\norm A_F
+ \le\exp(C'_\Sigma3^j-b_j\log(B+1)).
+\]
+Take $B=\lceil\exp(K(3/2)^j)\rceil$ for a fixed sufficiently large $K$. The right side is then at most $\varepsilon_j=e^{-3^j}$. Each retained edge output is at most $2B$. If $V,E$ count original vertices and edges, the rank of $A_B$ is at most $R=(B+1)^V(2B+1)^E$. For $D=A/\norm A_F$ we obtain
+\[
+ \norm D_*\le\sqrt R(1+\varepsilon_j)+\varepsilon_j .
+\]
+This estimate controls the coherent matrix, without assigning probabilities to connector histories.
+
+For completeness let $P_{ik}=|D_{ik}|^2$ have marginals $p_i,q_k$. Omit zero rows and columns. Jensen's inequality yields
+\[
+ I\le2\log\sum_{i,k}\frac{P_{ik}^{3/2}}{\sqrt{p_iq_k}}
+ \le 2\log\norm D_* .
+\]
+Indeed the matrix $\operatorname{sgn}(D_{ik})P_{ik}/\sqrt{p_iq_k}$ is a contraction by Cauchy--Schwarz under $P$ applied to $|u_i|/\sqrt{p_i}$ and $|v_k|/\sqrt{q_k}$. Pair it with $D$ using the singular value expansion. Finite rectangular truncations of the nonnegative sum justify this step on countable supports. The negative part of the log likelihood is integrable by $-t\log t\le1/e$ on $[0,1]$ against the product law. Taking logs of the rank estimate and applying the chain rule proves the result.
+\end{proof}
+
+For finite lists of local measurements $U_i,W_i$ on opposite sides put $P_i=(Z,U_{<i},W_{<i})$. Expand the information between lists first by the left index, then split the right list into past, present and future. Dropping nonnegative terms gives
+\[
+ \sum_i I(U_i;W_i\mid P_i)\le I(X;Y\mid Z).
+\]
+For scores in $[-1,1]$ their conditional covariance $c_i$ is bounded by twice the conditional total variation from the product law. Pinsker's inequality then gives $\sum_i\mathbb E c_i^2\le 2C_\Sigma(3/2)^j$. For lists of length comparable to $2^j$, the mean squared conditional covariance is $O((3/4)^j)$. The lists must be computed locally without exchanging results. A single copied fair bit repeated at every position has perfect unconditional correlations but costs only $\log 2$ in total. Thus the bound does not exclude a collective mode.
