@@ -21,10 +21,13 @@
 A bound on a spin sum at fixed triangulation can deteriorate each time a triangle is subdivided. We study this problem for a real, ordered Lorentzian EPRL transfer with vacuum exterior under simultaneous one-to-three subdivision of a triangulated two-sphere. Under explicit local estimates and sewing identities we prove that the logarithm of the operator norm per final triangle has the same limit along every joint removal of the spin cutoff and refinement regulator. The limit is independent of the initial sphere. The proof reflects a disk against a test chosen for its open channel. This compares arbitrary boundary labels with a disk whose boundary spins vanish, even when a local Gram matrix is singular. Under an additional nine-triangle overlap condition, every extremal transfer eigenstate has positive mean density of faces carrying bounded nonzero spins from two generations. For a two-step return with empty ends, an additional column condition yields exponential suppression of low occupation. We bound the classical mutual information across any fixed original cut independently of the spin cutoff. Factorization holds at sufficiently small activity and at unit activity for $|\gamma|\ge10^4$ under the specified wedge conventions. Convergence of physical transition amplitudes remains open.
 \end{abstract}
 
-\section{Two questions about a growing triangulation}
+\section{Growth, occupation and correlations}
 Suppose that a triangle is divided into three by joining a new vertex to its corners. Repeat this operation on every triangle. After many rounds, could the leading growth of a transfer come entirely from spins on the last set of spokes? A useful way to ask this question is to compare the full operator with its compression obtained by fixing every earlier seam spin to zero. The compressed operator separates into tensor powers. The full operator allows adjacent occupied triangles, shared channels and signed matrix elements.
 
-Two limits intervene even before making the comparison. The spin cutoff controls the size of each label, while subdivision increases the number of labels. As in the broader refinement problem \cite{refine}, existence of each regulated expression leaves open what survives removing the regulators. We address a single scalar quantity for a specified transfer built from the EPRL vertex \cite{eprl}. The norm allows the optimizing state to change with the regulators. This choice will matter for the interpretation of the second theorem.
+Two limits intervene even before making the comparison. The spin cutoff controls the size of each label, while subdivision increases the number of labels. As in the broader refinement problem \cite{refine}, existence of each regulated expression leaves open what survives removing the regulators. We begin with one scalar quantity for a specified transfer built from the EPRL vertex \cite{eprl}. The norm allows the optimizing state to change with the regulators. This choice will matter for the interpretation of the second theorem.
+
+\paragraph{Relation to earlier work.}
+The Lorentzian graphical calculus and asymptotic analysis of Barrett et al.\ \cite{barrett} concern a single simplex with specified representation data. Kami\'nski's integrability theorem \cite{kaminski} controls frame integrals on a broad class of relativistic networks at fixed labels. Here each new vertex also introduces a sum over labels. An upper bound on every fixed graph can still grow faster than the lower test on a sequence of graphs. Sections~\ref{sec:angular} and \ref{sec:close} address these two issues separately. The question of a phase transition under coarse graining, investigated for instance by Bahr and Steinhaus \cite{bahr}, also differs from the analyticity statement here. Our activity variable weights the measured seam of a two-step return with the vertex held fixed. We make no inference about a renormalization group fixed point.
 
 Let $\Sigma$ be a fixed simplicial two-sphere with $F$ faces. Write $f=F3^j$ after $j$ rounds, $N$ for the common cutoff on doubled spins and $C_0>0$ for the integrated all-zero vertex. For the transfer $T_{j,N}$ defined below put
 \[
@@ -60,6 +63,8 @@ For the unweighted transfer assume also H4 below. There are a finite $M$ and $d,
 The probability is the squared counting-basis amplitude. Either sign of the eigenvalue is allowed.
 \end{theorem}
 
+Theorem~\ref{th:mid} replaces the optimizing state by prescribed empty ends. Theorem~\ref{th:cut} bounds the information available across a partition of the original faces. Theorems~\ref{th:dilute} and \ref{th:large} then give sufficient conditions for factorization. The optimizing eigenstate and the state prepared by empty ends need not agree. In particular, occupation across two generations can persist even if bounded scores in different original triangles cease to correlate.
+
 The small exponent in Theorem~\ref{th:rate} makes the estimate qualitative. Even a small error in $q_{j,N}$ is multiplied by $f$ in the log norm. Theorem~\ref{th:occ} instead uses a strict difference of limiting rates. It requires no practical estimate of the convergence time.
 
 \section{The transfer and the local hypotheses}\label{sec:local}
@@ -76,7 +81,7 @@ Keep all three rim channel indices, the six rim labels and the three corner conn
 \end{equation}
 Here $u,v,w$ refer to $cs,bs,as$. Superscripts specify the child with the inherited order. New seam labels index rows and columns, whereas $s$ is summed. No corner weights have yet been paid. Closing the $F$ disks with the original vertex weights gives $S_{j,N}$.
 
-We state the local inputs explicitly. The arguments below establish implications of these inputs. Independent verification for the integrated physical tensor, in particular the phases in H1 and H4, remains necessary.
+We state the local inputs explicitly. Sections~\ref{sec:found}--\ref{sec:routing} derive them from the chosen wedge conventions, angular bounds and ordered phase identifications. The subsequent implications can also be read independently of those derivations. Independent verification for the integrated physical tensor, in particular the phases in H1 and H4, remains necessary.
 
 \paragraph{H1. Real exchange and reflection.}
 Use real integrated components and phases for which exchanging the ends transposes the closed transfer. The two reflected children in the construction below have identical ordered entries, including their common channel orders. On the leaf with corners $(b,b,c)$, zero base seams and equal radial pairs $(x,z)$, multiplication by $\sqrt{b+1}$ gives a positive Gram matrix $V(c)$ on the two radial channels. In the normalization of the leaf, the map $G$ obtained by contracting the tested node into its three incident wedges to frames $p,l,o$, leaving the fourth leg free, satisfies
@@ -111,6 +116,8 @@ At each fixed positive depth the absolute sum of histories on the sphere has a s
 
 \paragraph{H4. An additional row for the occupation theorem.}
 With all rim seams zero, admissibility makes the connectors equal to $m$ and the channels unique. Put $D_{j,m}=\sqrt{m+1}\,B_j|_{\rm zero\ rim,\,m}$ and $K_m=D_{1,m}$. For each maximizing $m$ of $\norm{K_m}$, assume a unit maximizing right vector $u$ exists for which $D_{2,m}$ maps $u^{\otimes3}$, embedded with the first three spokes empty, to a vector with a nonzero component outside that subspace. Require this also at infinite cutoff. The proposed component is a loop on the six edges incident on the first center, of doubled label $m$ for $m>0$ and $2$ for $m=0$. Nonvanishing of a single history alone would not rule out cancellation in this row. Only Theorem~\ref{th:occ} uses this input.
+
+\input{foundations}
 
 \section{Upper and lower rates from the same disk}
 Suppress $N$ and work first in finite boxes. With rim labels and connectors fixed let $b_j$ be the square root of the sum over channel triples of squared component operator norms. Set $P=ABC$ and define
@@ -245,6 +252,8 @@ Multiply each leaf by $a(X)b(Y)$ for input $X$ and output $Y$, with the same two
 
 For pointwise convergence of such factors, H3 gives convergence at fixed depth uniformly in $N$. Indeed each subbox difference is bounded entrywise by the full absolute history sum weighted by the absolute difference of the two products of factors. This tends to zero by domination, also in the square sum over ends. Approximate the limiting rates first at one large depth. Their convergence under pointwise changes of the factors is therefore uniform in cutoff. This completes Theorem~\ref{th:rate}.
 
+\input{schedule}
+
 \section{The cost of freezing earlier edges}\label{sec:freeze}
 Suppress the depth and write $S=S_{j,N}$. Freeze all older edges to zero on both slices. Each newest star then has three equal spokes by trivalent admissibility. The compressed operator is exactly \eqref{eq:close} with $D_{j,m}$ replaced by $K_m$ and $F$ by $f/3$. Its limiting log norm per face is
 \[
@@ -309,12 +318,16 @@ The order of the two limits is immaterial for the leading log norm in this famil
 The empty input, fixed exterior, ordered sewing and specified subdivision rule matter throughout. No comparison here identifies states on successively refined boundaries as the same physical state. The analysis does not select a saddle, determine a global integration cycle, or derive a physical Hamiltonian. Nondegenerate volume, unitarity and a long-distance gravitational limit remain separate questions. At the reference parameter $\gamma=0.37$, a uniform test on the full integrated column at some depth would settle the sufficient criterion for decay. The finite examples below cannot replace that test.
 
 \paragraph{Computational checks.}
-The companion Julia files test reflected contractions, the passage from product tests to operator bounds, the exponent margins, the hard projection and signed response examples. Separate checks cover the prescribed input, reflected pairs, truncation of the connector sums and conditional information. The activity checks use rational inequalities, synthetic recursions and numerical quadrature of individual physical wedge entries. They neither integrate the physical Lorentzian vertex nor certify H1--H4, $\Delta$ or $M$.
+The companion Julia files test reflected contractions, the passage from product tests to operator bounds, the exponent margins, the hard projection and signed response examples. Separate checks cover the prescribed input, reflected pairs, truncation of the connector sums and conditional information. The activity checks use rational inequalities, synthetic recursions and numerical quadrature of individual physical wedge entries. They neither integrate the full physical Lorentzian vertex nor certify H1--H4, $\Delta$ or $M$.
 
 \paragraph{Research and authorship.}
 Jan Erik Sola Foss initiated the project. GPT-6.3 agents in OpenAI Codex developed the arguments and code, performed computational checks, reviewed literature and drafted this manuscript. Independent specialist review is pending.
 
 \begin{thebibliography}{9}
+\bibitem{barrett} J. W. Barrett, R. J. Dowdall, W. J. Fairbairn, F. Hellmann and R. Pereira, \emph{Lorentzian spin foam amplitudes: graphical calculus and asymptotics}, \arx{0907.2440}.
+\bibitem{kaminski} W. Kami\'nski, \emph{All 3-edge-connected relativistic BC and EPRL spin-networks are integrable}, \arx{1010.5384}.
+\bibitem{bahr} B. Bahr and S. Steinhaus, \emph{Numerical evidence for a phase transition in 4d spin foam quantum gravity}, \arx{1605.07649}.
+\bibitem{embedding} B. Dittrich and S. Steinhaus, \emph{Time evolution as refining, coarse graining and entangling}, \arx{1311.7565}.
 \bibitem{wolf} M. M. Wolf, F. Verstraete, M. B. Hastings and J. I. Cirac,
 \emph{Area laws in quantum systems: mutual information and correlations}, \arx{0704.3906}.
 \bibitem{refine} S. K. Asante, B. Dittrich and S. Steinhaus,

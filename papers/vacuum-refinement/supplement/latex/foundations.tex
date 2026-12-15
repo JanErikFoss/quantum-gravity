@@ -1,0 +1,101 @@
+\section{From local estimates to a closed sphere}\label{sec:found}
+This section spells out which parts of the hypotheses reduce to single-vertex statements. We keep the hypotheses visible so that changing a vertex convention does not silently change the theorem.
+
+\subsection{Real exchange and the reflected cell}
+Use the all-outgoing convention. The duality matrix $J_n$ is the real spin-$n/2$ half-turn with $J_n^2=(-1)^n I$ and $J_n^\top=(-1)^nJ_n$. Order the two segment ends first and the other three nodes by missing vertex. Use the same intrinsic order of the four legs on both incidences of a shared tetrahedron. In the polar decomposition of a physical wedge, opposite magnetic entries of the diagonal boost are conjugates by $s\mapsto1-s$ in the integral of Section~\ref{sec:large}. Together with the compact half-turn identity this gives
+\[
+ J_n D_n(g)^\top J_n^{-1}=D_n(g)^\dagger .
+\]
+The $J_n$ factors act at a node by a common rotation, fixing a singlet. Conjugation therefore leaves the scalar contractions real in real singlet bases. Exchanging the two ends reverses only their mutual wedge, which has label zero. Permuting the two legs at a shared tetrahedron induces the same orthogonal change at both incidences and cancels in the complete identity pairing. This gives symmetry of the closed transfer. An extra face phase or an incomplete channel projection would require a new argument.
+
+In a reflected cell write $a,b$ temporarily for the two remaining integration frames, $p,l,o$ for the three path frames, and $D_i(a,b)=Y_i(a)^\dagger Y_i(b)$. Normalize each bivalent by $J_n/\sqrt{n+1}$ with the two nonzero legs in missing-vertex order. Put $W_{ab}=JD(a,b)$ on an outgoing link. The two incoming paths simplify by $W_{pa}^{\top}J W_{pb}=J D(a,p)D(p,b)$, the opposite path by $W_{ao}J W_{bo}^{\top}=J D(a,o)D(o,b)$. The remaining common rotation fixes the four-leg singlet. The product compressed between the channel tensors is consequently
+\[
+ [D_x(a,p)D_x(p,b)]\otimes[D_z(a,l)D_z(l,b)]
+ \otimes D_c(a,b)\otimes[D_b(a,o)D_b(o,b)] .
+\]
+In the last factor the subscript $b$ is the fixed connector label, independent of the frame denoted $b$. The bivalent denominators are canceled by the leaf quarter powers and $\sqrt{b+1}$ of the reflected test. Using the same integration ball for the two frames gives a Gram product before taking the exhaustion limit. The other three scalar edges give $d\mu$. Fixed-label absolute convergence permits exhaustion. This derives the Gram comparison in H1 for these orders. It does not assert positivity of individual frame samples.
+
+\subsection{An angular bound with open intertwiner indices}\label{sec:angular}
+Here we derive the sufficient estimate preceding H3. We give the argument because replacing a tensor norm by a bound on each entry would incur an uncontrolled multiplicity at a join. Use the unshifted magnetic formula in Section~\ref{sec:large} and strip $\phi$ from each wedge. At a node let $P$ be the projection onto the singlets, $m=\Tr P>0$, $L$ the smallest incident dimension and $S_i$ the positive endpoint operators in a singular value decomposition. Set $B=P(\otimes_i S_i)P$. Splitting the singular values equally and squaring the Frobenius norm of the vertex gives at this node a doubled tensor unitarily equivalent up to transpose to $(\otimes_i\sqrt{S_i})P(\otimes_i\sqrt{S_i})$. Its squared Frobenius norm is $\Tr B^2$. Merge adjacent doubled tensors over all their shared indices at once. Cauchy--Schwarz bounds the contraction by the product of Frobenius norms. Taking the square root leaves a factor $(\Tr B^2)^{1/4}$ per node.
+
+For $r_0=\min(r,1)$ write $w=\min(1,1/(dr_0^2))$, with $w=1$ at coincidence. The magnetic estimate in Section~\ref{sec:large} bounds each stripped singular value by $e^{-H_r\min(k,n-k)}$, so $S\le I$ and $\Tr S/d\le Cw$ by the geometric sum. Choose $i$ minimizing $w_i$ and a different $j$ so that one of the pair has dimension $L$. Resolve ties before angular integration. For angle $\theta$ between these two directions,
+\begin{equation}\label{eq:twoaxes}
+ \norm B\le Cw_i\min(1,\sqrt{w_j}/\sin\theta).
+\end{equation}
+The first bound follows by the maximally mixed one-leg marginal of a singlet. For the second, drop the other two positive contractions and dominate each selected operator by the sum of the symmetric powers of $\operatorname{diag}(1,q)$ in the two opposite directions, $q=e^{-H_r}$. For each pair of terms write the norm of $P T P$ as that of $\sqrt T P\sqrt T$ and use the Haar representation of $P$. For a unit quaternion $(s,v)$ and axis $a$, the squared singular values $b\ge l$ of the fundamental rotation sandwiched between the square roots of this diagonal matrix satisfy
+\[
+ bl=q^2,\qquad (1-b)(1-l)=(1-q)^2|v\times a|^2.
+\]
+These follow by taking determinant and trace in the axis basis. Since $l\ge q^2$, the symmetric power norm $b^{n/2}$ is at most $C\exp(-c|v\times a|^2/w)$, increasing $C$ for $w=1$. For two axes the resulting three-dimensional quadratic form has determinant $AE(A+E)\sin^2\theta$ with $A=c/w_i$, $E=c/w_j$. Its exponential integrated over the unit three-sphere is bounded by a constant times the inverse square root of that determinant. Indeed use $e^{-u}\le(1+u/2)^{-2}$ and evaluate the Gaussian integral on $\mathbb R^4$ in polar coordinates, adding a zero eigenvalue for $s$ before adding the identity. Since $w_i\le w_j$ this proves \eqref{eq:twoaxes}.
+
+At fixed radii reanchor the frame integral at this node. The four neighbor directions for its star integral are independently uniform. Weight this angular law by $\Tr B$ and renormalize to $\nu$, ignoring zero mass. Then
+\[
+ \nu(\sin\theta\le t)\le\min(1,3Lt/m),\qquad 0<t\le1 .
+\]
+To check this, average the other axes first. With $M=\max(d_i,d_j)$, tracing out the other pair gives a density relative to independent directions equal to $LM/m$ times the expectation of $\sum_J\Pi_J/J$ in the product of the two trace-normalized endpoint states. Here $J$ ranges over the common fusion dimensions. Each normalized singlet between the two spin-$((J-1)/2)$ sectors reduces to $\Pi_J/J$, so each term has total mass $1/m$. For $M\ge2L$ use $J\ge M/2$ and cap area at most $t^2$. Otherwise the terms $J\le Lt$ cost at most $Lt/m$ on the whole sphere. For the rest use orthogonality and the cap area to obtain $Mt/m$.
+
+Integrating this distributional bound gives
+$\mathbb E_\nu\min(1,(u/\sin\theta)^{3/2})\le9Lu/m$.
+Use $(\Tr B^2)^{5/4}\le m^{1/4}\norm B^{3/2}\Tr B$ and $\mathbb E\Tr B=m\prod_i(\Tr S_i/d_i)$. For the remaining indices $k,l$ we obtain
+\[
+ \mathbb E(\Tr B^2)^{5/4}
+ \le C m^{1/4} L \left(\prod_i w_i^{3/2}\right)
+ \frac{w_i}{\sqrt{w_kw_l}} .
+\]
+The last ratio is at most one. Restoring the scalar factors, each radial integral of $\phi^{5/2}w^{3/2}\sinh^2 r$ costs $O(d^{-3/2}(1+\log d))$, by splitting at $d^{-1/2}$ and 1. Apply H\"older with exponent five to the five node factors, reanchoring each separately. Each link occurs twice and $m\le L$, so the bound is a product of $L^{1/4}$ per node and $d^{-3/5}(1+\log d)^{2/5}$ per link up to a constant. Minkowski's inequality allows absolute values of the tensor entries before integration. Absorbing logarithms into $d^{.001}$ and using the two scalar end minima gives precisely the input for \eqref{eq:star}. The fixed-label frame integrals used in the Gram exhaustion are finite as well.
+
+\subsection{Fixed-depth summation}
+In the vacuum geometry H3 at positive depth follows already from the absolute version of H2. In a bottom star, take absolute values after integrating each vertex and before summing internal labels. Cauchy--Schwarz on the contracted channel indices bounds the resulting arrays by their Frobenius norms. With the center weight included the absolute sum over the center is bounded by $\sum_U U^{-1.007}$. For each of the six individual new seam dimensions the squared sum costs $\sum_d d^{-1.006}$. In the resulting Hilbert--Schmidt bound on the interior retain the weaker exponents $.258$ on each rim dimension and $.79$ on each corner.
+
+At each further join the square sum over a shared seam dimension costs $\sum_d d^{-4(.258)}$ and the center sum costs $\sum_U U^{1-3(.79)}$. Both converge. The two copies of an old corner double its retained power. Finally at an original vertex of valence $v$ one sums $\sum_M M^{1-.79v}<\infty$ since $v\ge3$. Every original seam dimension occurs twice before squaring. These estimates majorize the full matrix of absolute histories in Hilbert--Schmidt norm at every fixed positive depth, even if the initial sphere contains adjacent vertices of valence three. No estimate on its unsubdivided transfer is needed. The same argument with the rim fixed covers disks.
+
+The argument also gives a small power of cutoff decay at a fixed number of joins. Mark one dimension above $N+1$ and give that variable an extra exponent $\sigma=1/2000$ in the numerator. This fits the $.001$ spare rim decay, the $.018$ spare corner decay and the margins of the center and seam sums at the first split. A union bound over all marks at depth five costs a fixed constant. Retaining the doubled powers gives $A_5(10)$ error $O((N+1)^{-\sigma})$ in the norm defined below. The number of possible marks grows with depth, so this observation alone does not justify exchanging the regulators.
+
+\section{What boundary compression removes}\label{sec:routing}
+Restricting the boundary is a choice of experiment. In particular, maps that only copy earlier labels need not represent the states dominating a norm on the entire refined sphere. Related questions of embedding and consistency arise in the treatment of refinement as evolution \cite{embedding}. We make a specific choice for the following comparison.
+
+\subsection{A vacuum routing map}
+Start from a fixed sphere for which the unsubdivided absolute channel estimate converges. It suffices to start after one preliminary subdivision by Section~\ref{sec:found}. On each triangle $abc$ choose an anchor $a$ independently of the state. Preserve all original edges, add center $s$, and set
+\[
+ x_{as}=0,\qquad x_{bs}=x_{ab},\qquad x_{cs}=x_{ac}.
+\]
+The child $bcs$ carries the original trivalent tensor up to a fixed permutation. The other two use normalized bivalent tensors. Repeating this gives an isometry $I_j$ on the counting basis since the old labels can be read back. Apply the same map to the two slices.
+
+\begin{lemma}[Compression to copied seams]\label{lem:route}
+With the preceding coarse summability assumption and the strict stripped bound of Section~\ref{sec:factor}, there exist $C<\infty$ and $q<1$ independent of $N$ such that for $j\ge1$,
+\[
+ \norm{I_j^*S_{j,N}I_j-|\Omega\rangle\langle\Omega|}_{\rm HS}
+ \le Cq^{2^{j-1}} .
+\]
+Here $\Omega$ denotes the coarse empty seam and all vectors are restricted to the same cutoff.
+\end{lemma}
+\begin{proof}
+The two zero labels on $as$ force the connector at $s$ to equal the connector $m$ at $a$. Its channel is unique. The other new legs reproduce the two old channels, with no new choice of connector. A noncarrying child on the copied edge with labels $x,z$ is a channel matrix of three bivalent paths and a direct link. At fixed frames its operator norm after stripping the scalar factors costs at most the product of stripped wedge norms divided by $\sqrt{(x+1)(z+1)(m+1)}$. Allocate the full split weights of the copied edge and half the new connector weight to this matrix. They cancel that denominator exactly, leaving the original weights on the carrying network. Integration against the normalized scalar law then costs at most $q=\max_e\mathbb E u(r_e)<1$ if any label is positive, and one otherwise.
+
+Eliminating the last round first replaces each old channel wire by a product of such matrices. The zero-spoke wire has dimension one. Move the products into the adjacent original tensors and use their Frobenius bound. This preserves the assumed original square-summable majorant with a factor $q$ for each nontrivial insertion. In particular no factor counting channels is paid at every insertion.
+
+A nonempty triangle on either slice has at least two positive edges, so at least one inserted child has two identical positive labels. At the next round its carrying child preserves this pair and at least one other child copies a positive edge. This gives at least $2^{j-1}$ nontrivial factors. For empty seams all connectors coincide. The all-zero history contributes one and each other common connector makes every inserted cell nontrivial. The same majorant bounds that remainder. Squaring and summing over the original seams proves the claim.
+\end{proof}
+The lemma concerns one fixed map and its linear span. Taking a union over anchor choices would require controlling their overlaps. Routing also does not create an independently chosen new spin. We now quantify what this omission can cost.
+
+\subsection{An independent loop and a four-cycle}
+Write $M=m+1$. Let $V$ be the reflected matrix in H1 with radial labels $x,z$, base connectors $m,m$ and apex connector $t$. The newest star has three identical cells with the spoke channels sewn cyclically. Its empty-rim kernel is
+\begin{equation}\label{eq:kernel}
+ K_m(x,z)=\sum_{t\le N}\frac{t+1}{M}\Tr(V^3).
+\end{equation}
+The three factors $\sqrt M$ in $V$ leave $1/M$ after the disk normalization. Since $V$ is positive, the entries are nonnegative. Symmetry follows by exchange. Positivity of this matrix as a quadratic form is unnecessary.
+
+The following strictness test explains the local entries in (B). For the triangular cycle of equal label $n$, fix one inactive frame and condition on the other inactive frame. Write $P_a=Y_n(a)Y_n(a)^\dagger$. The active trace is $\Tr(P_aP_bP_c)$ up to an overall nonzero normalization and a bivalent phase. The scalar factors from the inactive frames give identical positive one-point weights $w$. Integrating all three positions over the same ball gives $\Tr[(\int w(a)P_a\,da)^3]$. The integral in parentheses is positive, trace class and nonzero on any ball of positive volume. Its ordered eigenvalues are nondecreasing with the ball by the variational principle. Absolute fixed-label convergence gives a strictly positive limit in magnitude. In particular $A_n>0$ in \eqref{eq:cubic}.
+
+For the four-cycle use the stripped matrices $W_{ij}=D_n(i,j)/\phi_{ij}$ and the normalized scalar law. Put $P(a)=W_{oa}W_{ab}$ and $Q=W_{ob}$, pinning $o$ and using $c$ for the other path vertex. The form $\mathbb E\Tr(X(a)Y(c)^\dagger)/(n+1)$ is positive semidefinite. Indeed conditioning on $b$ and the spectator leaves equal weights on $a,c$ times the positive scalar kernel $\phi_{ac}$, a matrix coefficient of the scalar unitary representation. Restrict both positions to a common ball and exhaust. The cross term for $P,Q$ is the nonzero normalized triangle up to phase. Cauchy--Schwarz forces the $P,P$ term, the four-cycle, to be strictly positive. Permuting a bivalent path changes at most its phase. These are precisely the nonzero cells used in the connector comparison in Section~\ref{sec:mid}.
+
+At $m=0$, \eqref{eq:kernel} has empty entry one and $|K_0(n,0)|=(n+1)A_n^3$ because the center is forced. Thus the vacuum-to-loop transition alone gives $\norm{K_0}>1$ for $N\ge 2$. Compress onto the independent binary choices $0,2$ on the three spokes of each newest star. With $L=f/3$, a repeated real product test on the $2\times2$ principal submatrix of $K_0$ gives a lower bound $\kappa^L$ on the compressed norm, where $\kappa>1$ uniformly by the empty-column test. All other connector contributions are even powers. The copied subspace of Lemma~\ref{lem:route} has bounded norm, so no scalar preserving a nonzero finite empty amplitude can bound this full transfer along refinement.
+
+\subsection{A neighboring row on nine triangles}
+An unrestricted choice of all newest spins is still a compression. We describe exactly where the signs in H4 and (P) enter. Let $p$ be the first center of a depth-two disk. On input take the three independent newest loops of labels $x_1,x_2,x_3$ with empty older spokes. Add the output row with just the six edges incident on $p$ occupied at label $y=m$ for $m>0$ and $y=2$ for $m=0$. This row is orthogonal to the newest-only outputs.
+
+In each of the three sectors the outer child has an $x_i$ loop on input and empty output. Its spoke channels are trivalent and its scalar is the corresponding diagonal Gram test. The two inner children have the ordered vertices (original corner, first center, newest center). In identical intrinsic bases they give equal real vectors on the common first-to-newest channel. Their complete sewing gives a sum of squares. A sign on an edge carrying only $y$ occurs twice. The $x_i$-only basis must be the same one used on the outer child. With these identifications every term of this row is nonnegative. They are an explicit phase check required to use the argument with a physical vertex implementation.
+
+At empty input the newest connectors are forced to $m$. The outer factors are nonzero triangles or the scalar entry. Choose the connector at $p$ to be zero for $m>0$ and 2 otherwise. The inner factors then give the nonzero four-cycle or triangle just established. The row therefore has strictly positive empty entry, as needed in (P).
+
+To see the extra requirement for H4, it suffices that $K_m(x,m)>0$ for each $x$. In \eqref{eq:kernel} take $t=x,z=m$ and test the channel on the two singlets coupling the equal pairs. At coincident path frames, pairing its Gram vector with the same singlets in the lowest spaces reduces by the half-turn identity to a product of normalized squared Hilbert--Schmidt norms of $D_x$ and $D_m$. It is positive near the pinned frame. Bounded displacements admit a constant multiple of $\phi^4$ as an integrable majorant in the remaining frame, so the vector stays nonzero on an open set. This gives the strict entry. Hence $K_m^2$ is entrywise strictly positive. A compact symmetric nonnegative kernel has a nonnegative norm-maximizing eigenvector by taking absolute values in the Rayleigh quotient, and applying its square makes every component positive. The row therefore couples to its tensor cube. This derives H4 and (P) subject to the stated integrated identities and the paired ordering check.

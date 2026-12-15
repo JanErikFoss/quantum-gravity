@@ -8,7 +8,16 @@ For a vacuum exterior and simultaneous subdivision of every triangle, the draft 
 
 Freezing all edges from earlier rounds costs a strictly positive amount in this rate under an additional overlap hypothesis. In every extremal transfer eigenstate the mean fraction of faces carrying bounded spins from two generations then stays positive. The result gives no physical volume scale or continuum transition amplitude.
 
-**Review status.** Section 2 specifies the physical inputs H1–H4. The first theorem uses H1–H3. The second also needs H4. Independent checks of the integrated identities, summability estimates and signs remain open.
+For a two-step return with empty ends, the draft bounds the probability of seeing too few occupied faces and the information that can cross a fixed cut. It also gives conditions under which separate regions lose their correlations despite persistent local activity.
+
+| Reading path | Sections |
+| --- | --- |
+| Physical inputs, angular estimates and boundary compression | 2–4 |
+| Disk bounds, reflection, the joint limit and a sufficient cutoff schedule | 5–7 |
+| Extremal states and prescribed empty ends | 8–10 |
+| Information, dilute activity and the large-parameter result | 11–13 |
+
+**Review status.** The main proofs depend on the integrated Gram identity, angular estimates and consistent signs in the paired cells. The unmodified return satisfies the proposed factorization bound for |γ| ≥ 10,000. The calculation leaves γ = 0.37 open. Independent specialist review is pending.
 
 <details>
 <summary>Source and computational checks</summary>
