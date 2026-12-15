@@ -8,7 +8,7 @@ Under the stated local bounds and sewing identities, the log operator norm per t
 
 Freezing all edges from earlier rounds costs a strictly positive amount in this rate under an additional overlap hypothesis. In every extremal transfer eigenstate the mean fraction of faces carrying bounded spins from two generations then stays positive. The result gives no physical volume scale or continuum transition amplitude.
 
-A two-step return with empty ends gives a different probability law. Under a separate overlap condition, the probability of too few occupied faces falls exponentially with the face count. At large absolute Immirzi parameter, the same return can sustain local occupation while correlations between the original triangles vanish.
+A two-step return with empty ends gives a different probability law. Under a separate overlap condition, the probability of too few occupied faces falls exponentially with the face count. At |γ| ≥ 10,000 the normalized vacuum amplitude vector approaches a product in Hilbert norm at each refinement depth. Its factors change with depth. This implies decay of correlations between the original triangles and remains compatible with local occupation.
 
 | Reading path | Sections |
 | --- | --- |
@@ -17,7 +17,7 @@ A two-step return with empty ends gives a different probability law. Under a sep
 | Extremal states and prescribed empty ends | 8–10 |
 | Information, dilute activity and the large-parameter result | 11–13 |
 
-**Review status.** The main proofs depend on the integrated Gram identity, angular estimates and consistent signs in the paired cells. The unmodified return satisfies the proposed factorization bound for |γ| ≥ 10,000. The calculation leaves γ = 0.37 open. Independent specialist review is pending.
+**Review status.** Section 2 maps the assumptions of each theorem. The [proof audit](supplement/review.md) records where signs, overlap conditions and cutoff uniformity enter. Independent specialist review of the physical implementation is pending. The reference-coupling question at γ = 0.37 remains open.
 
 <details>
 <summary>Source and computational checks</summary>

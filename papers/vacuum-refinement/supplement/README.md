@@ -1,20 +1,34 @@
 # Reproducing the finite checks
 
-Run from this supplement directory with Julia 1.12.3. The checks use only standard libraries, fixed seeds and local includes. Run each entry point in its own process.
+[Proof audit, counterexamples and remaining review](review.md) · [Paper overview](../README.md)
+
+The tested paper and full supplement are in papers-repository commit `fc280a430461270155271015f048a1d96df179e3`. The Julia sources are unchanged from `8ad42d73c7b33d35460b72ad16171c906e9fb10f`, the code revision cited in the PDF. These are local Git identifiers. For a copy containing that history, the following commands export the exact paper into a fresh directory without changing branches. A standalone copy of the supplement can skip this step.
 
 ~~~sh
-julia --startup-file=no julia/r261_sewing.jl
-julia --startup-file=no julia/r266_validate.jl
-julia --startup-file=no julia/r267_validate.jl
-julia --startup-file=no julia/r268_validate.jl
-julia --startup-file=no julia/r269_validate.jl
-julia --startup-file=no julia/r270_validate.jl
-julia --startup-file=no julia/r271_validate.jl
-julia --startup-file=no julia/r272_validate.jl
+git archive --format=zip --output=vacuum-fc280a4.zip fc280a430461270155271015f048a1d96df179e3 -- papers/vacuum-refinement
+~~~
+
+Extract the ZIP into an empty directory and enter `papers/vacuum-refinement/supplement`. The verified rebuild used Tectonic 0.15.0 with a cached TeX bundle. All 33 pages matched the saved PDF in extracted text and rendered pixels in the same PyMuPDF environment. PDF bytes may differ because of metadata. The [three diagrams](latex/figures.tex) are LaTeX source and require no artwork download.
+
+Run from this supplement directory with Julia 1.12.3. The checks use only standard libraries, fixed seeds and local includes. Run each entry point in its own process.
+
+The clean replay used an empty first depot with the standard library path retained, one OpenBLAS thread and Julia options `--compiled-modules=existing -t1 -O1`. The commands below use those same Julia options.
+
+~~~sh
+julia --startup-file=no --compiled-modules=existing -t1 -O1 julia/adversarial.jl
+julia --startup-file=no --compiled-modules=existing -t1 -O1 julia/r261_sewing.jl
+julia --startup-file=no --compiled-modules=existing -t1 -O1 julia/r266_validate.jl
+julia --startup-file=no --compiled-modules=existing -t1 -O1 julia/r267_validate.jl
+julia --startup-file=no --compiled-modules=existing -t1 -O1 julia/r268_validate.jl
+julia --startup-file=no --compiled-modules=existing -t1 -O1 julia/r269_validate.jl
+julia --startup-file=no --compiled-modules=existing -t1 -O1 julia/r270_validate.jl
+julia --startup-file=no --compiled-modules=existing -t1 -O1 julia/r271_validate.jl
+julia --startup-file=no --compiled-modules=existing -t1 -O1 julia/r272_validate.jl
 ~~~
 
 | Entry point | Assertions | Scope |
 | --- | ---: | --- |
+| [Independent controls](julia/adversarial.jl) | 152 | Odd-spin paths, Gram reconstruction, overlap counterexamples, angular margins, signed vectors |
 | [Nine-face sewing](julia/r261_sewing.jl) | 40,260 | Geometry using [copied labels](julia/r254_lift.jl) and competing tensor powers |
 | [Reflection](julia/r266_validate.jl) | 559 | 186 base tests, 132 nested reflections, 180 tensor comparisons, 13 exponent and tree checks, 48 operator comparisons |
 | [Occupation](julia/r267_validate.jl) | 4,154 | 3,942 seam and source checks, 212 checks of signs, degeneracy and response |
@@ -28,7 +42,7 @@ The tests share [disk contractions](julia/r262_disk.jl). The [reflected examples
 
 ## Evidence and remaining checks
 
-The manuscript follows the research archive at revision `c7411d7`, including the corrected induction on the auxiliary sequence in Section 7. The archive identifiers below locate the derivations for review. No archive checkout is required for the Julia checks.
+The base proof follows the separate research archive at revision `c7411d7200e717c2f19676e84d05d711936dff72`, including the corrected induction on the auxiliary sequence in Section 7. The archive identifiers below locate the derivations for review. No archive checkout is required for the Julia checks.
 
 | Input | Research notes | What needs independent review |
 | --- | --- | --- |
@@ -40,15 +54,15 @@ The manuscript follows the research archive at revision `c7411d7`, including the
 
 These checks do not integrate a Lorentzian vertex, certify numerical values of the density constants or establish that physical boundary conditions select extremal eigenstates.
 
-The extension uses R268–R270 as recorded at research revision `096c166`. The [prescribed return](latex/midpoint.tex) needs the empty-column overlap (P) and, for regions, strip inputs (B). Review their sewn phases separately from H4. The [cut estimate](latex/information.tex) uses the absolute startup bound independently of adaptive reflection.
+The extension uses R268–R270 as recorded at research revision `096c166c4681b151fba161929f07cbd40132e78e`. The [prescribed return](latex/midpoint.tex) needs the empty-column overlap (P) and, for regions, strip inputs (B). Review their sewn phases separately from H4. The [cut estimate](latex/information.tex) uses the absolute startup bound independently of adaptive reflection.
 
-The [dilute interval](latex/factorization.tex) and [large-parameter estimate](latex/large-gamma.tex) follow R271–R272. The eight runs include 46,291 passing assertions, counting 186 repeated controls twice. The large-parameter suite embeds only the Fourier quadrature from R066 to avoid dependencies on the booster project. It omits the independent booster comparisons and other inherited R066 tests. Its first two inequalities check the corrected estimate 2 + 2√(7π) < 12 directly. Review the angular reanchoring, radial measure, sparse cycle factors and doubled complex normalization independently. This is not a certificate at γ = 0.37.
+The [dilute interval](latex/factorization.tex) and [large-parameter estimate](latex/large-gamma.tex) follow R271–R272. The nine runs include 46,443 passing assertions, counting 186 repeated controls twice. The large-parameter suite embeds only the Fourier quadrature from R066 to avoid dependencies on the booster project. It omits the independent booster comparisons and other inherited R066 tests. Its first two inequalities check the corrected estimate 2 + 2√(7π) < 12 directly. Review the angular reanchoring, radial measure, sparse cycle factors and doubled complex normalization independently. This is not a certificate at γ = 0.37.
 
 ## Scope of the reconstruction
 
 The [foundation proofs](latex/foundations.tex) use R066–R067 for the unshifted representation and cycle projections, R081–R083 and R093 for ordered sewing, R116, R136, R138, R161 and R178 for scalar and wedge estimates, and R250–R253 for the angular and summability arguments. The [operator schedule](latex/schedule.tex) combines the trilinear comparison of R264 with the uniform rate of R266. Check the passage from the disk lower bound to the full relative error in this adaptation.
 
-The paper uses one fixed vacuum routing map from R254. R255–R257 develop coherent routing and nonzero matching data. Those extensions require separate overlap, channel and carrier estimates. R258–R260 compare several choices of independent sites. The draft uses a direct binary newest-star lower bound and the unrestricted newest-star comparison from R261. It does not claim an estimate for every independently chosen set of older sites. The vacuum regional result omits the fixed matching extension of R268. The paper uses the reflected diagnostic of R269 and the general cut estimate of R270. It makes no claim for the active R273 and later investigations.
+The paper uses one fixed vacuum routing map from R254. R255–R257 develop coherent routing and nonzero matching data. Those extensions require separate overlap, channel and carrier estimates. R258–R260 compare several choices of independent sites. The draft uses a direct binary newest-star lower bound and the unrestricted newest-star comparison from R261. It does not claim an estimate for every independently chosen set of older sites. The vacuum regional result omits the fixed matching extension of R268. The paper uses the reflected diagnostic of R269 and the general cut estimate of R270. The latest reference-coupling decision checked here is R284 at research commit `48cb95930bf64542aae92d8b0162f5327c199895`. Its depth-four profile still needs uniform bounds on the remaining classes. The paper does not use any conditional numerical coverage from this investigation.
 
 ## Building the paper
 
