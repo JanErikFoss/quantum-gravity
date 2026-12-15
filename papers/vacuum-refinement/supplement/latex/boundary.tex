@@ -1,0 +1,205 @@
+\section{What a boundary preparation can transmit}\label{sec:boundary}
+A product of two linear maps can preserve correlations already present
+in its input. We quantify this distinction for the same transfer $S$.
+Measure an intermediate row $x$ with probability
+$|(S\xi)_x|^2/\norm{S\xi}^2$, using the same unit vector $\xi$ at both
+ends. In this section and the next assume $h_8<1/16$, as supplied
+conditionally by Theorem~\ref{th:reference}, and the absolute disk bound.
+We give the extra local hypothesis for loops explicitly.
+
+\paragraph{Local input spaces.}
+Set $X_n=X_n(o)$ for the vacuum and let $T_n(a)$ denote the open disk
+map with fixed corners, no corner weights and all rim outputs retained.
+At depth eight restrict inputs to empty rims. Fix $H_0\ge1$ bounding
+$D(a)\norm{T_8(a)}$ uniformly. The absolute disk estimate gives this
+bound after summing the rim outputs by fusion. Indeed the first
+corner exponent $.79$ doubles at each join since each corner occurs
+twice. The square root of the number of output rim choices costs
+at most $D(a)$ for empty inputs. Together with the displayed weight
+this is absorbed by $.79\cdot2^7$. For marked triangles
+below enlarge $H_0$ to include fixed rim inputs of doubled labels at
+most two, summing squares over open channels. There are at most three
+times the product of the endpoint dimensions in output choices per edge.
+For a unit input within $1/(10H_0)$ of vacuum the pinned norm is at
+least $X_8-.1$ and the nonempty weighted ratios are at most
+$(X_8/16+.1)/(X_8-.1)<1/4$.
+
+Use one such reference vector per block, choosing vacuum at selected
+blocks. In each selected block allow a binary input, vacuum or a loop
+of spin one on the twelve spokes of a vertex born two rounds before
+the end. All other spins vanish. A loop renewed at each depth has
+this same age throughout.
+
+\paragraph{Even-ring hypothesis.}
+For the chosen order and phases assume the following local compression
+for even rings of $k=3\cdot2^a$ spokes, $a\ge2$:
+\[
+ K_k=\begin{pmatrix}1&3A^k\\3A^k&\sum_{t=0,2,4}(t+1)b_t^k\end{pmatrix},
+ \qquad B=b_0>0,\qquad A^2\le(18/25)B .
+\]
+Here $A=|v(2,0,2)|$, $b_t=|v(2,2,t)|$ for the incident cell
+with input, output and center labels shown, other connectors zero,
+normalized by $C_0$ and including the square roots of both spoke
+dimensions. This assumes identical real entries around the ring and
+reciprocity. With empty pinned rim, projecting to the two spoke rows
+and zero elsewhere equates all other connectors along unoccupied
+edges to the rim. The remaining center runs over the displayed fusion
+channels with its dimension weight. This explains why the compression
+retains every channel for $N\ge4$. The inequality on $A$ is an
+additional local input, independent of the vacuum profile.
+Since $\det K_k\ge B^k[1-9(18/25)^k]>0$, for age two take
+$\ell=\min(1,\sigma_{\min}(K_{12})/H_0)>0$ and $L=4H_0$.
+Projecting rows only lowers the minimum gain.
+
+\begin{theorem}[Separate action on sparse inputs]\label{th:sparse}
+Allow $K=o(2^j)$ selected blocks, at most one site per block, with
+the remaining block inputs fixed as above. The normalized output is
+uniformly approximated in Hilbert norm by the normalized action of
+separate pinned maps on the original disks. If the input factors
+between two groups forming the partition, all bounded cross-group
+covariances vanish in the limit. For $K=0$ no ring hypothesis is needed.
+\end{theorem}
+\begin{proof}
+Use $Y_n$ for the pinned norm with the chosen reference product,
+$b_n'=4^{-2^{n-8}}$, $c_n=1+2(b_n')^3/3$ and
+$C_n=\prod_{i=8}^{n-1}c_i<2$. Restrict $T_n$ to the selected input
+spaces with all other inputs fixed. For $k$ sites in this disk,
+\[
+ \frac{\norm{T_n(o)}}{Y_n}\le(LC_n)^k,\quad
+ \sup_{a\ne o}\frac{D(a)\norm{T_n(a)}}{Y_n}\le b_n'(LC_n)^k,\quad
+ \frac{\sigma_{\min}(T_n(o))}{Y_n}\ge(\ell/C_n)^k .
+\]
+The starting bounds follow from the local estimates. Each join restricts
+the tensor product to matching output labels, a contraction. After
+weighting, a nonempty parent costs at most
+$((b_n')^2+2(b_n')^3/3)/2\le b_{n+1}'$ since at least two children
+are nonempty at zero center and all three otherwise. For empty corners
+the zero-spoke projection gives the exact pinned product.
+Thus $Y_{n+1}$ lies between the product of child norms and $c_n$ times
+it. This proves the lower bound by projection and the upper by summing
+the centers, absorbing $c_n$ for $k\ge1$. At $k=0$ the pinned ratio
+is one. This induction uses operator norms throughout.
+
+Divide by the product of original disk reference norms and denote the
+all-zero original connector term by $P_0$. The vertex sum of
+Section~\ref{sec:factor} bounds the remainder by
+$(2L)^K[\exp(2V b_j'/3)-1]$, while $\sigma_{\min}(P_0)\ge(\ell/2)^K$.
+The relative error
+\begin{equation}\label{eq:sparse}
+ \delta_j(K)=(4L/\ell)^K[\exp(2V b_j'/3)-1]
+\end{equation}
+vanishes. Normalization costs at most twice this error, which also
+bounds total variation after measurement. The pinned product respects
+the input partition.
+\end{proof}
+
+\begin{theorem}[A renewed loop and a fixed spin test]\label{th:probe}
+Take two different original triangles with identical ordered descendant
+addresses and vacuum elsewhere. Prepare
+$\chi=(|01\rangle-|10\rangle)/\sqrt2$ in their binary spaces.
+Nest the addresses by adding ancestors above the same depth-eight patch.
+At fixed $N$ the return relative to vacuum satisfies
+\[
+ \frac{\norm{S\chi}^2}{\norm{S\Omega}^2}\longrightarrow
+ \det G_{\infty,N}\ge(\ell/2)^4 .
+\]
+Convergence is uniform in $N$ and the limit converges as the cutoff is
+removed. For some fixed $m\ge8$, testing $m+36$ specified spins per
+patch for zero gives covariance at most $-1/(128H_0^4)$ at all
+sufficiently large depths, uniformly in $N$.
+\end{theorem}
+\begin{proof}
+Put $M_n=T_n(o)/X_n$ for one site and $G_n=M_n^TM_n$.
+The vacuum column has norm one. In units of $X_n^3$ the new zero-spoke
+rows are the old map with two unit vacuum spectators. The orthogonal
+positive-center rows have Gram matrix $E_n$ with
+\[
+ G_{n+1}=\frac{G_n+E_n}{1+(E_n)_{00}},\qquad
+ 0\le E_n,\quad \norm{E_n}\le (2L)^2(4/9)(b_n')^6,\quad
+ (E_n)_{00}\le(4/9)(b_n')^6 .
+\]
+These bounds follow by summing positive centers as in the induction.
+They give a summable uniform tail. Fixed-depth cutoff convergence
+follows by absolute domination, hence also joint convergence.
+The squared norm of the alternating pair under $M_n\otimes M_n$ is
+$\det G_n$ by expansion. Equation~\eqref{eq:sparse} removes the original
+pinning for both preparations and the pinned vacuum has unit norm
+in these units. The singular bound proves the claim.
+
+For a patch of height $m$ require the spoke to the first ordered
+corner at each of the $m-3$ ancestor splits to be empty, together with
+all $3+9+27$ interior edges of the birth disk. With pinned corners
+each tested spoke forces its center to zero. The spectators are free
+and the birth disk contributes precisely the first row of $K_{12}$.
+Thus the projected map has rank one. Its vacuum column has norm
+\[
+ X_3^{-1}\prod_{n=3}^{m-1}X_n^3/X_{n+1}\ge1/(2H_0),
+\]
+using $X_n\ge1$ through depth eight and $C_m<2$ thereafter.
+For the event projector $\Pi$ put $J=M_m^T\Pi M_m$. The normalized
+alternating pair has marginal $\mathrm{tr}(G_m^{-1}J)/2$ and joint
+probability $\det J/\det G_m$. Indeed the reduced state is half the
+projection onto the column span. The marginal is at least $1/(8H_0^2)$
+by the unit vacuum column and the joint probability vanishes.
+
+Embedding the patch with empty higher spokes and unit spectators costs
+at most $(4/3)(2L)(b_n')^3$ per added level in operator norm, including
+the change of normalization. Telescoping both maps and using the
+minimum gain gives total relative error at most
+\[
+ \delta_j(2)+(4L/\ell)^2(8/3)(b_m')^3/(1-(b_m')^3).
+\]
+Covariance changes by at most twelve times this error. Choose $m$ and
+then $j$ to make this change smaller than $1/(128H_0^4)$.
+All untested output rows remain in the measurement law.
+\end{proof}
+
+A stronger numerical bound is possible with scores adapted to the
+patch and cutoff. For orthonormal real columns $u,v$ spanning the image,
+let $q_i=((u_i^2-v_i^2)/2,u_iv_i)$. Expansion gives covariance
+$-|\sum_i g_iq_i|^2$ for a common score $g$. Since $\sum_i|q_i|=1$,
+the sign of one coordinate gives at most $-1/4$, hence at most $-1/5$
+after sufficiently accurate truncation. The zero-spin rule avoids this
+choice. Neither its necessary patch depth nor its strength is calibrated.
+The input supplies the correlation. The determinant measures relative
+return and gives no absolute preparation probability.
+
+\paragraph{Keeping the birth fixed.}
+Instead choose matching birth triangles at a sufficiently late fixed
+round $s$ and carry the spin-one pattern on every spoke as it subdivides.
+At age $a=j-s$ use a birth block of height $b=a+1$.
+We show that the constants above can be chosen with
+$\log(4L_b/\ell_b)=O(2^a)$ uniformly in the cutoff.
+
+Mark each triangle incident to the center. Each split produces two
+marked children and one vacuum child. Let $U_n\ge1$ bound the marked
+column norm including open channel indices, weighted by $D$ and divided
+by $X_n$, uniformly over placements. At fixed outputs the channel
+triangle contraction is bounded by the product of Frobenius norms.
+Dropping duplicate label constraints in the squared sum and summing
+the center weights gives $U_{n+1}\le\zeta(2)U_n^2$ from depth eight.
+The birth split costs $\zeta(2)U_a^3$. Including the vacuum column
+and the factor $1/b_b'$ for nonempty corners still gives
+$\log L_b=O(2^a)$.
+
+For the lower bound retain both spoke rows of $K_{3\cdot2^a}$ and
+require empty rims on maximal unmarked disks, keeping their full
+interiors. Starting at the birth rim, each empty unmarked rim forces
+the next noncentral connector to zero. Thus the projected map is the
+ring times the unmarked vacuum columns up to isometries. The determinant
+bound and at most exponential growth of the entries give ring minimum
+gain at least $\exp(-C2^a)$. Writing $g_n=\log X_{n+1}-3\log X_n$,
+the log cost of using those unmarked columns in place of $X_b$ is
+\[
+ g_a+\sum_{n=0}^{a-1}3\cdot2^{a-1-n}g_n=O(2^a)
+\]
+by the child count and $0\le g_n\le\log c_n$ from depth eight onward.
+Earlier fixed depths are bounded by absolute summability.
+This proves the asserted control of $\ell_b$.
+Starting the sparse induction at $b$ gives relative error bounded by
+a constant times $\exp(2C_1 2^{j-s}-(\log4)2^{j-8})$ for a uniform
+$C_1$. Choose $s$ large enough for decay. The whole-disk sign score
+therefore still detects covariance at most $-1/5$, now with growing
+support. The log relative squared return is bounded in magnitude by
+$O(2^a)$. This permits exponential suppression per growing ring and
+leaves the sign of any closed return rate unresolved.

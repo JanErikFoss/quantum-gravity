@@ -1,0 +1,171 @@
+\section{A conditional test at the reference coupling}\label{sec:reference}
+Does the loss of regional correlations require a large oscillatory parameter?
+At $\gamma=.37$ we can isolate the remaining uncertainty in bounds on a
+single integrated cell. Throughout the rest of the analysis use the unshifted
+real prescription, identity sewing, vacuum exterior, ordered simultaneous
+splits, $y=1$ and common doubled cutoff $4\le N\le\infty$.
+The estimates below compare vectors at equal depth and cutoff.
+
+\paragraph{The profile hypothesis.}
+At a split denote the old connectors by $a,b$, the center by $s$, the two
+spokes by $x,y'$ and the opposite rim by $z$. Use capital letters for their
+dimensions in this paragraph. Write $L=(XYZ)^{1/4}V$, with $V$ the
+integrated empty-input cell divided by $C_0$, extended by zero off the fusion
+support. Define
+\[
+ U^4=\sum_{x,y'}\left(\sum_z |L|^2\right)^2,\qquad
+ m(A,B)^3=(AB)^{27/25}\sum_{s:(a,b,s)\ne o} S U^3 .
+\]
+Assume the following entrywise bounds for every ordering at infinite cutoff.
+The rows and columns correspond to dimension intervals beginning at
+$1,2,3,16,31$, with the last interval unbounded.
+\begin{equation}\label{eq:profile}
+ m(A,B)\le M_{ik},\qquad M=\frac1{100}
+ \begin{pmatrix}
+ 56&56&56&56&56\\56&70&104&104&104\\56&104&120&120&120\\
+ 56&104&120&230&230\\56&104&120&230&275
+ \end{pmatrix}.
+\end{equation}
+The hypothesis concerns magnitudes \emph{after} frame integration.
+Restricting the label box decreases these sums.
+
+\begin{theorem}[Conditional factorization]\label{th:reference}
+Under \eqref{eq:profile} and the disk sewing of Section~\ref{sec:factor},
+$h_4<.982$ and $h_8<1/16$. Equation~\eqref{eq:vector} holds at unit
+activity. Even collective scores bounded by one on disjoint groups of
+original disks have covariance tending uniformly to zero.
+\end{theorem}
+\begin{proof}
+Replace $M_{11}$ by $(1+M_{11}^3)^{1/3}$ to restore the empty cell.
+At fixed center the three matrices $\sum_z|L|^2$ contract around a triangle.
+Their trace product is bounded by the product of Frobenius norms.
+Taking square roots and applying H\"older with three equal exponents to
+the center sum with weight $S$ gives
+\[
+ X_n(a,b,c)/X_n(o)\le C_n(i,k,l)(ABC)^{-p_n},\quad
+ p_1=18/25,\quad C_1(i,k,l)=M_{ik}M_{kl}M_{li}
+\]
+at $n=1$. Set $C_n(1,1,1)=1$ at every depth by normalization.
+For all other triples use $p_{n+1}=2p_n$ and
+\[
+ C_{n+1}(i,k,l)^r=\sum_t
+ [C_n(i,k,t)C_n(k,l,t)C_n(l,i,t)]^r
+ \sum_{S\in I_t} S^{-r(3p_n-1)} .
+\]
+Here $I_t$ is class $t$. Each outer corner occurs twice.
+If a corner is zero its spoke records the center, giving $r=2$ by
+orthogonality. Otherwise take $r=1$ by the triangle inequality.
+The pinned denominator dominates the product of the child denominators.
+With $d_i=\min I_i$, the maximum over nonempty triples of
+$C_4(i,k,l)(d_i d_k d_l)^{1-p_4}$ is bounded by $.981943$.
+The supplement verifies this finite calculation with upper rational roots
+checked by powers and $\sum_{u\ge d}u^{-q}\le d^{-q}(1+d/(q-1))$.
+Starting even at $R_k=9/4$, four more iterations of
+Section~\ref{sec:factor} give $\max R_k<.002391<1/256$.
+The vector estimate and the measurement comparison there finish the proof.
+\end{proof}
+
+\paragraph{How much of the hypothesis is established?}
+The evidence for \eqref{eq:profile} uses eight earlier sampled bounds
+(R273, R274, R277, R279, R281, R283, R285 and R286 in the supplement).
+Their nominal simultaneous coverage by a union bound is at least $.92$
+only under the stated sampling, selection and numerical error assumptions.
+There is no deterministic certification of the matrix here. The following
+calculation explains the last, large-dimension entry and separates its
+reproducible comparison from those inputs. None of the preceding growth
+or large-$|\gamma|$ results uses this matrix.
+
+\paragraph{Opposite edges.}
+For six dimensions $D_i\ge2$ put $P=\max(AY,BX,SZ)$ and
+$w(d)=\min(31/20,d/(d-1))$. We detail the reduction conditional on
+the local trace and marginal estimates specified below. It gives
+\begin{equation}\label{eq:opposite}
+ |V|\le156\,\frac{\prod_i w(D_i)}{\sqrt{P\prod_i D_i}}
+ \le156\prod_i w(D_i)D_i^{-2/3}.
+\end{equation}
+Choose a matching of opposite edges different from one realizing $P$.
+Let $m(i)$ be its leg at node $i$, $O,T$ radial operator and trace
+norm bounds for the stripped wedges, and $B_i$ the unit singlet
+expectation of their positive magnitudes, squared on the two unmatched
+legs. The local crossed trace input, for either matched edge $e=ij$
+with opposite $e'$, is
+$|v|\le P^{-1/2}O_{e'}\sqrt{B_i B_j}$ for the fixed-frame contraction.
+To see the trace step, expand $e$ in singular values $\sigma_h$.
+Apply the four adjacent wedges to the endpoint slices $l_h,r_h$.
+With the remaining crossed map bounded by $O_{e'}/\sqrt P$,
+Cauchy--Schwarz on $\sum_h\sigma_h\norm{l_h}\norm{r_h}$ yields
+the two expectations. Taking the geometric mean of the placements gives
+$|v|\le P^{-1/2}\prod_i(B_i O_{m(i)})^{1/4}$.
+Use the active four-frame density bound
+$I^{-3}\prod_{\rm edges}\phi^{7/6}$ against anchored volume, with
+$\phi=r/\sinh r$ and $I=\pi^4/30$. Distribute $\phi^{7/3}$ to each
+incident leg inside the fourth roots. H\"older now separates four
+stars. Only after this separation can each star be anchored at its
+own node and its three directions integrated independently.
+Schur averaging replaces each positive matrix by its normalized trace.
+The squared magnitudes have trace at most $OT$, and the remaining
+magnitude has the outside factor $O$. Thus each leg costs $J_d/d$, where
+the radial input is
+\[
+ J_d=\int_0^\infty\sinh^2 r\,\phi^{7/3}OT\,dr
+ \le\min\left\{8\int_0^\infty\phi^{1/3}dr,\
+ \frac{8d^2}{3(d-1)^2}\int_0^\infty\phi^{1/3}(1+\mathrm{sech}\,r)dr\right\}.
+\]
+Left rectangles of width $1/2048$ through $72$, then
+$\phi^{1/3}\le r e^{-r/3}$, give $J_d\le17.4w(d)^2$.
+Each dimension occurs twice, $(17.4/I)^3<156$ and $P^3\ge\prod D_i$.
+
+\paragraph{The unbounded ranges.}
+Order $31\le A\le B$. For a set of centers $E$ put
+\[
+ G(A,S)=\sum_X w(X)^4 X^{-5/3},\quad
+ F_E(A)=\sum_{S\in E} w(S)^3G(A,S)^{3/2}/S,\quad
+ Z_0=\sum_Z w(Z)^2 Z^{-5/6}.
+\]
+Use positive-spin fusion progressions from $|A-S|+1$ to $A+S-1$
+by twos for $X$, and similarly with $A,B$ for $Z$, excluding dimension
+one. Drop the second constraint on $Z$. Substitution into $U$ and
+Cauchy--Schwarz in $S$ give
+\[
+ m_E\le156 w(A)w(B)(AB)^{-23/75}\sqrt{Z_0}
+ [F_E(A)F_E(B)]^{1/6}.
+\]
+For $d\ge3$, Bernoulli's inequality bounds the two output summands by
+$(d-12/5)^{-5/3}$ and $(d-12/5)^{-5/6}$. Isolate the first term and
+integrate the convex powers on radius-one intervals about the remaining
+terms with weight $1/2$. This gives $Z_0\le3(2A)^{1/6}$ and, for
+$h=|A-S|\ge7$, $G^{3/2}\le1/h$. For $h=0,\ldots,6$ sum through
+dimension 23 before integration to get respectively
+$1.46,4,1.46,.57,.33,.23,.17$ as upper bounds.
+In $AF_E(A)$ the excess over the $1/h$ comparison (zero at $h=0$)
+costs less than 15 since $A/S\le31/25$ there. The baseline without
+$w^3$ costs at most $3(1+\log A)$ by partial fractions.
+Using $w(S)^3-1\le8/S$ and $A\le S+h$ adds at most
+$5.2+24(1+\log A)/A$. Hence $AF_E(A)\le27+3\log A$.
+For $B\ge1280$ substitution gives a bound below $2.60$, splitting at
+$A=3B/4$ and using $Z_0\le A(B-A-7/5)^{-5/6}$ below the split.
+For $B<1280$, $S\ge D=2560$, there are at most $A$ choices with
+$X-12/5\ge.499S$. Thus
+$F_E(A)\le1.001^3 A^{3/2}(.499)^{-5/2}(2/5+1/D)D^{-5/2}$,
+giving $m_E<.55$.
+
+\paragraph{Finite comparison.}
+For each edge form its dimension times the square root of the largest
+opposite product among the other two matchings. Let $H_2$ be the
+second largest of these six numbers. On the residual support assume
+also the sampled crossed estimate with coefficient $.025$. Together
+with \eqref{eq:opposite} this gives
+\[
+ |V|^2\le\prod_i\left(\frac{D_i}{D_i-1}\right)^2
+ \min\left\{\frac{.025^2}{H_2^2},\frac{156^2}{P\prod_i D_i}\right\}.
+\]
+The right side decreases in every dimension. Evaluate at box lows,
+enlarge fusion ranges to intersecting output bins and sum the positive
+weights. The companion checks all 4,278 unordered old bin pairs,
+138 center bins and 132 output bins. With the arithmetic assumptions
+in the supplement the finite cost is below $2.61$. Disjoint center
+ranges add in cubes, giving $(2.61^3+.55^3)^{1/3}<2.62$.
+For disjoint row supports the squared costs are subadditive by the
+triangle inequality in the remaining mixed norms. With the imported
+squared budget $.488388$ and further cost $.394$ this yields
+$.488388+.394^2+2.62^2<2.75^2$, as required for the last entry.

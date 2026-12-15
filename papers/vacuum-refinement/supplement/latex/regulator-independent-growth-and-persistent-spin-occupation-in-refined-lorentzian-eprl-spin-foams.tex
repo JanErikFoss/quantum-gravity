@@ -25,7 +25,7 @@ We study an ordered Lorentzian EPRL transfer with vacuum exterior on a triangula
 
 Under a local overlap condition, setting all earlier edge spins to zero lowers the growth rate. This gap implies that a positive mean fraction of faces carry bounded nonzero spins from two generations in every extremal transfer eigenstate. For a two-step return with empty boundary data, a separate overlap condition makes low occupation exponentially unlikely in the number of faces.
 
-We bound the classical mutual information across a fixed cut uniformly in the spin cutoff. For $|\gamma|\ge10^4$, the normalized vacuum amplitude vector approaches a product of disk vectors in Hilbert norm without suppressing occupied faces. Factorization of the intermediate seam probabilities follows. Thus local quantum activity can persist even as correlations between regions disappear. The emergence of continuum gravitational dynamics remains open.
+We bound the classical mutual information across a fixed cut uniformly in the spin cutoff. For $|\gamma|\ge10^4$, the normalized vacuum amplitude vector approaches a product of disk vectors in Hilbert norm without suppressing occupied faces. Factorization of the intermediate seam probabilities follows. At $\gamma=.37$ we obtain the same conclusion conditional on cell bounds supported in part by sampling. Under this contraction and additional local hypotheses, the occupied-face count has Gaussian fluctuations, yet a correlation supplied by an entangled pair of loop locations survives a fixed test of output spins. These results distinguish local occupation, loss of vacuum correlations and transmission of boundary data. The emergence of continuum gravitational dynamics remains open.
 \end{abstract}
 
 \section{Growth, occupation and correlations}
@@ -34,6 +34,8 @@ Each subdivision preserves the three edges of a triangle and introduces three sp
 We address these questions for a transfer built from the Lorentzian Engle--Pereira--Rovelli--Livine (EPRL) vertex \cite{eprl}. The first question concerns the removal of regulators in a particular refinement family \cite{refine}. To answer the second, we compare two operators on the same refined sphere. One retains every admissible seam configuration. The other sets the spins on all earlier edges to zero on both sides of the transfer. It still allows an independent spin of arbitrary admissible size at every newest vertex. A strict difference between their exponential growth rates therefore detects contributions that the newest generation alone cannot reproduce.
 
 The norm optimizes over boundary states separately at each depth and cutoff. To see what survives without this optimization, we also prepare the empty seam, apply the transfer twice and project back onto the empty seam. The probability of an intermediate configuration in this return depends on a single column of the transfer. This distinction leads to two different occupation bounds.
+
+A third experiment asks whether an input correlation can cross the transfer even when the vacuum loses regional correlations. Prepare a single loop in an alternating superposition of two locations. In the contraction regime, under a local ring condition, the two locations can retain a measurable anticorrelation while the total occupied-face count has the same Gaussian limit as in vacuum. Sections~\ref{sec:reference}--\ref{sec:fluct} separate the evidence for contraction at $\gamma=.37$ from its consequences for these preparations.
 
 \subsection{Relation to convergence and refinement results}
 \paragraph{Which object converges?}
@@ -164,6 +166,8 @@ Empty return, Theorem~\ref{th:mid} & H1--H3 with the input pinned and condition 
 Cut information\newline Theorem~\ref{th:cut} & Absolute disk estimates, unique vacuum edge channels and a lower bound on the empty amplitude. No strict overlap or adaptive test is needed.\\[3pt]
 Dilute interval, Theorem~\ref{th:dilute} & Absolute disk estimates and strict scalar attenuation. A nonzero triangle gives a positive cubic coefficient.\\[3pt]
 Large $|\gamma|$, Theorem~\ref{th:large} & The unshifted oscillatory wedge estimate, scalar measure and first subdivision bound give direct entry into the doubled recursion. This branch bypasses H4 and (P).\\
+Reference coupling, Section~\ref{sec:reference} & The mixed cell profile is a separate conditional input. Eight sampled bounds enter its assessment.\\
+Boundary and fluctuations, Sections~\ref{sec:boundary}--\ref{sec:fluct} & Depth-eight contraction and the absolute disk bound suffice for weak product inputs. Loop transmission uses the even-ring compression. Positive vacuum variance uses a nonzero triangular entry.\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -369,6 +373,9 @@ Prescribing boundary data would change the question. For example, the normalized
 
 \input{factorization}
 \input{large-gamma}
+\input{reference}
+\input{boundary}
+\input{fluctuations}
 
 \section{Discussion}\label{sec:discussion}
 \paragraph{What is independent of the regulators?}
@@ -385,13 +392,15 @@ In the prescribed empty return the probability of too few faces with bounded, oc
 \paragraph{Can these occupations carry a collective signal?}
 The information estimate permits a single shared bit to influence many local measurements. The product estimate excludes even that possibility for bounded scores on distinct groups of original triangles in its domain of validity. In particular, when the overlap and large-parameter hypotheses both hold at $y=1$, Theorems~\ref{th:mid} and \ref{th:large} apply to the \emph{same} return. Occupation within regions then persists while correlations across their original boundaries vanish. The two observations are compatible because most occupied edges may be recent and internal to a single region.
 
-For the reference value $\gamma=0.37$ a sufficient test would be to bound all three ratios $R_k$ in Section~\ref{sec:factor} by $9/4$ at one common depth, uniformly in the spin cutoff. A failed upper bound would leave the question open. Outside the setting studied here one would also have to compare physical states under changes of boundary and subdivision. The present estimates do not establish convergence of transition amplitudes, a physical inner product for general histories, or a long-distance limit reproducing general relativity.
+At $\gamma=.37$ the remaining vacuum question is whether the integrated cell bounds in \eqref{eq:profile} hold with rigorous error control. The recurrence has slack, but a failed upper estimate would be inconclusive. Under the hypotheses of Theorem~\ref{th:clt}, bounded continuous functions of the standardized count have the same limiting expectations for vacuum and the renewed pair. A spin test following the two sites distinguishes these preparations by their covariance. This distinction concerns the chosen preparation and sewing. Outside the setting studied here one would also have to compare physical states under changes of boundary and subdivision. The present estimates do not establish convergence of transition amplitudes, a physical inner product for general histories, or a long-distance limit reproducing general relativity.
 
 \paragraph{Computational checks.}
 The companion code is pinned to the following commit in the \href{https://github.com/JanErikFoss/quantum-gravity}{paper repository}. The supplement gives the individual commands, runtime and expected assertion counts.
 \begin{center}
-\texttt{8ad42d73c7b33d35460b72ad16171c906e9fb10f}
+\texttt{252c3b79c9b11b1c7ad6c860248813745c312f72}
 \end{center}
+The reference comparison replays interval sums and the class recursion from supplied bounds. The boundary and source checks use finite examples, including signed synthetic cells. The eight sampling campaigns are outside this replay.
+
 The independent finite controls reverse an odd-spin bivalent, compare a direct magnetic contraction with a summed Gram matrix and construct rows separating the two overlap conditions. The other Julia files test reflected contractions, the passage from product tests to operator bounds, the exponent margins, the hard projection and signed response examples. Separate checks cover the prescribed input, reflected pairs, truncation of the connector sums and conditional information. The activity checks use rational inequalities, synthetic recursions and numerical quadrature of individual physical wedge entries. They neither integrate the full physical Lorentzian vertex nor certify H1--H4, $\Delta$ or $M$.
 
 \paragraph{Research and authorship.}
