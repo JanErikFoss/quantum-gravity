@@ -54,7 +54,7 @@ What must be checked before using a pair of tensor poles to infer an interacting
 
 [Technical notes and section studies](studies/README.md) · [Verification guide](shared/README.md) · [Notebook inventory](shared/inventory.md)
 
-Jan Erik Sola Foss initiated this research. GPT-6.2 was used through OpenAI Codex for research, implementation, analysis and manuscript preparation. Independent specialist review is pending.
+Jan Erik Sola Foss initiated this research. GPT-6.3 is used through OpenAI Codex for research, implementation, analysis and manuscript preparation. Earlier work used GPT-6.2. Independent specialist review is pending.
 
 <details>
 <summary>Verify the calculations with Julia</summary>
