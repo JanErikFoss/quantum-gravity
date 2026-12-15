@@ -18,9 +18,9 @@ Which two amplitudes let an observer distinguish preparations that look identica
 
 ## Spin sums and refinement
 
-**[Refinement, regulator independence and persistent spin occupation in Lorentzian EPRL spin foams](papers/vacuum-refinement/README.md)** · [PDF](papers/vacuum-refinement/refinement-regulator-independence-and-persistent-spin-occupation-in-lorentzian-eprl-spin-foams.pdf) · Draft
+**[Regulator-independent growth and persistent spin occupation in refined Lorentzian EPRL spin foams](papers/vacuum-refinement/README.md)** · [PDF](papers/vacuum-refinement/regulator-independent-growth-and-persistent-spin-occupation-in-refined-lorentzian-eprl-spin-foams.pdf) · Draft
 
-Can the growth per triangle forget the order of the two limits while retaining a measurable contribution from older spins?
+Does the growth rate depend on how the spin cutoff is removed, and what do earlier generations of spins contribute?
 
 **[Spin-uniform bounds and absolute summability for coupled Lorentzian EPRL complexes](papers/spin-uniform-bounds/README.md)** · [PDF](papers/spin-uniform-bounds/spin-uniform-bounds-and-absolute-summability-for-coupled-lorentzian-eprl-complexes.pdf)
 

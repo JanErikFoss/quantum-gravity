@@ -3,14 +3,14 @@ Write $H$ for the number of final triangles incident to a positive intermediate 
 \[
  \mathcal R_{j,N}(y)=\sum_x y^{H(x)}|(S\Omega)_x|^2 .
 \]
-The activity $y=1$ is the original experiment. Suppressing activity changes the measure. We ask whether even one bounded score can stay correlated across the original partition.
+The activity $y=1$ is the original experiment. Suppressing activity changes the measure. This perturbation provides a controlled way to separate two questions. The derivatives of the log return measure how much of the seam is occupied. The distance to a product distribution measures how much an observation in one original triangle can reveal about another. We first analyze small $y$ and then give a regime in which the argument reaches $y=1$.
 
 \begin{theorem}[A dilute interval]\label{th:dilute}
 Assume the absolute disk bound, the empty-column sewing conventions and the strict scalar comparison below. For some $y_0>0$ uniform in $N$ and $0\le y<y_0$, the law converges in total variation to a product of depth-dependent disk laws on the original faces with empty original edges, with error $O_\Sigma(\exp(-c2^j))$. The limiting log return per face $\pi_N(y)$ is analytic near zero and has expansion
 \begin{equation}\label{eq:cubic}
- \pi_N(y)=b_Ny^3+O(y^4),\qquad b_N=\tfrac13\sum_{n=1}^N(n+1)^2 A_n^6 ,
+ \pi_N(y)=b_Ny^3+O(y^4),\qquad b_N=\tfrac13\sum_{n=1}^N(n+1)^2 \tau_n^6 ,
 \end{equation}
-where $A_n$ is the absolute normalized empty triangle entry defined below. If the $n=2$ entry is nonzero then both the mean and variance of $H$ per face have positive limits for sufficiently small fixed $y>0$.
+where $\tau_n$ is the normalized triangular cycle amplitude of Section~\ref{sec:routing}. If the $n=2$ entry is nonzero then both the mean and variance of $H$ per face have positive limits for sufficiently small fixed $y>0$.
 \end{theorem}
 
 \subsection{A criterion involving a single depth}
@@ -35,13 +35,13 @@ On the original skeleton the term with all connectors zero is a product of indep
 where $V$ counts original vertices. Normalizing the two vectors costs at most twice this error, and taking counting-basis probabilities cannot increase that distance in total variation. Thus all bounded scores on distinct groups of original disks have vanishing connected correlation, uniformly for scores bounded by one.
 
 \subsection{Entering the region at small activity}
-Let $C_n$ be the unweighted integrated vertex with a single triangular cycle of label $n$ and all other labels zero. Put $A_n=\sqrt{n+1}|C_n|/C_0$. The strict comparison needed here is $\sup_{n>0}A_n<1$. A sufficient local input is that each nontrivial wedge after dividing out $\phi$ has norm at most $u(r)=\tanh(r/2)/(r/2)$. Contracting the three bivalent tensors gives a trace divided by $(n+1)^{3/2}$. Bound this trace by dimension times the product of operator norms. Integrating against the all-scalar probability measure gives $A_n\le\mathbb E u(r)<1$, since coincidence has measure zero. This argument needs no numerical value for the strict bound.
+Let $C_n$ be the unweighted integrated vertex with a single triangular cycle of label $n$ and all other labels zero. Put $\tau_n=\sqrt{n+1}|C_n|/C_0$. The strict comparison needed here is $\sup_{n>0}\tau_n<1$. A sufficient local input is that each nontrivial wedge after dividing out $\phi$ has norm at most $u(r)=\tanh(r/2)/(r/2)$. Contracting the three bivalent tensors gives a trace divided by $(n+1)^{3/2}$. Bound this trace by dimension times the product of operator norms. Integrating against the all-scalar probability measure gives $\tau_n\le\mathbb E u(r)<1$, since coincidence has measure zero. This argument needs no numerical value for the strict bound.
 
 At $y=0$ all seam edges vanish and fusion forces every connector to equal a common $m$. Counting the $(3^j-1)/2$ internal vertices gives
 \[
- X_j(m,m,m)=(m+1)^{-1/2} A_m^{3^j}.
+ X_j(m,m,m)=(m+1)^{-1/2} \tau_m^{3^j}.
 \]
-The weighted ratios are bounded at depth five by the absolute estimate of Theorem~\ref{th:cut}, retaining the large corner powers and summing the finitely many rim outputs by fusion. From that depth onward they acquire the uniform factor $(\sup_{m>0} A_m)^{3^j-3^5}$. Fix $J$ with $h_J(0)<1/8$. At this depth the weighted corner tail is uniformly small, since the number of possible rim outputs is at most $D(a)^2$. For the remaining finitely many triples the squared norms are polynomials of bounded degree with coefficients bounded uniformly by the absolute estimate at one. Consequently $h_J(y)<1/4$ on some common real interval starting at zero.
+The weighted ratios are bounded at depth five by the absolute estimate of Theorem~\ref{th:cut}, retaining the large corner powers and summing the finitely many rim outputs by fusion. From that depth onward they acquire the uniform factor $(\sup_{m>0} \tau_m)^{3^j-3^5}$. Fix $J$ with $h_J(0)<1/8$. At this depth the weighted corner tail is uniformly small, since the number of possible rim outputs is at most $D(a)^2$. For the remaining finitely many triples the squared norms are polynomials of bounded degree with coefficients bounded uniformly by the absolute estimate at one. Consequently $h_J(y)<1/4$ on some common real interval starting at zero.
 
 \subsection{Analyticity without a spectral simplicity assumption}
 For two empty-input disk copies with corner triples $a,b$, fix their common output rim $z$ and sum the product of the two amplitudes over identical interiors, weighting each occupied output face by $y$ once. Denote this polynomial by $G_j(z,a,b)$. For complex $y$ use the same coefficients without conjugating the activity. Set $P_j=G_j(0,o,o)$ and $g_j=G_j/P_j$. At zero $P_J=1$. Cauchy--Schwarz at real $y$ and the same uniform finite-depth polynomial bounds give, on a common complex neighborhood of zero,
@@ -60,4 +60,4 @@ Closing both copies gives $|\mathcal R_{j,N}/P_j^F-1|\le\exp(4Vh_j/3)-1$ with th
 \]
 Convergence is locally uniform, as is the cutoff limit by fixed-depth domination followed by the uniform series bound. Cauchy's formula gives convergence of derivatives on smaller disks.
 
-A nonempty configuration of the pinned disk has at least three occupied faces. In the dual graph the occupied edges have no vertex of degree one. With three vertices they form a triangle, necessarily the three children of one newest split. Each child has at most one external neighbor and two parents share at most one edge. The spokes all have one common positive label $n$. The other zero edges connect the remaining vertices to the rim, so the center is forced to $n$ and all other connectors vanish. Each child supplies the triangular cycle with its quarter weights, giving total amplitude of magnitude $(n+1)A_n^3$. There are $3^{j-1}$ possible centers. Since $P_j(0)=1$ and the lower coefficients vanish, extracting the cubic coefficient of $3^{-j}\log P_j$ proves \eqref{eq:cubic}. The mean and variance per face follow by applying $y\partial_y$ and $(y\partial_y)^2$ to $\pi_N$. Their leading terms are $3b_N y^3$ and $9b_N y^3$. This proves Theorem~\ref{th:dilute}.
+A nonempty configuration of the pinned disk has at least three occupied faces. In the dual graph the occupied edges have no vertex of degree one. With three vertices they form a triangle, necessarily the three children of one newest split. Each child has at most one external neighbor and two parents share at most one edge. The spokes all have one common positive label $n$. The other zero edges connect the remaining vertices to the rim, so the center is forced to $n$ and all other connectors vanish. Each child supplies the triangular cycle with its quarter weights, giving total amplitude of magnitude $(n+1)\tau_n^3$. There are $3^{j-1}$ possible centers. Since $P_j(0)=1$ and the lower coefficients vanish, extracting the cubic coefficient of $3^{-j}\log P_j$ proves \eqref{eq:cubic}. The mean and variance per face follow by applying $y\partial_y$ and $(y\partial_y)^2$ to $\pi_N$. Their leading terms are $3b_N y^3$ and $9b_N y^3$. This proves Theorem~\ref{th:dilute}.

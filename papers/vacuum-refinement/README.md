@@ -1,14 +1,14 @@
-# Refinement, regulator independence and persistent spin occupation in Lorentzian EPRL spin foams
+# Regulator-independent growth and persistent spin occupation in refined Lorentzian EPRL spin foams
 
-[Research collection](../../README.md) · Jan Erik Sola Foss · 15 December 2026 · **[Read the PDF](refinement-regulator-independence-and-persistent-spin-occupation-in-lorentzian-eprl-spin-foams.pdf)**
+[Research collection](../../README.md) · Jan Erik Sola Foss · 15 December 2026 · **[Read the PDF](regulator-independent-growth-and-persistent-spin-occupation-in-refined-lorentzian-eprl-spin-foams.pdf)**
 
 *Does the order of taking the spin cutoff away and refining the sphere change the growth per triangle?*
 
-For a vacuum exterior and simultaneous subdivision of every triangle, the draft gives a conditional proof that all joint paths yield the same log operator norm per face. The proof compares the largest open disk with a disk whose rim spins vanish.
+Under the stated local bounds and sewing identities, the log operator norm per triangle approaches the same limit for every initial simplicial sphere and every joint removal of the two regulators. The proof compares disks with freely chosen boundary spins to disks whose boundary spins vanish.
 
 Freezing all edges from earlier rounds costs a strictly positive amount in this rate under an additional overlap hypothesis. In every extremal transfer eigenstate the mean fraction of faces carrying bounded spins from two generations then stays positive. The result gives no physical volume scale or continuum transition amplitude.
 
-For a two-step return with empty ends, the draft bounds the probability of seeing too few occupied faces and the information that can cross a fixed cut. It also gives conditions under which separate regions lose their correlations despite persistent local activity.
+A two-step return with empty ends gives a different probability law. Under a separate overlap condition, the probability of too few occupied faces falls exponentially with the face count. At large absolute Immirzi parameter, the same return can sustain local occupation while correlations between the original triangles vanish.
 
 | Reading path | Sections |
 | --- | --- |
@@ -22,6 +22,6 @@ For a two-step return with empty ends, the draft bounds the probability of seein
 <details>
 <summary>Source and computational checks</summary>
 
-[LaTeX source](supplement/latex/refinement-regulator-independence-and-persistent-spin-occupation-in-lorentzian-eprl-spin-foams.tex) · [Reproduction guide and evidence](supplement/README.md)
+[LaTeX source](supplement/latex/regulator-independent-growth-and-persistent-spin-occupation-in-refined-lorentzian-eprl-spin-foams.tex) · [Reproduction guide and evidence](supplement/README.md)
 
 </details>

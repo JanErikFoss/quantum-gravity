@@ -1,5 +1,5 @@
 \section{A return with prescribed boundary data}\label{sec:mid}
-An extremal eigenvector is picked by an optimization. A different experiment prepares the empty seam $\Omega$ and projects onto it again after two transfers. For the unmodified real self-adjoint operator, the distribution at the intermediate seam is
+Fix the initial and final states to the empty seam $\Omega$. Inserting the counting-basis projector $|x\rangle\langle x|$ between two transfers produces $\langle\Omega|S|x\rangle\langle x|S|\Omega\rangle=|\langle x|S|\Omega\rangle|^2$ by self-adjointness. After summing over the possible intermediate states we obtain
 \begin{equation}\label{eq:return}
  \mu(x)=\frac{|(S\Omega)_x|^2}{\norm{S\Omega}^2},\qquad
  \langle\Omega,S^2\Omega\rangle=\norm{S\Omega}^2.
@@ -58,7 +58,7 @@ $\mu\{Z_M\le df\}\le\exp[-f\Delta_\Omega/2+o(f)]$ uniformly. The stronger probab
 For the upper tail let $h_B(X)=\mathbf1\{\max_i X_i>B\}$. The weights $\exp(h_B/2)$ converge pointwise to one and are bounded by $\sqrt e$. Choose $B$ so that $2[q_N(\exp(h_B/2))-q_N(1)]\le\epsilon/2$ uniformly. The same identity bounds the probability of $\sum h_B\ge\epsilon f$ by $\exp[-\epsilon f/2+o(f)]$. A uniformly sampled face therefore has a tight label distribution along the joint limit. This leaves rare large labels and their contribution to the mean area uncontrolled.
 
 \subsection{Why a single connector suffices for regions}
-A product of regional lower tests has to agree on connectors at the interfaces. Optimizing each region separately need not respect this constraint. For a fixed weight with $W\ge w>0$ and $W(0,0,0)=1$ we prove
+The global estimate alone allows most of the activity to accumulate in one region. To exclude that possibility we must compare differently weighted disks. A product of regional lower tests has to agree on connectors at the interfaces. Optimizing each region separately need not respect this constraint. For a fixed weight with $W\ge w>0$ and $W(0,0,0)=1$ we prove
 \begin{equation}\label{eq:bridge}
  \lim_{j\to\infty}d_{j,0}(W)=q_N(W)
  \quad\text{uniformly in }N .
