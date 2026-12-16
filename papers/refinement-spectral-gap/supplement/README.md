@@ -13,13 +13,15 @@ Expect 23 assertions in the first run and 3,449 in the second. The ordered run p
 
 ## Exact revisions
 
-The tested paper and Julia sources are in papers-repository commit `4285fabeb3f7eb9989ca6a19048902cc47702df4`. The code and corrected local-estimate archive are pinned at `43d81c97ecea51f02f4af9b3fe8de66174cae706`, the revision cited in the PDF. These are local Git identifiers. For a copy containing that history, the command below exports the verified manuscript and code without changing branches. It predates the final edits to this guide. Use the circulated package for the complete review documentation. A standalone copy of the supplement can skip this step.
+The [40-page PDF and LaTeX sources](https://github.com/JanErikFoss/quantum-gravity/tree/079887ffa3c261c43cc4985700a3cd0ccdb597f6/papers/refinement-spectral-gap) are pinned at `079887ffa3c261c43cc4985700a3cd0ccdb597f6`. Page 39 links to the [archived code and local estimates](https://github.com/JanErikFoss/quantum-gravity/tree/765c294d98320c43ab4124ef572ba1983f13f4e6/papers/refinement-spectral-gap/supplement) at `765c294d98320c43ab4124ef572ba1983f13f4e6`. The Julia files and local estimate archive are identical at both revisions.
+
+To export the paper with this guide from a checkout of the repository, run the following at the repository root.
 
 ~~~sh
-git archive --format=zip --output=vacuum-4285fab.zip 4285fabeb3f7eb9989ca6a19048902cc47702df4 -- papers/vacuum-refinement
+git archive --format=zip --output=refinement-spectral-gap.zip HEAD -- papers/refinement-spectral-gap
 ~~~
 
-Extract the ZIP into an empty directory and enter `papers/vacuum-refinement/supplement`. The verified rebuild used Tectonic 0.15.0 with a cached TeX bundle. All 40 pages matched the saved PDF in extracted text and rendered pixels in the same PyMuPDF environment. PDF bytes may differ because of metadata. The [three diagrams](latex/figures.tex) are LaTeX source and require no artwork download.
+Extract the ZIP into an empty directory and enter `papers/refinement-spectral-gap/supplement`. The verified rebuild used Tectonic 0.15.0 with a cached TeX bundle. All 40 pages matched the saved PDF in extracted text and rendered pixels in the same PyMuPDF environment. PDF bytes may differ because of metadata. The [three diagrams](latex/figures.tex) are LaTeX source and require no artwork download.
 
 ## All eleven main suites
 
