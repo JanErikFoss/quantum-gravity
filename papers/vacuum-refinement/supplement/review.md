@@ -1,8 +1,19 @@
-# Proof audit and publication decision
+# Guide for specialist review
 
-15 December 2026 · [Manuscript](../regulator-independent-growth-and-a-uniform-spectral-gap-in-refined-lorentzian-eprl-spin-foams.pdf) · [Replay instructions](README.md)
+16 December 2026 · [Manuscript](../regulator-independent-growth-and-a-uniform-spectral-gap-in-refined-lorentzian-eprl-spin-foams.pdf) · [Replay instructions](README.md)
 
-This is an internal adversarial review of the argument, with fresh calculations and small counterexamples constructed without the disk routines. It is not an external referee report. The recommendation is to circulate for specialist review before submission. The main uncertainty is the correspondence between the ordered physical contractions and the paired tensors needed in the proof. A count of passing assertions cannot settle that correspondence.
+The author is seeking independent mathematical review. The checks below are internal. The 40-page manuscript separates the global implications from their local inputs so each part can be challenged independently.
+
+## Where a referee can make the most difference
+
+| If you work on | Start with | Decisive question |
+| --- | --- | --- |
+| Lorentzian representation theory | Sections 2–4 and the [local notes](estimates.md) | Do the integrated leaf and its reflected copy implement the same ordered map on the actual sewn channels, including odd doubled labels? |
+| Operator inequalities | Sections 14.1–14.3 | Does a positive local witness bound both row and column sums after the seam restrictions and the diagonal stops? |
+| Rigorous numerics | Section 14, [dimension ranges and replay](estimates.md) | Can the angular and multiplicity estimates in each band be reconstructed with outward rounding? Start with the corrected forced-output factor and the transition to the unbounded tail. |
+| Spin-foam refinement | Sections 14.4–15 | Does the argument respect the distinction between full fine inputs and the routed subspace at every ancestor? |
+
+The strongest claims to challenge first are the uniformity in real γ and in the common cutoff, and the application of the explicit local criterion to the integrated model. A counterexample to an overlap premise would affect the corresponding occupation claim separately. A failed sufficient upper bound alone would leave the actual spectral ratio undecided.
 
 ## What would break each claim?
 
@@ -52,4 +63,4 @@ The comparison in Section 1 covers fixed-label integrability, modified vertex we
 
 The closest points of comparison are [fixed-label integrability](https://arxiv.org/abs/1010.5384), [dimension-rescaled summability](https://arxiv.org/abs/1101.3294), [transfer operators](https://arxiv.org/abs/1209.4539), [cylindrical dynamics](https://arxiv.org/abs/1205.6127) and [structural limits of amplitudes](https://arxiv.org/abs/2603.16999). A competing theorem would need to be compared on the same geometry, weights, cutoff, boundary optimization and limiting quantity. No priority claim is made for standard angular averaging, state normalization, general reflection arguments or the information chain rule.
 
-The earlier search predates the ordered spectral criterion. A dedicated priority comparison for the new gap and routed operator estimates remains outstanding.
+A further search covered Lorentzian EPRL transfer spectra, singular-value gaps under refinement, spin-foam transfer operators, coarse graining and projector constructions. [Dittrich, Hellmann and Kamiński](https://arxiv.org/abs/1209.4539) treat how boundary Hilbert spaces and simplicity constraints enter transfer operators. [Thiemann and Zipfel](https://arxiv.org/abs/1307.5885) analyze a transfer matrix in a proposed rigging-map construction. The present question concerns the first two singular values of a spatially refined ordered slab and its vacuum column in counting units. This limited search did not identify an identical uniform bound. It cannot establish priority.

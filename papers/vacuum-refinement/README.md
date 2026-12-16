@@ -1,6 +1,6 @@
 # Regulator-independent growth and a uniform spectral gap in refined Lorentzian EPRL spin foams
 
-[Research collection](../../README.md) · Jan Erik Sola Foss · 16 December 2026 · **[Read the PDF](regulator-independent-growth-and-a-uniform-spectral-gap-in-refined-lorentzian-eprl-spin-foams.pdf)**
+[Research collection](https://github.com/JanErikFoss/quantum-gravity) · Jan Erik Sola Foss · 16 December 2026 · **[Read the PDF](regulator-independent-growth-and-a-uniform-spectral-gap-in-refined-lorentzian-eprl-spin-foams.pdf)**
 
 A spin sum can converge on every fixed sphere while leaving the effect of refinement undecided. This paper studies what happens when every triangle is subdivided into three and the spin cutoff is removed at the same time.
 
@@ -17,7 +17,7 @@ The leading direction and the vacuum column require different estimates. In vacu
 | Weighted local bounds and the uniform relative gap | 14 |
 | Vacuum factorization, routed returns and interpretation | 15–16 |
 
-**Review status.** This is a research draft. The short recurrence is reproducible. Independent review of the integrated local bounds and sewing conventions is pending. The gap is a ratio of singular values in the specified counting space. No physical mass, continuum limit or unitary evolution is inferred.
+**For specialist review.** The [review guide](supplement/review.md) lists the questions where outside scrutiny would help most. The short recurrence is reproducible. Independent review of the integrated local bounds and sewing conventions is pending. The gap is a ratio of singular values in the specified counting space. No physical mass, continuum limit or unitary evolution is inferred.
 
 <details>
 <summary>Source, proof audit and computational checks</summary>

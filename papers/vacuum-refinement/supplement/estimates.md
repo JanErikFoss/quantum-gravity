@@ -5,7 +5,7 @@
 Theorems in Sections 14 and 15 are implications of the explicit local inequalities (L), real self-adjoint sewing and fixed-depth convergence. The research argument for (L) uses deterministic estimates. Its verification has two parts.
 
 * **Propagation.** The [ordered calculation](julia/ordered_check.jl) takes the displayed leaf table as input. The [return checks](julia/return_check.jl) test the routed domain and the intermediate contraction. Both run with the standard library. These are the primary replay targets.
-* **Integrated vertex.** The ZIP contains selected technical sources from research revision `55a9488d09e384514fd763e9354981fb6ba1de0a`, principally experiment 110. These preserve the original notation and provenance. They include bounding arguments and verification code. They are not a standalone rerun of the complete integral audit. Some links and commands in the archived notes refer to older studies or exploratory files outside this selection.
+* **Integrated vertex.** The ZIP contains selected technical sources from research revision `55a9488d09e384514fd763e9354981fb6ba1de0a`, principally experiment 110. These preserve the original notation and provenance. References to omitted studies are marked as archive references. The ZIP includes a SHA256SUMS manifest. They include bounding arguments and verification code. They are not a standalone rerun of the complete integral audit. Some links and commands in the archived notes refer to older studies or exploratory files outside this selection.
 
 ## Reading the technical sources
 
@@ -25,6 +25,26 @@ Extract the archive into an empty directory. Start in `110-transfer-gap` with `O
 | 10²⁶ and above | PAIR, TAIL, SCHUR | Does the weighted bound apply after closing the network in both orientations? |
 
 The historical scaling error recorded in ALLOCATION invalidated a shortcut using a forced label. The present argument uses the replacements in FORCED and MULTIPLICITY. Replaying the older constants alone would miss that issue. The sampled route through R292 is also outside this proof.
+
+## Independent replay of selected local comparisons
+
+Extract the ZIP in a fresh working directory. Change into its `110-transfer-gap` directory. Keep the sibling folders in place. Each command starts a separate process. For a quick check run `magnetic_join.jl` first. It reads the packaged density table. The density program independently regenerates all 384 integer entries, checks them one by one and prints the sum 346361779757.
+
+~~~sh
+julia --startup-file=no --compiled-modules=existing --check-bounds=yes -t2 -O1 density.jl
+julia --startup-file=no --compiled-modules=existing --check-bounds=yes -t2 -O1 magnetic_join.jl
+julia --startup-file=no --compiled-modules=existing --check-bounds=yes -t2 -O1 angular_power.jl
+julia --startup-file=no --compiled-modules=existing --check-bounds=yes -t2 -O1 multiplicity_check.jl
+julia --startup-file=no --compiled-modules=existing --check-bounds=yes -t2 -O1 verify.jl
+julia --startup-file=no --compiled-modules=existing --check-bounds=yes -t2 -O1 forced_check.jl
+julia --startup-file=no --compiled-modules=existing --check-bounds=yes -t2 -O1 height_check.jl
+julia --startup-file=no --compiled-modules=existing --check-bounds=yes -t2 -O1 rank_check.jl
+julia --startup-file=no --compiled-modules=existing --check-bounds=yes -t2 -O1 fifth_check.jl
+~~~
+
+The height calculation can take several minutes. The small-dimension program reconstructs positive witnesses for the 77 multiple entries. It also prints an earlier size-31 comparison near 0.544507451. The proof uses the tighter ordered size-40 comparison near 0.537618003. The former cannot replace the latter in the final 0.56 argument. These local runs are separate from the 49,915 main assertions.
+
+Optional historical programs can read older sampled controls. None is required by the commands above. To investigate the interval calculation, see INTERVALS.md. The interval generator creates a temporary table named upper.tsv in a new output directory three levels above its script, under output/spinfoam/110-transfer-gap/runs. Pass the printed directory to interval_check.jl. Use a disposable workspace with the archive extracted under two nested folders for these generators. The constant table generator can rewrite constant_prices.tsv. The archive is a technical source selection. A complete independent enclosure of every band remains an open review task.
 
 ## Expected replay
 

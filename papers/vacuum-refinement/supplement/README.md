@@ -1,14 +1,27 @@
-# Reproducing the finite checks
+# Reproducing the manuscript and finite checks
 
 [Proof audit, counterexamples and remaining review](review.md) · [Paper overview](../README.md)
 
-The tested paper and Julia sources are in papers-repository commit `cebd7c8d30c85f36446b0d263f52505037f305f8`. The new gap and return checks were added in `eeaa5930167c239cc164cf0ccb0130b46559ad1b`, the code revision cited in the PDF. These are local Git identifiers. For a copy containing that history, the following commands export the exact paper into a fresh directory without changing branches. A standalone copy of the supplement can skip this step.
+**Start here if you received a ZIP.** Extract the whole package and open a terminal in the supplement directory. No Git checkout is needed. The two commands below check the ordered propagation and routed return with Julia 1.12.3. The [local estimate guide](estimates.md) gives a separate procedure for the integral calculations. Rebuilding the PDF requires Tectonic and its TeX bundle.
 
 ~~~sh
-git archive --format=zip --output=vacuum-cebd7c8.zip cebd7c8d30c85f36446b0d263f52505037f305f8 -- papers/vacuum-refinement
+julia --startup-file=no --compiled-modules=existing --check-bounds=yes -t1 -O1 julia/ordered_check.jl
+julia --startup-file=no --compiled-modules=existing --check-bounds=yes -t1 -O1 julia/return_check.jl
 ~~~
 
-Extract the ZIP into an empty directory and enter `papers/vacuum-refinement/supplement`. The verified rebuild used Tectonic 0.15.0 with a cached TeX bundle. All 39 pages matched the saved PDF in extracted text and rendered pixels in the same PyMuPDF environment. PDF bytes may differ because of metadata. The [three diagrams](latex/figures.tex) are LaTeX source and require no artwork download.
+Expect 23 assertions in the first run and 3,449 in the second. The ordered run prints a cumulative bound near 0.537618003. The second suite includes a negative control for inserting a projection too early.
+
+## Exact revisions
+
+The tested paper and Julia sources are in papers-repository commit `4285fabeb3f7eb9989ca6a19048902cc47702df4`. The code and corrected local-estimate archive are pinned at `43d81c97ecea51f02f4af9b3fe8de66174cae706`, the revision cited in the PDF. These are local Git identifiers. For a copy containing that history, the command below exports the verified manuscript and code without changing branches. It predates the final edits to this guide. Use the circulated package for the complete review documentation. A standalone copy of the supplement can skip this step.
+
+~~~sh
+git archive --format=zip --output=vacuum-4285fab.zip 4285fabeb3f7eb9989ca6a19048902cc47702df4 -- papers/vacuum-refinement
+~~~
+
+Extract the ZIP into an empty directory and enter `papers/vacuum-refinement/supplement`. The verified rebuild used Tectonic 0.15.0 with a cached TeX bundle. All 40 pages matched the saved PDF in extracted text and rendered pixels in the same PyMuPDF environment. PDF bytes may differ because of metadata. The [three diagrams](latex/figures.tex) are LaTeX source and require no artwork download.
+
+## All eleven main suites
 
 Run from this supplement directory with Julia 1.12.3. The checks use only standard libraries, fixed seeds and local includes. Run each entry point in its own process.
 
