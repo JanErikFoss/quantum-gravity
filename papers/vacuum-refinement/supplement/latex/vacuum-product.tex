@@ -1,0 +1,96 @@
+\section{Factorization in vacuum units}\label{sec:vacuumproduct}
+
+A spectral gap controls competition with the leading singular direction.
+It gives no lower bound on the overlap of a particular input with that
+direction. To study the two-step vacuum return, the appropriate disk
+unit is the norm of one column. We repeat the stopping argument in
+these units, using the same local comparisons.
+
+Call an input \emph{routed} if its restriction to each earlier sphere
+is admissible and a face with three empty edges at any level has only
+empty descendants. Allow every admissible interior under a nonempty
+face subject to this rule. Let $\Pi$ project onto their counting span,
+$\Omega$ denote the vacuum and $\Pi_+=\Pi-|\Omega\rangle\langle\Omega|$.
+There is no routing restriction on the intermediate output of $S=S_{j,N}$.
+
+\begin{theorem}[Vacuum product and routed return]\label{th:vacuumproduct}
+Under the hypotheses of Theorem~\ref{th:gap}, for each fixed original
+sphere there exist $C,c>0$ uniform in real $\gamma$ and the common
+cutoff such that for all sufficiently large $j$,
+\begin{align}
+ \left\|\frac{S\Omega}{\norm{S\Omega}}-\bigotimes_{f_0}\xi_{j,f_0}
+ \right\|_2&\le C e^{-c2^j},\label{eq:vacvector}\\
+ \frac{\norm{S\Pi_+}}{\norm{S\Omega}}&\le C e^{-c2^j},
+ \qquad
+ \left\|\frac{\Pi S^*S\Pi}{\norm{S\Omega}^2}
+       -|\Omega\rangle\langle\Omega|\right\|\le C e^{-c2^j}.
+ \label{eq:vacgram}
+\end{align}
+Here $\xi_{j,f_0}$ is the normalized vacuum column of the pinned disk
+in each original face $f_0$, with empty old seams inserted. Consequently
+the unit-activity measurement law approaches the product of these disk
+laws in total variation. Covariances of scores bounded by one on
+disjoint groups of original faces vanish uniformly.
+\end{theorem}
+
+\begin{proof}
+Let $X_j$ be the norm of the scalar-corner disk column for empty input.
+Projection onto empty first spokes forces a scalar center and gives
+the product of child vacuum columns. Hence $X_0=1$ and
+$X_{\rm parent}\ge\prod X_{\rm child}$. With scalar corners the rim
+is diagonal. An empty input rim leaves only the vacuum on the routed
+domain, so the normalized operator there has norm one. For nonempty
+admissible rims let $e_j$ bound the routed operator into all outputs
+in that rim in $X_j$ units.
+
+Fix the expanded connectors and the diagonal rim labels at each stop.
+Inside each stopped disk keep its local routing constraints, relaxing
+any constraints between the disks. Restriction back to the actual
+input space is contractive. The independent stopped operators therefore
+cost at most the product of their $X_j$'s provided $e_j\le1$, even
+on coherent superpositions. Their norms telescope by the product
+lower bound. On the other seams the weighted estimate of
+Section~\ref{sec:spectral} applies unchanged. Thus $F_j$ and $\delta_j$
+remain valid and
+\[
+ 1\le X_{\rm parent}/\prod X_{\rm child}\le1+\delta_j .
+\]
+At a scalar center each admissible nonempty parent rim has at least
+two excited edges in distinct children. Different spoke assignments
+are orthogonal blocks. This gives
+\[
+ e_0=.262,\qquad e_{j+1}=e_j^2+\delta_j .
+\]
+Since $e_0+\sum\delta_j<.8$, the induction closes. The same ordered
+calculation gives $e_5\le.0004624537$. For $m=2^{j-5}$ and $j\ge5$,
+\[
+ e_j\le\tfrac12\,10^{-3m},\qquad t_j\le10^{-6m},
+\]
+using $4\cdot10^{-18m}\le\tfrac14\,10^{-6m}$ at the next step.
+
+In units of the product of original disk $X_j$'s, the scalar old
+connector term sends the vacuum to the displayed unit product.
+On $\Pi_+$ the old seam must be nonempty. It touches at least two
+original faces, giving norm at most $e_j^2$ on the orthogonal sum
+of seam blocks. All other connector terms together cost at most
+$\varepsilon_j$ by the old-vertex estimate. Thus the vacuum norm
+is at least $1-\varepsilon_j$ in these units and the first ratio in
+\eqref{eq:vacgram} is at most
+$(e_j^2+\varepsilon_j)/(1-\varepsilon_j)$. Normalizing the vacuum
+vector costs at most $2\varepsilon_j$ in distance from the product.
+Expanding the Gram form gives error at most twice the ratio plus its
+square. H3 and density of finite-support routed states extend the
+comparison to infinite cutoff. For unit vectors the total variation
+distance after counting measurement is at most the vector distance
+by Cauchy--Schwarz. The covariance error is at most six times the
+total variation distance.
+\end{proof}
+
+The full intermediate sum in \eqref{eq:vacgram} matters.
+Inserting $\Pi$ there deletes the positive operator
+$\Pi S^*(1-\Pi)S\Pi$. The result also does not bound the transfer on
+all refined inputs perpendicular to vacuum. A loop created inside a
+previously empty face violates the routing rule. Finally the product
+in \eqref{eq:vacvector} changes with $j$ and $N$. Factorization does
+not require convergence of the individual disk vectors in a common
+continuum space.
