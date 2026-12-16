@@ -35,12 +35,15 @@ We address these questions for a transfer built from the Lorentzian Engle--Perei
 
 The norm optimizes over boundary states separately at each depth and cutoff. To see what survives without this optimization, we also prepare the empty seam, apply the transfer twice and project back onto the empty seam. The probability of an intermediate configuration in this return depends on a single column of the transfer. This distinction leads to two different occupation bounds.
 
-The second singular value asks a different question. Does refinement leave several equally strong directions of transmission? We find a sufficient local criterion that isolates a positive leading direction uniformly in both the spin box and real $\gamma$. To see why this still leaves a question about vacuum, consider a diagonal transfer with entries $2$ and $1$ and take the second basis vector as input. The leading mode has no overlap with that input. We therefore compare the vacuum amplitude directly with a product of disk columns, retaining every intermediate label.
+The second singular value addresses a different question. Does refinement leave several equally strong directions of transmission? We find a sufficient local criterion that isolates a positive leading direction uniformly in both the spin box and real $\gamma$. To see why this still leaves a question about vacuum, consider a diagonal transfer with entries $2$ and $1$ and take the second basis vector as input. The leading mode has no overlap with that input. We therefore compare the vacuum amplitude directly with a product of disk columns, retaining every intermediate label.
 
 
 \subsection{Relation to convergence and refinement results}
 \paragraph{Which object converges?}
 The Lorentzian graphical calculus of Barrett et al.\ \cite{barrett} describes the four-simplex with prescribed representations. The operator formulation of Bahr et al.\ \cite{operator} makes the role of face weights and subdivision identities explicit. Transfer operators and the choice of boundary Hilbert spaces are studied in the holonomy formulation by Dittrich, Hellmann and Kami\'nski \cite{holonomy}. We specify the order of the simplex legs, the split dimension weights and a bilinear channel pairing. Our subdivision changes the number of independent sums. We do not identify it with a face splitting that preserves each amplitude exactly.
+
+\paragraph{Which spectrum is being compared?}
+Thiemann and Zipfel \cite{projector} investigate the construction of a rigging map from an elementary spin-foam transfer matrix and the obstruction to interpreting the resulting sum as a projector. Our spectral question fixes one ordered slab and increases its spatial resolution. We compare its first two singular values on the same counting space at each resolution. Projecting onto the leading line by taking high powers of a norm-normalized operator is a different operation from constructing a physical inner product by summing foams.
 
 \paragraph{From fixed labels to a growing complex.}
 Kami\'nski \cite{kaminski} proves integrability of relativistic networks under a graph connectivity condition. Convergence of the frame integrals for any one set of representations gives no summable error bound as the labels vary. Mikovi\'c and Vojinovi\'c \cite{miko} obtain absolute convergence with additional inverse powers of spin dimensions in the vertex. Here we keep our specified weights and restrict the complexes. Power counting and self-energy analyses \cite{riello,dona} and direct numerical comparisons for two-vertex diagrams \cite{radiative} illustrate the dependence on face incidence, sectors and weights. No finiteness statement for those other graphs follows from our result.
@@ -98,7 +101,7 @@ The probability is the squared counting-basis amplitude. Either sign of the eige
 For an extremal eigenstate we control a compression on \emph{both} slices. A signed transfer can exchange a low-occupation state and a high-occupation state at every step. The example in Section~\ref{sec:response} shows why this leaves room for half the probability at zero occupation. With a prescribed input we can instead estimate a low-occupation event on the output slice alone. Theorem~\ref{th:mid} gives an exponentially small probability for that event in the empty return. Its constants and probability law are specific to that experiment.
 
 \paragraph{Two uniform conclusions.}
-Under the additional local inequalities (L) in Section~\ref{sec:spectral}, for sufficiently large depth, uniformly in real $\gamma$ and $N$,
+Under the self-adjoint sewing convention, H3 and the local inequalities (L) in Section~\ref{sec:spectral}, for sufficiently large depth, uniformly in real $\gamma$ and $N$,
 \[
  \sigma_2(S_{j,N})<.56\,\sigma_1(S_{j,N}),\qquad
  \left\|\widehat{S_{j,N}\Omega}-\bigotimes_{f_0}\xi_{j,f_0}\right\|_2
@@ -183,7 +186,7 @@ Vacuum, Thm.~\ref{th:vacuumproduct} & The same local bounds with the vacuum colu
 \end{center}
 
 \paragraph{Status of the local claims.}
-Section~\ref{sec:found} derives the local Gram formula of H1 with fixed path orders. Applying it to a reflected pair also requires the two ordered copies to coincide in the actual sewing basis. Section~\ref{sec:angular} gives an analytic proof of the H2 input from the stated wedge and invariant measure. H3 is a summation consequence. The triangle and four-cycle arguments in Section~\ref{sec:routing} give (B) up to fixed phases. For H4 and (P) the passage from a nonzero component to a nonzero \emph{sum} is conditional on the paired identification detailed there. We retain these conditions in the theorem statements to expose exactly what would fail if the channel conventions changed. The numerical checks do not discharge any of them.
+Section~\ref{sec:found} derives the local Gram formula of H1 with fixed path orders. Applying it to a reflected pair also requires the two ordered copies to coincide in the actual sewing basis. Section~\ref{sec:angular} gives an analytic proof of the H2 input from the stated wedge and invariant measure. H3 is a summation consequence. The triangle and four-cycle arguments in Section~\ref{sec:routing} give (B) up to fixed phases. For H4 and (P) the passage from a nonzero component to a nonzero \emph{sum} is conditional on the paired identification detailed there. We retain these conditions in the theorem statements to expose exactly what would fail if the channel conventions changed. The numerical checks do not discharge any of them. In particular the numerical constant $.56$ uses a separate local input (L), stated and tabulated in Section~\ref{sec:spectral}. Theorem~\ref{th:rate} does not depend on that input.
 
 \input{foundations}
 
@@ -406,11 +409,11 @@ The ratio in Theorem~\ref{th:gap} is unchanged by an overall positive scalar. Th
 
 
 \paragraph{Computational checks.}
-The companion code is pinned to the following commit in the \href{https://github.com/JanErikFoss/quantum-gravity}{paper repository}. The supplement gives the individual commands, runtime and expected assertion counts.
+The code and local estimate archive are pinned to the following commit in the \href{https://github.com/JanErikFoss/quantum-gravity}{paper repository}. The supplement gives the individual commands, runtime and expected assertion counts.
 \begin{center}
-\texttt{eeaa5930167c239cc164cf0ccb0130b46559ad1b}
+\texttt{43d81c97ecea51f02f4af9b3fe8de66174cae706}
 \end{center}
-The ordered comparison propagates the supplied local table through all dimensions and checks its tail. The routed controls test full intermediate sums and fusion constraints. The linked supplement identifies the local integral derivations, the scope of each replay and the checks still requiring independent review.
+The ordered comparison propagates the supplied local table through all dimensions and checks its tail. The routed controls test full intermediate sums and fusion constraints. The supplement in \texttt{papers/vacuum-refinement/} identifies the local integral derivations, the scope of each replay and the checks still requiring independent review.
 
 
 The independent finite controls reverse an odd-spin bivalent, compare a direct magnetic contraction with a summed Gram matrix and construct rows separating the two overlap conditions. The other Julia files test reflected contractions, the passage from product tests to operator bounds, the exponent margins, the hard projection and signed response examples. Separate checks cover the prescribed input, reflected pairs, truncation of the connector sums and conditional information. The activity checks use rational inequalities, synthetic recursions and numerical quadrature of individual physical wedge entries. They neither integrate the full physical Lorentzian vertex nor certify H1--H4, $\Delta$ or $M$.
@@ -421,6 +424,7 @@ Jan Erik Sola Foss initiated the project. GPT-6.3 agents in OpenAI Codex develop
 \begin{thebibliography}{99}
 \bibitem{operator} B. Bahr, F. Hellmann, W. Kami\'nski, M. Kisielowski and J. Lewandowski, \emph{Operator Spin Foam Models}, \arx{1010.4787}.
 \bibitem{holonomy} B. Dittrich, F. Hellmann and W. Kami\'nski, \emph{Holonomy Spin Foam Models: Boundary Hilbert spaces and Time Evolution Operators}, \arx{1209.4539}.
+\bibitem{projector} T. Thiemann and A. Zipfel, \emph{Linking covariant and canonical LQG II: Spin foam projector}, \arx{1307.5885}.
 \bibitem{miko} A. Mikovi\'c and M. Vojinovi\'c, \emph{A finiteness bound for the EPRL/FK spin foam model}, \arx{1101.3294}.
 \bibitem{riello} A. Riello, \emph{Self-Energy of the Lorentzian EPRL-FK Spin Foam Model of Quantum Gravity}, \arx{1302.1781}.
 \bibitem{dona} P. Don\`a, \emph{Infrared divergences in the EPRL-FK Spin Foam model}, \arx{1803.00835}.

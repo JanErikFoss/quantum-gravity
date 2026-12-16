@@ -103,6 +103,45 @@ independently of the local enclosures. The recurrence verifies their
 sufficiency. It cannot certify the integrated inequalities themselves.
 No confidence event from sampled frames enters this argument.
 
+\paragraph{How to check the local input.}
+Let $B_{uv}=\sum_\alpha |A(u,v,\alpha)|^2$. Terminal exchange
+gives $B=B^\top$ after summation over the complete channel basis,
+even if exchange mixes its individual vectors. A useful way to check
+a table entry is to construct a nonnegative majorant $C\ge B$ and
+a positive vector $w$ with $Cw\le p^2w$ and $C^\top w\le p^2w$.
+Deleting rows and columns outside a common cutoff preserves both
+inequalities on the retained coordinates. For example, at
+$(l,m,H)=(1,2,2)$ the target is $p=.427/2$, so the squared comparison
+is against $182329/4000000$. Testing only $B_{uu}$ would miss the
+off-diagonal sum. The auxiliary vector never multiplies a physical
+seam amplitude.
+
+The following map identifies the comparisons in the supplement's
+\texttt{local-estimates.zip}. Names refer to the technical notes
+under \texttt{110-transfer-gap}. Historical alternatives in those
+notes are excluded by the dimension ranges shown here.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Part of (L)& Supporting notes\\
+\midrule
+Scalar and surplus power & \texttt{MASS, SCALAR, TAIL}\\
+One active corner & \texttt{TRIANGLE, PATHS, SPECTATOR, SINGLE}\\
+Multiple, $2\le H\le7$ & \texttt{SCHUR, VACUUM, LAYERS, MAGNETIC}\\
+$8\le H\le15$ & \texttt{FAR, SHELL, TERMINAL}\\
+$16\le H\le80$ & \texttt{MODES, ENDPOINTS}\\
+$81\le H\le199$ & \texttt{SQUARED, MIXED}\\
+$200\le H\le999$ & \texttt{MIXED, INTERVALS}\\
+$1000\le H\le10^4$ & \texttt{FORCED, HEIGHT}\\
+$10^4<H<10^{26}$ & \texttt{ALLOCATION, FORCED, HEIGHT, MULTIPLICITY}\\
+$H\ge10^{26}$ & \texttt{PAIR, TAIL, SCHUR}\\
+\bottomrule
+\end{tabular}
+\end{center}
+A failure in one band would reopen the application of (L) to the
+physical vertex. The implication from (L) can be tested separately.
+
 \subsection{Why the weights can vary from leaf to leaf}
 Work first at finite cutoff. Expand the connector sum down to the
 first scalar-corner disks on each branch, stopping there. At fixed
@@ -122,6 +161,15 @@ Fixed labels only restrict the sums. The reversed estimate supplies
 the column bound. Weighted Schur comparison now bounds the counting
 operator norm by the product of the local coefficients. Sum the
 norms of the different connector terms only after this step.
+More explicitly, for the absolute matrix $M$ of the remaining
+contraction, the product weight $W$ gives $MW\le bW$ and
+$M^\top W\le bW$ with $b$ the product bound. Weighted Cauchy gives
+\[
+ \sum_i\left|\sum_j M_{ij}x_j\right|^2
+ \le b\sum_{i,j} W_i M_{ij}|x_j|^2/W_j
+ \le b^2\norm{x}^2 .
+\]
+Thus no condition number of $W$ enters the estimate at finite cutoff.
 The calculation relies on paired indices or diagonal restrictions.
 It gives no such assertion for a free unpaired channel.
 
