@@ -408,13 +408,16 @@ At unit activity, under (L), even collective bounded scores on opposite groups o
 The ratio in Theorem~\ref{th:gap} is unchanged by an overall positive scalar. Theorem~\ref{th:vacuumproduct} instead measures the return relative to the vacuum at the same depth. A scalar shift of the growth coefficient cannot alter either comparison. Neither proves that repeated transfers implement a common physical time step. A choice of physical pairing, a prescription for comparing histories of different lengths and a derivation of long-distance gravitational dynamics remain open.
 
 
-\paragraph{Computational checks.}
-The code and local estimate archive are pinned to the following commit in the \href{https://github.com/JanErikFoss/quantum-gravity}{paper repository}. The supplement gives the individual commands, runtime and expected assertion counts.
-\begin{center}
-\texttt{43d81c97ecea51f02f4af9b3fe8de66174cae706}
-\end{center}
-The ordered comparison propagates the supplied local table through all dimensions and checks its tail. The routed controls test full intermediate sums and fusion constraints. The supplement in \texttt{papers/vacuum-refinement/} identifies the local integral derivations, the scope of each replay and the checks still requiring independent review.
+\clearpage
+\section*{Data and code availability}
+\phantomsection
+\addcontentsline{toc}{section}{Data and code availability}
+The \href{https://github.com/JanErikFoss/quantum-gravity/tree/main/papers/refinement-spectral-gap/supplement}{\underline{supplementary materials}} include the LaTeX source, reproduction commands and expected test counts. The \href{https://github.com/JanErikFoss/quantum-gravity/tree/main/papers/refinement-spectral-gap/supplement/julia}{\underline{Julia checks}} cover the ordered recurrence, its tail and the full intermediate sum. The \href{https://github.com/JanErikFoss/quantum-gravity/blob/main/papers/refinement-spectral-gap/supplement/estimates.md}{\underline{local estimate guide}} maps each dimension range to the \href{https://github.com/JanErikFoss/quantum-gravity/blob/main/papers/refinement-spectral-gap/supplement/local-estimates.zip}{\underline{supporting archive}} and identifies the bounds that still require independent review.
 
+The exact code and archive used here are preserved at revision
+\begin{center}
+\href{https://github.com/JanErikFoss/quantum-gravity/tree/765c294d98320c43ab4124ef572ba1983f13f4e6/papers/refinement-spectral-gap/supplement}{\underline{\texttt{765c294d98320c43ab4124ef572ba1983f13f4e6}}}.
+\end{center}
 
 The independent finite controls reverse an odd-spin bivalent, compare a direct magnetic contraction with a summed Gram matrix and construct rows separating the two overlap conditions. The other Julia files test reflected contractions, the passage from product tests to operator bounds, the exponent margins, the hard projection and signed response examples. Separate checks cover the prescribed input, reflected pairs, truncation of the connector sums and conditional information. The activity checks use rational inequalities, synthetic recursions and numerical quadrature of individual physical wedge entries. They neither integrate the full physical Lorentzian vertex nor certify H1--H4, $\Delta$ or $M$.
 
