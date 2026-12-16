@@ -18,7 +18,7 @@ Which two amplitudes let an observer distinguish preparations that look identica
 
 ## Spin sums and refinement
 
-**[Regulator-independent growth and a uniform spectral gap in refined Lorentzian EPRL spin foams](papers/vacuum-refinement/README.md)** · [PDF](papers/vacuum-refinement/regulator-independent-growth-and-a-uniform-spectral-gap-in-refined-lorentzian-eprl-spin-foams.pdf) · Draft
+**[Regulator-independent growth and a uniform spectral gap in refined Lorentzian EPRL spin foams](papers/refinement-spectral-gap/README.md)** · [PDF](papers/refinement-spectral-gap/regulator-independent-growth-and-a-uniform-spectral-gap-in-refined-lorentzian-eprl-spin-foams.pdf) · Draft
 
 How does a regulator-independent growth rate coexist with a uniform spectral gap, persistent occupation and the loss of regional vacuum correlations?
 
