@@ -1,6 +1,6 @@
 # Proof audit and publication decision
 
-15 December 2026 · [Manuscript](../regulator-independent-growth-and-persistent-spin-occupation-in-refined-lorentzian-eprl-spin-foams.pdf) · [Replay instructions](README.md)
+15 December 2026 · [Manuscript](../regulator-independent-growth-and-a-uniform-spectral-gap-in-refined-lorentzian-eprl-spin-foams.pdf) · [Replay instructions](README.md)
 
 This is an internal adversarial review of the argument, with fresh calculations and small counterexamples constructed without the disk routines. It is not an external referee report. The recommendation is to circulate for specialist review before submission. The main uncertainty is the correspondence between the ordered physical contractions and the paired tensors needed in the proof. A count of passing assertions cannot settle that correspondence.
 
@@ -34,18 +34,22 @@ The recurrence counterexample in the code isolates the two inequalities alone. E
 2. Check the unshifted radial magnetic formula and compact-fiber normalization against an independent physical realization. In particular inspect the common normalization of the Gram vector and the tested leaf, angular reanchoring, and the scalar floor in Section 13. The numerical Fourier comparison in the supplement is a check of the stated formula, not of an external implementation.
 3. Verify the full singular-sector comparison on the integrated tensor and the order of the limits in the regional lower bound. In the large-parameter theorem check the separate positive-center estimate at the first join and the denominator for complex activity. A failed large-parameter constant need not change the growth theorem.
 
-## Conditional results at the reference coupling
+## Independent checks for the relative gap and vacuum product
 
-R292 replaces the previously unresolved large-label comparison with a conditional upper bound. The [input ledger](reference.md) identifies the upstream assumptions. Check the crossed-map order, radial envelopes, absolute normalization and sampling error before treating the profile as established. A failed sufficient bound would leave factorization undecided.
+The [local estimate guide](estimates.md) maps the proof to the deterministic bounds. The numerical target 0.56 is a sufficient upper bound. It is neither an estimate of the optimum ratio nor a lower bound on a physical energy gap.
 
-R293 requires uniform minimum gain after projecting the pinned output. In the even-ring argument, reverse a spoke or change the sewing basis and recheck the entries before using the determinant. For unmatched local filters an alternating preparation can have zero covariance in the counting basis. For a matched pair, changing to a product input removes the prepared correlation. The covariance conclusion is specific to this experiment.
+1. Reconstruct a weighted leaf in both directions with all channel copies. A positive witness for the squared matrix need not give the same unweighted row bound. Check the product of square roots before taking the global Schur estimate.
+2. At a stopped disk verify that fixing the rim yields orthogonal blocks. A freely open channel would invalidate the two-incidence Cauchy argument. At a multiple parent with three active corners include center dimension one in the table excess.
+3. Compare the old-vertex bound with a valence-three vertex. Dropping the extra corner powers before summation cannot justify the limit. The leading sign also needs the positive compression witness.
+4. For the vacuum return retain every intermediate label. A prematurely inserted coarse projection can falsely give rank one. Test the routing rule at every ancestor, including the case of a new loop inside an empty parent.
+5. The alternative growth argument in Section 14 requires identical ordered disk norms after relabeling. Section 7 provides the independent reflection route under H1–H3. A gap by itself supplies no uniform vacuum overlap.
 
-R294 needs a nested address for convergence of the relative Gram matrix. The spin test follows a renewed site. Its size is independent of depth and cutoff, with no calibrated upper estimate. The central limit theorem centers at the actual cutoff. The aging bound alone fails to give that theorem because its cost grows like two to the power of the age.
-
-R295–R296 at research revision `8a0b1be39ad32c414abf6c2766f98662611f75fc` develop the fixed-birth rate beyond the present proof. R296 matches the pinned column exponent to the open marked rate conditionally. An alternating return also needs separation from the vacuum column. Check ordered block signs and the exchange determinant before extending Section 15. The sign of the rate is a separate question. Neither rate enters the renewed-loop theorem.
+R292's eight sampling events are absent from these proofs. The analytical inequalities and computer-assisted integral enclosures still require specialist review. Papers-repository revision `f6f19b7` preserves the previous conditional argument and the associated code. The prepared-loop, history and gluing questions are reserved for a separate manuscript.
 
 ## Literature and priority
 
 The comparison in Section 1 covers fixed-label integrability, modified vertex weights, radiative corrections, transfer operators, cylindrical consistency, spin-net coarse graining, coupled semiclassical limits and reflection estimates. Searches used combinations of Lorentzian EPRL, growth rate, operator norm, cutoff removal, thermodynamic limit, refinement, transfer operator, spin-foam convergence, cylindrical consistency, renormalization and chessboard estimates. The bibliography gives the primary records. No exact match for the ordered-sphere joint log-rate theorem or the stated vacuum-vector estimate was identified in that search. This is a scoped assessment, not a proof of priority.
 
 The closest points of comparison are [fixed-label integrability](https://arxiv.org/abs/1010.5384), [dimension-rescaled summability](https://arxiv.org/abs/1101.3294), [transfer operators](https://arxiv.org/abs/1209.4539), [cylindrical dynamics](https://arxiv.org/abs/1205.6127) and [structural limits of amplitudes](https://arxiv.org/abs/2603.16999). A competing theorem would need to be compared on the same geometry, weights, cutoff, boundary optimization and limiting quantity. No priority claim is made for standard angular averaging, state normalization, general reflection arguments or the information chain rule.
+
+The earlier search predates the ordered spectral criterion. A dedicated priority comparison for the new gap and routed operator estimates remains outstanding.

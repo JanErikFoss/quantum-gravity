@@ -1,0 +1,51 @@
+# Local estimates behind the relative spectral gap
+
+[Paper](../README.md) · [Reproduction guide](README.md) · [Download the supporting derivations and selected Julia sources](local-estimates.zip)
+
+Theorems in Sections 14 and 15 are implications of the explicit local inequalities (L), real self-adjoint sewing and fixed-depth convergence. The research argument for (L) uses deterministic estimates. Its verification has two parts.
+
+* **Propagation.** The [ordered calculation](julia/ordered_check.jl) takes the displayed leaf table as input. The [return checks](julia/return_check.jl) test the routed domain and the intermediate contraction. Both run with the standard library. These are the primary replay targets.
+* **Integrated vertex.** The ZIP contains selected technical sources from research revision `55a9488d09e384514fd763e9354981fb6ba1de0a`, principally experiment 110. These preserve the original notation and provenance. They include bounding arguments and verification code. They are not a standalone rerun of the complete integral audit. Some links and commands in the archived notes refer to older studies or exploratory files outside this selection.
+
+## Reading the technical sources
+
+Extract the archive into an empty directory. Start in `110-transfer-gap` with `ORDERED.md` (R511) and `RETURNS.md` (R513). The archived `PAPER.md` supplies model conventions and historical comparisons. Follow the dimension table in `AUDIT.md` for the bounds used by the ordered calculation. Earlier constants and alternate comparisons occur in those notes. The manuscript uses the following chain.
+
+| Required estimate | Main files inside the archive | Review question |
+| --- | --- | --- |
+| Scalar entry, fixed depth and surplus decay | MASS, SCALAR, TAIL, LIMIT | Is the same normalized vertex used on every face, including the empty one? |
+| Single active connector | TRIANGLE, PATHS, SPECTATOR, SINGLE | Are both spectator sectors covered at the change of bound? |
+| Multiple active connectors through 7 | SCHUR, VACUUM, LAYERS, MAGNETIC | Are all ordered copies and both time directions bounded by the positive weights? |
+| 8–15 | FAR, SHELL, TERMINAL | Do the finite rows meet the analytical output tail? |
+| 16–80 | MODES, ENDPOINTS | Are the angular estimates valid on the full endpoint intervals? |
+| 81–199 | SQUARED, MIXED | Are simultaneous upper and lower endpoint comparisons enclosed? |
+| 200–999 | MIXED, INTERVALS | Does grouped fusion retain the full support? |
+| 1,000–10,000 | FORCED, HEIGHT | Does every forced output carry the corrected dimension factor? |
+| 10,001 through dimensions below 10²⁶ | ALLOCATION, FORCED, HEIGHT, MULTIPLICITY | Does the multiplicity estimate retain the angular width before integrating? |
+| 10²⁶ and above | PAIR, TAIL, SCHUR | Does the weighted bound apply after closing the network in both orientations? |
+
+The historical scaling error recorded in ALLOCATION invalidated a shortcut using a forced label. The present argument uses the replacements in FORCED and MULTIPLICITY. Replaying the older constants alone would miss that issue. The sampled route through R292 is also outside this proof.
+
+## Expected replay
+
+Use the commands in the [guide](README.md). The numerical values below are displays of bounds. The pass decisions use directed integer and rational calculations.
+
+| Depth | Maximum rescaled active coefficient | Accumulated nontrivial-center bound |
+| --- | ---: | ---: |
+| 1 | 0.7155824144 | 0.3084291820 |
+| 2 | 0.2914162762 | 0.5079195125 |
+| 3 | 0.0421733165 | 0.5375330787 |
+| 4 | 0.0010665705 | 0.5376180023 |
+| 5 | 0.0000006766 | 0.5376180029 |
+
+The table covers all ordered connector dimensions through 40, with integral majorants beyond. The remaining tail keeps the accumulated charge below 0.538. At depth five the routed upper bound is 0.0004624537. This is a disk estimate. It does not specify which subdivision depth makes the original sphere remainder less than 0.002.
+
+The isolated disk secondary ratio is at most 0.556. After sphere closure the final comparison is 0.558 / 0.998 < 0.56. The leading eigenvalue and the vacuum column use different units. Neither comparison specifies a physical time step.
+
+For an additional negative control, run the following from the supplement directory.
+
+~~~sh
+julia --startup-file=no --compiled-modules=existing --check-bounds=yes -t1 -O1 julia/ordered_check.jl --control
+~~~
+
+This deliberately discards the subtraction for a dimension interval already accounted for. The test expects the deliberately weakened bound to fail its internal guard. Such failure says nothing about the measured spectrum.
