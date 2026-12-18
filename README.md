@@ -18,7 +18,7 @@ Which two amplitudes let an observer distinguish preparations that look identica
 
 ## Global integration
 
-**[Curved Regge response and degenerate refinement in Lorentzian EPRL spin foams](papers/global-integration/README.md)** · [PDF](papers/global-integration/curved-regge-response-and-degenerate-refinement-in-lorentzian-eprl-spin-foams.pdf) · Draft for review
+**[Curved Regge response and degenerate refinement in Lorentzian EPRL spin foams](papers/global-integration/README.md)** · [PDF](papers/global-integration/curved-regge-response-and-degenerate-refinement-in-lorentzian-eprl-spin-foams.pdf) · [Proof supplement](papers/global-integration/supplement/proofs-and-dependencies.pdf) · [Earlier alphaXiv version](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-regge-response)
 
 Can the exterior recover curved length equations when the leading refined cells are degenerate?
 
