@@ -1,8 +1,8 @@
-# Mathematical supplement and reproducibility
+# Reproducing the computational checks
 
-[Read the mathematical supplement](proofs-and-dependencies.pdf) · [Article](../curved-regge-response-and-degenerate-refinement-in-lorentzian-eprl-spin-foams.pdf) · [Supplement source](latex/proofs-and-dependencies.tex)
+[Article with proof appendices](../curved-regge-response-and-degenerate-refinement-in-lorentzian-eprl-spin-foams.pdf) · [Appendix sources](latex/proofs-and-dependencies.tex)
 
-The article and supplement form the review copy. No research register is required. A **verification problem** in the supplement is an open input to a stated implication. The proposed example remains conditional.
+The PDF includes the full review copy. No research register is required. A **verification problem** in the appendices is an open input to a stated implication. The proposed example remains conditional.
 
 | Question | Independent reading path |
 | --- | --- |
@@ -12,7 +12,7 @@ The article and supplement form the review copy. No research register is require
 | Does the regular curved term survive cancellation? | S7.2–S7.3 and S8.4 specify the missing identifications. S7.4–S7.5 and S8–S9 separate the signed moment, rank and simultaneous patch questions. Lemma S7.4 uses uniqueness of a Cauchy transform, so it needs no claim that a particular reference integral is nonzero. S9.3 is still open. |
 | Where do numerical results enter? | S10 distinguishes exact finite calculations, diagnostic checks and earlier statistical inputs. |
 
-The Julia sources and archived notes come from research commit `011d7cd5f4c33bdea5a53adc5ee72401ff0ccf99`, under `Quantum gravity research/experiments/113-bulk-tensors`. This identifier belongs to the separate research repository. No access to it is needed for the thirteen checks below. The article cites a separate Git commit in this repository that fixes this review supplement.
+The Julia sources and archived notes come from research commit `011d7cd5f4c33bdea5a53adc5ee72401ff0ccf99`, under `Quantum gravity research/experiments/113-bulk-tensors`. This identifier belongs to the separate research repository. No access to it is needed for the thirteen checks below. The article cites a separate Git commit in this repository that fixes the Julia sources.
 
 ## What the checks cover
 
@@ -58,10 +58,9 @@ These are local identities, examples and algebraic rank tests. They neither eval
 
 ## Typesetting
 
-From the supplement directory with Tectonic 0.15.0 run both commands.
+From the supplement directory with Tectonic 0.15.0, compile the article once. Its LaTeX source includes all ten appendices.
 
 ```sh
-tectonic --outdir . latex/proofs-and-dependencies.tex
 tectonic --outdir .. latex/curved-regge-response-and-degenerate-refinement-in-lorentzian-eprl-spin-foams.tex
 ```
 

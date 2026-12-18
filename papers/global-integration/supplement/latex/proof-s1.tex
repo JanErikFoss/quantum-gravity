@@ -1,32 +1,15 @@
-\documentclass[11pt]{article}
-\usepackage[letterpaper,margin=1in]{geometry}
-\usepackage{amsmath,amssymb,amsthm,booktabs}
-\usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Proofs and dependencies for Curved Regge response and degenerate refinement in Lorentzian EPRL spin foams},pdfauthor={Jan Erik Sola Foss}}
-\newcommand{\R}{\mathbb R}
-\newcommand{\C}{\mathbb C}
-\newcommand{\tr}{\operatorname{tr}}
-\newcommand{\op}{\mathrm{op}}
-\newcommand{\norm}[1]{\lVert#1\rVert}
-\newcommand{\dd}{\,\mathrm d}
-\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
-\newtheorem{lemma}{Lemma}[section]
-\newtheorem{proposition}[lemma]{Proposition}
-\newtheorem{theorem}[lemma]{Theorem}
-\theoremstyle{definition}
-\newtheorem{testcase}[lemma]{Verification problem}
-\newtheorem{recipe}[lemma]{Construction}
+\clearpage
+\appendix
 \renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\theHsection}{proof.\arabic{section}}
+\setcounter{equation}{0}
 \renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\theHequation}{proof.\arabic{equation}}
 \setlength{\emergencystretch}{2em}
-\raggedbottom
-\title{Proofs and dependencies\\[5pt]\large Curved Regge response and degenerate refinement\\ in Lorentzian EPRL spin foams}
-\author{Jan Erik Sola Foss}
-\date{18 December 2026}
-\begin{document}
-\maketitle
+\pdfbookmark[1]{Proofs and verification problems}{proofguide}
+\section*{Appendices \quad Proofs and verification problems}\label{app:overview}
 \noindent\textbf{Scope.}
-The main paper gives an implication from local and global estimates to an exterior measurement law. This supplement separates three logically different steps. Absolute convergence at fixed scale admits a direct proof. Branch separation and several oscillatory and algebraic reductions admit proofs under explicit geometric conditions. Identifying all of those reductions with one Lorentzian integral still requires the verification problems below. The central physical example remains conditional.
+The exterior measurement law depends on three distinct steps. Absolute convergence at fixed scale admits a direct proof. Branch separation and several oscillatory and algebraic reductions admit proofs under explicit geometric conditions. Identifying all of those reductions with one Lorentzian integral still requires the verification problems below. The central physical example remains conditional.
 
 \medskip
 \begin{center}
@@ -34,21 +17,21 @@ The main paper gives an implication from local and global estimates to an exteri
 \toprule
 Question & Where to check it\\
 \midrule
-Which integral? & S1 specifies the array, signs, coherent test and limits.\\
-Can the cutoff come off? & S2 proves a maximum moment by positive estimates, without statistical inputs.\\
-A. Old branches & S3 gives the signed fold and separation proofs on a regular geometric box.\\
-B. Compact spin law & S4 isolates the uniform residue and proves the logarithmic limit from it.\\
-C. Growing shells & S5 gives the analytic estimates after chart reduction and specifies the missing uniform bounds.\\
-D. Residue tail & S6 treats the quotient, rank budget and absolute integration separately.\\
-Can the row vanish? & S7--S9 treat the complex measure, real rank and simultaneous hypotheses.\\
-What has been tested? & S10 lists evidence, failure modes and reproducible controls.\\
+Which integral? & \ref{proof:1} specifies the array, signs, coherent test and limits.\\
+Can the cutoff come off? & \ref{proof:2} proves a maximum moment by positive estimates, without statistical inputs.\\
+A. Old branches & \ref{proof:3} gives the signed fold and separation proofs on a regular geometric box.\\
+B. Compact spin law & \ref{proof:4} isolates the uniform residue and proves the logarithmic limit from it.\\
+C. Growing shells & \ref{proof:5} gives the analytic estimates after chart reduction and specifies the missing uniform bounds.\\
+D. Residue tail & \ref{proof:6} treats the quotient, rank budget and absolute integration separately.\\
+Can the row vanish? & \ref{proof:7}, \ref{proof:8} and \ref{proof:9} treat the complex measure, real rank and simultaneous hypotheses.\\
+What has been tested? & \ref{proof:10} lists evidence, failure modes and reproducible controls.\\
 \bottomrule
 \end{tabular}
 \end{center}
 \noindent A numbered \emph{verification problem} is an unproved input to the indicated implication. In particular a code test, an expression obtained at a formal critical point, or an earlier proof proposal does not discharge it. Throughout, $n$ counts core triangles, $J$ is the common scale and $N_f=2j_f$ is an integer.
 
-\section{Array, phases and admissible metrics}
-\begin{recipe}[Incidence list]\label{inc}
+\section{Array, phases and admissible metrics}\label{proof:1}
+\begin{recipe}[Incidence list]\label{app:inc}
 Take $H_l=(l,l+1,l+2)$ and $R_l=(n+3l,n+3l+1,n+3l+2)$ for $1\le l\le n$. Include the union of each $H_l$ with each pair in $R_l$. Process core edges in first occurrence order, omitting each vertex in order within each $H_l$. For an edge $e=PQ$ start with the first incident ring and take twelve successive layers of three vertices. Use fresh consecutive labels after $4n+2$, except that the last ring is the other incident ring if it exists. For each unordered pair of positions $a<b$ in a layer from $s$ to $d$ use
 \[
  (s_a,s_b,d_b),\qquad(s_a,d_a,d_b)
@@ -67,15 +50,15 @@ The core with its first ring is a triangle joined to a circle. Attaching a wing 
 \]
 Indeed the internal triangles are the $H_l$ and $PQi$ for each link vertex. On the boundary, Euler and face pairing give the exterior edge count as $q$ plus the vertex count. Replacement adds ten internal triangles, five internal edges, ten internal tetrahedra and four cells net.
 
-\begin{recipe}[Real-cycle representative]\label{array}
+\begin{recipe}[Real-cycle representative]\label{app:array}
 Use metric $(+,+,+,-)$, future unit hyperboloid $H^3$ and one frame per tetrahedron in each cell. Fix one frame per cell, for example the first. The other four have radial measure $\sinh^2r\,dr\,d\Omega/(4\pi)$ and compact Haar probability when a full lift is used. In a compact gauge the lifts may be the positive boosts. Compact rotations are removed only against invariant tensors. Write $d=N+1$, $\rho=\gamma N/2$, and let $v_N(z)_k=\sqrt{\binom Nk}z_1^{N-k}z_2^k$, $0\le k\le N$. In the fundamental relative transport convention $M=g_a^{-1}g_b$ for frames from rest to developed coordinates, set
-\begin{equation}\label{wedge}
+\begin{equation}\label{app:wedge}
  D_N(M)=d\int_0^1\!\!\int_0^{2\pi}
  \frac{v_N(z)v_N(y/\norm y)^*}{\norm y^{2+i\gamma N}}
  \frac{d\varphi}{2\pi}\,dt,\qquad
  z=(\sqrt t,\sqrt{1-t}\,e^{i\varphi}),\quad y=M^{-1}z .
 \end{equation}
-Use increasing omitted-vertex order for the two ports of a wedge. Insert the invariant dual on the first leg, in matrix notation $\epsilon_N D_N(M)$ with $\epsilon_N$ the transpose of the $N$th symmetric power of $\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$. A consistent change of the overall dual convention requires changing the character as well. Equation~\eqref{wedge} includes its dimension, since $D_N(I)=I$ by the beta integral. A reversed incidence must use the inverse and the corresponding transpose. This convention fixes the sign of the log boost in what follows.
+Use increasing omitted-vertex order for the two ports of a wedge. Insert the invariant dual on the first leg, in matrix notation $\epsilon_N D_N(M)$ with $\epsilon_N$ the transpose of the $N$th symmetric power of $\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$. A consistent change of the overall dual convention requires changing the character as well. Equation~\eqref{app:wedge} includes its dimension, since $D_N(I)=I$ by the beta integral. A reversed incidence must use the inverse and the corresponding transpose. This convention fixes the sign of the log boost in what follows.
 
 At every node contract the four leg indices against a real orthonormal singlet basis, with a common sorted face order across a join. For example couple the first two and last two legs, then contract equal intermediate spins to a unit singlet. Sew an internal tetrahedron by summing the same index once. For a boundary node use the components of the product of its four normalized coherent spinors on this basis, with the incoming duals fixed as above. The spinors point along outward face normals of the Euclidean tetrahedron realized by $x$ in its rest frame. Use any smooth local lifts, for example the unit positive eigenspinor of $\hat n\cdot\sigma$ with first nonzero coordinate real positive in a fixed chart. Do not divide by the projected norm. A coherent resolution on an internal leg, if inserted, is $d\int |v_N\rangle\langle v_N|\,d\Omega/(4\pi)=I$. It gives no additional weight after contraction.
 
@@ -86,11 +69,11 @@ Multiply by $d_f$ once per internal face and $\sqrt{d_f}$ once per boundary face
 Sum over the exterior half-grid as well. Denote the resulting function by $bK_J[g]$, where $g$ is the spin insertion. Here $b$ and $\psi$ are fixed smooth compact windows, the second equal to one in a smaller positive tube. They are input parameters. For a concrete smooth plateau use $\eta(2-s)/(\eta(2-s)+\eta(s-1))$, $\eta(t)=e^{-1/t}$ for $t>0$ and zero otherwise, at scaled squared distance $s$. Radii must lie inside the geometric domain specified below. The test function on the ten new spins has arguments $N_f/(2J)$. The exterior norm is with respect to Lebesgue $dx$, without a boundary dimension density beyond the factors above.
 \end{recipe}
 
-\begin{lemma}[Extension of the aligned character]\label{char}
+\begin{alemma}[Extension of the aligned character]\label{app:char}
 On a regular component connected to a flat development, suppose ordered aligned paths use one adapted triangle basis at each shared port. The zero-coupling character computed from any compatible internal extension of the exterior parity is independent of that extension.
-\end{lemma}
+\end{alemma}
 \begin{proof}
-To evaluate the character, choose a regular common-orientation filling near the reference, without imposing the length equations. One may use the midpoints of the pole intervals on a regular box and a strict interior affine insertion with nonzero volumes and all facets spacelike. Such insertions exist near a generically projected, time-compressed reference as in S3, by first avoiding the finitely many projected coplanarities and then using continuity. For each triangle use its two ordered edges, orthonormalized by Gram--Schmidt, and complete this pair by the spatial cross product in each tetrahedral rest frame. Use the same basis on the two occurrences of a shared port. Lift the frame rotations locally to $\mathrm{SU}(2)$. Follow the aligned fundamental spinor through the path, contracting the single-spin duals of Construction~\ref{array} and retaining each nonzero transport factor divided by its absolute value. At a boundary end include the overlap with the chosen coherent lift in the incoming or outgoing convention of that path. This prescription computes the aligned integrand phase, before integration over the frame or projective variable.
+To evaluate the character, choose a regular common-orientation filling near the reference, without imposing the length equations. One may use the midpoints of the pole intervals on a regular box and a strict interior affine insertion with nonzero volumes and all facets spacelike. Such insertions exist near a generically projected, time-compressed reference as in \ref{proof:3}, by first avoiding the finitely many projected coplanarities and then using continuity. For each triangle use its two ordered edges, orthonormalized by Gram--Schmidt, and complete this pair by the spatial cross product in each tetrahedral rest frame. Use the same basis on the two occurrences of a shared port. Lift the frame rotations locally to $\mathrm{SU}(2)$. Follow the aligned fundamental spinor through the path, contracting the single-spin duals of Construction~\ref{app:array} and retaining each nonzero transport factor divided by its absolute value. At a boundary end include the overlap with the chosen coherent lift in the incoming or outgoing convention of that path. This prescription computes the aligned integrand phase, before integration over the frame or projective variable.
 
 In a face basis the normal boost gives a positive eigenvalue. At $\gamma=0$ the aligned unit phase comes from the two compact bases, the duals and the lifts. Intermediate basis phases cancel because the same oriented tangent frame is used on both occurrences. At a flat development the relative lifts telescope. Reversing a wedge or a bridge supplies $(-1)^N$ by $\epsilon_N^t=(-1)^N\epsilon_N$ and invariance of the dual. A change of lift changes all four legs together and is invisible by parity. Closed-face phases per unit doubled spin are therefore signs, locally constant under a regular deformation. On open faces the uncanceled frames are the two exterior ones. Their continuous phases depend only on $x$ and the discrete signs stay fixed on this component. An inverse adjoint changes $UDV^*$ to $UD^{-1}V^*$ and preserves the two singular frames.
 

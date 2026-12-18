@@ -1,11 +1,11 @@
-\section{A deterministic bound before stationary phase}
+\section{A deterministic bound before stationary phase}\label{proof:2}
 This section proves the extreme-tail part of input C. It treats absolute values of channel entries after forming each projected wedge. It does not take absolute values inside a coherent resolution or assert convergence of an auxiliary virtual-spin series. Constants may depend on the fixed complex.
 
-\begin{lemma}[Positive endpoint bound]\label{endpoint}
+\begin{alemma}[Positive endpoint bound]\label{app:endpoint}
 Write $\phi(r)=r/\sinh r$ with $\phi(0)=1$ and $w=\min(1,[d\min(r,1)^2]^{-1})$. For the positive singular-value operator $S$ at either end of a wedge after dividing by $\phi$, one has $S\le I$ and $\tr S/d\le Cw$, uniformly for real $\gamma$.
-\end{lemma}
+\end{alemma}
 \begin{proof}
-Compact end rotations are unitary. For the diagonal boost with entries $e^{\pm r/2}$ integrate the azimuth in \eqref{wedge}. With $s=(r+\log\norm y^2)/(2r)$ the absolute Jacobian $|dt|/\norm y^2$ is $\phi(r)\,ds$. The two products of normalized component magnitudes are $\sinh(r(1-s))/\sinh r$ and $\sinh(rs)/\sinh r$. For $h=\log(\sinh r/r)$ convexity of the same function of $r$ gives $\sinh(rs)/\sinh r\le s e^{-h(1-s)}$. Hence the stripped entry of index $k$ is bounded by
+Compact end rotations are unitary. For the diagonal boost with entries $e^{\pm r/2}$ integrate the azimuth in \eqref{app:wedge}. With $s=(r+\log\norm y^2)/(2r)$ the absolute Jacobian $|dt|/\norm y^2$ is $\phi(r)\,ds$. The two products of normalized component magnitudes are $\sinh(r(1-s))/\sinh r$ and $\sinh(rs)/\sinh r$. For $h=\log(\sinh r/r)$ convexity of the same function of $r$ gives $\sinh(rs)/\sinh r\le s e^{-h(1-s)}$. Hence the stripped entry of index $k$ is bounded by
 \[
  d\binom Nk\int_0^1 (1-s)^{N-k}s^k e^{-h(k+(N-2k)s)}ds
  \le e^{-h\min(k,N-k)} .
@@ -13,9 +13,9 @@ Compact end rotations are unitary. For the diagonal boost with entries $e^{\pm r
 Sum the two geometric tails and use $1-e^{-h}\ge c\min(r,1)^2$. Degenerate cases $N=0$ and $r=0$ follow directly.
 \end{proof}
 
-\begin{lemma}[Reanchored star]\label{star}
+\begin{alemma}[Reanchored star]\label{app:star}
 At a node let $P$ be the singlet projector, $m=\tr P$ and $L=P(\bigotimes S_i)P$. After extracting $\phi$ on each link, the open vertex Frobenius norm is at most the product of $(\tr L^2)^{1/4}$ over its five nodes. With $m$ bounded by a polynomial in $J$ on each node, the integrated tensor is bounded by a polynomial in $J$ times $\prod_{\rm links}d^{-11/20}$.
-\end{lemma}
+\end{alemma}
 \begin{proof}
 Split each singular value symmetrically between the endpoints. Squaring and summing the open channels gives the doubled local tensor $(\bigotimes\sqrt{S_i})P(\bigotimes\sqrt{S_i})$ up to isometries, with squared Frobenius norm $\tr L^2$. Merge all common indices between two tensors at once using Cauchy--Schwarz. Induction proves the first bound. The same contraction inequality applies to arrays of absolute entries at joins.
 
@@ -29,26 +29,26 @@ Split the extracted $\phi$ equally at the two ends and use H\"older with five eq
 Here $L_*$ bounds the operator norm and $\tr L\le m L_*$. For $p<3/2$, $\int w^p\phi^{5/2}\sinh^2r\,dr\le C_p d^{-p}$ by splitting at $d^{-1/2}$ and one. Each link is counted twice and the fifth root gives $2(11/8)/5=11/20$.
 \end{proof}
 
-\begin{lemma}[Two axes]\label{axes}
+\begin{alemma}[Two axes]\label{app:axes}
 After discarding the other two endpoints, for $w_i\le w_j$ and angle $\alpha$ between the selected axes, $\norm L\le Cw_i\sqrt{w_j}/\sin\alpha$ almost everywhere.
-\end{lemma}
+\end{alemma}
 \begin{proof}
-Lemma~\ref{endpoint} dominates each selected endpoint by the sum of the degree-$N$ symmetric powers of $\operatorname{diag}(1,q)$ and its reversal in its own frame, $q=e^{-h}$. Work termwise in the positive compression. For the corresponding product $A$, $\norm{PAP}=\norm{\sqrt A P\sqrt A}$. Insert $P=\int_{\mathrm{SU}(2)}U(g)\,dg$ with probability Haar. For a quaternion $(s,v)$ and axis $a$ the squared singular values $b\ge l$ of the fundamental sandwiched matrix satisfy
+Lemma~\ref{app:endpoint} dominates each selected endpoint by the sum of the degree-$N$ symmetric powers of $\operatorname{diag}(1,q)$ and its reversal in its own frame, $q=e^{-h}$. Work termwise in the positive compression. For the corresponding product $A$, $\norm{PAP}=\norm{\sqrt A P\sqrt A}$. Insert $P=\int_{\mathrm{SU}(2)}U(g)\,dg$ with probability Haar. For a quaternion $(s,v)$ and axis $a$ the squared singular values $b\ge l$ of the fundamental sandwiched matrix satisfy
 \[
  bl=q^2,\quad (1-b)(1-l)=(1-q)^2|v\times a|^2,\quad b\le1 .
 \]
 These follow by multiplying the two diagonal square roots with $sI+i v\cdot\sigma$ in the axis frame and taking determinant and trace. Since $1-l\le1-q^2$, the symmetric power norm $b^{N/2}$ is bounded by $C\exp(-c|v\times a|^2/w)$, allowing a constant when $w=1$. The two exponents give a three-dimensional form $Q$ of determinant $AB(A+B)\sin^2\alpha$, $A=c/w_i$, $B=c/w_j$. Indeed the common perpendicular has eigenvalue $A+B$ and the planar determinant is $AB\sin^2\alpha$. Majorize the exponential by $(1+v^tQv/2)^{-2}$. Radial evaluation of the four-dimensional Gaussian integral gives its spherical average $\det(I+Q/2)^{-1/2}$. Bounding this by $C/\sqrt{\det Q}$ proves the claim, including the four choices of reversal.
 \end{proof}
 
-\begin{proposition}[All ten private labels]\label{ten}
+\begin{aproposition}[All ten private labels]\label{app:ten}
 With the ten parent labels fixed and $B$ their largest dimension, the shell $N\le\max_{\rm new}d<2N$ of the replacement costs at most
 \[
  C B^{25/4}(1+\log N)^{12}N^{-1/2}
 \]
 in boundary Frobenius norm, including the private face factors and excluding the old face factors.
-\end{proposition}
+\end{aproposition}
 \begin{proof}
-In each child the node opposite the inserted point costs at most $B^{1/4}$ since the singlet dimension is bounded by every incident dimension (couple in pairs). The other four nodes form a complete graph with three new links per node. Replace each old stripped factor there by $I$, increasing the positive compression and its squared trace. Pin a remaining node. From each of the four old links to the opposite node extract $\phi^{1/4}\le C e^{-r/8}$. The sum of these distances is at least the diameter of the four neighbors. Integrate the remaining old factors by H\"older with exponent four, using $\int\phi^3\sinh^2r\,dr<\infty$. The diameter is at least the average of the six distances. Assign $e^{-r/48}$ to each new link and apply four equal H\"older exponents to the remaining nodes as in Lemma~\ref{star}. Besides the old factor the cost per node is $\mathcal T^{1/4}$, where
+In each child the node opposite the inserted point costs at most $B^{1/4}$ since the singlet dimension is bounded by every incident dimension (couple in pairs). The other four nodes form a complete graph with three new links per node. Replace each old stripped factor there by $I$, increasing the positive compression and its squared trace. Pin a remaining node. From each of the four old links to the opposite node extract $\phi^{1/4}\le C e^{-r/8}$. The sum of these distances is at least the diameter of the four neighbors. Integrate the remaining old factors by H\"older with exponent four, using $\int\phi^3\sinh^2r\,dr<\infty$. The diameter is at least the average of the six distances. Assign $e^{-r/48}$ to each new link and apply four equal H\"older exponents to the remaining nodes as in Lemma~\ref{app:star}. Besides the old factor the cost per node is $\mathcal T^{1/4}$, where
 \[
  \mathcal T=\int\tr L^2\prod_{\ell=i,j,k}d\mu_\ell,\qquad
  d\mu=\phi^2 e^{-r/24}\sinh^2 r\,dr\,d\Omega/(4\pi),\qquad
@@ -56,7 +56,7 @@ In each child the node opposite the inserted point costs at most $B^{1/4}$ since
 \]
 Here $b$ is the dimension of the one old leg. The radial integral of $w^p$ is $O(d^{-p})$ for $p<3/2$ and $O(d^{-3/2}(1+\log d))$ at equality. The angular mean of $\tr L$ is at most $Cb\prod w_\ell$. Combine $\tr L^2\le\norm L\tr L$ and $\min w_\ell\le(\prod w_\ell)^{1/3}$ to get $U\le C$.
 
-Take $k$ in a largest dyadic interval $[D,2D)$ and fix the two other dimensions. Interpolate Lemma~\ref{axes} to power $2/3$ and the one-leg estimate on $k$ to power $1/3$, sorting $i,j$ by $w$ at each radius. Since $w_i^{2/3}w_j^{1/3}\le(w_iw_j)^{1/2}$ for $w_i\le w_j$, this gives
+Take $k$ in a largest dyadic interval $[D,2D)$ and fix the two other dimensions. Interpolate Lemma~\ref{app:axes} to power $2/3$ and the one-leg estimate on $k$ to power $1/3$, sorting $i,j$ by $w$ at each radius. Since $w_i^{2/3}w_j^{1/3}\le(w_iw_j)^{1/2}$ for $w_i\le w_j$, this gives
 \[
  \norm L\le C(w_iw_j)^{1/2}w_k^{1/3}(\sin\alpha)^{-2/3}.
 \]
@@ -74,13 +74,13 @@ Use $2D$ for $d_k$ in the prefactor and $D$ in $w_k$. Its mass is at most $P_*=C
 Finally the five opposite nodes and twenty old legs cost $B^{5/4+20/4}$. Each private face occurs in six node factors, hence has dimension exponent $1-6(4/3)/4=-1$. A dyadic box is therefore bounded by a constant times the uniform counting mean of $\prod U^{1/4}$ times this old cost. Hold nine labels fixed. Use six equal H\"older exponents on the factors incident to a largest label, bounding the others by constants. This gives the last displayed gain once. Sum over the ten choices and $O((1+\log N)^9)$ boxes. All rearrangements concern nonnegative majorants.
 \end{proof}
 
-\begin{theorem}[Absolute moment at fixed scale]\label{moment}
+\begin{atheorem}[Absolute moment at fixed scale]\label{app:moment}
 For each fixed $n$ and $0\le t<1/2$ the absolute array with insertion $(1+\max_{\rm new} j/J)^t$ is bounded by $C_{n,t}J^{B_n}$ uniformly for real $\gamma$, $J\ge1$, on a compact exterior patch. This gives the polynomial moment used above $J^K$ in input C.
-\end{theorem}
+\end{atheorem}
 \begin{proof}
-The exterior window leaves polynomially many labels of dimension $O(J)$. Coherent boundary tensors have norm at most one before external face weights. For each wing let $N_e$ be the maximum of $J$ and its dimensions on $PQi$. Adjacent dimensions differ by $O(J)$ from the other two exterior legs of $PQij$. Connectivity makes all comparable to $N_e$ once $N_e>C_n J$. Every wing node has an exterior leg. Apply Lemma~\ref{star}. With $k=1,2$ incident cores and $a=43-k$ link vertices, the number of wing occurrences of $PQi$ is $6a-12-3k$ by the link counts. On a high dyadic shell a crude count of the $a$ labels costs $O(N_e^a)$ and their face factors another $O(N_e^a)$.
+The exterior window leaves polynomially many labels of dimension $O(J)$. Coherent boundary tensors have norm at most one before external face weights. For each wing let $N_e$ be the maximum of $J$ and its dimensions on $PQi$. Adjacent dimensions differ by $O(J)$ from the other two exterior legs of $PQij$. Connectivity makes all comparable to $N_e$ once $N_e>C_n J$. Every wing node has an exterior leg. Apply Lemma~\ref{app:star}. With $k=1,2$ incident cores and $a=43-k$ link vertices, the number of wing occurrences of $PQi$ is $6a-12-3k$ by the link counts. On a high dyadic shell a crude count of the $a$ labels costs $O(N_e^a)$ and their face factors another $O(N_e^a)$.
 
-At $H_l i$ the polygon inequality bounds $d_{H_l}$ by the sum of its three incident wing maxima. Write $M_l$ for that sum times a fixed constant. All central dimensions there are at most $M_l$. An unchanged central vertex costs at most $C M_l^{5/4}$ by the five-node bound with stripped norm at most one and reanchoring. The replaced vertex costs $C_t M_l^{25/4}$ by Proposition~\ref{ten} and dyadic summation. At most one of three vertices is replaced, so including the count and weight of $H_l$ the cost per core is at most $C_t M_l^{2+25/4+2(5/4)}$. Merging all shared legs at once introduces no extra dimension. Bound $M_l$ by a constant times the product of its three maxima. The dyadic exponent per high wing is at most
+At $H_l i$ the polygon inequality bounds $d_{H_l}$ by the sum of its three incident wing maxima. Write $M_l$ for that sum times a fixed constant. All central dimensions there are at most $M_l$. An unchanged central vertex costs at most $C M_l^{5/4}$ by the five-node bound with stripped norm at most one and reanchoring. The replaced vertex costs $C_t M_l^{25/4}$ by Proposition~\ref{app:ten} and dyadic summation. At most one of three vertices is replaced, so including the count and weight of $H_l$ the cost per core is at most $C_t M_l^{2+25/4+2(5/4)}$. Merging all shared legs at once introduces no extra dimension. Bound $M_l$ by a constant times the product of its three maxima. The dyadic exponent per high wing is at most
 \[
  2a-\tfrac{11}{20}(6a-12-3k)+\tfrac{43}{4}k<0
 \]

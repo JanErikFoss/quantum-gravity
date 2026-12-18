@@ -1,26 +1,26 @@
-\section{Residual integration after the limit (D)}
-\begin{lemma}[Normal density and forcing]\label{quotient}
+\section{Residual integration after the limit (D)}\label{proof:6}
+\begin{alemma}[Normal density and forcing]\label{app:quotient}
 Suppose a complex symmetric normal form has a real tangent kernel. Changing the lift of a quotient basis by tangent vectors does not change its Hessian matrix. A real basis change $B$ in the quotient multiplies the Gaussian denominator in magnitude by $|\det B|$, canceled by the real change of measure. For an invertible accretive normal matrix $Q$ and a real source $u$, $|\exp(-u^tQ^{-1}u/2)|\le1$.
-\end{lemma}
+\end{alemma}
 \begin{proof}
 The first statements follow from symmetry, $Qv=0$ on tangents and the determinant of $B^tQB$. For the last use $\operatorname{Re}Q^{-1}=(Q^{-1})^*(\operatorname{Re}Q)Q^{-1}$ in the Hermitian sense. This bound is used on the original fixed-$x$ slice. A source need not annihilate the new tangent lifts.
 \end{proof}
 
-\begin{testcase}[Uniform residue determinants]\label{det}
+\begin{testcase}[Uniform residue determinants]\label{app:det}
 On each admitted ray $|\tau|\asymp R$ establish the following bounds for every old signed section. With $v=q-p$, project the other three vertices off $v$ to $U_i$, and set $U_0=0$. The six scaled representative doubled areas tend to $|\tau/R||v|\,|U_i-U_j|$. Use six variations of their Gram data, retaining three paired differences without scaling. Check that this change is uniformly nonsingular on the first quotient, including when a signed fold replaces a pole. On the $228$ growing variables the proposed kernel count is $27$ direction changes and $42$ frame and paired-axis changes. Prove that these are all the nulls, and that the complementary bordered matrix stays invertible after withholding paired old spinor slopes. In particular, at an ideal end one needs a uniform lower bound for the rescaled matrix, not invertibility at each finite boost. Verify that the remaining angular factor, including both lifting signs, has modulus bounded by
 \[
  C\,e^{-2|H|}/\sqrt{|\sinh(H-h_2)\sinh(H-h_3)|}
 \]
-for bounded separated $h_2,h_3$, and that the compact end estimates of S4 also bound the absolute limiting density at finite vertices and null thresholds. The last assertion does not follow from cancellation in a norm estimate.
+for bounded separated $h_2,h_3$, and that the compact end estimates of \ref{proof:4} also bound the absolute limiting density at finite vertices and null thresholds. The last assertion does not follow from cancellation in a norm estimate.
 \end{testcase}
 
-\begin{proposition}[Absolute residue tail]\label{tail}
+\begin{aproposition}[Absolute residue tail]\label{app:tail}
 With these determinant and density estimates, D holds.
-\end{proposition}
+\end{aproposition}
 \begin{proof}
 The leading quadratic coefficient of $q_{pq}$ is the squared length of $v$ projected off the opposite plane. A negative coefficient cuts off both tails. Exclude a zero coefficient. On an admitted end the nine nonzero area slopes are nonzero because each corresponding pair of old edge directions lies in a strict spacelike facet. The paired differences stay bounded by $|\tau|-|\tau-1|=\pm1$. The six squared distances of $0,U_1,U_2,U_3$ determine their Gram matrix by polarization. In the proposed scale change each of nine growing faces supplies seven powers (one face, three wedges, three coherent resolutions). Six differentials give six more. With $228-27-42=159$ fast normal directions the net power is
 \[
  R^{63+6-159/2}=R^{-21/2}\quad\text{per }d(\tau/R).
 \]
-Lemma~\ref{quotient} permits this change for bounding the magnitude. The boost bound is locally integrable by separated inverse square roots and integrable at infinity. Thus per $d\tau$ the density is $O(|\tau|^{-23/2})$. All new areas are $O(1+|\tau|)$ since the quadratic term of the two-edge wedge vanishes. Above ratio size $M$ it suffices to integrate $C|\tau|^{s-23/2}$ above $cM$, giving $O(M^{s-21/2})$. The constants are uniform on the compact exterior support by the stated hypotheses. The unbounded coefficient can alternatively be defined by Hilbert-space completion without D, as in the main theorem.
+Lemma~\ref{app:quotient} permits this change for bounding the magnitude. The boost bound is locally integrable by separated inverse square roots and integrable at infinity. Thus per $d\tau$ the density is $O(|\tau|^{-23/2})$. All new areas are $O(1+|\tau|)$ since the quadratic term of the two-edge wedge vanishes. Above ratio size $M$ it suffices to integrate $C|\tau|^{s-23/2}$ above $cM$, giving $O(M^{s-21/2})$. The constants are uniform on the compact exterior support by the stated hypotheses. The unbounded coefficient can alternatively be defined by Hilbert-space completion without D, as in the main theorem.
 \end{proof}

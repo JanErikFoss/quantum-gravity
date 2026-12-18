@@ -1,47 +1,47 @@
-\section{From moving centers to shell bounds (C)}
+\section{From moving centers to shell bounds (C)}\label{proof:5}
 This section concerns normalized dyadic annuli in the ten ratios. Using doubled rather than ordinary ratios changes their radii by two only. One may split the transition annulus with cutoffs at comparable radii. A bound for one prescribed exterior momentum is insufficient for all the estimates here.
 
-\begin{lemma}[Exact recovery and mixed oscillation]\label{mixed}
+\begin{alemma}[Exact recovery and mixed oscillation]\label{app:mixed}
 For an integer $k\ge0$ let $d$ be even and at least $k+2$, $p=k+2$, $m=d+k+1$. Set $H(t)=t^{d-1}(1-t^p)^m/(d-1)!$ and $B(t)=-H^{(d)}(t)$ on $(0,1)$, both zero elsewhere. For smooth $f$,
 \[
  f(x_0)=J^{h/2}\sum_{I\subset\{1,\dots,h\}}\int
  K_I(\sqrt J(x-x_0))\prod_{j\in I}(J^{-1/2}\partial_{x_j})^d f(x)\,dx ,
 \]
 where $K_I$ uses $H$ on $I$, $B$ elsewhere. In addition, for a compact smooth amplitude $a(\rho,z)$ on a rectangle with first two derivatives in $z$ bounded by $A D^j$ including order zero, $D\ge1$, the $L^2_z$ norm of $\int e^{i\mu F}a\,d\rho$ is at most $C A\min(1,\sqrt{D/\mu})$ if $|F_{\rho z}|\ge c$ and $F_{\rho zz},F_{\rho zzz}$ are bounded.
-\end{lemma}
+\end{alemma}
 \begin{proof}
 The $(d-1)$st derivative has jump one at zero and the lower derivatives vanish there. At one the first $d-1$ derivatives vanish. Both extended kernels are $C^k$. Thus $H^{(d)}=\delta_0-B$ distributionally. Tensorize and rescale, using even $d$. For the second assertion square, then integrate first in $z$. The phase difference derivative has magnitude at least $c|\rho-\rho'|$ by fixed sign. The next two derivatives are $O(|\rho-\rho'|)$. Two integrations by parts give the kernel bound $C A^2\min(1,D^2/(\mu^2|\rho-\rho'|^2))$. Its integral in either radial variable is $O(A^2D/\mu)$. Use the trivial bound for $\mu<D$. A separated $F_\rho$ gives the stronger $O(A D/\mu)$ by one radial integration by parts if $F_{\rho\rho}$ is bounded and the derivative allowance holds in $\rho$ instead.
 \end{proof}
 
-\begin{lemma}[A folded length]\label{fold}
+\begin{alemma}[A folded length]\label{app:fold}
 Consider a signed coordinate $l$ on one side of a fold and a reserved diagonal $q$ for which $|\partial_q(S(l)-S(l'))|\ge c|l^2-l'^2|$ with its next two derivatives bounded by $C|l^2-l'^2|$. Integrating first in $q$ in the squared norm, with two bounded amplitude derivatives per factor, gives a row cost at most
 \[
  \int_0^C\min(1,(\lambda|l^2-u^2|)^{-2})\,du
        \le \frac{C'}{\sqrt\lambda(1+\sqrt\lambda |l|)} .
 \]
-\end{lemma}
+\end{alemma}
 \begin{proof}
-Use the two transfers of Lemma~\ref{mixed}. For $\sqrt\lambda |l|\le2$ scale $u$ by $\sqrt\lambda$ and integrate the fourth-power tail. Otherwise $|l^2-u^2|\ge |l||l-u|$ on the nonnegative side, giving $O(1/(\lambda|l|))$. Reflect the negative side before squaring and use the triangle inequality between sides. Integration in $l$ gives $O(L_\lambda/\lambda)$. A regular coordinate with a linear gap gives $O(1/\lambda)$. With separate diagonal variables and the corresponding mixed derivative bounds, iterate the integrations. A term independent of a tested diagonal cancels from its phase derivative. For $r$ variables with $f$ folds this costs $\lambda^{-r/2}L_\lambda^{f/2}$ in norm. The independence of the tested phase derivatives from the other diagonals is necessary for this product argument.
+Use the two transfers of Lemma~\ref{app:mixed}. For $\sqrt\lambda |l|\le2$ scale $u$ by $\sqrt\lambda$ and integrate the fourth-power tail. Otherwise $|l^2-u^2|\ge |l||l-u|$ on the nonnegative side, giving $O(1/(\lambda|l|))$. Reflect the negative side before squaring and use the triangle inequality between sides. Integration in $l$ gives $O(L_\lambda/\lambda)$. A regular coordinate with a linear gap gives $O(1/\lambda)$. With separate diagonal variables and the corresponding mixed derivative bounds, iterate the integrations. A term independent of a tested diagonal cancels from its phase derivative. For $r$ variables with $f$ folds this costs $\lambda^{-r/2}L_\lambda^{f/2}$ in norm. The independence of the tested phase derivatives from the other diagonals is necessary for this product argument.
 \end{proof}
 
-\begin{testcase}[Uniform chart reduction]\label{shell}
-The following list specifies the unverified chart inputs used in Proposition~\ref{shellpowers}. The growing intervals are $R_0\le R\le J^K$ with $K$ fixed. All estimates must be uniform after integrating the fast variables, including derivatives, in the exterior norm. Put $L=L_\lambda$.
+\begin{testcase}[Uniform chart reduction]\label{app:shell}
+The following list specifies the unverified chart inputs used in Proposition~\ref{app:shellpowers}. The growing intervals are $R_0\le R\le J^K$ with $K$ fixed. All estimates must be uniform after integrating the fast variables, including derivatives, in the exterior norm. Put $L=L_\lambda$.
 \begin{enumerate}
-\item Cover the normalized annulus by positive charts and finitely many collars where one direction is missing, with rapidly decreasing integrated errors on the rest. Establish the first comparison in each chart on the original grid. The moving-slice use of Lemma~\ref{mixed} requires $J^{-1/2}\partial_x$ estimates on the compensated state before the normal change of variables. In particular the coherent linear phase must cancel the derivative of the character. A bound on the undifferentiated normal volume does not suffice.
-\item In $P_J$ units require the crude positive cost $R^{-8}\sqrt\lambda L^{r/2}$ in positive charts. In a collar with one missing direction require costs $R^{-21/2+d/2}\sqrt{\gamma N}\,L^{r/2}$ for $0\le d\le3$ discrepant ports and dyadic doubled missing label $N\le C JR$. The positive cost comes from $R^{80}$ in measure and at least $176$ scaled real half-powers. Prove uniform inverses including ideal ends and the old comparison at the displaced center. Recover the signed old factor by Lemma~\ref{fold} with bounded mixed derivatives in the reserved variables. The power $R$ allowed per general tangent derivative cannot be charged once per old wing.
+\item Cover the normalized annulus by positive charts and finitely many collars where one direction is missing, with rapidly decreasing integrated errors on the rest. Establish the first comparison in each chart on the original grid. The moving-slice use of Lemma~\ref{app:mixed} requires $J^{-1/2}\partial_x$ estimates on the compensated state before the normal change of variables. In particular the coherent linear phase must cancel the derivative of the character. A bound on the undifferentiated normal volume does not suffice.
+\item In $P_J$ units require the crude positive cost $R^{-8}\sqrt\lambda L^{r/2}$ in positive charts. In a collar with one missing direction require costs $R^{-21/2+d/2}\sqrt{\gamma N}\,L^{r/2}$ for $0\le d\le3$ discrepant ports and dyadic doubled missing label $N\le C JR$. The positive cost comes from $R^{80}$ in measure and at least $176$ scaled real half-powers. Prove uniform inverses including ideal ends and the old comparison at the displaced center. Recover the signed old factor by Lemma~\ref{app:fold} with bounded mixed derivatives in the reserved variables. The power $R$ allowed per general tangent derivative cannot be charged once per old wing.
 \item At intermediate radii $R\le\lambda^{1/10}$ the crude bounds still lack a half-power of $\lambda$. In the positive charts first remove thin regions. With width parameter $h'=C(A+B)/\sqrt J$ (fast annular size $A$, rapidity box size $B$), the modulus strip should cost $C h'(|b_*|+h')$ about its translated center $b_*$. The required ordinary and single-slide volume bounds after the width are $\int_0^{C\lambda^{-1/4}}u(u+h')\,du$ and $\int_{|p|\xi\le c}\xi(|p|\xi+h')\,dp\,d\xi$ on bounded ranges, $c=C\lambda^{-1/3}$. In double slides require weight $\alpha_a^2\alpha_b^2/\eta$, $\alpha_i=\operatorname{sech} H_i$, $\eta^2=\alpha_a^2+\alpha_b^2$, for $\eta\lesssim\lambda^{-1/4}$. Polynomial losses in $A,B$ must be absorbed by summable weights.
 \item Off matched developments require a private radial coordinate $\rho$ with limiting phase $\rho f(z)$ modulo a radial constant and $d(\rho f)\ne0$, including at projected exceptional strata after exclusions. At frequency $\lambda R$ the selected derivatives must cost at most $O(R)$ per order. The mixed variable must remain available after the old comparison with at most three folded rows. On matched charts require after old stationary integration the bound $C R\min(1,V^{-2})$ with $V=\sqrt{\lambda R}|u|$ on ordinary or single-fold charts, and $|u|=|t|\sqrt{1-\operatorname{sech} d}$ at a double fold. Control the displaced phase and all its differentiated errors \emph{before} taking absolute integrals.
 \item In intermediate collars set $m=N/J$, $\Lambda=\gamma N$. For the matched product crossing require $C R^{-17/2}\sqrt\Lambda$ times the integrated minimum $\min(1,(\Lambda u^2v^2)^{-1})$ over a bounded rectangle, in $P_J$ units. For the other pieces require total cost $C R^{-17/2}L$ for $m\le c_0$, and $C R^{-17/2}(1+\log R)L^{3/2}$ for $m\ge c_0$ with a smooth overlap. These estimates require first shifting the old stationary point by $O(m)$ on the small side, retaining the exact shifted phase, and freezing the parent lengths on the other side. The old phase at the original point generally has error $O(\lambda m^2)$, which is not uniformly small. Include discarded deep angular pairs in the bound or prove summable smaller errors.
 \end{enumerate}
 \end{testcase}
 
-\begin{proposition}[Power ledger]\label{shellpowers}
-Under Verification problem~\ref{shell} the three shell estimates C hold.
-\end{proposition}
+\begin{aproposition}[Power ledger]\label{app:shellpowers}
+Under Verification problem~\ref{app:shell} the three shell estimates C hold.
+\end{aproposition}
 \begin{proof}
 Above $\lambda^{1/10}$ sum the geometric series in $\sqrt N$. The one-missing power becomes at worst $R^{-17/2}\sqrt\lambda L^{r/2}$. Both crude costs are bounded by $C R^{-5/2}$ since $L^{r/2}\le C_r\lambda^{1/20}$ and $\lambda^{11/20}\le R^{11/2}$. This uses fixed $r$.
 
-Below the transition the first two thin volumes are $O(\lambda^{-3/4}+h'\lambda^{-1/2})$ and $O(c^2+h'c)$ by integrating $p$ up to $\min(C,c/\xi)$ and splitting at $\xi\asymp c$. The double-slide weight is homogeneous of degree three in the small $\alpha$'s, and $dH_i\lesssim d\alpha_i/\alpha_i$ there. Integrating first the smaller variable gives $O(\lambda^{-3/4})$. These powers absorb $\sqrt\lambda$ and any fixed logarithms. Away from matches, either $f$ or a component of $df$ is separated on a smaller box. Lemma~\ref{mixed} gives the missing $\lambda^{-1/2}$. With at most three remaining folds the cost is $C R^{-8} L^{3/2}$.
+Below the transition the first two thin volumes are $O(\lambda^{-3/4}+h'\lambda^{-1/2})$ and $O(c^2+h'c)$ by integrating $p$ up to $\min(C,c/\xi)$ and splitting at $\xi\asymp c$. The double-slide weight is homogeneous of degree three in the small $\alpha$'s, and $dH_i\lesssim d\alpha_i/\alpha_i$ there. Integrating first the smaller variable gives $O(\lambda^{-3/4})$. These powers absorb $\sqrt\lambda$ and any fixed logarithms. Away from matches, either $f$ or a component of $df$ is separated on a smaller box. Lemma~\ref{app:mixed} gives the missing $\lambda^{-1/2}$. With at most three remaining folds the cost is $C R^{-8} L^{3/2}$.
 
 For $Q\ge1$ the integral of $\min(1,(Q|u|)^{-2})$ on a bounded interval is $O(Q^{-1})$. Replacing $u$ by $uv$ costs $O(Q^{-1}(1+\log Q))$, by splitting the $v$ interval at $1/Q$. Since $\sqrt{1-\operatorname{sech}d}\asymp |d|$ near zero and is separated elsewhere, the same bound applies in each double-fold box. Thus the matched positive cost is at most $C R^{-8}R\sqrt\lambda (\lambda R)^{-1/2} L=C R^{-15/2}L$, within C. In the collar use $Q=\sqrt\Lambda$. Below one sum $\sqrt\Lambda$ geometrically. Above one each shell costs at most $C R^{-17/2}(1+\log\Lambda)$ and there are $O(L)$ shells since $\Lambda\le C\lambda^{11/10}$. The remaining stated costs fit $C R^{-5}L^2$. This proves the implication.
 \end{proof}
