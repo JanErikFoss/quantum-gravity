@@ -9,7 +9,7 @@ The article and supplement form the review copy. No research register is require
 | Which array and limits? | Constructions S1.1–S1.2 and Lemma S1.3 fix the conventions. Theorem S2.5 proves a deterministic moment at fixed scale. |
 | What is established about old stationary data? | S3.1–S3.4 treat the geometric family. S3.5 asks whether the original cycle reduces to that family. |
 | Does the compact law survive removing the cutoff? | S4.2, S5.3 and S6.2 list the unverified uniform estimates. S4.3, S5.4 and S6.3 give the deductions from them. |
-| Does the regular curved term survive cancellation? | S7.2–S7.3 and S8.4 specify the missing identifications. S7.4–S7.5 and S8–S9 separate the signed moment, rank and simultaneous patch questions. S9.3 is still open. |
+| Does the regular curved term survive cancellation? | S7.2–S7.3 and S8.4 specify the missing identifications. S7.4–S7.5 and S8–S9 separate the signed moment, rank and simultaneous patch questions. Lemma S7.4 uses uniqueness of a Cauchy transform, so it needs no claim that a particular reference integral is nonzero. S9.3 is still open. |
 | Where do numerical results enter? | S10 distinguishes exact finite calculations, diagnostic checks and earlier statistical inputs. |
 
 The Julia sources and archived notes come from research commit `011d7cd5f4c33bdea5a53adc5ee72401ff0ccf99`, under `Quantum gravity research/experiments/113-bulk-tensors`. This identifier belongs to the separate research repository. No access to it is needed for the thirteen checks below. The article cites a separate Git commit in this repository that fixes this review supplement.

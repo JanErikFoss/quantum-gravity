@@ -32,14 +32,14 @@ For each edge $pq$ with complementary triple $i,j,k$, require that $L$ is suppor
 \]
 where $X$ rotates the first pair by generator $-s$ and vanishes on the last pair. The lists are $(u,v,a,b)$, $(-\tau u,-\tau v,-a,a+\tau s)$ and $((\tau-1)u,(\tau-1)v,-b,-a-\tau s)$. The three-dimensional normal matrix of this minimum is $\sum_l(|n_l|I-n_ln_l^t/|n_l|)$, positive definite since the normals are not parallel. A zero minimum would require the rotation to fix the last two independent normals and to move the first pair. Thus $0<f<1$ on strict intervals.
 
-Require the following additional identification of the boost integral. In the squared slope parameter $t>0$, for a symmetric matrix $W$ on the triple, integrating the determinant weight against the line measure gives, up to a common nonzero factor,
+Require the following additional identification of the boost integral. In the squared slope parameter $t>0$, for a symmetric matrix $W$ on the triple, integrating the determinant weight against the line measure gives, up to a nonzero factor independent of $W$,
 \begin{equation}\label{period}
  I(W)=\int_0^\infty\frac{t\,dt}{\sqrt{|A(t)|}\sqrt{P_W(t)}},
  \quad A=t(t-\alpha)(t-\beta),\quad 0<\alpha<\beta ,
  \qquad
  P_W=P_C\frac{\det(I+WL)}{\det(I+CL)} .
 \end{equation}
-Here $P_W$ must be a polynomial of degree four, with nonzero end coefficients and no positive root throughout the open ball. The root of $P_W$ must be continuous through the two walls. Establish $I(C)\ne0$ for the reference feedback, for instance by placing the integrand in one strict rotated half-plane. For applying the endpoint argument below, the line moment densities must be real analytic in position on each strict interval with the stated support. These conditions concern the extracted complex density before taking any absolute squares. None follows merely from $L$ being a contraction.
+Here $P_W$ must be a polynomial of degree four, with nonzero end coefficients and no positive root throughout the open ball. The root of $P_W$ must be continuous through the two walls. We need no assumption that $I(C)$ is nonzero. For applying the endpoint argument below, the line moment densities must be real analytic in position on each strict interval with the stated support. These conditions concern the extracted complex density before taking any absolute squares. None follows merely from $L$ being a contraction.
 \end{testcase}
 
 \begin{lemma}[An odd period certificate]\label{odd}
@@ -57,7 +57,19 @@ Suppose all odd-pair coefficients vanish. The determinant weight at diagonal $W$
 
 Put $Y^2=AP$. Join 0 to infinity along the positive line detouring around $\alpha,\beta$ on opposite sides. Take the boundary of a thin slit neighborhood on the sphere enclosing just the two endpoint branch points, avoiding all roots of $P$. A branch of $Y$ exists on the collar since total monodromy is even. The two banks have opposite signs by a turn around zero. Normalize their combined integral to the real first interval. Passing a simple wall multiplies the inverse root by $i$ or $-i$ according to the detour, and the opposite detour undoes the factor. The two contours give interval weights $(1,i,1)$ and $(1,-i,1)$, so combine them with $(1-i)/2,(1+i)/2$. For the six integrable columns the turns at the walls vanish by inverse square root integrability, and at the ends the differential is $O(\sqrt{s})\,ds$ for $s=t$ or $1/t$. Keep the contours fixed for all remaining algebra.
 
-At denominator $P^6Y$ the last 24 columns are exact differentials $2\,d(t^lY/P^6)$. Invertibility would force the combined functional to vanish for every polynomial of degree at most 29 at this denominator. Taking $t^aP^6$ for $0\le a\le5$ gives vanishing at denominator $Y$ through degree five. Subtract $2\,d(t^lY)$ successively, whose numerator at that denominator has degree $l+6$ with leading coefficient $(2l+7)\operatorname{lc}(AP)$. This covers every degree. At denominator $P^m Y$, $m\ge1$, the numerator of $2\,d(hY/P^m)$ modulo $P$ is $(1-2m)AP'h$. Coprimality permits any remainder, lowering $m$ inductively. All derivatives of the integrand of \eqref{period} on the fixed loops now have zero period by polynomiality. Hence $I$ vanishes on a neighborhood and by continuation also at $C$, a contradiction. No divergent polynomial has been integrated on the open real ray.
+At denominator $P^6Y$ the last 24 columns are exact differentials $2\,d(t^lY/P^6)$. Invertibility would force the combined functional to vanish for every polynomial of degree at most 29 at this denominator. Taking $t^aP^6$ for $0\le a\le5$ gives vanishing at denominator $Y$ through degree five. Subtract $2\,d(t^lY)$ successively, whose numerator at that denominator has degree $l+6$ with leading coefficient $(2l+7)\operatorname{lc}(AP)$. This covers every degree. At denominator $P^m Y$, $m\ge1$, the numerator of $2\,d(hY/P^m)$ modulo $P$ is $(1-2m)AP'h$. Coprimality permits any remainder, lowering $m$ inductively. Thus the same functional annihilates every polynomial numerator at every denominator $P^mY$.
+
+Choose any root $\zeta$ of $P$. It lies off $[0,\infty)$. For each $m\ge1$ use the polynomial numerator $(P(t)/(t-\zeta))^m$. The resulting differential is $dt/((t-\zeta)^m Y)$. Now the contours may again be collapsed. The detours avoid $\zeta$, the walls and zero have at worst inverse square root singularities, and the density on the ray is $O(t^{-7/2-m})$ at infinity. With the same interval weights as before this gives
+\[
+ \int_0^\infty(t-\zeta)^{-m}\,d\nu(t)=0\quad(m\ge1),
+ \qquad d\nu(t)=\frac{dt}{\sqrt{|A(t)|}\sqrt{P(t)}} .
+\]
+The measure is finite and its density is nonzero on every open interval between the walls. Its Cauchy transform $G(z)=\int(t-z)^{-1}d\nu(t)$ is holomorphic on the connected slit plane $\C\setminus[0,\infty)$. All derivatives at $\zeta$ vanish, hence $G=0$ there and throughout that plane. But
+\[
+ \frac{G(x+i\epsilon)-G(x-i\epsilon)}{2\pi i}
+ =\int\frac{\epsilon}{\pi((x-t)^2+\epsilon^2)}\,d\nu(t).
+\]
+Pair with any smooth compact test on the real axis. The kernels have mass one and mass $O(\epsilon/\delta)$ outside $(-\delta,\delta)$, so the convolutions of the test converge uniformly to it. Finiteness permits Fubini and passage to the limit. This forces $\nu=0$, a contradiction. The argument uses neither a phase-sector estimate for $I(C)$ nor an integral of a divergent polynomial on the real ray.
 \end{proof}
 
 \begin{lemma}[Movable walls and signed moments]\label{walls}
