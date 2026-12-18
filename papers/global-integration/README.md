@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · Jan Erik Sola Foss · 19 December 2026
 
-[Revised article with proof appendices](curved-regge-response-and-degenerate-refinement-in-lorentzian-eprl-spin-foams.pdf) · [alphaXiv v2](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-regge-responsev2) · [Original version](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-regge-responsev1)
+[Revised article with proof appendices](curved-regge-response-and-degenerate-refinement-in-lorentzian-eprl-spin-foams.pdf) · [alphaXiv v3](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-regge-responsev3) · [alphaXiv v2](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-regge-responsev2) · [Original version](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-regge-responsev1)
 
 *Can a boundary measurement recover curved vacuum Regge equations even when the leading refined geometries are degenerate?*
 
@@ -12,7 +12,7 @@ Section 4 gives an explicit bounded spin insertion. Section 7 bounds how much ex
 
 The analysis removes the spin regulator first and uses fixed positive T with γ = T/√J. It leaves fixed nonzero γ, repeated refinement and a physical pairing open.
 
-## Changes since alphaXiv v2
+## Changes in alphaXiv v3
 
 * Proposition S9.4 now divides each scalar response by its own leading intensity. If the leading intensity is zero, this order gives no normalized probabilities. The identity response is unchanged.
 * The abstract and Section 7 separate suppression at fixed acceptance from the stronger logarithmic rates. Each rate requires its own norm estimate.
