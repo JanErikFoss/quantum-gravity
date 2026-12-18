@@ -1,0 +1,330 @@
+# The unrestricted one-star law in the entire exterior norm
+
+R1575 · CYCLE / GR / OBS / REFINE / SPIN · P24 · 18 December 2026.
+**Theorem candidate for independent mathematical review.**
+An unrestricted stellar replacement can have its leading
+exterior signal on a curved old vacuum, carried entirely
+by degenerate new positions. There is a quantitative
+distinction between recovering the old length equations
+and recovering nondegenerate new gravitational geometry.
+The argument controls the original sum and the complete
+momentum outcome space of a specified coherent instrument.
+
+## 1. Statement
+
+Use the one central replacement of [R1569](EDGE_TRACE.md)
+in the finite chain of n links. All internal labels, real
+frames, directions, projective integrations, parity classes
+and counting joins use the original Lorentzian EPRL array.
+Take the spin regulator off first. Keep the intrinsic exterior
+spin Gaussian and calibrated character of R1395 at exterior
+squared lengths x, with smooth compact bump b. No exterior
+momentum or private geometry is prescribed. Set
+
+    λ=Jγ=T√J,   T>0 fixed,      r=2n+1,     h=388n+209,
+    P_J=J^(−789 n−422) λ^−((r+1)/2),       D_J=P_J log² λ.
+
+Use generic narrow old data as in R1569 §2 with the
+additional conditions of [R1571 §1](EXTERIOR_TAIL.md),
+[R1572 §2](RELATIVE_TAIL.md) and [R1573 §3](PROJECTED_RADIAL.md).
+First choose the central shape avoiding the projected
+exceptions. Choose the finitely many missing collars
+at that shape. Their strict margins and rank hypotheses
+persist locally. The remaining normalized positive set
+has a compact cover as in R1573. Narrow the old box for
+this cover before the final generic exterior choice of
+R1398 and R1553. In particular there is no assumption
+of simultaneous genericity on an arbitrary large box.
+
+Let g be one or a finite row of fixed smooth spin
+multipliers on the ten new j/J, extending smoothly
+through zero. On each fixed compact annulus of the
+closed orthant require all fixed smooth seminorms of
+g(R ·) bounded by C R^s, R≥1, with 0≤s<1/2. A fixed
+smooth compact parent multiplier is allowed. In
+particular the identity g=1 requires **no** spin
+restriction. Write K_J[g](x) for the resulting ket.
+
+On the finite old stationary list of
+[R1398](FOLD_COMPETITION.md) take one α per reversal
+pair, including signed folds and mixed signs. Use the
+old action S_α and real Hessian signature m_α in signed
+coordinates. Use the complex row E_α[g](x,T) of R1569 (1),
+now integrated on the entire edge lines. Then
+
+    b K_J[g]/D_J =
+        b Σ_α Σ_(σ=±1) exp(iσ(λ S_α+π m_α/4)) E_α[g]
+        + o_L²(dx)(1),                                           (1)
+
+    ∫ |b|² K_J[g]* K_J[g] dx / D_J²
+        → 2 Σ_α ∫ |b|² E_α[g]* E_α[g] dx.                        (2)
+
+The right side in (2) is a Gram matrix. Its entries
+may be complex. The errors are absolute in this scale.
+There is no relative assertion at a zero of a coefficient.
+
+Explicitly, on the parent of α, use every old edge pq
+and o=p+τ(q−p) for real τ outside 0,1 with positive
+squared height q_pq(τ) over the opposite triangle.
+With the other three vertices i,
+
+    E_α[g] = ½ Σ_(p<q) ∫_(q_pq>0) g_cl
+                     Σ_(i≠p,q) ∫_ℝ R_(α,pq,i)(τ,H,T) dH dτ.    (3)
+
+Use the original small trace residue of
+[R1456](EDGE_BOUNDARY.md) as specified in R1569 §§1,5.
+Here g_cl uses undoubled areas. Include the parity
+density, both polarities, the joint first determinant
+and boost forcing, and the real old determinant magnitude.
+Only the old signature phase is outside (3). The half
+comes from the discrete small scale and angular logarithm.
+Do not take absolute values inside this formula or
+conjugate E on reversal. The three choices on each of
+the ten lines can interfere even for g=1.
+
+## 2. Two separate tail arguments
+
+We prove (1) by exhaustion. The fixed-support input is
+R1569. It uses the resolved small-label analysis at the
+vertices, angular crossings, actual parity and the old
+signed list. The following two controls justify passing
+to the full support.
+
+**Before the limit.** Let χ_M equal one through size M
+and vanish beyond 2M in ratio space, obtained by dilation
+of a smooth fixed radial cutoff. Decompose (1−χ_M)g into
+smooth dyadic differences at R=2^k M. Divide by R^s on
+each shell. In doubled variables n_private/(JR) these
+form a bounded family on a common closed annulus.
+Up to J^K use the following norm bounds in P_J units.
+
+| Range | Bound after division by R^s | Input |
+| --- | --- | --- |
+| R₀≤R≤λ^1/10, missing collars | C R^−5 (1+log λ)² | R1572 |
+| Same radii, remaining positive charts | C R^−7 (1+log λ)^(3/2) | [R1574](POSITIVE_TAIL.md) |
+| λ^1/10≤R≤J^K, entire annulus | C R^−(5/2) | R1571 |
+
+Fixed smooth direction partitions are sufficient. The
+remaining wall regions have rapid integrated errors
+by R1474 with the R1571 old comparison. The still
+higher tail costs o(D_J) for large fixed K by
+[R1410 §2](FREE_CORE.md) at any moment s<t<1/2.
+The polynomial J prefactor is independent of K
+for that absolute moment. This gives
+
+    limsup_J ‖b K_J[(1−χ_M)g]‖₂ / D_J ≤ C M^(s−5).              (4)
+
+Indeed the R≥λ^1/10 part tends to zero separately.
+Only after integrating and summing on a shell did we
+take the triangle inequality between shells. The fixed-J
+absolute moment alone would leave a polynomial factor
+in (4).
+
+**In the candidate coefficient.** For each α the
+residue of R1569 is absolutely integrable through
+the finite endpoints and thresholds by R1434 and
+R1456. At large |τ| use [R1473](EDGE_MASS.md).
+We spell out the old-variable change needed to use
+that proof for the other stationary sections. In
+the first Hessian take the quotient by the whole
+old metric family with signed coordinates x,l.
+At a critical point the quadratic form kills
+these tangents. Transverse density with the real
+coordinate Jacobian therefore transforms by the
+ordinary change on the quotient. The linear
+force can change under those lifts. For an
+absolute bound one only needs that
+the Gaussian factor has modulus ≤1, valid in the
+original fixed-x normal slice. Do not change the
+fixed-x force by adding arbitrary x tangents.
+
+The ten L directions for the six representative
+trade are present by R1571 §2. The partial old
+inverse in R1473 §2 uses the supplied metric
+variations and the seven noncollinear transmissions,
+without a paired old CP derivative. A folded wing
+supplies precisely those variations at fixed signed
+coordinate by R1563 §2. The old completion retains
+each such coordinate, trading its endpoint length
+by an exterior entry. The large block, difference
+border and old normalized polar slope test are
+otherwise the R1473 ones, also used in R1486.
+Thus the absolute auxiliary determinant estimate
+has power R^(63+6−159/2) per d(τ/R). The angular
+residue and the cancellation of the longitudinal
+circle ratio are unchanged. The old real determinant
+on each α is bounded away from zero and independent
+of τ. Consequently the integral of the absolute
+density in H is O(|τ|^−(23/2)) uniformly on the
+patch, and the support tail of (3) costs at most
+C M^(s−21/2). This argument only uses the quotient
+to **bound** a determinant. It does not identify
+two different phases on different normal slices.
+
+Now apply R1569 at fixed M, subtract the proposed
+right side in (1), take limsup and then M→∞.
+The two bounds prove (1). There is a separate
+check independent of the pointwise determinant
+bound. By R1569 (3) and (4) the rows for any
+two compact exhaustions are Cauchy in the sum
+of their squared L² norms with weight |b|²,
+since their difference is a compact test. Hence
+the limiting vectors in (1) are fixed in that
+space even from the array estimates alone.
+Distinct exterior gradients remove cross terms
+after integration by the L¹ approximation argument
+of [R1558 §4](PLACEMENT_TRACE.md). This proves (2).
+
+## 3. Complete packet law, including the fine scale
+
+Use [R1399 (1)](EXTERIOR_TEST.md) on b K_J[g]/D_J,
+with unit L² smooth compact window w. Denote this
+isometry by U_λ. Label a branch by a=(α,σ) and set
+
+    p_a(X)=σ dS_α(X),      A_a(X)=b(X) E_α[g](X,T),
+    W_a(X,v)=(2π)^−h/2 ∫ w(y)
+        exp(i σ yᵀ S_α″(X)y/2 − i v·y) dy.
+
+Use a small open neighborhood of the bump with
+smooth old phases and separated gradients. For
+each X partition momentum into disjoint nearest
+branch regions, breaking ties arbitrarily. In
+region a use v=√λ(p−p_a(X)). Include the Jacobian
+in the density, extended by zero in the rest of
+that copy of v space. Then the **joint** packet
+Gram density on (a,X,v) converges in L¹ to
+
+    |W_a(X,v)|² A_a(X)* A_a(X).                                 (5)
+
+Outside the chosen neighborhood the total omitted
+mass tends to zero. In particular the approximation
+of weights holds on arbitrary measurable subsets,
+including changing acceptance windows.
+
+For the proof apply U_λ to each term in (1) on the
+whole p space first. Recenter, multiply by λ^−h/4
+for the isometric change, and remove the constant
+exp(iσ(λ S_α(X)+π m_α/4)). The result is the unitary
+Fourier transform in y of
+
+    w(y) A_a(X+y/√λ)
+    exp(iσλ [S_α(X+y/√λ)−S_α(X)−dS_α(X)y/√λ]).
+
+It tends to W_a A_a in L²(dX dv) by continuity of
+translation in L², Taylor expansion and Plancherel.
+This needs no smoothness of the integrated residue.
+The tails outside its own region therefore tend
+to zero since all other centers have a uniform
+separation. Sum the finitely many branches and
+use the isometry on the error in (1). Products
+then converge in L¹ by Cauchy–Schwarz, proving
+(5). In particular ∫ |W_a(X,v)|² dv=1.
+Measuring momentum here does not require a supplied
+center. The labels describe the resulting law.
+
+## 4. Recoverable old geometry and a sharp cost
+
+For g=1 put w_α=∫ |b E_α[1]|² dx and Z=2 Σ_α w_α.
+Use probabilities only if Z>0. On the generic
+one-link family satisfying the fixed-parent and
+real-rank hypotheses of [R1534](BOOST_REACH.md),
+w_vac>0 for a bump sampling its open patch. Indeed
+the explicit vacuum coefficient in (3), with the
+old signature restored, is exactly C_T(1) in
+[R1489](UNRESTRICTED_RESPONSE.md). The local
+exterior phase there factors after the normal
+and old calculation. Alternatively [R1553 §2](STRICT_TRACE.md)
+gives a positive integrated lower bound at the
+vacuum gradients on a plateau. This comparison
+uses (5) or the explicit coefficient, never
+pointwise evaluation of an L² remainder. For
+longer fixed chains positivity is an extra
+condition unless established separately.
+
+The kinematic tests R1399 §§2–4 therefore have the
+following consequence on the **replaced** array.
+Reject endpoint matches, infer each regular pole
+length from the five link readings, and compare the
+remaining exterior derivatives to the signed common
+geometric prediction. No interior length equation
+enters this rule. On the generic separation patches
+the accepted fraction tends to
+
+    2 Σ_(regular common α) w_α / Z,                              (6)
+
+or half that for one sign. Indeed (5) supplies tight
+√λ-scaled momentum errors. R1399's independent
+diagonal comparisons separate every old endpoint
+and sign alternative, and give O_probability(λ^−1/2)
+length error on the regular part. Its threshold
+λ^−1/4 thus suffices. The regular common solutions
+satisfy the old vacuum Regge equations by stationarity.
+The vacuum pair alone has fraction 2 w_vac/Z.
+This proves positive acceptance under the preceding
+one-link hypotheses. It does not assert uniqueness
+of the regular solution, or positive weights for every
+collapsed competitor. Their individual weights after
+replacement could vanish.
+
+For any strict compact measurement with the R1558
+placement Gram constant Z_reg, the ratio of its
+squared norm to the unrestricted one is
+
+    (Z_reg/Z + o(1)) / log⁴λ.                                  (7)
+
+For a positive compact test with the R1567 triangle
+Gram constant Z_tri, the corresponding expression
+is (Z_tri/Z + o(1))/log² λ. These are norm ratios.
+For the two-setting record of [R1560](ORIENTATION_TAG.md)
+at zero wing sources the failure amplitude differs
+from the identity by O(P_J) by that construction.
+Consequently (7) gives the actual leading accepted
+fraction in that instrument, with its stated positive
+Z_reg when the placement assumptions hold. One must
+not read an arbitrary insertion norm as a probability
+for an internal history.
+
+## 5. What is established and what remains
+
+The expansion is a global original-cycle estimate for
+this preparation in its specified asymptotic norm.
+It bypasses contour decomposition for this question.
+It determines no complex intersection numbers, no
+relative amplitude at destructive zeros and no
+unrestricted subleading regular term. Even at full
+exterior norm (3) is a **coherent** sum. It gives
+the same row to opposite old signs after their phases
+are removed. Consequently a fixed spin record of
+the indicated class with nonzero leading norm cannot
+distinguish the two signs by its conditional leading
+density. A frequency-dependent probe or the exterior
+packet record is a separate operation.
+
+The recovery in (6) concerns the coarse length
+equations. All terms in (3) have new degenerate cells.
+The implication from a measured old response to
+nondegenerate refined propagation fails in this
+experiment. It remains to decide whether the
+unrestricted response can mediate a normalized
+interaction, what is supplied by a chosen boundary
+instrument, and what persists with nondegenerate
+placements, a gluing-derived physical pairing,
+fixed nonzero γ and repeated refinement. There is
+no Einstein limit or unitarity claim here.
+
+Run `julia --check-bounds=yes unrestricted_trace_check.jl --local-only`.
+[Implementation](unrestricted_trace.jl) and
+[53 controls](unrestricted_trace_check.jl) compare
+the existing orientation map to (2), a zero denominator,
+a normalized chirped Gaussian and an independent cyclic
+packet model. R1569, R1473, R1399 and R1550 suites
+passed. R1534 reproduced its stacked modular minor
+228228 + 541173 i in both gauges. The checks verify
+identities and examples, not the whole asymptotic.
+Independent scrutiny should prioritize the ordered
+old comparison in R1569, the translated first widths
+of R1571, angular uniformity in R1572, projected
+genericity in R1475 and R1573, and derivative and
+integration order in R1574. There is no Monte Carlo
+confidence input in the two tail estimates or
+packet argument.

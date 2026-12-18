@@ -1,0 +1,364 @@
+# A placement law in the entire exterior momentum trace
+
+R1558 · CYCLE / GR / OBS / GLUE / REFINE · P24 · 18 December 2026.
+**Analytical theorem candidate for independent review.** For a
+class of measured original-cycle amplitudes one can now take the
+entire momentum norm before the limit and give its leading
+coefficient. Each old stationary geometry has two coherent
+placement integrals. Opposite scalar signs cease to interfere
+after summing the two old orientations. They can still interfere
+maximally in either orientation separately.
+
+## 1. Experiment and result
+
+Use the one central subdivision of [R1553 §1](STRICT_TRACE.md),
+at fixed finite chain length n on a small generic exterior patch.
+Remove the spin regulator first. Keep the original Lorentzian
+integrations, counting joins, spin lattice, intrinsic exterior
+Gaussian and its zero-coupling character. Write x for the exterior
+squared lengths, b for the smooth exterior bump and K_J[g](x) for
+the contracted amplitude with insertion g, before any exterior
+momentum test. Use
+
+    λ=Jγ=T√J,    T>0 fixed,   r=2n+1,
+    P_J=J^(−789n−422) λ^−((r+1)/2).
+
+Allow a finite linear combination of the following insertions.
+
+1. A smooth compact spin weight on the ten parent and ten new
+   positive j/J ratios satisfying the signed-sum margins of
+   [R1554 §1](FOLDED_PRIVATE.md).
+2. F(V) for the joint positive quantum volume operator of
+   [R1555 §1](VOLUME_THRESHOLD.md), with F smooth and zero in
+   a neighborhood of zero. A fixed smooth multiplier of the
+   same twenty spin ratios with bounded derivatives is allowed.
+3. V^p for every sufficiently large fixed p, including powers
+   with no lower spectral cutoff. The threshold exponent is
+   finite but not evaluated. See §5.
+
+These are restrictions on the **observable**. In particular the
+result excludes g=1. It will be convenient to take a finite row
+of such tests, with complex coefficients allowed. Equations for
+the row are componentwise unless an outer product is indicated.
+
+On the patch take the finite stationary sections of the **old**
+problem of [R1398 §§2–4](FOLD_COMPETITION.md). Use one
+representative α per reversal pair. Retain regular, mixed-sign,
+partly folded and fully folded sections. There is no need for
+a solver which finds all the old length roots to state this
+theorem. S_α is the old real critical action and m_α the signature
+of its Hessian in the r signed hidden coordinates. In particular
+a signed fold contributes the sign of its actual quadratic
+coefficient. Put
+
+    U_m = diag(exp(iπm/4),exp(−iπm/4))
+           [ exp(iπ/4)    exp(−iπ/4) ]
+           [ exp(−iπ/4)   exp(iπ/4)  ].
+
+For each α define the two-row matrix A_α of placement integrals
+below and let R_α=U_(m_α) A_α. Then
+
+    b K_J[g]/P_J
+       = b Σ_α ( exp(iλ S_α) R_(α,+) + exp(−iλ S_α) R_(α,−) )
+          + o_L²(dx)(1).                                         (1)
+
+The two rows on the right are indexed by the **old orientation**.
+The rows in A are instead indexed by the sign of the new scalar
+Hessian on the chosen representative. For the whole positive
+exterior pairing we obtain the matrix limit
+
+    ∫ |b|² K_J[g]* K_J[g] dx / P_J²
+           → 2 Σ_α ∫ |b|² A_α* A_α dx.                          (2)
+
+Star on a row denotes adjoint. This formula includes every
+interference term between the tests. It is invariant under
+the packet isometry of [R1399](EXTERIOR_TEST.md). In particular
+it requires neither an aperture nor a prescribed old momentum.
+
+## 2. Coefficients with the actual normalizations
+
+For the representative use all developed placements Y of the
+new point with strict spacelike tetrahedra, including positions
+outside the parent. Child signs telescope relative to that old
+cell. Use [R1414 §§3–4](PLACEMENT_LAW.md), with the following
+specification for **each** old section, keeping x fixed.
+
+* In the first stationary integral let H be the negative normal
+  Hessian at γ=0 on a complement at fixed x, M its dimension
+  and d the real normal derivative of the boost phase. Include
+
+      (2π)^(M/2) (det H)^(−1/2) exp(−T² dᵀ H⁻¹ d/2)
+
+  with the damped root of [R1396 (4)](CURVED_RETURN.md).
+  Include the leading density from the original measures and
+  dimension factors, Jacobian to the indicated coordinates,
+  admissible lattice densities and lifts. This is the joint
+  refined first integral. The force and determinant need not
+  factor into a parent contribution times a universal weight.
+* For the real old stationary variables include
+  (2π)^(r/2)/√|det H_old|. Its signature is already in U.
+  In the single new scalar w write the developed action
+  difference as w² C(L,Y,w), L the parent lengths. Use w=t
+  at strict children, or w=s_c−h_c at one collapse as in
+  R1414 (3)–(4). Include √(2π)/√|2C(L,Y,0)|. The scalar
+  signature is also already in U. Use the Jacobian in w,Y
+  including the signed height convention. At signed folds
+  there is no additional endpoint length factor.
+* Write this complex density as dμ_α(x,T;Y). In row τ=±1
+  put
+
+      A_(α,τ) = ∫_(sign C=τ) g_cl(x,Y) dμ_α(x,T;Y).              (3)
+
+  For spin tests evaluate actual undoubled areas. For F(V)
+  use F(V_cl), with doubled ratios in V_cl as in
+  [R1536 (1)](FLUX_VOLUME.md). The rows are invariant under
+  nonsingular real changes of scalar coordinate. Use a smooth
+  partition and sum, counting a signed chart once through a
+  collapse. The zero set of C has no separate leading term.
+
+The values on a branch are allowed to vanish by cancellation.
+Separate absolute squares for individual placements would in
+general be wrong. All remaining old lengths obey the stationary
+equations on their actual signed charts. Thus a wing endpoint
+can still be present with nonzero old length force.
+
+## 3. Exhaustion of the leading terms on a compact support
+
+For the first two classes use R1554 §1 and R1555 §§2–4 from
+the full measured sum. In particular F(V) first restricts ratios
+by the singlet norm estimate and then enforces spanning by a
+smooth coherent symbol on the actual axes. Operator errors may
+be made smaller than any preassigned power in the contracted
+amplitude. Subleading symbols on the same supports cost at least
+one extra J^−1. There is no imposed mask or saddle coefficient.
+
+After first reduction the real integrals have the form of
+R1553 (3), with signed coordinates for old and new folds and
+a differentiated leading density plus o(1). The change in the
+power of J relative to R1398 is 100−231/2=−31/2, by
+[R1409 §§4–5](INTERIOR_RETURN.md). On a matched configuration
+the first character agrees on all parity extensions. This uses
+the ordered wedge and bridge count in R1409, the common developed
+lifts of R1414 §2 also for exterior placements, and the old
+frame choices of R1398. Inverse adjunction changes the signed
+boost without changing the first character. At a fold the
+two adjacent choices continue in a single signed variable.
+
+Take fixed small neighborhoods of all matched developments.
+On the remaining compact pieces apply [R1557](PRIVATE_RANK.md)
+inside R1553 (5). The old diagonal transfers and endpoint
+coordinate trades there require only derivatives in spectators
+of the private phase. At each fixed old folded coordinate the
+full ten L coordinates are available in the squared estimate.
+Thus this part has norm at most
+
+    C P_J λ^(−1/10) (1+log λ)^(3/2) = o(P_J).
+
+The argument also applies to first-stage errors with bounded
+seminorms. No counting of other real stationary points, and
+no inference from stationary equations on the exterior x,
+was used.
+
+On each matched neighborhood the phase is the old signed
+action plus w² C. A development with two collapsed children
+would degenerate their shared tetrahedron. At a strict child
+list C at w=0 is a nonzero smooth factor times the sphere
+power D. At one collapse it is such a factor times h_c D.
+Zeros of D are simple on strict placements by R1552 §2,
+and its restriction to h_c=0 is the power of an ordinary
+positive-radius spatial sphere. Thus the double zeros have
+independent coordinates h_c,D. The possible singular weights
+|D|^(−1/2), |h_c|^(−1/2), |h_c D|^(−1/2) are locally integrable
+uniformly on these charts.
+
+For completeness use the parameter argument of R1414 §4
+before restricting to stationary old data. At C≠0 apply
+ordinary scalar stationary phase. At a simple zero integrate
+in a placement coordinate with nonzero derivative of C.
+At a crossing use the two-variable Hessian of C in h_c,D.
+It is invertible with off-diagonal entries at w=0. Extract
+its critical value c as exp(iλ w² c) and use the parameter
+Morse estimate. The remaining density and fixed old derivatives
+cost C₀/(1+λw²), also valid by direct differentiation for
+λw²≤1. At simple zeros take c=0. For the old phase outside
+its stationary sections, the added w² c preserves a separated
+gradient on small enough charts. Near each old section it
+preserves an invertible Hessian, including at old signed
+folds by R1398. Thus the old integral costs O(λ^−r/2)
+uniformly, and the tail √λ |w|>B costs O(1/B) relative to
+P_J. On bounded scaled w sets retain the original smooth
+factor in stationary phase in the old variables. Damping
+the scaled w integral first and then removing the damping
+by the integrable weights gives exactly §2. The same bounds
+make the differentiated first remainder negligible. This
+proves the representative coefficient, uniformly on compact
+x patches for this part of the calculation. The unmatched
+estimate was only in L².
+
+## 4. Reversal and the positive pairing
+
+The equality of the original integrated tensor at γ and −γ
+in [R1550 §1](ORIENTATION_PAIR.md) also holds for all our
+insertions. It is an identity on the compact legs at fixed
+spins before applying the joins. The spin weights and the
+operator V are unchanged. In particular the identity is
+linear even for complex g.
+
+Repeat the expansion with the sign of γ reversed and λ
+denoting its positive frequency magnitude. In the same first
+charts the real phase and normal force are negated. The first
+Gaussian is unchanged because its force is quadratic.
+The two real signatures change sign. The estimates of §3
+use unsigned lower bounds, so the reversed expansion also
+holds. The coefficient of exp(−iλ S_α) in the original
+expansion must therefore be the reversed coefficient computed
+on α. Indeed the reversed old actions are the old actions
+of the sign-reversed lists, including at signed folds.
+All the exterior gradients of the old list are distinct by
+R1398 §4. Such an expansion is unique in L² on the patch.
+To check this, square the difference, integrate and let
+λ tend to infinity. Cross terms disappear by nonstationary
+phase, first for smooth coefficients and then by approximation
+of their products in L¹. The sum of the individual squared
+norms must vanish. This also avoids assigning a new lift
+or character to a reversed placement by hand.
+
+This gives exactly the two rows of U_m in (1), with the
+**same** complex (3) for both. Complex conjugation of (3)
+would not follow. The same gradient separation kills the
+old cross terms in the full norm. Since U_m* U_m=2I,
+polarization gives (2). At a fixed x the individual old
+orientation weights from two scalar sums a,d are
+
+    |a|²+|d|² ± 2 Re(i a d̄).
+
+They need not be equal. For example d=i a eliminates
+one of them algebraically. Realizing independent inputs
+and their relative phase on actual spin data is a further
+question. The orthogonality holds after the full pairing
+and does not assert a measurement of which point Y occurred.
+
+## 5. Removing a lower volume threshold at high order
+
+Here is the quantitative step needed for class 3. For the
+smooth profiles F_δ of [R1556 §1](VOLUME_POWERS.md), there
+is some finite K, possibly larger than there, with
+
+    ‖b K_J[F_δ(V)]‖₂ ≤ C δ^−K P_J.                                (4)
+
+The logarithmic loss in R1556 cannot simply be dropped when
+summing shells. We give the additional uniformity argument.
+
+* Keep the first comparison, operator errors and old exterior
+  transfers of R1556 §§2–3. All losses through that stage are
+  controlled, meaning bounded by fixed powers of δ⁻¹. The range
+  of smaller J whenever a comparison requires J≥δ^−A is
+  covered by increasing K using the absolute polynomial bound
+  there. Work on the same compact families, with strict
+  tetrahedral margins and closed first equations.
+* On the matched charts use the separated value, derivative
+  and crossing tests of R1556 §4. Their constants and inverse
+  margins are controlled. The changes of variables in §3 above
+  have this property too, including the location and derivatives
+  of the two-variable stationary section by the inverse estimate.
+  The old signed charts have fixed separated gradients or
+  invertible Hessians. Shrink the w radius by a controlled
+  power so w² c preserves these tests through two derivatives.
+  The remaining stationary estimates need only a fixed finite
+  number of higher derivatives. The integrated bound
+  ∫(1+λ w²)⁻¹ dw≤π/√λ now costs at most a controlled prefactor.
+  The absolute integrals of the limiting densities on each
+  shell also have controlled size by the same coordinates,
+  the fixed old Hessian margins and the integrable powers
+  in §3. This includes the number of charts and their cutoffs.
+* Off the matched neighborhoods repeat the closed tests of
+  R1556 §4 with the additional minors of R1557. For clarity,
+  replace undifferentiated Δ by any d in the closed intervals
+  R1556 (2) and retain the true angle derivatives. Rank one
+  is still excluded. Its proof uses diag(MU)=0 and only the
+  zero pattern of d, identical to that of Δ. The radial
+  derivatives of all angles are zero, so (3)–(4) of R1557
+  still hold for the relaxed first and derivative tests,
+  including the derivative of the normal basis at nonzero
+  force. Only derivatives tangent to the stratum are used in
+  those tests. For the two-height alternatives use the
+  diagonal second derivatives at zero height separately.
+  In particular one nonzero such derivative and a mixed
+  derivative of the other squared coefficient are sufficient.
+  In the sublevel case take the joint two-row minor, together
+  with a y entry in those rows and the first tangent test.
+  If the L columns already suffice use just their two-row
+  minor and the mixed kernel. All alternatives are finite
+  maxima of minima of absolute semialgebraic tests. They
+  separate even when a weighted column sum in R1557 vanishes.
+  Apply projection and the successive stratum cover of R1556
+  to get controlled margins and patches. There is no
+  assertion that a relaxed jet integrates to an action.
+* In R1557 §5 the sublevel volume constants cost at most
+  inverse separated minors times controlled volumes by slicing.
+  The mixed kernels, scalar estimates, and strip integrations
+  by parts also use only finitely many derivatives and inverse
+  margins. Thus the unmatched norm costs a controlled multiple
+  of P_J λ^(−1/10)(1+log λ)^(3/2), bounded as claimed.
+
+This proves (4). Telescope smooth cutoffs at scales 2^−j as
+in R1556 §5. For V^p the summable majorant after division by
+P_J is C Σ 2^(−j(p−K)), increasing K also for absolute integrals
+of (3). The equality to the original spectral insertion at
+each fixed J uses the absolute bounds of R1555 §2. Take the
+limit on a finite sum, then bound both tails in L². This
+proves (1)–(3) with the ordinary placement integral for
+p>K. In particular we have obtained an unwindowed moment
+result for a fixed finite chain without a prescribed momentum.
+The proof gives no useful value of K. It has not established
+(4) with sufficiently small losses for p=1.
+
+## 6. Nonzero signal, suppression and limitations
+
+In the generic one-link family of R1536, take an integer
+p>K and the positive vacuum representative. Summing its two
+scalar rows with the first row of U_m gives the same coefficient
+as R1536 (2) after the identical old stationary factor is
+included. This identification is at the level of the explicit
+density on strict developments, not by testing an L² error on
+a shrinking packet. The zero sets in §3 have measure zero.
+The old center phase and exterior Fourier kernel of R1536
+are outside the density. Thus on the stated generic family
+the coefficient is nonzero at every fixed T>0 by R1536.
+Consequently for b nonzero there,
+
+    0 < lim ‖b K_J[V^p]‖₂ / P_J < ∞.
+
+Smooth fixed thresholds admitting a nonzero signal also
+exist by exhausting this moment. For the same patch assume
+the unrestricted lower bound of R1553. Every class in §1
+now gives a relative norm O((log λ)^−2) and a squared ratio
+O((log λ)^−4). For a smooth finite detector as in R1555
+the latter applies to transitions from the input to an
+orthogonal state when the change is zero near volume zero.
+General moment insertions alone need not be unitary detectors.
+There is no matching lower estimate for a **ratio** using
+the unrestricted denominator.
+
+This gives an explicit norm for measured ordinary developments
+including interference. It leaves the complete g=1 norm,
+the first volume moment in that norm, physical normalization,
+multiple replacements and the limit at nonzero fixed γ open.
+Even within (2), nondegenerate central placements coexist
+with possible old folded competitors. The origin of a
+gravitational state, its real time interpretation and the
+Einstein limit require additional work.
+
+Run `julia --check-bounds=yes placement_trace_check.jl --local-only`.
+[The routines](placement_trace.jl) implement the two coherent
+sums, their full Gram and the two-input inverse.
+[The 879 controls](placement_trace_check.jl) compare direct
+signature sums with 352-bit complex arithmetic, the periodic
+trace with opposite phases, exact interference losses and
+a rational spatial wall crossing. R1557, R1414, R1398, R1555
+and R1553 controls passed again. These checks do not compute
+the EPRL integrals or bound K. Review should especially
+challenge the use of the full first character for each old
+branch, the L² uniqueness step, the two applications of
+stationary phase through a crossing, and the controlled
+cover for (4).

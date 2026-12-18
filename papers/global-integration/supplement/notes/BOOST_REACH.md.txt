@@ -1,0 +1,341 @@
+# No exceptional crossover parameter for almost every exterior geometry
+
+R1534 · CYCLE / GR / OBS / SPIN / GLUE · P24 · 18 December 2026.
+**Theorem candidate with an exact rank certificate.**
+In the one-link family of [R1499](GEOMETRY_REACH.md)
+the **unchanged** preparation has a generically
+nonzero unrestricted leading coefficient
+simultaneously for all finite T≥0. The proof
+keeps the exterior boost force even on a flat
+reference. It treats a continuum of T values
+with one exceptional null set of metrics.
+
+## 1. Meaning of the statement
+
+Keep the one stellar insertion, old width,
+character, supplied vacuum momentum, exterior
+bump, original lattice and all integrations of
+[R1489](UNRESTRICTED_RESPONSE.md). No additional
+exterior phase or measurement is required.
+Use the generic assumptions of R1499 and the
+support and rank conditions below. On an open
+family near the time-compressed developments,
+for almost every old geometry including curved
+fillings, the coefficient of N_J log² λ K_χ(v)
+for private weight one satisfies
+
+    C_T(1) ≠ 0   for every real T≥0,
+    inf_{0≤T≤M} |C_T(1)| > 0   for each finite M.                 (1)
+
+This is an assertion about the extracted
+coefficient. Use it on J^a≤λ=Jγ≤M√J,
+0<a<1/2, T=λ/√J. In particular the error
+in R1489 gives the normalized response
+K_χ(v)/K_χ(0) uniformly on this range when
+K_χ(0)≠0. No conclusion for λ of order J
+or a metric-independent lower bound follows.
+At T=0 the coefficient means its continuation.
+
+More generally use a **fixed** private spin
+weight independent of the exterior at fixed
+parent, on one of the three supports and at
+the corresponding order in [R1533](SECTOR_PROBE.md).
+For a nonnegative weight with positive mass
+on that sector the same simultaneous
+nonvanishing holds for its coefficient, under
+the stationary and rank hypotheses there.
+This includes a regular support sampling
+several disconnected placement regions and
+a triangle test with all boosts included.
+One can take any countable list of these
+experiments. The exceptional set can depend
+on the list. The unrestricted law is still
+carried by the degenerate edge sector.
+
+## 2. A general zero-avoidance argument
+
+Fix the parent lengths l. Let C be the
+symmetric five by five feedback and z₀ the
+unscaled five-vector
+
+    C=g+E B₀⁻¹ Eᵀ,          z₀=E B₀⁻¹ b
+
+in the unit coordinates of R1533. Here B₀
+is the remaining old Gaussian after inner
+elimination and b is the actual old force
+of [R1490 §3](OLD_FORCING.md). Write y for
+the remaining exterior geometry coordinates
+on the old vacuum section at fixed l.
+With no extra observable, the coefficient
+up to nonzero old factors is
+
+    F_l(C,T z₀),
+    F_l(W,z) = ∫ det(I+W L)^(−1/2)
+        exp(zᵀ L(I+W L)⁻¹ z/2) dσ_l.                            (2)
+
+All private spin weights are included in σ_l.
+The bare exponential is a common nonzero
+factor even when b does not vanish.
+Use [R1491 (2)](FIVE_SHAPE_UPDATE.md)
+and R1499 §2. In the regular and matched
+triangle cases the same separation uses the
+old pins and unchanged cut tuple, with the
+private tangent Jacobian at fixed old lengths
+as in R1533 §2. The old length equations are
+those of the same parent and exterior on every
+development. Thus only the bare factors, C and
+z₀ vary with y. There is no need for a common
+flat development of the exterior when evaluating
+(2) at a curved vacuum.
+
+This is holomorphic on the symmetric open
+unit ball times ℂ⁵ by ‖L‖≤1, finite variation
+and uniform bounds on compact sets. For Φ=1,
+F_l(W,0) is not identically zero by R1499 §3
+using R1495–97. Thus the unrestricted proof
+can be checked **independently of R1532–33**.
+Alternatively F_l(0,0)≠0 follows for all three
+rows from R1533, since after a fixed rotation
+Re dσ_l ≥ |dσ_l|/√2. The needed condition in
+each case is just F_l(·,0) not identically zero.
+
+Suppose the real derivative in y of (C,z₀)
+has rank **forty**. Use those forty coordinates
+on the fixed-parent slice, holding all others
+as parameters. The zero set of F_l has real
+dimension at most 38 in forty dimensions.
+For clarity, at any zero some holomorphic
+derivative of finite positive order is the
+first nonzero one. A derivative one order
+lower vanishes with nonzero differential.
+The zero set is therefore covered by countably
+many smooth real codimension-two patches,
+using all multi-indices and the open sets on
+which their chosen derivatives have nonzero
+gradient.
+
+For T>0 the map (W,z,T)↦(W,z/T) sends these
+patches times a positive interval to a null
+set in forty dimensions. Use countably many
+compact coordinate boxes and local Lipschitz
+bounds. This covers the data for which **any**
+positive T fails. For T=0 use the proper
+holomorphic zero set of F_l(·,0) separately.
+The inverse function theorem and Fubini give
+the asserted almost-everywhere conclusion.
+Measurability in l follows from the coefficient
+formulas by compact exhaustion. Existence
+of a zero on any compact T interval can be
+tested by a countable infimum on a dense
+subset by continuity. This avoids assuming
+analytic dependence of integrals at moving
+null walls. Continuity also proves the last
+bound of (1).
+
+## 3. A single exterior rapidity suffices
+
+Test the rank on the flat developed family
+of R1499 §4. Vary old vertices other than
+the five of the parent. This stays on the
+vacuum section at fixed l. Use the old
+contracted matrix H in physical sign, the
+five mismatch rows E extended by zero on the
+inner variables, and the fixed spin unit
+column e_f for exterior face f. Define
+
+    Y_f=E H⁻¹ e_f,       z₀=Σ_f b_f Y_f.
+
+Internal boost sums vanish identically on the
+flat family, by telescoping around a closed
+path. Exterior sums do **not**. Each is the
+signed rapidity between its two endpoint
+tetrahedra up to the common spin conversion.
+One can use the ratio of the two polar norms
+in their joint face eigenbasis. Consecutive
+intermediate norms cancel. No γ=0 compact
+character cancels this derivative in a spin
+at fixed exterior lengths.
+
+Use the coefficient field of rational functions
+of **all** developed positions with the old
+area radicals adjoined, over ℂ. In the
+first-leg convention of R1499, C,Y_f and their
+conjugates on the real locus are algebraic.
+For dC at fixed parent omit the fixed g.
+All changes to unit coordinates are constant
+along the chosen derivative directions, and
+act invertibly on the rows used for rank.
+We work with the raw derivatives in those
+directions. The rapidities are logarithms,
+with algebraic differentials.
+
+More explicitly, let P,Q be the endpoint
+normal matrices of [R1423](DEVELOPED_HESSIAN.md)
+before normalization and put h=tr(adj(P)Q)/2.
+If V is the signed four-edge determinant on
+the union of their vertices, A_f doubled area,
+
+    h²−det P det Q=A_f² V²,
+    t_f=(h+A_f V)/(h−A_f V).                                     (3)
+
+The first identity follows by taking the
+two extra edge vectors modulo the triangle
+plane. In its Lorentzian orthogonal plane
+the two normals are the perpendiculars of
+these projections times A_f up to signs.
+The squared two-dimensional determinant
+times A_f² gives V². Thus t_f or its inverse
+is the eigenvalue ratio of adj(P)Q. On any
+strict real chart b_f is a nonzero constant
+multiple of log t_f with the local orientation
+convention, up to a constant branch term.
+In particular a flip of the single radical
+A_f inverts t_f, leaving all other t's fixed.
+
+Here is the required independence argument.
+Use the irreducible, distinct area polynomials
+of [R1424 §3](COUPLED_PERIOD.md), now only on
+the free old vertices. Each radical can be
+flipped independently on the connected complex
+cover. For f=(1,4,5), t_f is nonconstant,
+since one endpoint normal can move at fixed
+other endpoint and triangle. Work away from
+the excluded divisors on this cover. There
+is a closed path with nonzero winding of t_f.
+For example restrict through a generic point
+to a curve on which t_f is nonconstant,
+normalize and compactify the curve, and
+circle a pole. A return path to the base
+point cancels its own winding. Translate
+this loop by the radical flip and transport
+it back to the base point. Its winding for
+t_f reverses, with all others unchanged.
+Compose with the inverse translated loop.
+The result adds a nonzero period to b_f
+alone, restoring every algebraic function
+and all other boosts. Poles of the algebraic
+matrices can be avoided by taking generic
+paths. This argument complexifies the real
+germs of conjugate rows algebraically. It
+does not complex-conjugate a continued path.
+
+Stack the derivatives of the fifteen entries
+of C and five of z₀ with the analytic extensions
+of their real-locus conjugates. In a forty-column
+minor, the dependence on b_f is polynomial
+of degree at most ten, because
+
+    dz₀=Σ_f (b_f dY_f+Y_f db_f)
+
+and b_f is **real** on the physical chart.
+The same boost appears in the conjugate rows,
+with the conjugate dY_f. The coefficient of
+b_f^10 is exactly the stacked minor with
+dY_f replacing dz₀ in both orientations.
+A nonzero such coefficient precludes an
+identically vanishing determinant by repetition
+of the period above. This proof needs no
+independence assumption on the other boost
+values, and no evaluation of logs in finite
+characteristic.
+
+## 4. Reproducible minor and generic transfer
+
+Run `julia --check-bounds=yes boost_reach_check.jl --local-only`
+and `julia --check-bounds=yes geometry_reach_check.jl --local-only`.
+[The new test](boost_reach_check.jl) uses
+[the same block lifts](shape_blocks.jl) as
+R1499. [The dual quadratic](shape_derivative.jl)
+now accepts any number of projected columns.
+At the seed 701, twelve layers, old parent
+(1,2,3,5,6), use six right-hand sides
+(Eᵀ,e_f) with f=(1,4,5). In log sign, if Z
+is the solution of those right-hand sides,
+
+    −Zᵀ (dH_log) Z
+
+gives the tested symmetric derivative. Retain
+the top five by five upper triangle in row
+order, then the first five entries of column
+six. Changing log sign or applying fixed
+nonsingular parent coordinate changes cannot
+change rank. To stack the conjugate rows
+reverse every incidence sign and repeat the
+bare solve, with the same area radicals. This
+reverses the imaginary term and interchanges
+the two slopes at each mismatch. On the real
+slice the raw rows therefore become conjugates
+up to nonzero fixed parent normalizations,
+as in R1510 §2. Complex coordinate gauges
+do not change contractions of the lifted
+rows. No finite-field conjugation is used.
+
+Take the four position components of vertex
+4, then of vertices 7 through 15 in order.
+The successive first square minors over
+the quadratic field of order 1000003² are
+
+| Rows | Value with i²=−1 |
+| --- | --- |
+| 15 feedback | 186259 + 915211 i |
+| 20 with one exterior column | 919245 + 873156 i |
+| 40 with reversed orientation appended | 228228 + 541173 i |
+
+The 4072 checks include (3) and the endpoint
+ratios on 948 boundary faces, solves checked
+by multiplication, scaling, translation,
+joint velocities on 48 columns, both cell
+gauges and full stacked matrix agreement.
+The original 69 R1499 checks passed as well.
+This is a certificate of algebraic nonidentity,
+with no estimate of a smallest real singular
+value. The extra eight velocity columns are
+controls. Only the first forty are needed.
+
+The specialization uses the actual independent
+old radicals on the unreplaced foam, so the
+transfer in R1424 applies. The modulus and
+basis represent the field operations on the
+algebraic coefficient of the highest log power.
+Consequently the determinant of §3 is nonzero
+on a generic open subset of the strict developed
+family. A complex determinant stacked with its
+conjugate is an invertible row change of the
+forty real rows. The velocities lie in the
+fixed-parent vacuum slice by R1499 §4. Choose
+a good flat point also passing its pole and
+parent submersion tests. The rank persists on
+an open product chart, including genuinely
+curved old data. This last step uses the actual
+vacuum branch and its invertible pole Hessian.
+The monodromy calculation only witnesses rank
+at the developed reference. Substitution into
+§2 proves (1).
+
+## 5. Dependence and limitations
+
+The general mechanism is that the projected
+zero set of a nonzero holomorphic coefficient
+can lose one real codimension when a single
+real parameter is allowed to vary. Full real
+access still leaves a null set. Complex rank
+twenty alone would not justify this inference.
+A countable union over rational T would not
+exclude isolated irrational zeros either.
+
+For independent review, check the exterior
+normal ratio, the fixed-parent derivative of
+the lifted cut, the reality convention for
+the logarithm in both stacks, and the
+fixed-parent separation of all weights.
+The R1489 estimate including the full
+unbounded spin sum remains a necessary input.
+The stronger version on the regular and
+triangle measures uses R1532–33. Damping
+from the old boundary force in R1490 persists,
+so a positive lower bound uniform up to T=∞
+is not expected. No asymptotic at fixed
+nonzero γ, unrestricted subleading regular
+coefficient, physical pairing, propagation
+under repeated refinement or GR limit has
+been proved.

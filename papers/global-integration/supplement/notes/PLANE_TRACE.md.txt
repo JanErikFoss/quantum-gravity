@@ -1,0 +1,526 @@
+# A coherent triangle law for the entire positive compact spin domain
+
+R1567 · CYCLE / GR / OBS / GLUE / REFINE · P24 · 18 December 2026.
+**Theorem candidate for independent verification.** One
+stellar replacement, full exterior momentum norm. All
+compact positive spin measurements have a leading law
+at scale P_J log λ. Its coefficient comes from placements
+in old triangle planes. The two signs of the product
+phase feed the same orientation matrix as the smooth
+placement law at scale P_J. The sign sum is coherent
+even across different triangles. The coefficient can
+vanish. No aperture or interior geometric guard is used.
+
+## 1. Experiment and formula
+
+Use [R1558 §1](PLACEMENT_TRACE.md) with the narrow
+generic family of [R1563 §2](PASSIVE_STRIPS.md).
+There are n fixed links, r=2n+1 old hidden lengths, one
+replaced central cell, λ=Jγ=T√J with T>0 fixed and
+
+    P_J = J^(−789n−422) λ^−((r+1)/2).
+
+Use the exterior squared lengths x, the smooth bump b,
+intrinsic Gaussian and compensated character there.
+K_J[g] uses all original real integrations, counting
+joins, parity sectors and spins after regulator removal.
+Take g a finite row of smooth compact tests of the ten
+private j/J in the open positive orthant. A fixed smooth
+factor on the parent ratios is allowed. Write α for one
+representative per reversal pair of the old stationary
+sections of [R1398](FOLD_COMPETITION.md), with critical
+actions S_α and signed old Hessian signatures m_α.
+
+Put u=exp(iπ/4) and define
+
+    U_m = diag(exp(iπm/4),exp(−iπm/4)) [ u  ū ]
+                                         [ ū  u ].
+    R_α = U_(m_α) A_α.
+
+The two rows of A_α are specified below. Then
+
+    b K_J[g] / (P_J log λ)
+       = b Σ_α (exp(iλ S_α) R_(α,+) + exp(−iλ S_α) R_(α,−))
+           + o_L²(dx)(1),                                        (1)
+
+    ∫ |b|² K_J[g]* K_J[g] dx / (P_J log λ)²
+       → 2 Σ_α ∫ |b|² A_α* A_α dx.                              (2)
+
+The exterior pairing is the coherent experiment of
+[R1553](STRICT_TRACE.md), equivalently the full packet
+norm of [R1399](EXTERIOR_TEST.md). It is a chosen pairing.
+There is no replacement of a complex amplitude by its
+absolute sum before (2).
+
+## 2. What to integrate
+
+For each of the ten old triangles of the parent on α,
+label its vertices 123 and the other two a,b. Include
+all planar placements y of o with positive private
+areas and all other tetrahedra strictly spacelike.
+This includes exterior placements. Use the developed
+signs of the three regular children on α. The other
+two children are folded and the common flattened
+tetrahedron o123 has two independent axial rapidities
+H_a,H_b. Use the compact gauge of [R1469](PLANE_MISMATCH.md)
+and the coordinates
+
+    d=H_a−H_b,      H=(H_a+H_b)/2,       k=h_a−h_b,
+    α_i=sech(H_i−h_i),     η²=α_a²+α_b²,
+    (P_a,P_b)=R (α_b,α_a)/η + s (α_a,−α_b)/η².
+
+Here h_i are the rapidity origins in the old pins. The
+mismatch s is a first normal. The signed common spatial
+height on s=0 is R α_a α_b/η. Count the signed R chart
+once across zero. The absolute Jacobian in H,d is one.
+
+On the first stationary graph s=0 write the real phase
+as the old signed action plus R² d² C near d=0. Evaluate
+the following at R=d=0 with the indicated old solution:
+
+    m=2H−h_a−h_b,
+    C₀ = c(y) (cosh k−cosh m) / [2 sinh k (1+cosh m cosh k)],
+    c(y) = ± D_T(y)/(4 Δ_T λ₁ λ₂ λ₃).                           (3)
+
+Here Δ_T is twice the old triangle area, D_T its radius
+squared minus squared distance to its center and λ_i the
+signed planar barycentric coordinates. The sign is the
+directed one of [R1470 §2](PLANE_PHASE_CONTROL.md).
+Equivalently define c by the sum over plane edges ij of
+L_ij/(4 Δ_T |λ_l|) times the signed derivative in d of
+the corresponding private boost deficit at zero height,
+where l is the remaining triangle vertex and L_ij the
+squared edge length. Each derivative is ±sign(λ_l)
+with a common overall sign. Formula (3) follows from
+1−sech d=d²/2+O(d⁴). Reversing the representative reverses
+the real signatures. The denominator has no zero since
+the old cell is strict.
+
+Use the original density on the first graph per old
+signed coordinates, d²y dR dH dd, as in R1558 §2.
+Specifically include the leading measure, area powers,
+lattice densities, lifts, all Jacobians and
+
+    (2π)^(M/2) (det N)^−1/2 exp(−T² vᵀ N⁻¹ v/2)
+          × (2π)^(r/2) / √|det H_old|.
+
+N is the M dimensional joint first negative Hessian in
+normal coordinates at zero coupling with the damped
+root of [R1396 (4)](CURVED_RETURN.md), v the derivative
+of the real phase in those coordinates. H_old is the
+signed old real Hessian. Denote this density evaluated
+at R=d=0 by B_α(y,H). Use a partition on the *actual*
+graph, including all passing lifts with their original
+multiplicities. The spin multiplier is evaluated on the
+actual areas in undoubled units.
+
+    A_(α,τ) = Σ_triangles ∫_(sign C₀=τ) g_cl B_α(y,H)
+                                √π/√|C₀| d²y dH,    τ=±1.        (4)
+
+The integral extends over the full H line. All entries
+are absolutely convergent on the indicated supports.
+The formula prescribes no intrinsic orientation readout.
+In particular it does not allow taking separate squared
+norms for different H or different triangles in a row.
+
+## 3. Reaching the two-slide calculation without a momentum
+
+Work with a finite partition of the compactified limiting
+configurations, before projecting to measured spin lists.
+Use R1563 §§2–4 and [R1565 §§2–5](SLIDE_MEASURE.md)
+locally. These give the all-ideal exclusion, the signed
+wing reductions, and O(P_J) in norm away from the planar
+double collapses. The compact positive ratios bound the
+virtual distances. At a planar limit no barycentric
+coordinate is zero. Up to two ordinary marked Q_l may
+vanish among the three regular children. They are
+independent in y at fixed L. Keep these Q_l as part of
+the two coordinates w for the foot as in R1470. R1469
+uses all four rest rays at the common port and allows
+every distribution of their polarities. There is no
+singleton-pole assumption here.
+
+Apply the first comparison of R1469 (2) with the old
+signed variables l of R1563 replacing regular pole
+squares at old folds. At fixed x,l the same active
+wing inverse supplies all five bases, including the
+exterior spin rows. The calibrated old steps are
+available without use of the second momentum equation.
+The three regular children reconstruct the same five
+distances. The compact sign continuation at finite
+slides uses the actual parity extensions of R1414 §2
+and R1421 §4, also on exterior placements. One may
+first take unequal finite slides on a strict metric
+sheet, continue through signed heights to equal slides
+and use the developed lifts there. The discrete steps
+are constant on each such continuation. At the double
+end the formal s row of R1469 §2 is essential. This is
+a test using the full ordinary rows before fixing the
+remaining integration variables.
+
+For clarity, at fixed x the first normal count increases
+by 231. With m₀ ordinary marks, m₀ of these widths are
+the opposite-radius strips and one is s. The first
+relative power is J^(100−231/2)=J^−31/2. After charging
+the mismatch width, the weight in the two slides is
+
+    W=α_a² α_b² / η.
+
+Use the two deep or thin exclusions of R1469 §3 with
+the old transfer of R1563 (1) in place of old windows.
+On the first sublevels there with h=λ^a/√J they gain
+
+    η≤2 J^−1/8                   O(J^−3/8),
+    some first modulus ≤2λ^−1/5    O(λ^−3/5)
+
+up to logs and λ^(C a) with fixed C. Indeed integrate W
+after the strip width, using W≤min(α_i)² max(α_i), or
+use the ordinary strip volume h d₀²(d₀+h) with
+d₀=2λ^−1/5. Use cuts in the actual end moduli before
+ordinary differentiation. Smooth changes by bounded
+units and O(h) slack do not change these estimates.
+The old diagonal derivatives hold these moduli and
+the passive cut data fixed. With a sufficiently small
+the gains beat the missing λ^−1/2 and all old fold
+logarithms. These pieces are o(P_J). On the remainder
+return to the full normal annuli as in R1563 §5.
+
+At this stage use R1470 §§1,3. The normalized weights
+per d²w dR dH_a dH_b and old variables are bounded by
+
+    C_N U^−N B^C(N) W ∏ √Q_l,                                   (5)
+
+where U≥1 is the annular size of √J times the normal
+displacement and B=1+Σ |H_i|+Σ |log Q_l|. The bound
+includes integration in normalized normal measures
+or their boxwise majorants, retaining s in the central
+phase. In particular U≤J^1/32 and B≤C_N log J suffice
+up to rapid error. Full first transfers keep the true
+exponential before factoring out the real phase on
+the partial section. No R or d subdivision has been
+made in that argument. There is no exterior volume
+factor in (5).
+
+## 4. Reversals on the original first strips
+
+If the three regular signs disagree relative to
+continuation, choose the majority parent sign.
+At zero ordinary displacement the phase is the
+continued one minus twice the minority action.
+This remains exact at s≠0 for the regular cells,
+since all three use the same five distances of
+R1469 (1). A reversal changes the boost signs
+of that cell. The first gradient argument for
+(5) needs no zero of this extra force. Its
+ordinary scaled rows cost O(U B), and through
+an ordinary port each individual central log
+coefficient is O(Q_l) by the signed area identity.
+The bounds of R1470 §3 therefore apply after
+subtracting this **changed** partial-section phase.
+No cancellation of logs between the reversed
+cell and its neighbor is required for (5).
+
+Move now from that phase to its value at s=0.
+For the change E, with fixed orders of L,w
+derivatives using Q_l ∂_(Q_l) at ordinary marks,
+
+    λ |E| ≤ C B λ |s|/η ≤ C′ B U/η.                             (6)
+
+Indeed changing the projections costs O(|s|/η).
+The solved foot is smooth at fixed Q. The regular
+action has the expansion of [R1566 §3](PLANE_FORCE.md).
+The folded norm terms in R1470 have smooth bounded
+coefficients and at most the explicit slide logs.
+The same bound holds with the indicated derivatives
+by Taylor expansion in s/η, since the normalized
+projection coefficients have bounded derivatives.
+This estimate deliberately allows a large real
+phase. The stronger R1470 (3) uses the continued
+signs and is unnecessary here.
+
+Absorb exp(iλ E) in the amplitude. For total
+variation on a line one derivative spends at
+most one factor 1+1/η up to polynomials in B,U.
+For a Q coordinate integrate the bound in its
+logarithm on the box. The same argument applies
+on the linear private slices by the chain rule.
+The derivatives for the old diagonal transfer
+are in spectators of E and the private phase,
+since the parent and all coordinates in it are
+held fixed. Take them before applying this
+variation estimate. After summing U, (5)–(6)
+give R1566 (7). On its strict complement all
+required derivatives cost at most powers of the
+inverse margin, by the same Taylor argument.
+In particular the scaled mismatch stays fixed
+in this step. The absolute slide integrals are
+finite even after the single loss by W/η.
+
+Apply R1566 (8) inside [R1553 §5](STRICT_TRACE.md).
+For each fixed old folded coordinate the whole
+ten-dimensional L estimate is available by
+trading the corresponding exterior endpoint
+variables. The result costs at most
+
+    C P_J λ^−ε (1+log λ)^C = o(P_J)
+
+in the exterior norm. This is the step that
+would fail if one replaced the old momentum
+test of R1468 by an assertion about a fixed
+plane point. A weaker statement suffices here
+because the old lengths can be averaged.
+
+## 5. Continued signs and a summable exhaustion
+
+On the remaining pieces keep the partial-section
+phase at s, with all old lengths on the signed
+charts. It is
+
+    S_old(x,l) + R² D² A + E_s,           D²=1−sech d.
+
+Use [R1471 §§2–4](POSITIVE_COMPACT.md) with (5),
+including (3) of R1470 for E_s. We give the
+details of the old variable change and the
+tail control needed for (1). At fixed x on
+small old charts, either the old gradient
+is separated or its Hessian is invertible
+by R1398. Hold absolute H_i and w fixed in
+the old derivatives. Thus d is constant,
+and the change L(x,l), including a squared
+signed coordinate at a fold, has bounded
+derivatives. In the separated case the
+O(R²) perturbation and the controlled E_s
+derivatives preserve separation. Repeated
+integration in l suffices at any required
+order on (5).
+
+In the invertible case put V₀=√λ |R D| at
+box scale. In each dyadic R,d box near zero,
+or unit angular box off d=0, the cost after
+the old and auxiliary integrations is at
+most (5) times the R and d lengths and
+
+    C λ^−r/2 min(1,V₀^−2).                                       (7)
+
+For V₀≤1 use the old stationary bound alone.
+For V₀>1 the two factors of A at R=0 are the
+circle power times a unit and the angular
+function of R1470 (2). The simple angular
+direction is H near d=0 and at both large
+|d| ends where a zero is possible. On bounded
+charts away from d=0 it can be d. If neither
+factor vanishes use R ∂_R. If only one is
+small use its separated derivative. At a
+joint zero use the crossed Hessian of R1471
+in one planar and one angular direction.
+With scales √λ,V₀,V₀, the mixed old blocks
+are O(|R|), the old block changes by O(R²)
+and λ E_s contributes o(1) to the scaled
+Hessian. This uses the invertibility of the old Hessian in
+signed coordinates from R1398. Its regular
+block need not be diagonal. A Q direction used
+here may spend its whole length by rescaling
+its cutoff for the Fourier norm, retaining
+the √Q weight. All other bounds are exactly
+those of R1471. Old windows are absent.
+
+The sum of (7) after the R,d lengths costs
+O(λ^−(r+1)/2 (1+log λ)) per angular box.
+For the portion V₀>A₀≥2 the limsup after
+normalizing by this scale is O(1/A₀). Indeed
+near zero substitute t=√λ |Rd|, which has
+density bounded by C λ^−1/2 log(C√λ/t)
+on the product rectangle. Integrate t^−2
+above a constant times A₀. Away from d=0
+one already loses the logarithm. Smooth cuts
+on V₀ use bounded rescaled derivatives after
+the first transfers. The W and √Q_l factors
+are summable with the log powers in (5).
+Therefore the normalized contribution of
+|H_i|>M₀ or some Q_l<δ₀ has vanishing limsup
+as M₀→∞ and δ₀→0. Use fixed smooth exhaustions
+in the original slide parameters and ordinary
+first moduli, with bounded derivatives on
+their unit or log boxes. This argument does
+not yet compute the coefficient.
+
+## 6. Absolute coefficient and extraction
+
+On finite slide boxes with all ordinary marks
+open use the normal coordinates Z=(X,e,s) of
+R1469. The first graph is smooth, even at
+R=d=0, since η>0. The first complex Hessian
+N in these coordinates has a bounded inverse
+**uniformly** at the centers of the exhausting
+charts. To see this write N=N₁+i N₂ with
+N₁≥0 and real symmetric parts. The coefficients
+are bounded by the quadratic identity R1469
+(2) before dividing by η. When differentiated
+twice at Z=0, changes of the coefficient matrix
+do not enter. The map of ordinary perturbations
+to changes in Z has bounded norm in the original
+ordinary variables. In particular s uses the
+bounded coefficients α_i before the inverse
+Jacobian, and the first ordinary polar moduli
+can be held fixed. At positive moduli the Hessian
+in any such row is consequently a bounded
+linear combination of the rows of N. The real
+test in R1469 gives, for real v,
+
+    √(vᵀ N₁ v) + |N v| ≥ c |v|.
+
+A singular limit of these bounded complex
+matrices would have a complex null vector.
+Its Hermitian pairing with the limit implies
+that N₁ kills the vector, so N₂ does also.
+Some nonzero real or imaginary part contradicts
+the displayed test. This proves the assertion.
+It only bounds the centered determinant and
+does not provide a uniform stationary remainder
+through the two ideal ends. The latter was
+avoided by §5.
+
+The damped Gaussian has forcing factor of
+modulus at most one by accretivity. The measure
+Jacobian in Z has the weight W in the two slides
+and the ordinary factors √Q_l as in R1469 §3.
+Other chart factors are bounded in a finite
+compactified cover. Thus on the diagonal
+the absolute value of B_α in d²w dH is
+bounded by C W ∏ √Q_l. In (3) the circle
+zero is simple in the plane and the two
+angular zeros H=h_a,h_b are simple and
+independent of it. The angular factor stays
+away from zero at infinity and W decays
+exponentially there. Hence (4) is absolutely
+convergent, locally uniformly in x. In
+particular a simultaneous circle and angular
+zero needs no additional term.
+
+Now work first on a fixed finite exhaustion.
+Apply R1396 to the joint normal coordinates
+and the signed old stationary estimate of
+R1398. More explicitly the second phase
+on s=0 is S_old+R²d² C near the diagonal.
+For bounded t=√λ R d the extra exponential
+and its old derivatives are bounded. Keep
+it in the amplitude at old stationary phase,
+so the density is evaluated on the actual
+old sections. The differentiated first
+errors are negligible there. Terms outside
+bounded t have the summable tail of §5,
+or the same proof of (7) on the smooth
+finite graph. For a cutoff on t one may
+also apply (7) directly **after** the
+normal reduction on a finite exhaustion,
+where the first remainder has bounded
+seminorms tending to zero. This avoids a
+first derivative on a small product cutoff.
+
+At each t≠0 use dR dt/(√λ |R|). For
+|R|≤R₀, |d|≤d₀ the logarithmic mass after
+dividing by log λ is
+
+    2 [log(√λ R₀ d₀/|t|)]₊ / log λ → 1.
+
+It concentrates at R=d=0, since a fixed
+separation from either loses the logarithm.
+The bound C(1+|log |t||) suffices on fixed
+bounded t intervals. This proves extraction
+with the central exponential exp(i t² C₀).
+Identify its integral by first inserting
+exp(−ν t²) with ν>0. The product tail bound
+is uniform under this damping by bounded
+rescaled derivatives. The Gaussian integral
+√π (ν−i C₀)^−1/2 is dominated off the zero
+sets by √π/√|C₀|, already proved integrable.
+Let ν decrease to zero and then exhaust the
+finite boxes by §5. This gives (4) and the
+scalar signature of (1), including both signs
+of R with no extra multiplier. The change
+from the common height to R also cancels
+between the density and √|C₀| as it should.
+
+## 7. Pairing, nonzero signals and scope
+
+Use [R1550 §1](ORIENTATION_PAIR.md) for evenness
+of the integrated tensor in γ, valid for every
+spin multiplier here. Repeating the analysis with
+negative coupling reverses both real signatures,
+leaving the first Gaussian unchanged. The old
+actions have distinct gradients on the chosen
+patch. The L² uniqueness argument of R1558 §4
+then identifies the opposite coefficient with
+the second row of U_m applied to the **same**
+A_α. This needs no pointwise inference about
+a vanishing L² error on a shrinking packet.
+Orthogonality of the old phases in the limit
+and U_m* U_m=2I give (2).
+
+The order in (1) is attained. Use the one-link
+family and fixed positive interior triangle
+test of [R1421](TRIANGLE_SELECTION.md) satisfying
+the hypotheses of [R1534](BOOST_REACH.md).
+On the vacuum representative its first row
+after multiplication by U_m is the same
+coefficient as R1421 (1), with the external
+packet factor removed. Indeed R1421 §2 gives
+local distance uniqueness for this old solution,
+the developed lifts and joint first densities
+coincide, and the common-height Jacobian
+cancels as in §6. This comparison is between
+the two explicit coefficient formulas. R1534
+therefore gives positive limiting norm on
+the corresponding generic patch at fixed T>0
+with b nonzero there. This use of R1534 inherits
+its exact rank and analytic transfer hypotheses.
+No such noncancellation is required for (1)–(2).
+
+With the unrestricted lower bound of R1553 §2,
+for each fixed smooth compact positive g,
+
+    ‖b K_J[g]‖₂ / ‖b K_J[1]‖₂ = O(1/log λ).
+
+For example the normalized exterior vectors
+from 1 and 1−g differ by O(1/log λ), by the
+triangle inequality. This applies even if g
+includes all signed area equalities and all
+folds in a fixed compact range. It concerns
+coherent insertions. There is no probability
+assignment to individual histories here.
+The constant is not uniform as a ratio tends
+to zero or infinity. In particular neither the
+unrestricted full trace nor exclusive edge-line
+dominance in that trace follows. If (4) vanishes,
+(1) does not identify the next term. Off the
+planes the stronger R1565 conclusion applies.
+
+This gives one common structure for the smooth
+and singular contributions on the same real
+cycle. A simple scalar normal gives P_J. A
+product of two scalar directions gives the
+additional logarithm with the same two
+orientation rows. An extension to the actual
+zero-area layers would have to recover the
+discrete small-face sum, including its Fourier
+sectors, before concluding that another
+logarithm has the same interpretation. Fixed
+nonzero γ, refinement, the physical pairing,
+unitarity and the Einstein limit remain open.
+
+Run `julia --check-bounds=yes plane_trace_check.jl --local-only`.
+[The implementation](plane_trace.jl) reuses
+[the coherent sum](placement_trace.jl).
+[The 5,486 checks](plane_trace_check.jl) include
+768-bit evaluations of the sixty geometric
+terms with interior and exterior weights,
+a circle zero, the two-sided product mass,
+the mismatch weight and both orientation
+sums. R1566, R1471, R1416, R1558 and R1563
+controls passed. These tests check identities
+and scales. Review especially the formal
+column of R1469, first transfers at fixed
+signed old coordinates, (6) on the ordinary
+marks, the centered inverse and the two
+exhaustions. No numerical sampling substitutes
+for those arguments.

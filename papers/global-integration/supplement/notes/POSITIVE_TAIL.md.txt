@@ -1,0 +1,348 @@
+# Positive intermediate shells without an exterior momentum window
+
+R1574 · CYCLE / GEOM / OBS / GR · P24 · 18 December 2026.
+**Theorem candidate for independent verification.** The
+projected differential controls a whole positive annulus
+even without the old momentum test. For the common signs
+a single oscillatory estimate suffices at regular points,
+a fold and the two independently sliding ends. We use
+the displaced first widths throughout.
+
+## 1. Bound
+
+Take the original one-star array of [R1571](EXTERIOR_TAIL.md),
+with the generic center and narrowing of
+[R1573 §§2–3](PROJECTED_RADIAL.md), and R1553 §4. Use a
+bounded smooth family Φ supported on a common compact
+subset of the **open** positive orthant in the ten
+doubled private labels divided by JR. For R₀ sufficiently
+large and λ=T√J, T>0 fixed, we obtain
+
+    ‖b K_J[Φ(n/(JR))]‖₂ ≤ C P_J R^−7 (1+log λ)^(3/2),
+    R₀≤R≤λ^(1/10).                                              (1)
+
+The constants need not be uniform when the compact set
+approaches a coordinate wall. [R1572](RELATIVE_TAIL.md)
+uses a separate collar for each possible missing direction.
+The norm in (1) is for the same fixed intrinsic exterior
+instrument. There is no physical inner product assumption.
+
+Use the coverage, lifted exterior coordinates and old
+diagonals q of R1571 §§2–3 with all signs. The true
+first annuli A and rapidity boxes with cost B permit
+A≤λ^ε and B≤C_N log J with rapid errors, for any small
+fixed ε>0. Use e.g. ε=1/100. Write L_λ=1+log λ. In
+units of the first power J^(−789 n_chain−422) in P_J,
+the cost before old and real private oscillation is
+at most R^−8 or R^−9 at a double fold. The missing
+real power is λ^−(r+1)/2. These bounds include the
+v volume of the exterior recovery formula after first
+transfers and absolute integration of the normal
+weights. Polynomial A,B costs below are always paid
+before removing the first annuli and the log boxes.
+
+## 2. Thin parts and a differentiated estimate
+
+Use the second modulus b₂ of a marked port, its signed
+center b_* and e=b₂−b_*. Write h=C(A+B)/√J. R1571 gives
+|e|≤h and a cost at most C h(|b_*|+h) for its b₂ db₂
+strip. Use the following cuts in the section parameters
+after the first transfers. The cuts are independent of q.
+All discarded portions use just R1571 (3) for the old
+integral, so can cost a fixed power of L_λ.
+
+* At an ordinary mark discard first modulus u≤C λ^−1/4.
+  With the strip width factored out this costs
+  O(λ^−3/4) up to A,B powers by integrating u(u+h) du.
+* At a one-sided slide put ξ=sech H in pin units.
+  The center magnitude is comparable to |p| ξ by
+  [R1481 (1)](MIXED_SHELL.md). Discard |p| ξ≤C λ^−1/3.
+  At an end the first measure is bounded by C ξ dξ.
+  Thus after the width its cost is at most a constant
+  times
+
+      ∫_(|p| ξ≤d) ξ (|p| ξ+h) dξ dp = O(d²+h d),   d=C λ^−1/3,
+
+  on bounded ranges. Integrate in p first as in
+  [R1565 (2)](SLIDE_MEASURE.md). Bounded H uses |p|≤C d
+  directly. The first Jacobian here is the smooth
+  heavy change of R1481 §2 in p,H, with the polar
+  factor at an ideal end. No division by |p| occurs.
+* At a double slide use [R1482 §5](DOUBLE_SHELL.md).
+  For α_i=sech(H_i−h_i), η²=α_a²+α_b² use t,s defined by
+
+      (P_a,P_b)=t(α_b,α_a)/η + s(α_a,−α_b)/η².
+
+  After the s width the weight per pair of rapidities
+  is W=α_a² α_b²/η. For η≤C λ^−1/4 its integral costs
+  O(λ^−3/4) up to log powers. One further ordinary mark
+  can use the first cut.
+
+All these gains beat √λ and any fixed logarithms. On
+the remaining parts each ordinary or mixed second center
+must be positive, since otherwise the physical strip
+is empty. Each ratio b₂/b_* lies in (1/2,2) for large J.
+Thus spatially opposite walls were included in the thin
+estimates before imposing this sign. Only actual positive
+logarithms enter the retained terms.
+
+We state the amplitude estimates precisely. Remove
+exp(iλΦ₀) with Φ₀ the exact real phase per λ at the
+center, including the old phase. At a double fold
+keep the partial-section phase **at s**. Do this
+after transferring on the whole complex exponent.
+Take the following derivatives.
+
+* For R1573 use ρ,z derivatives with the normalized
+  entries fixed as there. At the double slide use
+  fixed t/ρ,s/ρ,H_i−h_i. For the continued signs
+  in §4 use the old and angular fields specified
+  there. In either case a vanishing ordinary Q
+  varies by O(Q) to all needed orders. Likewise
+  |p| ξ varies by O(|p| ξ) when used. Thus |b_*|
+  changes by its own order. Keep b₂/b_* fixed.
+* Each of these derivatives costs at most a factor
+  R besides polynomials in A,B. This applies also
+  to derivatives in old variables at fixed tangent x,
+  and in L at fixed unused variables for the mixed
+  estimate. Every derivative in q costs only
+  polynomials in A,B. Include mixed derivatives
+  with the indicated cost per order.
+* After paying these derivatives integrate the absolute
+  first weights at the actual parameter value. This
+  gives arbitrary A decay, the same R powers as in §1
+  and integrable radial weights. Per ordinary modulus
+  one may use u² du, per mixed mark ξ² |p| ξ dp dH,
+  and at the double slide W dt per pair of rapidities
+  after the s width. Bounded smooth Jacobians and
+  bounded changes of unit log boxes are understood.
+
+Here are details justifying these assertions. In the
+stationary units of R1571 the normal displacements are
+O(A+√R B) and the old ones O(A+B). The compact phase
+vanishes quadratically in these displacements with
+bounded coefficients after scaling, as in R1479 (3),
+R1481 §3 and R1482 (3). The center constant is stripped
+by the passing character. The raw gradient and loss
+errors vanish to first order. On the double partial
+section these statements include √(JR) s as a
+displacement. Its derivative is zero or O(√(JR)|s|).
+In particular the change to s/ρ differentiates no
+small denominator. Smooth derivatives of P_i are
+bounded since |s|/η is bounded. Thus the compact
+exponential costs O((1+A+√R B)²) per order, the
+scaled rows O(1+A+√R B), with bounded higher scaled
+normal derivatives. Here and below estimates for
+the exponential mean a bound on the prefactor
+after differentiation retaining its loss.
+
+In the real phase difference the smooth and
+log-coefficient changes cost at most
+C λ R h B per order. For a displaced logarithm
+the center coefficient divided by R is O(b_*²)
+by the longitudinal closure in R1479 §5. At a
+mixed mark use the same closure on the regular
+side with |p| ξ in place of u, and the folded
+axial parameter is held. The changed log costs
+O(|e|/b_*), so its term also fits this bound.
+At the double slide no s change of central value
+has been charged since the exact value at s
+was extracted. The scaled real gradient costs
+O(√R B) with these fields. These estimates give
+the R cost since λ/√J=T. The cutoff derivatives
+are bounded on the indicated fields, including
+the thin transitions with their relative changes.
+Use the quotient rule of [R1483 §3](POSITIVE_SHELL.md)
+for the first transfer coefficients. Each tangent
+derivative there adds at most a polynomial in A,B
+times √R, independently of the number of first
+transfers. As in R1571 the q derivatives see only
+the wings and the recovery terms. For derivatives
+in tangent exterior entries translate first to
+fixed v as in [R1570 §4](EXTERIOR_RECOVERY.md).
+The kernel sees the displacement, never √J times
+a bare tangent derivative. The exterior errors
+about the moving metric have the same bounds.
+
+Finally the strip ratio measure is b_* d(b₂/b_*),
+before including b₂ itself. Its allowed ratio
+width is O(h/b_*), so the stated widths survive.
+Use the true gradient diameter for the other
+normal variables **after** differentiating at
+fixed centered displacements. The argument uses
+no differentiation of the integrated diameter.
+At the double slide one may integrate the
+remaining normals first at fixed s, and keep
+|s|≤C(A+B)/√J as a support majorant. In normalized
+radial coordinates use the same majorant for
+s/ρ, since ρ is separated from zero. In particular
+there is no choice of a common large ball in
+all the heavy deviations.
+
+## 3. Off the common developments
+
+On the remaining compact positive directions outside
+the common-sign charts use [R1573](PROJECTED_RADIAL.md).
+Its stratum tests are applied to Φ₀/R modulo old terms,
+at frequency μ=λR. At the double slide s² log J=o(1)
+uniformly on the retained annuli. Keep s/ρ and t/ρ
+fixed in the estimate, with the two slide readings
+relative to their pins. Thus the selected derivative
+acts on neither a small interval in s/ρ nor an
+uncontrolled power of 1/η. The bounds of §2 give
+D=R in R1573 (2), including second derivatives and
+any required q derivatives. We obtain the private gain
+
+    √(R/(λ R)) = λ^−1/2                                         (2)
+
+in the ten-length L² norm. In particular at a zero of
+the limiting action we can use the mixed alternative.
+There is no need to exclude a layer where the action
+is small. Integrate unused parameters in (2) by the
+triangle inequality, including the normal strip
+majorants. The order in which (2) is used with the
+old transfer matters.
+
+Write Φ₀=S_base+F_private, putting all unreplaced
+old actions in S_base, and the parent term if desired.
+The phase F_private depends on old data only through
+L. For the old variables outside the parent apply
+[R1553 §§4–5](STRICT_TRACE.md) before the mixed
+estimate. The separated regular gradients are rapid.
+For remote folds with nonzero old length equation the
+stationary section is identically zero in signed
+coordinates. Their stationary estimates commute with
+the required private, L and q bounds in §2. Indeed
+on a remote annulus of radius Z/√λ the residual old
+exponent after subtracting the value at zero costs
+O(Z²) with derivatives in the remaining parameters.
+Scaled amplitude derivatives cost R/√λ≤1 times the
+fixed annular and rapidity powers. Thus arbitrarily
+many inverse Z powers are available. This pays one
+λ^−1/2 per eliminated variable without moving any
+central argument.
+
+Square the remaining old integral and integrate first
+in its reserved diagonals as in R1553 (5). Use that
+kernel and its symmetric row bound. At fixed remaining
+signed fold coordinates, the squared private integrals
+and their q derivatives are now integrated in the other
+exterior variables and regular pole coordinates. For a
+supremum in q use the extra derivatives of R1553 §5.
+The weight for each fold is bounded by
+C/[√λ(1+√λ |l_e|)] independently of these variables.
+Trade the seven exterior entries and three regular
+poles or endpoint variables for L, keeping q fixed.
+All ten columns are therefore available in (2).
+The signed fold count is at most three by R1553 (4).
+Their logarithms cost at most L_λ^(3/2) in norm.
+With the old powers and (2) the result is bounded by
+
+    C P_J R^−8 L_λ^(3/2).
+
+This is an integrated estimate. It would be invalid
+to infer the same private cancellation pointwise at
+every parent geometry.
+
+## 4. Two common choices, including the planar end
+
+The common regular signs determine an old sign on
+the replaced cell. At folds take the signed continuation
+with both sides kept. Use the actual old action S_old
+on this sign chart. There is no old momentum selection.
+The exact graph phase now has the form
+
+    λ Φ₀ = λ S_old + V² C_R + λ E,                             (3)
+
+with the following choices. Use smooth dyadic intervals
+in each small nonzero scalar entering V and unit
+rapidity boxes. The stated directions are in normalized
+interval units. Keep the old and other placement
+variables fixed, including any ordinary Q's.
+
+* At a regular development V=√(λR)|Δ|, E=0. The
+  coefficient is smooth and separated by
+  [R1476 (1)](PROJECTED_SIGNS.md) and R1479 §6.
+  The derivative in Δ∂_Δ has magnitude at least c V²
+  on sufficiently small charts.
+* At a single fold put H equal to the finite scaled
+  signed position height in [R1478 §4](FOLD_SHELL.md).
+  With w the difference of the signed lift height
+  from H, use V=√(λR)|w|, E=0. The derivative ∂_H
+  at fixed w gives the same gap, since C_R has a
+  simple H zero. The other marked Q's are independent
+  by [R1480 §3](SEPARATED_FOLDS.md).
+* At the double fold use R1483 §2, with t,s as in §2,
+  absolute slide rapidities H_a,H_b, d=H_a−H_b and
+  D²=1−sech d. Then V=√(λR)|tD| and E is the change
+  from s=0 at fixed t. One of t∂_t, the derivative
+  in H_a+H_b or the derivative in d away from zero
+  gives the c V² gap for the middle term in (3).
+  The planar circumcircle factor is separated in this
+  scaled region. With the same derivatives, and old
+  derivatives at fixed t,s and absolute rapidities,
+
+      λ |E| ≤ C B [κ (A+B) V + κ² (A+B)²],
+      κ=√(λR/J)/η ≤ C λ^−1/5.
+
+  This is R1483 (3), using |s|≤C(A+B)/√J. Here use
+  fixed **absolute** rapidities in old derivatives
+  so the small d stays fixed. The change from §3 is
+  intentional. At fixed s, the P coordinates and their
+  derivatives remain bounded since |s|/η is bounded.
+
+The exact cancellations on the developed sheets in
+(3) are for every old length on the chart. In particular
+they do not require the old equations to hold. At
+ordinary marks the log coefficients cancel by variation
+of the independent marks on strict developments and
+the constant incidence signs. This gives the smooth
+divisions even at the null walls by R1479 §6.
+
+Apply the frequency split of R1483 §4 to all three
+cases using the coarser derivative cost R of §2.
+Above V²=λ^1/3 the gain per step is bounded up to A,B
+powers by C(1+R+λ^−1/5 V)/V²≤C′ λ^−7/30. Below twice
+that threshold retain the exponentials as a weight
+for the old stationary estimate. Use one transfer for
+V≥1 or volume for V≤1, charging at most
+
+    C R min(1,V^−2)
+
+up to the same summable powers. The additional old
+derivative cost is bounded by √λ per order since V²
+is now at most 2λ^1/3 and κ V is bounded. The old
+signed gradient is separated or the old Hessian is
+invertible by R1398. As in R1572 §3 use the full
+old stationary power λ^−r/2 before taking absolute
+normal integrals, including all old folds. Neither
+the private nor the old transfers here differentiate
+a bare exterior kernel at fixed x₀.
+
+Integrating the minimum costs O((λR)^−1/2) in Δ or w.
+For the planar product integrate in t first then d,
+costing at most C (λR)^−1/2 L_λ per rapidity box.
+The slide weights W and all ordinary weights are
+summable with their log moments. Using even the worst
+first power R^−8 this gives C P_J R^−(15/2) L_λ.
+Together with §§2–3 this proves (1).
+
+## 5. Verification and scope
+
+Run `julia --check-bounds=yes positive_tail_check.jl --local-only`.
+[996 controls](positive_tail_check.jl) check strip
+integrals, powers and the mixed kernel. The compensating
+frequency example retains constant modulus and violates
+the symbol bound. R1573, R1483, R1572, R1563 and R1571
+suites passed. Review the logarithmic derivatives at the
+one-sided slide, the two choices of rapidity variables
+and the order of the mixed estimate through folded old
+lengths. The inherited high-spin comparison and geometric
+genericity arguments require independent verification.
+
+Together with the one-missing and high bounds this
+supplies the missing summable annulus estimates. One
+must still pass through the two limits in the original
+array and in the extracted edge residues, including
+coherence on each old section. This bound alone gives
+no leading coefficient or physical normalization.

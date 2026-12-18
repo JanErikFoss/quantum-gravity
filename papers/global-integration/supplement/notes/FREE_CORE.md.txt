@@ -1,0 +1,427 @@
+# What the exterior forces with every central spin unrestricted
+
+R1410 · CYCLE / SPIN / GR / REFINE · P24 · 18 December 2026.
+Analytical candidate. Use the entire subdivided ball of
+[R1409](INTERIOR_RETURN.md), including adjacent subdivided
+parents, and **delete all seven measurements per vertex**.
+We can still localize the long wings of this original-cycle
+amplitude by its exterior frequency. This is an absolute
+error theorem. A nonzero relative asymptotic is open.
+
+## 1. The statement
+
+Use [R1395 (1)](CRITICAL_FOLD.md) with the same C and
+the original ordered counting joins. Take generic x_* as
+in [R1396](CURVED_RETURN.md), including the nonzero
+mixed length derivatives specified below. The target
+z_*=z_R(x_*) is the *coarse* vacuum solution. Put
+
+    λ=Jγ,      J^ε ≤ λ ≤ C√J,      0<ε≤1/2,
+    p=dS_R(x_*)+O(λ^−1/2).
+
+Use P_p of R1396 with any fixed κ and replace its
+exterior bump by a fixed smooth compact bump in
+√λ (x−x_*). This probes a shrinking patch in boundary
+phase space. Original frames, intertwiners, internal
+spins and internal vertices are all unmeasured. In
+particular no phase is inserted in an interior sum.
+
+1. At fixed J the joint absolute array converges
+   uniformly in real γ, also with the product over
+   central stars of their individual maximum private
+   dimensions to powers s_α<1/2. The high-label
+   cutoff can be removed before all later limits.
+2. In this exterior experiment the terms outside
+   the **positive regular wing geometries** with
+
+       |z−z_*| ≤ C′ λ^(−1/2+η),       0<η<1/2,                    (1)
+
+   can be discarded with error O(J^−N) for every N.
+   This means smooth localization of the integral as
+   detailed below. All wing signs are forced. z_e
+   can be read from a single supplied rim tetrahedron
+   per wing. All interface tuples and ratios approach
+   the ones for x_*,z_* on this same scale. Every
+   ordinary unsubdivided central cell then also has
+   its prescribed metric up to its two frame signs.
+3. Thus if just one central simplex at a given H is
+   subdivided, **all five old tetrahedra** of that
+   subdivision are supplied within shrinking errors.
+   If all three are subdivided, three are supplied to
+   each. The other two meet equally unrestricted
+   neighbors. No conclusion about the orientation,
+   volume, typical spins, or placement inside those
+   five-child regions is required or obtained here.
+
+Here the sharp shrinking assertion in part 2 concerns
+the wing and interface variables. In part 3 the two
+extra tetrahedra in the single-subdivision case can
+be localized to any fixed neighborhood with rapid
+error, hence to shrinking neighborhoods by diagonal
+choice without an asserted rate for those two.
+
+There is an important distinction between support
+and dynamics. The target momentum has been supplied.
+The estimate constrains where a signal could come from
+at this momentum. It would also hold if the central
+contraction vanished identically. In particular it
+does not give the nonzero coefficient in R1409 (1)
+with the measurements deleted.
+
+## 2. A joint tail with all central sums open
+
+Take [R1231](STELLAR_WEIGHTS.md) on each inserted
+star as a tensor on its five old counting indices.
+Its absolute Frobenius cost is at most C_s B^(25/4)
+including the indicated moment, where B is its
+maximum old face dimension. Unchanged central cells
+may be bounded by a constant by [R783 §2](../111-flat-refinement/FULL_SUM.md)
+after dropping their face decay and accounting for
+the tetrahedral minima separately. More explicitly
+use the R783 cell estimate with its node factors for
+the remaining cells and keep the old half-power
+minima even where an endpoint has been replaced by
+a tensor with no node factor. This is an upper bound
+since minima are at least one. Every old index is
+still paired twice. Cauchy–Schwarz on the counting
+network costs at most the product of Frobenius norms,
+also when two replaced cells are adjacent. The old
+face dimensions are included exactly once outside
+the replacements. No expansion of the magnetic
+sums inside a physical wedge is involved.
+
+Write N_e for the maximum in one long wing as in
+[R1391 §3](CORE_CHAIN.md), including J. For a central
+triangle H the old tetrahedron inequalities still
+bound its dimension by C times the sum of its
+three incident N_e. Each of its three parents
+therefore has B bounded by this same expression.
+Pay the cost of all three by the product over
+those wings of N_e^(3·25/4). With no decay used
+from central cells, the H sum costs at most the
+product of N_e^4 since its dimension exponent
+including the three old minima is at most 1+3/2.
+All tetrahedra eij have a leg bounded by C J.
+
+If k_e is the number of incident core triangles,
+a_e=43−k_e. Only wing occurrences of the interior
+faces e i are counted for decay. There are
+6a_e−12−3k_e of them by counting the three
+corners of each link triangle. Thus the high
+maximum power, besides polynomials in J, is at most
+
+    a_e−.599(6a_e−12−3k_e)+k_e(4+3·25/4) < −45
+
+for both cases. Here the labels in a high wing
+are comparable by the old adjacent polygon bounds.
+This proves part 1. For any desired accuracy first
+truncate the wing maxima at a sufficiently large
+polynomial. The remaining **entire** central tensor
+is polynomially bounded by the same argument and
+may be kept integrated. It is independent of the
+private wing labels and private exterior variables
+used in the following derivatives.
+
+## 3. Which variables may be moved?
+
+Cut along the old tetrahedra eij where ij is a rim
+edge. Keep their coherent parameters and every spin
+entering a central cell fixed during wing estimates,
+including exterior faces that continue through the
+center. Call these records passive. They are summed
+or integrated in the actual answer. The bound in
+§2 gives polynomial costs also upon resolving the
+cut identities. Norms of the projected raw products
+are at most one. No regularity of the central tensor
+in its arguments will be used.
+
+The wing comparison of R1395 §2 needs no central
+stationarity. It applies unchanged through its full
+compact box with signed folds. Use integrated
+closure including the cut tuples before any frame
+restrictions. The exterior step on each link
+triangle uses an active label confined to that
+wing. Restore full parity grids before the
+restrictions as there. Thus outside fixed small
+wing charts the errors are rapid. Inside, keep
+cosets fixed and Poisson reduce the active spins
+only. Polygon margins are strict here. At γ=0
+their phases relative to C have trivial unit
+step by R1395. All nonmatched modes have the
+usual summable rapid bounds. The passive lattice
+needs no continuous approximation.
+
+Call a surface edge ij safe if it is not a rim
+edge. There are exactly two cells on ij, both
+in the same wing. No central simplex, cut
+tetrahedron or passive triangle contains ij.
+A change of the exterior squared length x_ij at
+fixed other lengths and fixed wing poles therefore
+affects only these two simplices and their faces.
+In the exterior preparation use local sections
+on each tetrahedron, so that the exterior rays
+outside those cells are unchanged. A section
+phase compensated in C would cancel anyway.
+Every spin whose geometric area changes is
+active. In particular the four old triangle
+spins of a cut tetrahedron are untouched.
+
+## 4. Transverse estimate before touching a central cell
+
+On a wing chart include all active frame, CP,
+interior direction and active spin variables in
+y. Include deviations of the passive records
+in the distance to the wing metric family, but
+**never** require an integration by parts in
+these records. At fixed x use z_e on regular
+wings or a signed boost coordinate on a folding
+wing for that family. Denote the collection
+of these coordinates by l and the remaining
+deviations from that family by w. All comparisons
+are in regular compact coordinates. In a regular
+wing obtain z_e from the dot of the two exterior
+leg axes in one cut tuple using [R1388 (1)](EDGE_SPECTRUM.md).
+The slope is nonzero. This dot is a valid coordinate
+since the axes are not parallel. In a fold take
+the signed boost of the collapsing cell, extended
+smoothly to its frame chart with nonzero derivative.
+The two possible adjacent descriptions are one
+smooth chart.
+
+Write F₀ for the negative zero-coupling log phase
+and Gaussian on the wing variables, including
+the exterior character subtraction. In formulas
+involving passive records only its active derivatives
+and loss are needed. Pure passive phases can be
+defined in any smooth local sections. At fixed x put
+
+    R = Re F₀″,      A = d_(y,passive) (∂_y F₀)
+
+at a geometric point, taking the Hessian in all
+wing and passive variables present. Then on real
+transverse variations v,
+
+    vᵀR v + |A v|² ≥ c |v|².                                   (2)
+
+Indeed the loss pins all exterior area variations,
+including passive ones. Zero loss and homogeneous
+frame and CP rows give the length reconstruction
+in every regular wing cell by R881. This includes
+the cut tetrahedra, since one still integrates
+the frame at that node in the wing. Pin at an
+exterior node or restore its row by gauge.
+As in R1395 §4 the surviving regular wing graph
+is connected through any one collapse. Thus one
+pole length per wing determines *all* regular
+cell variations and all cut tuples modulo rotations.
+At a collapse all three neighbors are regular.
+Linearized transport kills the pole length
+variation there, and the spin row of the exterior
+link triangle kills the remaining axial turn.
+That row is active. The only leftover variation
+is the signed boost tangent. This proves (2)
+without spin or seam equations from the center.
+If a passive record occurs in multiple wings,
+the same argument applies to the consistent
+restrictions. All directions counted here occur
+on a wing. No unattached central record enters w.
+
+At zero coupling Re F₀ and ∂_y F₀ vanish on the
+family. Taylor expansion of (2) bounds their
+combination Re F₀+|∂_y F₀|² below by c′|w|².
+The actual extra log-norm phase per J has derivatives
+O(γ)=O(J^−1/2). For any small fixed s>0 one may
+therefore localize to
+
+    |w| ≤ C J^(−1/2+s)                                         (3)
+
+with rapid error. To see this, on an annulus of
+radius ρ larger than this split into a real loss
+gap cρ² or an active gradient gap cρ. In the
+latter use integration by parts in y on boxes
+of side comparable to ρ as in [R1400 §3](RESOLUTION_WINDOW.md).
+Each step gains (Jρ²)^−1. Box counts and all
+unintegrated measures cost at most polynomials.
+Use differentiable smooth transitions at this
+scale. The assertion holds after the passive
+sum. It remains possible that this sum cancels.
+
+## 5. Moving a boundary length without differentiating the unknown tensor
+
+Choose a safe edge ij avoiding any collapsing
+cell in its wing. In the fold coordinate this
+keeps the pole length fixed. Differentiate in
+x_ij keeping l and the chart deviations w fixed.
+For example use deviations of the actual angles,
+frame coordinates, CP slopes and spin ratios from
+their metric values. A passive metric record
+depends on x only through edges in its cut
+tetrahedron and the pole. Thus this derivative
+fixes every actual passive argument, including
+in (3). The choice of l in §4 is independent of
+x_ij at fixed ambient variables. Integration by
+parts along this direction is legitimate after
+active Poisson reduction. Write the derivative
+as X.
+
+A cancellation of a *first* normal derivative
+is essential. In the indicated charts, for every
+fixed m≥1,
+
+    X^m F₀ = O(|w|²),
+    X^m Φ = ∂_ij^m (S_σ^wing−P_p) + O(|w|),                       (4)
+
+where the actual exponential is exp(−J F₀+iλΦ).
+All derivatives on the right keep the pole
+lengths fixed. S_σ^wing sums signed simplex
+actions on the wings. For (4) one can append
+**auxiliary ordinary central simplices** just
+to evaluate Taylor jets. At w=0 complete the
+geometric wing with the old central metrics
+from the box. Extend the added frame, spin
+and direction coordinates smoothly off w=0,
+keeping them independent of x_ij. This is
+possible because no central length uses ij.
+Use the same passive arguments on its cut
+tuples. The added phase is independent of
+x_ij even off the section. Equivalently split
+the coherent identity in local sections, with
+a bra in one part and a ket in the other.
+
+The complete auxiliary zero-coupling phase
+vanishes to **second** order in deviations
+for every metric by R1395 §3. The passive
+spin linear terms can be assigned to the
+central side when choosing the matched logs.
+Any resulting changes by reciprocal modes
+are independent of x_ij on passive spins.
+The matched active rows are unchanged.
+The added log norms have zero X derivative
+as well. The geometric value of the full
+second phase is the signed action, and the
+added action is independent of ij. This
+proves (4) including its differentiated
+orders. It uses the compatible exterior C of
+R1409 §4. No ordinary simplex has been used
+as an approximation to the central tensor
+in the amplitude.
+
+## 6. Momentum separation with shrinking errors
+
+At x_* compare all the safe momenta
+∂_ij S_σ^wing to d_ij S_R. These components
+of dS_R are precisely the positive wing
+derivatives at z_* by stationarity of the
+coarse action. For a different pole length
+the three-block argument of [R1394 §4](LENGTH_SEPARATION.md)
+excludes equality, without needing **any**
+equation in the competing pole. One may
+avoid the block of a collapsing cell since
+five independent blocks were reserved.
+At equal poles every wing is regular.
+For a changed wing sign choose a safe
+side of a changed triangle. The nonidentity
+and projection argument of R1394 applies
+using that side and a disjoint block for
+each positive length equation. Unknown
+central signs never enter these comparisons.
+
+The gap also has a linear lower bound near
+the positive wing. Choose a reserved diagonal
+in each wing. Its momentum derivative in
+that wing's pole is generically nonzero.
+It is the sum of two disjoint-edge mixed
+derivatives, nonidentical by the distinct
+poles of R1394 §3. To restrict to the coarse
+solution, impose the r coarse length equations
+using *other* disjoint blocks as in R1394 §4.
+The exceptional equation and those r equations
+then cost r+1 dimensions before forgetting
+r poles. There is no dependence on another
+pole in the chosen diagonal momentum.
+Consequently the maximum discrepancy bounds
+|z−z_*| from below up to a positive factor
+in this neighborhood. Outside it compactness
+gives a fixed positive gap using finitely
+many such charts, always avoiding the folded
+cell. All these statements hold for almost
+every x_* in the small patch.
+
+The actual derivatives of P_p and the metric
+center move by O(λ^−1/2). For the remote
+piece put δ=1. For the positive nearby
+branch decompose the complement of (1)
+into annuli δ comparable to |z−z_*|. In
+each case take a safe derivative with gap
+at least cδ. One can choose the partitions
+in l alone using the gaps at x_* and then
+use the entire shrinking x support. In (3)
+take s=ε/10. By (4), after removing the
+phase exp(iλ(S_σ^wing−P_p)), differentiating
+the residual exponential costs at most
+
+    C (1+J|w|²+λ|w|) = O(√λ)
+
+per derivative, also at higher orders.
+The exterior bump costs at most √λ per
+derivative. Smooth fixed chart factors have
+bounded derivatives, the cutoff in (3)
+is constant along X in these coordinates,
+and the central factor is untouched. The
+remaining real phase has bounded higher
+derivatives in the safe direction. Repeated
+integration by parts thus gains arbitrary
+powers of
+
+    (√λ δ)^−1 + (λ δ²)^−1 = O(λ^−η)
+
+on the stated annuli, or better on the
+remote piece. This beats every polynomial
+cost since λ≥J^ε. There is no boundary
+term in a signed fold chart. This proves
+part 2 with smooth cutoffs on the supplied
+records, and the stronger wing chart
+localization after Poisson reduction.
+
+For part 3 first insert just the resulting
+windows on the cut records. The other cells
+are still fully integrated. R1362 §2 on the
+three supplied tetrahedra of any ordinary
+central cell now gives the additional
+tuple localization as in R1409 §3. The two
+ordinary neighbors at H of one replaced
+parent supply its two remaining bases. If
+all three are replaced this last argument
+has no ordinary cell on which to start.
+
+## 7. Physical limits and checks
+
+The same argument rejects an exterior
+frequency separated from the entire wing
+momentum image in the safe components.
+It does not reject a central mechanism
+producing different length equations and
+a corresponding different frequency on
+that image. In particular inserting the
+target p is not a derivation of the vacuum
+equation inside the center. A polynomial
+lower bound would make the rapid errors
+relative, but would still require identifying
+the phase and the actual central dependence
+on the supplied records. R1339 neither
+controls the uniform γ→0 limit nor treats
+these correlated records. The spin filters
+in R1409 cannot be deleted from its relative
+asymptotic by this argument.
+
+Run `julia --check-bounds=yes free_core_check.jl --local-only`.
+11410 checks cover the safe exterior incidences
+and their changed tetrahedra, the remaining
+wing degree count, representative rational
+scale inequalities, and the loss if the
+linear cancellation in (4) fails. These are
+not bounds on the integral. Independently
+review the passive-record comparison, the
+active gradient estimate including folds,
+and the lifted derivatives of the matched
+logs.

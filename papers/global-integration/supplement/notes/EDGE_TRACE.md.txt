@@ -1,0 +1,588 @@
+# The discrete edge law in the full exterior norm
+
+R1569 · CYCLE / GR / OBS / REFINE · P24 · 18 December 2026.
+**Theorem candidate for independent verification.**
+The P_J log² λ coefficient for a compact spin test
+through zero can be extracted with no exterior momentum
+selection. The two polarity contributions of a shrinking
+face become the same complex residue with opposite
+scalar signatures. Consequently fixed smooth private
+spin tests are unable to distinguish the two old
+orientations in this leading term. The result retains
+the intrinsic exterior preparation.
+
+## 1. Statement
+
+Use one replaced parent, x,b,K_J,λ=T√J, T>0 fixed,
+P_J and the finite old sections α of
+[R1567](PLANE_TRACE.md). Use the additional generic
+conditions of §2. The spin measurement g is now a
+finite row of smooth compact tests of the ten private
+j/J on the **closed** orthant, smoothly extended through
+zero. A fixed smooth parent ratio multiplier is allowed.
+For each old representative put
+
+    E_α = ½ Σ_(p<q) ∫_(q_pq(τ)>0) g_cl
+                      Σ_(i≠p,q) ∫_ℝ R_(α,pq,i)(τ,H,T) dH dτ.    (1)
+
+Use every old edge pq, o=p+τ(q−p), τ on the real
+line except 0,1, q_pq the squared height over the
+opposite triangle, g_cl evaluated on undoubled
+developed areas. Use exactly [R1456 (1)](EDGE_BOUNDARY.md)
+on this old section with the old determinant magnitude
+and **without** its old signature phase. The latter
+is displayed explicitly below. R includes the two
+polarities. The factor ½ comes from the spin sum.
+
+With S_α the real action and m_α the signature of
+the signed old Hessian,
+
+    b K_J[g]/(P_J log² λ)
+       = b Σ_α 2 cos(λ S_α + π m_α/4) E_α + o_L²(dx)(1),         (2)
+
+    ∫ |b|² K_J[g]* K_J[g] dx / (P_J log² λ)²
+       → 2 Σ_α ∫ |b|² E_α* E_α dx.                               (3)
+
+The complex phase of E_α need not vanish. All old
+folds and signs, all ten lines and all three choices
+on each line enter. The errors are absolute. Support
+separated from zero gives E_α=0 with the sharper
+triangle law of R1567. Compactness is still essential
+in this argument.
+
+## 2. Which hypotheses on the old family?
+
+As in [R1563 §2](PASSIVE_STRIPS.md), first choose
+generic central data then narrow the entire old
+parent box, before choosing the generic exterior
+patch for the signed old stationary and mixed
+estimates of R1398 and R1553. Use the generic
+conditions on the supplied parent in R1425–32
+and R1434–56 for every edge and vertex. In
+particular include strict old areas and signed
+margins, distinct absolute projections of the
+three edge axes of R1429, simple opposite
+thresholds, and the vertex chart and resolution
+conditions of R1440, R1442–45. We detail the
+uniform meaning of these local assumptions.
+
+The geometric sign, rank and separation conditions
+are on a finite set of labels, ordinary directions
+or compactified local charts. Use their strict
+inequalities on a small neighborhood of generic
+data. For the analytic resolution condition of
+[R1440 §4](HIERARCHY_LIMIT.md) and
+[R1444 §6](IDEAL_PREFIXES.md), choose the central
+data to be a regular value on each of the stated
+coordinate strata. At every point over the compact
+angular supports one can then retain all vanishing
+monomial coordinates and complete by the ten old
+variables and free coordinates. Submersion persists
+also on nearby strata where fewer coordinates
+vanish. Properness and a finite subcover give a
+neighborhood with this property. Use the compact
+**normalized** ideal charts of R1444, with the radii
+in the product, before taking unit log boxes.
+There are only finitely many active trace subsets.
+This is the open neighborhood argument in R1440,
+not a claim about the openness of arbitrary
+countable intersections. The old simplex positions
+supply all ten central lengths for these choices.
+As throughout, existence statements using R1534
+add its own independent hypotheses.
+
+Use the first high comparison of R1563, allowing
+several missing labels. These fixed-tolerance
+comparisons use the real lattice with its parity
+extension. The old compact steps, including active
+exterior spin steps, follow without use of an
+exterior momentum. For zero labels apply the ordered
+positive-wedge comparisons in [R1432 §4](EDGE_SELECTION.md)
+and [R1453 §6](ZERO_SUPPORT.md). At fixed supplied
+bases R1453 leaves only the edge and vertex lists
+specified there. At an old wing fold hold its signed
+coordinate instead of its squared length for the
+first inverse. The active wing columns fix the same
+supplied variations by R1563. The singular links
+keep their actual integrable envelopes before the
+small rays are resolved. No unit step at a bounded
+missing spin is used. This gives local tubes over
+the full allowed L range by compactness, with rapid
+error elsewhere as the small-ratio cuts are narrowed.
+
+## 3. One small spin and a relative reversal
+
+Stay away from the vertex lists. At the zero of
+n/J=m for the doubled label n of opq, R1453 gives
+a real edge parameter τ in a compact set separated
+from 0,1. The two regular children omit p and q.
+Allow both signs independently. First consider
+opposite signs **relative to development**, using
+the signed convention outside the segment from
+R1456 §3. There is no reason to reject a reversal
+of the entire pair. That choice represents the
+other sign of the old parent.
+
+### Restoring the actual widths
+
+For bounded n keep all three CP powers. For large
+n on a dyadic shell n≈N use the parity fibers and
+Poisson comparison of [R1428 §§2–3](EDGE_SUM.md).
+At fixed n there are eight extensions in the nine
+large bits, 8/2⁹=16/2¹⁰. The face and wedge factors
+are (n+1)⁴. The auxiliary normal count drops by nine.
+On the retained angular charts use
+[R1430 §§1–4](EDGE_DISPLACEMENT.md) and
+[R1455 (1)](OPPOSITE_STRIP.md) at an opposite
+threshold. These estimates precede old stationary
+phase. They hold for either regular sign by the
+compact transport and common distances of R1432 §5.
+At a wall take u,b′ the two moduli, w=u² and
+b_* the positive center of b′. Use b′/b_* fixed in
+old derivatives, also when the two box sizes are
+arbitrarily different. Relative to the usual
+normal power this supplies u₀² b₀ per du/u on
+boxes u≈u₀,b′≈b₀. This estimate includes the
+b′ integral, or a majorant integrated on a
+fixed relative box. Indeed b_*/u is a smooth
+unit and the normal strip in b′ has width
+O(J^−1/2) times the annular size. In relative
+variables use the centered interval with that
+width divided by u₀ before taking derivative
+suprema. This remains a valid upper bound when
+the interval is larger than the box. Rapid
+annular decay allows the indicated polynomial
+losses.
+
+Keep the angular coordinates of
+[R1431 §§2–5](IDEAL_CROSSING.md) fixed in old
+and longitudinal variations. Their underlying
+pin data depend on L, independent of τ. For
+clarity here only the **width** part of that
+estimate is required.
+
+* At a paired ideal incidence use the small pole
+  variables and end weight P_l² per relative box
+  of radius P_l. At a double match replace one
+  radius by the reading difference D, costing
+  at most one inverse radius. With one small
+  coefficient keep it and its radius, solving
+  for the other reading. All derivatives in the
+  old lengths have bounded log increments. The
+  available shortened angular interval may be
+  bounded by a constant.
+* At two small coefficients use R1431 (3),
+  keeping W,D and the sum of relative rapidities
+  and signed difference of absolute rapidities
+  as there. The factor is 1/η
+  for η the Euclidean norm of the two radii.
+  On the support |D|/η is bounded also with fixed
+  old derivatives. Each discrepancy integral
+  gives N^−1/2 by rapid decay in √N |D|. No
+  secondary angular estimate on a perturbed
+  product is needed here.
+
+These bounds spend at most one inverse radius per
+eliminated variable. Together with the 9−d other
+angular widths of R1430 at d discrepancies they
+supply N^−9/2 with at least ∏ P_l remaining.
+Use product majorants in the discrepancy variables
+before integrating them, uniformly on small old
+and longitudinal boxes. Scales depending on L
+are comparable on the larger boxes. The discarded
+rapid-N parts in R1428, R1431 and R1455 and the
+bounded n part keep the zero-spin action outside.
+They cost O(√γ) up to old transfer logarithms
+after summing, using the old diagonal estimate
+even without a further longitudinal gain.
+
+### Mixed derivative with the other angles still present
+
+On the retained terms the phase in λ units is
+
+    S_old(x,l) ± 2 S(L,w) + m G(L,w,angles,m),
+
+where w=τ on strict charts. Here S is the individual
+simplex action of [R1568 §2](LINE_FORCE.md). At the
+opposite wall its τ is solved at m=0 and u fixed.
+The perturbation satisfies R1568 §3. To check the
+mixed derivatives, on strict charts the regular
+changes are smooth O(m) with bounded derivatives.
+At an escaping paired port the coefficient of each
+log radius in G is O(P_min²), including the old
+derivatives and one τ derivative, by the two signed
+subareas of R1430 §3. The smaller reading is used
+at a double port. These bounds remain uniform
+after multiplication by the corresponding log.
+At the opposite threshold the solution for τ and
+b_*/u is analytic in w and m. By R1455 §4 the
+additional singularity in G is w log w times a
+smooth coefficient. One w derivative therefore
+costs O(1+|log w|), also through three old derivatives.
+The other six end charts are independent of w and
+their squared-reading factors survive. There is
+no differentiation of the actual b′ strip in w.
+
+Apply the repeated old diagonal transfer of
+[R1553 §§4–5](STRICT_TRACE.md). A remote stationary
+fold can be eliminated before the angular estimate
+because the added phase contains only L and the
+private parameters. At a remote regular point with
+nonzero old gradient integrate by parts there.
+The separated diagonals leave at most three fold
+logarithms in the **squared** norm by R1553 (4).
+At fixed remaining signed fold coordinates the
+endpoint trades make the ten L available. All
+spectator derivatives used before the mixed
+estimate are at fixed L and do not hit S or G.
+In particular Fubini here applies on the smooth
+finite annuli. The bounds on the remaining mixed
+length derivatives of the density are those of
+R1430 (3) and R1455 (1). We use the two old
+derivatives of the final mixed estimate after
+the spectator derivatives. An arbitrary old phase
+in that estimate cancels from the squared kernel.
+
+Use R1568 (5) at fixed spin and angles in this
+remaining L²(dL) estimate, with the actual signed
+longitudinal parameter. At a wall it replaces
+u₀² b₀ by at most C u₀ b₀ and gives the same
+λ^−1/2 gain as on strict intervals. Every box
+weight is still summable with any fixed log
+powers. Restore the dimensions. Before this
+gain the price per dyadic shell in units of P_J
+is √(γN) by R1428 (3), including the shell count.
+After summing the rapidity weights we thus get
+
+    C (1+log λ)^(3/2) √(N/J).                                   (4)
+
+Take the triangle inequality over the shells
+up to a small fixed multiple of J. The sum is
+O((1+log λ)^(3/2))=o(log² λ). For the discarded
+terms above even the unreduced r fold logarithms
+are harmless since √γ=O(λ^−1/2). This proves
+that a relative reversal is subleading. There
+was no secondary angular gain assumed for signs
+on which the small-face phase might change.
+
+## 4. The continued signs
+
+Each pair of regular signs agreeing relative to
+development determines the sign of one old cell.
+Keep all signs on the remaining old cells. For
+each of these old charts, including its signed
+fold coordinates l, the phase is
+
+    S_old(x,l) + m G.
+
+Use the very same first widths. For continued
+signs use also the real angular estimate of
+R1431 and R1456 §§3–4. Here is why the old
+calculation in those results works with no
+imposed momentum.
+
+1. The zero-small-area action is the old signed
+   action by telescoping, for either exterior
+   portion of the line too. Its old gradient is
+   separated or its Hessian is invertible on
+   small stationary patches by R1398. At fixed
+   discrepancies the old derivatives of G are
+   bounded uniformly by §3 and R1431 §§2–5.
+   In particular no derivative is taken at fixed
+   unadapted angles across a thin match.
+   The smooth change L(x,l) has bounded jets.
+   Every separated chart stays separated for
+   small m. A stationary section moves by O(m),
+   with the same signature and the full old
+   power λ^−r/2. The differentiated stationary
+   remainders have the symbol bounds used there.
+2. After this elimination the reduced angular
+   phase at frequency Λ=γ n equals G evaluated
+   on the old section plus O(m) in the adapted
+   variables. In a coordinate with positive
+   derivatives O(ℓ) on a shortened interval
+   the correction derivatives are O(mℓ).
+   An exact factor F=w₁² or F=β²d² on a matched
+   sheet gives a shift O(m F) and correction
+   O(m F²) in the divided phase. Use w₁, or
+   β and d, as independent coordinates in
+   the old solve as in [R1427 §4](EDGE_INTERFERENCE.md).
+   These statements follow by the implicit
+   function theorem and Taylor expansion at
+   the old stationary point. They require no
+   definiteness of its real Hessian.
+3. The small angular geometry uses the metric
+   of the parent, with the common sign multiplying
+   the real action. The estimates on the reflected
+   lifts, common developments, one and two folds,
+   and the matched polar product therefore apply
+   on either sign. In particular at the two-small-
+   coefficient corner keep the full D before old
+   elimination. The reduced phase changes from
+   D=0 by O(|D|/η) with the derivative bounds
+   of R1431 (4). The excluded product disk has
+   area of this order. Integrating it with dD/η
+   and rapid decay in √N |D| costs O(1/(Nη²)),
+   paid by the two end weights as in R1431 §5.
+
+Consequently the shell bound after the old and
+angular integrations is, in P_J units,
+
+    C K^C (∏ P_l^1/2) √(γN) log(2+γN)/√(1+γN),
+
+with K one plus the sum of log-box sizes. At an
+opposite threshold multiply by u₀² b₀ using
+R1456 (3). The estimate is now pointwise at
+fixed x on the retained normalized integrals.
+No exterior bump volume is charged. The sum is
+O(log² λ), with vanishing normalized tails at
+the six slide ends and the opposite threshold.
+Terms with bounded Λ sum to O(1). Those with
+m bounded below cost O(log λ). This allows
+coefficient extraction first on any fixed
+finite exhaustion at m→0, Λ→∞.
+
+Here and in §3 the signed first comparisons require
+the calibrated compact steps supplied by the other
+old cells. No regular lift was assigned a phase
+by hand. The coherent and central characters on
+the parity fibers are those of R1409 and R1428
+on a development, continued in the local signed
+chart. Inverse adjunction preserves the compact
+polar factor. Any unpaired reciprocal modes were
+removed at the first comparison.
+
+## 5. Residue and coherence
+
+On a matched polar line i and at finite boost H
+write y=p+τ(q−p)+σ m e_i/|q−p|, in the old
+triangle pqi, with σ=±1 and e_i the unit vector
+towards i normal to pq in that plane. Then
+d²y=dτ dm on each side. In the common-height
+version of R1567 §2 put r=mβ/|q−p|. Use the
+auxiliary determinant and forcing at the signed
+edge position, nine angular normals and one
+scalar magnitude of [R1428 §4](EDGE_SUM.md).
+Equivalently the common one-polarity residue
+is the limit of m times the R1567 density in
+dτ dm dH with its real signatures omitted.
+This comparison first uses finite H away from
+the two scalar zeros. In detail the change
+from dr to dβ contributes m/|q−p| and the
+square-root Hessian of the phase divided by m
+contributes |q−p|/√m in the inverse direction.
+Together with the √(λm) d log m of R1428 (3)
+this gives exactly the triangle coefficient
+per dm as in R1428. The common-height and R
+versions of R1567 agree. The real old Gaussian
+is evaluated at m=0 since the reduced critical
+value on the line is exactly the old one.
+Use the old *joint* complex first determinant
+on that branch, retaining the actual exterior
+spin Gaussian and forcing.
+
+The two polarities have identical high data at
+zero, the same parity phase and the same
+angular Gaussian magnitude and branch. In the
+small spinor basis the positive multipliers
+invert, preserving l₂ l₃/|l₂²−l₃²|, and the
+Fourier pairs have the same sign, by R1428.
+Their scalar signatures are opposite by R1427
+(5) and the signed continuation in R1456 §3.
+So R in (1) equals √2 times this common residue.
+The errors in the logarithmic coefficient are
+uniform on the finite charts by R1427–28. The
+radial logarithm is
+
+    ∫_(1/λ)^(m₀) log(λm) dm/m = ½ log²(λm₀).
+
+The density uses the actual lattice calculation
+of R1428 before this last integral. In particular
+the net multiplier √2/2 per one-polarity residue
+includes the two polarities and the radial half.
+The two signs of the common normal displacement
+in the triangle law had already been counted.
+Absolute convergence of the H integral and the
+opposite-wall bound follow from R1425 and R1456
+with the present old Hessians. Near the wall the
+weight in dτ is O(√q_pq) by the first inverse
+in R1455. Integrate H with the exponential factors
+and simple inverse square roots as there. These
+claims concern the limiting residue. The prelimit
+exhaustion uses the preceding shell estimate.
+
+## 6. Vertex collisions in the full trace
+
+For a smooth union V_η of the five four-spoke cuts
+of [R1452](VERTEX_SELECTION.md), we need
+
+    limsup ‖b K_J[V_η g]‖₂ / (P_J log² λ) ≤ C √η,                (5)
+
+uniformly for small fixed η. This step is separate
+from integrability of (1). We specify which parts
+of the old vertex proof transfer.
+
+By R1452 §§2–4 the polygon support of the original
+array fixes the six other spins up to the scale
+of the spokes. Restore their full parity grids
+inside smooth plateaus before angular restrictions.
+The closure and compact-step test uses none of
+the four small steps. The only regular child is
+a copy of the parent, with either sign. Thus every
+allowed sign choice is a **continued** vertex
+problem on the corresponding signed old chart.
+There is no minority test at a vertex. Omit the
+momentum selection of R1452 §5. Use its estimates
+of the old derivatives with the surviving signed
+parent inside the old action. All remaining signs
+of small lifts are already present in R1451.
+
+For precision, the passage from
+[R1451](VERTEX_EXHAUSTION.md) to (5) is local
+at fixed x and has the following requirements.
+
+* In the high inverse use the signed old wing
+  complement as in R1563. The active link row
+  at a fold remains available and a zero first
+  variation with x,l fixed has zero supplied
+  data. The residual high tests are those of
+  R1327 and R1452 §4, including three independent
+  ideal lines at a pin. For either parent sign
+  the regular child has the same compact
+  transports. One can use the sign of that
+  child as reference for all angular comparisons.
+  Reversing every sign inside the star reverses
+  the real action there and exchanges the
+  corresponding lift charts. Relative signs
+  outside the star only affect the old phase
+  and the joint high density.
+* On the separated scales and through a largest
+  spoke N of order √J use the estimates of
+  R1444 §6 **before** old stationary phase.
+  Their differentiated symbols at fixed resolved
+  coordinates use the parent lengths as parameters.
+  Composition with L(x,l) preserves these bounds.
+  Old integration gives λ^−r/2 or rapid decay
+  as in §4 above. The ordered powers 1,2,1,1/2
+  give √γ J⁻² N^(9/2), summable here by
+  √γ J⁻² N^(9/2)=√T (N/√J)^(9/2) and the
+  separated decay. The resulting contribution
+  is O(P_J).
+* On the displaced scales put δ=N/J. Use the
+  partial real phase of R1452 §5 when necessary.
+  Its perturbation in old derivatives is O(δ)
+  uniformly on the chosen angular boxes. The
+  old solve in signed l therefore gives the
+  same old power, with critical-value correction
+  quadratic in the perturbing old gradient.
+  In fact if F is the perturbation, the shift
+  is a smooth bounded matrix times F_l at the
+  old section by the integral Hessian equation.
+  Taylor expansion gives a bounded quadratic
+  form in F_l there. This preserves exact angular
+  square factors and the differentiated small
+  scales used in R1446–48 and R1450–51. In the
+  double-fold case retain the partial center
+  through this solve, before the one-derivative
+  comparison of R1448. No repeated old derivative
+  crosses a delayed angular mismatch.
+* Four comparable spokes now obey the bound of
+  R1448, at most C √δ log(2+λ) per largest
+  scale in units P_J after summing end weights.
+  With three comparable and a fourth of scale
+  D≤C N use R1451 (2). The bound in the same
+  units is C √δ √(γD) log(2+γD)/√(1+γD).
+  The geometric sum through γD=1 and logarithmic
+  sum above it cost C √δ log²(2+λ).
+  Summing √δ through N≤CηJ proves (5), since
+  the fixed x support has bounded volume.
+  The spoke cut derivatives in shell units are
+  uniform. This reasoning also allows the union
+  of the ten single-face cuts of R1456 §5 at a
+  second fixed scale, with the same constant by
+  its shell derivative argument.
+
+The powers here are the old bounds without the
+exterior volume λ^−h/2. They use stationary phase
+or nonstationarity on every old chart. A diagonal
+estimate with three fold logarithms on top of
+the vertex estimate would not prove (5).
+
+## 7. Completion and interpretation
+
+For each fixed ε>0 cut the union of single-face
+regions n_pq/J≲ε with B_ε of R1456. The complement
+test is compact positive, hence o(P_J log² λ)
+by R1567. Excise the vertex regions by (5).
+For fixed η and sufficiently small ε, compactness
+and R1453 reduce the rest to §§3–5 with finitely
+many charts. On the limiting sections
+B_ε=1 on every contributing line. The vertex
+excision in (1) itself costs O(√η) by
+[R1434](COUPLED_ENDPOINT.md) with the exterior
+sign check of R1456 §5. This calculation of the
+first determinant uses the same fixed signed
+wing tangent test, and the stationary old
+determinants are uniformly bounded away from
+zero on the patch. The line parameters are
+bounded by the compact spin support and strict
+old areas. Let η decrease to zero. No estimate
+was used uniformly in the positive complement
+as ε decreased.
+
+For the representative, (1) has the old factor
+exp(iπ m_α/4) outside it. The other orientation
+has exp(−iπ m_α/4) and the same E_α. Indeed
+reverse γ as in [R1550](ORIENTATION_PAIR.md)
+and use uniqueness in the exterior norm by
+[R1558 §4](PLACEMENT_TRACE.md). This reverses
+the scalar signatures while preserving their
+sum √2. The full old gradients are distinct.
+This proves (2) and (3), including polarization
+for different complex tests. Equivalently U_m
+of R1567 is now applied to **two identical rows**
+E_α/√2. The old orientations consequently have
+identical matrices of leading spin responses
+after their scalar phases are removed. Phase
+cancellation or an orientation detector at a
+smaller order is a different question.
+
+On the generic one-link family a fixed nonnegative
+compact spin test sampling an open strict piece
+of an edge has a nonzero vacuum coefficient under
+the hypotheses of [R1534](BOOST_REACH.md). This
+uses the explicit residue in [R1472](COMPACT_RESPONSE.md),
+including all angular polarities and the same old
+normalization. It is a comparison of coefficients
+and requires the rank and real-slice assumptions
+of R1533–34. Neither (2) nor (3) presumes this
+nonvanishing. For the stated example the growth
+in the full norm is of exact order P_J log² λ.
+This demonstrates a leading contribution from
+geometrically degenerate positions for this
+preparation on a curved old geometry. It does
+not give their fraction of the unrestricted
+norm.
+
+The remaining issue is uniform summability
+**before** taking this norm over unbounded spin
+ratios. The pointwise momentum calculation R1489
+and finite total variation R1473 do not justify
+that exchange. A physically selected pairing,
+nondegenerate gravitational observables, fixed
+nonzero γ, repeated refinement and an Einstein
+limit remain separate problems.
+
+Run `julia --check-bounds=yes edge_trace_check.jl --local-only`.
+[The implementation](edge_trace.jl) uses the
+R1558 matrix. [The 11,809 controls](edge_trace_check.jl)
+cover all relative scalar signs in model sums,
+the cancellation case, wall powers, homogeneity
+and the mixed shell budget. R1428, R1472, R1431,
+R1455, R1451–52 and R1444 controls passed. They
+do not test the asymptotic identity numerically.
+Independent review should challenge the lifted
+old derivatives on the joint charts, the order
+of the mixed longitudinal estimate and the use
+of the earlier angular and vertex bounds at
+signed old stationary sections.

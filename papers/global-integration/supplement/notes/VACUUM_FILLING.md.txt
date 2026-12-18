@@ -1,0 +1,295 @@
+# Vacuum Regge response and the measured spin sum on the same ball
+
+R1393 · GR / GEOM / CYCLE / OBS · P24 · 18 December 2026.
+Analytical publication candidate. The length theorem in §§1–3
+is independent of amplitude localization. §§4–5 depend on
+[R1391](CORE_CHAIN.md) and [R1392](PASSIVE_LENGTHS.md).
+
+## 1. Two different equations
+
+On the embedded balls of R1391 take arbitrary nearby squared
+lengths L=(x,z), exterior and interior respectively. Use
+spacelike tetrahedra and nondegenerate Lorentzian cells. Let
+Δ_f be the continuous signed boost deficit around each interior
+triangle, zero at the reference development. Orient using
+[R840](../112-shape-change/REGGE_PHASE.md) with one consistent
+cell orientation. Let A_f be its triangle area. The vacuum
+Regge equation with no cosmological term and fixed exterior is
+
+    E_e = Σ_f A_(f,z_e) Δ_f = 0                                  (1)
+
+for each interior edge. This follows by the signed simplex
+Schläfli identity in R840 §2, including the exterior term in
+the action. Boundary areas have no z derivatives. Use a common
+overall sign throughout. We write D=dΔ at the development,
+G=A_z there, and
+
+    H=E_z=GᵀD_z,                 E_x=GᵀD_x.                     (2)
+
+H is symmetric. In contrast the matched geometric spin rows
+on either orientation require Δ=0 locally for fixed γ≠0.
+[R977](CONE_CONSTRAINT.md) separated the equations on a cone.
+Here we can test their difference with distant edge response
+and a whole measured law.
+
+**Length theorem.** For every fixed n and almost every
+reference placement in the R1391 open family the following
+hold.
+
+* Equation (1) uniquely determines a local smooth z=z_R(x).
+  Its curvature map Δ_R(x)=Δ(x,z_R(x)) has differential of
+  rank 28n+15. The local zero set is the developed boundary
+  family.
+* There is an exterior edge in the first terminal wing
+  whose variation through vacuum solutions changes a
+  deficit in the last terminal wing to first order. The
+  input and output can be confined to private portions,
+  with no four-simplex common to their stars. For fixed n
+  the response generically does not vanish. Its size may
+  depend strongly on n and geometry.
+
+**Amplitude consequence.** Take the original real-cycle
+measurement and all sums of R1391 at fixed real γ≠0 with
+zero sources. Actual measured exterior areas determine
+a local estimator of Δ_R. Its scaled fluctuations have
+full support on the linearized vacuum curvature space at
+each base and sign. However small fixed nonzero vacuum
+curvatures on this patch are rapidly suppressed relative
+to the measured norm. This applies in particular to the
+nonlocal length response just described. This conclusion
+about the original spin sum at fixed mesh is conditional
+on the localization results cited above. It does not
+require assuming the internal lengths solve (1).
+
+## 2. Nonzero local couplings without a global determinant calculation
+
+We show that the contribution of **one** simplex to
+the e row of (2) has a genuine volume pole in the derivative
+with respect to every edge of that simplex. The point of
+the pole is to prove nonidentity on open sets. No physical
+amplitude or asymptotic formula will be evaluated at a
+degenerate simplex.
+
+Use PQijk with e=PQ and f=PQi. Let S be the two-by-two Gram
+of the remaining j,k vectors projected normally off f,
+based at P. It is a Schur complement of the Gram in
+squared lengths. For a variation of any squared length put
+
+    b_f = δS_jk − S_jk (δS_jj/S_jj + δS_kk/S_kk)/2.
+
+At the developed positions put V equal to the signed
+four-edge determinant, with fixed coordinate order. The
+signed rapidity derivative is ±2 A_f b_f/V. Indeed in the
+Lorentz normal plane write the projected vectors as
+ε h (cosh β,sinh β). Differentiating their normalized dot
+and dividing by the signed transverse determinant gives
+the formula, since that determinant is ±V/(2A_f).
+The signs are constant in each choice of local convention.
+The area derivative is (L_Pi+L_Qi−L_PQ)/(16 A_f).
+Thus the row contributed by this cell is the sum over
+the three choices of i of
+
+    ± (L_Pi+L_Qi−L_PQ) b_f / (8 V).                            (3)
+
+In particular these entries are rational in the freely
+varying coordinates, up to fixed signs. This computation
+uses (2) at a flat development. One must sum the angles
+to zero before dropping the area second derivatives.
+
+Take P,Q at distance one along an axis in a spatial
+three-plane. Put i,j,k halfway along that axis with
+transverse components an equilateral triple of unit
+radius and centroid zero in the orthogonal spatial
+two-plane. All five lie at time zero. Every four-point
+subset is affinely independent, since the unique affine
+relation has coefficients
+
+    λ=(−3/2,−3/2,1,1,1).
+
+At this test S has diagonal 3/4 and off-diagonal −3/4.
+Thus b_f is half the variation of the squared norm of the
+**sum** of the two projected vectors. That sum vanishes.
+For formal length variations its squared norm has derivative
+given by the fixed coefficients λ in the edge Gram.
+Indeed projection amounts to extremizing the quadratic
+form in the coefficients on the two tangents to f.
+The derivative of those coefficients drops out by
+orthogonality. At the test the coefficients making the
+sum zero are exactly λ with unit entries at j,k. Hence
+
+    b_f = −(1/2) Σ_(a<b) λ_a λ_b δL_ab.
+
+This calculation varies lengths independently, even at
+a limit of the coordinate developments. Differentiating
+only in motions within the three-plane would miss the
+residue. All three factors L_Pi+L_Qi−L_PQ are 3/2.
+For any given edge ab the three residues have equal
+nonzero magnitude. **No** choice of three signs can
+cancel them.
+
+We may choose the other vertices so that all other
+simplices have nonzero volume and no denominator from
+any other simplex vanishes. They share at most four
+of these five points and the other coordinates are free.
+Vary one of the five points transversely. V has a simple
+zero. Thus a pole in (3) cannot be canceled by the other
+cells. Formally, after fixing signs on any open chart,
+a rational identity valid there would persist after
+clearing denominators on all coordinate space. The test
+contradicts that identity, regardless of whether this
+limiting configuration belongs to the embedded family.
+It also proves nonconstant dependence on the transverse
+coordinate of any chosen vertex of this cell.
+
+## 3. The length Green function
+
+There is a private wing vertex w_e for each e which occurs
+only in cells containing no other internal edge. Moving it
+affects H only at H_ee. Section 2 proves the derivative of
+that entry in a private coordinate is generically nonzero.
+The mixed derivative of det H in these independent private
+coordinates, once each, is the product of the diagonal
+derivatives. Only the identity permutation uses all those
+diagonal entries. This proves generic invertibility. Equivalently
+the diagonal entries vary independently on open sets even
+with all central cells held fixed.
+
+Order the connecting edges e₀,…,e_n as in R1392 and write
+s_l for the spectator edge of H_l. Distinct internal edges
+couple in H only when both occur in a central cell. Each
+such off-diagonal is generically nonzero by §2 applied
+to one of those cells. The s block is diagonal, with
+nonzero entries generically. The Schur complement K
+eliminating this block is symmetric tridiagonal. Its
+l-th adjacent entry is
+
+    k_l = H_(e_(l−1),e_l)
+           − H_(e_(l−1),s_l) H_(s_l,e_l) / H_(s_l,s_l).
+
+Variation of the spectator diagonal alone proves generic
+nonvanishing of each k_l. Thus
+
+    (H⁻¹)_(e_n,e₀) = (−1)^n ∏_l k_l / det K ≠ 0               (4)
+
+by the cofactor formula. An accidental cancellation at
+one site could annul this response, which is why the
+genericity argument matters.
+
+Vary a private exterior link edge ab inside the first
+wing. Only row e₀ of E_x can see it and that entry is
+generically nonzero by §2. Use the implicit function
+theorem in (1). The response −H⁻¹E_x changes z_(e_n)
+by (4). At the other end choose a face e_n i on a
+private circuit with nonzero D_(e_n i,e_n) as in R1391
+§5. There is no direct x variation at this face and no
+other hidden column on its circuit. Its vacuum deficit
+therefore changes. This is a response of a stationary
+length filling to exterior data. No claim of causal or
+quantum propagation is being made.
+
+For the rank statement, differentiation gives
+
+    dΔ_R = (I − D_z H⁻¹Gᵀ) D_x.                                (5)
+
+The parenthesis is the projection along im D_z onto
+ker Gᵀ. Its restriction to im D=ker B from
+[R1384](CURVATURE_COMPLEX.md) has image
+
+    W = ker B ∩ ker Gᵀ,          dim W = F−4(2n+1)=28n+15.
+
+It kills D_z so (5) has this entire image. In the exterior
+length space its kernel is exactly the developed tangent
+space by the same exact sequence. Near the reference,
+select 28n+15 independent components. Their zero manifold
+already has the dimension of the embedded developed
+boundary image, which it contains by uniqueness of z_R.
+Thus it equals that image locally and every other
+component vanishes there too. In particular |Δ_R| is
+comparable to exterior length distance from development
+in a sufficiently small patch.
+
+## 4. A vacuum test of the unmodified measured amplitude
+
+Use the private area inverses and surface propagation of
+R1392 §2 on every wing. These cover all exterior lengths,
+including the edges of the central cells outside the core
+triangles. Choose one smooth copy per edge. On geometric
+records this map x̂ returns exactly x, even when nearby
+lengths no longer develop globally. Indeed none of the
+area charts for exterior lengths needs an inferred hidden
+pole length as input. The fourteen initial edges omit it
+and the propagation uses only exterior triangles. The
+differential of x̂ is onto by this left inverse property.
+Now read
+
+    R = Δ_R(x̂)
+
+on the ordinary unmodified exterior law. This uses the
+classical vacuum filling as a **boundary observable**.
+It makes no identification of its internal lengths with
+individual terms of the original amplitude.
+
+At a developed base and either orientation the limiting
+law of √J R is the centered Gaussian obtained by pushing
+the transverse law of R1391 through dΔ_R dx̂. This linear
+map has precisely image W by (5), since it kills the
+developed tangent. Thus the covariance is positive
+definite on W. The full law mixes these over the base
+and signs. This statement is for the measured law, with
+the usual weak interpretation at a base. It uses no
+assumption of pointwise phase cancellation. Although
+the rank is independent of the chosen smooth left
+inverse, the numerical covariance need not be.
+
+Conversely on the whole patch |R|≤C d, with d the raw
+distance in R1392 (4). The tube bound and positive
+normalization give for every fixed N
+
+    Prob(|R|≥r) ≤ C_N (1+√J r)^−N.                            (6)
+
+In particular a neighborhood of any fixed sufficiently
+small curved vacuum response from §3, separated from zero,
+has rapidly small relative probability. On the geometric
+exterior data themselves the same rapid exclusion holds
+for the ket relative to its natural polynomial scale by
+the pointwise tube estimate. It is not necessary to
+condition on the estimator to get this exclusion. For
+a small variation h of the private exterior squared
+length in §3 the fitted terminal deficit is c h+O(h²)
+with c≠0. Resolving a fixed fraction of that response
+when √J |h| grows therefore lies outside the surviving
+tube. At |h| of order 1/√J its direction belongs to the
+full fluctuation space W.
+
+This is stronger than merely finding that one geometric
+saddle fails the spin equations. Under the hypotheses of
+R1391 the comparison uses the original sums and includes
+the competing real regions, both orientations and their
+interference under this measurement. The radius of the
+patch and the constants can depend on the particular
+geometry, n and γ. A boundary conditioning with rapidly
+small success, a different pairing, a growing mesh or
+a coupling tending to zero needs its own relative analysis.
+
+## 5. Scope and controls
+
+The vacuum equations and their nonlocal length response
+do exist on this discrete family. The original measured
+law at fixed mesh and fixed nonzero γ selects the flat
+subfamily macroscopically. A major question is whether
+the separation can close in a scaling regime where the
+Regge phase still oscillates but the independent spin
+penalty stays finite. Any argument using this possibility
+must revisit other orientations, noncompact regions,
+and the small eigenvalues associated with the hidden
+lengths. The nonzero-width vacuum estimator itself
+cannot decide that question. Nor does (6) establish a
+no-go theorem for a continuum gravitational theory.
+
+Run `julia --check-bounds=yes vacuum_filling_check.jl --local-only`.
+The [rational checks](vacuum_filling_check.jl) give 111
+controls. They test all ten columns of the one-cell pole
+using the direct Schur derivative, strict nearby volumes,
+the tridiagonal cofactor and a deliberately canceled
+coupling. They are independent of any sampling and do
+not verify the earlier analytic localization hypotheses.

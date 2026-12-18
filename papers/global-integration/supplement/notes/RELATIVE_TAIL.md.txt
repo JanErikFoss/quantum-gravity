@@ -1,0 +1,365 @@
+# One relatively small spin at intermediate radii in exterior norm
+
+R1572 · CYCLE / GR / OBS / SPIN · P24 · 18 December 2026.
+**Analytical bound for verification.** One of the ten leading
+lengths can go to zero in a large annulus. The smaller spin
+can itself exceed every spin in the old metric. The angular
+product that gives the two logarithms in the edge law needs a
+different old integration from the general angular estimates.
+Combining them avoids multiplying that law by additional
+logarithms from old folds.
+
+## 1. Statement and inputs
+
+Take [R1571](EXTERIOR_TAIL.md) with the old generic hypotheses
+of [R1553 §4](STRICT_TRACE.md) and §2 below, and
+
+    R₀ ≤ R ≤ λ^(1/10).
+
+Restrict the smooth annular insertions to a sufficiently small
+fixed collar of any one-missing direction of R1474. Then
+
+    ‖b K_J[Φ(n_vector/(JR))]‖_L²(dx)
+         ≤ C P_J R^−5 (1+log λ)².                               (1)
+
+Use the original array and remove the spin regulator first.
+The exterior state keeps the calibrated character without any
+condition on exterior momentum. All original signs are included.
+The collar may touch zero. There is no statement that it has
+a nonzero contribution. The choice of −5 leaves room in the
+power counts.
+
+Use R1571 §4. The small-label and nonpassing terms, the three
+affected ports together and the deep pairs obey (1) separately.
+For example a deep pair costs R^−(17/2) λ^−1/4 up to log
+powers after summing the smaller spin. In a retained small-spin
+Poisson interval let n be the smaller doubled label, now a real
+variable of size N, and put
+
+    m=n/J,       δ=m/R ≤ δ₀,       Λ=γ n=λm,
+    L_λ=1+log λ,     τ=R b′,      c≤|b′|≤C.
+
+Use the notation of [R1485](RELATIVE_AREA.md), including
+the one or two ideal ends at an affected port. The number
+d of double ports is at most two. Before old integration
+and angular cancellation the dyadic cost, after factoring
+out the desired old power λ^−r/2 in the normalization, is
+
+    R^(−21/2+d/2) √(γ N).                                       (2)
+
+That is, achieving (2) still requires λ^−r/2. This is
+R1571 (5) with its old logarithms removed. Keep the actual
+annular weights and strip bounds during the proof. In
+particular at size A of the first annulus and log cost B
+the widths obey
+
+    |D_i| ≤ C(A+√R B)/√N = h.
+
+The box densities in relative measures include ∏ r_j² and
+the strip minors of R1487 §4. They tolerate any fixed log
+powers. [R1486 (4)](COUPLED_WIDTHS.md) and R1571 §2 apply
+before integrating absolute values. After removing the
+real phase at the actual partial graph there is a cost
+R per old or angular derivative in the adapted coordinates
+at fixed tangent x and fixed D. The q derivatives of
+R1571 cost no R. These statements hold together, including
+the v integration of R1570. Indeed derivatives of
+√J(x−x_t) are polynomial in A,B at fixed centered shifts
+by the old bound in R1486 (2), and the translated kernel
+has no other dependence on these coordinates. In mixed
+derivatives of the transferred weights use the q bound
+on the wing part and R1486 §5 on the other parts. The
+central part has zero q derivative and the wing Taylor
+bounds remain valid for the other fields since the metric
+and its center move together. Thus one factor R suffices
+per **non-q** derivative. All fixed polynomial A costs
+can be absorbed by additional first transfers.
+
+## 2. Relative signs and the longitudinal test
+
+For a reversal on just one regular child the action per λR
+on the graph has leading term
+
+    ± |b′| |v_edge| S_tet,
+
+where S_tet is the signed projected tetrahedron action
+in length units on 0,U₁,U₂,U₃ of R1473. The factor two
+from the relative reversal cancels conversion from doubled
+area. This is R1485 §1 with [R1475 §1](PROJECTED_REGGE.md).
+It is convenient to require S_tet≠0 at the generic center
+for each admitted edge. Indeed the six projected lengths
+vary freely with the old Gram at fixed edge and longitudinal
+projections. By the three-dimensional Schläfli identity the
+partial derivatives of S_tet in these lengths are the signed
+boosts. At the strict nondegenerate tetrahedron they are
+nonzero. Thus the zero set has empty interior and we may
+narrow the parent box with a strict margin on each of the
+finitely many admitted edges. This avoids estimating a
+derivative in exterior x.
+
+All positive b′ derivatives of the error on a fixed sign
+interval are O(1/R+δ), uniformly on the normalized boxes.
+Indeed the long directions in R1485 §1 are smooth in b′,
+δ,1/R, and the singular logs have the same quadratic
+reading factors (2) there after these derivatives. Hold
+the angular readings and D fixed. The old metric is
+unchanged. The sign test therefore costs at most
+C R/(λR) per integration in b′ after the first transfers.
+The annular weight is smooth and the passing set stays
+in a compact subinterval of |b′|>0. This gives rapid error.
+
+For either common choice the two regular signs give the
+corresponding old parent sign. The phase is exactly
+
+    λ S_old(x_t,l) + Λ G,                                       (3)
+
+where G includes the actual δ and D, with the corresponding
+overall sign. This uses telescoping on both exterior portions
+of the line, as in R1456 §3 and R1485 §1, including all
+independent small lifts. There is no exterior Regge
+subtraction in (3). S_old includes every other old sign.
+It is separated in l or has a nonsingular signed old
+stationary section by [R1398](FOLD_COMPETITION.md).
+
+## 3. A product estimate that works even for large m
+
+Treat the matched alignment of R1485 §3 first. It includes
+the double escaping corner with both displacements small
+on the matched lift. In its notation write u for the
+absolute boost difference d there, P²=1−sech u with
+signed smooth root, W for the transverse variable and
+M for the other angular coordinate. In the double chart
+
+    η²=r₁²+r₂²,     E=|D|/η,     dA₁ dA₂=dW dD/η.
+
+Use E=0 in the other charts. Away from the discarded deep
+boxes η≥c λ^−1/4. At fixed W,M,u,D one has
+
+    G=G₀+G₁,         G₀=W² P² C,
+    |G₁|≤C′ B(E|WP|+E²).
+
+The same bounds hold for the derivatives specified in
+R1485 (4), including old derivatives. On the dyadic W
+and small u intervals and the remaining unit boxes,
+one of W∂_W, ∂_M, ∂_u gives a gap for G₀ at scale W²P².
+The last field is needed only away from u=0. This is the
+simple angular zero test in R1485, including the possibility
+C=0. Use smooth partitions in normalized interval units.
+The radial weight and the η divisor have bounded relative
+derivatives there. With V=√Λ |WP|,
+
+    √Λ E ≤ C(A+B) λ^−1/5,
+    |Λ G₁| ≤ C (1+A+B)^3 (λ^−1/5 V + λ^−2/5).                  (4)
+
+Indeed √γ=T/√λ and √R≤λ^1/20. This recovers a small
+perturbation on the **angular** scale, even if the
+overall spin ratio m is large. The factor E|WP| in
+R1485 is essential to this estimate.
+
+Repeat the two frequency ranges of
+[R1483 §4](POSITIVE_SHELL.md), now with the signed old
+action in (3). Transfer against exp(iΛG₀) alone. If V²
+is at least λ^1/3, the cost per order, apart from
+polynomials in A,B, is at most
+
+    C (1+R+λ^−1/5 V)/V² ≤ C′ λ^−7/30.
+
+This is rapid even with the old integrals bounded by
+volume. Otherwise (4) costs only polynomials in A,B.
+Use one transfer for V≥1 and volume for V≤1, obtaining
+
+    C R min(1,V^−2).                                             (5)
+
+Leave the remaining exponentials in the weight for
+old stationary phase. Each further old derivative costs
+at most √λ since V²≤C λ^1/3 and the product sizes are
+preserved at fixed W,M,u,D. On the signed old charts
+use annuli of radius Z/√λ about each stationary section.
+Their scaled gradients are ≥c Z outside a central ball,
+and the scaled higher derivatives are bounded. This
+gives λ^−r/2 by arbitrary inverse Z powers. On the
+other charts use the separated gradient. These estimates
+work with the full √λ symbol cost. They are applied to
+the transferred densities before bounding their absolute
+normal integrals at each l, as in R1483. No old fold
+logarithm is charged.
+
+Integrating (5) in W,u gives at most
+
+    C R log(2+Λ)/√(1+Λ)
+
+on each unit box, by integrating in W first. The 1/η is
+paid by the same radial weights as in (2), and the D
+length by h. Sum (2) with this gain over N. Below Λ=1
+the √(γ N) powers sum geometrically. Above one use
+γ N≤C λ^(11/10). The result is O(R^−(17/2) L_λ²).
+
+## 4. The other angular charts
+
+Here the important refinement of
+[R1489 §§3–4](UNRESTRICTED_RESPONSE.md) is that on the
+complement of §3 the angular bound is
+
+    C R /√(1+Λ),                                                 (6)
+
+with summable end weights as there. There is **no**
+logarithm in (6). This is used at fixed old data, or with
+a small smooth change from eliminating the old variables
+as specified below. To detail the inheritance of (6),
+
+* At finite boosts use the ordinary derivative, nonzero
+  curvature or signed two-fold test of R1427. At a cubic
+  s² times a coefficient with a simple transverse zero
+  the two Hessian entries have independent differentials.
+  On a dyadic Hessian size a the support has diameter
+  O(a) in those variables and finitely many scaled patches
+  with one directional second derivative of order a
+  suffice. The gain O(√a/√Λ) is summable. This is stable
+  under small smooth perturbations. At the reflected
+  alignment the second derivative test in a rapidity
+  uses frequency Λ|β| in the signed transverse reading
+  β. The factor |β|^−1/2 is integrable.
+* At one affected port away from the double zero use
+  [R1431 §3](IDEAL_CROSSING.md) at fixed readings.
+  The free ordinary projection has a simple deficit zero,
+  or a signed fold gives the second derivative or cubic
+  test. At two affected ports the two distinct null
+  lines give simplicity at any zero of the remaining
+  deficit. At a vanishing displacement or a single
+  incidence use the shorter interval of R1431 §4.
+  Its scale ℓ is min(1,r_ij/r_ik) or r_ij on the boxes
+  there. The first derivative test at frequency Λℓ
+  costs at most ℓ^−1/2 relative to (6), absorbed by
+  the remaining r_ij power after the discrepancy minor.
+  The log coefficient has its quadratic reading factor
+  for every δ by R1485 (2), so the signed first derivative
+  in interval units divided by ℓ stays separated.
+* At the double zero on the reflected sheet the W
+  derivative or its mixed derivative with a rapidity
+  is separated as in R1489 §4. The latter gives a
+  directional second derivative. The displacement
+  |D|/η is small on this chart by the two small
+  displacements. The matched double zero, including
+  its boost diagonal, was entirely assigned to §3.
+
+Apply each scalar bound on subintervals with
+[R1488 §3](FIXED_PARENT.md). The cost of transferring
+to the weight is one derivative on the rescaled line,
+hence at most R. One integrates that derivative over
+the line and then the remaining variables using the
+first widths at each angular parameter. This avoids a
+supremum across moving supports. In particular only
+the one-dimensional transfer estimate from R1488 is
+used here. Its old momentum localization is absent.
+
+### Small m
+
+Choose c₀>0 sufficiently small independent of R. For
+m≤2c₀ do the old integral in (3) first at fixed angular
+coordinates, as in [R1569 §4](EDGE_TRACE.md). We give
+the points relevant to uniformity here. In the adapted
+coordinates of R1431 §§2–5 the old derivatives of G
+are bounded, since each log has its own smaller
+reading squared. At an ordinary stationary patch of
+the signed l problem the critical section l₀ moves
+to l_m=l₀+O(m), with uniform derivatives by the implicit
+function theorem. This applies also in signed fold
+coordinates. A separated old gradient stays separated.
+Keeping the exact value at l_m, the residual phase at
+frequency Λ after subtraction of the old value at l₀ is
+
+    G(l₀) + O(m).
+
+The change is smooth with the same estimates on the
+normalized intervals. Specifically a positive angular
+derivative of order O(ℓ), including its old derivatives,
+gives a derivative O(mℓ) of this correction by Taylor
+expansion and the critical equation. At the reflected
+finite alignment the value at β=0 stays independent
+of the two rapidities since it is so for each old
+length. The correction to the derivative test there
+is O(m|β|). Thus the tests in (6) persist. These are
+uniform small-m estimates on the actual G, including
+D and δ. We have not approximated ΛG by its δ=0 value
+in an exponential.
+
+In annuli of radius Z/√λ centered at l_m, scaled
+derivatives of the amplitude cost R/√λ≤1 up to the
+usual annular and log powers. One rescaled angular
+derivative at fixed centered displacement costs R
+from the weight and O(Z²) from the old residual
+exponential since its constant and linear terms
+vanish for every angular parameter. Apply the old
+transfers with arbitrarily many inverse Z powers
+before the absolute normal integrals. This proves
+λ^−r/2 with the derivative allowance in (6), uniformly
+at fixed x_t. Summing (2) with (6) now costs at most
+C R^−(17/2) L_λ in P_J units.
+
+### m bounded below
+
+For m≥c₀ no small perturbation of the old Hessian is
+asserted. Use (6) at fixed L and the old transfer of
+R1553 §§4–5. The phase ΛG is independent of the remote
+old variables, namely the r−3 poles outside the parent,
+and of every reserved diagonal q. This is why the
+fixed-L estimate suffices. More explicitly,
+
+1. At a regular remote length with separated old gradient
+   use repeated integration by parts, costing R/λ per
+   order. At remote folds with nonzero old squared-length
+   equation integrate their signed coordinates near zero
+   first. Their stationary section at zero is fixed for
+   every remaining parameter, with diagonal nonsingular
+   Hessian by R1553 §4. In scaled annuli of radius Z
+   the cost per scaled derivative of the amplitude is
+   O(R/√λ) up to the same A,B powers. After subtracting
+   the value at zero, derivatives in the remaining q
+   of the residual exponential cost O(Z²) by the fixed
+   stationary section. One angular derivative of the
+   weight is still permitted at cost R since neither
+   real old action nor the stationary section depends
+   on it. Thus we obtain λ^−1/2 per such variable with
+   all the required q derivatives. Use no q from a
+   variable already integrated out.
+2. On all remaining charts at most three signed folds
+   can occur by the independent remote equations and
+   endpoint count in R1553 (4). Apply (6), also for
+   the required q derivatives, and use the kernel (5)
+   there on the remaining lengths. A signed fold costs
+   at most one factor L_λ in the **squared** estimate,
+   a regular variable none. This gives the full old
+   λ^−r/2 with at most L_λ^(3/2) in norm. No variation
+   of the phase ΛG through its parent L is needed.
+
+Here the number of N intervals is O(1+log R), since
+c₀≤m≤δ₀R. Thus the cost in P_J units is at most
+
+    C R^−(17/2) (1+log R) L_λ^(3/2).
+
+Together with §3 and the earlier discarded terms this
+proves (1). The split in m avoids a spurious extra
+factor L_λ from summing the fold bound through the
+entire small-spin range. A fixed trace width at a
+prescribed exterior momentum would not supply this
+conclusion.
+
+## 5. Verification and remaining question
+
+Run `julia --check-bounds=yes relative_tail_check.jl --local-only`.
+[12,625 tests](relative_tail_check.jl) check exact dyadic
+product costs, displacement powers including a failed
+deeper scale and an exactly soluble signed critical shift.
+R1485, R1486, R1489, R1553, R1569 and R1571 suites passed.
+Review the small-trace charts, shortened intervals, angular
+derivatives after old elimination and the three-fold count.
+The tests cannot certify those analytic assertions.
+
+This removes the moving one-missing collars from the
+unrestricted norm problem. The remaining intermediate
+annuli have every private ratio in a compact positive
+range **after division by R**. The leading projected
+phase there was previously tested with exterior variations.
+The present norm requires a private estimate or a justified
+mixed estimate in those cases. No conclusion about a
+physical inner product or simultaneous refinement follows.

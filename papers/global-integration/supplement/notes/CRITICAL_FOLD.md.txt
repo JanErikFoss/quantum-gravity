@@ -1,0 +1,351 @@
+# The real critical manifold in the small-coupling limit
+
+R1395 · CYCLE / SPIN / GR · P24 · 18 December 2026.
+Analytical proof candidate. Central checks for independent
+review are the zero-coupling face character, the order of
+the integrated exclusions and the Hessian kernel at a fold.
+
+Use [R1394](LENGTH_SEPARATION.md) including its longer
+wings and open family. We prepare a coherent superposition
+of exterior metrics. No operator on any interior spin or
+intertwiner is used. Write m,q,b,d,F as in R1391 with
+the new counts. Let h be the number of exterior edges
+and r the number of interior edges. Thus
+
+    m=158n+82,  q=310n+164,  b=2q,  d=(5m−q)/2,
+    F=84n+43,   h=78n+45+q,  r=2n+1.
+
+We take the small ε in R1394 §1 such that **no rim cell**
+of a wing can collapse in its permitted interval.
+Indeed these cells are unchanged by the special insertions.
+Their near collapse distances divided by τ² tend to
+strictly positive numbers as τ decreases by their nonzero
+affine volumes and generic projections. There are finitely
+many. The intervals have radius O(ε τ²). Choose ε first
+as there, then τ, and perturb within the strict inequalities.
+Thus all collapses in what follows have three ports to
+other wing cells.
+
+## 1. An exterior functional
+
+Let x vary over a small open neighborhood of exterior
+squared lengths near the reference. Let a=l/J denote
+the b **actual** exterior area ratios. Use the full
+half-integer lattice, ordered wedges, counting joins,
+face weights and original real cycles of
+[R1391](CORE_CHAIN.md). Evaluate the exterior on raw
+unit coherent legs u(x) constructed from the exterior
+tetrahedra of x in smooth local gauges. Do this even
+at a≠A_b(x), using the actual spins for the coherent
+powers. Let T_J(l,u(x)) be that scalar with **all**
+interior sums. There is no exterior tuple resolution
+weight in this particular coherent test.
+
+Take a smooth nonnegative compact bump χ(x) and a
+smooth cutoff ψ(a,x) equal to one near a=A_b(x), supported
+on a small positive neighborhood. For a real smooth
+phase P(x) define the scalar
+
+    ∫ dx χ(x) Σ_l ψ(a,x) exp(−J |a−A_b(x)|²/2)
+          × C(l,x)⁻¹ exp(−i J γ P(x)) T_J(l,u(x)).              (1)
+
+The sign of P uses the same log phase convention as R1394.
+We set the exterior character C below. The norm of this
+test as a functional on exterior counting labels and
+channels is polynomially bounded by the dimension count
+and unit raw products. Its normalization is precisely
+(1). There is no assumption of unit physical norm.
+
+### The character C
+
+At γ=0, take the aligned geometric value of the factors
+raised to the spin powers, including the coherent bridges
+and sign conventions. For each face take the product
+around its path per unit of doubled spin. Denote these
+unit numbers by c_f. They are computable using any
+nearby regular metric (x,z) in the box with common
+orientation. At this stage **no** stationarity of the
+lengths is needed. For an exterior parity pattern
+extend the doubled spins to any integer list N with
+even sums on every tetrahedron. Set
+
+    C(l,x) = ∏_f c_f^(N_f),              N_b=2l.               (2)
+
+Incompatible records have zero amplitude. Only bits are
+needed in the extension. Polygon conditions on this
+auxiliary list are immaterial. Here is why (2) is
+well defined and is an exterior operation.
+
+* Adapt each frame on the face path to the ordered
+  tangent plane of the triangle. Crossing to the next
+  tetrahedron then acts normally by a real boost.
+  Its aligned spinor eigenvalue has a positive real
+  magnitude, which drops out at γ=0. The remaining
+  phases come from rotating into the adapted bases
+  and from duals and lifts. In an intermediate
+  tetrahedron the same basis from the triangle edges
+  and the proper spatial cross product is used on
+  both copies. Its phases cancel. This is the path
+  calculation of [R840 §1](../112-shape-change/REGGE_PHASE.md)
+  before taking a difference of fillings. On an open
+  path only the two exterior frames and the triangle
+  enter the continuous phase. The sheet and incidence
+  signs stay fixed as lengths vary in this regular
+  component. Thus the interior c_f are locally constant
+  signs, and the exterior c_f can be chosen as smooth
+  functions of x only. They extend to the closed box
+  by continuity. One can take local smooth spin lifts
+  throughout. Changing a lift changes all four legs,
+  hence leaves (2) unchanged on the parity lattice.
+* At the flat reference the internal character is trivial
+  on all admissible increments by [R883](LATTICE_SIGNS.md).
+  The argument uses the ball and ordered edge-link
+  spheres, just as in R1391 §4. The preceding observation
+  continues it over this patch. Thus different extensions
+  give the same C. Equivalently in analyzing (1) we may
+  use the **actual** internal doubled spins in (2).
+* Inverse adjunction in any cell leaves the aligned
+  unitary phases unchanged. Indeed for a relative
+  transport U D V† with D positive diagonal the inverse
+  adjoint is U D⁻¹ V†. The paired singular lines and
+  their unitary phases are the same. The boost phase
+  changes sign. At a collapsed cell the two branches
+  meet. This proves the same character statement for
+  every mask. In particular the subtraction does not
+  project onto a chosen orientation.
+
+## 2. Only the Lorentzian box survives
+
+Let γ tend to zero. The following global exclusions are
+uniform for sufficiently small |γ|. In this section
+rapid error means O(J^−N) for any required fixed N,
+after allowing the indicated polynomial factors.
+
+Use R1391 §3 first. Each wing now has 43−k_e vertices.
+The power per large maximum is even more negative
+and the same coupled high-spin argument applies
+uniformly in real γ. Choose a polynomial cutoff for
+the required accuracy. Below it all dimension and
+count factors are polynomial. For the angular and
+closure tests take x in the compact support and
+a tending to A_b(x) by the Gaussian. The argument
+of R1391 §4 through the common trial length per wing
+and positive bounded wing spin ratios is independent
+of spin phases. It applies at the actual x using a
+regular reference z in the box, since a single
+tetrahedral or simplex model with the specified
+lengths suffices for those tests. No flat extension
+of x is required. In particular the two signs of the
+projected normal products persist and the port
+endpoints are separated. Central spins are at most
+O(J) by their tetrahedral inequalities at this stage.
+
+**Test the exterior one-cell step.** This replaces the
+interior rapidity rejection of R1390, which is not
+uniform near γ=0. On the triangle ijk of each wing cell,
+vary the exterior spin by a unit at fixed x. This step
+preserves all doubled-spin parities. The coherence
+directions are fixed during the shift. The step relative
+to (2) must approach one on simultaneous maxima, in
+the sense of a nonstationary rejection test. The
+two exterior frames are bounded in their root gauge
+by [R932 §2](EXTERIOR_PIN.md). Equation (1) there gives
+precisely **zero axial turn** modulo 2π at the limit
+γ=0. This includes zero exterior boost. By
+[R1388 (2)](EDGE_SPECTRUM.md) the condition is
+
+    sign(d₀) d = √(ab) cosh r_cell,
+
+where here a,b,d are the local normal Gram entries
+of R1394 §1. Thus the common trial length is in I_e.
+All ports are now regular. Every wing cell is Lorentzian
+or collapsed. The collapsing model has the same real
+three-plane directions by R1388 §4. Its full tuples
+are fixed by propagation across regular neighbors.
+At any regular supplied port the spin and ordered
+directions are those of its tetrahedral metric.
+
+Here are details on the order of the spin test.
+Insert a smooth window in the interface tuples and
+spins equal to one on a neighborhood of the entire
+box of supplied records. For the error, leave the
+central cells integrated. Use integrated wing closure
+exclusions first, with smooth ratio cutoffs. Restore the
+unit grids at each parity before restricting frames,
+using singlet zeros as in [R1389 §5](TWO_ANGLES.md).
+For shifts in ijk, the other cells and the interface
+arguments are independent of this label. A failed polygon
+restored this way gives zero on the integrated cell.
+In the compact positive ratio range closure also implies
+the limiting polygon inequalities. Outside the interface
+window at least one wing fails. With angular maxima and
+closure arbitrarily close to passing there must be a
+bounded exterior pair with its step separated by a fixed
+gap for all sufficiently aligned CP lines, by compactness
+and the preceding limit. The choice can depend on x,
+directions and frames, independently of spin magnitudes.
+Angular gaps elsewhere are used with the integrated
+CP estimate before any CP cut. For the rejecting pair
+use its CP lines unaveraged. At small overlap loss the
+full complex multiplier divided by c_f² is separated
+from one. Repeated unit differences therefore gain
+arbitrary powers as in R1389. The exterior Gaussian
+costs O(J^−1/2) per difference in uniform bounds, still
+sufficient. No moving cutoff on a singular frame or
+sharp admissibility edge is differenced. The same
+argument localizes the wing variables to any fixed
+neighborhood of their compact geometric sets, retaining
+all masks. It needs no step on an interior unbounded spin.
+
+Within the interface windows, test the **integrated**
+central cells as in R1391 §4. Their supplied triples
+now vary over a compact set of geometric data whose
+central metrics stay strictly Lorentzian by R1394.
+The three supplied tetrahedra fix each central model
+up to inverse adjunction and force its remaining positive
+spin and tuples. Use the integrated closure bound before
+frame cutoffs, then complete the wing localization.
+Windows on the interface can be as narrow as needed
+for this argument. All polygons are strict on the
+resulting compact set, uniformly including folds.
+All gauges, CP lines and tuples there are regular.
+
+## 3. The zero-coupling critical set
+
+Poisson reduce the full parity lattice in these smooth
+positive charts. For the local phase evaluation divide
+each wedge path by its own reference factor in (2) using
+the actual spin list. The resulting phase per spin is
+zero modulo its periods on every aligned geometric
+chart at γ=0. Take smooth logs with value zero there
+for the combined multipliers. The matched mode has
+positive lattice density. Changing lifts instead shifts
+the matched frequency by a dual-lattice element. One
+can also sum the identical leading terms over cosets
+of the integer spin lattice, since (2) cancels the
+character on the entire admissible list. All other
+frequencies are separated locally with summable tails
+by integration by parts. In particular boundary half
+steps introduce no alternating cancellation.
+
+Write the integrand after this reduction as
+
+    exp(−J F₀ + i J γ Φ) × smooth density,
+
+where Re F₀≥0 includes the exterior area Gaussian.
+The factor Φ is real on the integration variables.
+It comes from log norms in the wedges and −P(x).
+The zero set at zero loss and stationarity of F₀ is
+
+    x free,     z in the box,     all independent cell signs.
+
+At a collapsing cell glue its two signs by using
+the signed exterior boost coordinate, with no boundary
+on the glued chart. At a simultaneous collapse use
+one such independent coordinate per affected wing.
+There are no other identifications after the compact
+gauges and center lifts. In these charts all the
+geometric frames can be chosen smoothly. For example
+place the spacelike link triangle in a fixed plane,
+use the signed normal rapidity for the pole pair,
+and take smooth rest frames on the five strict facets.
+At zero boost the two inverse-adjoint choices agree
+in the compact root gauge. Restricting the phases gives
+
+    F₀=0,       Φ=S_σ(x,z)−P(x).                              (3)
+
+For stationarity, frame closure and projector matching
+are geometric and the seam direction phases cancel on
+the two copies. Spin rows vanish by the character
+calculation. The remaining x rows vanish by differentiating
+the identically zero value along the family. The second
+formula is the real log-norm calculation of R840 per
+cell, valid for either choice. Conversely any unsuppressed
+critical point has the geometric models above. These
+arguments determine the set. A Hessian claim requires
+the following additional step.
+
+## 4. Kernel calculation including simultaneous collapses
+
+In the gauge-fixed variables the complex Hessian F₀″
+has kernel exactly the complexified tangent of (3).
+In particular its restriction to a real complement,
+as a complex symmetric form, is invertible. To prove
+this it suffices to consider real null vectors. Indeed
+the real loss matrix is positive semidefinite. A complex
+kernel vector has real and imaginary parts separately
+killed by both the real and imaginary Hessians.
+
+Subtract a tangent variation accounting for δx, so
+the exterior tuple changes vanish and the area Gaussian
+forces δa=0. The real loss, CP and frame rows imply
+linearized transport and closure even at collapse by
+[R881 §2](RECONSTRUCTION.md). Its reconstruction theorem
+applies to each **noncollapsed** cell. Thus all regular
+wing cells carry length variations with just their pole
+length free. Their exterior lengths are fixed on the
+two measured tetrahedra. This leaves a common δz_e in
+each wing. Indeed the wing dual graph remains connected
+on removal of the collapsed cell. It is bridgeless of
+maximum degree three. Two surviving components would
+require at least two incident links each at the removed
+vertex. Rim cells are regular. Their ports determine
+length variations on the supplied central tetrahedra.
+Every central edge occurs in such a tetrahedron, so
+the regular central cells have precisely the forced
+length variations. In particular all five tetrahedra
+of a collapsed cell have known metric variations
+from the exterior and its three regular neighbors.
+
+At a collapse the derivative of the cosine in
+R1388 (1) at zero axial turn and zero boost vanishes.
+Linearized transport therefore fixes the dot of the
+two exterior-facing port axes, since their exterior
+data are fixed. In the port metric its derivative in
+z_e is −q/√N≠0 in that formula. Hence δz_e=0 there.
+Subtract the tangent changing z_e in the noncollapsed
+wings. All remaining spin and tuple changes are zero
+and regular cell variables are fixed.
+
+Consider one remaining collapsed cell in a common
+spatial frame. Its five infinitesimal frame motions
+are complex three-vectors (rotation and boost). After
+pinning one, the difference across any pair must
+be parallel to the real normal of their common triangle
+by linearized projector transport. The exterior pair
+difference therefore has just one complex component.
+If it vanishes, every other frame motion is parallel
+to two distinct tetrahedral face normals, hence zero.
+The exterior unit-step row in the full Hessian kills
+the real axial turn in that component by R932 (1)
+at γ=0. This uses the exterior triangle in **only
+this cell** and the fixed x. The remaining real
+dimension is attained by differentiating in the
+signed boost coordinate of (3). Its derivative in
+z_e vanishes at the fold. This identifies precisely
+the missing tangent. CP variations then follow from
+alignment. The argument is independent at each
+simultaneous fold, proving the kernel claim.
+
+## 5. Verification boundary
+
+With x included, the full real dimension is
+
+    N=44m+5d+F+b+h.
+
+The stationary manifold has dimension h+r and a
+uniformly invertible transverse complex Hessian at
+this fixed geometry on compact charts. It includes
+points that would be missed by requiring every
+simplex to be strictly Lorentzian at the first step.
+One must still integrate the second phase in (3).
+The conclusion is specific to the coherent exterior
+superposition (1).
+
+Run `julia --check-bounds=yes critical_fold_check.jl --local-only`.
+The [checker](critical_fold_check.jl) tests the exact
+rank of the collapsed frame equations, the axial
+row, and removal of every possible three-port cell
+in the finite incidence controls. 2,319 checks.
+It does not test phases away from the real critical
+set or bound the analytic remainders.

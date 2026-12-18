@@ -1,0 +1,384 @@
+# Noncancellation at the original width by varying the exterior geometry
+
+R1499 · CYCLE / GR / SPIN / OBS / REFINE · P24 · 18 December 2026.
+**Theorem candidate for independent review.**
+The old experimental prescription itself
+suffices on a generic curved family. Fifteen
+independent geometric derivatives at fixed
+parent replace the artificial probes used
+to discover the response. The argument
+requires the local nonidentity in
+[R1497](NULL_THRESHOLD.md) and does not
+assume the estimates for a *changed* state
+in R1493 or R1498.
+
+## 1. Claim
+
+Use the one-link family of R1497, a single
+stellar replacement, and exactly the prepared
+exterior of [R1489](UNRESTRICTED_RESPONSE.md).
+Keep the original Gaussian, character,
+vacuum momentum, quadratic exterior phase,
+bump and unnormalized counting prescription.
+Set every private test equal to one. Use
+
+    J^a ≤ λ=Jγ ≤ C√J,     0<a<1/2,       T=λ/√J.
+
+There is an open family of exterior metrics
+near a time-compressed development such that
+at generic data in the family, including
+genuinely curved vacuum solutions,
+
+    Ψ_J[1;v] / (N_J log² λ) = K_χ(v) C_T(1) + o(1),
+    C₀(1) ≠ 0.                                                   (1)
+
+Here N_J and K_χ are as in R1489. In
+particular there are c>0 and T₀>0 at
+such data with |C_T(1)|≥c for 0≤T≤T₀.
+For larger bounded T the allowance for
+isolated zeros in [R1490](OLD_FORCING.md)
+applies. The statement at T=0 refers
+to the extracted coefficient. The actual
+experiments have λ tending to infinity.
+
+Only the second line of (1) is new. It
+is a generic assertion on a neighborhood
+of **exterior metrics**, with the prescription
+held fixed as a function of those metrics.
+It gives no lower bound at a named metric.
+No tuning of a center or of an additional
+probe is done inside the spin sum. The
+genericity argument below uses full measure
+in a local product chart, intersected with
+the generic conditions of the preceding
+original-cycle results.
+
+For K_χ(0)≠0 the normalized ratio tends to
+K_χ(v)/K_χ(0) uniformly in the stated small
+T range. The mixed exterior phase test of
+R1497 §1 now works with no change of state.
+The support conclusion of R1489 §5 also
+applies. For example every allowed smooth
+private insertion vanishing on the developed
+edge lists has zero limiting normalized
+value. This last fact is an obstruction
+to interpreting the enhanced response
+as evidence of propagation by a
+nondegenerate interior.
+
+## 2. What varies with the exterior?
+
+Write l for the ten squared lengths of the
+old parent and y for remaining coordinates
+of the old vacuum section. Choose local
+oriented frames and normalized mismatch
+coordinates as in [R1494](EDGE_DEPENDENCE.md),
+using l alone on the parent. The bare
+inner matrix and the local contraction L
+are fixed when l is fixed. The symmetric
+five by five matrix
+
+    C(l,y)=g(l)+E B₀⁻¹ Eᵀ,            ‖C(l,y)‖<1
+
+is the R1494 full polar compression, with
+the spin components of E included. The
+strict inequality holds in the full-rank
+neighborhood of R1493. This C is distinct
+from the coefficient C_T(1).
+
+In a sufficiently small product chart the
+zero-forcing coefficient has the form
+
+    C₀(1;l,y) = a(l,y) F_l(C(l,y)),                a(l,y)≠0,
+    F_l(W) = ∫ det(I+W L_l(ξ))^−1/2 dσ_l(ξ).                    (2)
+
+Use the unit norm ball of complex symmetric
+matrices and the root continued from zero.
+Here ξ includes the edge, line, position
+and boost. The finite measure σ_l is
+independent of y. This independence includes
+the relative phases among different lines.
+
+Here are details of the separation, since
+a variable outside weight could invalidate
+the argument even with full derivative rank.
+
+1. Use common cuts at the five old ports in
+   R1491 and the density convention of R1414 §4,
+   R1428 §4 and R1456 §3. At a developed
+   placement the old face areas, all the
+   exterior alignments and the cut tuples
+   are those of the bare solution. In the
+   product measures one may pin the children
+   at their old incidences and the five cut
+   rotations on the unchanged side. Every
+   factor evaluated on the unchanged side
+   is identical for all ξ. Crossing spins
+   are counted once and their old face
+   dimensions are fixed. Factors from the
+   extra wedge or the subdivided path on
+   those spins belong to the parent.
+   Unchanged frames and the cut tuple
+   measures can equivalently be left in
+   the coherent resolution. The relative
+   factor from its elimination uses the
+   common old legs. Interior Haar, CP,
+   wedge and angular factors are local.
+2. Delete the old tangent spins in the
+   wings and a private split area for τ.
+   Use the six slide coordinates of R1425.
+   The tangent change of variables is
+   block triangular. The old pole areas
+   depend on the old metric alone, and for
+   their fixed values the private Jacobian
+   uses only the parent. Dependence of
+   the placement origin or frame on the
+   old data adds off-diagonal blocks only.
+   The nine small angular variables,
+   projection test and scalar trace
+   Hessian are local. The old pole
+   determinant and signature come from
+   the same reduced action on all lines.
+   The parity lift count, continued old
+   character and both polarities are
+   those in R1428 and R1456. The signed
+   old transports telescope in each case.
+   No separate exterior signature is
+   chosen for an exterior piece of a line.
+3. The remaining coupling in the first
+   Gaussian is exactly R1491 (2). Divide
+   by the common nonzero bare determinant
+   factor. R1494 §4 writes the resulting
+   varying root as
+   det(I+g L)^(1/2)/det(I+C L)^(1/2).
+   This uses the accretive branch, so it
+   does not introduce a y-dependent
+   choice of sign for separate ξ. The
+   private-to-bare inner determinant
+   and all local density factors already
+   listed can be included with the
+   numerator in σ_l. There is no old
+   inverse source exponent at T=0.
+
+Equivalently the ν of R1494 is a(l,y) σ_l.
+Finiteness at each good l follows from
+that of ν at any reference exterior in
+the chart. The reasoning is on the
+extracted lines, almost everywhere. It
+does not assert uniform convergence on
+the excluded null sets.
+
+## 3. A holomorphic function which cannot vanish identically
+
+F_l is holomorphic on the norm ball by
+‖L‖≤1 and finite variation of σ_l. The
+function
+
+    ∫ exp(zᵀ L_l z/2) dσ_l
+
+has a nonzero mixed Taylor coefficient for
+generic l by R1495–97. More explicitly,
+the three-variable coefficient in R1497
+§5 uses a nonzero odd boost period on an
+interior interval, a nonzero signed real
+pushforward and a strictly positive power
+of the isolated scalar. This is prior
+to the last heat continuation to measured
+widths. At W=−z zᵀ the determinant in
+(2) becomes 1−zᵀL_l z. Taylor terms of
+a given degree in this germ differ from
+those of the exponential by nonzero
+constants. Thus F_l is not identically
+zero. This inference needs no access to
+a complex physical boundary covariance.
+
+Suppose now that the differential of
+y↦C(l,y) has fifteen **complex-linearly
+independent** columns from real geometry
+directions. This is weaker than a real
+submersion onto all thirty real coordinates.
+The bare data are real analytic on the
+old regular vacuum chart. The solution
+of the old length equations is analytic
+by the invertible pole Hessian. The
+unperturbed Hessian and the polar
+coordinates can be chosen real analytic
+there by local gauge choices and the
+ordinary matrix inverse. Hold l fixed
+and take the indicated fifteen real
+coordinates for y. Their analytic
+complexification maps a complex
+neighborhood biholomorphically onto
+one about C(l,y). Vanishing of the
+composite on a real open box would imply
+vanishing on the complex box by successive
+one-variable identities. This would
+force F_l to vanish throughout its connected
+ball, a contradiction.
+
+Thus at fixed generic l the zeros in y
+are a proper real analytic exception.
+The same conclusion holds for each setting
+of the other local coordinates on shrinking
+the product box to keep the rank. Fubini
+gives the joint generic assertion. The
+line integral is measurable in all data,
+for instance by compact exhaustion with
+the explicit strict inequalities. Analyticity
+of the **integrated** local measure in l
+at moving null thresholds is not required.
+Continuity in T and the bounds in (1) now
+follow from R1490.
+
+## 4. Fifteen actual directions
+
+At a flat development, vary vertices
+other than the five parent vertices. The
+coarse flat fillings remain stationary
+in the poles. The boundary metric of
+the development is allowed to vary.
+The old pole Hessian is invertible in
+the R1394 family, so these variations lie
+on its actual vacuum section. They keep
+all ten l fixed. Choose the developed
+incidence conventions of R1423 throughout
+the calculation, with the five exterior
+slots and bare parent of R1491.
+
+In those coordinates E on the contracted
+cut uses only data on the parent. The
+outside halfedge enters through the
+projective point for that old triangle
+and its frame on the **same cut tetrahedron**.
+The developed spinor bases on the parent
+are chosen using parent normals. Their
+matrix entries and the cut frame generators
+stay fixed. The old spin and CP index maps,
+rotation choices and complement deletions
+are fixed as well. The raw inner response
+g has no variation. Thus for the full
+bare matrix H, extending the five lifted
+rows E by zero on the 44 inner variables,
+
+    Z=H⁻¹ Eᵀ,             dC=−Zᵀ (dH) Z.                        (3)
+
+One may use the first-leg basis, with
+a fixed nonsingular diagonal congruence
+at fixed l, and the log sign instead of
+negative log. These choices cannot change
+the rank. Only the **derivative** is being
+computed by (3). The omitted g is needed
+in the value of C.
+
+In the ordering of R1423 the parent is
+(1,2,3,5,6). The columns used are the
+three spatial and one time direction for
+each of 4,7,8, then the three spatial
+directions for 9. Use entries (j,k) with
+j≤k in lexicographic order as the fifteen
+rows. At the seed 701 specialization the
+determinant in log and first-leg conventions
+is
+
+    186259 + 915211i     modulo 1000003,      i²=−1.              (4)
+
+This calculation on the bare 240 cells
+needs only the old radicals. The proof
+of [R1424 §3](COUPLED_PERIOD.md) therefore
+applies. Differentiating the old radicals
+uses only division by their nonzero areas,
+so the same argument applies to the
+derivative determinant. The nonzero
+specialization proves nonidentity over
+the free developed coordinates, hence
+generic nonvanishing within the open
+time-compressed family of R1497 §4. No
+real sizes of singular values are inferred.
+
+The parent lengths are a submersion of
+the old exterior data by R1411 §6.
+At a good developed reference the
+fifteen directions consequently extend
+to local coordinates within the fixed-l
+slices. The determinant remains nonzero
+on a neighborhood, including generic
+curved vacuum fillings by R1393–96.
+The nearby curved matrices in (2) are
+the true ones on those geometries. They
+are not computed by flattening the
+curved exterior. Only the open rank
+test uses a flat reference.
+
+## 5. Derivative verification
+
+Run `julia --check-bounds=yes geometry_reach_check.jl --local-only`.
+69 top-level tests passed, plus internal
+assertions. The solve uses the original
+sparse matrix and is checked by multiplication
+against its five right-hand sides. The
+differentiated contraction is assembled
+independently by evaluating the local log
+quadratic R1423 (1)–(2) on the stationary
+columns. Its value on the whole foam
+agrees with E Z. The symmetric bilinear
+form is obtained by adding the transpose,
+without any conjugation in the field.
+
+* Use dual numbers over the same quadratic
+  field. On each moving face differentiate
+  A²=−det W. Use the same U constructed
+  from the two projectors and choose V
+  so that V H_ref U is held fixed at
+  one incident reference with its
+  **original** normalization. Every
+  infinitesimal V H_d U is checked diagonal.
+  On a stationary triangle keep its
+  original bases. Terms outside the moving
+  tetrahedra have zero derivative.
+* Translating all positions gives zero.
+  Under a common length dilation, area
+  terms differentiate to twice themselves.
+  The spin-frame terms and the exterior
+  Gaussian in fixed spin coordinates
+  have zero derivative. Compare this to
+  the sparse bare form restricted by
+  setting every spin entry of Z to zero.
+* Differentiate all sixteen components
+  of the four moved vertices. Compare
+  their weighted sum with velocities
+  1 through 16 in a single dual evaluation
+  reversing the order of incident normal
+  selection. Invert the first fifteen
+  columns and check the product. Repeat
+  with the alternate cell and cut gauges.
+  All sixteen derivative columns agree.
+
+## 6. Dependency boundary
+
+A short route to (1) uses the unrestricted
+law R1489, the bounded forcing R1490,
+the fixed-cut reductions R1491–92,
+the **rank** in R1493, the contraction
+and branch in R1494, the singleton R1495,
+the period rank R1496 and the endpoint
+test R1497 §§2–5. It does not require
+the changed exterior stationary estimates
+of R1493 §2, the heat equation of R1494
+§5 or the independent phases of R1498.
+Those provide additional tests of the
+same signed measure.
+
+Review especially the fixed-parent
+factorization including all line phases,
+the developed-coordinate derivative at
+fixed parent, the transfer of the ranks
+and the original-cycle comparisons in
+R1489. The result concerns a fixed finite
+refinement of a prepared amplitude in a
+small-coupling limit. The metric momentum
+at the center is still supplied. Physical
+pairing and normalization, propagation
+in a nondegenerate sector, adjacent
+refinement, the role of finite nonzero
+γ, unitarity and the low-energy Einstein
+limit remain open.

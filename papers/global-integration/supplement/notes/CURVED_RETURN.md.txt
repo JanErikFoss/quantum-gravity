@@ -1,0 +1,311 @@
+# A curved vacuum return and a distant phase response
+
+R1396 · GR / CYCLE / SPIN / OBS · P24 · 18 December 2026.
+**Candidate breakthrough for independent review.** The
+claim uses [R1393](VACUUM_FILLING.md), [R1394](LENGTH_SEPARATION.md)
+and [R1395](CRITICAL_FOLD.md), in particular the original
+cycle exclusions, zero-coupling character and clean
+transverse Hessian. The checks are partial. This is
+not a result at fixed physical coupling or a continuum
+derivation of general relativity.
+
+The idea of taking small γ while keeping the Regge
+phase large is established in the literature. Compare
+[Magliaro and Perini](https://arxiv.org/abs/1105.0216)
+and the two-scale analysis of [Han](https://arxiv.org/abs/1304.5628).
+The specific issues here are the whole coherent contraction
+on embedded coupled-edge balls, stationary competition
+including collapsed cells, and a response test without
+an interior source. Literature priority of these developments
+has not been assessed.
+
+## 1. A family of exterior tests
+
+Use R1395 (1), with exactly its measures and exterior
+normalization. Fix n and an embedded patch satisfying
+R1394–95. Take
+
+    λ=Jγ → +∞,          T=√J γ bounded.                       (1)
+
+Negative γ with λ→−∞ works by replacing the power of
+λ below by the corresponding power of |λ| and reversing
+the second stationary signature. For example γ=J^(−3/4)
+gives T→0. Neither taking γ identically zero nor taking
+a small constant γ gives (1).
+
+Choose generic exterior squared lengths x_* in a small
+patch. Write z_R(x) for the nearby vacuum filling of
+R1393 and S_R(x) for its action including the exterior
+contribution. Its signed interior deficits can be nonzero,
+and generically are. The proof of R1393 applies verbatim
+with the longer wings. The rank of dΔ_R at the development
+is now F−4r=76n+39. Choose a sufficiently small fixed
+bump χ positive at x_* and set
+
+    P_p(x) = p·(x−x_*) + κ |x−x_*|²/2,
+    p_* = dS_R(x_*),          W = S_R″(x_*)−κ I.               (2)
+
+Take W invertible. The phase supplied by this test is a
+sum of **single length** phases. In particular no mixed
+Regge Hessian has been supplied to the test. Using the
+vacuum momentum for the center amounts to probing a
+particular part of the exterior frequency response.
+All momenta near it are allowed, without changing the
+underlying window or the phase compensation at γ=0.
+One can equally view p as a freely scanned variable.
+
+Write Ψ_J(p) for the resulting complex scalar. For p in
+a sufficiently small fixed neighborhood of p_*, let x_p
+solve
+
+    dS_R(x_p) = p + κ(x_p−x_*),
+    L(p) = S_R(x_p)−P_p(x_p).
+
+There is a unique such solution locally and it stays
+in the strictly positive part of χ. Our result is
+
+    Ψ_J(p) = J^(−789n−813/2) λ^(−195n−105)
+             exp(i λ L(p)) [ C(p) exp(−T² Q(p)/2) + o(1) ].   (3)
+
+Here C is smooth and nowhere zero, Q is smooth complex
+with Re Q≥0 and Re Q>0 wherever the vacuum interior
+deficit is nonzero. The comparison is uniform on a
+smaller compact p neighborhood, for bounded T and λ
+tending to infinity. The two leading factors in brackets
+are bounded away from zero there. In particular there
+is no loss of relative accuracy from cancellation
+of unaccounted common orientations under these conditions.
+
+This is a contraction with a specified, unnormalized
+boundary functional. All independent interior spins,
+parity extensions, counting singlets and the original
+noncompact real frame integrals enter Ψ. Only exterior
+data have been chosen. The result should not be transferred
+to an intrinsic-only norm. In particular (3) does not
+measure how much of an unfiltered state lies in the
+selected momentum range.
+
+## 2. First scale, including a finite transverse penalty
+
+Here are details of the successive stationary estimates.
+After the uniform exclusions of R1395, work in finitely
+many smooth tubular charts of its critical manifold.
+Call its local coordinates y and the real normal
+coordinates w. Include x in y. At an endpoint use the
+signed boost coordinate, not a length with an endpoint
+boundary. Set
+
+    H=∂²_ww F₀(y,0),      b=∂_w Φ(y,0),
+    M=N−h−r=44m+5d+F+b_ext−r.
+
+Here b_ext denotes the count of exterior triangles.
+There is no overlap between that count and the covector b.
+H is complex symmetric, invertible with nonnegative real
+part, and b real. In a chart divide out exp(iλΦ(y,0)).
+After integration in w the remaining density, up to the
+dimension powers in §3, is
+
+    J^(−M/2) [ (2π)^(M/2) a₀(y) (det H)^(−1/2)
+                    exp(−T² bᵀ H⁻¹ b/2) + o(1) ].             (4)
+
+Here a₀ includes the smooth measure and leading dimension
+coefficients in the local coordinates. The square root is
+the accretive Gaussian limit, equivalently add δ I to H
+and let δ decrease to zero. Formula (4) holds with any
+fixed finite number of y derivatives, including derivatives
+of exterior test parameters. This last qualification
+matters since a further oscillatory integration remains.
+
+To justify it, scale w=u/√J. On bounded u sets Taylor
+expansion gives the quadratic Gaussian with linear term
+iT b·u. On an annulus |w|∼ρ with ρ√J large, the complex
+normal gradient of F₀ has norm at least cρ by uniform
+invertibility. The γ perturbation is bounded by C|γ|,
+hence absorbed beyond a sufficiently large fixed rescaled
+radius for T bounded. On rescaling the annulus to unit
+size integrate repeatedly in the normal variables using
+the conjugate gradient divided by its squared norm. Each
+step gains O((Jρ²)^−1) and the exponential modulus stays
+at most one. After subtracting the tangential phase,
+y derivatives of the exponent cost
+O(Jρ²+|λ|ρ), since F₀ vanishes quadratically and
+Φ−Φ(y,0) vanishes linearly. The same estimates hold for
+fixed higher derivatives and the rescaled coefficients
+of the integration operator. Thus all needed differentiated
+tails are summable by taking additional steps, uniformly
+before increasing the rescaled radius. This also justifies
+the Gaussian prescription when the real part is only
+semidefinite. No inverse estimate for the full Hessian
+at a fixed nonzero γ is being extrapolated to zero.
+
+## 3. Second scale and strictness
+
+The phase left in y is S_σ−P_p. By R1394 there is only
+one stationary point on the entire manifold in the
+selected exterior support at p_*, including at the
+signed endpoint charts. The z Hessian there is H of
+R1393 (2) and the Schur complement is W. Both are
+invertible. By compactness and the implicit function
+theorem the same stationary description holds throughout
+a sufficiently small momentum neighborhood. In particular
+a nonstationary fold neighborhood can be integrated by
+parts on smooth charts without artificial endpoint terms.
+A fold has two descriptions away from zero and just one
+at zero. Integrate on the actual glued manifold with
+a partition of unity.
+
+Use ordinary real stationary phase with the derivative
+bounds of (4). The contributing coefficient C is the
+nonzero smooth density at this regular point, multiplied
+by (2π)^(N/2), the transverse determinant factor, the
+second stationary signature exp(iπ sgn(S_σ−P_p)″/4)
+and the inverse square root of the absolute second
+Hessian determinant. The signature here is of the full
+tangent Hessian. The density includes lattice covolume,
+positive leading dimension factors and gauge-fixed Haar,
+coherent and CP measures. Any smooth residual wedge
+normalization at a saturating point is nonzero. The
+aligned CP lines are unique and center lifts have equal
+weight by admissibility. The corrected character on
+the entire parity lattice in R1395 is essential for
+noncancellation. The second phase contributes
+λ^(−(h+r)/2). The total power of J is
+
+    10m+b_ext/2+4d+2F+b_ext−M/2 = −789n−813/2.
+
+The ten wedge factors per cell, interior face dimensions,
+interior tuple resolutions, the two spin grids and
+exterior square-root face weights have all been included.
+There is no exterior tuple resolution here. Since
+|λ|≤C√J, the rapid errors before reduction are negligible
+relative to (3).
+
+At the contributing point Q=bᵀ H⁻¹ b. This scalar is
+independent of the chosen normal complement there, since
+the full first derivative of Φ vanishes on the tangent.
+For u=H⁻¹b,
+
+    Re Q = u* (Re H) u ≥ 0.
+
+For strictness suppose equality holds. The real loss
+matrix kills u. Writing H=R+iK, the equation iKu=b
+then implies K Re u=0. Invertibility gives Re u=0.
+Thus there is a **real** variation v with zero loss
+and F₀″v=i dΦ on the entire space, taking v=−Im u
+in the complement. The extension to the entire space
+uses that both sides annihilate the tangent.
+
+The right hand side vanishes on all frame and CP rows.
+Indeed at exact geometry the continuous frame gradients
+vanish for every γ by closure. The CP equation is a
+multiple of the projector equation, see
+[R881 §2](RECONSTRUCTION.md). Differentiate those
+identities in γ at fixed geometry. In particular the
+log-norm contribution does not force those rows.
+The area Gaussian pins the exterior changes to the
+metric derivative. Subtract the tangent with the
+prescribed δx. Real zero loss and the homogeneous frame
+and CP rows now reconstruct only geometric variations
+of the hidden lengths by R881. The contributing point
+is regular, so these also are tangent to the first
+critical manifold. Consequently F₀″v=0. This would
+give dΦ=0, whereas its independent interior spin entries
+are the signed deficits at the vacuum filling by
+R840. Any nonzero one contradicts equality. This proves
+strictness without assuming a positive real normal
+Hessian. Exterior mismatch can contribute to the
+attenuation as well.
+
+Thus a finite curvature can have a finite cost in the
+crossover and the cost disappears from the leading
+coefficient as T tends to zero. No extrapolation of (3)
+to unbounded T is justified.
+
+## 4. A phase measurement across the chain
+
+Choose a private exterior edge a in the first terminal
+wing and another b in the last, as in R1393 §3. At the
+development, differentiating the action on the vacuum
+solution gives
+
+    (S_R″)_ab = − (E_x)_(e₀,a) (H_length⁻¹)_(e₀,e_n)
+                      (E_x)_(e_n,b) ≠ 0.                     (5)
+
+Here H_length is the length Hessian of R1393. The direct
+cell term is zero since no cell uses both edges. The
+other factors are generically nonzero by R1393 (3)–(4)
+and its private pole argument at both ends. This persists
+for sufficiently close exterior metrics, including the
+generic **curved** points used here. Choose κ sufficiently
+large and fixed. Then
+
+    (W⁻¹)_ab = −(S_R″)_ab/κ² + O(κ^−3) ≠ 0.
+
+The freedom in κ only adds a diagonal phase to the
+exterior preparation. It is possible to detect the
+mixed term without differentiating an asymptotic error.
+Let u,v be fixed real covectors supported on a and b,
+respectively, with small nonzero components. Use the
+same exterior superposition in all four contractions,
+changing only the indicated momenta. For positive λ,
+
+    Ψ_J(p_*+(u+v)/√λ) Ψ_J(p_*)
+    ────────────────────────────────────────────
+    Ψ_J(p_*+u/√λ) Ψ_J(p_*+v/√λ)
+
+                 → exp(−i uᵀ W⁻¹ v) ≠ 1.                      (6)
+
+Indeed dL=−(x_p−x_*)·dp and L″(p_*)=−W⁻¹. The smooth
+coefficients including the bounded-T penalty cancel
+to relative o(1) in the ratio. For negative λ use
+√|λ| and conjugate the limiting phase. The leading
+mixed phase is unchanged by an overall normalization
+or by independent complex factors in the two controls.
+Even arbitrary positive normalization of each test
+leaves the argument unchanged. A joint momentum-dependent
+rephasing or changing the boundary pairing can change
+the prediction. The combination uses relative phases of
+amplitudes and requires coherent comparisons. It is not a
+probability obtained from one exterior intensity.
+
+The interference in (6) is distinct from the classical
+length information of R1392. It is transmitted through
+the length Green function in the stationary response.
+A classical evaluation of the oscillatory Regge action
+could give the same leading mixed phase. This test alone
+implies neither entanglement nor propagation in physical
+time. No normalization-independent physical inner product
+has been identified.
+
+## 5. Falsifiers and scope
+
+The calculation would fail if the real loss and projector
+constraints had extra nonmetric modes, an unbounded end
+passed the exterior character tests, another mask or
+length passed the momentum test, or the matched lattice
+character canceled. The four main independent checks
+are R1388–90 on singular angular limits, R1394 on its
+open family and projection argument, R1395 on the
+half-grid, fold kernel and closure order, and the
+identification of the Regge phase and measure in (3).
+An independent calculation of an actual ordered Hessian
+or a direct contraction would be of particular value.
+The present arithmetic controls do not perform that check.
+
+These balls have no interior vertex motion and bounded
+transverse depth. Both exterior support and coupling
+regime matter. At fixed nonzero γ, R1393 tests a different
+measurement and cannot be inferred by reversing (1).
+There is no derivation that γ physically runs this way.
+The next physical issue is whether a regulator-independent
+or refining amplitude selects the same length dynamics
+at fixed coupling or supplies a defensible scale relation.
+A fixed finite ball and a deliberately coherent state do
+not settle that issue.
+
+Run `julia --check-bounds=yes curved_return_check.jl --local-only`.
+138 exact controls in the [checker](curved_return_check.jl)
+verify exponents, accretive quadratic identities including
+a failed strictness control without reconstruction, and
+the mixed finite difference on rational model matrices.
+No sampled amplitudes are used in (3) or (6).

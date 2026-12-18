@@ -1,0 +1,241 @@
+# A boundary measurement distinguishes the collapsing contributions
+
+R1399 · OBS / GR / CYCLE · P24 · 18 December 2026.
+Analytical candidate under [R1398](FOLD_COMPETITION.md).
+This addresses the competition in that result on the
+**same original sums**. No computed vacuum length or
+vacuum momentum is inserted into the test. The criterion
+is kinematic and uses the known combinatorics and cell
+phase functions. The theory has not been shown to impose
+this measurement.
+
+## 1. A joint measurement with no target momentum
+
+Use the open patches, convention, finite n, J, λ=Jγ
+and bounded T=√J γ of R1398. Take χ to be the square
+of a smooth real bump and let f_J=√χ K_J, extended by
+zero. Use the exterior squared-length coordinates x.
+Only some momenta conjugate to these h coordinates
+are needed. We present the measurement with all of
+them and then ignore unused ones.
+
+With w a smooth compact window of unit L² norm define
+
+    U_J(X,p) = (λ/(2π))^(h/2) λ^(h/4)
+               ∫ w(√λ (x−X)) exp(−iλ p·(x−X)) f_J(x) dx.     (1)
+
+Use |U_J|² dX dp. Its total weight is **exactly**
+the R1398 intensity Z_J by Plancherel and integration
+in X. This coherent test takes place before reading x
+destructively. One cannot apply (1) to a table of
+intensities. As an exterior measurement the entire map
+factors through the adjoint of R1397 synthesis, with
+complex conjugations as appropriate for a linear
+contraction. Hence every subset of its outcomes gives
+a counting effect bounded by C J^ρ. A common scalar
+normalization makes their total a contraction. The
+accepted fraction below is relative to this instrument,
+without a claim of fixed success probability relative
+to every boundary state.
+
+Write p_α(X)=dS_α(X) for the actual stationary branches
+of R1398. On a sufficiently small generic patch the
+momentum readings separate these branches with
+vanishing error. More precisely the contribution of
+branch α concentrates at
+
+    |p−p_α(X)|=O_probability(λ^−1/2).
+
+Its integrated leading weight after removing the common
+power is ∫χ |a_α(X,T)|² dX. To see this, apply (1)
+to the individual leading terms of R1398 (2).
+In y=√λ(x−X) the oscillation after removing the target
+linear term has uniformly bounded derivatives of all
+fixed orders on the support of w, by Taylor expansion.
+Fourier tails in √λ(p−p_α(X)) therefore decay rapidly
+with common bounds. The density scale is λ^(h/2)
+after removing the common squared power. The remainder
+is o(1) in L² after removing the common amplitude
+power by the isometry. The finitely many tubes are
+separated by R1398 §4, so all cross terms, **also
+on arbitrary subsets of the outcome space**, integrate
+in absolute value to o(1) by Cauchy and the tails.
+Ordinary marginalization of the leading terms over
+p gives the stated masses. This argument permits
+thresholds tending to zero more slowly than λ^−1/2.
+
+In the rest of the note the acquisition of X and p
+is the same in all tests. The rules below process
+those readings and never refer to the unknown α.
+
+## 2. Rejecting every collapsed solution
+
+At each wing e, use only the five momentum components
+for the five link diagonals ij of R1394. For trial pole
+length z in its interval I_e(X), compute the two
+possible cell derivatives on each side of ij,
+
+    ±d_c(ij,z) = ±Σ_(f in c containing ij) (∂_ij A_f) θ_cf.
+
+All arguments are local squared lengths. Each c here
+uses just z and X. Use the continuous limit at collapse.
+For the two cells c,d incident to ij form the set
+
+    P_ij(z) = { ±d_c(ij,z) ±d_d(ij,z) }
+
+with independent signs. No derivatives of a solved
+interior geometry occur. The intervals and endpoint
+cells are obtained from the two-pole Gram construction
+of R1394, with the sheet fixed on this open patch.
+
+For **each** endpoint z of I_e omit the pair containing
+its collapsing cell if among the five. Take the maximum
+over the remaining pairs of
+
+    dist(p_ij, P_ij(z)).                                       (2)
+
+Flag a collapse if one such maximum on any wing is
+less than λ^−1/4. This test uses no nonlinear solve
+for the stationary lengths.
+
+At a branch with a collapse that endpoint gives zero
+exact residual. On all retained diagonals the derivative
+holds the endpoint fixed because neither of the two
+cells there is the collapsing one. Other wings do
+not use these diagonals. This is exactly the reason
+for omitting the possible incident pair. Smoothness
+and (1) give detection with probability tending to one
+on that contribution.
+
+For an ordinary interior value of z_e, no other
+endpoint can give zero residual at generic X. Otherwise
+at least three independent pairs would match the
+derivatives for distinct pole lengths, excluded by
+R1394 §§3–4 using these very same three variables
+and arbitrary signs. This argument concerns every
+admissible trial pair of lengths at the generic X.
+Compactness and finite branch and endpoint choices
+give a fixed gap after shrinking the patch. Thus every
+branch with no collapse passes with probability tending
+to one. In particular the regular curved contributions
+of both common signs pass. By R1398 the passing and
+rejected fractions of (1) are both bounded below by
+positive constants at fixed geometry for large J.
+If T tends to a limit their limits are the respective
+fractions of the diagonal weights in R1398 (3).
+
+## 3. Measuring the hidden lengths on the regular part
+
+A consistency check uses all five pairs of each wing.
+For the readings that passed §2 choose any minimizer
+
+    ẑ_e ∈ argmin_(z in I_e(X)) max_ij dist(p_ij,P_ij(z)).      (3)
+
+For ties one may take the smallest. This is an
+independent one-variable compact fit in each wing.
+On a regular branch the actual z_e gives zero residual
+at the limiting data. Another z would give three
+independent matches after omitting its possible
+collapsed pair, again impossible generically.
+Thus ẑ_e converges to the actual hidden length on
+every regular contribution.
+
+In fact the error at the measured X is of order
+λ^−1/2 in probability. To justify a slope at the
+correct root, the actual choices of the two signs in
+each pair are individually unambiguous generically
+on regular stationary branches. If another choice
+gave the same derivative there, its equality would
+be nontrivial in the two cells by the single-cell
+mixed derivative in R1394. The length equations for
+the actual branch use independent reserved blocks
+away from this pair, precisely the equal-length
+argument of R1398 §4. This argument needs no length
+equation for the incorrect signs. Thus there is a
+positive separation from every wrong choice near
+the root. R1398 §3 supplies a pair with
+∂_(z_e)∂_ij S_σ≠0 there, using Schläfli symmetry.
+That component has a local Lipschitz inverse. Away
+from a neighborhood of the true length the residual
+has a uniform gap by compactness. The minimum in (3)
+is at most the error at the true solution, so the
+inverse bound and (1) give the claimed rate.
+
+## 4. Testing common orientation without imposing the vacuum equations
+
+Optionally use the remaining exterior link edge
+momenta, including the rim edges. For η=+1 or −1
+compute the prediction on each such edge a,
+
+    p_a^η(X,ẑ) = η Σ_(cells c using a)
+                          Σ_(f in c containing a) θ_cf ∂_a A_f.
+
+Use ordinary derivatives at fixed ẑ. Retain if the
+maximum error is below λ^−1/4 for **one common η**.
+This uses the reconstructed metric only, without
+testing, solving or enforcing the hidden-edge
+equations E_e=0.
+
+For a regular branch the actual momentum is given
+by exactly these expressions with the actual cell
+signs, because its hidden lengths are stationary.
+The common choices therefore pass by §3 and smoothness
+on the regular patch. If a wrong common choice matched,
+one wing sign would differ at a non-rim link edge
+or one central sign would differ at a rim edge with
+all wing signs equal. The equal-length sign argument
+of R1398 §4 excludes each possibility on the generic
+patch, again using only the actual stationary equations.
+This proves consistency of the test on the limiting
+law. Equivalently one can retain one sign if a specific
+orientation is prepared.
+
+Consequently the final accepted intensity has exactly
+the leading weights of **all regular common-sign length
+solutions** on this patch. They satisfy the ordinary
+vacuum Regge equations by stationarity in the original
+amplitude. At least the two solutions of R1393 continued
+from development occur, with nonzero curvature at
+generic X. All of this is local in exterior data.
+There may be other regular common-sign solutions in
+the length box. Their weights are included. There is
+no inference that the selected solution is unique
+or that the unmodified dynamics removes the rejected
+branches. Applying the rule is a boundary measurement.
+
+This is also a way to compare the actual response to
+a classical fit. An arbitrary phase assignment could
+yield a length estimate without satisfying the interior
+equations. Those equations concern weighted sums of
+the internal boost deficits. None occurs in (2) or
+(3) or in the orientation gate. They can be evaluated
+afterwards on the measured metric, with errors of
+order λ^−1/2 on the retained contributions. Their
+interpretation depends on the validity of the assumed
+EPRL phase convention. This is not an independent
+experimental verification of Einstein gravity.
+
+## 5. Limitations and controls
+
+The scale hierarchy and intrinsic character preparation
+remain explicit inputs. The support and tolerances
+need not work uniformly over chain length or γ.
+The test is a constructive way of distinguishing
+branches in this counting instrument. It does not show
+that widely separated observers can implement (1)
+with only local quantum operations, that gluing
+selects this sector, or that this is the physical
+inner product. Positive accepted mass at fixed n
+does not imply a uniform fraction as n grows.
+
+Run `julia --check-bounds=yes exterior_test_check.jl --local-only`.
+43 high-precision controls in the [checker](exterior_test_check.jl)
+compare the sum of signed cell boosts times area to
+the momentum formula by independent length differences
+on both sides of a fold. They check mixed reciprocity
+for the hidden and isolated exterior columns and the
+cubic onset at collapse. Arithmetic uses 384-bit
+precision and centered differences of step 10^−33.
+These are numerical controls on one cell with spacelike
+facets. The proof of the asymptotic classification and
+the projection arguments are analytic.

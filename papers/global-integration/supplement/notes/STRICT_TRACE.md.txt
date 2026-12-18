@@ -1,0 +1,321 @@
+# Strict stellar interiors in the full exterior momentum trace
+
+R1553 · CYCLE / GR / OBS / UNIT / REFINE · P24 · 18 December 2026.
+**Analytical theorem candidate for independent review.** In the
+one-star experiment there is a comparison with the **entire**
+exterior momentum trace. Fixed smooth measurements supported on
+compact nondegenerate children give a vanishing relative norm,
+even allowing collapsed cells in the old wings. The proof does
+not select an exterior momentum or assume a list of stellar
+stationary points. It does not identify all the mass outside
+the compact sets.
+
+## 1. Which norm and which result?
+
+Use [R1398 §1](FOLD_COMPETITION.md) with one central replacement
+as in [R1489](UNRESTRICTED_RESPONSE.md). Let K_J(x) be the
+unrestricted contracted amplitude at fixed exterior squared
+lengths x, **before** the x integral and external Regge phase.
+Keep the actual spin Gaussian, exterior character and ψ cutoff
+of [R1395 (1)](CRITICAL_FOLD.md). Use all internal spins and
+intertwiners, the actual parity lattice and original integration
+cycles. Remove the spin regulator first. Use a fixed finite
+chain of length n with r=2n+1 old hidden lengths and h=388n+209
+exterior ones. Write
+
+    λ=Jγ→∞,    T=λ/√J fixed positive,
+    P_J=J^(−789n−422) λ^−((r+1)/2).
+
+Take a smooth exterior bump b on a sufficiently small fixed
+patch about generic data in the R1394 family. Its norm pairing
+is ‖b K_J‖_L²(dx), equivalently the full norm of the packets
+of [R1399 (1)](EXTERIOR_TEST.md). There is no aperture in
+this definition. This is a chosen coherent exterior instrument,
+not the identity on the exterior spin Hilbert space.
+
+Use any fixed smooth bounded scalar guard g on the ten private
+spin ratios j/J and the five child frame lists. Require smooth
+compact support in positive finite private ratios and, modulo
+cell gauge, in the region where **every four** of the five
+future normals in each child are independent. Require independent
+right compact invariance and left cell invariance as in
+[R1539](HOLONOMY_RESPONSE.md). For example use bumps on
+relative rapidities and squared four-normal determinants as
+well as the spin ratios. There is no restriction on old wing
+folds. Let K_J[g] denote the amplitude with this insertion.
+The upper bound is
+
+    ‖b K_J[g]‖₂ ≤ C P_J (1+log λ)^(3/2).                           (1)
+
+It also applies to smooth local terms in any compact strict
+stellar chart after first reduction. The exponent 3/2 is
+an upper budget. It need not be sharp.
+
+Assume b is one on a subpatch of positive measure where
+C_T(1)≠0 in R1489. This is available in the generic one-link
+family of [R1534](BOOST_REACH.md). For longer chains the
+lower bound requires this separate assumption. Then
+
+    liminf ‖b K_J‖₂ / (P_J log²λ) > 0,
+    ‖b K_J[g]‖₂ / ‖b K_J‖₂ = O((log λ)^−1/2).                     (2)
+
+The squared weight ratio is O(1/log λ). Neither statement
+requires that the unrestricted ket has only two leading
+orientations. In particular the conclusion is stable against
+any additional positive mass in other momentum regions.
+
+## 2. Lower bound without an interchange of limits
+
+Use the exact transform of R1399 with a smooth compact unit
+L² window w. Denote its center by y and its frequency by p.
+Its squared integral in dy dp is exactly ‖b K_J‖₂² by
+Plancherel and translation of w. For each fixed generic y
+interior to the plateau of b take p=p_*(y)+v/√λ with
+p_*=dS_R. On the packet support b is eventually one. The
+integral in the transform is precisely R1489 with χ=w and
+κ=0. One can equally use a common window chirp to implement
+any fixed κ. The modulus of N_J there is P_J λ^−h/2.
+The transform prefactor is λ^(3h/4)/(2π)^(h/2), while
+dp=λ^−h/2 dv. Consequently the transformed positive density
+in dy dv divided by P_J² log⁴λ tends at those points to
+
+    |C_T(1;y) K_(w,y)(v)|² /(2π)^h.
+
+The v integral of the kernel part is one. Apply Fatou to
+the nonnegative densities, restricting y to the stated
+subpatch. This proves the first assertion of (2), even if
+there is no upper bound at the same order. Where p_*≠0 one
+may use both centers in [R1550](ORIENTATION_PAIR.md),
+first on disjoint bounded v balls and then increasing the
+radii. That doubles this particular lower estimate. It is
+unnecessary for the vanishing ratio. In particular the
+lower bound uses no x-uniform remainder for R1489.
+
+## 3. What the compact guard permits
+
+At fixed J the absolute estimates of [R1410](FREE_CORE.md)
+and the frame norm argument of R1539 §3 permit the bounded
+central multiplier before regulator removal. On its support
+the private labels are already O(J). The integrated wing
+tests of R1395 §2 and R1410 §3 do not differentiate it.
+They use the passive central records, restore the actual
+parity grids before restrictions, and need no exterior
+momentum for localization to the **whole** wing box. The
+one-cell spin steps are still available at fixed x. Keep
+all masks and endpoints. The unchanged central cells receive
+their three supplied rim tetrahedra and are strict over
+the box as in R1395. They also supply the other two old
+tetrahedra to the replacement. Thus all its old faces
+have positive bounded ratios locally.
+
+For clarity on the central reconstruction, after the compact
+restrictions the order-J loss and critical rows require
+alignment, projector transport and area closure on every
+child. No cutoff on the projective variables was needed
+in the integrated exclusions. The multiplier preserves
+singlet averaging. On a child with the specified normal
+minors the real reconstruction of [R881](RECONSTRUCTION.md)
+applies directly. The bivectors are c_ij ⋆(N_i∧N_j). If
+r spans the one relation of the normals, closure and symmetry
+give c_ij=c r_i r_j. None of these entries vanishes. The
+scaled covectors r_i N_i give dual simplex edges, dilation
+fixes the areas and the common sign is allowed. All facets
+are spacelike. The shared spanning tetrahedron fixes its
+intrinsic lengths on both copies. This yields the ordinary
+strict length charts with compact margins by the supports.
+It also removes nonspanning possibilities before stationary
+phase on these charts. Equivalently restore the spin grids
+with singlet zeros, so a first critical point requires the
+actual closure and transport, even at a signed area equality.
+
+Use [R1409 §§4–5](INTERIOR_RETURN.md) locally for the
+zero-coupling character, the first kernel and the five new
+length coordinates. This use requires only the compact strict
+charts just obtained. Its original seven windows served to
+obtain such localization by a different measurement. The
+present guard has no shrinking derivatives. At fixed x
+the tangent projection and signed wing fold argument are
+R1398 §2. Any failed first character is already excluded.
+The density after [R1396 (4)](CURVED_RETURN.md), including
+its remainder, is uniformly bounded with any fixed finite
+number of derivatives. Thus after pulling out J^(−789n−422)
+the terms needing an estimate have the form
+
+    ∫ exp(iλ [S₀(x,z)+F(L,y)]) a_J(x,t,y) dt dy.                (3)
+
+Here z denotes old hidden lengths, t their signed coordinates,
+y the five new squared lengths, and L the ten old lengths of
+the replaced parent. S₀ is the signed old action with that cell
+removed, F the signed five-child action. Retain the signed
+sheet in S₀ at folds. The old power −789n−813/2 loses another
+31/2 by R1409. Formula (3) is a reduction of the guarded
+term. There is no claim that the complement of the guard
+has this form.
+
+## 4. Why at most three folded lengths cost logarithms
+
+Let C be the three hidden edges used by the replaced parent.
+Call the others remote. At a regular old edge use t_e=z_e.
+At a fold use the signed coordinate of R1398, reparametrized
+smoothly so that
+
+    z_e=g_e(x)+ε_e t_e²,              ε_e=±1.
+
+The signed action is smooth in t_e. The collapsed cell's
+own term starts at cubic order. For a remote edge write
+E_e for the signed old length equation, assigning zero
+boost to its collapsed cell at a fold. It involves no F.
+At a remote fold the t_e derivative vanishes identically
+on t_e=0 and the second derivative there is 2 ε_e E_e.
+At a regular remote edge with E_e≠0, integration by parts
+in that length is rapid, since F is independent of it.
+
+At a point surviving this last test let U be the regular
+remote edges, D the folded remote edges with E_e=0, and
+f the number of folded edges in C. Then for generic x
+
+    |D| + f ≤ 3.                                                  (4)
+
+Indeed impose E_e=0 for U and D. For each such row there
+is a private exterior diagonal b_e of a regular pair with
+nonzero derivative at fixed z, by the simultaneous result
+of R1398 §3. The diagonal avoids the endpoint cell in its
+own wing and enters no other wing or central cell. Thus
+the endpoint lengths stay fixed and these columns are
+independent on the stratum. Before forgetting the free
+lengths there are h+|U|+3−f variables and |U|+|D|
+independent equations. If (4) fails the projection to x
+is null. As in R1398 take the finite choices of strata
+and signs and a countable cover of their smooth charts.
+This argument never imposes an unavailable equation
+in the three edges of C.
+
+All other remote folds have E_e≠0. Integrate their signed
+coordinates first by real stationary phase. Their joint
+stationary section is exactly t_e=0 locally for all remaining
+parameters. The Hessian is diagonal there since each first
+derivative has its own vanishing factor. The result costs
+λ^−1/2 per such edge with bounded differentiated amplitude
+after extracting the value at the section. Equivalently use
+a parameter Morse chart, keeping F outside. The derivatives
+of g_e(x) cause no loss. Use these local alternatives on
+a finite cover of the compact old box at a generic x and
+shrink its neighborhood. A strict nonzero test stays strict.
+At a possible exceptional fold E_e=0 keep the whole small
+signed chart even if nearby points unfold. The number of
+remaining signed fold charts in each term is at most three.
+
+## 5. Squaring before the remaining old integrations
+
+For every remaining old variable choose its own regular
+private diagonal b_e as above. They are independent of L
+and absent from every collapsing cell. At fixed remaining
+t variables and all other exterior coordinates x′, the
+partial derivative of S₀ in b_e comes only from its two
+regular cells. Its derivative in z_e has fixed sign and
+magnitude bounded below on a small chart. The local
+exponential exp(iλ F) is independent of all these b_e.
+For a regular pair of old integration points t,t′ in
+this chart,
+
+    |∂_(b_e)[S₀(x,t)−S₀(x,t′)]| ≥ c |z_e−z′_e|.
+
+This also holds at a signed fold. Even on opposite sides
+the differentiated cells depend only on the squared
+length since they exclude the folding cell. All positive
+higher b_e derivatives of the difference are O(|z_e−z′_e|).
+There are no mixed contributions between the b_e.
+
+Write I_J(b,x′,t) for the private y integral in (3) including
+the remaining smooth amplitude and exterior bump, and A(x′,t)
+for a sum of suprema in b of its b derivatives through a
+sufficient fixed order. Here b as an argument denotes the
+diagonal list. Square the integral in t and integrate first
+in those exterior diagonals. Repeated integrations by parts
+where λ|z_e−z′_e|≥1 bound the result in modulus by a constant
+times the integral in x′,t,t′ of
+
+    A(x′,t) A(x′,t′) ∏_e (1+λ |z_e−z′_e|)^−2.                   (5)
+
+Mixed derivatives of the amplitude are included. No private
+phase or private amplitude derivative in z_e was taken.
+Use 2AA′≤A²+(A′)² and symmetry. Integrating t′ gives C/λ
+per regular old variable. For a folded one the row bound is
+
+    ∫ (1+λ |t²−t′²|)^−2 dt′ ≤ C/[√λ (1+√λ |t|)].
+
+For |t|≤λ^−1/2 split at |t′|=2/√λ, and otherwise use
+|t²−t′²|≥|t| · ||t|−|t′||. The integral in t over a fixed
+fold chart costs O((1+log λ)/λ).
+
+The remaining A² integral in x′ and the **regular** t
+variables is O(λ^−1), uniformly at fixed folded coordinates.
+Here it is important not to assume a pointwise bound at
+exceptional parents. First control each supremum over b
+by integrals of finitely many higher b derivatives on a
+fixed box, for example by repeated one-dimensional Sobolev
+bounds. These derivatives affect only the amplitude.
+The ten independent L coordinates are available at fixed
+folded t as follows.
+
+* The seven old exterior entries in the parent are free
+  and disjoint from all the selected diagonals.
+* Regular members of C are regular t variables.
+* For each folded member of C trade an unused exterior
+  link length of its collapsing triangle for g_e(x),
+  hence for z_e at fixed t_e. The endpoint determinant
+  has nonzero derivative in every one of its lengths
+  by the affine-null-vector argument of R1398 §4.
+  The chosen link edge is private since the endpoint
+  cell avoids the rim. It cannot be the selected b_e
+  which is absent from that cell. These changes have
+  independent private columns and bounded Jacobians.
+
+We may therefore apply [R1552 §3](MIXED_PRIVATE.md)
+in the resulting ten length coordinates, keeping all
+unused variables fixed. This gives the claimed O(λ^−1)
+for the squared private integral, including the amplitude
+derivatives. Now integrate the at most three fold weights.
+Together with the already stationary remote folds the
+squared cost of (3) is O(λ^−(r+1)(1+log λ)^3). This proves
+(1) and hence (2). The apparent extra losses from taking
+one logarithm at every wing of a long chain have been avoided.
+
+## 6. Meaning of the comparison
+
+An immediate stability consequence is that the normalized
+exterior vectors for K_J and K_J[1−g] approach each other
+in L², with error at most twice the ratio in (2) for large J.
+Every uniformly bounded exterior effect then has vanishing
+difference of expectations. This follows by the triangle
+inequality and holds before or after the packet isometry.
+It does not convert an insertion in a complex ket into a
+probability for its individual histories.
+
+This obstruction has no specified momentum center in the
+norm and allows all exterior momenta at each J. It still
+uses the exterior Gaussian and zero-coupling character.
+The full denominator need not be of the same order as its
+known lower bound. The estimate excludes dominance by a
+fixed smooth strict observable under this pairing. It gives
+no uniform bound on an exhaustion approaching a null wall,
+vanishing child volume, zero spin or infinity. In particular
+one cannot replace the actual unrestricted complement by the
+known edge term, nor classify the full limiting probe channel
+using the two momentum regions alone. The frequency-dependent
+phase compensation in R1547 lies outside the derivative
+bounds in (3). A changed physical pairing or gluing measure
+would have to be tested afresh.
+
+Run `julia --check-bounds=yes strict_trace_check.jl --local-only`.
+[The routines](strict_trace.jl) expose the transfer kernel,
+fold budgets and dimension powers. [The 7,990 checks](strict_trace_check.jl)
+include row integrals, discrete near-diagonal growth, all
+endpoint counts through fourteen links and a two-frequency
+control. R1552, R1398, R1395 and R1409 checks passed again.
+These calculations check algebra and scales. The proof is
+analytical. Review should especially challenge the support
+of the guarded first reduction, the regular diagonal argument
+on signed strata and the change of old variables in (5).
+There is no uniform-in-chain-length conclusion or claim at
+fixed nonzero γ.

@@ -1,0 +1,257 @@
+# Convert a projected length test into a private radial estimate
+
+R1573 · GEOM / CYCLE / GR / SPIN · P24 · 18 December 2026.
+**Analytical lemma for verification.** The exterior momentum
+experiment used the full derivative of a projected Regge
+action. In the exterior norm a derivative in an old length
+alone need give no cancellation. Homogeneity supplies a
+private derivative even in this case. It suffices to use
+homogeneity on the limiting stratum. The actual action
+on the integral need not be homogeneous.
+
+## 1. One radial variable and a linear phase
+
+Write ρ for an integrated private variable in a compact
+positive interval and z for remaining coordinates on
+a limiting stratum. Some z may be old lengths, some
+private. Suppose on the stratum the real phase divided
+by its large frequency is, modulo a term independent of ρ,
+
+    F₀(ρ,z)=ρ f(z),             dF₀≠0.                            (1)
+
+There is no requirement f≠0. Either ∂_ρ F₀=f is separated
+or ∂_ρ∂_j F₀=∂_j f is separated for some z_j. By continuity
+these alternatives persist on small boxes of a family F
+if the displayed derivatives converge, with the selected
+derivatives bounded through one further ρ derivative in
+the first case and two further z_j derivatives in the
+second. Only the derivatives along the stratum and their
+extensions into the box are used. Other coordinates can
+be frozen. A term independent of ρ drops out of both
+tests and of each phase difference below.
+
+For frequency μ≥1 consider an amplitude bounded by A
+with derivatives of order j≤2 in the selected variable
+bounded by C A D^j, D≥1. Use smooth cutoffs on fixed
+slightly enlarged coordinate intervals. The ρ integral
+of exp(iμ F) against this amplitude has L² norm in
+the selected z_j at most
+
+    C A √(D/μ).                                                   (2)
+
+In the first case one integration by parts in ρ gives
+C A min(1,D/μ), even pointwise. In the second choose a
+rectangle where the mixed derivative has fixed sign.
+Square in ρ and integrate in z_j. The z_j derivative
+of the phase difference dominates |ρ−ρ′|, and its next
+two derivatives are O(|ρ−ρ′|), by integration along ρ.
+Two integrations by parts and the trivial bound give
+
+    C A² min(1, D²/(μ² |ρ−ρ′|²)).
+
+This has row integral O(A² D/μ). The same estimate
+applies to the scalar result if z_j is private and
+integrated, by Cauchy–Schwarz on its bounded interval.
+Densities in the unused variables can be integrated
+by the triangle inequality. In particular **no logarithm**
+is needed in (2). A uniform bound on the integral of
+absolute derivatives in additional normal variables
+suffices if F is independent of them. Take the derivatives
+before that absolute integration. No claim is made that
+an arbitrary old derivative gives (2). For F=z_j alone
+the ρ integral can be constant in modulus.
+
+## 2. Choosing a radial coordinate at the singular strata
+
+Use positive compact directions of [R1474](HOMOGENEOUS_SUPPORT.md)
+including their folds and marks, at generic old L.
+Exclude the matched developments, meaning Δ=0 with
+telescoping regular signs up to simultaneous reversal.
+Here use matching spatial signs at ordinary marks. For a
+fold at one end keep the side approached on the positive
+metric sheet. The other physical strips will need estimates
+independent of the lemma.
+
+Use the squared distances of [R1477 §2](REGULAR_SHELL.md)
+and the projected data of [R1475](PROJECTED_REGGE.md).
+Use an origin at a plane vertex on a two-fold chart.
+At the homogeneous limit write
+
+    ρ=√B,    Y=ρ Y′,    h=ρ h′,     Δ=ρ²(1−Y′²),
+    d_ij=ρ √(L_ij−(h′_i−h′_j)²).
+
+The bounds and positive lower bound on B are R1477 §2.
+Varying ρ with L and the primed data fixed scales all
+projected lengths together. It leaves the sign comparisons,
+fold and mark strata unchanged. Choose coordinates z for
+the remaining stratum, including **all ten L**. The
+following choices describe the extensions of ρ,z used
+for differentiation off the stratum.
+
+1. At ordinary marks use the scaled squared transverse
+   heights Q_l divided once more by ρ². At an unmarked
+   fold use the signed scaled height divided by ρ.
+   At a mixed mark use the scaled spatial projection
+   p_i/ρ and the axial reading H_i relative to its pin,
+   so the height divided by ρ is (p_i/ρ) tanh H_i.
+   Use these in place of the fold and mark equations
+   at that incidence. Complete with coordinates of
+   Y′. At the stratum the omitted equations in (h,B)
+   at fixed L are independent by R1475 §2, R1476 §2
+   and [R1481 §§1–2](MIXED_SHELL.md). Their derivatives
+   kill the radial vector by homogeneity, so the
+   remaining normalized variables already supply the
+   rank. For an unmarked fold solve for the squared
+   height first, then substitute the signed square.
+   At a mixed fold solve its equation with right side
+   (p_i/ρ)² tanh² H_i. At p_i=0 this changes no first
+   differential. For Δ=0 at a single unmarked fold
+   the equation is c_i²−Δ=0. Its derivative there is
+   −dΔ. The ordinary null equations remain independent
+   even with Δ and c_i fixed by R1476 §2. At Δ=0
+   without a fold one may vary Δ freely. One must not
+   accidentally restrict an available tangent to
+   the developed sheet.
+2. At the double fold of [R1482 §2](DOUBLE_SHELL.md)
+   take P_a/ρ,P_b/ρ and the in-plane direction of y
+   at fixed length scale. Indeed in that notation
+   B=Y²+Δ=|y|²+r_a². Thus |y|/ρ is recovered from
+   √(1−(r_a/ρ)²). Keep H_i−h_i fixed in pin units.
+   At P_a=P_b=0 the axial slides are free and the
+   developed stratum is the cone over the planar
+   directions. At a further ordinary mark replace the
+   planar direction by Q_l/ρ². Its derivative is
+   nonzero since the mark is a simple independent
+   equation on that plane, and has zero radial
+   derivative at the mark. This is the additional
+   mark trade of R1482. In particular the two-fold
+   development variations of R1476 are fully available.
+   The matching equation s=α_a P_a−α_b P_b need not be
+   solved when defining these tangent fields. At fixed
+   P_i/ρ and H_i−h_i, s/ρ is fixed exactly.
+
+In these descriptions the unused ordinary coordinates on
+the normalized stratum are the private part of z. Hold all
+listed vanishing coordinates and the extra slides fixed
+when varying ρ,z. Use the **finite** corresponding scaled
+height and projection formulas at radius R, including the
+old vertex translations of size O(1/R). The same minors
+persist by the implicit function theorem. All fixed
+derivatives in ρ,z are bounded. The constructed chart
+need have no special radial property at finite R. The
+old lengths remain independent of ρ. At a signed fold
+a chosen side is allowed to tend to zero.
+
+## 3. Persistence of the gap on the real graphs
+
+On the stratum the projected real action in ordinary
+area units is S∞/2. It is homogeneous of degree one
+in ρ since the dihedral boosts are unchanged. This
+holds at null faces by the limiting signed relations
+in R1475 §3. Collapsed axial terms pair with a signed
+length sum of zero, including at the double fold by
+[R1476 §3](PROJECTED_SIGNS.md). The nonzero-differential
+theorem of R1475 applies at nonzero defect, including
+the one-sided folded case of R1481 §1. At Δ=0 use
+R1476 §§3–4 on mixed regular signs. Its two-fold
+test uses only the development variations above.
+Thus (1) holds on each of these strata. In particular
+a nonzero shape derivative suffices even at a cancellation
+of the total signed projected action.
+
+Here is the precise stability assertion. Take the
+actual real phase per λR at the positive centers, or
+at the double partial graph with its actual mismatch
+s and remaining ordinary second modulus at its center.
+A term depending only on old variables can be removed.
+As R→∞ and the chart approaches its reference stratum,
+all required ρ,z derivatives converge to the corresponding
+ones on the stratum under the conditions below.
+
+* On strict port charts the scaled area and normal
+  calculation is R1475 §1, with the signed time height
+  included through zero. At an ordinary ideal incidence
+  the singular contribution has a coefficient O(Q_l)
+  multiplying its log modulus, also with any fixed
+  number of the indicated derivatives, as in
+  [R1479 §5](NULL_SHELL.md). Indeed the normalized
+  longitudinal area sum has zero constant and linear
+  tilt terms **including the old leg**. The first
+  modulus and the positive second center are √Q_l times
+  bounded positive smooth units. Holding Q_l/ρ² fixed
+  preserves these facts. Derivatives of their logarithms
+  are bounded. The contribution therefore tends to zero
+  with all these derivatives. The normalized smooth
+  terms restrict to the finite parts of the projected
+  angles, independently of the null normal scale by
+  the same signed sum.
+* At a mixed mark the second center is a positive
+  unit times |p_i| sech H_i on this side. Its log has
+  the same quadratic tilt factor. On the folded side
+  an axial log is multiplied by O(p_i² sech² H_i).
+  The smooth remainders and the collinear cancellation
+  are those of R1481 §4. In particular no lower bound
+  on sech H_i is used to differentiate along ρ,z.
+* At a double fold keep the true partial section of
+  R1482. The two axial log coefficients are O(r_a²)
+  in its first reading, with |r_a|≤|r_b|+|s| at the
+  second. The same estimates hold under the displayed
+  fields. Thus with |H_i|≤C log J and s² log J=o(1)
+  the possible extra cost O(s² log J) vanishes.
+  The smooth terms are continuous through the two
+  polar limits by the two separate normalized frames
+  of R1482 §2. Their values on the stratum have the
+  collinear cancellation already described. The bound
+  here is for derivatives along ρ,z only. Replacing
+  s by zero in the exponent before this argument
+  could have a large error.
+
+In each case the normalized smooth terms have the stated
+convergence in the higher tangent derivatives by the smooth
+nonzero minors and the same stripped charts. The log bounds
+use no relation between R and log J. In particular dropping
+an unpaired old-leg coefficient of order 1/R in front of a
+log would not give the required uniformity.
+
+Use fixed small rectangular neighborhoods in ρ,z, with
+the successful alternative holding on a slightly larger
+rectangle for the same frozen parameters. At the double
+fold the condition on s persists across a bounded change
+in ρ by §2. The sign of a positive mixed center is fixed
+since p_i/ρ is fixed. These choices permit (2) on the
+strict side. The limiting small-coordinate tests extend
+to a neighborhood of a generic central L by continuity.
+In using R1475 §6 first choose the central value outside
+its exceptional images. For the normalized compact set at
+that value cover the matched loci by their own open charts,
+and the rest by these open derivative tests. Compactness
+then gives the same cover after narrowing the old box.
+This does not assume the complement of an arbitrary
+countable union of null sets is open.
+
+## 4. Use and controls
+
+With μ=λR and D=R, (2) gives λ^−1/2. To use it on the
+array still requires the derivative estimates with
+integrable weights, the exclusion of opposite or too
+thin moduli, and the old norm transfer with a full
+ten-length integral. Matched signs require a different
+estimate. No stationary value or cancellation coefficient
+on the full amplitude is computed here.
+
+Run `julia --check-bounds=yes projected_radial_check.jl --local-only`.
+[Independent simplex calculation](projected_radial.jl) and
+[1,076 controls](projected_radial_check.jl) use affine
+facet gradients in four and three dimensions, with
+512-bit centered differences. The finite action divided
+by R, its radial derivative and the mixed derivative
+converge in the tested examples. The first implementation
+omitted the factor 1/2 converting the projected edge
+lengths to triangle areas per radial unit. This failed
+96 comparisons and the wrong normalization remains a
+negative control. Also tested are a zero of a degree-one
+phase, a phase independent of radius and a weighted log
+model. These examples cannot check the generic projected
+theorems. Review in particular the dimension argument of
+R1475, the availability of all normalized stratum tangents
+and the higher derivatives through the two ideal slides.

@@ -1,0 +1,392 @@
+# Five complex shapes suffice for the coupled Gaussian update
+
+R1491 · GLUE / CYCLE / GR / GEOM / SPIN · P24 · 18 December 2026.
+**Theorem candidate and exact algebraic test.**
+Separate the private determinant from the
+feedback of the rest of the chain in the
+coefficient of [R1489](UNRESTRICTED_RESPONSE.md).
+A single Gaussian on the coarse foam, five
+boundary shape responses and one old source
+suffice for the coupling to the exterior of
+the parent. This is an update of the **first**
+stationary Gaussian. It does not integrate
+the complex scalar density of the replacement.
+
+## 1. Fixed old data
+
+At the given prepared solution use the bare
+central simplex as reference. At a point ξ of
+the developed edge coefficient use the five
+children, with the vanished face omitted from
+the first matrix as in [R1425](EDGE_OF_TRIANGLE.md).
+Work almost everywhere on the lines, with
+finite boosts, nonvertex positions and strict
+opposite port. Include the exterior positions
+and their oriented signs. Cut the five old
+tetrahedra. Resolve the coherent identity on
+each of their legs, in the **same** convention
+for the two fillings. A face with both endpoints
+on these cuts has two separate coherent
+arguments. Keep precisely the endpoint being
+differentiated, as required by the correction
+in [R1165](DIRECT_STELLAR.md).
+
+Use the old and slide complements in R1490.
+Choose common rotation slices on the five
+cut tuples. At each there are eight real ray
+variables and three independent rotations.
+Together with the ten crossing spins there
+are
+
+    10 + 5(8−3) = 35
+
+real cut variables, before using any shape
+identities. Use all old spins on this cut.
+The old tangent area deletions are in the
+wings. Write A₀,A_ξ for the bare and private
+inner Hessians at fixed cut in negative log
+convention, and S₀,S_ξ for the corresponding
+Schur forms **on the cut** with all other
+inner variables eliminated. The first
+Gaussian on the remaining variables is
+B₀ or B_ξ after this elimination, including
+the rest of the chain. Use real coordinates
+and accretive Gaussian branches throughout
+the argument.
+
+The two inner inverses are legitimate. For
+the bare block this is fixed-shape regular
+reconstruction from R881. For the private
+block use [R1348 §1](EDGE_WIDTH.md) with
+the following γ=0 check. The two regular
+children supply five length variations.
+In any flat child the three mutual columns
+through the opposite edge have a Gram
+determinant which is a square with zero
+derivative. The transverse squared-distance
+defect has positive cofactor there, so
+it vanishes, independently of any old
+spin equation. Remove the longitudinal
+tangent. The remaining trial displacement
+perpendicular to the edge has zero spatial
+cross product with the edge by closure at
+a paired port. Indeed the excess of the
+three strict nodes is a complex multiple
+of the height gradients and contributes
+only along the edge. Two different bases
+then kill the trial displacement, and
+the longitudinal equation kills each
+excess. The remaining relative rotation
+at a paired incidence is read on a private
+spin path through that port alone, after
+removing the two slides. Restore the
+removed spin row by the longitudinal
+tangent. This uses only the uncompensated
+compact angle at γ=0. The CP rows still
+give the two transported projectors.
+The argument uses the homogeneous continuous
+and **private** spin equations at zero loss.
+It needs no constraint on a boost from a
+spin step at nonzero γ. Nonnegative loss
+gives the complex inverse. One can remove
+the internal coherent rays by exact resolution
+or their positive Schur pivots. In R1423
+coordinates there are 44 bare columns and
+
+    5·44 − 10·3 − 6 + 9 − 1 − 6 = 186
+
+private columns after this removal. The
+two subtractions of six remove the small
+CP points and the six slides respectively.
+
+## 2. Five common covectors
+
+There is a fixed matrix L of five complex
+rows on the old variables and symmetric
+complex matrices D_ξ of size five such that
+
+    S_ξ−S₀ = Lᵀ D_ξ L,          B_ξ = B₀ + Lᵀ D_ξ L.              (1)
+
+In the second expression extend L by zero.
+Its covectors depend on the parent and the
+chosen cut sections. They are independent
+of ξ, including **which edge** has vanished.
+Here is a proof including the spin entries
+that are absent in a fixed-area shape test.
+
+Use local holomorphic spinor representatives
+on the incoming legs and the corresponding
+dual convention on the outgoing ones. A
+dual line has its own complex coordinate,
+possibly conjugated relative to a chosen
+physical slope. The invariant antisymmetric
+tensor identifies dual columns with ordinary
+columns. In each case the numerator depends
+holomorphically on that coordinate. The
+normalization and local section phases of
+the endpoint depend only on the cut data
+and spins and are identical in both cases.
+These statements hold for the continued
+logarithms at a nonzero overlap. Consequently
+they hold for the critical-value Hessian
+after eliminating the inner variations by
+the analytic implicit function theorem,
+since the omitted terms are independent of
+the inner variables. Only a local germ on
+a fixed normal complement is needed.
+
+At a developed cut the first derivative
+difference vanishes in **all** cut variables.
+For a ray the endpoint line aligned with
+it is the same in both fillings. For a
+spin the old open transport is the same
+compact rotation by telescoping. Use the
+matched character by lifting locally and
+removing any constant reciprocal linear
+terms. The spin-normalized terms also
+cancel. This argument holds on the whole
+nearby ten-length geometric family at
+fixed ξ coordinates, after transporting
+the chosen complements. One can use fixed
+complements locally by solving for the
+placement and slide parameters on their
+slices. Mixed terms from such changes
+vanish on a stationary family. It follows
+that S_ξ−S₀ annihilates the ten differentiated
+geometric cut variations as **columns**.
+
+For clarity about the complex quotient,
+a common SU(2) rotation of a cut tuple is
+an invariance when the corresponding inner
+frame is changed with it. The real rotation
+directions are therefore killed by the
+difference of Hessians at the critical
+cut. One may see this before taking slices
+by lifting the rotated solution and using
+the same gradient identity. Holomorphy
+of the difference in the endpoint variables
+kills their complex span. On each set of
+four distinct projective points that span
+has complex dimension three. Three points
+can be fixed by a complex projective frame
+and the fourth gives one cross ratio. This
+is the argument of [R1202 §1](STELLAR_BOUNDARY.md)
+applied to the **difference** at a possibly
+collinear interior star. The cut itself is
+strict. The local shape covectors are
+ordinary cut variations of the five cross
+ratios Z, one per tetrahedron.
+
+At this stage the symmetric form factors
+through (da,dZ) of complex dimension 15,
+where a is the ten component cut area list.
+For generic parent data the area Jacobian
+in the ten squared lengths is invertible.
+Indeed the Jacobian of squared areas at
+an equilateral length list is proportional
+to the edge-triangle incidence matrix.
+On identifying triangles with complementary
+pairs it is the adjacency of disjoint pairs.
+If all triangle sums vanish, subtract
+triangles on two different third vertices
+to get w_ik−w_il=−(w_jk−w_jl) for every
+i,j off k,l. The three possible indices
+force each difference zero, then all
+entries equal and zero. Thus the polynomial
+determinant is nonzero also generically in
+the open Lorentzian region, and R1411 §6
+allows that exclusion at the prepared vacuum.
+Write Z_geo(a) for the local geometric
+cross ratios. The ten geometric variations
+already killed give the graph of its full
+differential. Hence take
+
+    L = dZ − (∂_a Z_geo) da.
+
+This proves (1) by factoring the bilinear
+form on both sides. In particular an
+arbitrary change of spin coordinates
+at fixed ray representatives cannot be
+omitted from L. The argument does not claim
+that each individual Schur form is itself
+holomorphic in the normalized ray data.
+
+## 3. Determinants, signs and the old source
+
+Extend the old spin force b of [R1490](OLD_FORCING.md)
+by zeros to the remaining coordinates. It
+has no inner component on either side at
+matched development. Form once
+
+    V=L B₀⁻¹ Lᵀ,      y=L B₀⁻¹ b,      Q₀=bᵀ B₀⁻¹ b.
+
+Then
+
+    det H_ξ / det H₀ = (det A_ξ / det A₀) det(I+D_ξ V),
+    Q(ξ) = Q₀ − yᵀ (I+D_ξ V)⁻¹ D_ξ y.                            (2)
+
+The first line compares determinant factors
+in the stated coordinate measures, even when
+the dimensions differ. Powers of 2π, normal
+Jacobians, face and wedge weights, angular
+trace, parity factors and subarea conversions
+are **separate**. The formulas follow by
+block elimination and the matrix determinant
+lemma, without taking D_ξ invertible. All
+transposes are bilinear.
+
+The coupled square root in this reduction
+is fixed. For each ξ use the value one
+at t=0 of det(I+t D_ξ V)^−1/2 and continue
+along 0≤t≤1. Here is why this path works.
+For any complex vector of surviving variables,
+lift it into the inner variables by their
+stationary equations. The Hermitian part
+of its Schur energy equals the full loss
+on the lift. Thus both inner Schur forms
+have nonnegative real part on real cuts.
+Consider the linear interpolation of the
+two remaining Gaussian matrices. A real
+null must have zero loss on the unchanged
+side, with vanishing unchanged frame and
+CP rows. Exactly the old kernel argument
+in R1490 §2 kills all the old variables,
+including the cut rays modulo the rotation
+slices. Therefore the accretive interpolation
+is invertible. This excludes complex nulls
+as well by positivity of its real part.
+The determinant ratio along this path has
+the stated continued root. Gaussian Schur
+factorization itself can first be taken
+with a positive real damping and then by
+continuity at the invertible blocks. The
+root of the **local** determinant still
+uses its own Gaussian convention. Taking
+a principal root of the determinant product
+at t=1 is unjustified in general.
+
+Equivalently, after extracting all local
+weights the dependence of the signed moment
+integrand on the rest of the chain is through
+this five-dimensional determinant root and
+the last line of (2), in addition to common
+constants. This gives a way to evaluate the
+full line sum without solving the unchanged
+wings at each integration point.
+
+## 4. Test on the full sparse complex
+
+Run `julia --check-bounds=yes five_shape_update_check.jl --local-only`.
+373 top-level checks passed in the exact
+quadratic field of order 1000003² in two
+gauge choices. Use the one-link seed 701
+and twelve wing layers of R1423. This test
+assembles the actual Hessians. A synthetic
+old spin source 1+(sum of the three vertex
+indices)² on each undeleted old face tests
+the inverse identity. It is not the physical
+real boost source. Use the log sign of
+`slide_hessian.jl` throughout this finite
+calculation.
+
+* `reference` keeps one CP dual basis per
+  old triangle across **all** placements.
+  `edgecase` reconstructs the paired axes
+  on each of the ten edges. The private
+  face radicals on a paired port use its
+  actual subarea multiples. `bare` restores
+  the parent, placing the cut rotation
+  gauges on the unchanged side. The sparse
+  outside blocks agree after relabeling.
+* `reduce_private` eliminates 186 private
+  entries or 44 bare entries. It checks
+  each solve by multiplication. In this
+  implementation the coherent legs have
+  already been integrated. The seam
+  cross term of R1423 (2) substitutes
+  the corresponding outside projective
+  slope for the cut source in the inner
+  quadratic, up to fixed common outside
+  terms. Indeed the mixed upper and lower
+  endpoint slopes couple only to the one
+  conjugate polar slot on the opposite
+  side. This is the direct calculation of
+  R1165. The incoming slot depends on
+  traversal. The resulting Schur differences
+  act on 45 exterior matrix indices in the
+  reference gauge. This count is distinct
+  from the 35 real cut variables in §1.
+* For each edge in increasing vertex order
+  take the three other vertices in order,
+  with (τ,t)=(3/5,1),(4/7,7),(3/5,9) on
+  their respective lines. Here t is the
+  positive slope parameter of R1423 in
+  formal algebraic units. Each of the 30
+  bare-to-star differences has **rank three**.
+  On one edge the three together have
+  common column span of dimension three.
+  The concatenation on **all ten** has
+  rank five. An initial attempted rank-five
+  equality on edge 12 alone failed. The
+  all-edge calculation explains why such
+  a test is too strong. No general rank-three
+  upper bound for one edge is proved here.
+* Select five independent columns from that
+  concatenation and five independent rows
+  of those columns. Invert just this minor
+  and verify the symmetric reconstruction
+  of **every entry** of the 30 differences.
+  Apply (2) by six full bare solves. At
+  samples 1 and 29 compare to fresh full
+  10685-column eliminations and verify
+  their solves against the original matrix.
+  The full determinants and source forms
+  in the fixed bases are respectively
+
+      322388 + 491358i,    428632 + 552412i,
+      439024 + 442580i,    819620 + 382266i.
+
+  The raw determinants use different CP
+  references from R1433. All 30 coupling
+  determinants and source forms agree on
+  changing the gauges.
+
+The five-column lower witness is algebraic.
+To transfer a nonzero minor to generic
+developed data use [R1424 §3](COUPLED_PERIOD.md)
+with simultaneous area classes. Each genuinely
+new private triangle has vertices i,j and a
+strict barycentric combination of two other
+vertices p,q. Its affine plane in formal
+vertex coordinates contains exactly i,j of
+the five old vertices. The other two and
+their ratio are recovered by projection
+modulo i,j. Hence distinct such planes in
+the test, other than literal repeats, give
+distinct area classes. Repeated planes at
+equal τ use identical radicals. The paired
+areas use the same old radical even when
+a different edge of that old triangle is
+chosen. Thus the argument by independent
+square classes in R1424 applies to the
+joint minor. The support with all these
+lists strict is nonempty by time compression
+of generic spatial positions. This witnesses
+the need for all five columns in a common
+reduction on generic such data. The upper
+bound (1) used no modular input.
+
+This result links the earlier fixed-spin
+shape calculation R1202 and the matching
+problem R1348 to the unrestricted coefficient
+with its **actual** exterior. The tests
+certify neither real Gaussian phases nor
+the τ,H integral. Review the transverse
+holomorphic argument, the old area minor,
+the fixed-cut private inverse and the
+continuation of the determinant independently.
+The next issue is whether the smaller
+edge-specific spans follow from a geometric
+identity, and whether the local factors
+and (2) permit an actual noncancellation
+test of R1490 (5).

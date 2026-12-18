@@ -1,0 +1,270 @@
+# Separating a Regge filling by exterior momenta
+
+R1394 · GR / GEOM / CYCLE · P24 · 18 December 2026.
+Analytical length and phase lemma. Its purpose is to test
+the small-γ regime proposed in [Magliaro and Perini](https://arxiv.org/abs/1105.0216)
+and [Han](https://arxiv.org/abs/1304.5628). Their scaling
+idea does not by itself resolve the other orientations,
+singular cells or lattice terms here.
+
+Use the balls of [R1391](CORE_CHAIN.md), increasing four
+annular layers to twelve in each wing. This is for
+independent local variables. Keep the same two subdivisions
+in layer two. Use the lengths and vacuum notation of
+[R1393](VACUUM_FILLING.md). All dimensions below are finite
+before taking any semiclassical limit.
+
+## 1. A box with regular ports and central cells
+
+We need an open embedded family with a useful uniform
+property. In wing e let z_e denote the squared pole length,
+x all exterior squared lengths. For a cell PQijk resolve
+the two poles normally off the spacelike plane ijk.
+Write a,b for their positive squared normal lengths and
+d for their projected normal scalar product. At fixed
+x, changing the pole squared length by s changes d to
+d−s/2. The component of the Lorentzian range connected
+to the reference, including collapse, is
+
+    sign(d₀) d ≥ √(ab).
+
+Intersect all these half-lines within the wing. Opposite
+signs give a bounded interval I_e(x) with the reference
+in its interior. Each endpoint is supplied by a collapsing
+cell. At a generic development all the port and collapse
+events are distinct within each wing by
+[R1390 §3](LARGER_LINK.md). These are strict conditions.
+The endpoint
+tests alone do not control a possible null port on the
+Lorentzian side. We arrange positivity on the entire
+box and strict central cells as follows.
+
+Use the convex construction, projection and two insertions
+of R1391 §2 before compressing time. For the second split
+use the child f=ijk with line intersection c, barycentric
+coefficients α. Orient PQ and choose i so that c/α_i<0.
+Outside the segment take c<0 and α_i positive. Inside
+choose a child with α_i negative as there. Take α_j≠0
+and α_k≠0 by genericity. Before normalizing the weights
+of the new point use
+
+    b_P=1−ε, b_Q=ε, a_i=f_i ε, a_j=f_j ε, a_k=1,
+    f_i=−2α_i/c,       f_j=|α_j/(2c)|.
+
+For h=i,j the intersection for the child omitting h is
+
+    c_h = ε (c f_h+α_h)/(f_h ε+α_h).
+
+Thus c_i/ε tends to −1, and c_j/ε to 1/2 or 3/2.
+The new planes pass near P and their projected areas
+stay bounded below since w tends to the midpoint of Pk.
+The two signs are opposite. Let τ be the time compression.
+For fixed small ε, as τ tends to zero we have
+|d| of order ε at these two cells, while
+
+    d²−ab = O(ε² τ²)
+
+by the squared four-volume divided by the base Gram.
+Their near collapse distances 2(|d|−√(ab)) are therefore
+O(ε τ²), with constants bounded as ε decreases when
+τ is chosen sufficiently small afterwards. All central
+cells and tetrahedra are independent of these insertions.
+The central four-determinant squares at the development
+are positive constants times τ², and their Gram entries
+and length derivatives stay bounded. Hence choosing ε
+small first puts the **whole** product of intervals in
+their strict Lorentzian range, including the central
+spacelike tetrahedra.
+
+For this fixed ε every wing port at τ=0 has a strictly
+positive three-dimensional Gram by generic projection
+and choice of insertions. If necessary perturb the weights
+within the strict order and sign conditions just used,
+avoiding the finitely many projected degeneracies.
+Choose τ sufficiently small afterwards. Since all I_e
+then shrink to their reference lengths, every port stays
+strictly positive throughout the box. This last compactness
+step is essential. Opposite signs alone would not prove
+port positivity. Work on the resulting open family,
+with generic separation of endpoints and the nonzero
+determinant of R1393. The R1393 local length proof works
+unchanged with twelve layers.
+
+## 2. The exterior momentum test
+
+On each choice σ of cell signs put
+
+    S_σ(x,z) = Σ_cells σ_c Σ_(f in c) A_f θ_cf,
+
+using the continuously oriented geometric boosts of
+[R840](../112-shape-change/REGGE_PHASE.md), no corner
+constants. Include exterior faces. The positive choice
+means the common developed orientation. At a collapse
+the boosts of that cell vanish. Use a signed exterior-pair
+boost as a coordinate there in place of z_e. In this
+coordinate z_e−z_endpoint is a smooth function with
+a quadratic zero, by the formula for d. All the other
+boosts of that simplex extend smoothly with sign by
+their transverse determinants and positive port norms.
+Every wing has at most one collapse and the central
+cells stay regular even at simultaneous endpoints.
+
+Let z_R(x) be the regular positive vacuum branch of
+R1393. Define
+
+    S_R(x)=S_+(x,z_R(x)),            p(x)=dS_R(x).
+
+For almost every x in its small exterior patch, the only
+stationary point of
+
+    S_σ(x′,z′) − p(x)·(x′−x)                                  (1)
+
+**over x′=x**, varying both x′ and the internal coordinates,
+is the positive choice at z′=z_R(x). At an endpoint impose
+stationarity in the smooth signed coordinates just given.
+Even allowing all signs independently and the entire closed
+box ∏ I_e(x), there is no other match. Interior stationarity
+in a competing branch will rarely be needed.
+
+## 3. A mixed derivative confined to one cell
+
+For disjoint edges a,b of a simplex, the mixed derivative
+of its contribution to S is
+
+    S_ab = Σ_(f⊃a) (∂_a A_f) ∂_b θ_f.
+
+This follows from Schläfli and no triangle containing
+both edges. Thus S_ab is a rational function of squared
+lengths divided by the oriented four-edge determinant,
+by R1393 (3) with a as the distinguished edge. Its
+**square** is rational. At a generic three-plane
+degeneracy it has a genuine pole, since the coplanar
+equilateral test of R1393 gives a nonzero numerator
+for every pair. One can also use the same test with
+a different distinguished edge. At any rank-three
+placement with all four-point subsets independent,
+the normal pair projections for triangle f are
+collinear and nonzero. The variation b_f in R1393
+is proportional to the affine null variation of the
+five-point Gram. Thus the residues as a function
+of the differentiated edge b are proportional to
+λ_r λ_s for b=rs. Symmetry of mixed derivatives
+gives the same conclusion in the first index for
+disjoint pairs. In particular nonvanishing at the
+equilateral test for one edge propagates to all
+disjoint pairs, since the graph of disjoint edges
+of a five-vertex simplex is connected.
+
+For a link edge ij in PQijk take a=ij,b=Pk.
+This pair occurs in **only one** cell of the wing and,
+away from the rims, of the ball. At two different fixed
+positive pole lengths z and z′ the two squared mixed
+derivatives cannot agree on any open set of the remaining
+lengths. To see this take the equilateral test based on
+PQ scaled to squared separation z. The other possible
+degenerate separation is zero, since the pole projections
+on the link plane coincide with equal normal heights.
+The determinant at z′ therefore does not vanish. To
+exclude zeros of other denominators at z′ one can vary
+the coplanar configuration generically with PQ fixed.
+The port and triangle Grams at z′ are then nonzero.
+Indeed for any proper subset containing both poles the
+other one or two points in that subset have freely
+variable distances to P,Q and one another in three-space,
+in an open set. The Gram polynomial at fixed z′>0 is
+nontrivial there. The original residue stays nonzero.
+This proves the assertion after clearing denominators,
+with no analytic continuation of a sign choice required.
+
+## 4. Exclusion of remote lengths and of wrong signs
+
+In each wing reserve five pairs of triangles, one
+quadrilateral with its diagonal ij from each of layers
+3,5,7,9,11. Their four link vertices per pair are disjoint
+and private. The two cells on ij use only z_e and the
+exterior lengths of that pair. Call those exterior
+variables a block. Different reserved blocks use
+disjoint variables. Exterior lengths vary freely here,
+including away from developments.
+
+Suppose some competing z′_e differs from z_e=z_R,e(x).
+Use the exterior momentum in ij in three blocks of
+that wing, avoiding its one possible collapsing cell.
+Variation of ij then does not change any collapsed
+length at fixed signed coordinate. Thus each required
+equality is just
+
+    ∂_ij S_+(x,z) = ∂_ij S_σ(x,z′)
+
+at fixed lengths in the two calculations. For fixed
+z_e,z′_e these are three separate real analytic equations,
+none an identity in its block. Otherwise differentiate
+in Pk for one of the two cells and use §3. Three
+conditions cost at least three dimensions **before**
+forgetting the two scalars z_e,z′_e. No other unknown
+length appears in the three equations. Consequently
+the exceptional exterior data have measure zero.
+For example cover each regular sign region by countably
+many analytic charts. At any zero of a nontrivial block
+function some derivative in its block of minimal positive
+order is nonzero. Use the preceding derivative, which
+vanishes there, and its nonzero partial to cover the
+zero set by countably many smooth hypersurface pieces.
+Independent blocks give the simultaneous codimension
+bound. This argument does not require simple roots or
+a finite number of competing fillings.
+
+It remains to consider z′=z. This is regular. Suppose
+a wing cell changes sign. Choose an edge ij of its
+link triangle away from the rim edges. The derivative
+of the sign difference in ij is nontrivial in (x,z)
+by varying Pk and using §3. Only the two cell stars of
+this link edge matter, meaning the two simplices sharing
+the port PQij. If only central signs change, choose the
+rim edge ij of a changed central cell ABCij. Only this
+one changed cell uses ij. Its derivative is nontrivial
+by differentiating in the disjoint edge AB, allowed
+since the argument at this stage is in free (x,z).
+
+We must still impose all the positive length equations
+S_(+,z_e)=0. In each wing choose one reserved block
+disjoint from the just chosen test variables. This is
+possible since even two adjacent link triangles use
+only four link vertices and the five reserved sets
+are disjoint. That wing's length equation depends
+nontrivially on its block for every fixed choice of
+the other variables in a regular chart. Indeed the
+derivative in its diagonal ij is the sum of two mixed
+derivatives for disjoint edges PQ,ij. They cannot cancel
+identically. Approach the pole of one while leaving
+the other regular, or square a proposed identity and
+use the distinct poles. No other length equation uses
+this block. Thus the sign test and all the length
+equations cost at least 1+dim z dimensions by the
+same analytic argument, first imposing the sign test
+on the remaining coordinates. Projection to x again
+gives a null set. Taking the finite union proves §2.
+
+At the desired point the z Hessian is invertible. If
+desired subtract a further quadratic in x′−x in (1)
+with Hessian L. The full stationary Hessian is then
+invertible whenever S_R″−L is. A generic scalar matrix
+suffices. Compactness of the box in the signed endpoint
+charts and local uniqueness then permit a small exterior
+support containing only this stationary point.
+
+## 5. What the test establishes
+
+The result separates Regge phase gradients on real
+metric charts. Applying it to the original sum requires
+proving concentration on these charts, also near the
+folds, while γ is tending to zero. The fixed-γ argument
+of R1391 does not give this. In particular an orientation
+cut inserted inside the amplitude would change the problem.
+
+Run `julia --check-bounds=yes length_separation_check.jl --local-only`.
+323 rational and incidence checks cover the independent
+blocks, projected signs at two scales and the distinct
+formal roots. The [generator](wing_incidence.jl) is shared
+with R1391. The upper bound on exceptional dimensions and
+the simultaneous embedding are analytic arguments.

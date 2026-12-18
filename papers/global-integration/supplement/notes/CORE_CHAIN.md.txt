@@ -1,0 +1,470 @@
+# Chains of triangles with all three edges internal
+
+R1391 · CYCLE / SPIN / GEOM / OBS / GR · P24 · 18 December 2026.
+Analytical candidate for independent verification. It combines
+the two-node argument of [R1390](LARGER_LINK.md), the three-node
+argument of [R1362](HINGE_SHAPE.md) and the exact sequence of
+[R1384](CURVATURE_COMPLEX.md). Critical points for review are
+the singular angular tests of R1388–90, use of private spin
+steps before central localization, and the parity and phase
+conventions.
+
+## 1. Result and measurement
+
+There are embedded four-balls with arbitrarily many successive
+triangles H whose three edges are internal. Each simplex at H
+contains three interior edges and has **no exterior tetrahedron**.
+Every tetrahedron containing H has four interior spins.
+Consecutive H share an interior edge. There are no interior
+vertices. We obtain the following result at each fixed chain
+length n≥1 and each fixed real γ≠0. No uniformity in either is
+claimed.
+
+Use the ordered real Lorentzian EPRL integration of
+[R1385](FOUR_CELL.md) and [R883](LATTICE_SIGNS.md). Keep
+the full intertwiner identities, dimension per wedge and
+interior face, square root dimension per boundary face,
+all internal spin sums and the full allowed exterior
+half-grid. Use smooth fixed small windows on exterior
+area ratios and raw coherent tetrahedral tuples as in
+R1390, positive at the reference. Use the unnormalized
+projected kets and their counting resolution. There is no
+exterior angle filter. Write Z_J for the integrated squared
+norm. The insertions considered below are optional factors
+exp(i t·j/√J) in the ket, where j lists **all** interior
+spins and t is bounded real. At t=0 this is the unmodified
+interior.
+
+For almost every development in the open family of §2,
+with sufficiently small fixed windows,
+
+    Z_J(0) ∼ C J^(−501n−263),        0<C<∞.                    (1)
+
+Only the two common orientations survive at leading order.
+They add coherently in the amplitude. The signed cross
+term disappears in the measured limit. At each limiting
+developed base and orientation the source response is as
+follows.
+
+* The integrated transverse density is multiplied by
+  exp(−tᵀM t), where M has rank 6n+3 and kernel exactly
+  the edge Bianchi solutions.
+* Of those solutions, 2n+1 independent directions move
+  only hidden lengths. The quotient of dimension 28n+15
+  translates exterior metric fluctuations injectively.
+* A source on H alone costs weight. Sources on private
+  faces of its three edge neighborhoods can cancel that
+  entire cost. The combined perturbation has a nonzero
+  exterior displacement detectable even after averaging
+  the two signs.
+
+These are assertions about a specified measured law.
+They concern relative leading weight and coherent interior
+summation. They do not identify a preferred physical
+boundary state.
+
+## 2. Construction and existence of an open embedded family
+
+Take H_l=(l,l+1,l+2) for 1≤l≤n. Let R_l be disjoint triangular
+cycles of new vertices. Include the three central simplices
+H_l ij for ij in R_l. For each edge e=PQ of these triangles
+let k_e=1 or 2 be its number of occurrences. Attach a region
+called its wing, with simplices PQijk indexed by a triangulated
+surface D_e. Its boundary consists of the k_e incident cycles.
+
+Use five triangular rings 0 through 4. Ring 0 is the first
+incident cycle. Connect consecutive rings by six triangles,
+using on each quadrilateral the diagonal from the lower
+numbered old vertex to the higher numbered new one (number
+positions 1,2,3 on each ring). If k_e=2 the final ring is the
+other incident cycle. Otherwise cone it off with one more
+vertex. Subdivide a triangle in the second layer into three
+and subdivide one of its children again. All vertices except
+specified identifications are fresh.
+
+The join H₁*R₁ is a four-ball. Its three boundary portions
+e*R₁ are three-balls. At an exposed edge e the attachment
+is e joined to a disk along e joined to the boundary of
+that disk. For continuation take the annulus followed by
+a cone to the next core vertex. The cone part joined to e
+is precisely H₂*R₂, exposing the next two portions. Iterate
+and fill the other portions with the capped disks. This
+also proves the asserted ball topology with the subdivisions.
+
+Here are details ensuring that the required inequalities
+can hold **simultaneously**.
+
+1. First work in affine four-space. Start with two triangles
+   in complementary planes with the same interior centroid.
+   Their convex hull has the triangulation H₁*R₁, by the
+   three cones of the second triangle from its centroid.
+   The simplicial facets are the joins of the pairs of edges.
+   At an active edge e the only incident boundary facets are
+   e joined to edges of its cycle. Add y just beyond exactly
+   these facets by moving a relative interior point of e a
+   little away from an interior point of the polytope. The
+   visible cones give e joined to a cone over the cycle.
+   Other active edges keep their facets since none of them
+   belongs to any of the replaced facets.
+2. Subdivide the three boundary edges from y to cycle
+   vertices in order 3,2,1. These edges are confined to
+   the added region. The result is one layer as specified
+   and a smaller cone. Repeat four layers in total. For a
+   convex boundary at each operation first split linearly
+   on the edge, then move the new point slightly beyond
+   exactly the boundary facets through the edge. The new
+   hull facets are cones to the horizon ridges, precisely
+   the boundary stellar subdivision. The split cells keep
+   positive oriented volumes for a sufficiently small move.
+   With this embedded convex boundary the oriented count
+   over any regular interior point is one by degree, so
+   there is no overlap. Equivalently use stability of the
+   finite linear embedding under small vertex moves.
+   Use y as next triangle vertex or cap point. This realizes
+   all attachments before the two local triangle subdivisions.
+3. Take a generic projection to three-space along a prospective
+   time axis. All tetrahedra project nondegenerately. For the
+   selected triangle ijk in each wing write c for the parameter
+   where the projected line P+c(Q−P) meets its projected plane.
+   We can assume a finite intersection off the three edge
+   lines and c≠0,1 by genericity. First insert a point in the
+   relative interior of ijk. Its subdivision affects only
+   PQijk since ijk is in just one cell. All three children
+   have the same c. Choose the insertion so that in the
+   child f to be split next there is a **negative** barycentric
+   coefficient α_i of the intersection if 0<c<1. Indeed
+   that child can be made thin along its old edge. Outside
+   that interval choose a positive coefficient, always
+   available. Relabel vertices of f as i,j,k locally.
+4. Insert w strictly inside PQijk in this child, with affine
+   weights a_i,a_j,a_k,b_P,b_Q all positive. Retain the
+   three simplices on PQ and the new subtriangles. These
+   belong to the ordinary five-piece subdivision. The two
+   omitted pieces lie against the two exterior facets and
+   all interfaces with other cells are unchanged. Thus the
+   abstract disk subdivision is embedded. The intersection
+   for wjk has parameter
+
+       c′=(c+α_i r u)/(1+α_i r),
+       r=(b_P+b_Q)/a_i,       u=b_Q/(b_P+b_Q).
+
+   This follows by replacing i by w in the affine expression
+   of the old intersection and normalizing coefficients.
+   For negative α_i take u in (0,1) different from c and r
+   near the pole, making c′ exterior to [0,1]. For positive
+   α_i take r large, making c′ interior. Avoid exceptional
+   projections of the new tetrahedra by a small perturbation.
+   The other children of the first split still have parameter c.
+5. Compress the time coordinate by a common sufficiently
+   small **positive** factor in signature (3,1). All
+   tetrahedra become spacelike and all four-volumes stay
+   nonzero. The normal projections of the poles off a
+   link triangle have scalar product with limiting sign
+   determined by the sides of its projected plane. It is
+   negative for c in (0,1) and positive outside [0,1].
+   Thus every wing has the two signs needed by R1390.
+   Nondegeneracy, embedding and these strict signs persist
+   on an open set of independent vertex coordinates.
+
+## 3. Incidences and joint absolute convergence
+
+Each wing cell PQijk has precisely the two exterior tetrahedra
+Pijk,Qijk. The eij ports across the surface edges are internal,
+including along a rim where they meet the central cells. Their
+two exterior legs are Pij,Qij. The other internal tetrahedra
+are H_l i. Each of their four legs is internal. The interior
+faces are exactly H_l and e i for each vertex i of D_e.
+All vertices and all edges except the 2n+1 core edges are
+exterior. The n+2 capped wings have 18 surface vertices
+and 31 triangles apiece, the n−1 annuli have 17 and 28.
+Counting gives
+
+    V=30n+21 vertices,       m=62n+34 four-simplices,
+    q=118n+68 exterior tetrahedra,   b=2q exterior faces,
+    d=(5m−q)/2 internal tetrahedra,  F=36n+19 interior faces.
+
+Use the fixed-label Frobenius bound of
+[R783 §2](../111-flat-refinement/FULL_SUM.md) before any
+coherent cuts. Suppress polynomial costs in J. Each internal
+face of degree h costs its dimension to 1−.599h and each
+internal tetrahedron its minimum dimension to .5. For eij
+the latter is O(√J). Charge the three H_l i minima about H_l
+to its own dimension. Its resulting exponent is
+1−3(.599)+3/2=.703.
+
+Write a_e=19−k_e and N_e=max(J,max_i(2j_ei+1)).
+Admissibility bounds the dimension of H_l by a constant
+times the sum of the three N_e at its edges. Summing it costs
+at most C times the product of those three N_e squared.
+This intentionally loose bound separates the wings.
+On D_e adjacent dimensions differ by O(J) by the two
+exterior legs. For N_e≫J all a_e dimensions are comparable
+to N_e and at fixed maximum there are O(J^(a_e−1)) choices.
+In the full link sphere the k_e cap vertices from central
+triangles have degree three each. Subtract them from the
+sphere degree sum to get Σ_i h_ei=6a_e−12+3k_e. Thus the
+power per high maximum is at most
+
+    a_e−.599(6a_e−12+3k_e)+2k_e < −31.
+
+Smaller maxima and all their labels cost fixed polynomials
+in J. Two source derivatives cost at most a constant times
+the square of the largest N_e. These estimates suffice for
+absolute summability and for discarding the tail beyond
+J^B to any requested inverse power by choosing B large.
+They do not take absolute values in the later stationary
+comparison at its leading scale.
+
+## 4. Localization without prescribing interior data
+
+We detail the order since a single high-spin scale across
+the entire ball would lose information, and projections
+of already frame-restricted cells cannot be assumed.
+
+**Work on one wing at a time.** At polynomial cutoff resolve
+coherent directions on internal tetrahedra. Treat interface
+spins and directions as external arguments of the wing
+contraction. All other cells have polynomial bounds. Use
+[R933 §2](SPATIAL_COMPLEMENT.md) on the fully integrated
+wing cells, with closure divided by **that wing's** N_e.
+The exterior wedges entering its two outer nodes grow at
+least like J. On every additional wedge of positive limiting
+ratio to N_e use simultaneous integrated angular saturation
+as in [R1388](EDGE_SPECTRUM.md). This also tests the ports
+on the rim from their wing side.
+
+Here is why R1390 §§3–4 still work on these punctured links.
+
+* The dual graph across the interior surface edges is
+  connected and bridgeless. Each such edge has at least
+  one interior endpoint, hence is on a dual circuit about
+  that vertex. The subdivisions preserve this property.
+  Generic endpoint separation is the local Gram test of
+  R1390 §3 on the finite list of ports and cells, including
+  rim ports. The same deletion argument gives one common
+  squared-length change s_e for the wing and at most one
+  exceptional port, which may be on its boundary.
+* A regular port exists, so the trial pole length is
+  positive. Every surface vertex occurs on at least two
+  edges, thus every triangle has positive area even at an
+  exceptional port. The two signs of §2 force at least
+  one noncompact cell. At a null port each incident wing
+  cell is noncompact by event separation. R1388 §4 then
+  forces N_e=O(J), positive limiting spin ratios and
+  geometric data at every regular port. Indeed the two
+  interior vectors at a regular port of a noncompact
+  cell are on independent axes and cannot close alone.
+  This applies also when the opposite frame escapes, by
+  the unique null line. Propagate from those cells through
+  regular ports into compact cells by closure. No step
+  uses a tuple supplied from a central cell.
+* Choose a vertex on ring 1 and one on ring 3. They are
+  nonadjacent, with private neighbors on rings 0 and 4
+  respectively. Both circuits are entirely inside the
+  wing. For s_e≠0 use the two independent angular tests
+  of R1390 §4. Varying a private neighbor changes its
+  circuit on every open analytic piece and leaves the
+  other test fixed. The projection along the central
+  vector in the five-dimensional Gram description is
+  invertible on variations of the neighbor, precisely
+  because s_e≠0. A singular event involving a circuit
+  replaces that test by its determinant, varying the
+  circuit center. At most one test is so affected.
+  The two equations have codimension at least two prior
+  to forgetting s_e. The argument is in the **original
+  freely varying vertex coordinates**. A private neighbor
+  here can occur in a different wing, since no conditions
+  from other wings are invoked to obtain this null set.
+  A finite union of the exceptions still has measure zero.
+
+In particular outside arbitrarily small neighborhoods of
+s_e=0 and its developed tuples, some bounded regular
+**interior circuit of the wing** fails the unit spin test
+whenever the closure and maximum tests pass. Use the
+compactness argument and full complex differences of
+[R1389 §5](TWO_ANGLES.md). First reduce all e i ratios
+to positive compact intervals as above. Then restore the
+parity grids using integrated singlet zeros, inserting
+smooth cutoffs on closure before restricting frames.
+With those closures the limiting inequalities still
+hold. A rejected face e i here has i strictly interior
+to D_e. Its spin occurs only in this wing and never in
+an interface tetrahedron. Its unit change preserves
+parities. Neither the choice of rejection by angular
+and CP step gaps nor the factors of the other regions
+need be differenced in this spin. The remaining smooth
+cutoffs and dimension factors permit arbitrary orders
+of differences. Use the integrated angular bound before
+any restriction on CP lines. On the chosen circuit only,
+the unaveraged CP integral has exponential loss or the
+multiplier denominator is bounded away from zero. At
+polynomial cutoff this gives rapid rejection even after
+integrating the other regions. The high cutoff can be
+taken per wing with slack for H_l, by §3, so it introduces
+no sharp edge within these differences.
+
+Equivalently this proves rapid error in inserting smooth
+windows on the interface spins and tuples alone, with
+arbitrary small fixed plateaux about the developed ones.
+It also allows the wing frames and private tuples to be
+restricted to neighborhoods of their developed choices,
+retaining **all** local orientation lists for now. At
+s_e=0 every frame is regular by nondegeneracy. To use
+both statements, first insert just the interface windows.
+Then the central factors are still complete integrated
+cells. The proof uses no difference in an interface spin
+at this stage.
+
+**Center.** Each central cell now has three supplied
+tetrahedra eij. Their nine incident wedges are positive
+in ratio units and their tuples approach the reference
+in the shrinking-neighborhood argument. The range of H_l
+is O(J) by the polygon inequality on H_l i. Apply
+[R832 §2](../112-shape-change/EXTERIOR_PHASES.md) and
+R1362 §2 at these three supplied nodes. The frames are
+bounded and the three known vectors at each remaining
+port force its fourth by integrated closure. This
+determines the positive reference magnitude of H_l and
+the ordered tuples, and gives just the developed cell
+choice and its inverse adjoint. Here the three supplied
+nodes can be internal tetrahedra because the argument
+holds pointwise in their coherent records. Choose the
+interface windows small enough for this exclusion.
+Insert central spin and tuple cutoffs before frame
+restriction. Now use the wing conclusion for the remaining
+variables and localize the cell frames and CP variables.
+All retained spins are in strict polygon ranges. The
+estimates can be made to arbitrary polynomial accuracy
+at fixed n.
+
+**Lattice and signs.** A nonconstant relative orientation
+mask on any interior circuit gives a nonresonant unit
+step generically. A neighbor at a sign change has a
+freely varying rapidity with coefficient ±2 in the signed
+sum of successive differences, as in R1390 §4. This
+argument now includes rim and central triangles. Every
+internal tetrahedron has an interior face. Hence connectedness
+of the dual graph forces a single common sign. The two
+common signs pass every admissible increment by R883.
+Specifically differences of compatible doubled-spin
+bits are relative 2-cocycles. They are generated by the
+2n+1 interior edges because the relative second cohomology
+of a four-ball vanishes. They are independent by inspection
+at a private e i. At H_l the increment is the sum of its
+three edge bits. R883 gives trivial character on each
+generator using its entire oriented link sphere. There
+is at least the even exterior pattern, and the number
+of allowed patterns is independent of J locally. Joint
+Poisson reduction on the smooth regular charts therefore
+retains the matched term with nonzero multiplicity.
+Finally a triangle ijk in a wing meets only one cell.
+Varying that exterior spin by a unit separates the two
+global signs generically, since the one-cell boost varies
+and γ≠0. Use the exterior difference estimate of
+[R1383 §3](COUPLED_HINGES.md) for their cross term.
+It applies before changing variables to the exterior tube.
+
+## 5. Joint measured limit
+
+Let D be the signed deficit derivative and B the edge
+operator of R1384. For each e take a face e i with i
+interior to D_e. Its entire circuit contains only one
+interior edge e among the edge variables of its cells.
+The derivative in this column is generically nonzero by
+R1390 (2)–(3), varying longitudinal components of two
+successive neighbors. Thus the hidden columns of D have
+a diagonal minor of full rank. The exterior tuples and
+areas determine every exterior length smoothly on geometric
+data by the tetrahedral inverse in R1390 §5. An infinitesimal
+development fixing them would have DδL=0 with only hidden
+columns available, hence be an infinitesimal isometry by
+R1384. The developed base y therefore has dimension 4V−10
+in the b+5q records. Take scaled normal coordinates U
+about this base as in R1390.
+
+For zero quadratic loss and zero continuous inner rows,
+[R881](RECONSTRUCTION.md) reconstructs length variations
+with compatible seam lengths. The interior spin rows
+require DδL=0, so R1384 identifies a developed variation.
+At fixed y this vanishes. This proves the positive estimate
+R1383 (4) on the full transverse and inner space, **including**
+the hidden lengths in the reconstruction. Invertibility of
+the inner block follows by positivity of the real loss
+and this estimate. The stationary comparison and annular
+bounds of R1383 §3 give an integrable nondegenerate normal
+Gaussian intensity for each sign. The raw b-dimensional spin
+grid can be compared to volume before taking tube coordinates,
+since its steps move scaled variables by O(1/√J) on compacta.
+The powers are
+
+    inner dimension = 44m+5d+F,
+    ket power p = 10m+b/2+4d+2F−(44m+5d+F)/2,
+    norm squared power = 2p+b+4q−(b+5q−4V+10)/2.
+
+Substitution gives (1). The smooth density, strict local
+weights and invertible Hessians make the coefficient positive.
+No independent factorization across the wings is assumed.
+
+## 6. Canceling the cost of a central insertion
+
+At every base and sign σ, R1384 §5 now applies. All length
+variations are available after subtracting a development to
+fix y. The loss kernel is im D=ker B and B has rank
+3(2n+1) since there are no interior vertices. A compatible
+t has a real completion
+
+    −σγ D δL=t.
+
+By the translation argument of R1390 §6 the displacement
+of U vanishes precisely if t comes from the hidden edge
+columns of D. Subtract the dimension of their diagonal
+minor from dim ker B to obtain F−4(2n+1)=28n+15.
+
+Take t_H=1 at a single central triangle. B t has three
+nonzero components. For each of the three edges choose
+three interior vertices of its wing from one surface
+triangle wholly away from the rims. Their boost generators
+span the three-dimensional algebra fixing the edge.
+Indeed the edge vector and the three vertex differences
+are linearly independent in that simplex. Wedging with
+the edge and applying the metric dual gives three independent
+generators up to nonzero scalings. Each selected face
+appears in **only one** edge sum. Thus there is a unique
+choice of the nine compensating coefficients in this basis
+to set B t to zero. Keep a fourth unused interior vertex
+in each wing, including all wings outside this choice.
+Its row of the diagonal minor forces any putative hidden
+variation producing this t to vanish edge by edge. This
+contradicts t_H=1. Hence the combined shift is visible.
+
+The central source and the compensation separately have
+equal positive loss, since their sum lies in the kernel.
+Their mixed log-weight derivative is strictly positive.
+The combined translation changes the second moment of an
+exterior linear statistic after averaging signs, as in
+R1390 §6. These assertions are at a chosen developed base.
+The restoring coefficients depend on it. With coefficients
+fixed at that base the strict mixed response and visible
+second-moment change persist on sufficiently small base
+windows by continuity, whereas exact cancellation is only
+claimed at the chosen base.
+
+This is a response of the original coherent sums to
+specified phases. It does not say the unperturbed theory
+generates the compensating source or propagates fluctuations
+between distant triangles. Every wing reaches the exterior,
+and even a long chain has bounded transverse depth. The
+half-grid, suppression and chart estimates have no mesh
+uniform constants. Interior vertex motion, the physical
+pairing and a low-energy Einstein limit remain open.
+
+## 7. Checks
+
+Run `julia --check-bounds=yes core_chain_check.jl --local-only`.
+The [checker](core_chain_check.jl) constructs the simplicial
+incidences independently of the counting formulas at
+n=1,2,3,5,9. It checks face lists, degrees, tetrahedron
+types, private neighbors, powers and spin budgets, and
+tests rational sign switches for the second split.
+441 checks. These tests do not establish localization
+or verify a particular placement is generic.

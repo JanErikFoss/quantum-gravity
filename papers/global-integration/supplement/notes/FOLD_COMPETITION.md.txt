@@ -1,0 +1,278 @@
+# Removing the exterior Regge momentum test exposes collapsed competitors
+
+R1398 · CYCLE / GR / OBS · P24 · 18 December 2026.
+Analytical candidate, conditional on the real critical
+manifold and lattice calculation of [R1395](CRITICAL_FOLD.md).
+It strengthens and limits the interpretation of
+[R1396](CURVED_RETURN.md). In particular selecting a
+curved Regge phase is different from dominance by
+nondegenerate Regge geometries.
+
+## 1. Measurement and conclusion
+
+Use the same finite balls and small-coupling window,
+λ=Jγ→+∞ and T=√J γ bounded. Keep the exterior vector
+B_J(x) of [R1397](BOUNDARY_NORM.md), with actual
+exterior spins summed in the intrinsic Gaussian and
+the fixed zero-coupling character compensation.
+Measure its contraction K_J(x) with the original
+amplitude at each x. In R1395 (1) this is the integrand
+before the x integration, **without** χ and exp(−iλP).
+Use a nonnegative smooth compact density χ(x) on
+exterior squared lengths. The counted intensity is
+
+    Z_J = ∫ χ(x) |K_J(x)|² dx.                                (1)
+
+There is no selected exterior Regge momentum. There
+is still an exterior coherent test with a specified
+relative phase between spins. This is neither a trace
+over all exterior states nor the intrinsic law of
+R1391. The operator bound R1397 (1) permits rescaling
+the associated positive effect to a contraction.
+
+For almost every x_* near the reference, and a
+sufficiently small fixed patch there, a finite smooth
+list of contributions α exhausts the leading result.
+It includes both common orientations of the regular
+curved vacuum solution, and **at least 2^m additional
+points** with one collapsed cell per wing, where m
+is the number of four-simplices. There may also be
+other stationary lengths, partial collapses and
+orientation choices. We need no claim of enumerating
+the roots of the regular length equations.
+
+Put g=−789n−813/2 and r=2n+1. Uniformly on the patch,
+
+    K_J(x) = J^g λ^(−r/2)
+             [ Σ_α a_α(x,T) exp(iλ S_α(x)) + o(1) ],         (2)
+
+with smooth nonvanishing a_α. This is an absolute
+error in the brackets, allowing destructive interference.
+For (1) one has the relative result
+
+    Z_J = J^(2g) λ^(−r) [ ∫ χ Σ_α |a_α(x,T)|² dx + o(1) ].     (3)
+
+Thus the regular curved branch and the fully collapsed
+choices both have **strictly positive fractions** of the
+leading integrated intensity on these patches. Here and
+below fully collapsed means an endpoint at every wing,
+never that every cell is singular. Fractions refer to
+the diagonal asymptotic decomposition. There is no
+interior measurement assigning a history to a trial.
+The constants can depend on n and the data. The count
+alone gives no estimate of dominance under refinement.
+
+## 2. Working at fixed x and the equations at a fold
+
+In R1395 take x as a parameter. Its first-stage critical
+manifold projects submersively to x also at a fold,
+because a signed boost replaces a pole length there.
+At any point the tangent covers all δx. A complement
+to the remaining tangents at fixed x is therefore also
+a complement in the original transverse calculation.
+The kernel proof works directly with δx=0. For clarity,
+on the full stationary neighborhood F₀ vanishes to
+second order normally and the Hessian kills the whole
+tangent. Thus its restriction to such a complement is
+invertible. The original exclusions also used no x
+integration. The result of R1396 §2 is a smooth density
+on a compact r-dimensional manifold at fixed x, with
+phase S_σ and overall power J^g. It varies smoothly in
+x locally. Signed boost charts avoid boundary terms
+where two choices meet.
+
+Choose a subset D of wings at endpoints, specifying
+the active collapsing cell in each, and write U for
+the remaining wings. For e in D the length
+z_e=g_e(x) is the endpoint and in a signed coordinate t_e
+
+    z_e=g_e(x)+c_e(x)t_e²+O(t_e⁴),       c_e≠0.
+
+Write E_e for the sum of A_(f,z_e) θ_f with the
+cell signs of this particular list. Assign zero
+boost to the collapsed cell. By Schläfli,
+∂_(t_e) S_σ = E_e ∂_(t_e) z_e on either side, extended
+smoothly to zero. Indeed its own oriented boosts are
+smooth and odd there and the cell action starts at
+order three by this identity. Consequently stationarity
+at the specified stratum asks only
+
+    E_e=0, e in U.                                           (4)
+
+The Hessian splits into the regular block ∂_(z_U)E_U
+and isolated diagonal entries 2c_e E_e for e in D.
+Imposing E_e=0 also at a fold would incorrectly remove
+a potential leading term.
+
+## 3. Generic nondegeneracy of every contributing point
+
+Use the five independent private pairs of link triangles
+in each wing from [R1394 §§3–4](LENGTH_SEPARATION.md).
+For any regular such pair with shared diagonal ij the
+derivative ∂_(x_ij) E_e at fixed pole length is a sum
+of two disjoint-edge mixed derivatives. As in R1394
+it is nontrivial on every open domain of the exterior
+variables of the pair at **each fixed positive z_e**.
+The two terms cannot cancel as functions by the
+distinct rational poles of their squares. Signs are
+arbitrary. Only one pair at most can contain the
+collapsing cell of a wing.
+
+Outside a null set of x, for every choice of signs
+and every admissible z_e, some regular reserved
+diagonal has nonzero derivative. Indeed otherwise
+two independent equations hold, using two regular
+pairs. With z_e free, the block argument of R1394
+gives codimension at least two before projecting
+out this one scalar. There are only finitely many
+choices of the pairs and signs. If e is folded, a
+regular pair's diagonal is absent from the collapsing
+simplex, since only its two cells contain that edge.
+Thus varying it still holds g_e(x) fixed. No other
+wing equation uses the varied diagonal.
+
+It follows that (4) is a submersion equation in
+(x,z_U), using one private exterior column per row.
+The solution set has dimension h. Critical values
+of its projection to x have measure zero by Sard's
+theorem. At any regular value the square block
+∂_(z_U) E_U must be invertible, since its kernel
+would be a vertical tangent. For a given e in D,
+adding E_e=0 still gives a submersion by its own
+private column, leaving a set of dimension h−1.
+Exclude its projection too. This proves simultaneous
+nondegeneracy, including the case U empty. These
+arguments are on smooth open patches of the indicated
+strata with fixed signs. A countable cover suffices.
+
+A compact fiber with only nondegenerate stationary
+points has a finite list. Local continuation and
+compactness after shrinking the x neighborhood give
+precisely this list on the patch. When U is empty
+stationarity is automatic. Each of r wings has two
+distinct endpoints. For each choice there are m−r
+regular cells with independent signs and the r
+collapsing signs are identified pairwise locally.
+This gives 2^r 2^(m−r)=2^m distinct points. The
+calculation counts critical data of the first-stage
+manifold, including all the ordered frame choices
+after gauges. The noncollapsed central cells remain
+strict throughout the box.
+
+## 4. Separation of all critical values by their gradients
+
+Here critical values means the actions S_α(x) evaluated
+on the corresponding critical sections. Their numbers
+could coincide at a point. It is their gradients which
+we separate. For regular lengths use the partial x
+derivative of the action at fixed z by stationarity.
+For folded lengths include E_e dg_e. The test diagonal
+below is always chosen to leave the latter terms zero.
+
+If two lists differ in some length z_e, take three
+reserved pairs in that wing avoiding both possible
+collapses. Equality of exterior momenta in their
+diagonals gives three independent equations in the
+sense of R1394 §4. Indeed at any fixed distinct positive
+z_e,z′_e the opposite-edge derivative has different
+poles. The argument allows both unknown lengths to
+vary freely before projection out, so applies also
+to endpoint values. This excludes such a coincidence
+for generic x.
+
+Suppose now all lengths agree. Thus the active folds
+are identical. At least one regular cell sign changes.
+If a wing sign changes take such a triangle ijk.
+Choose ij among its edges which is neither a rim edge
+nor an edge of that wing's collapsed triangle. At
+most one edge is forbidden for each reason. Let ijl
+be the other triangle at this edge. The x_ij derivative
+of the difference uses just these two cells at fixed
+lengths, since this variation cannot change any folded
+length. Its nonidentity for free data follows by the
+mixed derivative in Pk as in R1394.
+
+We verify the freedom needed for this last argument.
+
+* If the wing is folded, the collapse triangle has
+  some link edge not in the union of the edge lists
+  of ijk and ijl. Indeed the only complete triangles
+  in that union are those two. This remains true
+  if all four vertices are shared with the test
+  region. Use that missing edge to enforce the fold
+  constraint while independently varying the lengths
+  of the two tested cells. At collapse all four-point
+  subsets are independent by strict tetrahedra.
+  The rank-three Gram has an affine null relation
+  with no zero coefficient, so the derivative of
+  its determinant in **any** one squared length
+  is nonzero by the adjugate formula. Also no link
+  edge of a collapsing cell is on the rim. This
+  adjustment therefore affects no other wing.
+  Thus the sign equation is nontrivial even on the
+  given fold stratum.
+* If only central signs change, use the rim edge
+  of a changed central simplex. All wing terms
+  cancel, every collapse is away from this edge
+  and only one central cell uses this rim edge.
+  The mixed test with a disjoint core edge is valid
+  again. Each folded length can be varied by using
+  a private edge in its collapse equation, leaving
+  the other central length variables free.
+
+For the sign comparison one must impose (4) on
+the regular wings as well. In each such wing use
+one reserved block disjoint from the two-cell test,
+or from the central-cell test. The five disjoint
+blocks suffice exactly as in R1394. These variables
+remain free and the equation in the corresponding
+regular length is nontrivial in its own block for
+every fixed choice of the remaining variables.
+The sign difference is independent of those blocks.
+Thus its zero and (4) cost at least 1+|U| dimensions
+in the h+|U| variables before projection. The analytic
+argument from R1394 applies without simple-root
+assumptions. For generic x the two gradients differ.
+After the finite-list reduction choose the patch
+small enough to maintain this strict separation.
+
+## 5. Intensity and remaining physical question
+
+Apply real stationary phase in r variables at the
+regular and folded points of §3. The coefficients in
+(2) are the normal density of R1396 (4), times the
+nonzero stationary determinant and signature on the
+fiber. In particular the signed boost chart has
+nonzero tangent speed in the original frame variables
+even when the pole length derivative vanishes. No
+extra vanishing Jacobian of a length integral occurs.
+The same clean estimate gives nonzero coefficients
+at every sign and endpoint. Their dependence on T
+is smooth and bounded away from zero on compact
+sets at fixed n. This proves (2). In (1) the cross
+terms go to zero by nonstationary phase using §4,
+uniformly for T in compact sets. The positive
+diagonal sum proves (3).
+
+In particular the relative weight of the desired
+curved solution in this experiment was not created
+by programming its Regge momentum. However the same
+statement holds for the competitors. The large-spin,
+small-γ scaling alone does not resolve the competition
+from degenerate geometry. Vertices are still all on
+the exterior. To claim a prediction for gravity one
+would need a physically justified state and pairing
+and control of the competition as the bulk grows.
+For example the count 2^m is entirely consistent
+with arbitrarily small weights per point. The
+phase test of R1396 separates a selected regular
+solution. Its dynamical justification is open.
+
+Run `julia --check-bounds=yes fold_competition_check.jl --local-only`.
+The [checker](fold_competition_check.jl) tests both wing
+types, including overlaps with all possible non-rim
+collapses, the missing-edge construction and the
+quadratic coefficient with an odd cubic term. 16
+grouped checks plus incidence assertions. The analytic
+projection, stationary and character arguments require
+independent scrutiny.

@@ -1,0 +1,459 @@
+# The zero-area boundary of the coupled private spin sum
+
+R1456 · CYCLE / SPIN / GEOM / GR / REFINE · P24 · 18 December 2026.
+**Theorem candidate for independent review.** We
+combine the single-edge and vertex estimates
+into a statement about the **union** of the
+ten small-area regions, with all other private
+ratios on an arbitrary fixed compact support.
+This includes exterior positions and the null
+opposite tetrahedron. The limits are ordered.
+No estimate of the entire region away from
+this boundary is inferred.
+
+## 1. Statement
+
+Use [R1432](EDGE_SELECTION.md) with one
+central replacement, generic coarse data
+and its smooth prepared exterior. In
+particular J^a≤λ=Jγ≤C₀√J, T=λ/√J,
+with fixed a>0. Use the one-replacement
+N_J of R1414 and the same bounded exterior
+frequency offsets v. Let Φ be a smooth
+compactly supported test of the ten private
+ratios in j/J, extending through their zero
+faces. Write d_pq for the **doubled** ratios.
+Take a smooth cutoff χ₀ equal to one near
+zero, supported in [0,1] on the positive
+half-line, and insert
+
+    B_ε=1−∏_(p<q) [1−χ₀(d_pq/ε)].
+
+All measurements are on the spins. There
+are no cuts on intertwiners, orientations
+or frames. Define
+
+    C_Φ(T) = ½ Σ_(p<q) ∫_(q_pq(τ)>0) Φ(d(Y)/2)
+                      Σ_(i≠p,q) ∫_ℝ R_pq,i(τ,H,T) dH dτ,         (1)
+
+where Y=p+τ(q−p), τ ranges over the **real
+line** excluding 0,1 and d(Y) uses (1) of
+[R1453](ZERO_SUPPORT.md). The quadratic
+q_pq is its signed squared height over the
+opposite old triangle. The orientation in
+each child is that of the signed development
+at that position. For R_pq,i use the
+R1428 §1 density in dτ dm, m=d_pq, with
+the signed exterior convention in §3 below.
+The integral is absolutely convergent.
+Our claim is
+
+    lim_(ε↓0) limsup_(J→∞)
+       | Ψ_J[B_ε Φ;v] / (N_J log² λ) − K_χ(v) C_Φ(T) | = 0.       (2)
+
+In particular one takes no small-spin
+continuum approximation at an isolated n.
+The factor ½ in (1) is from integrating
+the angular logarithm against d log m.
+Both polarities and all three lines occur
+in each integrand.
+
+## 2. The old sign test on whole strict intervals
+
+First stay away from vertices and the null
+thresholds. By R1453 the only possible list
+with a zero ratio is on an edge line. At
+strict opposite height all its other nine
+ratios are strictly positive. The old limiting
+tests then give precisely the auxiliary
+edge data of R1432 §3. Here one does not
+need a separate signed area margin at a
+strict port. Its derived transverse height
+is positive so the limiting data cannot be
+collinear. At an ordinary incidence on a
+real flattened cell the strict spanning
+planes fix its normal to the pin. On each
+of the three paired ports the two axial
+slides remain free, and the old step fixes
+their relative compact angle.
+
+We need the reversal exclusion for **all**
+strict τ at generic old data. A generic
+pair of metric and τ would be insufficient.
+The ordinary central reversals and simultaneous
+reversal of both regular children are excluded
+by the old derivatives of R1432 §5, since
+their limiting action differences either
+contain a private rim derivative or are
+−2 times the entire parent action. For one
+reversal use the following dimension argument.
+
+The action difference at zero small area is
+±2 times a single strict simplex action S.
+Its ten squared lengths vary independently
+when the old metric and τ can both move.
+Indeed take the five positions of that simplex
+and choose the sixth point by continuing the
+line at the chosen τ. This is invertible for
+τ≠0,1, locally modulo Lorentz motion. Thus
+stationarity would require dS=0 in all ten
+lengths. The real analytic solution pieces
+of that equation have dimension at most
+eight. To see this apply the dimension lemma
+of [R1411 §2](REGULAR_COMPETITORS.md) to the
+ten signed angles of that one simplex.
+
+* Their exponentials are algebraic over the
+  lengths. Conversely their hyperbolic cosines
+  determine the Gram matrix of the future
+  unit normals. Each edge line is orthogonal
+  to the three normals of facets containing
+  it. Thus the edge directions are recovered
+  algebraically up to frame and finite choices.
+  Closing triangles gives all length ratios.
+  Only one overall scale remains, so q≤1 in
+  that lemma.
+* The area derivative has rank at least three
+  **everywhere** here. Keep the four squared
+  edge lengths at one vertex as columns and
+  the six triangles through it as rows. Every
+  pair has a nonzero row on its two columns.
+  Indeed the sum of its two derivatives of
+  squared area is a positive multiple of the
+  opposite squared edge length. Two kernel
+  vectors would have every two-row minor
+  zero. Thus Schläfli leaves at most seven
+  angle coordinates and b≤7.
+
+Consequently n≤q+b≤8. Restoring τ adds one
+dimension, still less than the ten independent
+old parameters. This excludes even isolated
+strict stationary positions of this type at
+generic old data. Use R1411 §6 for the pullback
+to the curved vacuum family. This argument
+inherits the differential transcendence lemma
+of R1411. On any remaining compact strict
+set the gradient gap is uniform.
+
+## 3. Exterior positions and the continued coefficient
+
+Use the R1426 coordinates on an arbitrary
+strict compact interval avoiding τ=0,1.
+Let v₀=q−p, L=|v₀|, and write the three
+other old vertices relative to p as
+t_i v₀+ℓ_i e_i. On an angular sheet write
+c_i,s_i for its readings. The signed projected
+doubled subareas in the paired port i are
+
+    A=τ Lℓ_i−m t_i c_i,   B=(1−τ)Lℓ_i−m(1−t_i)c_i.
+
+The squares acquire the two positive
+corrections proportional to m²s_i² from
+R1430 §3. The positive areas therefore
+start with |τ| Lℓ_i and |1−τ| Lℓ_i.
+The corresponding directed deficits have
+the extra signs sign τ and sign(1−τ)
+relative to the common signed rapidity
+difference. This follows by ordering the
+three oriented subtriangles on the old
+triangle, or directly by axial closure
+with these signed projected parts. Their
+products with the area derivatives in
+Schläfli are the same as on the interior.
+The two regular child signs, relative to
+the interior, are sign(1−τ) on omitting p
+and sign τ on omitting q. The other three
+use their transverse lifts. The signed
+zero-small-spin action is still the parent
+action. In the plane normal to any hinge
+the directed angles telescope on the common
+development by R1411 §5.
+
+It follows that R1426 (4) holds unchanged.
+The nine angular normals use only the three
+axes in v₀^⊥ and their pin normals. Neither
+depends on τ. R1425 §2 and R1430 §2 use
+opposite nonzero longitudinal endpoints and
+the strict ports. The three-leg linear
+equations in each flattened child use the
+signed weights τ,1−τ by the same pole signs,
+so the transverse equation and the nonzero
+longitudinal coefficient from the difference
+of the two edge vectors are unchanged.
+In R1427 §2 the ratio of circle power to
+the two longitudinal barycentric weights
+still tends to L² since both numerator and
+denominator acquire the same sign. In §3
+the small-pole coefficient uses the reciprocal
+**signed** barycentric factors as in R1439
+(3). The term surviving after multiplication
+by (m/L)²/m is the term with the small
+opposite weight. This gives R1427 (5)
+with the same pair of opposite signatures.
+
+For clarity the density in (1) can be
+computed directly as in R1428 §4. Use the
+auxiliary fast determinant and forcing at
+the actual signed position and the nine
+angular normals at each polar line, include
+the stated dimension, parity and Jacobian
+factors and the scalar absolute Hessian of
+R1427 (2). Use **√2 in place of the single
+Fresnel phase**. The two orientations of
+the vanishing triangle invert the positive
+spinor multipliers and preserve
+l₂l₃/|l₂²−l₃²|. The high data and forcing
+are the same for both. The ordered bridge
+calculation in R1409 §4 uses common developed
+frames, independent of the position of Y
+inside or outside. In particular it cancels
+on the same parity grid. The sign on one
+of the two regular cells outside is already
+included in its determinant. One must not
+continue an interior Gaussian by ignoring
+that change.
+
+The compact estimate R1428 and all six
+paired ends in R1431 now apply on the
+indicated strict sets. The R1430 log
+coefficient is still O(m s²) since the
+two signed planar terms sum to Lℓ_i−mc_i.
+The R1431 limiting differential and exact
+axes of vanishing on a matched circuit
+therefore persist. The full-cycle comparison
+uses R1432 §4 with R1453 in place of the
+initial list margins. This proves the local
+law on every such interval.
+
+## 4. An additional ideal pair at the opposite threshold
+
+Use [R1455](OPPOSITE_STRIP.md) at U=oijk.
+At a zero of its height q_pq the regular
+children each have an ideal incidence at U.
+Indeed their time heights are nonzero,
+and the normal of U is a nonzero null
+direction. In the affine G formula the
+spatiality equations on that tetrahedron
+force the normal line of its three-dimensional
+span. Equivalently contract the transported
+area bivectors at the node with a putative
+bounded timelike normal. The faces span
+the null hyperplane so no such normal
+exists. All other G ports are strict by
+R1453. The high slopes are fixed at the
+respective poles and the relative compact
+rotation by the old ijk step. There is no
+new small trace meeting U.
+
+Thus the R1432 §4 support argument uses
+one more normalized ideal pair, exactly
+as in R1325 §3. Its four high legs give
+the integrable u du b db weights. On
+removing preliminary cuts the fixed gap
+in the fast variables includes b−b_* by
+R1455 §2. The small action perturbs the
+high gradients by O(m) on normalized
+nonzero charts. Near vanishing overlaps
+use exact powers with the R1431 loss
+bounds. This argument applies on the full
+support near the null list including the
+side without a strict development. The
+transverse variable u replaces τ. It
+does not assume that every actual label
+near the wall arises from a displacement
+on the strict side.
+
+For reversed signs apply [R1454](NULL_REVERSAL.md)
+in the old derivatives at fixed u. At
+m=0 the signed actions restrict to their
+wall values with O(u²(1+|log u|)) errors
+in these derivatives. The old derivative
+of the central m term is O(m) by R1455
+§4, and the remaining symbols have the
+differentiated bounds there. Hence the
+gap persists on sufficiently small patches.
+The same integrations as R1432 §5 give
+arbitrary decay since λ≥J^a. In particular
+one does not integrate in the collapsing
+longitudinal derivative.
+
+For the continued signs use (1) of R1455.
+At fixed u the old reduction has exactly
+the O(m) correction in the divided phase
+of R1431 §2. At m=0 the limiting angular
+law again holds. For u>0 the shift of τ
+in the m derivative contributes zero,
+since the central action equals the parent
+for every τ at m=0. At u=0 use the regular
+part and u² log u estimate in R1455 §4.
+The same applies to signed partial graphs
+with the discrepancies fixed. In particular
+when a small reading varies on the short
+interval ℓ of R1431 §4, scaled derivatives
+of the additional smooth terms cost O(ℓ)
+with bounded coefficients, by smoothness
+in the ordinary readings. This remains
+true after adjustment of τ by the simple
+height equation. For the two-small-coefficient
+case of R1431 §5 the comparison with D=0
+still costs C |D|/h in smooth norms, with
+h the Euclidean norm of those two radii.
+On the matched graph the value and first
+derivatives vanish on the same development
+and alignment sets for every u>0. Taylor
+division in the angular variables is uniform
+by the preceding bounded derivatives, and
+extends to u=0. Thus the scalar, folded
+and two-entry estimates used in R1431
+hold uniformly. No derivative in u is needed.
+
+More explicitly after the fast, old and
+angular integrations the remaining dyadic
+bound in |N_J| units for n≍N≥1 is
+
+    C K^C u₀² b₀ (∏ P_l^(1/2))
+            √(γN) log(2+γN)/√(1+γN),                             (3)
+
+plus rapidly decreasing shell errors with
+the same summable box weights. Indeed the d
+strips, including the double-zero disk of
+R1431, return the remaining N^−d/2 from
+R1455 (1), and the dimensions and shell
+count are precisely R1428 (3). Bounded
+labels cost O(√γ) times the box weights.
+After summing in N the cost is at most
+C log²(2+λ) times those weights. Hence
+the part u≤η is uniformly negligible in
+the limit η↓0 at the normalization of (2).
+The b boxes sum independently, including
+when b/u is unbounded.
+
+For u bounded below use the ordinary strict
+calculation at the matched b. The leading
+density is integrable up to the wall also
+in absolute value. In fact at zero small
+area, on any line, R1455 §2 gives a uniform
+inverse for the full first Hessian in the
+ordinary variables and b−b_*. The aligned
+linear test for the ordinary gradients
+already detects this last variation. The
+measure then contains u b_* du=O(u²) du.
+Changing to dτ gives O(√q_pq). The six
+other slides have the same two exponential
+end factors as the strict calculation, and
+the scalar inverse square roots at the two
+finite branch points are unchanged. The
+old Gaussian forcing has modulus at most
+one by accretivity. This proves integrability
+also at joint ends. Taking u down to zero
+in the strict formula is now justified by
+(3). Any smaller upper m threshold needed
+on a fixed compact piece can be used for
+coefficient extraction, since the omitted
+fixed band costs only O(log λ) there.
+This gives the whole local law through U.
+
+## 5. Putting the spin tests together
+
+At a vertex the estimate of [R1434](COUPLED_ENDPOINT.md)
+on the extracted density is valid on the
+exterior approach too, with |τ| or |1−τ|
+as appropriate. To check the change at zero,
+the three restored spoke areas have slopes
+given by the same positive constants in
+|τ|. Their ordered central planes reverse
+together. In the limiting angular calculation
+use the other occupied pole in each adapted
+frame. This inverts the diagonal multiplier
+in the real-null equations of R1434 §2.
+The same equations are obtained by choosing
+the real transverse coordinate at that pole,
+with the corresponding signed slide columns. The two
+fixed coincidences and the inequality l₂≠l₃
+are unchanged. At the two normalized ends
+of the free slide the lower and upper tests
+of R1434 §2 simply trade places. In the closure calculation of §3
+the source columns can change sign, leaving
+the same injectivity. The limiting regular
+child omitting the vertex has unchanged
+sign. Thus the powers in §4 give |τ|^−1/2
+on either side. Interchange endpoints at one.
+This proves absolute integrability in (1).
+There is no infinity in that integral since
+d_pi=|τ| A_pqi and Φ is compactly supported.
+
+Let V_η be a smooth union of the five
+four-spoke vertex cuts of R1452 equal
+to one near those lists. The estimate there
+for V_η Φ B_ε has the same C√η limsup,
+**uniform in the constant for ε**, taking
+J large at each fixed ε,η. Here is why
+one can use two cutoff scales. On the
+high plateaus every nonspoke is bounded
+away from zero, so B_ε depends only on
+the four spoke ratios. On their smooth
+dyadic shells all derivatives in the shell
+units are uniformly bounded. A derivative
+of χ₀(d/ε) has support only at d≍ε.
+The three comparable active weights in
+R1450 vary on their own scales and its
+smaller spin is held fixed after the first
+tests. On the other charts all differentiated
+weight directions are in shell units or
+smaller. Bounded labels use their lattice
+values. Thus R1451 retains the same bound.
+Any preliminary cutoff errors need only
+be rapid for each fixed pair of cutoffs.
+
+Outside these vertex cuts, compactness and
+R1453 give a finite cover of the remaining
+zero-label boundary by strict edge charts,
+opposite-wall charts and sets of rapid error.
+For each fixed η this covers B_ε Φ(1−V_η)
+for all sufficiently small fixed ε. Use a
+smooth partition and the preceding local
+laws. Their sum has the coefficient (1)
+with 1−V_η inserted because B_ε=1 on
+every contributing line. Removing V_η
+in the coefficient costs O(√η) by the
+endpoint bound. Now send η to zero. This
+proves (2) without taking a limit of the
+unrestricted sum or assuming that the
+complex line contributions reinforce.
+
+## 6. Controls and remaining physics
+
+Run `julia --check-bounds=yes edge_boundary_check.jl --local-only`.
+685 new and 218 shared checks include the
+six-point action at 1152 bits on an interior
+segment and both exterior rays. The shared
+routine now uses the correct sign for the
+child omitting the first endpoint beyond
+the second. The initial direction (3,4,1)
+after normalization was outside a strict
+spatiality inequality. The test preserves
+that failure and uses (3,1,1/5) instead.
+The two offset scales reverse the ordering
+of m and the opposite squared height. All
+eight small lift masks are tested. The
+combined local replay with the other action
+callers and R1453–55 passed 16983 checks in
+17 sets. Through R1452 the cumulative replay
+passed 432410 checks in 578 sets before the
+exterior sign extension.
+
+The key review obligations are the uniform
+Cauchy estimates in the two cutoff scales,
+the signed orientation at exterior positions,
+the derivative and lattice estimates through
+the double ideal port, and the R1411 dimension
+argument. Tests of formulas do not certify
+those arguments. R1433 gives a nonzero
+response for some Φ. General Φ may give
+zero. The constant test is outside (2).
+Even for compact supports one must control
+the complementary all-positive region before
+deducing the response of the unfiltered
+amplitude. Far-spin escape, cancellation,
+normalization, physical pairing and the
+continuum Einstein limit remain open.

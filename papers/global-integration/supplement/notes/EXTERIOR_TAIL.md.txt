@@ -1,0 +1,340 @@
+# High private spins with no selection of exterior momentum
+
+R1571 · CYCLE / SPIN / OBS / GR · P24 · 18 December 2026.
+**Analytical bound for verification.** We combine the
+transverse compression of the growing spin integrals with the
+exterior diagonal estimate. The order of the operations is
+important. The old transfer survives the displacement of the
+large-spin centers. We use no real private oscillation gain.
+
+## 1. Estimate
+
+Use the original one-star experiment and generic narrow data
+of [R1569](EDGE_TRACE.md). Throughout the allowed old parent
+box impose also the geometric rank and incidence conditions of
+[R1474](HOMOGENEOUS_SUPPORT.md) and R1477–82, and the strict
+projected rim or excluded ends of [R1473](EDGE_MASS.md) on
+each edge. These are the geometric strata and minor tests,
+without any hypothesis about real stationary points of the
+projected action. The finite algebraic exclusions can be made
+before narrowing the box as in R1563 §2. For transversality
+of a projection take regular values on each of the finitely
+many smooth semialgebraic strata and avoid the closures of
+the exceptional images. All chart bounds are on the resulting
+compact normalized supports. Keep n_chain fixed,
+
+    r=2 n_chain+1,     λ=Jγ=T√J,       T>0 fixed,
+    P_J=J^(−789 n_chain−422) λ^−((r+1)/2).
+
+Write n for the ten doubled private labels, Φ a bounded
+smooth family on a common compact annulus of the closed
+orthant with smooth extensions. Retain the original parity
+lattice, counting contractions and continuous measures, with
+the compensated intrinsic exterior state and fixed bump b.
+With the spin regulator removed, for any fixed K and
+
+    λ^(1/10) ≤ R ≤ J^K,
+
+we obtain
+
+    ‖b K_J[Φ(n/(JR))]‖_L²(dx) ≤ C P_J R^−(5/2).                (1)
+
+Thus the entire smoothly cut high tail is o(P_J), even with
+symbol growth R^s for s<1/2 as in R1489. Indeed use a smooth
+dyadic partition and the triangle inequality. Above J^K use
+the absolute maximum moment at s<s′<1/2 from
+[R1410 §2](FREE_CORE.md) with its polynomial J cost, choosing
+K sufficiently large. A growing lower cutoff is essential
+in (1). It is not enough to sum the remaining annuli.
+
+## 2. Combining the two estimates
+
+Use the wing comparison on the full old charts, including
+signed folds, exactly as in [R1563 §2](PASSIVE_STRIPS.md).
+There is no momentum localization or shrinking pole window.
+For the private comparisons use R1474, retaining original
+label increments. Its leading directions have all entries
+positive or lie on a finite list of one-missing profiles.
+Take collars of the latter as in [R1487 §2](MISSING_CYCLE.md).
+All other coordinate walls are excluded, so a finite cover
+by positive compact charts away from these collars suffices.
+Use the ordered comparisons there of R1477–82, including
+integrated angular tests before CP cuts. Fixed-gap errors
+are rapid uniformly at fixed exterior lengths, allowing
+polynomial counts and absolute rapidities truncated at
+C_N log J. These comparisons use the old bases supplied by
+the wings and the active old steps. In the absence of a
+prescribed momentum all signed old lifts must be kept.
+
+After fixed chart localization use [R1570 (2)](EXTERIOR_RECOVERY.md)
+to recover the value at x₀, so actual exterior x is integrated
+during the normal changes. Apply the formula before taking
+scaled normal derivatives. The derivative insertions (3)
+there are absorbed in a fraction of the loss after any
+transfers. Equivalently use it on the surviving matched
+integrals with the original spin coordinates and overlaps.
+In the missing collar use it before the slow small-label
+tests of R1487 §3. In those tests the auxiliary base, old
+readings and actual x are fixed. Use a finite kernel
+regularity chosen after the orders in all transfers.
+
+We detail the coexistence of the coordinate requirements.
+Choose a diagonal q_e in every wing as in R1563 §3. Its
+two incident cells are regular, its length is absent from
+the collapsing cell and from every central argument.
+Use tangent signed old variables l, ordinary pole lengths
+on regular charts. Each endpoint change z_e=g_e(x)±l_e²
+is independent of **all** q. The seven parent exterior
+entries and three poles still give ten independent L
+directions in (x,l) by the private endpoint trades of
+[R1553 §5](STRICT_TRACE.md). In a folded wing retain l_e
+and use that trade, with a bounded inverse. In a regular
+wing the pole itself may move in a normal variation.
+Restore (x_t,l) as parameters on the partial section
+after choosing the normal columns. Here x_t denotes
+tangent exterior data.
+
+Concretely, first take the wing deviations of R1410 §§4–5
+about the actual old (x,l_actual), with the passive cut
+records as in that proof. This leaves all nonwing data
+independent of q. In these coordinates put the growing
+columns in the nonbase pins, using the actual occupied
+columns on paired ends. Complete the old compression by
+old coordinates and additive shifts. The old length
+changes needed for the minors of R1477 §2, R1482 §2
+and R1486 §2 use only L, leaving q among the untouched
+exterior entries. The other old tangents can be taken
+unchanged. A smooth complement can be chosen by extending
+the nonsingular old minor by the other ambient axes.
+This choice can be made independently of q since the
+wing deviations on the section are zero and all remaining
+section data in the change are independent of q.
+In particular the change preserves the derivative at
+fixed actual passive arguments, even off the section.
+The ordinary old columns still span a complement to the
+fixed-heavy tangents, as required by the old inverse.
+One can keep actual x independent of the small angular
+complement in R1486 §3 by adding that complement at the
+displaced base. No polar change differentiates a Gaussian
+in a small angular direction.
+
+Let B be one plus the sum of absolute rapidities on unit
+boxes, and A≥1 the size of a dyadic first annulus in scaled
+loss errors and the **true** scaled gradient. A=1 includes
+the center. The estimates used below give
+
+    √J (|x−x_t| + |l_actual−l| + |w_wing|) ≤ C(A+B)^C,          (2)
+
+where w_wing includes the actual passive deviations from
+the wing family. Indeed the old shifts have size O(A+B)
+in √J units. The heavy shifts cost O(A+√R B) in √(JR)
+units, giving the same bound in old units. Graph values
+of the old wing records are the old metric values even
+on a partial central section. The smooth old changes retain
+(2) with fixed q derivatives. In outer fast annuli of
+R1486 §5 use the fast radius also on the right.
+
+Set v=√J(x_t−x₀) after the normal transfers, as in R1570 §4.
+The kernel and its q derivatives then cost polynomials in
+A,B, with |v|≤C(A+B)^C. At fixed v use translation of the
+exterior norm. Extract exp(iλ S_w(x_t,l)) for the signed
+wing action only. Each positive q derivative of the
+remaining exponent costs a polynomial in A,B **independent
+of R**. In fact by R1410 (4) its bound is
+
+    C [J |w_wing|² + λ(|w_wing|+|x−x_t|+|l_actual−l|)].
+
+The last two terms account for changing the reference
+metric in the differentiated wing action. The central
+part is fixed. For a scaled first gradient row take one
+normal derivative of the wing identity, costing at most
+C(1+√J |w_wing|) since the step on old entries is at most
+J^−1/2. Higher scaled derivatives are bounded. Here one
+differentiates the original exponent before removing S_w,
+so only the bounded unscaled derivatives of the smooth
+wing phase are needed in the real part. The same estimates
+hold for the scaled loss errors by their simple vanishing.
+They apply to the raw rows of R1482 before its slide change,
+in ambient coordinates chosen as above. A heavy row in
+those coordinates differentiates no q-dependent heavy term.
+A small angular row at fixed base sees no wing term.
+
+Consequently the estimates persist through first transfers.
+On a gradient partition the coefficients in scaled units
+are the conjugate gradient divided by its squared norm.
+Scaled derivatives preserve O(1/A) and a fixed number of
+q derivatives costs only polynomials in A,B by the quotient
+rule. They can hit only that many factors, independent of
+the number of transfers. On a loss partition retain
+exponential decay. As in R1570 §3 the number of factors
+from recovery is immaterial after absorption of their
+undifferentiated powers. This gives arbitrary A decay
+with polynomial B costs, also for the v volume. Compute
+the absolute volume on each differentiated support at
+the given parameters. There is no differentiation of a
+volume bound and no common ball charged for moving centers.
+
+Thus with a uniform integrated bound for these derivatives
+through order two in each q, apply [R1563 (1)](PASSIVE_STRIPS.md)
+at fixed v then Minkowski in v. This costs
+
+    C λ^−r/2 (1+log λ)^(r/2)                                    (3)
+
+in place of the shrinking pole windows. The proof squares
+in l and integrates in q first. It uses differences of the
+actual signed wing actions and never takes an old pole
+derivative of the private integral. This is why the
+R-per-derivative cost for a general tangent in R1483 or
+R1486 does not get raised to a power proportional to the
+number of wings.
+
+## 3. Positive directions
+
+The following uses the first comparison in each chart,
+including charts where a subsequent tangential gap was used
+in the momentum experiment. We need no such gap here.
+
+* Use [R1477 §§2–4](REGULAR_SHELL.md) and
+  [R1478 §§1–3](FOLD_SHELL.md) on strict ports,
+  [R1479 §§2–4](NULL_SHELL.md) on ordinary null pairs,
+  [R1480 §§1–2](SEPARATED_FOLDS.md) on disjoint folds
+  and marks, and [R1481 §§2–3](MIXED_SHELL.md) where
+  only one incident child is folded. For m≤4 marked
+  pairs the tested variables are 180−m heavy deviations
+  a and the remaining old deviations w. Put u=√R a.
+  Hold the two actual moduli of each pair fixed during
+  these transfers, using an axial reading at a finite
+  mixed end. A second modulus has signed center b_* and
+  deviation e. The compact comparison controls
+  |u|+|w|+√R |e| by loss errors and the ordinary gradient
+  in u,w in per-J units. The actual real perturbation
+  in the gradient costs Cγ√R B, and only Cγ B in old
+  rows. Hence on the above annulus
+
+      √J (|u|+√R |e|) ≤ C(A+√R B),     √J |w| ≤ C(A+B).
+
+  For the second inequality use the old rows at fixed
+  heavy variables. Their mixed entries against a,e are
+  bounded in **unscaled** variables. At fixed moduli and
+  tangents the true gradient separates points in u,w
+  by a uniform multiple of their distance. Its derivative
+  on a small convex chart is close to the invertible
+  compact block since the perturbation costs O(γ B).
+  For large |u| use smallness of a in the heavy block
+  and independence of that block from w. Thus each
+  tested dimension in u,w costs O(A/√J) by diameter.
+  This argument also gives the annular transfer used in
+  §2. In stationary units the gradient is of size A
+  unless loss suffices, and the higher derivatives are
+  bounded. The untouched second modulus costs at most
+  C(A+B)/√J per pair by the first inequality. Its
+  polar density b₂ db₂ allows any fixed log powers
+  since b₂ |log b₂|^j is bounded. The first modulus
+  weight and the bounded axial ranges are integrable.
+  This argument keeps spatially opposite signs as well.
+* At a double fold on the same mark use the raw test
+  and its left inverse of [R1482 §§3–5](DOUBLE_SHELL.md)
+  at fixed mismatch s and m≤1 further ordinary marks.
+  The same estimates now hold for 179−m heavy
+  deviations, with |s| added to |e|. Use the raw rows
+  including the two extra spin rows for the transfers
+  before the volume change. Each of s and e costs
+  C(A+B)/√J. The two-slide weight after this change
+  is bounded by α_a² α_b²/√(α_a²+α_b²) per pair of
+  rapidity differentials, integrable with all fixed log
+  powers since α_i=sech(H_i−h_i). The mixed orientation
+  exclusion in R1482 §5 is unnecessary.
+
+The replacement measure adds J^100 R^80 and 231 first
+normal half powers in J, as in R1477 (5). We recover the
+same J power since all missing heavy widths were paid
+in ordinary units. The R exponent is 80−(180−m)/2≤−8
+in the first case or 80−(179−m)/2≤−9 in the second.
+After (3) and retaining the unused real scalar width
+the total bound in units of P_J is
+
+    C R^−8 √λ (1+log λ)^(r/2).                                  (4)
+
+## 4. A missing direction
+
+Use n now for the single smaller doubled spin. Apply
+R1487 §§2–4 with the full old sections and replace its
+window factor λ^(1/20) by (1+log λ)^(r/2) by §2.
+Here are details on this substitution.
+
+* On the collinear auxiliary charts use
+  [R1486 §§2,4](COUPLED_WIDTHS.md) with 165 heavy
+  shifts and the old shifts. The large forcing is in
+  the former, so (2) follows also when n≤C R B².
+  In this range the trace on a nonzero normalized chart
+  perturbs only the heavy block by O(B²/J) in its
+  scaled Hessian. At a small overlap keep the powers
+  and absorb derivatives in their loss, including
+  n=0 separately. The old phase subtracted for q is
+  the wing phase even on opposite regular signs.
+  The trace itself is independent of q. The remaining
+  per-label cost apart from the old logarithm is
+  R^−(21/2) √γ (n+1)^4 by R1487 (2), since
+  63+9−165/2=−21/2. Summing gives C R^−(11/2) √γ
+  with integrable extra B powers.
+* At n≈N≥c R B² use the R1487 §3 nonpassing estimates.
+  Azimuth exclusions occur at fixed old data. In
+  the outer fast region (2) can cost the fast radius,
+  and the inverse powers of that radius absorb it.
+  In the slow exclusions on the untranslated base the
+  fast variables are bounded by C√N in stationary
+  units. Thus the q derivatives and the v volume
+  cost at most a fixed polynomial in N,B, absorbed
+  by taking more slow transfers. The original large
+  phase on this base is independent of the slow
+  readings at zero deviations. No q derivative
+  hits an unremoved wing oscillation of size λ.
+  These costs fit the preceding small-label bound.
+* In the passing region use the translated annuli
+  R1486 (2)–(4). They give (2) and the diameter bound
+  for the heavy, old and 9−d angular normals. For
+  d≤3 discrepancies use C(A+√R B)/√N in each strip
+  and the radial minors of R1487 §4. One inverse
+  radius per double port still leaves integrable
+  logarithmic moments. The n powers total
+  4+1−(9−d)/2−d/2=1/2. The dyadic cost is thus
+
+      C R^(−21/2+d/2) √(γN) (1+log λ)^(r/2).                    (5)
+
+  Sum geometrically to N≤C JR, obtaining at most
+  C R^−(17/2) √λ (1+log λ)^(r/2).
+
+For future use, (4) and (5) hold also at R₀≤R≤λ^(1/10)
+with the same hypotheses. In this range the R1487 §4
+deep pairs gain λ^−3/4 up to log powers and the
+three-affected-port case gains (R/N)^(5/4) in (5).
+Both are summable in R with an extra inverse power of λ
+of some positive order, as are the small and nonpassing
+bounds since √γ=T/√λ. These statements concern the
+specified discarded pieces only.
+
+Finally (1+log λ)^(r/2)≤C_r λ^(1/20) for fixed r,
+and λ^(11/20)≤R^(11/2) in the high range. This proves
+(1) from (4) and §4. No pointwise estimate on a modulus
+inside the initial spin sums is implied.
+
+## 5. Scope and verification
+
+Run `julia --check-bounds=yes exterior_tail_check.jl --local-only`.
+[13,301 controls](exterior_tail_check.jl) check the powers,
+an exactly displaced two-block model with a failed control
+when q enters the heavy curvature, and fold row bounds
+on sampled grids. The fold estimate itself is analytical
+in R1553. R1570, R1483, R1482, R1481, R1479, R1487,
+R1486 and R1563 suites passed. Review in particular the
+choice of old complement, the compressed inverses at
+ideal ends, the q derivative after transfer and the
+normal independence of the recovery kernel in the small
+angular tests. No statistical estimate is used here.
+
+What remains for the constant test is the intermediate
+range up to λ^(1/10). There a real oscillation gain or
+another cancellation estimate is essential. Neither
+the full exterior trace nor its high tail selects the
+physical pairing. Fixed nonzero γ and a refining chain
+are outside this limit.

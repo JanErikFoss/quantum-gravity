@@ -1,0 +1,473 @@
+# An unrestricted original-cycle response at one stellar replacement
+
+R1489 · CYCLE / SPIN / GEOM / GR / REFINE / OBS · P24 · 18 December 2026.
+**Theorem candidate for independent review.**
+We remove the private spin test in the curved
+exterior experiment. The logarithmically
+enhanced coefficient is carried entirely by
+old edge lines. Its signed total could vanish.
+The estimate is at a specified absolute scale,
+so this possibility changes what can be inferred
+about correlations.
+
+## 1. Statement
+
+Use the Lorentzian EPRL array, original contours,
+counting joins, exterior normalization and
+generic prepared coarse vacuum in [R1472](COMPACT_RESPONSE.md).
+Replace one central four-simplex by its five
+children in a fixed finite chain of size k.
+Take squared exterior lengths x and the
+old stationary Regge action S_R(x) (the R
+in its subscript here denotes Regge). Write
+
+    J^a≤λ=Jγ≤C√J,   a>0,      T=λ/√J,
+    X=√λ(x−x_*),             p=dS_R(x_*)+v/√λ,
+    W=S_R″(x_*)−κ I,
+    N_J=J^(−789k−422) λ^(−195k−211/2) exp(iλ S_R(x_*)),
+    K_χ(v)=∫ χ(X) exp(i Xᵀ W X/2 − i v·X) dX.
+
+Use the smooth compact bump χ and the linear
+plus quadratic exterior phase of R1396.
+The center momentum is supplied. With **all**
+internal labels, intertwiners, frames and
+directions summed or integrated, the claim is
+
+    Ψ_J[1;v] / (N_J log² λ) = K_χ(v) C_T(1) + o(1),             (1)
+
+uniform for bounded v and with any fixed
+number of v derivatives. The coefficient is
+
+    C_T(1) = ½ Σ_(p<q) ∫_(q_pq(τ)>0) Σ_(i≠p,q) ∫_ℝ
+                        R_pq,i(τ,H,T) dH dτ.                    (2)
+
+In (2) p,q denote vertices. Use exactly the
+signed density, projection test and lattice
+normalization of R1472 (2), including both
+polarities and the two exterior portions of
+each line. The inserted point lies at
+p+τ(q−p). The two vertex positions have
+zero measure. The sum and integrals in (2)
+are absolutely convergent by [R1473](EDGE_MASS.md).
+Absolute convergence of the physical array
+at **fixed** J comes separately from R1410.
+The principal new estimate here is uniform
+control before extracting the coefficient.
+
+In fact (1) holds with 1 replaced by a smooth
+test Φ of the ten private j/J on the closed
+orthant whose rescalings on each fixed annulus
+have all smooth seminorms O(R^s), 0≤s<1/2,
+at radii R≥1. Insert Φ of the ten developed
+areas on each line in (2). A smooth extension
+through the coordinate walls is understood.
+This includes the constant test with s=0.
+
+## 2. Joint estimate needed
+
+For any bounded smooth family supported on
+a common compact annulus in doubled private
+labels divided by JR, and any fixed K,
+
+    |Ψ_J[annulus;v]| ≤ C′ |N_J| R^−3 (1+log λ)²,
+    R₀≤R≤J^K.                                                   (3)
+
+The bound is on a complex number after
+integration. It has no absolute values
+inside the original spin sums.
+
+By [R1483](POSITIVE_SHELL.md) and the compact
+boundary exclusion of R1474, it suffices to
+work on the finitely many one-missing collars.
+First use a fixed angular partition containing
+those directions, then shrink to the relative
+widths in [R1487](MISSING_CYCLE.md). Any
+remaining positive portion has its own fixed
+lower bound and the other coordinate walls
+are excluded with rapid error. The rapid
+errors in absolute units throughout can
+be absorbed in (3) by choosing the order
+after K, since 1/abs(N_J) is polynomially
+bounded. R1487 gives (3) except on its
+retained trace charts with R≤λ^(1/10).
+These include arbitrarily large n/J, where
+n denotes the smaller doubled spin.
+
+In those charts the exact real phase on
+the partial graph of [R1485](RELATIVE_AREA.md)
+is a coarse phase, possibly an additional
+term depending only on the ten old lengths,
+and Λ G, Λ=γ n. Apply [R1488](FIXED_PARENT.md)
+before doing any angular estimates. Both
+opposite regular signs and wrong signs
+outside the star have the gaps there.
+Joint reversal may be kept. This restores
+the old pole power, removing λ^(1/20)
+from R1487 (3). The local phase remains
+unchanged by the pole transfers. The real
+parameter in G is δ=n/(JR), sufficiently
+small. In particular there is **no**
+stationary phase perturbation in n/J.
+
+Let r_l denote individual small radii on
+unit rapidity boxes, B one plus their log
+sizes, P the first annulus size and d≤2 the
+number of double ports. Variables and
+derivative bounds are as in [R1486](COUPLED_WIDTHS.md).
+For n≈N on a small Poisson interval the
+remaining cost before real angular gain,
+relative to abs(N_J), is
+
+    C R^(−21/2+d/2) √(γ N).                                      (4)
+
+Here we have summed the first annuli and
+log boxes for display. In the proof retain
+the actual factors P^−M B^C ∏ r_l² and
+the discrepancy strips
+
+    |D_i| ≤ h = C(P+√R B)/√N.
+
+Each of their d integrations has already
+been charged h in (4) with the corresponding
+radial divisor as in R1487 §4. Our goal
+is to multiply (4) by at most
+
+    C R L(γ N),       L(t)=log(2+t)/√(1+t),                     (5)
+
+allowing a change of the summable P,B powers
+and retaining summable radial weights.
+The R pays one angular derivative of the
+weight after the pole transfers. Use R1488
+§3 on each of the intervals below, taking
+absolute normal integrals after transfers.
+Only one derivative in a rescaled line
+coordinate is needed. For Λ≤1 use volume.
+
+## 3. Scalar estimates away from a doubly escaping alignment
+
+We detail the uniformity of the estimates,
+since using a fixed-spin asymptotic for
+every n would not prove (5). The following
+tests use the differential and lifts of
+[R1426](EDGE_ANGLES.md), the signed exterior
+rule of R1456 and the limit δ=0 of R1485.
+A nonzero first or second derivative on a
+fixed interval gives at least Λ^−1/2 by
+the elementary first derivative or second
+derivative bound, with bounded derivatives
+through one higher order. These tests
+persist for small δ. A factor l² times
+a smooth coefficient with a simple zero
+in an independent coordinate gives the
+same bound by integrating in that coordinate
+at frequency Λ l² and using
+
+    ∫ min(1,(Λ l²)^−1) dl ≤ C/√Λ.
+
+For small smooth perturbations at a cubic
+l²h use the two Hessian entries of R1431 §2
+instead. Their gradients are independent
+in l,h. Where the Hessian norm is of size
+a, the inverse for those entries restricts
+the diameter to O(a). Use a bounded number
+of squares of side c a with a directional
+second derivative at least c′a. The
+one-dimensional bound times transverse
+width gives C Λ^−1/2 √a, summable over
+dyadic a. The zero Hessian set has measure
+zero by the same inverse. The rescaled
+cutoffs require only one derivative as
+in R1488 §3.
+
+### Finite slides
+
+With no alignment, away from folds the
+gradient in the three c's is the deficit
+vector up to sign and units. Its zeros
+give a common development and an ordinary
+square with nonzero curvature. At one
+fold the remaining free projection forces
+a common lift at any zero, with the cubic
+test above. At two folds use the nonzero
+signed-height second derivative in
+[R1427 §2](EDGE_INTERFERENCE.md). A third
+fold is impossible. Uniformity of the
+square and cubic coefficients is R1485 §2.
+
+At alignment on the reflected sheet use
+the transverse reading β and the two free
+rapidities as in R1427 §3. The value at
+β=0 is independent of these rapidities
+for every δ by axial closure. The first
+β coefficient at δ=0 is a sum of two
+coshes with nonzero coefficients. Thus
+one pure rapidity second derivative of
+the phase divided by β after subtraction
+is nonzero. Integrate on that rapidity
+and sum min(1,(Λ |β|)^−1/2) in β. On the
+matched sheet use R1485 (4) with D=0.
+On dyadic intervals in W and small boost
+difference d′ the gap in a unit angular
+direction or in W∂_W is of size W² d′²,
+with bounded normalized derivatives.
+One transfer or direct volume gives
+
+    ∫∫ min(1,(Λ W² d′²)^−1) dW dd′ ≤ C L(Λ).                    (6)
+
+Away from d′=0 use W² alone. This includes
+the simple angular coefficient zeros.
+
+### At least one infinite slide
+
+Use the complete list in [R1429 §2](IDEAL_ANGLES.md).
+Hold D fixed during the angular estimates.
+When an escaping displacement A_ij is nonzero,
+use s_ij=r_ij A_ij as in [R1431 §2](IDEAL_CROSSING.md).
+The Jacobians in relative measure are bounded.
+If just one A at a double port is small,
+keep that radius and solve for the good
+reading using D. Keep the small A fixed
+when varying another projection. Thus
+the derivatives have bounded log-radius
+increments. At each affected port the log
+coefficient is O(r_min²), including fixed
+derivatives in these directions by R1485 (2).
+The boundary differential in the unaffected
+readings is −½ Σ d_i dc_i in its signed
+convention by R1431 (2).
+
+* With one affected port i, suppose first
+  that one end stays bounded, or that
+  exactly one escaping displacement tends
+  to zero. The other projection, say c_j,
+  is free except at a jk fold. Use the
+  fixed c_k limit of R1431 §3. At a zero
+  of d_j the two vectors at j agree, but
+  their c_j derivatives cannot agree.
+  One moves on an ideal null line with
+  nonzero k projection derivative, the
+  other has fixed k projection. Hence
+  the second derivative test applies.
+  At a fold d_j cannot vanish in this
+  case, so use the signed-height second
+  derivative. With both A's nonzero
+  the same free projection test works.
+  At a jk fold use a nonzero deficit as
+  solved leaf, or if both vanish use
+  the stable cubic estimate at the common
+  lift of R1485 §2. The cubic is tested
+  at the limiting matched corner. For
+  small radii even off D=0 the phases
+  in these ordinary coordinates converge
+  smoothly to it, by (1)–(2) of R1485
+  and the bounded log increments. No
+  estimate of |D|/r is needed for this
+  application. Two vanishing A's are
+  treated in §4.
+* With two affected ports and one free
+  c_k at two double ports having nonzero
+  displacements, a zero of d_k is simple.
+  The two nonzero derivatives at equality
+  lie on distinct null lines. When one
+  displacement A=A_ik vanishes the gap
+  d_k≠0 holds by R1431 §4. Keep r_ik
+  fixed and s_ij=D_i+r_ik A. Use units
+  ℓ=min(1,r_ij/r_ik) in A, with radii
+  here denoting their box sizes. The
+  unscaled first derivative tends to a
+  nonzero value. The regular part has
+  bounded derivatives and (2) of R1485
+  gives log errors O(r_min r_ik B_i)
+  and O(r_min²/ℓ), where B_i uses only
+  the two incident log sizes. They tend
+  to zero. Higher scaled derivatives
+  cost O(ℓ), so use frequency Λℓ.
+  With one single port use its signed
+  escaping reading and ℓ=r_ij instead,
+  as in R1431 §4. The unscaled derivative
+  is nonzero by the finite opposite
+  incidence and d_k≠0. The log error is
+  O(ℓ(1+|log ℓ|)). The loss ℓ^−1/2
+  in either bound is absorbed by the
+  remaining radial power of r_ij, even
+  if the interval length is dropped.
+
+These arguments also explain why small
+δ errors in a contracting interval preserve
+the tests. For the regular terms use
+the smooth unscaled chart before the log
+factors and ∂_A s_ij=r_ik or the single
+reading itself. The regular derivatives
+of the remainder are O(δ) in that chart.
+The log coefficients keep the **same**
+quadratic reading factor for every δ.
+A bare O(δ) bound in scaled coordinates
+would not suffice here.
+
+## 4. The exceptional alignment and the shell sum
+
+At a double port with both displacements
+small use W,D,M,d′ and η of R1485 §3.
+The measure change in the two displacements
+is dW dD/η. On the reflected lift the W
+derivative at δ=W=D=0 is a linear combination
+with nonzero coefficients of r₁/η,r₂/η
+as in R1431 §5. If it vanishes, a mixed
+derivative with a rapidity is separated
+since both components are then comparable
+and the log derivative of their ratio
+is separated at the escaping end. This
+gives a first or directional second
+derivative test. The same estimates hold
+for small |D|/η by smoothness in that
+increment. On this patch |D|/η is always
+small because both displacements are small.
+
+On the matched lift and D=0 the phase is
+W² times the coefficient in R1485 (4)
+including P² there. Away from the diagonal
+of like ends the limiting coefficient is
+nonzero or has a simple zero in M by the
+two limits of R1431 (5). Use the ordinary
+second derivative or the stable cubic
+test in W,M. The perturbation in smooth
+box derivatives is O(|D|/η) by the
+coordinates of R1485 and the smaller
+reading in (2) there. In detail, even
+taking repeated derivatives in W,M,d′,
+the chosen reading has its own radius
+factor before the log multiplication.
+This holds also for one derivative in
+D/η on the unit box. Thus the smooth
+norm bound is uniform in the log sizes.
+
+Near the diagonal of like ends use W² d′²
+times a smooth nonzero coefficient on
+D=0. At distance a from the origin in
+W,d′ one pure second derivative is at
+least c a² on each of a bounded number
+of sectors. Differentiate in the variable
+opposite the larger one. This persists
+when a²≥C |D|/η. The excluded disk has
+area O(|D|/η). Outside that disk and
+the disk a≤Λ^−1/4, use the second derivative
+on each dyadic annulus. Its inverse square
+root contributes 1/(√Λ a), while the other
+interval has length O(a). Thus, at fixed
+D, the bound is
+
+    C R [L(Λ)+|D|/η]
+
+after the angular derivative cost. The
+box weights and other variables are still
+to be integrated. Since |D|≤h, the two
+terms with the Jacobian cost
+
+    C R r₁² r₂² [ h L(Λ)/η + h²/η² ].
+
+Use r₁² r₂²/η²≤r₁ r₂/2. Moreover
+
+    h √Λ ≤ C (P+√R B) √γ ≤ C′(P+B)
+
+on these shells. The extra term therefore
+fits (5) with the claimed summable weights.
+Here a larger displacement in the true
+gradient has been paid **once** for a
+discrepancy width. Neither a Taylor expansion
+of exp(iΛ G) across the strip nor an assertion
+that the actual strip contains a stationary
+point has entered the estimate.
+
+This completes (5). For Λ≤1 the sum of
+√(γ N) over dyadic N is bounded. Above
+one the contribution at each scale after
+(5) is at most a constant times
+1+log(γ N), times R^(−21/2+d/2+1).
+There are O(1+log λ) such scales since
+γ N≤C λ R≤C λ^(11/10). As d≤2 the power
+is at most −17/2. With R1487, R1483 and
+the rapid complements this proves (3).
+
+## 5. Removing the support and testing normalization
+
+Use an exhaustion Φ_M which is one on a
+box through M and zero beyond a fixed
+multiple of M. Normalize by N_J log² λ.
+For a test of order s as in §1 decompose
+(1−Φ_M)Φ by smooth dyadic differences.
+On each annulus divide by R^s before
+using (3). The sum through a polynomial
+scale is at most C M^(s−3). For the
+remaining tail use the original joint
+maximum moment of [R1410 §2](FREE_CORE.md)
+at s<t<1/2. Above JR with R≥J^K the
+extra t−s power beats the polynomial
+J cost, including the normalization,
+by taking K sufficiently large. Here we
+use the uncut moment on the entire high
+part with only spin weights. Consequently
+
+    limsup_(J→∞) |Ψ_J[(1−Φ_M)Φ;v]/(N_J log² λ)| ≤ C M^(s−3).
+
+On the coefficient side R1473 bounds
+the omitted lines by O(M^(s−21/2)).
+Apply R1472 first at fixed M to Φ_M Φ,
+then increase M. This proves (1) and its
+stated extension, allowing T itself to
+vary in the given bounded window. Each
+offset derivative just replaces χ by
+a fixed polynomial times χ. All bounds
+therefore apply to the differentiated
+law. No cutoff has been chosen by
+extrapolation from the compact response.
+
+If K_χ(0)≠0 and abs(C_T(1)) stays bounded
+below, the normalized unrestricted response
+is K_χ(v)/K_χ(0)+o(1). Under the same
+condition a smooth insertion vanishing
+on all the edge lists has zero limiting
+normalized expectation in this experiment.
+Neither statement is justified by (1)
+at a cancellation. Even locally nonzero
+densities can sum to zero between different
+parts of one line or between different
+edges. [R1433](JOINT_EDGE.md) used a test
+to avoid precisely this last issue. The
+form of (1) also permits nontrivial
+exterior phase correlations with the
+entire enhanced coefficient on degenerate
+placements. It cannot diagnose a propagating
+nondegenerate gravitational sector by itself.
+
+## 6. Checks, dependencies and failure tests
+
+Run `julia --check-bounds=yes unrestricted_response_check.jl --local-only`.
+11051 new and 313 shared checks cover the
+angular and radial powers, translated
+strip cost, response rank and normalization
+failure at cancellation. They do not
+certify a stationary estimate. A cumulative
+replay omits `--local-only`.
+
+The two separate mathematical dependencies
+are the compact-response theorem R1472 and
+the prelimit annular estimate (3). The latter
+uses the positive and missing sectors of
+R1474–88, the old finite-chain geometry,
+full parity extension and projected rank.
+Priority independent challenges are the
+compact lift and end exclusions, uniform
+normal inverses on partial graphs, restoration
+of the original spin grids, derivative costs
+on the displaced first partitions and old
+submersion. Failure of one such input would
+reopen the unrestricted statement even with
+perfect agreement in the scalar checks.
+
+The next decision concerns the total (2)
+with its actual coupled Gaussian phases.
+The pairing and the exterior preparation
+are specified choices. No fixed nonzero γ
+claim, common stationary contour enumeration,
+multiple adjacent replacements, unitarity
+or continuum Einstein limit has been proved.

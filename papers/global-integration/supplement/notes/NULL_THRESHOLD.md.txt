@@ -1,0 +1,357 @@
+# A nonzero response with all private spins summed
+
+R1497 · CYCLE / SPIN / GLUE / GR / OBS / REFINE · P24 · 18 December 2026.
+**Theorem candidate for independent review.**
+This combines the unrestricted estimate, the
+local Gaussian reduction and the signed boost
+period. The last step uses the null threshold
+of the opposite tetrahedron as a boundary of
+the support in the **derived** real moment
+problem. No test is inserted at that threshold.
+
+## 1. Claim
+
+Use the Lorentzian EPRL experiment of
+[R1489](UNRESTRICTED_RESPONSE.md) at one link
+and one stellar replacement, on an open
+family near the time-compressed developments
+of R1394. Take generic prepared vacuum data
+there, including genuinely curved fillings.
+Fix a panel of five exterior triangles as
+in [R1493](EXTERIOR_REACH.md) and multiply
+the exterior state by
+
+    exp(−J (wᵀΠm)²/2),        m=2(a−A_b(x)),
+
+where a is the exterior j/J list and Π
+selects the panel. Keep every original
+interior spin, parity class, counting join,
+ray and real frame integral. There is no
+private observable. Take J^a₀≤λ=Jγ with
+0<a₀<1/2 and T=λ/√J tending to zero. Then
+for an open dense set of arbitrarily small
+real w in a neighborhood of zero,
+
+    Ψ_J[1;v,w] / (N_J log² λ) = K_χ(v) G(w) + o(1),
+    G(w) ≠ 0.                                                    (1)
+
+Here N_J and K_χ are exactly R1489 (1).
+The density assertion is at fixed generic
+old data. No numerical lower bound or
+width vector valid across all geometries is
+claimed. On choosing χ with K_χ(0)≠0 the
+unrestricted ratio to zero offset tends to
+K_χ(v)/K_χ(0). In particular one can use
+the separated wing covectors of R1433 §1.
+Taking the large J limit first on each fixed
+rescaled bump and then broadening the bump,
+the mixed ratio at offsets u+v,0 divided
+by that at u,v tends to exp(−i uᵀ W⁻¹ v),
+different from one for suitable arbitrarily
+small u,v. This is the prepared exterior
+phase response. The adjustment w affects
+the leading scalar and is independent of
+these offsets.
+
+This statement depends on the proof
+candidates listed in §6. In particular
+(1) does not assert G(0)≠0, a physical
+norm or dominance by nondegenerate
+subdivisions.
+
+## 2. A one-sided endpoint test for complex measures
+
+Let f be a bounded real function, real
+analytic and semialgebraic on finitely many
+open intervals. Let a finite complex measure
+on their union have real analytic density
+g on each. At an endpoint a of just one
+retained interval suppose
+
+* f extends analytically across a with
+  f′(a)≠0, while the other side near a is
+  excluded from the domain of the measure,
+* f(a) is distinct from all other endpoint
+  limits (including at infinity), constant
+  pieces and critical values on the intervals,
+* g is not identically zero on the adjacent
+  retained interval.
+
+Then the pushforward by f cannot vanish.
+In a small interval about f(a) every
+other preimage lies in the interior of a
+regular monotone branch, contributing an
+analytic density g(f⁻¹(y))/|f′(f⁻¹(y))|
+on **both** sides. There are finitely many
+branches by the semialgebraic hypothesis.
+Their sum would vanish on the side without
+the endpoint contribution and therefore
+on both. This would force the remaining
+single branch density to vanish identically
+on a one-sided interval, which contradicts
+analyticity at interior points. There is no
+need to evaluate g at the endpoint, extend
+it there or bound it away from zero there.
+This avoids an interchange of the null and
+large-spin limits.
+
+Without isolation of the endpoint the
+conclusion can fail. For f(t)=t(1−t) on
+(0,1) the signed density f′(t) has zero
+pushforward. Removing a symmetric middle
+interval preserves the cancellation.
+
+## 3. The scalar is nonconstant
+
+Fix the old tetrahedron d=pqjk opposite i.
+Write the four oriented area vectors in its
+rest frame as u,v,a,b with u,v through pq
+and a,b opposite q,p respectively. Thus
+s=u+v=−a−b. On the three strict nodes
+d,P,Q of [R1495](SINGLETON.md) the lists are
+
+    (u,v,a,b),
+    (−τu,−τv,−a,a+τs),
+    ((τ−1)u,(τ−1)v,−b,−a−τs).
+
+In particular the scalar f=c_d/(c_d+c_P+c_Q)
+is independent of vertex i. It is real analytic
+and semialgebraic on each of the three open
+position intervals separated by 0,1. These
+properties can be seen directly from the
+positive quadratic minimum
+
+    2 c_t = min_r Σ_f |X_t,f−r×n_f|²/|n_f|.                     (2)
+
+Indeed the two closed helicity parts of
+R1495 are orthogonal to one another and
+to rotations, and are conjugate with equal
+norm. The rotation matrix to invert is
+Σ D(n_f), with D(x)=|x|I−xxᵀ/|x|, positive
+definite at each strict node. The formula
+uses only square roots and field operations.
+The number of critical values is finite
+on nonconstant pieces, since the derivative
+is semialgebraic. Endpoint limits exist by
+boundedness and semialgebraicity.
+
+From the interior as τ↓0, c_P→0 using
+r=0 in (2), and c_Q→c_d by continuity
+and sign reversal of the list. Thus
+f(0+)=1/2. The analogous result holds
+at 1. At the midpoint the value need
+not be 1/2. For example take the regular
+tetrahedron
+
+    u=(1,1,1),    v=(1,−1,−1),
+    a=(−1,1,−1),  b=(−1,−1,1).
+
+For the first two entries X is generated
+by rotation −s and for the last two it
+is zero. At d the two rotation penalties
+along the first coordinate are both
+4/√3 with no mixed terms there. Equation
+(2) gives c_d=4/√3. At P and Q at the
+midpoint, eliminate the coordinate along
+(0,1,−1)/√2. The remaining direction
+(0,1,1)/√2 decouples. The two effective
+penalties on the first coordinate are
+
+    m=2/√3,      r=m+√2−(2/3)/(√3+1/√3).
+
+Indeed the mixed entry of the last two
+faces has square 2/3, with total transverse
+diagonal √3+1/√3 including the first two.
+Thus c_P=c_Q=2mr/(m+r). As r>m,
+f(1/2)=(m+r)/(m+3r)<1/2. The test of
+nonconstancy therefore holds generically
+by real analyticity on the connected space
+of Euclidean tetrahedral length Grams. A
+common scale or spatial reflection has no
+effect on f. The example is a witness for
+a shape identity, not the chosen vacuum.
+
+## 4. Two independently movable null endpoints
+
+Choose an edge pq for which the squared
+height q_pq of o over ijk has two simple
+zeros inside (0,1). We explain existence
+and independent variation before using
+genericity. In the time-compressed five
+vertex development of [R1394](LENGTH_SEPARATION.md)
+take generic spatial projections before the
+last time scaling. Any four are affinely
+independent. The single affine dependence
+of the five projected points has all
+coefficients nonzero. Select p,q whose
+coefficients have the same sign. The line
+through them crosses the affine plane of
+the other three strictly between them.
+At zero time scale the two normal heights
+have opposite signs. At small positive
+scale their projections off ijk are
+independent spacelike vectors in a Lorentzian
+two-plane, still in opposite components.
+The straight segment then crosses both
+null lines, giving two distinct interior
+zeros and negative height square between.
+The property is open. This choice is made
+within the old family, without deforming the
+contour or selecting a different replacement.
+
+To check independent motion, project
+perpendicularly off the line jk and work
+in its Lorentzian three-dimensional normal
+space. In the d frame let p,q project to
+two independent spatial vectors P,Q. Put
+x(τ)=(1−τ)P+τQ. Write the projection
+of i as (u,T_i) in these coordinates.
+The squared normal height is
+
+    q_pq(τ)=[det(u,x(τ))²−T_i² |x(τ)|²]/(|u|²−T_i²).
+
+The denominator is positive. On the
+projective line of spatial directions the
+roots occur at the angle of u plus and
+minus arcsin(|T_i|/|u|), modulo π.
+The direction of x varies with nonzero
+derivative since det(P,Q)≠0. Varying the
+angle and the ratio moves the two roots
+independently in their open interior range.
+The entire tetrahedron d and hence f stay
+fixed. The spacelike and embedding conditions
+are open. This argument only needs an open
+set of parent lengths. On the nearby curved
+vacuum family those lengths are a submersion
+of exterior data by R1411 §6. The Gaussian
+rank in R1493 persists from an admissible
+generic developed reference. Arbitrarily
+nearby curved fillings exist by R1393–96.
+
+For generic such data choose the smaller
+root a. The value f(a) then avoids all
+critical values or constant pieces on the
+three position intervals and the limits at
+0,1 and infinity. It also differs from the
+value at the larger root by their independent
+motion and nonconstancy on (0,1). These
+exclusions use only finitely many values
+at fixed generic d. They imply in particular
+f′(a)≠0. They do **not** require f to be
+globally injective. Varying only the time
+scale at a fixed symmetric d could miss
+this independence.
+
+## 5. Combining the signed tests
+
+Use line i on this edge. By
+[R1496](ODD_PERIOD.md) for generic data
+there is a strict τ in (0,a) and an odd
+pair of degrees j,k with nonzero coefficient
+in the integrated pair Gaussian. More
+precisely these are powers of z_j,z_k
+with j,k denoting vertices. The rank
+nonidentity holds off a proper exception
+in the joint variables. For fixed generic
+parent lengths it cannot fail throughout
+an interval. Choose one such pair of powers
+and call its coefficient per dτ on the
+entire allowed line g(τ). It includes the
+true local determinant and scalar factors
+with the reweighting in R1494. This is
+a finite complex density since L is a
+contraction and ν has finite total variation.
+By R1496 it is analytic on each strict
+interval, in particular on (0,a), where
+it is not identically zero.
+
+Apply §2 to the full support q_pq>0,
+excluding the vertices. The interval
+immediately above a is absent by the
+opposite-port test in R1456. The other
+endpoint, the two exterior rays and every
+other regular preimage are accounted for
+by §4. Thus the pushforward of g dτ by f
+is nonzero. For some n≥1 its n-th moment
+is nonzero, because f∈(0,1) and there is
+no atom at zero. R1495 §6 now gives a
+nonzero coefficient of the full local
+generating function. Its power of z_i is
+2n and its other two powers are the selected
+odd ones. Every other line on this edge
+misses that parity. Every other edge misses
+at least one of the three variables.
+
+By the reversible heat equation of
+[R1494](EDGE_DEPENDENCE.md), the original
+family has a nonvanishing mixed derivative
+as a function of its Gaussian variables.
+The homogeneous expansion and invertible
+change of variables of R1493 imply that
+G(w) is not identically zero as a germ.
+Its real restriction cannot vanish on any
+open subset near zero. Continuity and
+analyticity give the assertion of §1.
+The tests used complex variables only
+on the extracted functions. Each width
+in (1) is real, and the asymptotic for
+it uses the original physical cycle.
+
+## 6. Dependencies and falsifiers
+
+The independent obligations are substantial.
+
+* [R1489](UNRESTRICTED_RESPONSE.md) supplies
+  the absolute-scale law on the whole spin
+  domain including zero labels, signed
+  exterior intervals and large private spins.
+  R1493 §2 must preserve its stationary and
+  tail estimates for the real Gaussian change.
+  At T→0 the bounded old compression of
+  R1490 gives the coefficient at zero. The
+  frequency derivatives concern only the
+  rescaled exterior bump.
+* R1491–92 supply the inner inverses, branch
+  and common mismatch space. R1493 supplies
+  the rank witness. R1494 uses the actual
+  overlap losses and relative determinant
+  roots. R1495 needs the two paired rotations,
+  full chiral lift and spin rows, including
+  the signed exterior splits. A wrong relative
+  sign in that lift could spoil the parity
+  isolation.
+* R1496 needs the angular sector after both
+  polarities, the quartic including all measure
+  powers, the first-leg covariance shift and
+  transfer of the exact determinant. The null
+  endpoint argument would fail if another
+  contribution lived on the excluded interval
+  at the same logarithmic order, or if an
+  untracked nonanalyticity at another preimage
+  broke §2. It takes no pointwise asymptotic
+  at the null wall.
+
+Run `julia --check-bounds=yes null_threshold_check.jl --local-only`.
+617 checks cover a direct least-squares
+calculation of the regular example,
+reversal and scaling including exterior
+positions, a family of two-root projection
+tests, and the equal-value cancellation
+control with exact rational primitives.
+The last test uses arbitrary precision after
+a machine-integer overflow on the twelfth
+moment. These are regression tests and do
+not certify the analytic assumptions.
+
+This is a candidate for independent review
+with the R1489 unrestricted law. An exterior
+width is still a state choice. The proof
+uses a signed amplitude at a fixed finite
+refinement, not an expectation with a
+physical inner product. The enhanced term
+is carried by **degenerate** placements.
+The result leaves open the original width,
+finite nonzero coupling, more than one
+adjacent replacement, nondegenerate bulk
+gravity, physical unitarity and a continuum
+Einstein limit.
