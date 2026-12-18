@@ -57,3 +57,60 @@ end
     @test ranktest(false)==ranktest(true)
 end
 end
+
+# Lemma S9.5. One local split with exact Lorentzian lengths.
+# Use a separate module so the rational calculation cannot use the modular field.
+module LocalSplit
+using Test, LinearAlgebra
+const Rat = Rational{BigInt}
+
+function signed_minors(x::Rat)
+    e, t = x / 64, Rat(1) / 1024
+    p = Rat[0, 0, 0, 0]
+    q = Rat[-1, 1, 2, t]
+    i, j, k = Rat[1, 0, 0, 0], Rat[0, 1, 0, 0], Rat[0, 0, 1, 0]
+    s = 2 + 5 * e / 2
+    w = (k + e * (q + 2 * i + j / 2)) / s
+    points = [p, q, i, j, k, w]
+    function length2(a, b, delta)
+        v = points[a] - points[b]
+        dot(v, v) - 2 * v[4]^2 + (minmax(a, b) == (1, 2) ? delta : zero(Rat))
+    end
+    function minor(vertices, side, order)
+        root = first(vertices)
+        legs = vertices[2:order+1]
+        d(a, b) = length2(a, b, side * 8 * e * t^2)
+        g = [(d(a, root) + d(b, root) - d(a, b)) / 2 for a in legs, b in legs]
+        # The row and column for W each carry one denominator s.
+        det(g) * (6 in legs ? s^2 : one(Rat))
+    end
+    results = Rat[]
+    for omitted in 3:5
+        cell = setdiff(1:6, [omitted])
+        push!(results, -minor(cell, 0, 4))
+        for side in (-1, 1)
+            crosses = (omitted == 3 && side == 1) || (omitted == 4 && side == -1)
+            push!(results, (crosses ? 1 : -1) * minor(cell, side, 4))
+            for vertex in cell
+                port = setdiff(cell, [vertex])
+                for order in 1:3
+                    push!(results, minor(port, side, order))
+                end
+            end
+        end
+    end
+    results
+end
+
+@testset "Exact local split on the full positive parameter interval" begin
+    nodes = Rat.(0:8) ./ 8
+    basis = [binomial(8, k) * x^k * (1-x)^(8-k) for x in nodes, k in 0:8]
+    values = Matrix(transpose(hcat(signed_minors.(nodes)...)))
+    coefficients = basis \ values
+    @test size(coefficients) == (9, 99)
+    @test basis * coefficients == values
+    @test all(>=(0), coefficients)
+    @test all(>(0), coefficients[end, :])
+    @test count(iszero, coefficients) == 28
+end
+end

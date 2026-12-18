@@ -8,11 +8,11 @@ The PDF includes the full review copy. No research register is required. A **ver
 | --- | --- |
 | Which array and limits? | Constructions S1.1–S1.2 and Lemma S1.3 fix the conventions. Theorem S2.5 proves a deterministic moment at fixed scale. |
 | What is established about old stationary data? | S3.1–S3.4 treat the geometric family. S3.5 asks whether the original cycle reduces to that family. |
-| Does the compact law survive removing the cutoff? | S4.2, S5.3 and S6.2 list the unverified uniform estimates. S4.3, S5.4 and S6.3 give the deductions from them. |
-| Does the regular curved term survive cancellation? | S7.2–S7.3 and S8.4 specify the missing identifications. S7.4–S7.5 and S8–S9 separate the signed moment, rank and simultaneous patch questions. Lemma S7.4 uses uniqueness of a Cauchy transform, so it needs no claim that a particular reference integral is nonzero. S9.3 is still open. |
+| Does the compact law survive removing the cutoff? | S4.2, S5.3 and S6.2 list the unverified uniform estimates. S4.3, S5.4 and S6.3 give the deductions from them. S4.4–S4.5 and S5.5 treat the angular crossing, motion of the old stationary point and a sufficient collar test. |
+| Does the regular curved term survive cancellation? | S7.2–S7.3 and S8.4 specify the missing identifications. S7.4–S7.5 and S8–S9 separate the signed moment, rank and simultaneous patch questions. Lemma S7.4 uses uniqueness of a Cauchy transform, so it needs no claim that a particular reference integral is nonzero. S9.5 proves geometric narrowing, with a rational certificate for one split. S9.6 gives the common box for proper families. The applicability of those comparisons on all original charts in S9.3 remains open. |
 | Where do numerical results enter? | S10 distinguishes exact finite calculations, diagnostic checks and earlier statistical inputs. |
 
-The Julia sources and archived notes originate at research commit `011d7cd5f4c33bdea5a53adc5ee72401ff0ccf99`, under `Quantum gravity research/experiments/113-bulk-tensors`. This identifier belongs to the separate research repository. The paper adds the `symbol_normalization` regression to `unrestricted_trace_check.jl`. It tests the identity, doubled, zero and complex-rescaled columns of a single Gram matrix. A zero leading column has no normalized law at this scale. No access to it is needed for the thirteen checks below. The article cites a separate Git commit in this repository that fixes the Julia sources.
+The Julia sources and archived notes originate at research commit `011d7cd5f4c33bdea5a53adc5ee72401ff0ccf99`, under `Quantum gravity research/experiments/113-bulk-tensors`. This identifier belongs to the separate research repository. The paper adds the `symbol_normalization` regression to `unrestricted_trace_check.jl`. It tests the identity, doubled, zero and complex-rescaled columns of a single Gram matrix. A zero leading column has no normalized law at this scale. No access to it is needed for the thirteen checks below. The paper also adds `LocalSplit` in `geometry_reach_check.jl`. It computes 99 Gram polynomial tests with rational arithmetic and proves the signs on the entire positive interval in S9.5 by interpolation in the Bernstein basis. It does not test model-wide chart coverage. The article cites a separate Git commit in this repository that fixes the Julia sources.
 
 ## What the checks cover
 
@@ -40,7 +40,7 @@ julia --startup-file=no --threads=1 -O1 --check-bounds=yes exterior_recovery_che
 | --- | ---: | --- |
 | [Exterior trace](julia/unrestricted_trace_check.jl) | 62 | Orientation pairing, normalization by symbol and a packet model |
 | [Null threshold](julia/null_threshold_check.jl) | 579 + 38 | Endpoint separation and a cancellation example |
-| [Geometry](julia/geometry_reach_check.jl) | 69 | Both gauges give 186259 + 915211 i |
+| [Geometry](julia/geometry_reach_check.jl) | 69 + 5 | Both gauges give 186259 + 915211 i. Exact signs for the local split in S9.5 |
 | [Boost](julia/boost_reach_check.jl) | 4,072 | Both gauges give 228228 + 541173 i |
 | [Compact edge](julia/edge_trace_check.jl) | 11,809 | Polarity recombination, threshold and dyadic gain |
 | [High shells](julia/exterior_tail_check.jl) | 13,301 | Displaced centers, signed folds and power counts |
@@ -52,7 +52,7 @@ julia --startup-file=no --threads=1 -O1 --check-bounds=yes exterior_recovery_che
 | [Residue tail](julia/edge_mass_check.jl) | 151 | Ray and quotient tests including 47 shared checks |
 | [Exterior recovery](julia/exterior_recovery_check.jl) | 2,936 | Polynomial reproduction, boundary derivatives and character controls |
 
-The thirteen local suites produced 51,741 passing assertions in total. Many are parameter sweeps of the same identity.
+The thirteen local suites produced 51,746 passing assertions in total. Many are parameter sweeps of the same identity.
 
 These are local identities, examples and algebraic rank tests. They neither evaluate the full spin sum numerically nor validate uniform asymptotic bounds. No precomputed run files are required.
 
