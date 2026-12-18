@@ -16,6 +16,12 @@ Why can changing the boundary direction reverse which filling damps more strongl
 
 Which two amplitudes let an observer distinguish preparations that look identical after coarse graining?
 
+## Global integration
+
+**[Curved Regge response and degenerate refinement in Lorentzian EPRL spin foams](papers/global-integration/README.md)** · [PDF](papers/global-integration/curved-regge-response-and-degenerate-refinement-in-lorentzian-eprl-spin-foams.pdf) · Draft for review
+
+Can the exterior recover curved length equations when the leading refined cells are degenerate?
+
 ## Spin sums and refinement
 
 **[Regulator-independent growth and a uniform spectral gap in refined Lorentzian EPRL spin foams](papers/refinement-spectral-gap/README.md)** · [PDF](papers/refinement-spectral-gap/regulator-independent-growth-and-a-uniform-spectral-gap-in-refined-lorentzian-eprl-spin-foams.pdf) · Draft

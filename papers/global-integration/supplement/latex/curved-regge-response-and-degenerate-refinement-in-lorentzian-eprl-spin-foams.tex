@@ -1,0 +1,288 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\papername}{Curved Regge response and degenerate refinement in Lorentzian EPRL spin foams}
+\hypersetup{pdftitle={\papername},pdfauthor={Jan Erik Sola Foss}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\notes}{\href{https://github.com/JanErikFoss/quantum-gravity/tree/47487b6acac1590da07d09d198254d28fd63da82/papers/global-integration/supplement}{companion supplement}}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\title{Curved Regge response and degenerate refinement\\in Lorentzian EPRL spin foams}
+\author{Jan Erik Sola Foss}
+\date{18 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Can an exterior measurement recover curved vacuum Regge dynamics even if the leading refined geometries are degenerate? We study one stellar subdivision in a finite Lorentzian EPRL complex with a coherent exterior preparation. We remove the spin regulator first and take $J\to\infty$ with $\gamma=T/\sqrt J$ for fixed $T>0$. Under a compact spin asymptotic and uniform estimates on the remaining spin shells, we derive an expansion in the full exterior $L^2$ norm. The leading coefficient for the unrestricted sum is a coherent integral over placements of the inserted vertex on extensions of the ten parent edges. Its momentum distribution resolves the coarse stationary branches, including a curved vacuum branch under explicit separation and nonvanishing hypotheses. For a one-link family we give a sufficient rank criterion for nonvanishing simultaneously at all finite $T$. The result separates recovery of coarse length equations from propagation through nondegenerate refined cells. The geometric estimates on which this conclusion depends are identified for independent verification.
+\end{abstract}
+
+\section{What does the exterior detect?}
+A four-simplex can be replaced by five without changing its boundary. In a classical subdivision the inserted point can lie strictly inside the simplex. In a spin sum there is no prescribed position. Even the question of which placements contribute at leading order must be answered after summation. Suppose an exterior observer sees momenta consistent with a curved solution of the old length equations. Does that measurement certify a nondegenerate subdivision?
+
+We give a conditional negative answer. In our example the recovered momenta are derivatives of actions on the \emph{old} complex. The leading coefficients on the \emph{new} complex sample positions at which a triangle has zero area. A smooth spin insertion vanishing on all these area lists removes the entire leading term. This statement concerns the response of a coherent amplitude to insertions. It assigns no probability distribution to individual internal histories.
+
+\paragraph{Scope of the argument.}
+We prove a passage from compact support to all ten new spin sums, an exterior measurement law and a noncancellation criterion. The difficult model-specific inputs are stated separately in Sections~\ref{sec:inputs} and \ref{sec:reach}. The accompanying calculations propose derivations of these inputs. In particular, uniform estimates near simultaneous angular degeneracies and the transfer of a rank calculation to curved data require independent scrutiny. The conclusions below are conditional on those inputs.
+
+\paragraph{Relation to previous work.}
+The two orientations already appear in the Lorentzian vertex asymptotics of Barrett et al.~\cite{barrett}. The small-$\gamma$ route to Regge dynamics was developed by Magliaro and Perini~\cite{mp} and Han~\cite{han}. Han et al.~\cite{complex} study curved geometries through complex critical points, including a $1$--$5$ move. Our question concerns the relative size of contributions in a specified real-cycle norm, including the boundary of spin-ratio space. We make no inference about individual complex intersection numbers.
+
+The author's absolute estimates near the cuts of a subdivision~\cite{cuts} concern convergence at fixed boundary data. The directional calculation~\cite{direction} compares local responses at a fixed coupling. Neither gives an error uniform in the exterior measurement. The spectral gap of an ordered transfer with vacuum exterior~\cite{gap} concerns a different refinement family. We take no limit in the number of moves here.
+
+\section{A single replacement and its preparation}
+\subsection{Geometry of the test}
+Start with $n\geq1$ triangles $H_l=(l,l+1,l+2)$ and a separate triangular cycle $R_l$ for each. For every edge $ij$ of $R_l$ include the cell $H_lij$. Each edge $PQ$ of the chain of triangles is joined to a triangulated surface whose boundary consists of the incident cycles. We call this region a wing. A disk closes an edge with one incident cycle and an annulus connects two cycles. The construction used here has twelve annular layers per wing, two successive triangular splits in the second layer and a coned end for a disk. The precise diagonals and embedding restrictions are given in R1391, \S2 and R1394, \S1 of the companion notes. The old interior squared lengths $z$ are those of the $r=2n+1$ edges $PQ$. There are $h=388n+209$ exterior squared lengths $x$.
+
+Choose one central simplex $P$ with vertices $1,\ldots,5$ in local numbering. Replace it by the five cells $o*(P\setminus\{i\})$, where $*$ denotes a join. The ten new triangles $opq$ have spins $j_{pq}$ summed independently subject to admissibility. No inside-simplex condition on $o$ is imposed by this sum.
+
+\begin{figure}[ht]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(420,104)\linethickness{.85pt}
+\qbezier(8,10)(66,10)(124,10)\qbezier(8,10)(37,53.5)(66,97)\qbezier(124,10)(95,53.5)(66,97)
+\qbezier(8,10)(37,24.5)(66,39)\qbezier(124,10)(95,24.5)(66,39)\qbezier(66,39)(66,68)(66,97)
+\put(66,39){\makebox(0,0){$\bullet$}}\put(72,41){$o$}\put(0,3){$p$}\put(127,3){$q$}
+\put(165,42){$\longrightarrow$}
+\qbezier(240,10)(322.5,10)(405,10)\qbezier(240,10)(269,53.5)(298,97)\qbezier(356,10)(327,53.5)(298,97)
+\qbezier(298,97)(341.5,53.5)(385,10)\put(385,10){\makebox(0,0){$\bullet$}}\put(381,0){$o$}
+\put(240,10){\makebox(0,0){$\bullet$}}\put(356,10){\makebox(0,0){$\bullet$}}\put(235,0){$p$}\put(352,0){$q$}
+\put(337,74){$j_{pq}/J\to0$}
+\end{picture}
+\caption{A lower-dimensional schematic of the placement condition. Left, a regular stellar subdivision. Right, $o=p+\tau(q-p)$, here with $\tau>1$. The triangle $opq$ collapses even outside the segment. In four dimensions the five children share one new vertex. The arrow compares strata and represents no time evolution.}
+\end{figure}
+
+On a regular common orientation let $\Delta_f$ denote continuous signed boost deficits and $A_f$ the old areas. Include the exterior term in the Regge action $S$. The simplex Schl\"afli identity cancels the angle variations and gives
+\begin{equation}\label{regge}
+  S_{z_e}=\sum_{f\ {\rm interior}} \partial_{z_e} A_f\,\Delta_f=0 .
+\end{equation}
+At a flat development set $G=A_z$ and $D=d\Delta$. If $G^tD_z$ is invertible, the implicit function theorem gives a local solution $z_R(x)$ and
+\[
+ d_x\Delta_R=D_x-D_z(G^tD_z)^{-1}G^tD_x .
+\]
+A nonzero derivative produces curved solutions arbitrarily close to the development. In the proposed family the rank test is $76n+39$ (R1393 and R1396). We require a regular solution with nonzero deficit on the patch used for the curved conclusion. Equation~\eqref{regge} imposes only a projection of the deficits.
+
+\subsection{Exterior amplitude}
+Use the ordered Lorentzian Engle--Pereira--Rovelli--Livine (EPRL) array with real frame integrations after gauge fixing, projective spinors, full internal intertwiner identities and counting joins. With $d_j=2j+1$, use a dimension per wedge and internal face and $\sqrt{d_j}$ per boundary face in the conventions of R1391 and R1395. Write $\mathcal A_J[g](l,u(x))$ for this contraction on raw coherent legs, with an insertion $g((j_{pq}/J)_{p<q})$ inside the sum. Include the admissible half-grid, both polarities and all allowed parity classes. The regulator is removed at fixed $J$.
+
+For actual exterior spins $l$, put $a=l/J$ and let $A_b(x)$ be the exterior area list. Define
+\begin{equation}\label{ket}
+ K_J[g](x)=\sum_l \psi(a,x)e^{-J|a-A_b(x)|^2/2}
+       C(l,x)^{-1}\mathcal A_J[g](l,u(x)).
+\end{equation}
+Here $\psi$ is smooth, supported in a small positive tube and one near its center. The coherent directions come from $x$ even for displaced spins. The calibrated character $C$ is the product of the aligned zero-coupling phases per doubled spin raised to the corresponding integer powers. One uses a parity-compatible extension of $2l$ to the interior. Independence of this extension and of the auxiliary regular filling is part of the character input (R1395, \S1). We supply neither a momentum center nor a phase equal to the curved action.
+
+Let $b$ be a smooth bump on a sufficiently small exterior patch. Our pairing is ordinary $L^2(dx)$ on $bK_J$. All momentum outcomes below refer to this instrument. No gluing construction of a physical inner product is assumed. Throughout,
+\begin{equation}\label{scales}
+ \lambda=J\gamma=T\sqrt J,\quad 0<T<\infty\ \text{fixed},\quad
+ P_J=J^{-789n-422}\lambda^{-(r+1)/2},\quad D_J=P_J\log^2\lambda .
+\end{equation}
+
+\section{The compact law and the two tails}\label{sec:inputs}
+Let $g$ be a finite row of smooth functions on the closed positive orthant, smoothly extended through its faces. On every fixed compact annulus require all fixed $C^k$ norms of $g(R\,\cdot)$ to be $O_k(R^s)$ for $R\geq1$ and some $0\leq s<1/2$. The principal example is $g=1$.
+
+\paragraph{A. Old stationary data.}
+On a neighborhood of $\supp b$ take a finite list of smooth real actions $S_\alpha$, one per reversal pair, with constant signed Hessian signatures $m_\alpha$. Include mixed signs and collapsed endpoints resolved in signed coordinates. Require the gradients of all $\sigma S_\alpha$, $\sigma=\pm1$, to be pairwise separated there. R1398 treats this separation. A fold is a collapsed old cell at an endpoint of the interval of allowed squared pole lengths. It is distinct from the degeneracy of the new children.
+
+\paragraph{B. Compact spin asymptotic.}
+For every fixed smooth compact test $f$ extending through zero assume the R1569 expansion
+\begin{equation}\label{compact}
+ \frac{b K_J[f]}{D_J}
+ = b\sum_{\alpha}\sum_{\sigma=\pm1}
+   e^{i\sigma(\lambda S_\alpha+\pi m_\alpha/4)}E_\alpha[f]+o_{L^2}(1).
+\end{equation}
+Here and below $\alpha$ ranges over the full list of representatives. For points $p,q$ of the developed parent write $Y=p+\tau(q-p)$, and let $q_{pq}(\tau)$ be its signed squared height over the triangle of the other three vertices. Write $a(Y)$ for the ten undoubled areas of the triangles formed with $Y$. The input specifies the linear functional
+\begin{equation}\label{edge}
+ E_\alpha[f]=\frac12\sum_{p<q}\int_{q_{pq}(\tau)>0}
+ f(a(Y))\sum_{i\ne p,q}\int_\R
+ R_{\alpha,pq,i}(\tau,H,T)\,dH\,d\tau .
+\end{equation}
+Dependence on $x$ is implicit. The integral runs over the full allowed line excluding $0,1$. The density is the small-face residue in R1456, with the old determinant magnitude and the signature removed as in R1569. It includes the parity density, the boost variable $H$, the normal determinant and both polarities. We require finite local variation and the same complex row on reversal. Complex conjugation here would change the predicted interference.
+
+The factor $1/2$ illustrates the importance of scale order. For doubled small ratio $m$ the angular logarithm integrated against the small-spin measure gives
+\[
+ \int_{1/\lambda}^{m_0}\log(\lambda m)\,\frac{dm}{m}
+      =\tfrac12\log^2(\lambda m_0).
+\]
+This integral explains the factor once the discrete residue has been justified. It does not prove a uniform replacement of the spin lattice by an integral. In particular R1569 has to control the regions where several faces shrink together.
+
+\paragraph{C. Bounds before taking the limit.}
+For a bounded smooth family $f_R$ on a common compact annulus in the closed orthant, use the following bounds on
+$\norm{bK_J[f_R(\cdot/R)]}_2/P_J$.
+The first two estimates refer to a partition into neighborhoods of missing directions in ratio space and their complement. We require uniform constants after the indicated partition and summable errors from the intervening walls.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Shell range and region & Upper bound up to a constant & Input\\
+\midrule
+$R_0\le R\le\lambda^{1/10}$, collars & $R^{-5}(1+\log\lambda)^2$ & R1572\\
+Same range, remaining charts & $R^{-7}(1+\log\lambda)^{3/2}$ & R1574\\
+$\lambda^{1/10}\le R\le J^K$, all & $R^{-5/2}$ & R1571\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $s<t<1/2$ assume an absolute $t$-moment bound in the exterior norm with cost at most $C_tJ^B$, $B$ independent of $K$ (R1410). Here the moment weights the maximal new ratio by its $t$th power above one. It suffices to have the bound after the geometric integrations and before summing the absolute tail. We use it only beyond a large polynomial scale.
+
+\paragraph{D. Bounds after taking the limit.}
+Assume the absolute tail of \eqref{edge} above area size $M$ is bounded after multiplication by $b$ in $L^2$ by $C M^{s-21/2}$. The proposed estimate uses integrated absolute density $O(|\tau|^{-23/2})$ at infinity and at most linear area growth on each line (R1575, \S2). This is a separate input for the integral representation.
+
+\paragraph{Order of geometric choices.}
+The proposed simultaneous domain starts with a central shape avoiding the projected exceptional sets in R1573. Choose finitely many collar charts there and retain their strict margins on a neighborhood. Cover the compact normalized remainder and narrow the parent box before the generic exterior choice. A genericity assertion on one slice alone would not establish the simultaneous conditions. Sections below only use patches on which the indicated hypotheses hold together.
+
+\section{Removing the compact support restriction}
+\begin{theorem}[Global exterior expansion]\label{global}
+Under A--D, \eqref{compact} holds with $f=g$ on the full orthant, with \eqref{edge} absolutely convergent almost everywhere on the observed patch. Moreover
+\begin{equation}\label{gram}
+ D_J^{-2}\int |b|^2 K_J[g]^*K_J[g]\,dx
+ \longrightarrow 2\sum_\alpha\int |b|^2 E_\alpha[g]^*E_\alpha[g]\,dx .
+\end{equation}
+Under A--C alone the same statements hold with $bE_\alpha[g]$ defined by $L^2$ exhaustion, without asserting an absolutely convergent integral.
+\end{theorem}
+\begin{proof}
+Choose a smooth radial cutoff $\chi_M$ equal to one up to $M$ and zero above $2M$, by dilation from a fixed cutoff. Decompose $(1-\chi_M)g$ using $\chi_{2R}-\chi_R$ for $R=2^k M$, $k\ge0$. In the rescaled variable each difference times $g$ divided by $R^s$ is a bounded smooth family. Divide the resulting norm estimates by $D_J$. The first two ranges of C cost at most a constant times
+\[
+  \sum_{k\ge0}\big[(2^kM)^{s-5}+(2^kM)^{s-7}\big]\le C M^{s-5}.
+\]
+The third starts at a growing radius. Its cost is $O(\lambda^{(s-5/2)/10}/\log^2\lambda)=o(1)$. Constant changes of shell boundaries can be absorbed by splitting the partitions at the thresholds. Above $J^K$ the cost is at most $C J^{B-K(t-s)}/D_J$, which tends to zero for $K$ sufficiently large at fixed $n,T$. Thus
+\begin{equation}\label{exhaust}
+ \limsup_{J\to\infty}D_J^{-1}\norm{bK_J[(1-\chi_M)g]}_2
+       \le C M^{s-5}.
+\end{equation}
+Apply B at fixed $M$. D controls the difference on the coefficient side, so the triangle inequality followed by $M\to\infty$ gives the expansion. No $J$-uniform stationary phase formula for growing compact supports has been used.
+
+For two distinct signed actions the difference phase has gradient bounded away from zero. The product of the corresponding $L^2$ amplitudes belongs to $L^1$. Approximate it in $L^1$ by smooth compact functions on the separation patch and integrate by parts on each approximant. The approximation error is uniform in $\lambda$. This removes all cross terms between distinct signed actions. Cauchy--Schwarz controls products with the remainder. The two diagonal signs give the factor two in \eqref{gram}.
+
+Finally apply the compact Gram identity to $(\chi_M-\chi_N)g$. By \eqref{exhaust} the direct sum of the coefficient rows is Cauchy in $L^2$, independently of D. Passing to its limit in the finite phase sum proves the last assertion.
+\end{proof}
+
+\begin{corollary}[Loss of the leading term]\label{loss}
+If $g$ vanishes on every area list in \eqref{edge}, then $\norm{bK_J[g]}_2=o(D_J)$. For example, take a compact smooth test supported away from all ten coordinate faces.
+\end{corollary}
+\begin{proof}
+Every placement in the $pq$ term has $a_{pq}(Y)=0$. Apply the compact formula to $\chi_M g$ and then \eqref{exhaust}.
+\end{proof}
+The sum over the line and polarity choices inside a row precedes the square. Even a nonnegative $g$ need not yield a nonzero row. When $Z=2\sum_\alpha\norm{bE_\alpha[1]}_2^2>0$, the normalized ket is approximated in norm by the phase sum in \eqref{compact} with $f=1$, including $b$ and divided by $\sqrt Z$. The approximating vector still oscillates with $J$.
+
+\section{Reading the coarse geometry}
+For a unit $L^2$ window $w\in C_c^\infty(\R^h)$ define
+\[
+ U_\lambda F(X,p)=
+ (\lambda/2\pi)^{h/2}\lambda^{h/4}
+ \int w(\sqrt\lambda(x-X))e^{-i\lambda p\cdot(x-X)} F(x)\,dx .
+\]
+Plancherel in $p$ followed by integration in $X$ makes this an isometry. Take $F=bK_J[g]/D_J$. For a signed branch $a=(\alpha,\sigma)$ put $p_a=\sigma dS_\alpha$, $A_a=bE_\alpha[g]$. In a neighborhood of $\supp b$ assign each momentum to its nearest $p_a(X)$, breaking ties measurably, and set $v=\sqrt\lambda(p-p_a(X))$ on that copy.
+
+\begin{theorem}[Full packet law]\label{packet}
+Under Theorem~\ref{global}, the matrix density $(U_\lambda F)^*U_\lambda F$ in these coordinates, including the Jacobian and extended by zero on each unused region, converges in $L^1$ to
+\[
+ |W_a(X,v)|^2 A_a(X)^*A_a(X),\qquad
+ W_a=(2\pi)^{-h/2}\int w(y)
+ e^{i\sigma y^t S_\alpha''(X)y/2-iv\cdot y}\,dy .
+\]
+The omitted mass outside the neighborhood tends to zero.
+\end{theorem}
+\begin{proof}
+First translate momentum on all of $\R^h$ for a single summand. Multiply by $\lambda^{-h/4}$ and remove the constant phase at $X$. With $y=\sqrt\lambda(x-X)$ the result is the unitary Fourier transform in $y$ of
+\[
+ w(y) A_a(X+y/\sqrt\lambda)
+ e^{i\sigma\lambda[S_\alpha(X+y/\sqrt\lambda)-S_\alpha(X)-dS_\alpha(X)y/\sqrt\lambda]} .
+\]
+Translation continuity in $L^2$ replaces $A_a(X+y/\sqrt\lambda)$ by $A_a(X)$ with vanishing error. On the fixed window Taylor's formula and dominated convergence give the displayed quadratic phase. Plancherel yields strong convergence in $(X,v)$. The complement of a branch's own region starts at $|v|\ge c\sqrt\lambda$ by separation. Its mass tends to zero by strong convergence. Sum the finitely many terms and use the isometry on the original error. Cauchy--Schwarz gives $L^1$ convergence of products. Compact window support confines $X$ to the chosen neighborhood for large $\lambda$.
+\end{proof}
+
+\paragraph{An exterior test.}
+Since $\int |W_a|^2dv=1$, momentum errors are $O_{\mathbb P}(\lambda^{-1/2})$ on every branch of positive weight. Following R1399, read five separated diagonals $ij$ per wing. For their incident cells $c,d$ and a trial squared pole length $z_e$ compute
+\[
+ d_c(ij,z_e)=\sum_{f\subset c,\ f\supset ij}(\partial_{x_{ij}} A_f)\theta_{cf},
+ \qquad \mathcal P_{ij}(z_e)=\{\pm d_c(ij,z_e)\pm d_d(ij,z_e)\},
+\]
+with independent signs and continuous endpoint values of the signed angles. Compare $p_{ij}$ to this finite set. For each possible collapse endpoint omit the pair incident to the collapsing cell, if present. Reject the outcome if all retained distances fall below $\lambda^{-1/4}$. Otherwise minimize the maximum distance over the allowed interval using all five readings. Test the remaining link and rim momenta for common orientation at these lengths with the same tolerance.
+
+Assume the geometric separation tests of R1394 and R1399. Specifically, false endpoints have a fixed residual gap, regular minima are unique with a local linear lower bound on residual growth, and incompatible signs fail the remaining comparisons by a fixed gap. At a true endpoint the omitted pair removes the singular reading. On a regular branch the minimizer then has error $O_{\mathbb P}(\lambda^{-1/2})$ by the residual bound. Smooth predictions change by the same order. The tolerance tends to zero more slowly, so for $g=1$ and $Z>0$ the accepted fraction tends to
+\[
+ \frac{2\sum_{\alpha\ {\rm regular,\ common}}\norm{bE_\alpha[1]}_2^2}{Z}.
+\]
+No length equation is used in the rule. Stationarity on an accepted regular common branch implies \eqref{regge}. The rule need not isolate a unique vacuum. The $L^1$ conclusion permits moving acceptance sets, whereas evaluating the original $L^2$ error at a given $x$ would be unjustified.
+
+\section{Can the vacuum row cancel?}\label{sec:reach}
+The Gram formula settles interference between distinct exterior gradients. It leaves open the possibility that all edge residues within the vacuum row cancel. We give a sufficient condition that deals with a continuum of crossover parameters at once.
+
+\paragraph{Fixed-parent inputs.}
+In a one-link family use local coordinates $(\ell,y)$ on the regular vacuum section, with $\ell$ the parent lengths and $y$ the remaining geometric data. Assume the following on the same open patch as the preceding estimates.
+\begin{enumerate}
+\item Up to a nowhere zero scalar the unrestricted vacuum row is $F_\ell(C,Tz_0)$, where $C=C(\ell,y)$ belongs to the open operator unit ball $\mathcal B$ of complex symmetric $5\times5$ matrices and $z_0=z_0(\ell,y)\in\C^5$. In the common normal coordinates of R1491 and R1499,
+\begin{equation}\label{hol}
+ F_\ell(W,z)=\int
+ \frac{\exp\{\tfrac12 z^t L(I+WL)^{-1}z\}}
+ {\sqrt{\det(I+WL)}}\,d\mu_\ell .
+\end{equation}
+Here $L=L_\ell(\xi)$ is a symmetric contraction and $\mu_\ell$ a finite complex measure on the residue variables $\xi$. Both are independent of $y$, including all relative phases. The square root continues from one at $W=0$.
+\item For almost every $\ell$, $F_\ell(\cdot,0)$ is not identically zero. R1497 and R1499 propose to verify this by separating two moving null endpoints in a moment problem. A nonzero result for a modified exterior width alone would be insufficient without the common representation \eqref{hol}.
+\item At fixed $\ell$ the smooth real derivative of $y\mapsto(C,z_0)$ has rank forty almost everywhere. Assume measurability in $\ell$ and smooth local volume densities in the geometric coordinates.
+\end{enumerate}
+
+\begin{theorem}[Simultaneous avoidance of zeros]\label{avoid}
+Under these three inputs, for almost every geometry in the patch the vacuum row is nonzero for every finite $T>0$. The reduced coefficient $|F_\ell(C,Tz_0)|$ has a strictly positive minimum on each $[0,M]$ at such a geometry, after removing one common null set. At zero this is a statement about continuation of the coefficient.
+\end{theorem}
+\begin{proof}
+On compact subsets of $\mathcal B\times\C^5$ the Neumann series bounds the inverse uniformly, and the singular values of $I+WL$ are bounded below by $1-\norm W$. Finite variation thus gives holomorphy by integration. Fix a good $\ell$. The zero set of $F_\ell$ is covered by countably many smooth real codimension-two patches. Indeed at each zero take a first nonzero complex derivative of finite order. A derivative of order one less vanishes there with nonzero differential. Use its regular zero locus, then count the multi-indices and take countable coordinate covers.
+
+These patches have dimension $38$ in the real $40$-dimensional parameter space. For $T>0$ take their products with the $T$ axis and map by $(W,z,T)\mapsto(W,z/T)$. Each image has measure zero by local Lipschitz continuity on countably many compact boxes of dimension $39$. Their union contains every pair for which \emph{some} positive $T$ fails. At $T=0$ use the proper zero set of $F_\ell(\cdot,0)$ times $\C^5$ separately. Local submersion coordinates and Fubini pull these null sets back to the geometry family. Existence of a zero on a compact interval is measurable by testing whether the infimum on a countable dense subset is zero. Continuity and compactness give the minimum claim.
+\end{proof}
+
+Consequently a bump sampling a positive-measure part of this family gives $w_{\rm vac}=\norm{bE_{\rm vac}[1]}_2^2>0$. The pair carries fraction $2w_{\rm vac}/Z$, which can be small. The proof uses the explicit coefficient identification in input 1. Neither a single nonzero momentum reading nor complex rank twenty would prove the theorem. We have no chain-length independent positivity bound.
+
+\subsection{What the exact rank computation tests}
+The proposed verification in R1534 writes $z_0=\sum_f b_f Y_f$ in terms of exterior rapidities $b_f$ and projected inverse columns $Y_f$. On the developed slice, differentiate at fixed parent and stack the fifteen feedback entries and five force entries with their real-locus conjugates. Since $db_f$ is algebraic there, the resulting minor is a polynomial of degree at most ten in a single boost $b_f$. Its degree-ten coefficient uses $dY_f$ in both stacks. Reality of the boost gives the same variable in both rows of each conjugate pair.
+
+For $f=(1,4,5)$ the companion computation at seed 701 gives this coefficient as
+\[
+ 228228+541173\,i\quad\text{over }\mathbb F_{1000003}[i],\qquad i^2=-1 ,
+\]
+in two gauges. The calculation concerns algebraic rows. To infer real rank one must also justify the algebraic lift, the continuation that shifts this logarithm while restoring the other boosts, and the transfer from a developed slice to the curved section. The proposed continuation reverses the chosen area radical, inverting its endpoint normal ratio. Composing a winding loop with the inverse of its translated loop then cancels the other periods. If valid, repeated windings forbid an identically vanishing polynomial with the computed leading coefficient. These analytic steps remain separate review obligations. No logarithm has been evaluated in a finite field.
+
+\section{Consequences and limits}
+The strength of the conclusion depends on which inputs survive review. A--C suffice for the exterior norm limit and suppression of tests vanishing on the edge lists. D identifies the full line integral. Separation of the wing readings gives the coarse geometric interpretation. The fixed-parent hypotheses give a positive vacuum fraction on the one-link family. For longer chains that positivity requires further evidence.
+
+One can quantify the distinction between sectors. If a strict compact placement test has squared norm $P_J^2(Z_{\rm reg}+o(1))$ as in R1558, its ratio to the unrestricted squared norm is $(Z_{\rm reg}/Z+o(1))/\log^4\lambda$. A compact positive-ratio test with the triangle law of R1567 instead gives $(Z_{\rm tri}/Z+o(1))/\log^2\lambda$. These comparisons require the respective additional asymptotics and $Z>0$. They compare coherent experiments. Their values cannot be added as probabilities of disjoint classical placements.
+
+A curved old response thus coexists with collapsed new triangles under the stated hypotheses. The unrestricted subleading regular term, a pairing derived from gluing, repeated refinement and the continuum Einstein equations remain open. Fixed nonzero $\gamma$ sends $T$ outside our regime.
+
+\clearpage
+\section*{Verification and authorship}
+\begin{center}
+\begin{tabular}{@{}p{.31\linewidth}p{.62\linewidth}@{}}
+\toprule
+Conclusion & Inputs to check independently\\
+\midrule
+Exterior amplitude & A and B for the compact law, then C for the norm limit. D supplies the absolute integral.\\[3pt]
+Measured branch weights & The norm limit and separated gradients. Normalized probabilities also require $Z>0$.\\[3pt]
+Regular coarse lengths & Endpoint exclusion, inverse slopes and common-sign comparisons in R1394 and R1399.\\[3pt]
+Positive curved fraction & A curved regular section and all three fixed-parent inputs on the same patch.\\
+\bottomrule
+\end{tabular}
+\end{center}
+The \notes{} includes the assumptions by research identifier, selected derivations and four Julia checks. The two repository identifiers are\par\smallskip\noindent{\small Research\quad\texttt{011d7cd5f4c33bdea5a53adc5ee72401ff0ccf99}\\
+Supplement\quad\texttt{47487b6acac1590da07d09d198254d28fd63da82}}\smallskip
+\par\noindent The checks cover rank, endpoint separation and packet identities. They do not certify the uniform geometric estimates. This draft is intended for independent mathematical review.
+
+Jan Erik Sola Foss used OpenAI GPT-6.3 through Codex for research, derivations, implementation, analysis and manuscript preparation. Earlier stages of the research program used GPT-6.2. The author is responsible for the claims.
+
+\begin{thebibliography}{9}
+\bibitem{barrett} J.~W. Barrett, R.~J. Dowdall, W.~J. Fairbairn, F. Hellmann and R. Pereira,
+\emph{Lorentzian spin foam amplitudes: graphical calculus and asymptotics}, \arx{0907.2440}.
+\bibitem{mp} E. Magliaro and C. Perini, \emph{Regge gravity from spinfoams}, \arx{1105.0216}.
+\bibitem{han} M. Han, \emph{Semiclassical Analysis of Spinfoam Model with a Small Barbero-Immirzi Parameter}, \arx{1304.5628}.
+\bibitem{complex} M. Han, Z. Huang, H. Liu and D. Qu, \emph{Complex critical points and curved geometries in four-dimensional Lorentzian spinfoam quantum gravity}, \arx{2110.10670}.
+\bibitem{cuts} J.~E.~S. Foss, \href{https://www.alphaxiv.org/abs/2612.lorentzian-eprl-spin-summability}{\emph{Absolute Spin Summability Near the Cuts of a Lorentzian EPRL Subdivision}} (2026).
+\bibitem{direction} J.~E.~S. Foss, \href{https://www.alphaxiv.org/abs/2612.directional-curvature-independent-internal-areas}{\emph{Directional curvature response from independent internal areas}} (2026).
+\bibitem{gap} J.~E.~S. Foss, \href{https://www.alphaxiv.org/abs/2612.lorentzian-eprl-spin-foam-growth}{\emph{Regulator-independent growth and a uniform spectral gap in refined Lorentzian EPRL spin foams}} (2026).
+\end{thebibliography}
+\end{document}
