@@ -32,6 +32,23 @@ function check()
     end
 end
 
+# Proposition S9.4. Each column must use its own leading intensity.
+function symbol_normalization()
+    w = [1, 2]
+    # Two reversal pairs, two positions and the symbols 1, 2, 0 and 1+i.
+    rows = [hcat(v, 2v, zero(v), (1 + im) * v) for v in ([1, 2], [2, 3])]
+    gram = branch_gram(rows, w)
+    @test real.(diag(gram)) == [62, 248, 0, 124]
+    # Reusing the identity denominator for column two would give total mass 4.
+    @test real(gram[2, 2]) == 4 * real(gram[1, 1])
+    for column in (1, 2, 4)
+        per_sign = [branch_fraction(rows, w, i; column, signs=1) for i in 1:2]
+        @test per_sign ≈ [9, 22] ./ 62
+        @test 2 * sum(per_sign) ≈ 1
+    end
+    @test_throws DomainError branch_fraction(rows, w, 1; column=3)
+end
+
 function packets()
     for N in (32,64,128)
         j=collect(0:N-1)
@@ -50,6 +67,7 @@ function packets()
 end
 @testset "Complete exterior Gram, packet normalization and orientation separation" begin
     check()
+    symbol_normalization()
     packets()
 end
 end

@@ -12,7 +12,7 @@ The PDF includes the full review copy. No research register is required. A **ver
 | Does the regular curved term survive cancellation? | S7.2–S7.3 and S8.4 specify the missing identifications. S7.4–S7.5 and S8–S9 separate the signed moment, rank and simultaneous patch questions. Lemma S7.4 uses uniqueness of a Cauchy transform, so it needs no claim that a particular reference integral is nonzero. S9.3 is still open. |
 | Where do numerical results enter? | S10 distinguishes exact finite calculations, diagnostic checks and earlier statistical inputs. |
 
-The Julia sources and archived notes come from research commit `011d7cd5f4c33bdea5a53adc5ee72401ff0ccf99`, under `Quantum gravity research/experiments/113-bulk-tensors`. This identifier belongs to the separate research repository. No access to it is needed for the thirteen checks below. The article cites a separate Git commit in this repository that fixes the Julia sources.
+The Julia sources and archived notes originate at research commit `011d7cd5f4c33bdea5a53adc5ee72401ff0ccf99`, under `Quantum gravity research/experiments/113-bulk-tensors`. This identifier belongs to the separate research repository. The paper adds the `symbol_normalization` regression to `unrestricted_trace_check.jl`. It tests the identity, doubled, zero and complex-rescaled columns of a single Gram matrix. A zero leading column has no normalized law at this scale. No access to it is needed for the thirteen checks below. The article cites a separate Git commit in this repository that fixes the Julia sources.
 
 ## What the checks cover
 
@@ -38,7 +38,7 @@ julia --startup-file=no --threads=1 -O1 --check-bounds=yes exterior_recovery_che
 
 | Check | Expected passes | Diagnostic |
 | --- | ---: | --- |
-| [Exterior trace](julia/unrestricted_trace_check.jl) | 53 | Orientation pairing, normalization and a packet model |
+| [Exterior trace](julia/unrestricted_trace_check.jl) | 62 | Orientation pairing, normalization by symbol and a packet model |
 | [Null threshold](julia/null_threshold_check.jl) | 579 + 38 | Endpoint separation and a cancellation example |
 | [Geometry](julia/geometry_reach_check.jl) | 69 | Both gauges give 186259 + 915211 i |
 | [Boost](julia/boost_reach_check.jl) | 4,072 | Both gauges give 228228 + 541173 i |
@@ -52,7 +52,7 @@ julia --startup-file=no --threads=1 -O1 --check-bounds=yes exterior_recovery_che
 | [Residue tail](julia/edge_mass_check.jl) | 151 | Ray and quotient tests including 47 shared checks |
 | [Exterior recovery](julia/exterior_recovery_check.jl) | 2,936 | Polynomial reproduction, boundary derivatives and character controls |
 
-The thirteen local suites produced 51,732 passing assertions in total. Many are parameter sweeps of the same identity.
+The thirteen local suites produced 51,741 passing assertions in total. Many are parameter sweeps of the same identity.
 
 These are local identities, examples and algebraic rank tests. They neither evaluate the full spin sum numerically nor validate uniform asymptotic bounds. No precomputed run files are required.
 
