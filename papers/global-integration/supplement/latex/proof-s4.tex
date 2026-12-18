@@ -27,7 +27,7 @@ For every fixed compact spin symbol smooth through zero the following comparison
 \item On support away from all coordinate faces, show $O(P_J L_\lambda)$ in $\mathcal H$ even at planar critical points and at ideal limits where frames escape. At zero faces show that the only survivors at scale $D_J$ lie on a single old edge or at its endpoint. For the union of the five vertex collars of size $\eta$ prove $\limsup_J\norm{bK_J[\chi_{\rm vert,\eta}g]}/D_J\le C\sqrt\eta$ by a four-small-spoke comparison. A bound on the limiting density at a vertex cannot replace this prelimit estimate.
 \item At a single shrinking face retain its exact $(N+1)^4$ from the face and three wedges. Show that the nine remaining small-angle normals give $N^{-9/2}$ on the large-$N$ part, with the residual $\sqrt\gamma$ in $P_J$ units. Equivalently the radial factor is $\sqrt\Lambda\,dm/m$. Prove the extension of the other nine grids across the polygon boundaries with calibrated phases and control all nonzero Poisson frequencies. In particular, after the old integrations the relative reversals should cost at most $C L_\lambda^{3/2}\sqrt{N/J}$ per dyadic shell $N\lesssim J$. A shell means the full sum over the block.
 \item For continued signs and compact intervals of $\tau,H$ away from crossings, derive the limiting angular coefficient per $\log\Lambda$ in this radial normalization, after including $\sqrt\Lambda$. It must equal $r_i(e^{i\pi/4}+e^{-i\pi/4})=\sqrt2\,r_i$ after both polarities. Check equality of the two complex densities, the Jacobian of the height coordinate and the equality on old reversal. Equality of absolute determinants is insufficient.
-\item For each retained shell after division by $P_J$ prove an $\mathcal H$ bound by $C\sqrt\Lambda L_{2+\Lambda}/\sqrt{1+\Lambda}$ times a summable chart weight. In particular, for the six log-rapidity ends the proposed weight is a fixed polynomial in the log-box indices times $\prod_\ell p_\ell^{1/2}$, with $p_\ell$ the corresponding exponentially small end parameters. At the opposite threshold with signed moduli $u\asymp u_0$, $v\asymp v_0$, require the additional factor $u_0^2 v_0$ per logarithmic box, including the $v$ integral. Prove these bounds for intersections with old folds, retaining relative strip coordinates before differentiating. For the angular product crossing the area discarded at displacement $D$ and scale $\eta'$ is of proposed order $|D|/\eta'$. Integrating in $dD/\eta'$ with rapid decay in $\sqrt N|D|$ then costs $O((N\eta'^2)^{-1})$. One needs the two end weights to pay this factor on the \emph{joint} support.
+\item For each retained shell after division by $P_J$ prove an $\mathcal H$ bound by $C\sqrt\Lambda L_{2+\Lambda}/\sqrt{1+\Lambda}$ times a summable chart weight. In particular, for the six log-rapidity ends the proposed weight is a fixed polynomial in the log-box indices times $\prod_\ell p_\ell^{1/2}$, with $p_\ell$ the corresponding exponentially small end parameters. At the opposite threshold with signed moduli $u\asymp u_0$, $v\asymp v_0$, require the additional factor $u_0^2 v_0$ per logarithmic box, including the $v$ integral. Prove these bounds for intersections with old folds, retaining relative strip coordinates before differentiating. For the angular product crossing it suffices to recover the hypotheses of Lemma~\ref{app:angular} below from the joint density, including the two end weights, the derivative bounds after old stationary integration and the treatment of all omitted regions. Lemma~\ref{app:movingold} gives the shift estimate when the real phase has a smooth product factor in the old solve.
 \end{enumerate}
 These are requirements on the actual array, including its discarded terms. The dyadic bounds by themselves do not identify the limiting complex coefficient.
 \end{testcase}
@@ -47,4 +47,48 @@ For a doubled unit grid, the discrepancy between summing $\log(\gamma N)/N$ and 
  g(a(Y))\sum_{i\ne p,q}\int_\R\sqrt2\,r_i(\tau,H)\,dH\,d\tau ,
 \]
 where $a(Y)$ is the ordinary, undoubled area list. Multiplication by the two signed old phases gives B by the finite sum inequality in $\mathcal H$. None of these steps yields a relative error at a zero.
+\end{proof}
+
+
+\begin{alemma}[Uniform estimate at a displaced product crossing]\label{app:angular}
+Let $N\ge1$, $0<\Lambda=\gamma N\le N$ and let $r_1,r_2\in(0,1]$ be fixed dyadic sizes on two end boxes. Write $\eta=(r_1^2+r_2^2)^{1/2}$. Take $u,v$ in a sufficiently small fixed square, $D\in\R$, and a real phase
+\[
+  G(u,v,D)=u^2 v^2 C(u,v)+G_1(u,v,D),
+  \qquad |C|\ge c,\quad \norm C_{C^2}\le C_0 .
+\]
+Assume $|\partial_u^2G_1|+|\partial_v^2G_1|\le C_0|D|/\eta$ on the square. Suppose the amplitude has sup norm and total variation on every coordinate segment bounded by $H(x)(1+\sqrt N|D|)^{-3}$, with $H\in L^2(dx)$ independent of the scales. Then
+\[
+ \left\|r_1^2 r_2^2\int_{\R}\int e^{i\Lambda G}a(x,u,v,D)
+ \,du\,dv\,\frac{\sqrt N\,dD}{\eta}\right\|_2
+ \le C'\norm H_2\, r_1r_2\,
+ \frac{\log(2+\Lambda)}{\sqrt{1+\Lambda}} .
+\]
+The constants are uniform for the stated bounds, including phases depending on $x$. Smooth factors of comparable radii must be included in the amplitude bounds.
+\end{alemma}
+\begin{proof}
+At fixed $D$ extract the amplitude bound. For $\Lambda\ge1$ discard the central square of radius $C_1\max(\Lambda^{-1/4},\sqrt{|D|/\eta})$ by area. Outside it use dyadic square annuli of radius $a_0$ and split according to the larger coordinate. When $|v|\ge |u|$, $|v|\asymp a_0$, and
+\[
+ \partial_u^2(u^2v^2 C)=v^2(2C+4uC_u+u^2 C_{uu}).
+\]
+Shrink the fixed square and choose $C_1$ large. The absolute second derivative of $G$ in $u$ is bounded below by a positive constant times $a_0^2$. On a segment with $|G_{uu}|\ge b$ the set $|G_u|\le\sqrt{b/\Lambda}$ has length at most $2/\sqrt{\Lambda b}$ by monotonicity. On its complement one integration by parts against the monotone reciprocal derivative gives the same bound times sup norm plus variation. Each annulus section consists of a bounded number of intervals. The $v$ width $O(a_0)$ cancels the resulting factor $a_0^{-1}$. Reverse $u,v$ on the other part. There are at most $C\log(2+\Lambda)$ annuli. Even when the central square covers the domain, this proves a bound
+\[
+ C\left(\frac{\log(2+\Lambda)}{\sqrt{1+\Lambda}}+\frac{|D|}{\eta}\right).
+\]
+Below unit frequency use the area of the fixed square. Integrating the majorant in $D$ with the stated decay and Jacobian now costs
+\[
+ C\left(\frac{\log(2+\Lambda)}{\eta\sqrt{1+\Lambda}}+
+              \frac{1}{\sqrt N\,\eta^2}\right).
+\]
+Both terms obey the claim because $r_1r_2\le\eta^2/2$, $\eta\le\sqrt2$ and $\Lambda\le N$. Take the exterior norm last. In particular, if $r_i=2^{-k_i}$, a fixed polynomial in all end indices is harmless against $2^{-k_1-k_2}$ and positive exponential weights on the other indices. The bound handles the displacement before removing the end cutoffs.
+\end{proof}
+
+\begin{alemma}[Motion of the old stationary point]\label{app:movingold}
+Let a real phase in signed old coordinates $y$ have the form $S(y)+m F C(y,u,v,m)$ where $F=u^2v^2$ is held fixed in the old solve. Assume bounded smooth derivatives on compact subcharts, a stationary point $y_0$ of $S$ and a uniformly invertible Hessian there. The nearby stationary point has the form $y_0+m F h$ with $h$ smooth and bounded, and its value is
+\[
+ S(y_0)+m F C(y_0,u,v,m)+m^2F^2 B(u,v,m)
+\]
+with $B$ smooth and bounded for small $m$. This holds for either Hessian signature.
+\end{alemma}
+\begin{proof}
+Treat $t=m F$ as an independent parameter in $S+tC$, keeping the remaining arguments of $C$ fixed. The implicit function theorem gives a smooth critical point $y(t)$ with bounded derivatives on a smaller chart. Integrating $y'$ from zero gives the first formula. The derivative of the critical value is $C(y(t),u,v,m)$ by stationarity. Taylor's formula with integral remainder gives the second formula after substitution. In particular the old shift changes the divided phase by $mF^2 B$, preserving its product factor. Replacing the full phase by its value at $y_0$ in the exponential without retaining this correction would require control of $\lambda m^2F^2$.
 \end{proof}

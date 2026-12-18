@@ -20,13 +20,13 @@ The transfer proposition concerns the regular vacuum section. To conclude positi
 \begin{enumerate}
 \item At central length data verify the rank conditions in Problems~\ref{app:complete}, \ref{app:edgeproblem}, \ref{app:shell} and \ref{app:det} on the relevant normalized fibers. On every stratum where a monomial coordinate vanishes, show that the restrictions to the remaining free coordinates still project submersively to the old independent lengths, or give a separate estimate there. Normalized rapidity ends have to be included before cutting into log boxes.
 \item Show the exclusions have empty-interior closures in the actual central length domain, including after any required lift or projection. A lower-dimensional semialgebraic image has this property. A countable union of generic conditions, or a statement for almost every individual hidden length, need not provide an open neighborhood working for an entire pole box.
-\item Verify that the construction can put the whole signed pole box inside that neighborhood while retaining the developed rank and endpoint margins. In particular one needs the central margins chosen before making the second split narrow, with no loss of the needed simple-fold and noncollision tests. Then take the final exterior patch.
+\item Check that the uniform comparisons use only these central conditions together with the regular old charts, or supply their additional dependence on the wing data.
 \end{enumerate}
-If these conditions hold, properness on the compact normalized fibers and openness of full rank give finitely many charts with common margins. Cover the fiber by rank neighborhoods and project the compact complement, whose closed image omits the chosen base point. Shrink away from this image. On the resulting open set one can apply Proposition~\ref{app:transfer} and Lemma~\ref{app:avoid}. We have not established all three tests for this array. This is the precise difference between a generic rank result and an exhibited common domain of the unrestricted law.
+For one link, Lemma~\ref{app:narrow} below proves the geometric narrowing step with the central metric fixed. Proposition~\ref{app:boxtransfer} proves the simultaneous choice for proper resolved families meeting its hypotheses. The unresolved step is to produce those families with the asserted estimates for the full array. Neither a rank computation at a single point nor compactness of a support truncated away from a singular stratum proves that step.
 \end{testcase}
 
 \begin{aproposition}[What follows for observables]\label{app:observables}
-Assume the signed list of Proposition~\ref{app:branch}, the compact expansion and C. For each scalar $g$ with $Z[g]>0$ the limiting normalized exterior intensity has the weights of the full packet law. For $g=1$, D and the cut, line, rank and common-domain hypotheses imply positive weight of the regular curved one-link pair for a bump nonzero on the good patch.
+Assume the signed list of Proposition~\ref{app:branch}, the compact expansion and C. For each scalar $g$ with $Z[g]>0$ the limiting normalized exterior intensity has the weights of the full packet law. For $g=1$, D and the cut, line, rank and common-domain hypotheses of Lemma~\ref{app:avoid} and Problem~\ref{app:common} imply positive weight of the regular curved one-link pair for a bump nonzero on the good patch.
 \end{aproposition}
 \begin{proof}
 Theorems~\ref{global} and \ref{packet} give the norm limit and the limiting intensity, using the moment of Theorem~\ref{app:moment} above $J^K$. On each sign the weight is
@@ -34,10 +34,77 @@ Theorems~\ref{global} and \ref{packet} give the norm limit and the limiting inte
  p_{\alpha,\sigma}[g]=\frac{\int|bE_\alpha[g]|^2dx}{Z[g]},
  \qquad \sum_{\alpha,\sigma}p_{\alpha,\sigma}[g]=1.
 \]
-Indeed the packet factor has unit squared integral. For a nonzero constant $c$ one has $Z[cg]=|c|^2Z[g]$, so the weights are unchanged. Dividing the weights for $g=2$ by the identity intensity instead would give total mass four. For $Z[g]=0$ the leading measure vanishes, and division is undefined. Now specialize to $g=1$. Under D, Proposition~\ref{app:tail} identifies the vacuum coefficient with the absolutely convergent signed integral. Under the fixed-parent and simultaneous patch hypotheses, Lemma~\ref{app:avoid} makes this coefficient nonzero almost everywhere on the regular patch for all finite positive $T$. Hence the integral of its squared modulus against $|b|^2$ is positive there. The packet density gives tightness of the scaled momentum error on every positive branch.
+Indeed the packet factor has unit squared integral. For a nonzero constant $c$ one has $Z[cg]=|c|^2Z[g]$, so the weights are unchanged. Dividing the unnormalized intensities for $g=2$ by the identity intensity instead would give total mass four. For $Z[g]=0$ the leading measure vanishes, and division is undefined. Now specialize to $g=1$. Under D, Proposition~\ref{app:tail} identifies the vacuum coefficient with the absolutely convergent signed integral. Under the fixed-parent and simultaneous patch hypotheses, Lemma~\ref{app:avoid} makes this coefficient nonzero almost everywhere on the regular patch for all finite positive $T$. Hence the integral of its squared modulus against $|b|^2$ is positive there. The packet density gives tightness of the scaled momentum error on every positive branch.
 
 For the wing reading use the two partial diagonal derivatives of the incident cells at a trial pole, with all four choices of their signs. When testing a collapsed endpoint omit its incident block. A false endpoint or a distinct regular pole matching the remaining readings would match three independent blocks, excluded by the distinct-pole argument of Proposition~\ref{app:branch}. At a regular true pole at least one diagonal has nonzero slope by the same proof. A wrong sign tying the true value in one such block is generically excluded by a disjoint-edge derivative in the changed cell and a spare block for the actual pole equation. Locally the corresponding residual grows at least linearly. Off a neighborhood use compactness. Remaining link and rim momenta distinguish a wrong common sign by the equal-length argument. Hence momentum errors of order $\lambda^{-1/2}$ in probability yield the same length error and the threshold $\lambda^{-1/4}$ separates the finite list.
 \end{proof}
 
+\paragraph{A sufficient criterion for the regular rate.}
+Suppose, after the old integrations, the response divided by $P_J$ is a sum of terms
+\[
+ \sqrt\lambda\int e^{i\lambda\phi(x,t,z)}a(x,t,z)\,dt\,d\nu(z)
+\]
+plus an $L^2$-bounded remainder. Assume on each chart a bounded interval in $t$ with $|\phi_{tt}|\ge c>0$ for a real phase, and bound the amplitude supremum plus total variation in $t$ by $H(x,z)$ with $\int\norm{H(\cdot,z)}_2\,d|\nu|(z)<\infty$. Use uniform bounds in $J$ and assume that the resulting bounds divided by $\sqrt c$ sum over the charts. The one-dimensional derivative estimate in the proof of Lemma~\ref{app:angular} then cancels $\sqrt\lambda$. Minkowski's inequality gives \eqref{regsize}. This criterion permits either sign of the second derivative of the phase. It still requires the reduction and integrable bounds through all chart ends. Merely excluding zero spins does not provide them.
+
 \paragraph{Why the rate assumptions are separate.}
 In an abstract family satisfying A--D add $D_J\,g(u_*)h/\sqrt{\log\lambda}$ to the windowed response, for a fixed strictly positive ratio list $u_*$ below the tail region and a fixed nonzero exterior vector $h$ supported where $b$ is nonzero. This is linear in $g$, is $o(D_J)$ on every fixed compact test and does not change the limiting rows or large-shell estimates. For a test supported near $u_*$ with value one there, the two families differ by more than either \eqref{regsize} or \eqref{trisize}. They cannot both satisfy either bound. This example tests what follows from the estimates alone. It makes no assertion that such a term occurs in the EPRL integral.
+
+\begin{alemma}[Narrowing at a fixed central metric]\label{app:narrow}
+In the one-link construction there is a nonempty open set of developed central configurations with the two-wall property on which the following holds. After fixing the central vertices one may make every wing interval arbitrarily short around its developed pole length without changing the central metric. All the tetrahedra remain spacelike throughout the resulting box. The assertions are strict at each sufficiently small positive split parameter. No lower bound on the unscaled volumes independent of that parameter is claimed.
+\end{alemma}
+\begin{proof}
+Start before the last split in Construction~\ref{app:box}. Take generic projected positions and the split choices there. Keep the strict signs of the two intersection parameters divided by $\epsilon$. The constants $f_i,f_j$ may be perturbed in these open ranges. Use $P$ as origin and denote vectors by capital letters, using $I,J',K$ for the three link vertices. The new point is
+\[
+ W=(K+\epsilon U)/s,\qquad U=Q+f_i I+f_j J',\qquad
+ s=2+\epsilon(f_i+f_j).
+\]
+At zero time compression, in the spatial projection, $c Q=\alpha_i I+\alpha_j J'+\alpha_k K$. The projected vectors $I,J',K$ form a basis. In these coordinates the $I,J'$ entries of $U$ are $\alpha_i/c+f_i$ and $\alpha_j/c+f_j$, both nonzero. Their ratio differs from $\alpha_i/\alpha_j$ by the opposite signs of the two intersection parameters. Hence each of the three triples consisting of $K,U$ and one of $I,J',Q$ is independent.
+
+This checks exactly the tetrahedra with the three vertices $P,k,W$ whose spatial determinants vanish at $\epsilon=0$. In their Gram matrices replace the column $W$ by $(sW-K)/\epsilon=U$, performing the same row change. All other tetrahedra in the split have a nonsingular projected limit for generic data. Indeed $W$ then limits to the midpoint of $Pk$. A triple containing just one of $P,k$ is handled by replacing that midpoint by the other endpoint. For the remaining triple $Q,i,j$ exclude the midpoint lying on its plane. These are finitely many proper equalities, avoidable by the generic projection and the first split. Thus after this rescaling all port Grams are uniformly positive definite at the developed point for small $\epsilon,\delta$, by continuity from $(0,0)$.
+
+For the two cells omitting $i,j$ the opposite triangle Grams stay positive. Their projected normal products $d$ at $\delta=0$ have opposite signs and magnitude comparable to $\epsilon$. The intersection parameter is $c_h$ and the projected signed normal distances of $P,Q$ are $-c_h$ and $1-c_h$ times the normal component of $Q-P$. The latter is nonzero at the limit. Since $P$ lies in the limiting plane through $k,W$ for every $\delta$, $d/\epsilon$ extends smoothly to $\epsilon=0$. Thus the signs and lower bounds persist for a whole rectangle of small $\delta,\epsilon$. The four-edge determinant is $O(\delta\epsilon)$ by multilinearity. Consequently
+\[
+  2(|d|-\sqrt{ab})=
+  \frac{2(d^2-ab)}{|d|+\sqrt{ab}}\le C\epsilon\delta^2 .
+\]
+All other wing cells have nonzero limiting four-edge determinant after division by $\delta$ (the child omitting $k$ retains the coefficient $1/s$). For them the collapse distances are bounded below by $c_*\delta^2$ by the same identity, the positive base Grams and bounded entries. The two close endpoints are therefore simple, distinct and off the rim.
+
+It remains to check the entire interval, since the developed point alone is insufficient. Change the squared length $PQ$ by $\Delta$ with $|\Delta|\le C\epsilon\delta^2$, keeping exterior lengths fixed. Only ports containing $P,Q$ are affected. In the exceptional port $P,Q,k,W$, the squared norm of $Q$ changes by $\Delta$ and the entries $Q\cdot K,Q\cdot W$ change by $\Delta/2$ by polarization. Thus in the rescaled Gram the only potentially large change is
+\[
+ \Delta(Q\cdot U)=(s-1)\Delta/(2\epsilon)=O(\delta^2).
+\]
+The $K,U$ submatrix does not change. Choosing the upper bound on $\delta$ small preserves the positive margin, independently of the subsequent choice of $\epsilon$. Ordinary ports change by $O(|\Delta|)$. Central four-cell determinants have a strict margin of order $\delta^2$ in squared volume and change by $O(\epsilon\delta^2)$ over the product of the three intervals. This proves the box assertion.
+
+Fix such a positive $\delta$ before the last choice of $\epsilon$. The generic projection and small compression give a two-wall edge by Lemma~\ref{app:walls}. The old inequalities, including the rescaled Gram margins, survive on a neighborhood of the original positions. One may therefore perturb the central vertices in an open set, choose them once, and then narrow the wings as required. After choosing a finite split, small generic perturbations also preserve the achieved width bound if it was chosen with slack.
+\end{proof}
+
+\paragraph{Exact local check of Lemma~\ref{app:narrow}.}
+For an independently reproducible instance use $P=0$, $I,J',K$ the three spatial coordinate vectors, $Q=(-1,1,2,2^{-10})$, $f_i=2$, $f_j=1/2$ and $0<\epsilon\le1/64$. The projected intersection has $c=1/2$ and $(\alpha_i,\alpha_j,\alpha_k)=(-1/2,1/2,1)$. Set $\delta=2^{-10}$ and vary just the squared pole length by $\Delta$. At $\Delta=0$ all three cell Gram determinants are negative. At the two ends of the test interval the signs, in order of omitted vertex $i,j,k$, are
+\[
+ \begin{array}{c|rrr}
+ \Delta & i & j & k\\\hline
+ -8\epsilon\delta^2 & - & + & -\\
+ +8\epsilon\delta^2 & + & - & -
+ \end{array}
+\]
+Every tetrahedral Gram is positive definite at both ends and hence throughout by affine dependence on $\Delta$ and convexity. In particular each near collapse occurs inside this interval. This checks a split, not the global placement or the analytic comparisons.
+
+Here is an exact finite certificate. Order the points $P,Q,I,J',K,W$, inherit that order on each subset and root its Gram at the first point. With squared lengths $l_{ab}$ use $(l_{a0}+l_{b0}-l_{ab})/2$ for the entry at $a,b$, where $0$ denotes that root. At both ends take all three leading principal minors of the five tetrahedra in each of the three cells. Include the three full determinants at both ends and at zero, multiplying the full determinants by their claimed signs. This gives $90+9$ tests. If $W$ occurs in a minor, scale its row and column by $s$. With $x=64\epsilon$ all entries are now polynomials of degree at most two, including the changed $Q,W$ entry. Each signed minor has degree at most eight. Recover its Bernstein coefficients $b_k$ exactly from
+\[
+ p(j/8)=\sum_{k=0}^8 b_k \binom{8}{k}(j/8)^k(1-j/8)^{8-k},
+ \qquad j=0,\ldots,8 .
+\]
+The basis is independent by successive orders of vanishing at zero, and the evaluation map is invertible by the degree bound. In the resulting $9\times99$ rational array, 28 entries vanish, all others are positive and the entire $k=8$ row is positive. Thus every polynomial is strictly positive throughout $0<x\le1$. The \texttt{LocalSplit} test in \texttt{geometry\_reach\_check.jl} supplies this calculation. It uses no finite-field choice of signs.
+
+\begin{aproposition}[A common box for finitely many resolved families]\label{app:boxtransfer}
+Use the open family of Lemma~\ref{app:narrow}. Suppose the local comparisons for the parent have finitely many smooth normalized parameter spaces with corners, proper over the ten parent squared lengths near that family. Include every missing direction and every ideal end in those spaces. Assume that at regular values of every face restriction the local comparisons hold in open charts, except for a null set of parent values. The comparisons must depend on the remaining old variables only through regular old charts or through additional conditions verified on the resulting box. Then one can choose a single parent neighborhood supporting all those comparisons, containing the parent lengths of every signed old section on a small exterior patch. Subject to Problem~\ref{app:rankbridge}, this patch can also meet the curved rank and two-wall conditions of Proposition~\ref{app:transfer}.
+\end{aproposition}
+\begin{proof}
+The five affinely independent parent positions map submersively to their ten squared lengths. In a difference basis let $G$ be the invertible Gram matrix. A variation of the basis by right multiplication with $I+\tfrac12 tG^{-1}D$ gives first variation $D$ at $t=0$ for any symmetric $D$, and polarization is invertible. Hence the available parent lengths contain an open set.
+
+By Sard's theorem choose a value there outside all critical images of the face restrictions and the exceptional null sets. At a fiber point let $r_1,\ldots,r_k$ be the vanishing boundary coordinates. Surjectivity on the deepest incident face says that the length differentials are independent on $\bigcap\ker dr_i$. Thus the $dr_i$ together with all ten length differentials are independent. Complete them to a coordinate system by the inverse function theorem. In these coordinates a product of powers of the $r_i$ keeps those powers during length differentiation. This argument includes the interior with $k=0$. Take relatively compact smaller charts with strict margins covering the fiber. Properness gives a finite selection and a smaller base neighborhood over which they still cover. Otherwise points outside the union above a convergent sequence of lengths have a limit in the covered fiber. This argument only needs the good tests to persist inside their charts. It does not assert that a null exceptional set is closed.
+
+Choose the central configuration in that neighborhood. The parent lengths not involving the three poles are fixed at the chosen development. Lemma~\ref{app:narrow} puts the full product of the three pole intervals strictly inside the neighborhood. The two active endpoints vary continuously with the exterior lengths, so inclusion persists on an open set. At this finite split choose a generic development in that open set, using the nonidentity tests of Proposition~\ref{app:transfer} when the rank bridge holds. Continue to a nearby curved solution and impose Proposition~\ref{app:branch} by a final generic exterior choice. All sign choices and active endpoints stay in the chosen length neighborhood. Constants may depend on the final box, which is fixed before the spin limit.
+\end{proof}
+
+This reduces the simultaneous choice to the existence and local validity of the normalized charts. Properness of a finite list of truncated charts in place of the full families would not suffice. In particular, no conclusion here supplies a missing comparison on a stratum with escaping rapidity or simultaneous small faces.

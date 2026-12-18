@@ -19,7 +19,7 @@ Assume the code matrices are the algebraic cut and developed derivatives in Prob
 \begin{proof}
 For Lemma~\ref{app:odd} take $pq=12$, $i,j,k=3,5,6$ and $\tau=3/5$. In the raw logarithm convention use the update $M$, first-leg covariance $G$ and $V=\operatorname{diag}(2,3,5)-G$. Compute $P=\det(H_{\rm priv})\det(I+VM)$ and $(N,R)$ as $P$ times entries $(jj,jk)$ of $M(I+VM)^{-1}$. This parameter substitution requires an invertible diagonal congruence and a constant diagonal translation in the free variables. The finite field does not test positivity of this change. Under the stated identification it preserves nonidentity in the diagonal parameters.
 
-The two reduced walls are $1,720016$. The calculation in \texttt{odd\_period\_check.jl} interpolates from five arguments and compares at $1,\ldots,37$. The bordered determinant has at most 18 varying rows with entries of powers $-1,0,1$, hence clearing by $t^{18}$ gives degree at most 36, including the comparison polynomial. The 37 distinct comparisons determine the reduced expression. This interpolation does not prove the proposed quartic degree over characteristic zero. That is required in Problem~\ref{app:line}. The constant and leading coefficients of $P$ are $836665+256965i$ and $844868+262335i$. The resultant with $P'$ and evaluations at both walls are nonzero. The degree-$29$ matrix determinants with $jj$ and $kk$ derivatives respectively are
+The two reduced walls are $1,720016$. The calculation in \texttt{odd\_period\_check.jl} interpolates from five arguments and compares at $1,\ldots,37$. The bordered determinant has at most 18 varying rows with entries of powers $-1,0,1$, hence clearing by $t^{18}$ gives degree at most 36, including the comparison polynomial. The 37 distinct comparisons determine the reduced expression. Interpolation alone gives no degree bound in characteristic zero. Lemma~\ref{app:quartic} gives one under explicit end estimates. The constant and leading coefficients of $P$ are $836665+256965i$ and $844868+262335i$. The resultant with $P'$ and evaluations at both walls are nonzero. The degree-$29$ matrix determinants with $jj$ and $kk$ derivatives respectively are
 \[
  626510+868592i,\qquad121307+388561i .
 \]
@@ -50,5 +50,40 @@ Complexify the real germs of all algebraic entries and their real-locus conjugat
 \end{proof}
 
 \begin{testcase}[Bridge from the array to the field calculation]\label{app:rankbridge}
-Verify directly from \eqref{app:wedge} the real normal forms and logarithm signs used by the programs, including reversal of all incidence signs at fixed area roots. In particular, when varying exterior vertices at fixed parent, prove that the contracted mismatch lift $E$ is constant in the chosen cut gauge, or include the two $dE$ terms. Establish telescoping of the old force to the endpoint ratios for the actual projected spin columns. For the period certificate verify the diagonal change of basis and single quartic denominator in characteristic zero, with the same relative phases on all strict components. A nonzero modular minor alone cannot settle these identifications.
+Verify directly from \eqref{app:wedge} the real normal forms and logarithm signs used by the programs, including reversal of all incidence signs at fixed area roots. In particular, identify the first-leg rows in Lemma~\ref{app:fixedcolumns} with the geometric quotient of Proposition~\ref{app:fiverows} up to a nonsingular parent-only basis change. Identify the old force with the oriented rapidity sum in that lemma after eliminating the original inner variables. For the period certificate verify the diagonal change of basis and the end estimates and determinant normalization in Lemma~\ref{app:quartic}, with the same relative phases on all strict components. A nonzero modular minor alone cannot settle these identifications.
 \end{testcase}
+
+
+\begin{alemma}[Fixed columns in the implemented developed gauge]\label{app:fixedcolumns}
+For the bare matrix, complement and first-leg rows of the attached calculation, the six columns used in Proposition~\ref{app:cert} are constant along the specified fixed-parent variations. On a developed face path the sum of oriented log norm ratios telescopes if each incidence uses the same transported eigenline at a shared port.
+\end{alemma}
+\begin{proof}
+In \texttt{shape\_blocks.jl}, \texttt{bare} places the cut rotation pins on the unchanged side. Let $v$ be the 44 unpinned frame and projective indices on the restored parent, and $b$ the remaining indices. No spin column belongs to $v$. With $H$ in that order the lift of the exterior coordinates is
+\[
+ X_b=I,\qquad X_v=-H_{vv}^{-1}H_{vb}.
+\]
+In \texttt{slide\_hessian.jl} the two half-edge terms and the cross term for a given incidence use only the tetrahedron normal, the face area and its two spinor bases, and the fixed incidence signs and index maps. Any term meeting $v$ belongs to a parent tetrahedron $d$ and a face $f\subset d$. Even its cross term couples two slots at this same $d$. The function \texttt{reference} selects the auxiliary normal of each such $f$ from a tetrahedron of the parent. All entries of $H_{vv},H_{vb}$ are therefore fixed when exterior vertices move. This is an identity on the open pivot chart, independent of the value of a tested minor.
+
+The function \texttt{mismatches} applies the same half-edge forms on the two sides of each parent port to $X$, subtracts their selected polar slots and takes the first face in each tuple. Every coefficient is fixed by the preceding argument. The spin column $e_f$ is a fixed coordinate vector. Thus no $dE$ terms are missing in differentiating the \emph{implemented} contraction. If the physical identification uses a basis $M(y)$ varying with the exterior, one must still differentiate that basis. For example $d(MVM^t)$ contains $(dM)VM^t+MV(dM)^t$ in addition to $M(dV)M^t$.
+
+For the last statement transport a common developed spinor on the chosen line to successive rest frames, obtaining nonzero vectors $u_0,\ldots,u_m$. For the unit input $u_j/\norm{u_j}$ the output norm in the next frame is $\norm{u_{j+1}}/\norm{u_j}$, up to a unit lift factor. The signed logarithms sum to $\log(\norm{u_m}/\norm{u_0})$, zero on a closed developed path. On an open path the endpoint squared norm ratio is the eigenvalue of the relative positive Hermitian forms on that line. Dividing by the eigenvalue on the other line removes their scalar normalizations. The two eigenvalues of $\operatorname{adj}(P_f)Q_f$ are $h_f\pm A_f V_f$ by Lemma~\ref{app:boost}. This gives the claimed ratio up to inversion. Fixing the line, conversion factor and incidence orientation in the differentiated action is still essential.
+\end{proof}
+
+\begin{alemma}[A single Laurent determinant and the degree bound]\label{app:quartic}
+Suppose on the three active rows that $D=K-B^t A^{-1}B$ in fixed right-inverse coordinates, with invertible private block $A$ and Laurent polynomial entries in $A,B,K$ in the real positive slope $t$. Assume $D=L(I+gL)^{-1}$ as in Lemma~\ref{app:feedback}. With the common determinant normalization set
+\[
+ P_W(t)=c\,\det A(t)\det(I+(W-g)D(t)),\qquad c\ne0
+\]
+independent of $t,W$ in the prefactor. If $|P_C(t)|\asymp(1+t)^4$ for $t>0$, then each $P_W$ for $\norm W<1$ is a quartic with nonzero end coefficients and no positive root.
+\end{alemma}
+\begin{proof}
+Border the private block. With $U=W-g$ the determinant divided by $c$ equals
+\[
+ \det\begin{pmatrix} A&B\\ UB^t&I+UK\end{pmatrix}.
+\]
+Thus possible poles from the private solve have canceled with a single factor $\det A$. Only a Laurent polynomial remains. By multiplication on the right with $I+gL$,
+\[
+ P_W/P_C=\det(I+WL)/\det(I+CL).
+\]
+In dimension three this quotient has modulus between $(1-\norm W)^3/(1+\norm C)^3$ and $(1+\norm W)^3/(1-\norm C)^3$. It is uniformly bounded above and away from zero on compact feedback sets. The upper growth bound eliminates every negative power at zero and every power above four at infinity. The lower bound supplies both end coefficients and excludes all positive roots. The ratio square root is fixed by continuation from $C$ on the convex ball. A relative phase between different lines is not fixed by this calculation.
+\end{proof}
