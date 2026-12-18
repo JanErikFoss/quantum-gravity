@@ -1,0 +1,254 @@
+# Recover a fixed exterior amplitude on the first Gaussian scale
+
+R1570 · CYCLE / OBS / GR / SPIN · P24 · 18 December 2026.
+**Analytical lemma.** In the large spin problem a change of
+variables that makes the fast block invertible can move the
+actual exterior lengths in a normal direction. Holding those
+lengths fixed in the new normal estimate would need another
+rank proof. There is an exact way to use the moving slice
+in a norm estimate. It requires the smooth exterior character
+of [R1395](CRITICAL_FOLD.md) and finitely many derivatives.
+
+## 1. A compact recovery formula
+
+Let k≥0 be a required finite differentiability order, d the
+smallest even integer at least k+2, p=k+2, n=d+k+1. Take
+on 0<t<1 the functions
+
+    H(t)=t^(d−1) (1−t^p)^n / (d−1)!,       B(t)=−H^(d)(t).
+
+Extend both by zero. Here the derivative defining B is
+classical inside the interval. Both functions are C^k
+since H vanishes to order d−1 at zero and n at one, and
+the first nonzero term of B at zero has degree p−1.
+In distributions H^(d)=δ₀−B. Therefore for smooth f,
+
+    f(0) = ∫ [B(t) f(t) + H(t) f^(d)(t)] dt.                     (1)
+
+For h exterior lengths and a fixed requested location x₀,
+tensorize (1) on t=√J(x−x₀). For each subset I of indices
+let K_I use H on I and B on its complement. With
+D_j=J^−1/2 ∂_(x_j) we get the exact linear identity
+
+    f(x₀) = J^(h/2) Σ_I ∫ K_I(√J(x−x₀)) ∏_(j∈I) D_j^d f(x) dx. (2)
+
+It suffices to use a slightly larger exterior chart than the
+support of the final bump. There is no assumption that f
+is slowly varying. The kernels are signed and the high
+derivatives cannot just be dropped. The dimension is fixed.
+Equation (2) is for estimates, with no proposal to evaluate
+the exponentially many summands separately in a simulation.
+
+## 2. Derivatives of the actual array
+
+Apply (2) on a finite shell with the original labels, frames,
+rest directions and CP arguments held fixed in D. One can
+first discard errors uniformly at fixed x and then apply
+(2) to the surviving smooth terms. Use fixed support cutoffs
+and ordinary old frame gauges before changes of scale. At
+this stage the compact character is already removed but
+there is no supplied Regge momentum. The physical x enters
+the spinor expression only through the exterior preparation,
+including its Gaussian and the coherent boundary legs.
+A scalar minimum or packet analysis on all p is unnecessary.
+
+To spell out the derivative bound, let a be the actual
+exterior spin ratios on their positive compact support.
+Write u_f(x) for an exterior unit spinor occurrence with
+the appropriate dual convention and z_f for the corresponding
+normalized leg as a function of integration variables. Use
+the conjugate formula on bra occurrences. Work where the
+exterior overlaps are bounded below. Up to unit changes
+of convention the x-dependent exponent has the form
+
+    E = −J |a−A(x)|²/2 + J Σ_f c_f(a) log ⟨z_f,u_f(x)⟩
+                             − i J φ(a,x),
+
+where c_f is the corresponding doubled area ratio.
+The character derivative is linear in a by R1395 §1.
+Constant parity signs do not enter. The real boost
+logarithm in the CP representation depends on frames
+and CP variables alone. Define
+
+    D_ext = √J ( |a−A(x)| + Σ_f ‖(1−u_f u_f*) z_f‖ ).
+
+Its square is bounded by a constant times total
+exponential loss on these charts. For a single leg,
+
+    ∂ log ⟨z,u⟩ − ⟨u,∂u⟩
+       = ⟨z,(1−u u*)∂u⟩/⟨z,u⟩.
+
+The sum of the parallel terms at a=A(x) cancels the
+character derivative. Indeed it is independent of
+the aligned phases and of all internal data. Evaluate
+it on any regular old metric with these exterior
+lengths at zero coupling. The x rows vanish by
+R1395 §3, since the first action is constant and
+critical on a family projecting submersively to x.
+The exterior test is identical on the replacement
+array. Consequently
+
+    |D_j E| ≤ C D_ext,    |D^β E| ≤ C_β   (|β|≥2).               (3)
+
+For the second inequality the unscaled ordinary
+derivatives of the smooth exponent are O(J).
+Thus every fixed product in (2) gives the original
+exponential times a polynomially bounded symbol
+in D_ext. Differentiated cutoffs on fixed charts
+are harmless. Near zero overlap take the exact
+powers instead. A fixed number of derivatives
+costs polynomial J with an exponentially small
+factor since each exterior spin is ≥cJ. This
+can alternatively be excluded in advance by
+the fixed-x wing estimates. Neither the small
+face nor a growing private spin was differentiated.
+
+## 3. The derivative order in (2) can be chosen last
+
+Suppose the original transfer argument on a normal
+chart uses fixed scaled derivatives and has loss
+errors including those in D_ext. Suppose further
+that the scaled derivatives of the exterior errors
+are bounded in stationary units and their tangent
+derivatives have the symbol costs used there.
+For the new symbols in (3) one needs only those
+same bounds. Indeed D_j E is a smooth linear
+combination of the scaled Gaussian deviations
+and the real and imaginary components of the
+scaled exterior ray errors by the displayed
+spinor identity. Higher D derivatives have
+smooth bounded coefficients. In a derivative
+of order m at most m factors in the product
+can have been differentiated, regardless of d.
+The undifferentiated powers of D_ext are absorbed
+by a fixed fraction of exp(−loss) since
+
+    (1+D_ext)^a exp(−c D_ext²) ≤ C_(a,c).
+
+Use this last inequality **after** differentiating
+and transferring, so the original complex gradient
+can be used throughout. This leaves the original
+loss estimate with a smaller constant. Normal
+derivatives therefore need no additional annular
+powers depending on d. For tangent derivatives
+one pays the same cost per order as for the
+original symbol. This argument avoids a circular
+choice in which taking a smoother kernel would
+require an even larger number of transfers.
+
+In particular on the stationary units X,Z,y
+of [R1486](COUPLED_WIDTHS.md) the exterior
+Gaussian and CP errors are from the old sector.
+They are smooth in unscaled old deviations and
+vanish on the centered exterior family. One may
+take the exterior occurrences in the old wing
+coordinates, independent of the small CPs.
+The supplied old section there is unchanged on
+the partial graph. Scaled normal derivatives
+are bounded, and the annular old shifts give
+O(P+B) with fixed tangent derivatives in their
+adapted variables by R1486 (2). If an old reading
+also uses a heavy deviation, its unscaled size
+times √J is ≤C(P/√R+B). The same applies to the
+first comparison in [R1482 §4](DOUBLE_SHELL.md).
+In both cases the displacement is measured
+from a **moving** old metric about which the
+exterior errors vanish identically. Differentiating
+a zero of a particular leg at a fixed unrelated
+metric would give no such estimate.
+
+## 4. Keep the tangent length in the old phase
+
+Use (2) before the joint normal transfers. Write
+x_t for the tangent exterior coordinates and x
+for the actual exterior coordinates on a centered
+chart. Suppose
+
+    x=x_t+J^−1/2 e,         |e|≤C(P+B)^C,                         (4)
+
+on annuli P and log boxes B, with the corresponding
+scaled normal and tangent derivative bounds. In
+particular (4) follows for the old entries in
+R1486 (2) and R1482 (5), using affine additive
+coordinates about the section in the old slice.
+One may choose the unaffected exterior entries
+as completing parameters. In the R1477 compression
+choose the remaining old complementary columns in
+old variables, extending **additively** from the
+section. Coordinates on the section need only
+be used at their tangent values. A smooth bounded
+change of old basis preserves (4) by first
+differences. At a signed old fold take the actual
+signed wing coordinate among the tangents as in
+R1563. If an active parent pole is folded, its
+squared length is available in the old tangent
+map via the independent endpoint trades of R1553
+§5. The old local coordinates are completed by the
+signed parameters. The normal widths themselves
+must still be demonstrated on any new chart.
+
+The scaled derivatives of the argument of the
+kernel during the first transfers must be bounded.
+In the raw heavy and ordinary old directions of
+R1482 this follows by the smooth old coordinate
+changes and step sizes at most 1/√J. In R1486
+use the centered extension at fixed angular and
+base variables for the fast columns, and take
+the actual old exterior variables independent of
+the complementary small angular z. In particular
+there is no √(J/n) charge on the exterior kernel
+in the angular normal transfer. Earlier slow
+tests on the untranslated auxiliary chart keep
+the actual old readings fixed as in R1487 §3.
+
+After these transfers set
+
+    v=√J(x_t−x₀),       J^(h/2) dx_t=dv.
+
+The kernel becomes K_I(v+e). On its support v
+ranges over a box of polynomial size in P+B,
+independent of J,R. The fixed-dimensional
+volume is paid by the arbitrary P decay and
+summable log weights. At fixed v differentiation
+of this kernel in tangent variables costs only
+derivatives of e. Thus if the surviving integral
+at x_t admits a pointwise bound or an L²(dx_t)
+estimate with those symbol costs, (2) gives
+the same order in L²(dx₀). In the latter case
+use Minkowski in v, with translation by v/√J
+at each v. Derivatives of the final exterior
+bump, if needed, are bounded under this translation.
+Keep the full phase at x_t, even in a term of
+frequency λ R. Expanding it at x₀ would introduce
+an uncontrolled phase difference. No factor
+λ^−h/2 and no old pole window volume occur here.
+
+## 5. Scope and tests
+
+The identity restores the use of a transverse
+slice with moving x. It does not make rapid
+integration in **tangent x** available. At
+fixed x₀ a derivative there can cost √J,
+which is of order λ in the fixed T problem.
+In particular the full tangential nonstationarity
+tests at λR in R1475–83 do not automatically
+give arbitrary λ decay in the norm. The old
+fold estimate and the real private oscillations
+must be supplied separately. Nor does the
+argument change the exterior pairing or prove
+a result at fixed nonzero γ.
+
+Run `julia --check-bounds=yes exterior_recovery_check.jl --local-only`.
+[The routines](exterior_recovery.jl) implement
+the compact polynomials and scaled derivative.
+[The 2,936 controls](exterior_recovery_check.jl)
+verify exact rational moments and zero-extension
+jets through order 14, and a rotating coherent
+leg with and without compensation at 384 bits.
+The boundary checks caught an off-by-one error
+for odd k in the first implementation. R1395,
+R1486 and R1488 controls passed. Independently
+check that x derivatives act before moving the
+spin and normal coordinates, the Gaussian scale
+in (3), the number of transfers and angular
+independence in (4).

@@ -1,0 +1,275 @@
+# The joint small-spin sum on finite rapidity charts
+
+R1428 · CYCLE / SPIN / GR · P24 · 18 December 2026.
+Analytical candidate. Keep the same curved state,
+λ=Jγ≥J^ε, T=λ/√J bounded, exterior test and N_J
+as [R1421](TRIANGLE_SELECTION.md), with one insertion
+at the open edge of [R1425](EDGE_OF_TRIANGLE.md).
+Use n exclusively for the doubled spin on o12 and
+m=n/J. There is **no lower cutoff** on n.
+
+## 1. A localized original integral
+
+Take the exact trace of [R1260](POLAR_TRACE.md) on o12.
+Localize the other variables on the parity extension
+as in [R1420](SLIDE_EXCHANGE.md), near the auxiliary
+old solution of R1425 §2 with those signs. Allow a
+smooth compact cutoff on the six incidence rapidities.
+Do not localize the three small CP integrations. Use
+a smooth private spin test Φ through the edge with
+sufficiently small support, 0≤m≤m₀. The other nine
+ratios stay strictly positive. For this statement
+choose m₀ small **after fixing the compact sets**.
+Take τ in a small interior interval and use the
+strict and generic assumptions of R1425 at all
+three lines. On the central set let the auxiliary
+cutoff have value ψ_i(τ,H) at the matched line i.
+Use the same local weights on equivalent gauge
+lifts. Then
+
+    Ψ_tube / (N_J log² λ)
+       = ½ K_χ(v_ext) ∫ Φ(d(τ)) Σ_i ∫ ψ_i(τ,H) R_i(τ,H,T) dH dτ + o(1).  (1)
+
+Here d(τ) uses j/J and includes the zero area.
+To specify R_i completely, retain dH in the
+one-sided limit m B of R1425 (1), with triangle
+12i. In that formula replace the Fresnel phase
+exp(iπ sign/4) by **√2**. This adds the two
+polarities with their actual relative character.
+The signed r integration in R1416 is already
+included. No positivity of the integral over
+τ or of the sum of lines is assumed.
+
+This calculation controls all small spins on
+this tube, including spins too small for a real
+angular stationary approximation. It does not
+yet exhaust the original contour. In particular
+the estimates do not allow m₀ to be kept fixed
+while taking the compact boost cutoff to infinity.
+
+## 2. Which lattice and scales?
+
+At fixed n the nine private bits have eight
+extensions per compatible old lattice point by
+[R1409 §4](INTERIOR_RETURN.md). Indeed the bit
+on 12 is one of the four free ones. The parity
+factor is 8/2⁹, equal to the density 16/2¹⁰
+when n is also summed on the doubled grid.
+Keep the linear phases on those classes. Smooth
+localization is after extending the spins across
+the polygon inequalities by the exact resolutions.
+There is no half-density at equality. The trace
+gives exactly (n+1)⁴ for face and wedge dimensions.
+
+Write x,z for the old exterior and interior length
+parameters, X for fast normals and p for the six
+rapidities and the three small CP points. On
+bounded charts the exponent near saturation has
+the form
+
+    −J F(X,p) + iλ [S_old−P_p + D(X,p)]
+             + n [P(X,p)+iγ Q(X,p)].                            (2)
+
+Here the exterior momentum subscript in P_p has
+its old meaning. Dependence on x,z,τ is implicit.
+F is the auxiliary negative phase at zero coupling,
+including the old Gaussian, after extracting the
+matched linear phases. It vanishes quadratically
+in X with uniform transverse inverse by R1425.
+D(0,p)=0 by axial closure. P is the normalized
+small trace logarithm at γ=0 with its lattice
+phase and Q the log-norm phase. In particular
+Re F≥0 and Re P≤0. Use the actual old and other
+nine spin coordinates for this separation, prior
+to centering the small metric sheet. The auxiliary
+configuration does not depend on n. On the compact
+support, unmatched reciprocal modes of these large
+spins have a uniform gap for m₀ small, by their
+linear spin derivatives at the section. The old
+compensation is the one of R1395. Smooth cutoffs
+and large-mode summation give arbitrary J decay.
+
+For bounded n keep the powers rather than taking
+logs. The small trace is smooth, also for n=0.
+Apply R1396 (4) in X and ordinary stationary phase
+in z, keeping the exterior bump outside. This costs
+O(√γ (1+n)⁴) relative to N_J for each bounded n.
+For the count, with the internal coherent rays
+integrated exactly, removal of the small spin and
+three CP points deletes seven real variables.
+The tangents in addition to the old parameters
+go from five to seven (τ and six rapidities).
+Thus the auxiliary normal count drops by nine
+relative to the regular first normal count.
+In R1423 this is 10694→10685. Lose five powers
+of J from the spin sum, face and wedges, recover
+9/2 from the normals and 1/2 power of λ from
+the absent scalar stationary step. Hence √γ.
+
+## 3. Uniform first stationary reduction
+
+Take a smooth dyadic partition n≈N on the remaining
+sum. Use Poisson on each parity class in ρ=n/N.
+The following details are needed since an error
+of order N^−K times an arbitrary power of J would
+not suffice. Keep the other old and τ parameters
+fixed. In the estimates before the angular saddle
+subtract iλ(S_old−P_p) and allow any fixed finite
+number of old derivatives.
+
+* On |X|≥C√m use fast annuli |X|≈r. Their exponent
+  gradient in X/r has size at least cJr² for
+  N large. The ratios of the two perturbations
+  to that scale are O(γ/r+m/r) on smooth trace
+  charts. Here γ/r=O(1/√N). Derivatives of the
+  subtracted exponent cost O(Jr²+λr+N). Repeated
+  conjugate-gradient integration gives, after the
+  fast volume J^(−dim X/2), arbitrary N decay.
+  This part may be estimated on the lattice before
+  Poisson. On any separated trace loss the exact
+  small powers and their fixed derivatives cost
+  polynomials in N times exp(−cN). There one
+  can use the auxiliary fast annuli alone,
+  differentiating the small powers as amplitude,
+  also near a zero overlap.
+* On the remaining support put X=√m ξ. At scale
+  n the zero-coupling phase in (ξ,p) converges
+  smoothly to the auxiliary quadratic in ξ plus
+  P(0,p), with the sign of (2). This follows by
+  Taylor division, including ρ derivatives with
+  N/J fixed. The forcing λD in the exponent has
+  bounded derivatives after division by √n, since
+  λ√m/√n=T. Also γ√n=T√m. The transformed fast
+  volume is J^(−dim X/2) times n^(dim X/2).
+  On a separated loss or complex gradient gap
+  arbitrary N decay absorbs this last polynomial
+  and the prescribed old derivatives. Include ρ
+  in the gap test. Large reciprocal frequencies
+  have summable bounds by repeated ρ derivatives.
+  The limiting ξ equation gives ξ=0. The p
+  equations and ρ equation are precisely saturation,
+  stationarity and the small spin step of R1426,
+  with the allowed parity characters. In particular
+  one may discard a step failure here even though
+  it cannot be discarded at an isolated small n.
+* At the passing sheets use the exact translation
+  of R1426 §3. In ξ it is O(√m). The real normal
+  inverse test there gives an invertible complex
+  Hessian in ξ and nine angular normals, uniformly
+  up to m=0. The matched first value is zero for
+  every ρ, after its linear lattice phase. This
+  follows from the aligned boosts in the oriented
+  plane bases and continuity of the character
+  on the signed charts. If a class has a residual
+  constant character retain its weight. Apply
+  [R1396 §2](CURVED_RETURN.md) with parameter n
+  to the combined normals. After subtracting
+  the central forcing, tangential derivatives of
+  the exponent on radius R in the √n coordinates
+  cost O(R²+R). The linear force is bounded in
+  those coordinates by the preceding estimates,
+  also in the translated charts. Thus the normal
+  expansion is uniform with derivatives in old,
+  τ and angular variables. The fast power becomes
+  exactly J^(−dim X/2). The extra power is n^−9/2.
+  The leading density is smooth in √m,T, with
+  a differentiated o(1) as N→∞.
+
+The discarded terms have the old oscillatory
+factor left intact, so the old z bound λ^−dim(z)/2
+and exterior volume still apply. Including counts,
+a discarded dyadic piece thus costs O_K(√γ N^−K)
+relative to N_J. There was no division by γ in
+these stationary estimates.
+
+## 4. Second phase, weights and summation
+
+On the remaining sheets the phase at scale λ is
+the old action minus its exterior probe plus m G_m.
+Stationarize z as in [R1427 §4](EDGE_INTERFERENCE.md)
+with the differentiated estimates of §3. The
+reduced old exponential is common, leaving the
+angular parameter Λ=γn. In units of N_J the
+density before angular integration per dn now
+has the factor
+
+    √γ n^(4−9/2) dn = √Λ d log m.                                (3)
+
+All bounded dimension corrections tend to one
+in the large-spin limit relative to their leading
+values. The smooth dyadic weights sum to unity.
+By R1427 (1), the total with Λ≤1 is O(1), since
+√Λ is integrable in d log Λ down to zero. At
+Λ≥1 the bound per d log m is C(1+log Λ). The
+normalized logarithmic mass concentrates where
+Λ→∞ and m→0, since any fixed range of Λ costs
+O(1) and any range m≥c>0 costs O(log λ). Moreover
+
+    ∫_(1/λ)^(m₀) log(λm) dm/m = ½ log²(λm₀).
+
+Use R1427 (2) there. Its uniform errors, including
+the differentiated first and pole errors, are
+o(log² λ) after integration. At the central angular
+set the action is the old reduced action exactly.
+Scaling the exterior variable therefore gives
+K_χ(v_ext) with uniform error on bounded offsets.
+
+For the coefficient at σ=+1 use r=mβ/L.
+The angular density in β includes the factor
+m/L relative to dr. The scalar Hessian for G_m
+in the product βd is m/L² times that for f in
+rd. With the first powers in (3) this gives
+exactly the density m B of R1425 per d log m
+after the angular logarithm is removed. Equivalently
+at fixed m start with √λ dm times the first
+density per dr, then multiply by m/L, divide
+by √(λm) and multiply by L/√m in the Fresnel
+factor. This yields dm times the R1416 density.
+
+At σ=−1 the auxiliary fast data are identical.
+The oriented triangle o12 is reversed at the
+small pole. All multipliers l_j in R1425 §3
+are inverted in the opposite spinor basis.
+The transverse axial generators at the two
+other ports have unchanged absolute projections,
+so the sum and difference Jacobians agree.
+The CP measure, the nine-normal Gaussian and
+the β Jacobian together contain
+
+    l₂ l₃ / |l₂²−l₃²|,
+
+unchanged by the inversion. The Fourier pairs
+in that calculation give a positive factor at
+both poles. The small angular forcing vanishes
+in the limit and the old inverse quadratic is
+the same. On the matched line all three pairs
+of incidence maps telescope, so the polar phase
+is identical on the full lattice by R1409 §4.
+This statement also follows by taking developed
+lifts to each line, including from outside 12i.
+Consequently only (5) of R1427 reverses the
+Fresnel signature. The sum of the two scalar
+phases is √2. This proves (1).
+
+For each single line the limiting H integral,
+extended formally over the line, converges
+absolutely by R1425. At T=0 it is nonzero even
+with any nontrivial nonnegative smooth H weight.
+Indeed after the sum there is no longer a relative
+Fresnel rotation between intervals. The positive
+real sector of [R1321 §4](FINITE_EDGE_NORMAL.md)
+applies to the entire line with the R1425 strict
+Schur matrix. By continuity this persists at
+small T. The phase rotation may depend on i.
+This argument gives no joint sector for all three.
+
+Run `julia --check-bounds=yes edge_sum_check.jl --local-only`.
+1105 checks cover the parity fibers, relative sign,
+spinor reversal including the two coincidence
+walls, counts and a scalar logarithmic sum on
+both subgrids. The angular matrix is shared with
+R1425. The checks do not certify the uniform
+expansion. Next control the unexpanded integrals
+at the six boost ends and the other auxiliary
+sheets. A nonzero integral for each line would
+still allow interference among them.

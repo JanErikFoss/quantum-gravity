@@ -1,0 +1,336 @@
+# Finite total variation of the extracted edge measure
+
+R1473 · CYCLE / SPIN / GR · P24 · 18 December 2026.
+Analytical candidate. The measure C_T of
+[R1472](COMPACT_RESPONSE.md) has finite total
+variation over the whole orthant. We recover
+the earlier radial determinant calculation
+for its new state and first phase. This
+concerns the coefficient after extraction.
+There is no bound here for the simultaneous
+large-spin and large-radius limit of the
+unexpanded array.
+
+## 1. Claim and geometry of the tails
+
+For either exterior end of an edge f=ab use
+Y=a+τ v, v=b−a. Write R for a large dyadic
+radius and take R≤|τ|≤2R. With the notations
+and generic metric of R1472,
+
+    Σ_i ∫_ℝ |R_ab,i(τ,H,T)| dH ≤ C |τ|^−(23/2)                   (1)
+
+where the densities are zero outside the
+admitted intervals. This holds uniformly for
+bounded T including zero. Consequently deletion
+of any part of the **extracted** measure at
+max j/J≥M costs O(M^−(21/2)) in total variation,
+locally uniformly in the generic geometry.
+
+Indeed [R1232](SPOKE_RAY.md) and
+[R1326 §3](PUNCTURED_AMPLITUDE.md) apply
+to the developed geometry without a change
+of coupling. If P has columns spanning the
+opposite triangle plane and V is v projected
+orthogonally off it then
+
+    V² det(Pᵀ g P) = v² det(P_⊥ᵀ g P_⊥),
+
+where P_⊥ is P projected perpendicular to v
+and g has time negative. This is the leading
+quadratic coefficient test for q_ab(τ).
+A negative V² cuts off both ends. A positive
+one gives both ends and the strict projected
+rim of R1232. The null equality is a proper
+algebraic exception. At an admitted end the
+nine nonzero doubled areas grow linearly with
+|τ|. Each limiting slope is the parallelogram
+area of v and a different old edge, strictly
+positive by the old spacelike facets.
+In particular the ratio radius and |τ| are
+comparable. We prove the density estimate
+for the positive case.
+
+## 2. Which part of the earlier rank proof transfers?
+
+The determinant required here is the
+**auxiliary** determinant of R1425 §2.
+It omits face oab entirely, has six
+independent paired incidence boosts and
+includes the actual old packet and all
+other cells of the chain. Evaluate it at
+γ=0 before the second real integration.
+The small trace and forcing will be
+restored separately. One cannot invoke
+the regular bounded-spin boost equation
+of [R1235 §4](END_KERNEL.md), which uses
+nonzero γ. We use the bordered calculation
+of [R1258](DISCRETE_CORE.md) instead.
+
+Keep the full old first stationary family
+before the real pole calculation. The ten
+old lengths of this central simplex are
+independent among x,z. This is stronger
+than needed for the following determinant
+change. Choose tangent coordinates as
+follows. In the space perpendicular to v
+let U_i be the projections of the other
+three vertices from a. The six leading
+representative sizes divided by R are
+
+    |τ/R| |v| |U_i−U_j|       (U_0=0, 0≤i<j≤3).
+
+The six squared distances of 0,U_1,U_2,U_3
+are invertible linear coordinates on the
+Gram matrix. These three U's are a basis,
+and their six Gram variations at fixed v
+are available in the old metric. Thus we
+can trade five shape parameters and τ/R
+for six exact representatives divided by R,
+with a uniformly regular limiting Jacobian
+as in R1235 §1 and [R1272 §1](EXACT_CORE.md).
+Complete by ordinary old length coordinates.
+Use the three additive differences of paired
+spins in J units as independent normal
+variables, with centers given by the exact
+old areas and their signs. They are bounded
+since |τ|−|τ−1|=±1.
+
+This is a change of coordinates on the first
+Gaussian quotient after Poisson reduction,
+not a change in the lattice or in which
+old momenta are tested. It can move x in a
+normal direction on the new slice. The
+compact first phase is constant and critical
+on the full x,z family. Hence its transverse
+density transforms on that quotient by the
+ordinary real Jacobian. One may equivalently
+extend the slice at fixed x by the x tangents
+and then subtract them from the new normal
+vectors. The second phase, including the
+supplied exterior subtraction, is evaluated
+at the coarse solution for this coefficient.
+We do not perform a uniform change in the
+shrinking bump on an unexpanded shell.
+
+### Leading normal rank
+
+At fixed representative values the leading
+Hessian on the growing frame, ray and CP
+variables has rank 159 as in
+[R1234](HEAVY_RANK.md). The alignment,
+CP projector identity and rotation closure
+used there persist at γ=0. The CP rows
+use nonvanishing factors 1±iγ and no
+boost-phase constraint. The boost rows
+are then redundant on these solutions.
+Specifically fixed lengths of the seven
+noncollinear triples and three antiparallel
+pairs leave 27 direction variations before
+rotation slices. With those removed, the
+common frame variations and the centralizers
+of the paired axes give 42 real variables
+by R1234 §2. Thus the rank is 228−27−42.
+The limiting axes on either end are the
+oriented images of v wedged with old
+edge differences. This is exactly the
+geometry needed in that argument.
+
+The high block uses the two independent
+opposite columns at each paired incidence.
+At the exterior edge the two growing
+directions there are opposite, by their
+oriented areas. The orbit gauge of
+[R1267 §1](SIX_BOOSTS.md) consequently
+removes the diagonal magnitudes from
+the leading variables. At zero coupling
+the compensating angle is just the compact
+angle. Relative angles q and spin differences
+d have the nonsingular off-diagonal block
+iI up to fixed units. Each difference
+uses one relative rotation on its own
+paired port. This does not require any
+nonzero coefficient on the relative
+rapidity. In the limit the differences
+have no other row against the old normal
+variables, by the leading fixed axes.
+Thus the border removes both d and q.
+
+### Old block and axial ends
+
+Use the strengthened partial-row test of
+[R1266 §3](BOOST_LINE.md) and R1267 §2,
+with **all** paired old CP slopes withheld.
+Here is the required replacement for its
+old-state argument. For zero first loss
+and zero complementary old rows, the
+supplied regular wings and other ordinary
+central cells recover the old changes x,z
+on all five pins by R1410 and the ordinary
+reconstruction in R1461 §3. On the old
+exterior the Gaussian fixes the actual
+area deviations and its coherent data are
+the ones of x. Old spin rows held for
+completion can be restored by the lifts
+of the free completing data at fixed six
+representatives. Those lifts are tangents
+of the first family, with the paired
+slopes identically zero and the adjusted
+difference centers. This is the Hessian
+symmetry argument of [R1262 §1](AXIAL_NORMAL.md).
+One uses the free x,z first manifold, so
+there is no requirement that an old
+linearized solution be a flat vertex
+motion as in R1262 §4.
+
+In the gauges fixing the leading axes,
+the seven three-leg transmissions alone
+fix the five projected shapes of the old
+metric. For clarity the complete bases
+a123 and b123 project onto the known
+directions U_i and U_i−U_j by intersecting
+the fixed face planes. Each projected
+triple therefore varies by just a common
+scale. The shared old rim bivector gives
+equal scale and equal axial differences,
+so they form a joined placement with
+one unknown axial separation. In one
+mixed base abij the two three-leg
+transmissions give the ordered difference
+of the triangles aij and bij. Its squared
+norm is the separation squared times
+the squared length ij less the squared
+half-contrast of R1262 §3. The latter
+and length ij are already known. Since
+the separation is nonzero its derivative
+equals the actual old one. This proves
+the projected shape assertion, using no
+paired old transport. It fixes every
+old change because the complementary
+old variables are fixed too. Two strict
+transmitted planes then fix each mixed
+old base frame. The opposite endpoint
+losses at the old bases force the
+withheld slopes to vanish. This proves
+the partial-row test without assuming
+angular agreement through an arbitrarily
+boosted collinear port.
+
+Hence the old slope Schur form before
+adding the paired factors has strictly
+positive real part by R1266 §3. On the
+compactified slope chart of R1267 the
+remaining matrix has form
+
+    C S C + D Oᵀ F O D,
+
+with C,D the complementary diagonal
+normalizations there. On ker C the
+second term restricts to invertible
+blocks on every selected subset of
+whole endpoint slopes. Indeed the
+two-end determinant contains (1+γ²)²
+and the one-end blocks contain 1±iγ,
+all nonzero at zero coupling. The same
+nonnegative loss argument gives uniform
+invertibility. Each incidence supplies
+the measure 1/(2 cosh H′) with H′ its
+signed boost in that gauge, from the
+old CP Jacobian and occupied magnitude.
+The operators converge at the exact
+finite-radius collinear points uniformly
+after scaling the 159 leading normals
+by √R. As in R1272 §2 the high frames
+differ by O(1/R) in the column gauges,
+the leading phases ignore the old and
+orbit coordinates, and mixed normal
+entries cost O(1/√R). At the occupied
+old pole the rescaled slope is zero.
+Thus no derivative of a large diagonal
+entry is used to pass to the limiting
+matrices.
+
+## 3. Restoring the residue
+
+Per d(τ/R) and the original old measure
+the resulting auxiliary first power is
+
+    R^(63+6−159/2) = R^−(21/2).
+
+The nine growing faces give seven powers
+each (face, three wedge dimensions and
+three direction resolutions), and the
+six representative differentials give
+six further powers. The differences are
+additive. Conversion to dτ costs 1/R.
+On each measured boost line two incidence
+rapidities differ from ±H by bounded
+origins, with the others fixed. The
+product of the two orbital weights is
+at most C exp(−2|H|).
+
+The small trace in R1425 §3 contributes
+no further radial power. The axes in the
+three flat cells, their normalized old
+normals and the conversion of the small
+tilt are fixed by the edge and the three
+transverse projections. In particular the
+altitude above ab is the doubled area m
+divided by |v| at each of these fixed
+positions before m tends to zero. The
+nine-normal determinant, angular CP
+measure and height Jacobian give the
+same bounded factors after extracting
+the residue as in R1428 §4. The scalar
+factor of R1416 uses the signed version
+in R1456 §3. As m→0 the circle power
+tends to τ(1−τ) v², while the barycentric
+product divided by m tends up to sign to
+τ(1−τ)/Δ_T. Thus the apparent radial
+growth cancels exactly at the residue.
+The remaining two-wall factor is bounded by
+
+    C / √|sinh(H−h₂) sinh(H−h₃)|
+
+with distinct fixed h₂,h₃ from the two
+other old pins. This is locally integrable
+and harmless at infinity. The limiting
+Gaussian forcing has modulus at most
+one by R1425 §4. The old real stationary
+determinant is that of the same old
+vacuum, independent of τ. This proves
+(1) by integrating over H and summing
+the three terms. The proof may take
+the residue at fixed finite R first at
+each point. It does not require a uniform
+small-area window before taking that
+limit.
+
+## 4. What this settles
+
+The compact coefficient of R1472 therefore
+extends by absolute integration to every
+bounded spin weight, in particular one.
+The same is true with polynomial growth
+of degree strictly less than 21/2. The
+finite endpoints and opposite thresholds
+are covered by R1456. The value at one
+may still vanish. The conditional test
+(3) of R1472 now concerns just the actual
+array. The fixed-γ result of R1301 already
+has a simultaneous estimate for its own
+open state. That step has **not** been
+transferred here.
+
+Run `julia --check-bounds=yes edge_mass_check.jl --local-only`.
+104 new and 47 shared checks include
+the negative-ray example of R1326,
+rational Gram reductions on all edges,
+the rank and power budgets and the signed
+sphere factor. They cannot verify the
+full angular Hessian. Independent review
+should focus on the change of the first
+normal slice in the presence of x, the
+old partial-row inverse and the uniform
+column charts. No fixed nonzero γ angle
+test is part of this coefficient bound.

@@ -1,0 +1,213 @@
+# Which small-face lifts survive angular interference?
+
+R1427 · CYCLE / GEOM / GR · P24 · 18 December 2026.
+Analytical candidate. This is the second, real stationary
+problem of [R1426](EDGE_ANGLES.md). Keep the compact
+rapidity hypothesis for now. The conclusion sums both
+sides of each alignment.
+
+## 1. Statement
+
+Fix the reported old orientation, τ in the open edge,
+and the angular sheets of R1426 with bounded boosts.
+Let G_m=f(m)/m with the smooth extension G₀=g,
+and Λ=λm. All angular integrations below have smooth
+compactly supported densities a in the three **signed**
+coordinates of that result. One may first stationarize
+the old interior lengths as in §4. Uniformly for
+0≤m≤m₀, m₀ sufficiently small on the chosen compacta,
+
+    |∫ exp(iΛ G_m) a| ≤ C log(2+Λ) / √(1+Λ).                   (1)
+
+For Λ→∞ the coefficient of log Λ / √Λ is supported
+only on the three **matched** lines, each at two
+polarities σ=±1. In coordinates β=s_i, H=H_ij,
+d=H_ij−H_ik on a line chart, write G_m=β²d² A_m.
+Use the full density per dβ dH dd. Add, over the
+lines and polarities,
+
+    ∫ a(0,H,0) √(2π) exp(iπ sign(2 A_m)/4) / √|2 A_m| dH,       (2)
+
+evaluating A_m there. The normalized error tends
+to zero uniformly for smooth bounded families.
+All other sheets away from this set cost O(Λ^−1/2)
+on compact supports. The coefficients at the two
+polarities have **opposite scalar Hessian** at
+m=0. Thus equal incident complex weights there
+add with a factor √2 after the two Fresnel phases.
+No equality of arbitrary test weights is assumed.
+
+## 2. Regular points and signed folds
+
+First suppose no s_i vanishes. In the absence
+of folds, 2 dg=−Σ d_i dc_i forces d_i=0 for
+every i, by R1426 (4). The two incidences at
+every port give the same vector. Thus there
+is a common Y. Conversely a common Y develops
+the three cells, with zero deficits. Define X by
+
+    e_i·X=c_i,     X=Σ b_i ℓ_i e_i,     w=1−X².
+
+At a development X=Y. The virtual point and
+defect of [R1414 §3](PLACEMENT_LAW.md) are
+τv+δX and δ² w, with δ=m/L. Its three off-edge
+barycentric coefficients are δ b_i, and u₁,u₂
+tend to 1−τ,τ. On w=0 the remaining circle
+power D tends to τ(1−τ)L². At a regular solution
+all b_i are nonzero. The function w is a coordinate
+there. R1414 (3) gives
+
+    G_m=w² B_m,      2 B_m|_(w=0)=± D/(8 V L u₁u₂ ∏ b_i).        (3)
+
+Indeed δ⁴/(m δ³)=1/L. Smooth division extends
+the formula to zero. This gives an ordinary
+scalar stationary bound.
+
+At just one fold ij, c_k remains free, so d_k=0.
+Then Y_ik=Y_jk, and its i,j projections force
+it to equal the unique lift Y_ij at the fold.
+Conversely all three match there. With u=u_ij
+the signed temporal height in units of δ, put
+h=H_k b_k for the signed projection of X on
+the base time axis, H_k the height of p_k in
+R1414 (4). Use the same orientation for u.
+Then w=h²−u². One can take s=u−h, h, and one
+of c_i,c_j as local coordinates. Indeed solve
+for the other projection by the fold equation
+and for c_k by the nonzero height H_k. The
+solution section is s=0. Now
+
+    G_m=s² B_m,     2 B_m|_(s=0)=± H_k h D/(2 V L u₁u₂ b_i b_j).
+
+This is (3) multiplied by 4h² and continued
+on the signed sheet. At the fold the h derivative
+is nonzero. Integration in h first costs at most
+C_N (1+Λ s²)^−N, giving (1) without its logarithm.
+
+At two folds ij,ik use c_i,u_ij,u_ik. Neither
+d_j nor d_k can be zero. For instance d_j=0
+would give Y_ij=Y_jk, whose projections at i,k
+force Y_ik to be the same. The common vector
+would lie in the intersection of the two planes,
+forcing s_i=0. Thus the second derivative in
+u_ij at zero is nonzero, by the first law and
+the nonzero derivative of c_j in u_ij². This
+suffices even if the direction along c_i is
+stationary. Three folds are excluded by R1426.
+All estimates persist for small m by compactness
+and smoothness, using nonstationarity on the
+remaining closed patches.
+
+## 3. The two lifts at alignment
+
+At β=s_i=0 take c_i=σ. Both incidence vectors
+equal σe_i, independently of H_ij,H_ik. Use
+oriented base rapidities h_a,h_b at ij,ik and
+put u=H_ij−h_a, v'=H_ik−h_b, k₀=h_a−h_b≠0.
+
+On the reflected sheet Y_jk differs from σe_i.
+Thus d_j,d_k are nonzero constants along the
+two free rapidities at β=0. Indeed at j and k
+all indicated incidence vectors are then fixed
+and s_j s_k≠0. By R1426 (4),
+
+    ∂_β g|₀ = a_j cosh u + a_k cosh v',          a_j a_k≠0.       (4)
+
+For example a_j is −d_j/2 times the signed
+projection of e_j onto w_i(h_a), nonzero by
+the strict two-plane. G_m at β=0 is independent
+of both rapidities, by Schläfli since every
+length is independent of them. Subtract this
+value and divide by β. The divided function
+has a nonsingular two-rapidity Hessian at
+β=m=0 by (4). Thus the cost is bounded by
+C ∫(1+Λ|β|)^−1 dβ, strictly smaller than (1).
+This argument permits stationary values of
+the remaining one-dimensional phase.
+
+On the matched sheet Y_jk=σe_i at β=0. Here
+the planar point and spatial height in the
+triangle 12i chart of [R1416](SLIDE_PHASE.md) are
+
+    y=τ v+σδ√(1−β²)e_i,         r=δβ.
+
+At d=0 there is a common lift nearby. At β=0
+all boosts on the collinear port cancel in the
+action and only its incident deficits can be
+nonzero. The incident areas have zero first
+derivative in β. Consequently G_m and its
+gradient vanish on each of the two axes β=0,
+d=0, and G_m=β²d² A_m smoothly, also at m=0.
+
+We need the unequal-boost coefficient on the
+**outside** as well. For positive fixed m take
+signed barycentric weights q₁,q₂,q_i of y at
+β=0. Here q₁,q₂>0 and q_i=σm/Δ, Δ=Lℓ_i.
+In R1416 (1) the coefficient becomes
+
+    c = ε Σ_(p<q in 12i) L_pq/(4Δ q_l),       {p,q,l}={1,2,i}.
+
+Indeed the three d deficits change with the
+relative pole signs, so the area expansion
+with |q_l| acquires sign(q_l). The common ε
+is fixed by the o1i pole on both sides using
+the same directed boost frames. The other
+seven hinges have the identical polynomial
+form in the hyperbolic functions used in
+R1416, since only regular-child orientation
+signs change. Vanishing of the value and first
+derivatives on d=0 determines their coefficients
+by the same equations. The O(β²) motion of y
+adds zero since the action vanishes identically
+on the planar section. Multiply by δ²/m and
+take m→0. This gives
+
+    d² A₀|_(β=0) = εσ/4 [d−sinh d
+             + (cosh d−1)(cosh k₀−cosh(u+v'))/sinh k₀],           (5)
+    2 A₀|_(β=d=0) = −εσ sinh u sinh v'/(2 sinh k₀).
+
+Thus the diagonal has two simple zeros. Away
+from d=0 at β=0 any zero of A₀ is simple in d
+at fixed u+v' by R1416 §2. The lower bound on
+the sum of the absolute values of
+
+    2A_m+β ∂_β A_m,    2A_m+d ∂_d A_m,    ∂_(u+v') A_m
+
+holds on these compact patches, using d,u+v'
+as independent variables. The dyadic β,d proof
+of R1416 §3 now gives (1) and (2) with Λ in
+place of λ. The signed β integration includes
+both signs of r for each σ. Smooth dependence
+of the simple roots gives uniform integrability
+of the Fresnel factor on the line.
+
+## 4. The old poles and scope
+
+At fixed exterior x add m G_m to the old action
+and solve its old pole equations locally. The
+solution moves smoothly by O(m) from the old
+one, by the nonsingular old Hessian. Subtract
+the old reduced action and divide by m. This
+changes G_m evaluated at the old solution by
+O(m) smoothly. On each exact double zero with
+factor F=w², s² or β²d², take those angular
+coordinates independently of the old variables.
+The shift is O(m F), so the correction is
+O(m F²). On the reflected sheet the value at
+β=0 stays independent of the two boosts. This
+proves the same assertions after that elimination.
+
+Run `julia --check-bounds=yes edge_interference_check.jl --local-only`.
+The replay includes 112 R1426 checks and 192
+new comparisons at 768-bit precision. They test
+the full signed action against (4) and (5) at
+both polarities, for both time orders of the bases
+and both signs of a projected old height. They
+do not certify the uniform analytic estimates.
+
+This step still assumes the continued old signs,
+a smooth angular density and compact rapidities.
+A discrete small-spin estimate, control of the
+six noncompact directions and a proof or refutation
+of cancellation between the three lines remain
+essential before using this in the full observable.

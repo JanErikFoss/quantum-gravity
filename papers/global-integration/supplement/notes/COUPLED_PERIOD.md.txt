@@ -1,0 +1,330 @@
+# Noncancellation on the coupled stellar chain
+
+R1424 · CYCLE / GR / REFINE / SPIN · P24 · 18 December 2026.
+**Theorem candidate for independent review.** The
+determinant test now passes for the actual developed
+foam of [R1423](DEVELOPED_HESSIAN.md). This closes the
+persistent-cancellation objection for a family of
+spin measurements through the flattening, subject to
+the analytical inputs listed below. No quadrature,
+large-sample inference or positivity of the signed sum
+is used. There is no lower bound for the constant
+test on the whole spin domain.
+
+## 1. Amplitude conclusion
+
+Use the one-link curved chain, twelve layers in each
+wing, one central subdivision and the exterior of
+[R1421](TRIANGLE_SELECTION.md). Use the triangle
+of the three old internal edges. There is an open
+family near developed data with genuinely curved
+coarse vacuum fillings on which, at generic data,
+one can take a **fixed smooth nonnegative test of
+the ten private spin ratios** through the flattened
+list, with
+
+    Ψ_J[Φ;v] = N_J log λ [ K_χ(v) C_Φ(T) + o(1) ],
+    C_Φ(T) = ∫ Φ(d(y)) w(y) I_y(T²/2) d²y,                        (1)
+    inf_(0≤T≤T₀) |C_Φ(T)| > 0
+
+for some T₀>0. The open family can be narrowed to
+use the same test and a common lower bound. The
+other variables have their full sums, counting
+identities and original real integration cycles.
+The neighborhoods can include arbitrarily small
+nonzero coarse curvature. The scale conditions
+are λ=Jγ≥J^ε, T=λ/√J bounded, with fixed ε>0
+chosen below 1/2 if T tends to zero. Here N_J
+includes the old phase and powers of [R1414 (1)](PLACEMENT_LAW.md)
+at n=k=1. C_Φ is entire in T² and therefore also
+nonzero away from isolated T, at fixed such data.
+The expansion is relative wherever both factors
+in brackets are bounded away from zero.
+
+Consequently the mixed response of [R1396 §4](CURVED_RETURN.md)
+persists at this enhanced scale. Take the exterior
+bump χ(X/R) equal to one near the origin of X/R,
+two covectors u,v supported on the respective
+private edges in distinct wings, and the common
+diagonal phase chosen there. In the order J→∞
+at fixed R then R→∞, the ratio of the four
+amplitudes at offsets (u+v,0) versus (u,v) is
+
+    exp(−i uᵀ W⁻¹ v) ≠ 1                                       (2)
+
+for sufficiently small nonzero entries. At large
+fixed R the limit at the first step is the same
+ratio formed with K_χ, with the rescaled bump.
+The usual exterior Fresnel limit gives (2) as in
+R1414 §5. The scalar (1) cancels **after** proving
+nonvanishing. The off-diagonal inverse is that of
+the old vacuum Hessian with the prepared diagonal
+shift. No one simplex contains both private edges.
+
+This is a coherent comparison on a nondegenerate
+curved **coarse** geometry. The new simplex
+configurations yielding the logarithmic coefficient
+include a flattened tetrahedron and two collapsed
+children. Suppression of all such configurations
+would miss this contribution. This result does
+not derive a physical state, inner product, running
+of γ, gravitational probability or continuum GR.
+
+## 2. Which calculation proves what?
+
+1. R1421 supplies (1) as an absolute expansion.
+   This requires the wing localization, the ideal
+   tests and orientation exclusions, the first
+   normal kernel through collinearity, and
+   [R1420](SLIDE_EXCHANGE.md) for the two-scale
+   exhaustion. Only [R1417](SLIDE_DETERMINANT.md)
+   identifies I with the four-coordinate determinant
+   on the matched line. The rank calculation below
+   does not certify those arguments.
+2. [R1418](SLIDE_PERIODS.md) and [R1422](SLIDE_SCALE.md)
+   prove a sufficient 26-column condition for
+   nonvanishing in physical scale at T=0. The six
+   moment columns are formed with **quartic Taylor
+   coefficients**, not Taylor coefficients of a
+   scalar evaluated at a single boost. In R1423
+   the determinant on the explicit transverse
+   complement is C(s) t(t+1)² P(t,s). We are free
+   to divide by any nonzero scalar depending on
+   the scale s alone.
+3. Sections 3–5 establish a polynomial nonidentity
+   for that test on the flat geometric family.
+   This step uses algebraic field reduction and a
+   deterministic sparse solve. It does not require
+   a limit from curved data to define the Hessian.
+4. The rank on generic developed geometries, the
+   rescaling in R1422 and continuity give the open
+   nonzero statement. At one such flat reference
+   the strictness and mixed-derivative hypotheses
+   of R1393–96 hold on an open neighborhood.
+   The coarse solution and all boost-line factors
+   there vary continuously, with domination after
+   the local change of integration coordinate in
+   R1422. For nearby curved data the first
+   determinant is computed at the **actual**
+   nearby geometry, with no common flat frame
+   assumption across the chain. This use of
+   continuity is on the extracted coefficient.
+   The original-cycle expansion on such data is
+   the separate result in item 1.
+
+In more detail, any open set in the strict flat
+reference family contains a point passing the
+polynomial test, by §3 below. If the signed
+coefficient vanishes at that point, some derivative
+of order at most five along the scale is nonzero.
+An arbitrarily small positive rescaling within the
+open set gives a nonzero coefficient. This also
+shows generic nonvanishing at T=0 on the developed
+family by real analyticity. The local period is
+analytic by using a fixed collar as in R1418,
+since the branch points remain separated. This
+argument concerns y with barycentric weights
+(2,3,4)/9. An open neighborhood in y now follows
+and one can impose the generic hypotheses of
+R1421 within it. Curved points occur arbitrarily
+nearby by the nonzero curvature derivative of
+R1393. On a small common neighborhood and for
+small T, rotate the central value of w I into
+the positive real axis. Its real part remains
+strictly positive after that rotation. The three
+subareas recover y there. A smooth spin bump
+positive at the center with sufficiently small
+support therefore gives the claimed lower bound.
+Use the strict localization margins of R1421,
+including the wrong-sign gap, about a generic
+point when choosing a common bump.
+
+## 3. Why an algebraic specialization works here
+
+Take the coordinates of all vertices except o
+to be indeterminates over the Gaussian rationals.
+Set o=(2p₁+3p₂+4p₃)/9. All entries of R1423 use
+only field operations and the positive **doubled**
+area radicals. In particular the normal matrices
+use unnormalized minors. The spinor dual rows
+are the algebraic rows of R1423 §2. The complex
+coefficient i is formal. No operation of taking
+a finite-field complex conjugate represents
+conjugation of arbitrary real square roots.
+
+For each triangle the squared doubled area is
+
+    g(u,w)=u² w²−(u·w)²
+
+in two independent linear combinations of the
+free vertex positions. This polynomial is
+irreducible over ℂ. At generic u its rank as a
+quadratic form in w is three, precluding two
+linear factors even over an algebraic closure
+of the coefficient field. The coefficients
+are primitive as polynomials in u, since the
+off-diagonal entries include all pairwise
+coordinate products. Apply an invertible linear
+change of variables in the free positions.
+
+Two of these polynomials can be proportional
+only if their two-planes of vertex coefficients
+coincide. Indeed a variation of the positions
+by one label vector times an arbitrary spacetime
+vector annihilates the polynomial identically
+exactly when it annihilates both edge forms.
+If one coefficient is nonzero, change the edge
+basis to vary one vector alone, and the rank-three
+quadratic gives a nonzero derivative as an identity.
+Thus the translation kernels recover the two-plane.
+Test the planes by the primitive exterior products
+of the two rational coefficient lists. The checker
+finds 1081 singletons and one group of four, the
+three subtriangles and 123. Equivalently triangles
+among free vertices have their own support triples.
+A face with o and two outside vertices has five
+labels in its support. With o, one outside vertex
+and j in 123 the support has four labels, and the
+direction from the outside vertex to j distinguishes
+the three planes. With two vertices of 123 it is
+the original plane. The four squared areas there
+have the exact known square ratios. Use the same
+root with positive barycentric factors.
+
+The other irreducibles are pairwise nonassociate,
+so their classes are independent modulo squares
+by their prime valuations. Successive quadratic
+adjunctions have full degree. For example an
+element of a multiquadratic field whose square
+is in the base is an eigenvector of all the sign
+changes, hence a base multiple of one monomial
+in the roots. This proves the assertion by
+induction. Thus the ring with the stated monic
+square relations embeds in this field, and its
+map to any local real analytic branch with the
+specified proportionalities is injective on
+germs. A nonzero specialization of a rational
+expression with all used denominators nonzero
+proves that it cannot vanish identically on
+**any** open real geometric branch. One can clear
+denominators first over the localized Gaussian
+integers, reducing powers by the monic relations.
+This also covers the prime-field case where
+a squared area happens to be a nonsquare.
+
+The strict real hypotheses are supplied by
+the open embeddings of R1391 and R1394. At this
+fixed interior barycentric point the remaining
+tetrahedra project nondegenerately generically
+by free variation of the old vertices before
+time compression. Their signed area equalities
+are not identities, also by the independent
+radicals just proved. The replacement is tested
+at a boundary of regular placements. No real
+signature, ordering or positivity is read off
+a modular coordinate.
+
+## 4. Exact inputs, reduction and checks
+
+Run in this folder with Julia 1.12.3, 64-bit,
+
+    julia --startup-file=no --check-bounds=yes coupled_period_check.jl --local-only
+
+Omit the last flag for the inherited replay.
+The certificate is implemented in `coupled_period_check.jl`
+using `wing_incidence.jl`, `slide_field.jl`,
+`slide_hessian.jl`, `slide_elimination.jl` and
+`slide_period_rank.jl`. No random search or external
+data are used. R1423's independent column expansion
+is in `developed_hessian_check.jl`.
+
+Use p=1000003, with primality tested by trial
+division, p≡3 mod 4, K=𝔽_p[i]. The four coordinates
+per free vertex are successive values of the
+integer recurrence x←48271x mod 2147483647 starting
+from 701, reduced into K. Use the ordered cells of
+`generate(1;layers=12)`. For a in the prime field,
+r=a^((p+1)/4) gives a chosen square root r or i r,
+testing the square. Every area and every strict
+normal determinant is checked nonzero. The two
+Fresnel points are 1 and 720016 in this reduction.
+
+Let H=H_red(1,1) in the log convention of R1423.
+On physical scaling 1+u the matrix becomes H−u B,
+with B equal to 1/4 on the 948 actual exterior
+spin coordinates and zero elsewhere. The change
+Δ(t) from t=1 uses just 22 coordinates, with
+inclusion matrix E, and is independent of u.
+Compute all six jets of the inverse restricted
+to these coordinates by
+
+    H X₀=E,       H X_j=B X_(j−1),       U_j=Eᵀ X_j.
+
+The sparse elimination uses symmetric Schur
+updates with invertible one- or two-coordinate
+pivots. For a diagonal zero, any nonzero
+off-diagonal gives an invertible pair. The
+determinant is the product of these block
+determinants. All 132 right-hand sides are
+checked by multiplication against the original
+uneliminated rows. The 22-coordinate inverse
+coefficients are symmetric.
+
+By the determinant lemma the desired ratio to
+the determinant at t=1, at the **same** scale,
+is the determinant of
+
+    W=I+(Σ U_j u^j) Δ(t)           modulo u^6.
+
+Solve W C=W′ through degree four and use
+(det W)′=(det W) tr C. This uses an invertible
+constant term at the tested values. Divide
+each resulting jet by t(t+1)². Interpolate
+the quartic at 1,…,5 and verify at 6,…,45.
+These comparisons actually certify the cleared
+polynomial identity in this field. Each entry
+of Δ involves only t,1,1/t. Multiplication by
+t^22 leaves degree at most 44 for the difference
+before dividing by t(t+1)². All 45 abscissae are
+distinct and allowed.
+
+## 5. Residues and independent controls
+
+With rows in increasing t degree, columns in
+increasing u degree, the six quartic jets are
+
+    156054+35968i   181425+431636i  581427+159541i 633162+175431i 488234+592432i 24635+3258i
+    722770+872547i  968386+657671i  817776+71197i  39780+129330i  641803+801274i 90003+751579i
+    750335+811407i  402185+914953i  336817+560236i 887087+876903i 302289+613706i 776328+241837i
+    804888+72037i   765743+601500i  465811+180589i 38812+574158i  996804+739779i 877772+969418i
+    815963+208047i  682270+394249i  798178+28440i  401165+244184i 570879+252818i 231268+33914i
+
+The determinant of H is 260333+623723i. Separate
+full sparse elimination at t=2 gives 869889+97325i,
+agreeing with the inverse update. The 26-column
+matrix of R1422 has determinant **217785+346750i**.
+Its computed inverse multiplies back to identity.
+
+Repeat with the other exterior frame pins and
+opposite available rotation gauges and remove
+o1b instead of o1a. The new base determinant is
+103121+180503i. After dividing by t(t+β)² the
+six jets are exactly the first ones times
+4/(1+β)², as required by the two normalizations
+at t=1. The second rank determinant is
+**18402+440279i**. The 20 top-level local tests
+include both complements, with the full solve
+and interpolation checks enforced inside the
+routines.
+
+These are nonzero residues of an algebraic
+criterion. They are neither values nor sizes
+of the physical amplitudes. The proof needs no
+estimate of a condition number over real data.
+The urgent verification questions are the
+identification of the zero-coupling normal
+Hessian, the period and tangent factors and
+the uniform original-cycle comparison in R1421.
+Separate tests must address the total spin sum,
+other singular strata, more subdivisions, the
+physical normalization and the Einstein limit.

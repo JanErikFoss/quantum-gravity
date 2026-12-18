@@ -1,0 +1,225 @@
+# A second momentum region and a detector that survives orientation averaging
+
+R1550 · CYCLE / GR / OBS / UNIT / GLUE · P24 · 18 December 2026.
+**Analytical candidate for independent verification.** The
+order-of-limits warning in [R1549](APERTURE_PAIRING.md) is realized
+by the unrestricted one-star amplitude itself. The reversed
+orientation carries an equal limiting norm in a second frequency
+region. Discarding the orientation destroys the entangling power
+of a centered binary test on these two regions. A local register
+with three settings can avoid the loss.
+
+## 1. Reverse the coupling in the integral
+
+Take the unweighted R1549 experiment with **spin** observables
+in the wings, a nonzero unrestricted coefficient, and
+p_*=dS_R(x_*)≠0. The latter is needed for separated regions.
+Use the nonzero generic one-link family, or require those
+properties separately at larger fixed chain length. Let λ=Jγ>0,
+T=λ/√J fixed positive, X=√λ(x−x_*). Use the same half-integer
+lattice, supplied exterior character, all internal sums and
+original real integrations after regulator removal. Let
+
+    p=σ p_*+v/√λ,             σ=±1,
+    W_σ=σ S_R″(x_*)−κ I,
+    K_σ(v)=∫ χ(X) exp(i Xᵀ W_σ X/2−i vᵀ X) dX.
+
+This denotes two frequency regions of **one** amplitude. The
+quadratic exterior coefficient κ is identical. Write N_J^σ for
+N_J of [R1489](UNRESTRICTED_RESPONSE.md) with just its exponential
+changed to exp(iσλ S_R(x_*)). In the notation H,B,G of
+[R1540](WING_RESPONSE.md), the result is
+
+    Ψ_J(s,p)/(N_J^σ log²λ)
+      = exp(i(σ−1)π sgn(H)/4) C_T(1)
+          × exp(−iσ sᵀ G s/2) K_σ(v−Bᵀs) + o(1).                 (1)
+
+Here sgn(H) is the positive index less the negative index.
+The same complex C_T(1) occurs. Complex conjugation of that
+coefficient would in general be an unjustified step.
+
+**Exact symmetry.** Use the radial calculation of
+[R1362](HINGE_SHAPE.md) and the earlier
+[Cartan identity](../110-transfer-gap/PARAMETER.md). In singular
+frames put h_r(p)=exp(r)(1−p)+exp(−r)p for 0<p<1, with p here
+only the radial variable. The magnetic integral has density
+proportional to
+
+    exp((n−2k)r/2) p^k (1−p)^(n−k) h_r(p)^(−1−n(1+iγ)/2).
+
+Changing to q=exp(−r)p/h_r(p) gives dq=dp/h_r(p)² and
+h_(−r)(q)=1/h_r(p). The density with its differential goes
+to the one for (−r,−γ). Inverse adjunction of all group frames
+reverses precisely those singular rapidities with the same
+unitary factors. It preserves the pinned Haar integrals and
+leaves the actual compact joins and spin probes untouched.
+Thus the integrated tensor is even in γ at every fixed label.
+The fixed-J absolute estimates give the same identity in the
+sum. This argument exchanges no large-spin limit and integral.
+For a general frame insertion its pullback under the involution
+would also be necessary.
+
+**Signs in the asymptotic estimates.** For the negative region
+use this equality to take the internal coupling negative. Keep
+λ positive as a size. The external phase is still the one just
+specified. Apply the positive-sheet proof with the real second
+phase multiplied by σ, using the following changes.
+
+1. The zero-coupling comparisons, stationary manifolds, spin steps
+   and C in [R1395](CRITICAL_FOLD.md) and R1409 are identical. The
+   order-J exponential at zero coupling is unchanged. The signed
+   perturbation is now σλ times the same real function. At the
+   target exterior momentum the old gradient differences reverse
+   in [R1410 §6](FREE_CORE.md), with the same O(λ^−1/2) tolerance
+   for κ, v and the source. The pole and sign exclusions use
+   magnitudes of differences. The scales of all shifted gradients
+   in the first estimates use |γ|, including the small-face trace
+   cost |γ|√n=T√(n/J) in [R1428 §3](EDGE_SUM.md). The parity
+   phase itself is at γ=0.
+2. In the real estimates each old or private phase difference
+   reverses together with its derivatives. Competing gradients,
+   ranks, crossing bounds and the magnitudes in the nonstationary
+   transfers are unchanged. In particular use |γ|n for the size
+   of the angular parameter and √|γ| in the density count in
+   R1428 §4. The matched phases still vanish identically relative
+   to the old action. Neither the compact exhaustion of
+   [R1472](COMPACT_RESPONSE.md) nor the R1489 large-shell bound
+   uses an inequality on the sign of a Fresnel phase. The forcing
+   in the normal estimates changes from T to −T. On the matched
+   lines it enters the leading Gaussian as
+   exp(−T² bᵀ M⁻¹ b/2) for the unchanged first matrix M, including
+   the actual old force of [R1490](OLD_FORCING.md). The small
+   angular normal force vanishes in this coefficient. Thus no
+   conjugation or change in damping occurs.
+3. The real stationary factors require separate attention. At
+   every matched edge line the two scalar signatures are opposite
+   and their weights agree, including the exterior pieces by
+   [R1456 §3](EDGE_BOUNDARY.md). Their sum after reversal is
+   still exp(iπ/4)+exp(−iπ/4)=√2. The remaining real pole
+   determinant is unchanged in modulus, and its phase changes
+   by the ratio in (1) from H to σH. The x integration is the
+   explicit K_σ. These statements use the specific unweighted
+   edge coefficient. For example, one cannot apply the two-scalar
+   argument without checking the signatures on a different
+   volume-weighted regular law.
+4. Keep the source exp(i√λ sᵀ(F−f_*)) unchanged. The R1540
+   estimates of its off-section derivatives are unchanged.
+   On the graph the response uses (σH)⁻¹(σE)=H⁻¹E but
+   D(σH)⁻¹Dᵀ=σG. This yields (1).
+
+This is a sign extension of the cited analytical estimates.
+The most sensitive dependencies are the matched polar weights
+and the absence of any unsigned forcing offset in the first
+Gaussian. The exact symmetry alone does not establish (1).
+
+## 2. The single-region norm necessarily misses weight
+
+In the original v coordinate about p_*, the second region is
+centered at −2√λ p_*. Use unit-norm χ and normalize the amplitude
+as in R1549 by the modulus of (2π)^(h/2) N_J log²λ C_T(1),
+where h is now the exterior dimension. At fixed radius M the two
+balls are eventually disjoint. Integrate the squared amplitude
+over each ball. By (1) and Plancherel each integral tends to one
+as J→∞ then M→∞. By positivity the liminf of the **entire**
+scaled integral over v is therefore at least two. The result
+holds for every fixed s, including zero. Even the zero-source
+packet cannot converge strongly in L² to the single-region
+answer without a frequency restriction. Taking a flat aperture
+first does not give the norm in R1549.
+
+The lower bound does not give a total mass equivalent. Additional
+moving centers, nonisolated regions or greater powers could
+contribute. A positive full momentum trace cannot cancel the
+additional mass by interference across disjoint regions. The
+interference **within** each region was already included in
+the ket before squaring.
+
+## 3. Discarding the orientation
+
+Accept the union of those two balls with identical response
+in offset coordinates, then forget v and the sign. Take the
+same ordered limits. For finitely many settings the normalized
+map is the equal mixture of two channels as in R1549 (2), with
+
+    D_(σ,X)(s) = exp(i sᵀ B X − iσ sᵀ G s/2).
+
+No sign is selected within a summand. Equality of the weights
+follows from (1) after the exterior trace. Use two separated
+triangle spins, one per terminal wing, with G_AB≠0 as in R1540.
+
+**Loss for centered qubits.** Choose strengths ±u/2 and ±v₁/2
+at the two sites. At fixed X the linear term supplies local
+unitaries common to both orientations. Up to scalar factors
+the other operations are exp(−iσ θ Z⊗Z/4), θ=u v₁ G_AB.
+Their equal mixture sends any input ρ to
+
+    cos²(θ/4) ρ + sin²(θ/4) (Z⊗Z) ρ (Z⊗Z).
+
+This is a mixture of local operations even after the random
+linear phases are restored. In particular no product input
+becomes entangled, for any packet. A statement about all
+two-level encodings would require further work.
+
+**Survival with d≥3 settings.** Start each local register in
+the uniform coherent state and choose strengths i u,j v₁,
+0≤i,j<d. Take a packet concentrating at X=0 after the other
+limits. The two pure outputs have amplitude matrices
+
+    M^σ_ij = d⁻¹ exp(−iσ [i² u² G_AA/2 + i j θ + j² v₁² G_BB/2]).
+
+Here i,j inside the brackets are integer indices. Up to separate
+unitary diagonal factors these are Vandermonde matrices. They
+have rank d unless exp(−iθ) has order less than d. The orientation
+mixture has support of dimension at most two and contains a
+vector of Schmidt rank d. If a density matrix of rank r has
+a decomposition into vectors of Schmidt rank ≤k, every vector
+in its support has Schmidt rank ≤rk. Indeed select a basis
+from those vectors and use matrix rank subadditivity. The range
+is their span by positivity. In finite dimensions finite mixtures
+suffice by convexity and compactness. Thus this output has Schmidt
+number at least ⌈d/2⌉. In particular **three settings suffice**
+at generic strengths without knowing any of the entries of G
+to choose a resonant phase. The bound persists for sufficiently
+narrow fixed packets since the convex hull of normalized pure
+states of Schmidt rank ≤k is compact. The same strict separation
+persists at sufficiently large fixed aperture and then large J.
+
+For a quantitative witness choose θ=2π/d. Each branch is now
+maximally entangled by ordinary finite Fourier orthogonality.
+The fidelity with either target is at least 1/2. A pure vector
+of Schmidt rank ≤k has squared overlap at most k/d with a
+maximally entangled target by Cauchy–Schwarz on its Schmidt
+terms, hence the same for a mixture. Thus k<d/2 is excluded
+with a strict margin. This tuning uses the mixed Green entry.
+At θ=0 modulo 2π both branches are products. No result uniform
+as d, distance or spin resolution grows is needed here.
+
+In contrast to [R1402](BALANCED_COPIES.md) the escape uses
+one copy and more local settings. A positive mixture of two
+unresolved orientations need not destroy a high-rank signal.
+If more regions enter a physical trace the rank argument needs
+a new support bound. At the tuned point, any lower bound w on
+the fraction of the **entire** trace contributed by the two
+regions gives a target fidelity lower bound w/2 up to the
+packet and aperture errors by positivity. No such positive
+fraction follows from the two-region lower bound alone.
+
+## 4. Verification and unresolved limits
+
+Run `julia --check-bounds=yes orientation_pair_check.jl --local-only`.
+[The code](orientation_pair.jl) uses R1549's source conventions.
+[The 1,894 checks](orientation_pair_check.jl) include the pointwise
+magnetic substitution with Jacobian, a complex fast Gaussian
+that must not be conjugated, both scalar signatures, the binary
+mixture, Vandermonde ranks, narrow packets and fidelity witnesses.
+R1549, R1428 and R1362 checks passed as well. These tests verify
+identities and controls. The two original-cycle asymptotics
+depend on the inherited analytical estimates in §1.
+
+The two centers require knowledge of p_* up to its sign.
+The result holds at fixed finite size in the same small-γ scaling
+and with the same chosen exterior pairing as R1549. The remaining
+problem is to control the complement and its scaling in the full
+trace. Without it neither orientation completeness, a physical
+probability for the two regions, nor the recovery of general
+relativity is established.

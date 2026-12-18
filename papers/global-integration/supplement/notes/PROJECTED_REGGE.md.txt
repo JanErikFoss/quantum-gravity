@@ -1,0 +1,397 @@
+# A projected Regge action and its nonzero-defect test
+
+R1475 · CYCLE / SPIN / GEOM / GR · P24 · 18 December 2026.
+**Theorem candidate for independent review.** At infinity
+the real length problem of one stellar replacement has
+a three-dimensional leading action. For positive projected
+lengths with matched spatial marks, its tangent equations
+exclude nonzero defect generically. Without folds one
+free edge suffices. This is a theorem about the action
+and includes all choices of the regular time signs.
+Using it on a moving shell of the spin integral requires
+a separate argument.
+
+## 1. Statement and scaling
+
+Use [R1474](HOMOGENEOUS_SUPPORT.md). Write L for the
+ten old squared edge lengths, h_i for the readings
+of the linear functional Y on the vertices relative
+to vertex 1, and
+
+    D_ij = d_ij² = B L_ij − (h_i−h_j)²,     B>0,   d_ij>0,
+    Δ = B − Y²,        c_i = Y·N_i,         t_i²=c_i²−Δ ≥ 0.
+
+Regard D as the squared edge lengths of five formal
+points. Denote by a fold a facet with t_i=0, and by
+a mark ij a triangle opposite i,j with Q_ij=0.
+Assume the old spatial sign condition of R1460
+on strict pairs and the same matching at ordinary
+marks, i.e. p_i p_j>0 when both t's are nonzero.
+Here p_i,p_j are the components of Y along the
+oriented spatial normals of the common old triangle
+as in R1459 (1). Take Δ≠0. The old lengths are
+generic as in R1474.
+
+On the boundary of D use the signed action
+
+    S∞ = Σ_e d_e θ_e,                                          (1)
+
+where θ_e adds the three signed tetrahedral boosts
+about edge e. Use the Schläfli convention, either
+orientation at each Lorentzian tetrahedron, zero
+boost for a folded tetrahedron and continuous
+action on the marked stratum as specified below.
+Then **dS∞ does not vanish on the stratum** of fixed
+folds and marks, allowing variation of L,h,B.
+At folds preserve the rank-two condition. At a
+mark meeting a fold preserve collinearity inside
+the collapsed plane, including its first variation.
+The proof also gives independence of the stratum
+equations at fixed generic L.
+
+To see why (1) occurs, take the virtual point
+R Y and defect R² Δ in the finite distance
+construction relative to a fixed origin. On a
+strict nonfold patch the doubled private areas
+divided by R tend smoothly to d_e. In the pin
+of child i the unit direction toward the escaping
+point tends to a spacelike vector with spatial
+part Y_i/√B and time component ±t_i/√B. Project
+the old edges off that vector. Their induced
+Gram times B is exactly the restriction of D.
+The hyperplanes of the three-dimensional ports
+contain the long direction in the limit. Their
+unit normals converge to those of the faces of
+this projected tetrahedron. Thus the private
+boosts tend to its dihedral boosts, including
+the sign choices. All old areas are bounded
+and all boosts here are bounded. Dividing the
+doubled signed length action by R gives (1)
+with smooth convergence on strict nonfold
+compact patches. In ordinary area units use
+half of (1). This identifies the leading
+frequency λR. At singular strata we study the
+continuation of this leading action. This
+derivation does not exchange two singular
+limits.
+
+There is no constraint on the ten D variations
+from the old metric when h,B are held fixed.
+Indeed the four heights are free by nondegeneracy
+of the old edge basis and the old ten lengths
+vary by R1411 §6. The leading action factors
+through D. Holding the old lengths fixed in
+the gradient test would lose essential equations.
+
+## 2. The inverse Gram and the strata
+
+For a squared-length array write G for its
+four-edge Gram at vertex 1. Then
+
+    G(D) = B G(L) − h hᵀ,      det G(D)=B³ Δ det G(L),            (2)
+
+where h in the matrix formula omits h_1. For
+Δ≠0 take the barycentric inverse Gram K of D
+as in R1411, with five rows summing to zero.
+If H_i is the signed old height against the
+opposite pin, the rank-one inverse gives
+
+    B H_i H_j K_ij = c_i c_j/Δ − C_ij,    C_ij=−N_i·N_j.
+
+The regular diagonal signs equal sign Δ.
+A fold is K_ii=0. The two-row determinant
+on the right is −(C_ij²−1) Q_ij/Δ. Thus
+an ordinary mark has K_ij²=K_ii K_jj.
+A mark at a fold c has K_ci=0, a linear
+condition at fixed fold. This entry is
+proportional to p_c there by the displayed
+formula. Taking only the differential of
+its square would lose this condition.
+
+Use the signed height variables of R1459 §3
+without imposing its affine relation. At
+negative defect a mark gives a difference
+of inverse hyperbolic sine coordinates equal
+to ± the old rapidity. At positive defect use
+|c_i|=√Δ cosh x_i, x_i≥0. For equal c signs,
+matching gives θ_ij^old ≤ |x_i−x_j| by
+[R1460 §1](SPATIAL_CONTACTS.md), including
+marks, with equality at a mark. Opposite signs
+give no marks. The strict old triangle
+inequalities allow at most one marked neighbor
+on each side. The generic absence of integer
+relations removes cycles and paths between
+two folds. Folds have degree at most one, and
+there can be at most two, of opposite signs.
+Hence the marks are disjoint paths. Only the
+local equations of R1459 have been used.
+
+For later use the five diagonals and the m
+marked entries are independent linear coordinates
+in the ten-dimensional space of K. Indeed the
+unmarked graph is connected by minimum degree
+two on five vertices. It contains a triangle
+by taking the larger color class of the marked
+forest. The unsigned incidence of the unmarked
+graph has rank five, since a left null vector
+would alternate around an odd cycle. Thus the
+unmarked entries can supply any row sums.
+Inversion on matrices with kernel the constants
+is a smooth coordinate change. This proves
+independence of the f+m fold and mark equations
+in D. The stratum is conical, so the same holds
+on fixing one positive d to one.
+
+It also proves independence in (h,B) at **fixed
+generic old lengths**. In (L,h,B) the full
+equations are submersive by the D variations.
+Apply Sard to projection of their smooth zero
+set onto L. At a regular value any L variation
+can be lifted to the tangent, so the full rank
+must be supplied by (h,B) alone. Take the finite
+choices and countable charts, and transfer the
+null exceptional set by the old submersion.
+This step handles the homogeneous height relation
+without treating five c_i as independent.
+
+## 3. Null limits and the tangent
+
+For clarity the action convention in (1) can
+be specified on the strict side by the ordinary
+tetrahedral Schläfli formula dS∞=Σ θ_e dd_e.
+It follows also by taking the smooth strict
+limit in §1. For folded tetrahedra use continuity
+along the fold, or approach it first with the
+faces strict. The heights of the other cells
+and their angles are smooth there. In a collapsed
+spatial plane the strict normals are parallel
+up to sign and the limiting boosts are zero.
+
+At an ordinary mark a squared face normal has
+a simple zero in a regular tetrahedron. At a
+folded mark the regular side has a double zero
+in K_ci on the fold. These assertions follow
+from the two-row determinants in §2, or the
+triangle Gram determinant divided by the
+tetrahedral determinant. The scalar product
+with the other face normal about any edge is
+nonzero at a null end, even with two null ends,
+since the normals in a regular tetrahedron are
+independent and both causal. Consequently the
+signed boosts on regular tetrahedra are sums
+of regular logarithms of nonvanishing algebraic
+factors and constant half-integral multiples
+of the logs of the marked variables. Work
+one-sided in the sign of each folded entry.
+
+For each mark a the three lengths in its
+triangle obey a unique signed relation
+v_a·d=0 with entries ±1 there and zero elsewhere.
+The log coefficient vector for that mark is
+a multiple of v_a. Indeed Schläfli in one
+regular tetrahedron gives Σ d_e dθ_e=0 for
+its individual signed angles. Taking the
+residue transverse to this mark with all
+other faces strict says the three coefficients
+annihilate the three lengths. Their magnitudes
+are equal, so the signs are forced. This
+argument applies on the folded sheet to the
+regular neighbor and extends to intersections
+by the nonzero scalar products above. Thus
+the action and its tangential derivatives
+have continuous limits, since v_a·d vanishes
+with the marked variable. The strict sides
+used here exist by the independent entries
+of §2.
+
+Each mark ij has a pivot edge in its triangle
+contained in no other marked triangle. Choose
+a third index k outside the other neighbors
+of i,j, and take the edge complementary to
+ijk. At most two choices of k were forbidden.
+Normalize v_a to one at its pivot. The angles
+
+    β = lim (θ − Σ_a θ_pivot(a) v_a)
+
+are finite, zero at the pivots, analytic along
+the stratum with algebraic exponentials. They
+give dS∞=Σ β_e dd_e on its tangent. These are
+equations on all ten lengths before normalizing
+the scale. At stationarity the β have at most
+f free coordinates over the algebraic closure
+of the shape field. Indeed the conormal has
+dimension f+m and contains the m independent
+v_a with their distinct pivots. This count
+does not require the stationarity of a normal
+derivative at any null face.
+
+## 4. A single edge when f=0
+
+Scale K by sign Δ and normalize all regular
+diagonals to one by diagonal congruence. For
+positive defect also switch signs by the signs
+of c_i H_i so all off-diagonals are nonnegative.
+Indeed at equal c signs,
+
+    C_ij ≤ cosh(x_i−x_j) ≤ cosh x_i cosh x_j,
+
+and at opposite signs the unnormalized numerator
+in §2 is negative. This works also with folds.
+Strict regular pairs have entry >1. For negative
+defect every strict pair has absolute entry <1.
+
+Take the triangle of unmarked pairs from §2.
+No mark uses the complementary edge e in its
+length relation. Changing just d_e preserves
+all marks, so θ_e must be zero. Let the three
+normalized off-diagonal entries be x,y,z.
+By complementary minors the normalized triple
+determinant
+
+    P=1+2xyz−x²−y²−z²
+
+is strictly negative. Before scaling the sign
+is that of det G(D), since e is spacelike.
+The triple is the inverse Gram for the other
+vertices projected off e, up to diagonal factors.
+Therefore [R1411 §3](REGULAR_COMPETITORS.md)
+applies verbatim in this normal plane calculation.
+For arbitrary choices of angle signs, switch
+an even number of x,y,z and if necessary invert
+the result. With s=1+x+y+z, exp θ_e is
+
+    ± (s−√(−P))/(s+√(−P)),     s²+P=2(1+x)(1+y)(1+z).
+
+Zero boost sum requires s=0. For negative
+defect all factors on the right are positive.
+For positive defect, two switches or none
+again give a positive product. Thus s=0
+contradicts P<0. This proof would fail on
+arbitrary triples. R1411's x=y=2,z=−5 has
+s=0 but violates sign coherence. The old
+compact calibration is consequential here.
+
+## 5. Inverting the folded angle data
+
+Now f=1 or 2 and Δ>0. Work on an analytic
+piece of stationary **shapes**, fixing one
+length to one. Let F be the algebraic closure
+of ℂ(exp β) in the germ calculation of
+R1411 §2. We show that the shape has
+transcendence degree q≤4−f over F.
+
+Keep the sign switches and unit regular
+diagonals of §4. Choose one fold c. Write
+W_ij for the regular block, and u_i≥0 for
+the entries against c, scaling one positive
+entry to one. At most one u_i is zero.
+Adjoin the remaining positive u_i and, if
+u_i=0 for one i, **one** additional parameter
+specified below. There are at most 4−f
+parameters since the regular block has
+5−f vertices.
+
+At a marked regular pair W_ij=1. Otherwise
+for u_i,u_j positive put u=u_i, v=u_j,
+x=W_ij>1. The complementary edge of cij
+has no marked triangle. Its boost exponential
+is known over F. As in [R1413 §3](COLLAPSED_GRADIENT.md)
+it is up to sign and inversion
+
+    (u+v−r)/(u+v+r),      r²=u²+v²−2uvx>0,                     (3)
+
+allowing v,x to be negated together. The
+triple determinant is strictly negative
+as above. In particular u_i=u_j is impossible
+in the unswitched positive convention. Thus
+u+v cannot vanish in either choice and (3)
+determines x algebraically. The identity is
+just the two surviving boosts in the inverse
+triple with diagonal 0,1,1.
+
+Suppose u_i=0. In each triple cij with ij
+strict, ci is the only mark. Approach on
+the fold with u_i=r₀ positive tending to
+zero. The branch of (3) tending to zero
+divided by r₀ has absolute limit
+
+    |1±W_ij| / (2u_j).                                         (4)
+
+This follows by multiplying by the conjugate
+as in [R1465 §3](FOLDED_ANGLES.md). For the
+single extra parameter take the absolute
+finite factor at the pivot of ci, using
+this same r₀ to remove its power. For every
+triple containing only ci as a mark the
+finite factor now belongs to the algebraic
+closure of this extension by the definition
+of β. One may take reciprocals since the
+order at the pivot and at that triple has
+equal magnitude. Thus (4) determines every
+remaining W_ij algebraically. The common
+row normalization in r₀ is essential.
+
+For two folds c,b use the scale of b to
+set the mutual entry w to one. It is positive
+because their signs of c_i are opposite.
+Let v_i be the entries against b. In cbi
+only the regular tetrahedron contributes.
+For u_i v_i positive the absolute boost H
+satisfies by inversion
+
+    cosh H = w/(u_i v_i) − 1.
+
+Indeed the triple determinant is
+2wu_i v_i−w²<0. This determines v_i from
+the exponential. A zero v_i is already
+known. When u_i=0 we have v_i>0 since
+the two folds cannot be in one marked
+component. Here exp(−H)/r₀ tends to v_i/(2w),
+known by the **same** extra pivot parameter.
+This finishes recovery of the matrix.
+
+Its one-dimensional kernel determines all
+relative diagonal scalings by restoring the
+kernel of constants. The remaining scale
+is fixed by the normalized length. Thus
+the matrix recovers the shape and q≤4−f.
+
+## 6. Dimension and physical scope
+
+Use the differential Ax dimension inequality
+[R1411 §2](REGULAR_COMPETITORS.md) on the
+finite analytic angle germs β. Their
+exponentials are algebraic in the shape
+by §3. The linear freedom is at most f.
+Hence the dimension of a stationary shape
+piece is at most q+f≤4. Analytic pieces
+suffice by the countable decomposition
+there, imposing all tangent equations on
+the full conical stratum before fixing
+the scale. For a normalized shape the old
+lengths must have the form
+
+    L_ij = a D_ij + (b_i−b_j)²,
+
+with one scale a>0 and four relative b's.
+Thus the exceptional old lengths are covered
+by countably many smooth images of dimension
+at most nine. This proves the claim.
+
+Run `julia --check-bounds=yes projected_regge_check.jl --local-only`.
+2302 checks include the 206 labelled path
+forests, both signs of (2), the exceptional
+triple, exact second-fold inverse entries
+and their singular limit at 384 bits. The
+angle and pivot conventions, use of the
+dimension inequality and applicability to
+the physical integral require independent
+review. The theorem applies only with the
+matched spatial signs. Opposite ordinary
+contacts need a separate bound. At Δ=0 the
+inverse in (2) fails. Determine the signed
+developments and normal derivative there.
+In the original array one also needs uniform
+transverse bounds at two large spin scales,
+the missing-edge sectors, the signed total
+and the separate pairing and continuum tests.

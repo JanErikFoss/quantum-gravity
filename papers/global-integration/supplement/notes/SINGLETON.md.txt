@@ -1,0 +1,500 @@
+# One real scalar isolates each of the three boost lines
+
+R1495 · GLUE / GEOM / CYCLE / OBS / GR · P24 · 18 December 2026.
+**Theorem candidate for independent review.**
+In the local contraction of [R1494](EDGE_DEPENDENCE.md)
+there is an exactly separated entry on each boost
+line. Up to a fixed phase, this entry is real and
+strictly between zero and one. It depends only on
+the geometry of **one old tetrahedron and its two
+subtetrahedra**. The key is the relative change of
+the angle of the two faces through the split edge.
+This gives a real compact moment problem with no
+selection of an internal spin in the physical sum.
+
+## 1. Statement and labels
+
+Use the hypotheses of [R1492](SHAPE_SPACES.md)
+and the normalized polar convention of R1494.
+The following is local to a nondegenerate old
+simplex. At the first γ=0 Gaussian choose any
+edge pq, with other vertices i,j,k. Take
+o=p+τ(q−p), τ real outside {0,1}, on an
+admissible line away from nulls at finite
+boost. Let line i have its free paired normal on
+pqoi. Thus pqoj and pqok take the normals of
+pqij and pqik respectively. The corresponding
+flat child is the one **omitting i**. Three of
+its tetrahedra are strict and have the same
+rest frame,
+
+    d=pqjk,       P=pojk,        Q=qojk.
+
+The other two are J=pqoj and K=pqok. Treat
+the vanished triangle pq o as in R1425. It
+is absent in this auxiliary Gaussian.
+
+The local response L of R1494 is supported
+on i,j,k. On line i,
+
+    L_ij=L_ik=0,       L_ii = c_d/(c_d+c_P+c_Q)                  (1)
+
+in the phase convention of §3, where all
+three c are positive and given below. The
+phase of this coordinate can be fixed once
+for all τ and boosts on that line, even on
+the exterior portions. Another unit convention
+multiplies the scalar by a fixed unit complex
+number. In particular the result is independent
+of the free boost. No assertion is made that
+L_jk vanishes.
+
+## 2. Shape directions in one rest space
+
+Work with traceless Pauli matrices identified
+with complex three-vectors, with bilinear dot
+product tr(AB)/2 and cross product [A,B]/(2i).
+Use the oriented, weighted triangle vectors n
+of the flat child. At a strict node each leg
+has n=s A σ₃ in its own rest basis, with
+A the positive doubled area and s the R1423
+incidence sign. The four vectors sum to zero.
+Orient a shared face oppositely at its two
+nodes. At d denote the vectors on its links
+to J,K by u,v. At each t=d,P,Q the corresponding
+vectors are w_t u,w_t v with
+
+    (w_d,w_P,w_Q)=(1,−τ,τ−1).
+
+This uses directed planes including outside
+the segment. The area in a norm is always
+positive.
+
+A shape variation is a list b of vectors
+perpendicular to the corresponding n, summing
+to zero, modulo a common r×n. At a strict
+tetrahedron this space has complex dimension
+8−3−3=2, because the axes are not all parallel.
+There are two distinguished lines. Call a list
+positive if n×b=−i A b on each leg, and
+negative if n×b=+i A b. The positive matrices
+are upper entries at s=+ and lower at s=−.
+Each closed space is one-dimensional by the
+four nilpotents of R1492 §2. The two lines
+are conjugate in the real Pauli coordinates
+and independent in the quotient. Indeed if
+b⁺+b⁻=r×n, pair with b⁺ in the Hermitian
+metric Σ |b_f|²/A_f. The rotation is orthogonal
+by closure, and the two helicities are orthogonal
+leg by leg. Thus b⁺=0 and likewise b⁻=0.
+
+Define a functional and a real closed list at t,
+
+    h_t(b)=v·b_J+u·b_K,
+    X_t,J=w_t u×v,       X_t,K=−w_t u×v,
+
+with the two other entries zero. The subscripts
+on b denote links. The functional kills a common
+rotation. Write X_t=X_t⁺+X_t⁻ modulo rotations,
+using the unique closed helicity representatives.
+They are conjugate. Set
+
+    c_t=Σ_f |X_t,f⁺|²/A_f,      h_t(X_t⁺)=−i c_t,
+                                h_t(X_t⁻)=+i c_t.                (2)
+
+To check (2) note X_f=n_f×(∂_f h). Pair
+−n_f×X_f/A_f² with X_f⁺ and use closure to
+drop the rotation part of X. This gives
+−i Σ X_f·X_f⁺/A_f. The result follows since
+each positive vector squares to zero.
+The number c_t is nonzero. A rotation giving
+X_t would have to fix the other two nonparallel
+axes, whereas w_t u×v is nonzero.
+
+## 3. A source identity for the bare problem
+
+Use a fixed-area cut as in R1494 §2. It is
+enough to identify L on this cut since R
+there already has full row rank. Use a
+temporary complex linear source b on the
+bare simplex, adding to the **log quadratic**
+
+    −bᵀ N* (a−F x).
+
+This is an algebraic way of testing a linear
+operator. No such source is inserted in the
+spin sum. Write r=R a. Solving the bare
+inner equations gives
+
+    x=H⁻¹(F* a+Fᵀ N̄ b),
+    a−F x=N(r−g b),
+    outgoing derivative = Z a−Rᵀ b.                             (3)
+
+Here and below common cut terms in the
+outgoing derivative are removed. The last
+line follows by including the explicit
+derivative of the source.
+
+For use in matching, compare the two chiral
+triangle lists (2) of R1492 in an incidence
+rest frame. Write their mean as m and half
+their difference as B, incorporating s for
+the node orientation. To first order B is
+perpendicular to the unperturbed vector n.
+Changing frames by equal infinitesimal matrices
+in X and Y in a common rest frame adds an
+arbitrary r₀×n to B and leaves m fixed. It
+also leaves the compact spin term r−R of
+R1423 zero for this change. Changing the
+frames oppositely rotates the mean instead.
+
+Here are the precise incidence rules.
+
+* At an ordinary cut B is positive. In a
+  unit polar chart the coefficient in the
+  positive off-diagonal slot is 2√A times
+  the normalized mismatch. At a shared
+  strict port the two sides have opposite
+  orientations. After using the same
+  orientation for comparison, they have
+  equal means and opposite allowed helicities
+  of B. These conditions suffice. At sign +
+  the mean upper and lower slopes are v₀,u.
+  At sign − they are v,u₀. Thus the two
+  mean identities give exactly the two
+  opposite polar inputs, and the remaining
+  entries give the b,c of R1492 §2.
+* At the forced old cut the additional
+  **negative** component of B is 2√A times
+  the corresponding entry of N̄ b. For sign +
+  the term +√A (N̄ b)_f v changes c in
+  R1492 by −2(N̄ b)_f/√A. At sign − the
+  corresponding u term changes the upper
+  slope b of that equation by the same
+  amount. In both cases these substitutions
+  enter the CP equation and the frame
+  derivative together, so the two chiral
+  closures and wedge equalities still hold
+  with these currents. The incoming mean
+  slot is unchanged and the outgoing one
+  includes exactly the shift from (3).
+  Thus at this cut an unforced replacement
+  needs the same mean and a positive B to
+  reproduce (3). It need not copy the
+  forced B.
+
+Choose the phase of the normalized column
+of N at d so that X_d⁺ is the positive
+list of a positive real mismatch amplitude
+b₀. In detail divide its positive entries
+by 2√A and write that four-vector as
+b₀ N_d. Then X_d⁻ corresponds to the source
+b₀ on d by conjugacy. The convention uses
+only the old data.
+
+## 4. Two consistent lists on the flat child
+
+Let α=(c_d+c_P+c_Q)/c_d. In (3) choose b
+supported on d with b_i=b₀ and choose the
+cut input so that r−g b is supported on d
+with entry α b₀. This is possible by
+surjectivity of R. Thus the forced bare
+shape on d is α X_d⁺+X_d⁻, and the other
+four old tetrahedra have zero mismatch.
+
+We need two lists of half-differences in
+the common developed d frame. Call them
+B on the outside of the flat child and B′
+in the child. Use the flat child's signs
+for both. The desired classes at the three
+strict nodes are
+
+    node     B                              B′
+    d        α X_d⁺ + X_d⁻                  (α−1) X_d⁺
+    P        X_P⁻                           −X_P⁺
+    Q        X_Q⁻                           −X_Q⁺ .
+
+All the required incidence rules hold
+at the level of shapes. In particular
+the P,Q signs for their outside cells
+are reversed. We now realize these lists
+on actual shared triangles.
+
+**Extension lemma.** A compatible list on
+the nine links of the flat child is tangent
+on each link, opposite at its two ends,
+and closed at all five nodes. Modulo common
+rotation, its three strict classes are
+exactly the hyperplane
+
+    h_d(B_d)+h_P(B_P)+h_Q(B_Q)=0.                                (4)
+
+Necessity follows by closure at J and K
+since their common link is absent. There
+are eighteen transverse entries. Closure
+at d,P,Q gives at most nine equations and
+at J,K at most two each by collinearity.
+The total vector sum vanishes identically,
+giving three dependencies (the strict node
+sums alone have full three-vector targets).
+Thus after the three common rotations there
+are at least five dimensions.
+
+To see injectivity on the three strict
+classes, suppose all are rotations and
+subtract the one at d. The rotations at
+P,Q are respectively parallel to the two
+link axes shared with d. Closure at J,K
+requires w_P r_P+w_Q r_Q parallel to both
+u and v. It is zero. Since the two axes
+at d are independent and the weights
+nonzero, both rotations vanish. Every
+link touches a strict node. This proves
+injectivity. The hyperplane in (4) has
+dimension five by (2), proving sufficiency.
+
+For the displayed B the relation follows
+from (2) and the definition of α. Take
+the compatible list and choose its common
+rotation so its d representative agrees
+exactly with the developed forced currents.
+Set B′=B−X, where the three lists X_t
+together give a compatible list. Indeed
+the links among strict nodes receive zero
+and w_d+w_P+w_Q=0. At J and K the change
+is proportional to the oriented axis on
+each leg with the same transverse rotation
+generator at that node. In particular B′
+has the same paired-port classes as B.
+
+## 5. Lifting to all the other cells
+
+This step is needed because an isolated
+flat-cell calculation could otherwise
+miss the old spin and frame constraints.
+Use the notation of R1492 §§3–5 for the
+linear chiral maps of the **forced** bare
+solution. Pair the two chiral spaces using
+the unperturbed d rest frame throughout.
+The doubled triangles through pq are A_l
+for l=i,j,k, and the ones through p and
+two off-edge vertices are B_lm in the
+notation of R1492 (unrelated to the
+half-difference B above). The formal split
+arguments are now
+
+    S_l=(τ+r_l)A_l+W_l,     A_l−S_l,
+    C_lm=B_lm+S_l−S_m.                                          (5)
+
+Here W_l is first order. Use W_i=0.
+Choose W_j in the triangle span of pqij
+and W_k in that of pqik. This is precisely
+where the two fixed paired normals in
+the line prescription enter.
+
+In the d frame the order-zero map taking
+half the chiral difference has kernel the
+three-dimensional triangle span of d, by
+the Pauli basis computation in R1492 §3.
+On the span of pqij its kernel is just
+the line A_j, since the two tetrahedral
+three-planes intersect in the triangle pqj.
+Its image is the two-plane perpendicular
+to the old axis of pqj. Indeed the chiral
+Gram differences with that triangle are
+zero on this span, and the triangle itself
+has coincident chiral images in the d frame.
+This proves surjectivity onto the two-plane.
+The same holds at k. Thus choose W_j,W_k
+modulo their respective axes to realize
+exactly the split-link variations of B
+at J,K. The variations are transverse
+there and their sums with the unsplit
+entries are zero by the extension lemma.
+No first-order term r_l affects these
+differences. The half-difference on the
+remaining link between P,Q then agrees
+by closure. The means on all these links
+are defined by the same maps (5).
+
+All split triangles involving i have equal
+chiral squared norms by the exact match
+on pqij or pqik, as do the two pieces
+through j or k. For C_jk use the remaining
+P,Q link. Its half-difference B is transverse
+to its axis, precisely the condition of
+equal squares through first order. Use
+these squares to set the private spin
+variations. The triangle o p q stays absent.
+
+The opposite port oijk requires all its
+Gram differences zero. Its three C faces
+have zero diagonal differences and the
+sum of their off-diagonals vanishes by
+the norm on ijk. Varying the r_l gives
+the same invertible difference map onto
+this plane as R1492 (3). The first-order
+W terms do not change its coefficients.
+Choose the r_l to annul these three errors
+and use the common displacement for the
+deleted area. Thus the opposite port
+admits matching frames. Every remaining
+strict port other than the three in §4
+matches by the common conjugation on its
+old base. At pqoi the lists stay proportional,
+so its prescribed free normal works by
+the single-axis argument of R1492.
+
+Use the resulting common developed currents
+in the four cells other than the flat child
+under study. Inside that child copy their
+means and replace B by B′. The new currents
+are closed and have the same squares because
+the changes are transverse. On J,K use
+the same incidence frames as in the common
+solution of (5), correcting the inner side
+by the pure half-difference rotations of §4.
+This works also when the prescribed paired
+normal differs from the d normal. In the
+developed d frame **before** transport to
+the paired rest space, the change is a
+commutator with the common axis and can
+be undone by opposite chiral conjugations.
+After undoing it, both lists on the port
+belong to the common matching base.
+
+At P,Q use equal X,Y generators independently
+on each side to reach the pure representatives
+of §4. At d copy the mean rotation part of
+the forced bare frame, choosing the
+half-difference rotation for the positive
+representative of B′. These frame choices
+give the required mean identities, which
+together with the helicities implement the
+CP couplings by §3. In detail one reads
+the CP components z,w from each triangle's
+two chiral matrices in its cell via R1492 (2).
+After transport, the prescribed mean and
+the pure difference give precisely the other
+two entries required at each incidence.
+Thus both wedge equalities hold. The frame
+equations hold by oriented closure. The
+compact spin rows cancel on all shared
+ports. Indeed shared frames give opposite
+terms, and the extra equal X,Y variations
+in the d frame have equal diagonal entries
+against each common reference axis. This
+last equality also holds at J and K since
+their axes are those in d. Cell gauges
+may be fixed afterwards. As in R1492
+the slides can be put on their complements.
+
+This constructs a private stationary lift
+with the old inputs unchanged. Its outgoing
+derivative at all old cuts is precisely
+(3), by equality of the mean at d and by
+copying the other old incidences. Thus
+
+    Z_ξ a = Z a−Rᵀ b,     Rᵀ D R a = Rᵀ b.
+
+Since R is onto, D r=b. By R1494 (4)
+this says L(r−g b)=b. The input r−g b
+has only its i entry α b₀ and b has only
+its i entry b₀. This proves (1) by
+symmetry, without inverting an active
+block of D.
+
+## 6. A compact real cancellation test
+
+Take the reweighted measure ν of R1494.
+In (1) of that note project to positive
+even degree in i and degree one in j,k.
+The other edges are absent by support.
+The j and k lines are absent by odd parity
+in their own singleton. For every n≥1
+the coefficient of z_i^(2n) z_j z_k
+is therefore
+
+    1/(2^n n!) ∫_(line i) f(τ)^n L_jk(τ,H) dν(τ,H),
+    f(τ)=c_d/(c_d+c_P+c_Q).
+
+The numbers vanish simultaneously **if and
+only if** the pushforward by f of L_jk dν
+on this line is the zero complex measure.
+Indeed this is a finite measure on [0,1]
+with no mass at zero by strict positivity
+at every retained point. Polynomials
+without a constant approximate continuous
+functions vanishing at zero. The measure
+would have to be supported at zero and
+therefore vanish. The argument also applies
+to each fixed odd pair of degrees in j,k,
+using its own coefficient of the two-variable
+Gaussian as the weight. No assumption of
+independence or positivity is used here.
+
+A nonzero pushforward for even one such
+test suffices for generic noncancellation
+under the small width changes of R1493.
+Unlike a general complex image, this real
+coordinate cannot hide a nonzero pushforward
+from all its holomorphic moments. It can
+still identify several positions. The
+signed integral in H and the sum over
+positions at the same f must be addressed,
+including the exterior portions. The
+constant-width coefficient and its relation
+to a physically normalized nondegenerate
+sector remain open.
+
+## 7. Independent checks
+
+Run `julia --check-bounds=yes singleton_check.jl --local-only`.
+3738 checks in the field of R1492 compare
+the formula with 150 actual Schur differences.
+Use all ten edges and each possible line at
+
+    (τ,t)=(3/5,7),(4/7,1),(1/4,9),(−1/2,7),(3/2,9).
+
+For extensions flip the signed subarea and
+traversal together on the reversed pieces
+to retain the plane and pole conventions.
+These are algebraic checks. They do not
+use a field ordering or assert a real
+admissibility test at the supplied points.
+
+Construct the positive and negative lists
+by the two nilpotent kernels on each of
+the three tetrahedra. Solve the five-column
+decomposition into the two lists and a
+rotation, using the commutator in place
+of the cross product throughout (the
+common scalar cancels). Compute α from
+the three functional values. Convert the
+old positive list to its four raw mismatch
+entries e and the negative one to its
+four source entries l. In the U coordinates
+of R1423 these are respectively the upper
+entry divided by 2 A h and the lower entry
+times h/2 at sign +, or the lower entry
+divided by 2 A and upper entry divided by
+2 at sign −. In the first-leg basis the
+source coefficient is lᵀe/e₁. Check the
+three components of D r=b with the full
+raw covariance in (3) and the actual
+private Schur form. Both log matrices in
+the code have the opposite sign to the
+negative log convention. No normalized
+phase or square root of a complex number
+is needed to compare this identity.
+
+An initial comparison failed because nested
+Julia functions overwrote the stored d
+representatives with the last subtetrahedron's
+values. Distinct bindings and the invariance
+of e,l across all five placements now check
+that failure. The tests are independent of
+the extension and lift arguments. Review
+the forced source signs, paired conjugations
+and preservation of the compact spin rows
+before using the theorem in a physical claim.

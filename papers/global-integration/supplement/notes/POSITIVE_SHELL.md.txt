@@ -1,0 +1,460 @@
+# A summable estimate on every compact positive spin annulus
+
+R1483 · CYCLE / SPIN / GEOM / GR · P24 · 18 December 2026.
+**Theorem candidate for independent review.** Combine
+the projected action, real-cycle comparison and
+two independent slides with a separation of their
+real frequencies. The result removes all volume
+and triangle restrictions within the positive
+orthant. No assertion of uniformity up to a
+zero length enters the proof.
+
+## 1. Statement
+
+Keep the one-replacement array of
+[R1472](COMPACT_RESPONSE.md), with its old generic
+data, prepared exterior, original measure and
+J^a≤λ=Jγ≤C√J. Write n for the ten private
+doubled spins and N_J for the complex scale
+there. For a bounded smooth family Φ on a
+common compact subset of the open positive
+orthant, bounded exterior offsets v, any
+fixed K and R₀ sufficiently large,
+
+    |Ψ_J[Φ(n/(JR));v]| ≤ C_Φ |N_J| R^(−7/2) (1+log λ),
+    R₀ ≤ R ≤ J^K.                                             (1)
+
+The bound is absolute **after** summing and
+integrating. The centers of the exterior
+momentum are supplied. This is not an
+absolute sum over orientations.
+
+Here is the argument outside the last
+intersection. [R1474](HOMOGENEOUS_SUPPORT.md)
+reduces all passing limits to projected
+directions. [R1475](PROJECTED_REGGE.md) and
+[R1476](PROJECTED_SIGNS.md) test their real
+length gradients. [R1477](REGULAR_SHELL.md)
+and [R1478](FOLD_SHELL.md) give the actual
+strict estimate. [R1479](NULL_SHELL.md) and
+[R1480](SEPARATED_FOLDS.md) handle ordinary
+marks and folds away from those marks.
+[R1481](MIXED_SHELL.md) removes the mixed
+positive-defect corner. All these portions
+cost at most O(|N_J| R^−8). Only a projected
+double fold on one triangle remains. By
+[R1482](DOUBLE_SHELL.md) its first estimate
+suffices at R≥λ^(1/10). We prove the remaining
+bound for R₀≤R≤λ^(1/10).
+
+## 2. Real phase at a double fold
+
+Use R1482 (2) with its absolute H_a,H_b, scaled
+P's, scaled signed mismatch s and scalar t
+of §5 there. Keep the two common signs left
+by its first comparison. Put
+
+    d=H_a−H_b,    M=H_a+H_b,    D²=1−sech d,    V=√(λ R) |t D|,
+
+where D has a smooth signed choice near zero.
+Do not confuse the rapidity difference d
+with the ten projected lengths. We retain
+η≥c λ^−1/4 and, if there is a further ordinary
+mark, u≥c λ^−1/4 with b₂/b_* comparable to one.
+The discarded parts were bounded in R1482 §5.
+As there let A≥1 be the true gradient annulus
+size and B₀ one plus the absolute log sizes.
+Work first on A≤J^ε, B₀≤C_N log J for small
+ε. In particular |s|≤C(A+B₀)/√J. Divide the
+actual spin-foam phase into the compact part
+and the real term per λ before the first
+transfers.
+
+At centered ordinary normals and e=0 keep
+the value s, even when it is nonzero. The
+real phase is
+
+    Φ₀ = S_old,σ(x,z)−P_ext(x) + R t² D² C_R + E_s,             (2)
+
+with E_s the change from s=0. The old sign
+σ includes the common orientation of the star.
+We use unit rapidity boxes and small dyadic
+intervals in |t| and, near zero, |d|. Hold
+the actual scaled ordinary Gram square Q
+fixed when there is an additional mark.
+The other planar coordinates stay on a
+bounded patch. The derivatives below are
+in x,z at fixed absolute H's and in the
+fields t∂_t, ∂_M and either d∂_d near zero
+or ∂_d away from zero. All changes are
+made with s fixed. In particular the small
+quantity d does not move in a pole derivative.
+
+### The angular zero is simple
+
+Formula (2) follows from [R1470 §§1–2](PLANE_PHASE_CONTROL.md)
+by using the physical planar foot R y, the
+transverse displacement R t and dividing
+the central action by R before the two
+Taylor divisions. We detail uniformity
+in this additional limit. On the three
+regular cells divide all long edges by R
+in forming normals and all private areas
+by R in the action. The normalized normal
+numerators are nonzero, including at the
+possible ordinary null pair. Its logarithms
+cancel on the common signs, since the
+corresponding boost sums telescope on
+nearby strict developments. This also
+applies off s=0 in these cells by using
+the same squared distances from the first
+side throughout. In the other two cells
+use their own local frames and CP poles
+with their respective signed heights.
+All their other ports are strict. The
+only explicit unbounded rapidities multiply
+the planar longitudinal spin sum divided
+by R. This sum vanishes at r_a=0 by
+signed planar closure, with an analytic
+factor r_a² by the area formula. At s=0,
+
+    r_a²/t² = (1+cosh(M−h_a−h_b) cosh(d−k))^−1,
+    k=h_a−h_b≠0.
+
+This absorbs every unbounded rapidity factor
+with its box derivatives. At t=0 the
+normalized action difference and first
+derivative vanish identically by closure
+and development. Near d=0 the same holds
+in d by exact development for every t.
+Thus the two Taylor divisions are uniform
+in 1/R, with bounded derivatives of C_R.
+This uses positive projected lengths,
+including all three along the shared line.
+
+At t=0 write Λ_i(Ry) for the three signed
+barycentric coordinates on 123, Δ_T the
+old doubled area and D_T the old squared
+circumradius minus the squared distance to
+the center. R1470 (2) gives
+
+    C_R(0)=c_R(y) G,
+    c_R(y)=± R D_T(Ry) / (4 Δ_T ∏ Λ_i(Ry)),
+    G=cosh d [cosh k−cosh m−sinh k B(d)] /
+                 [sinh k (1+cosh m cosh(d−k))],
+    m=M−h_a−h_b,     B(d)=(sinh d−d)/(cosh d−1).
+
+The scaled foot y here is evaluated at
+P=0, including the possible Q coordinate.
+The three Λ_i/R tend to nonzero linear
+height differences since all three leading
+lengths are positive. But D_T(Ry)/R²
+tends to −|y|²<0. Therefore c_R is uniformly
+separated from zero. There is no need for
+a second stationary estimate at a planar
+circle. The simple zero test of R1471 §2
+applies to G. At small d its zeros have
+a separated M derivative since k≠0. At
+bounded d away from zero use B′(d)>0.
+At infinite d and bounded M the numerator
+after removing cosh d approaches
+exp(∓k)−cosh m. Any zero again has nonzero
+M derivative. For large |M| there is no
+zero uniformly in d. Consequently for
+small |t| the oscillatory term V² C_R
+has one of the following derivative gaps
+of order V², with bounded normalized
+higher derivatives:
+
+* t∂_t away from the angular zero,
+* ∂_M near a zero at small d or infinite d,
+* ∂_d near the remaining zeros with d
+  in a bounded region away from zero.
+
+The bounds persist in a fixed old patch
+by the same argument on each box.
+
+### Retaining the mismatch
+
+Use the Taylor estimate of R1470 (3)
+in s/η after the long-edge rescaling. It
+gives, with the same box derivatives,
+
+    λ |E_s| ≤ C B₀ [ δ (A+B₀) V + δ² (A+B₀)² ],
+    δ=√(λR/J)/η ≤ C λ^−1/5.                                    (3)
+
+Indeed the normalized second derivatives
+in s/η cost O(B₀). The first derivative
+at s=0 vanishes at t=0 by collinear
+closure and the zero first variation of
+the signed area sum, and at d=0 by
+development. Norm derivatives in the
+continuous frame variables vanish there
+by alignment and closure. Division as in
+R1470 gives a bound C B₀ |t D|. Multiplying
+by λR and using the actual s width gives
+(3), since J≥c λ². The distinction between
+the shifted first width J^−1/2 here and
+(JR)^−1/2 is important.
+
+## 3. Differentiated first transfers on a moving shell
+
+We specify the differentiated bounds needed
+for the second phase. On each A annulus
+perform the first transfers of R1482 §4
+with the entire exponential intact, before
+the extra real oscillation partitions.
+Remove exp(iλΦ₀) only after these transfers.
+On the remaining amplitude the box fields
+in §2 cost at most a factor R per derivative
+in addition to powers of A,B₀. For x and
+z allow the separate bump costs √λ and
+λ^(1/2−η_old), respectively, paying the
+larger of the applicable costs. More
+precisely after any fixed number j of
+derivatives we have an integrated bound
+with arbitrary inverse A powers and
+polynomial B₀ factors, with the normal
+volume of R1482 and these j scale factors.
+
+Here are the details of that assertion.
+
+1. Use centered A_h,w at their actual values,
+   fixed s, and hold b₂/b_* fixed on ordinary
+   strips. Then e changes by O(|e|) and
+   the P changes are bounded by R1482 §5
+   since |s|/η is bounded. The angular
+   and ordinary coefficients have uniform
+   derivatives in the box fields. By the
+   quadratic compact identity (3) there,
+   the first exponential after removing
+   its constant costs O((A+√R B₀)²)
+   per derivative. Its original scaled
+   ordinary gradients on the 1/√J scale
+   cost O(A+√R B₀) with these derivatives,
+   since their raw rows vanish to first
+   order in the deviations. This uses
+   the raw rows **before** dividing by η.
+   The corresponding real rows cost
+   O(√R B₀), by their smooth factors
+   and explicit logarithms. Higher scaled
+   ordinary derivatives have bounded costs
+   by (3) of R1482 and λ/J=γ. This also
+   gives the same first-derivative bounds
+   for the joint annular cutoff arguments.
+2. On the gradient part the transferred
+   vector field in scaled coordinates
+   has size O(1/A). Its additional ordinary
+   derivatives cost bounded factors. A
+   box derivative of its coefficients
+   adds at most C(1+√R B₀/A) by the
+   quotient rule and step 1, with the
+   corresponding power at higher orders.
+   This remains true when first taking
+   scaled ordinary derivatives at fixed
+   order before applying the box fields.
+   For the large-loss part use exponential
+   decay. Thus each transfer supplies
+   one inverse A power and any tangent
+   losses of R occur only for the actual
+   number of tangent derivatives. Increasing
+   the number of transfers does not raise
+   that R exponent.
+3. The residual real exponential after
+   (2) costs O(R (1+A+B₀)^C) per derivative.
+   Indeed use (5) of R1482 in the smooth
+   differences with real derivative O(R B₀)
+   per λ in heavy columns and O(B₀) in
+   old ones. The change of the ordinary
+   incidence log costs O(R u² |e|/u)
+   at the center by signed closure, plus
+   the smooth changes of the spin
+   coefficients times bounded logs or
+   B₀. This estimate uses λ/√J bounded.
+   No factor λR |s|/η was charged since
+   E_s stays in (2). Tangential x,z
+   displacements of the actual windows
+   are O((A+B₀)/√J), also with these
+   derivatives. Their explicit center
+   variations have the separate window
+   costs stated above.
+4. Use the pointwise derivative estimates
+   first and integrate the absolute values
+   of the supported weights by (6) of
+   R1482 at **each** parameter value.
+   The same diameter bound applies to
+   each differentiated cutoff on its
+   slightly enlarged annulus. We never
+   differentiate the small-volume estimate
+   itself or use a common translated ball
+   for different parameter values.
+   At fixed s and b₂/b_* include the
+   Jacobian of these choices. Its logarithmic
+   derivatives are bounded. The s and
+   ordinary strip widths of R1482 give
+   the same integrated factors as before.
+   The resulting weight W times the
+   possible √Q and fixed log powers is
+   integrable. In particular no positive
+   log power of J is required for the
+   retained boxes.
+
+This is a differentiated estimate in
+the remaining variables with normal
+absolute integrations performed **after**
+the transfers needed for that estimate.
+It uses the diameter, not the volume of
+the full radius allowed in (5) of R1482.
+
+## 4. Separate the real frequencies before the old pole estimate
+
+At fixed first variables apply smooth
+partitions as in §2. Write V₀ for a
+representative value of V on an interval
+product, with bounded comparison constants.
+Integrate by parts against just the angular
+term exp(i V² C_R), in one of the three
+directions of §2. Use normalized bounded
+interval coordinates with the corresponding
+interval lengths retained in the volume.
+For example a transfer on a t interval uses
+t∂_t and its adjoint with respect to dt.
+All derivatives of the normalized phase
+gradient divided by V₀² are bounded, including
+old derivatives. The t and small d partitions
+do not depend on any old variable. No Q
+derivative is needed here.
+
+* When V₀²≥λ^(1/3), use arbitrarily many
+  transfers. By (3) and §3 the cost per order
+  after the gain is at most
+
+      C (1+R+δ V₀) / V₀² ≤ C′ λ^(−7/30)
+
+  times polynomials in A,B₀. Neither exterior
+  nor pole center depends on these angular
+  fields. Derivatives of the displaced
+  windows have only the small shift costs
+  of §3. For each prescribed number of real
+  transfers choose sufficiently many first
+  transfers to absorb the A powers. This
+  gives rapid error, including the old volume
+  factors, since λ≥J^a and the interval
+  volumes and log weights are summable.
+* When V₀²≤C λ^(1/3), the product δ V₀
+  is bounded by C′ λ^(−1/30). Use one
+  transfer for V₀≥1 and direct estimation
+  below one. The cost after §3 is at most
+
+      C R min(1,V₀^−2)                                           (4)
+
+  with integrable log factors and arbitrary
+  inverse A powers. Leave both angular
+  exponentials in the weight for the old
+  phase. Old derivatives now cost at most
+  √λ per order, also on (4). Indeed
+  V₀²≤C λ^(1/3), R≤λ^(1/10), and the
+  window costs of §3 are at most √λ.
+  For a mixed derivative of the transferred
+  weight charge R only for the one angular
+  derivative and √λ for each additional old
+  derivative. The smooth transition between
+  the two estimates obeys the same bounds.
+
+Thus the phase remaining for the old estimate
+is precisely λ(S_old,σ−P_ext). The prepared
+wing tests and unique rim of [R1411 §6](REGULAR_COMPETITORS.md)
+give a separated derivative on wrong signs,
+including joint reversal. Arbitrary old
+transfers then give rapid error. For the
+surviving sign use annuli of radius Z/√λ,
+Z≥1, about the old critical pole at fixed x,
+including the central ball. The gradient
+in √λ coordinates is bounded below by c Z
+outside that ball by the old invertible
+Hessian on the shrinking patch. Higher
+derivatives in those coordinates are bounded.
+Transfer to arbitrary inverse powers of Z,
+absorbing its r-dimensional volume growth
+and obtaining λ^(−r/2). This argument permits
+a weight with full √λ derivative costs.
+Use the exterior volume λ^(−h_ext/2) directly.
+In both estimates perform the old transfers
+**before** bounding the absolute normal
+integrals by §3. The rapidity weight on each
+unit box is comparable for all these old
+variables. No uniform support center for
+the normal weights is required.
+
+It remains to sum (4). Near d=0 use
+
+    ∫∫ min(1,1/(λ R t² d²)) dt dd
+        ≤ C (1+log(λ R))/√(λ R)
+
+on fixed bounded intervals. Indeed the
+inner integral is at most a constant times
+min(1,1/(√(λ R) |d|)). Away from zero each
+unit angular box costs O(1/√(λ R)) before
+the W and log weights. There is no log of
+|t| or of |d| in B₀. The first power R^−9
+in R1482, the cost R in (4) and the scalar
+width R^−1/2 therefore give R^(−17/2).
+The actual old pole estimate and λ^−1/2
+remove the entire λ^(11/20) loss of R1482.
+Here log(λ R)≤(11/10) log λ. Adding the
+discarded deep ends, large shells and other
+positive charts proves (1).
+
+## 5. What the bound removes
+
+Use a smooth exhaustion in the doubled labels,
+one on a box up to M and zero beyond a fixed
+multiple of M. Multiply its complement by a
+fixed smooth function of direction supported
+away from the boundary of the orthant. Dyadic
+differences of the exhaustion give a bounded
+family of tests at R=2^j M. Sum (1) through
+a sufficiently large polynomial scale. Beyond
+it use the joint maximum moment of R1410 §2,
+choosing K for any desired power of J. The
+result is bounded by
+
+    C |N_J| M^(−7/2) (1+log λ) + O(J^−N).
+
+More generally take the directional function
+zero in any fixed open neighborhoods of the
+ten possible missing profiles B_f of R1474
+at the prepared point. These have components
+√(f² e²−(f·e)²), normalized to a common
+annulus. Only real admissible profiles enter.
+On the remaining compact boundary of that
+annulus R1474 gives fixed-gap exclusion, also
+in a thin collar by compactness, after R₀
+is sufficiently large and the old patch small.
+Otherwise a passing sequence with R→∞ and
+a vanishing scaled component would contradict
+its missing profile test. Apply (1) on the
+remaining compact positive part. This adds
+only rapid error, also after summing the
+polynomial range of shells.
+
+Consequently the only directional estimates
+still needed for [R1472 (3)](COMPACT_RESPONSE.md)
+are in the one-missing collars. The constants
+proved here may diverge as these collars
+shrink. The decay in [R1473](EDGE_MASS.md)
+concerns a coefficient extracted first. Even
+a proof for every collar would leave the
+question of signed cancellation between
+the edge densities, and the physical meaning
+of the supplied exterior state.
+
+Run `julia --check-bounds=yes positive_shell_check.jl --local-only`.
+197 new and 16407 shared checks include the
+scaled circle power, two frequency budgets
+and exact dyadic tail. Independent review
+should test the extension of the signed
+phase through the additional ordinary mark,
+the R1482 diameter and the differentiated
+first transfers used in §§3–4. These are
+analytic requirements beyond the checks.

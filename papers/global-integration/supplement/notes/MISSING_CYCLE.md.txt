@@ -1,0 +1,367 @@
+# From the original grids to the one-missing trace charts
+
+R1487 · CYCLE / SPIN / GEOM / GR · P24 · 18 December 2026.
+Analytical candidate. Use [R1483](POSITIVE_SHELL.md)
+but permit one vanishing component of the
+annulus. The earlier open-boundary comparison
+[R1276](SPIN_ONLY_CORE.md) uses an axial test
+on differences bounded in J units. Here these
+can diverge. We use the calibrated old axes,
+relative differences and the actual displaced
+gradient instead.
+
+## 1. Estimate and outstanding range
+
+Use a smooth annular weight in all ten doubled
+labels divided by JR, in a sufficiently small
+fixed directional collar of an admitted missing
+edge f. Write n for its doubled spin. All nine
+others are comparable with JR, n≤δ₀ JR.
+The data and signs prior to selection are those
+of R1472 on the original contour. Use the
+R1410 window with η_old=1/(20r) for r old
+poles. In units of abs(N_J), uniformly for
+R₀≤R≤J^K with K fixed, the following pieces
+together cost at most
+
+    C R^−3 + O(J^−N).                                           (1)
+
+* The entire collar when R≥λ^(1/10).
+* On smaller shells, all portions except
+  the normalized passing trace charts in
+  [R1486](COUPLED_WIDTHS.md). This includes
+  the absolute small-label range specified
+  below without any small-face step there.
+* Also discard the three-affected-port
+  charts, and boxes where **both** radii
+  of any double port are ≤C λ^−1/4.
+
+On the remaining moderate shells use
+R1486 (2)–(4) with the actual R1485 central
+phase. The estimates are bounds after
+specified integrations or summations and
+permit interference. They are not a claim
+of decay of the total variation of the
+unexpanded spin array.
+
+## 2. Coverage and erasing preliminary cuts
+
+First apply the old and wing reductions
+of R1410. Keep the nine large and old
+labels on the full parity extensions as in
+R1432 §4. At fixed n including zero there
+are eight extensions per old class, with
+original characters. No polygon or difference
+cut is imposed on an individual resolved
+piece. Use the order of [R1474](HOMOGENEOUS_SUPPORT.md)
+and the identity R1276 (2). In detail, with
+closure cutoff C, integrated angular test
+cutoff A and desired normalized tube T, split
+the removal of 1−T into
+
+    (1−C) + C(1−A) + CA(1−T) − T(1−CA).
+
+Use ordinary closure divided by the incident
+scale. At a paired port this is order JR.
+Omit the small leg at a relative cost O(δ₀).
+At a supplied old base the scale is J and
+the small leg is absent. Do **not** impose
+the R1276 axial difference test. Use the
+smooth matrix defect of R1276 §2 on all
+wedges except the small ones. C and A are
+independent of CP points, and of the small
+rays. The first two errors have the compact
+averaging and integrated angular suppression
+of R1276 before any CP cuts.
+
+For the third term expose CP points and
+use actual losses and unit steps, with the
+C_N log J cutoff on rapidities as in R1474.
+In every limiting missing configuration that
+note gives Y=s v, positive opposite Gram,
+two regular children and the three mixed
+vector children. The seven ordinary ports
+have two independent leading directions and
+therefore bounded frames. In a mixed child
+they have the pinned time normal by the real
+axes. At oabi the two growing rays are
+opposite. In the pin they lie on the old
+abi axis by v wedged with the edge to i.
+Their signed dot products with the old
+**unit** reading are preserved by transport,
+including the polar limit. Thus the old
+rest ray too is on the same line. No
+subleading area difference was used.
+The two occupied source and image columns
+are independent on each incidence, and the
+old CP slope tends to zero in both readings.
+Equivalently its normalized squared slope
+is the sum of the two squared slopes as in
+[R1275 §3](AXIAL_SELECTION.md). The old
+abi step fixes the relative compact rotation
+by §4 there since γ log J→0. The final
+nonzero-γ exclusion in that proof does not
+apply. Keep **both** signs independently on
+the two regular children, as well as both
+radial ends and the original lattice lifts.
+
+Consequently a tube in the coordinates of
+R1486 §2 covers all these limits. Indeed its
+collinear centers tend to the stated axes,
+and the spin differences in JR units tend
+to zero. It need not restrict the three
+old paired rays, small rays or small CP
+points. Choose the tube first, then the
+comparison tolerances, δ₀ and R₀ by compactness
+as in R1474. The complement in the third
+term has either a fixed tested loss or a
+fixed step gap. Use repeated differences
+in old and large labels only. All relative
+test scales permit this, including the
+original Gaussian of width √J in old labels.
+All prior estimates can absorb polynomial
+counts on R≤J^K.
+
+For the last term retain the three old
+paired rays. A separated ray gives an old
+loss. Nearby, their extra positive Gaussian
+blocks have exactly the Schur complements
+of R1276 §4, so the old restricted block
+remains invertible. The cut 1−CA vanishes
+on a fixed neighborhood of the collinear
+section, uniformly in the six boosts.
+Indeed the collinear data solve the ordinary
+closures with the small leg deleted, and the
+matrix defects vanish. All these functions
+are uniformly smooth in the unscaled fast
+variables, since each tested edge sees at
+most one unbounded incidence.
+
+Take Poisson modes of the old and large
+labels on the extended grids. On nonmatched
+modes the spin derivatives in the original
+coordinates give rapid decay, with summable
+high frequencies as in R1432. Use fixed
+gauges before changing the spin coordinates.
+For the matched modes outside the above
+neighborhood, if the unscaled heavy deviation
+is bounded below, use the heavy gradient in
+JR units. It has a fixed gap by R1486 §2
+on the small tube, up to O(1/R+δ₀+γ B).
+Otherwise the old deviation is bounded
+below and we use the old gradient at fixed
+heavy variables in J units. First choose
+the heavy threshold sufficiently small
+for the old inverse. Only the old action
+varies in the old normals at fixed base.
+In particular **no O(n/J) error** occurs
+in this last gap. The small trace may still
+have its rays. On overlaps separated from
+zero its heavy derivatives per n are bounded
+in the singular frames of R1267 §3. At a
+loss use the exact powers and absorb any
+fixed polynomial n cost by the loss, also
+allowing bounded n directly. These arguments
+erase C,A on the tube to arbitrary polynomial
+accuracy. The original paired ray resolutions
+can now be taken exactly, including those
+of the small face. This proves the required
+comparison without invoking angular
+suppression inside a CP cut.
+
+## 3. Exact small labels and nonpassing charts
+
+Use unit rapidity boxes and B as in R1486.
+Work first at fixed n on the nine-spins
+and old grid reduction. The auxiliary
+first powers, old exterior volume and pole
+**window volume** in units of abs(N_J)
+give per n the following budget before
+integrating the small trace, including its
+dimensions:
+
+    R^−(21/2) λ^(1/20) √γ (n+1)^4.                               (2)
+
+Indeed the J count is R1428 §2 (nine fewer
+normals and five lost J powers), the missing
+real scalar width gives √λ and the shell
+power is R1486 §6. The window enlarges the
+old stationary volume by λ^(1/20). Relative
+displacements C(P+B)/√J cost only polynomial
+P,B in this bound. Keep the old and small
+CP measures, with exponential radial weights.
+
+For n≤C₀ R B², with C₀ fixed arbitrarily
+large, (2) holds up to summable rapidity
+weights, with no angular gain required.
+Use just the auxiliary a=(X,Z) on the
+collinear center. In the fast Hessian the
+small trace costs at most C n/(JR)=O(B²/J)
+on separated nonzero overlaps and zero in
+the old rows. Its scaled first derivative
+costs C n/√(JR)≤C √R B²/√J. Thus the
+gradient diameter of R1486 §4 applies in
+a alone, with the same |Z| bound. Use the
+scaled annuli and transfers there. At small
+overlap remove that entire small exponent
+as a weight and differentiate its powers,
+using exponential loss for large n. The
+normalized singular charts of [R1268 §1](IDEAL_TRACE.md)
+have bounded positive-order frame derivatives
+of the images and log stretch, and the
+integrated density is at most L/sinh L
+at relative boost L, interpreted as one
+at zero. For intermediate slopes use log
+slope and azimuth, or the larger endpoint
+slope at fixed input in those bases. The
+derivatives of the density are bounded by
+a constant times itself. The old factors
+alone give an integrable exponential in
+the six absolute rapidities. Summing the
+small range in (2) therefore costs at most
+
+    C R^(−11/2) λ^(1/20) √γ ≤ C′ R^(−11/2),
+
+since √γ≤C λ^−1/2. In particular this
+handles n=0 without a logarithm.
+
+For the rest use smooth dyadic shells n≈N′
+with N′≥K₀ R B², overlapping the previous
+range as needed. Separate losses or a
+fixed azimuth gap outside the singular
+pole charts by R1268 §1. The small integral
+then costs arbitrary inverse powers of
+N′ including any prescribed fast derivatives.
+Apply the preceding fast estimate without
+the small phase, absorbing derivative costs
+by taking extra azimuth transfers. On
+normalized nonzero charts the outer fast
+region |a|≥ε√N′ is negligible with the
+same fast powers by R1486 §5, since δ₀
+is small and K₀ large. No small Poisson
+step is needed for these exclusions.
+
+On |a|≤2ε√N′ use Poisson in n/N′ on the
+compatible classes. This is still at the
+auxiliary center before translation. Include
+the derivative in n/N′ in the slow tests
+as in R1428 §3, along with loss, CP and
+ordinary incidence tests. The auxiliary
+compact exponent in these derivatives
+divided by N′ costs O(ε²) by R1486 (5).
+The auxiliary real term is constant in
+the slow parameters at a=0 and the cost
+from its change is O(ε√R B/√N′). Keep
+a scaled by J,JR independently of n.
+The small exponent divided by N′ differs
+from the collinear trace at zero coupling
+by O(ε√δ₀+γ B) on these charts. All fixed
+positive slow derivatives have the same
+bounds, using the affine radial spin
+dependence before translating and fixing
+the auxiliary base. One may choose the
+old coordinate windows independent of the
+slides here, since old spin and length
+coordinates do not require a paired CP
+slope. In particular the large old phase
+is not differentiated through moving old
+lengths in this argument.
+
+Consequently the simultaneous limiting
+tests are precisely the required ones of
+R1426 and R1429. Outside their fixed
+neighborhoods there is a loss or a slow
+derivative gap by compactness, first taking
+ε small, then the other parameters. Use
+the actual exponent there. At infinite
+ends only nonradial derivatives and the
+spin step are needed for the necessary
+boundary tests. Large reciprocal modes
+are summable by the radial spin derivatives.
+Repeated transfers absorb the polynomial
+volume in √N′, the n count and the dimensions.
+In (2) these remainders can thus be summed
+as for bounded n. On the retained charts
+the reciprocal linear phase is taken out
+with its original parity character. This
+is why R1486 can use the smooth local
+compact logarithm of the trace.
+
+## 4. Summing the first bound
+
+For a dyadic surviving piece (2) with
+R1486 (4) and d discrepancy widths costs
+
+    C R^(−21/2+d/2) λ^(1/20) √(γ N′)                             (3)
+
+after summing annuli and rapidities. Indeed
+the n powers are 4−9/2+1=1/2. At fixed P
+the strip cost in ordinary units is at
+most h=(P+√R B)/√N′ per double port, using
+the radial Jacobians of R1429 §4. At the
+double zero use (4) of R1485 with Jacobian
+1/η. In each case a pair of small radial
+weights r₁² r₂² retains at least three
+total powers after allowing one inverse
+radius. If that pair has both radii below
+a then its summed cost gains a³ up to log
+powers. The same conclusion for a radial
+minor uses the separate weights r₁ r₂²
+or r₁² r₂. If both readings are small and
+one radius is not small use the bounded
+version of the angular change instead.
+The P powers are absorbed and the rapidity
+powers are summable before any replacement
+of B by a maximum log.
+
+Sum (3) geometrically up to N′≤C JR.
+Since d≤3 this gives at worst
+
+    C R^(−17/2) λ^(11/20).
+
+This proves (1) at R≥λ^(1/10). It also
+gives (1) on the discarded deep boxes at
+smaller R by the extra λ^−3/4 times log
+powers. For three affected ports R1429 §4
+gives a pair with |D_i|≥c(r₁+r₂). Its
+two weights cost O(h⁴) after summing in
+the radii, in place of O(h). To handle
+the B in h explicitly, group by
+B∈[j,j+1). Use h≤(P+√R(j+1))/√N′.
+If one of the other four radii contributes
+a fixed fraction of j to the log sum,
+reserve half its remaining positive power.
+Otherwise at least one radius of this
+pair has that property. Reserve half a
+power there, obtaining O(h^(7/2)) instead.
+Thus one can always gain (R/N′)^(5/4)
+over (3), with the polynomial j losses
+absorbed. Summing from N′≥c R gives
+at most C R^(−17/2) λ^(1/20) √γ and
+proves (1) here too. This completes the
+comparison. Remaining first annuli
+P≥λ^ε for any fixed ε>0 can be dropped
+to arbitrary polynomial accuracy on these
+shells by the inverse powers in R1486.
+
+## 5. What remains
+
+Run `julia --check-bounds=yes missing_cycle_check.jl --local-only`.
+1205 new and 6425 shared checks test all
+64 old triangle patterns via their representative
+edge cochains, the two small-label scales,
+the bounds in (2)–(3) and the opposite
+radial powers. They do not certify the
+ordered comparison, orbit charts or
+uniform slow transfers. Review these,
+especially the independence of the old
+coordinates before the small Poisson step.
+
+At R≤λ^(1/10) recover the old pole power
+and the angular gain on the remaining
+one- and two-affected and ordinary charts.
+The n sum in (3) must then be performed
+with the gains included. The full constant
+test is still unresolved by this first
+bound. Even its existence as an asymptotic
+would allow a vanishing signed coefficient.

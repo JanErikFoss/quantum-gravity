@@ -1,0 +1,313 @@
+# Positive spin measurements off the planar images in the full trace
+
+R1565 · CYCLE / GR / OBS / REFINE · P24 · 18 December 2026.
+**Analytical theorem candidate for independent verification.**
+The nonfold condition of [R1563](PASSIVE_STRIPS.md) can be
+dropped. All additional positive configurations outside the
+images of the old triangle planes are either subleading or
+included by the signed placement law. The one-sided slide
+needs a measure estimate before using the real length test.
+
+## 1. Statement
+
+Keep the one-star full exterior norm of R1563, the same
+narrow old boxes, fixed finite n, T>0 fixed and λ=Jγ=T√J.
+Use a smooth compact spin test g of the ten positive private
+j/J. For each allowed parent L define the set of private
+area lists of developed positions Y in the affine plane
+of **any** old triangle, with all Q_l≥0. Exclude the union
+of these sets over the old box and exterior patch from
+the support. One can also impose this pointwise in L if a
+smooth parent spin multiplier is included as in R1563.
+This is [R1467 §1](SINGLE_FOLD_LAW.md) with the actual
+whole range of L. The sets are closed on compact positive
+lists by the distance compactness of R1464 §1.
+
+Then the L² expansion and the complete measured exterior
+Gram law of [R1558 (1)–(3)](PLACEMENT_TRACE.md) hold,
+including its full old stationary list, coherent scalar
+signs and absolutely convergent placement integrals.
+No angular selection, orientation, old momentum or
+unmeasured-spin restriction is added to the original
+experiment. Under the R1553 lower-bound hypothesis the
+relative norm is O(log⁻² λ). This is a statement on
+fixed supports. In particular it does not bound the
+constant as the planar images are approached.
+
+## 2. The additional first configurations
+
+Apply R1563 §§2–4 with the signed old coordinates l.
+The actual old compact steps, the supplied five bases
+and all-ideal exclusions hold before imposing a restriction
+on the virtual distances. R1563 already handles each
+nonfold patch locally, even when another configuration
+over the same spin list has folds. There are no folds
+at negative distance defect t. At t=0 a double fold
+would place Y in an excluded plane. A single fold has
+no incident mark. At t>0 one or two folds are possible,
+each with at most one mark, always meeting a regular
+child by [R1459 §4](VIRTUAL_WALLS.md).
+
+Use the one-sided section of [R1466 §§2–3](FOLDED_STRIPS.md)
+at t>0 and the single-fold version of R1467 §2 at t=0.
+At each ordinary mark let u be the first modulus and b′
+the other. At a mixed port let p be the folded pin
+projection, H its unrestricted axial boost,
+R=sech H and b′ the modulus on the regular side. The
+signed centers are respectively
+
+    b_* = ± u B,       b_* = ± p R B,        B>0 a smooth unit.    (1)
+
+The folded time height at the mixed port is s=p tanh H.
+In the ordinary case Q is comparable to u², and at the
+mixed port Q=p² R². The five independent parameters
+are those of R1466. At the mixed port keep p,H, using
+the polar modulus exp(−|H|) at each infinite end.
+Use an ordinary signed height at every unmarked fold.
+
+The inverse of R1466 §3 holds for **all** ordinary first
+rows at fixed x,l and fixed five parameters. As in R1563
+replace a folded old pole by its signed coordinate
+when invoking the supplied inverse. At an ideal end
+use no radial gradient. With X the complementary
+ordinary deviations and e=b′−b_* the mismatches, work
+on a smooth tube
+
+    |X|+|e| ≤ C h,           h=λ^a/√J,
+
+where a>0 may be arbitrarily small and fixed. Its
+complement is rapid by R1466 §4. The annuli use the
+full ordinary gradients before any old or private
+direction is held fixed for estimates. This argument
+does not claim that the Hessian just in X is invertible.
+Use a smooth cutoff identically one on a smaller tube.
+Logarithms of the physical moduli can first be limited
+to O(log J) by the scalar tails with arbitrary polynomial
+accuracy. R1563 §3 applies on the corresponding sublevels.
+Use the sublevels for absolute exclusions and then
+return to this tube for the retained pieces. The two
+localizations differ negligibly using nested constants
+and the full ordinary tests where a cutoff changes.
+
+## 3. Physical strips and the mixed Jacobian
+
+There is one second modulus strip per ordinary or
+mixed mark. Write m for their total number. The actual
+additional first dimension is 236. Five variables are
+held and the m second moduli supply m of the 231
+widths. The ordinary widths therefore cost h^(M+231−m)
+including the old dimension M of R1563. Each b′ db′
+strip costs at most C h (|b_*|+h). This gives the
+usual J^−31/2 relative to the old first power, up to
+a loss λ^(a(M+231)) and the explicit factors below.
+
+Choose d=λ^−1/3. At ordinary marks the thin and
+opposite volume bounds are R1563 §4 with this d.
+For mixed marks a negative center can only occur
+in the tube if |p|R≤C h. The entire part |p|R≤C d
+costs O(d²) **after** extracting the normal width.
+Indeed the folded-side measure is bounded on finite
+H intervals and at an end has factor ξ dξ with
+ξ=exp(−|H|) comparable to R. Up to bounded constants
+the end integral after the strip bound is
+
+    ∫₀¹ ξ dξ ∫_(0≤p≤1, pξ≤d) (pξ+h) dp
+       = d³/6+h d²/2+(1−d)(d²/2+hd) = O(d²).                   (2)
+
+The finite part just uses |p|≤C d. This gain exceeds
+the missing λ^−1/2. Use the exterior transfer (1) of
+R1563 before taking the old norm. Here one can use
+the sublevel cutoffs there and the original polar
+moduli. The thin mixed cut in p,H can be taken in
+the supplied and central data independently of
+the safe diagonals. Indeed the p coordinates in
+R1466 §2 come from regular pin readings with old
+central data supplied by the cut tuples. These
+readings may use the actual cut arguments, held
+fixed by the transfer. Possible changes O(h) from
+the centered coordinates are absorbed by the
+fixed slack in d. The same applies to smooth
+transitions. Taking a sufficiently small makes
+all thin and opposite terms o(P_J).
+
+On the remaining strips b_*>0 with b_*≥c d and
+|e|≤C h=o(d). Use b′=b_*+e. Hold e fixed when
+differentiating. At an ordinary mark u du times
+b′ after removing the strip width becomes a
+smoothly bounded factor times √Q dQ. At a mixed
+mark the folded-side measure per dH is bounded
+by C R², also at finite H. Thus per dp ds after
+removing the width, the density costs
+
+    C b′ R² / (|p| R²) ≤ C′ R,                                   (3)
+
+because |∂_H s|=|p| R². The signed center was
+used only after the negative and thin pieces were
+treated on the physical quadrant. An absolute
+Jacobian singular at p=0 by itself would give
+the wrong power. Unmarked folds retain their
+ordinary signed ds measure.
+
+## 4. Derivatives on the tube and the unmatched result
+
+We verify [R1564 §1](HEIGHT_TRANSFER.md) rather than
+assuming that an undifferentiated first bound suffices.
+Use ordinary derivatives in the unused placement,
+unmarked signed height and old parameters, logarithmic
+ones in |p|, ordinary marked Q and in an end modulus ξ,
+or a bounded H derivative in the finite chart. For each
+mixed pair |p| derivatives here keep H fixed. In these
+coordinates the section and its centered chart changes
+have bounded derivatives, and b_* has derivatives
+O(b_*) of every fixed order. These assertions use the
+independent coordinate construction of R1466 §2, the
+positive pin readings on the regular side and (1).
+For example ordinary first moduli are √Q times smooth
+units in the coordinates including the **other** marks.
+The signs of p and the end charts may be fixed separately.
+
+On the centered tube with the matched compact phase
+and the real signed metric phase removed, each fixed
+number of such derivatives is bounded by the volume
+estimate with an additional factor λ^(C a)(1+log λ)^C.
+To see this, rescale X,e by h and hold those variables
+fixed. The first phase is quadratic in X,e with smooth
+bounded coefficients, so differentiating its exponent
+costs O(Jh²) for each positive derivative order. The
+smooth part of the real phase difference costs O(λ h).
+The logarithmic terms have the following two parts.
+
+* A changed coefficient costs O(h), with the indicated
+  derivatives, since its extension is smooth on the
+  normalized charts and the center was subtracted.
+  Multiply by λ times a logarithm bounded by C log λ.
+  Positive derivatives of the log of b_*+e are bounded
+  since b_* dominates h.
+* In the change of log itself the section coefficient
+  is O(Q)=O(b_*²) with the same derivatives. This is
+  the signed planar area sum at the port, as in R1466
+  §4. For example the signed subareas are smooth
+  functions of Q and the projection within a spatial
+  triangle. At Q=0 their sum minus the base vanishes
+  identically as long as none is zero. At fixed e the
+  difference log(1+e/b_*) and its indicated derivatives
+  are O(h/b_*), so the product times λ costs O(λ h).
+  First moduli are held as section parameters and
+  have no normal log displacement.
+
+The absolute value of the first exponential is bounded
+on the physical tube. Smooth partitions, the normalized
+width cutoffs and the ratio b′/b_* preserve the estimates.
+All first forcing terms are retained before taking these
+bounds. The real phase on the positive center is exactly
+the signed child action plus the other old actions by
+R1466 §2. There is no extrapolation of a phase value
+from a negative radius into the physical integral.
+
+After rescaling and integrating in the normal variables
+this proves (1) of R1564 with the common loss λ^(C a)
+and log powers. For the slice variation in that lemma
+use the chain rule in the coordinates just listed.
+The ordinary entries have bounded variation on a
+bounded number of monotonicity intervals by algebraic
+projection. The log coordinates have total variation
+O(1+log λ) there. For H use tanh H=s/p, with signs
+fixed and H itself bounded by C log λ on the wide
+part. This also handles the Jacobian in (3), since
+the ratio to R has the stated differentiated bounds.
+On all Q≥δ, including mixed Q, the conversion back
+to signed s costs only inverse powers of δ. In
+particular |p|≥√δ, |∂_H s|=Q/|p| and the finite
+chart passes smoothly through s=0. There is no
+differentiation of a shrinking cut through a signed
+fold. The ordinary moduli thresholds are smooth in
+their log variables. This proves condition 2 there.
+
+Use these tube estimates only on fixed compact pieces
+off matched developments. The power gain ε of R1564
+depends on the geometry and the needed derivative
+orders. It is independent of a. Indeed converting a
+fixed derivative order costs a fixed power of δ⁻¹,
+with the h losses above separated out first. Choose
+a after these orders and ε, so that the total λ^(C a)
+loss, including the normal volumes and the required
+spectator derivatives, is smaller than λ^(ε/2).
+Apply R1564 inside R1553 §5 as in R1563. All old fold
+logarithms are harmless. Thus every unmatched piece
+is o(P_J) in the exterior norm. This replaces the
+test of the old tangential gradient in R1466 §4,
+which would require a prescribed momentum.
+
+## 5. Matched single folds and identification
+
+At a matched single fold there is **no mixed incidence**.
+Use the strong complementary inverse of R1467 §2
+with signed old coordinates as in R1563, instead of
+the tube loss above. The differentiated first densities
+cost C K^C ∏√Q_l, K=1+Σ|log Q_l|, with logarithmic
+Q derivatives. First thin or opposite exclusions are
+again R1563. The old signed action is perturbed by
+
+    s² A,      s=r_c−h_c,     A at s=0 equal to h_c D times a unit,
+
+with r_c the signed time height, h_c the position
+height and D the sphere power. All log coefficients
+cancel on the matched signs. At D≠0 integrate in
+h_c once at ν=λs²≥1. As in R1563 use the full phase
+for the old hidden variables, retaining separated
+old gradients or an invertible old signed Hessian.
+
+At h_c=D=0 use a placement coordinate y with a
+separated D derivative at fixed h_c. It can itself
+be a Q. The two-dimensional Hessian of A in h_c,y
+is invertible because the off-diagonal is nonzero
+and the y,y entry is zero. Near an old stationary
+section scale the r old variables by √λ and h_c,y
+by √ν at ν≥1. The Hessian in these scaled variables
+has invertible diagonal blocks up to a small
+perturbation, and cross terms O(|s|). The estimate
+of R1467 §4 is λ^−r/2 ν^−1, uniform under an
+arbitrary linear phase in these variables. It
+applies unchanged to signed old coordinates, which
+have an invertible old Hessian by R1398. The proof
+uses the bounded volumes of gradient balls in the
+scaled variables and integrations by parts on
+their annuli. Dyadically split Q. Fourier inversion
+of the amplitude in the stationary variables costs
+at most the undifferentiated box weight times log
+powers, since the Fourier L¹ norm is preserved by
+rescaling any Q used as y. On old nonstationary
+charts use repeated old derivatives. At ν≤1 keep
+the old estimate only.
+
+Integrating the minimum of one and 1/ν in s and
+summing the square-root box weights gives the
+same vanishing collar bound as R1563 (3) in the
+full exterior norm. The strict complement has
+the R1558 coefficients. The possible additional
+factor |h_c D|^−1/2 in the limiting density is
+locally integrable by independent coordinates
+as in R1414. Thus passing from fixed collars to
+the entire indicated support is legitimate and
+proves §1.
+
+## 6. Verification and remaining boundary
+
+Run `julia --check-bounds=yes slide_measure_check.jl --local-only`.
+[The code](slide_measure.jl) implements the end Jacobian,
+thin volume, log remainder and scaled Hessian.
+[The 7,380 checks](slide_measure_check.jl) include both
+signs of a shift, 288-bit logarithms, exact end densities,
+and indefinite crossing matrices. R1466, R1467, R1564
+and R1563 controls passed. Independently verify the use
+of full ordinary gradients before freezing l, derivatives
+at fixed mismatch on the wide side and the signed old
+Hessian with a marked placement coordinate.
+
+At zero-defect double folds the same port has **two**
+free axial boosts. Formula (3) has no opposite regular
+factor b′ there. The two-slide density and phase of
+R1469–71 require a separate estimate. The entire
+zero-area boundary, high ratios, unconditioned
+normalization and refinement or fixed-γ limits are
+still open in this full-trace problem.

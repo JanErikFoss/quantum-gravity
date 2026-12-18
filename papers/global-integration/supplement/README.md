@@ -1,6 +1,6 @@
 # Reproducing the exterior expansion checks
 
-This supplement accompanies *Curved Regge response and degenerate refinement in Lorentzian EPRL spin foams*. The derivations and Julia sources come from research commit `011d7cd5f4c33bdea5a53adc5ee72401ff0ccf99`, under `Quantum gravity research/experiments/113-bulk-tensors`. This identifier belongs to the separate research repository. No access to it is needed for the four checks below.
+This supplement accompanies *Curved Regge response and degenerate refinement in Lorentzian EPRL spin foams*. The derivations and Julia sources come from research commit `011d7cd5f4c33bdea5a53adc5ee72401ff0ccf99`, under `Quantum gravity research/experiments/113-bulk-tensors`. This identifier belongs to the separate research repository. No access to it is needed for the nine checks below.
 
 ## What the checks cover
 
@@ -12,6 +12,11 @@ julia --startup-file=no --threads=1 -O1 --check-bounds=yes unrestricted_trace_ch
 julia --startup-file=no --threads=1 -O1 --check-bounds=yes null_threshold_check.jl --local-only
 julia --startup-file=no --threads=1 -O1 --check-bounds=yes geometry_reach_check.jl --local-only
 julia --startup-file=no --threads=1 -O1 --check-bounds=yes boost_reach_check.jl --local-only
+julia --startup-file=no --threads=1 -O1 --check-bounds=yes edge_trace_check.jl --local-only
+julia --startup-file=no --threads=1 -O1 --check-bounds=yes exterior_tail_check.jl --local-only
+julia --startup-file=no --threads=1 -O1 --check-bounds=yes relative_tail_check.jl --local-only
+julia --startup-file=no --threads=1 -O1 --check-bounds=yes projected_radial_check.jl --local-only
+julia --startup-file=no --threads=1 -O1 --check-bounds=yes positive_tail_check.jl --local-only
 ```
 
 | Check | Expected passes | Diagnostic |
@@ -20,6 +25,13 @@ julia --startup-file=no --threads=1 -O1 --check-bounds=yes boost_reach_check.jl 
 | [Null threshold](julia/null_threshold_check.jl) | 579 + 38 | Endpoint separation and a cancellation example |
 | [Geometry](julia/geometry_reach_check.jl) | 69 | Both gauges give 186259 + 915211 i |
 | [Boost](julia/boost_reach_check.jl) | 4,072 | Both gauges give 228228 + 541173 i |
+| [Compact edge](julia/edge_trace_check.jl) | 11,809 | Polarity recombination, threshold and dyadic gain |
+| [High shells](julia/exterior_tail_check.jl) | 13,301 | Displaced centers, signed folds and power counts |
+| [Relative collars](julia/relative_tail_check.jl) | 12,625 | Angular strips and displacement bounds |
+| [Projected radius](julia/projected_radial_check.jl) | 1,076 | Derivative tests and counterexamples |
+| [Positive shells](julia/positive_tail_check.jl) | 996 | Strip integrals, mixed kernel and a moving amplitude |
+
+The nine local suites produced 44,618 passing assertions in total. Many are parameter sweeps of the same identity.
 
 These are local identities, examples and algebraic rank tests. They neither evaluate the full spin sum numerically nor validate uniform asymptotic bounds. No precomputed run files are required.
 
@@ -38,6 +50,12 @@ The [selected notes](notes/) are verbatim UTF-8 source snapshots with a final .t
 | How are limits combined? | [R1575](notes/UNRESTRICTED_TRACE.md.txt). Check that the same exterior patch works for the compact law, shell estimates and rank assumptions. |
 
 The earlier momentum-selected calculation in R1489 is not itself an estimate in the full exterior norm. Likewise the modified width in R1497 is an intermediate device. The manuscript treats the identification with the original preparation as a separate hypothesis.
+
+## Supporting arguments by dependency
+
+* Check the parity extension in [R883](notes/LATTICE_SIGNS.md.txt), the algebraic field in [R1424](notes/COUPLED_PERIOD.md.txt), and the signed measure in [R1495](notes/SINGLETON.md.txt) and [R1496](notes/ODD_PERIOD.md.txt).
+* For the compact law read [R1427](notes/EDGE_INTERFERENCE.md.txt), [R1428](notes/EDGE_SUM.md.txt), [R1434](notes/COUPLED_ENDPOINT.md.txt), [R1550](notes/ORIENTATION_PAIR.md.txt) and [R1563](notes/PASSIVE_STRIPS.md.txt). The large-radius determinant calculation in [R1473](notes/EDGE_MASS.md.txt) concerns the extracted coefficient only.
+* For shell coverage see [R1474](notes/HOMOGENEOUS_SUPPORT.md.txt), [R1475](notes/PROJECTED_REGGE.md.txt) and [R1487](notes/MISSING_CYCLE.md.txt). Compare [R1477](notes/REGULAR_SHELL.md.txt), [R1482](notes/DOUBLE_SHELL.md.txt), [R1483](notes/POSITIVE_SHELL.md.txt) and [R1565](notes/SLIDE_MEASURE.md.txt) for the different stationary charts. The change to the exterior norm uses [R1570](notes/EXTERIOR_RECOVERY.md.txt).
 
 ## Typesetting
 

@@ -1,0 +1,272 @@
+# Does the measured edge density pile up at a vertex?
+
+R1434 · CYCLE / GEOM / SPIN / REFINE · P24 · 18 December 2026.
+Analytical candidate. The limit **after coefficient
+extraction** in [R1432](EDGE_SELECTION.md) has an
+integrable endpoint at each old vertex. This is a
+use of the earlier vertex calculation in the coupled
+curved problem. Two arguments in [R1328](ENDPOINT_DENSITY.md)
+require changes at zero coupling.
+
+## 1. Result
+
+On the open edge ab set a=0, o=t b, 0<t<1.
+Use i,j,k for the other three old vertices and
+p for the common boost on the selected port bi.
+For each of the three separate contributions to
+R1432 (1) there are two fixed distinct base
+rapidities p₂,p₃ with
+
+    |R_i(t,p,T)| ≤ C t^−1/2 exp(−2|p|)
+                   / √|sinh(p−p₂) sinh(p−p₃)|                    (1)
+
+near t=0, and the relabeled estimate near one.
+This is local in the generic coarse metric and
+uniform for bounded T. Here a port lm at the
+vertex means the tetrahedron oalm. The bound
+concerns the extracted density on a development,
+whether or not the spin-only localization theorem
+has been proved on a common neighborhood of all
+these points. In particular deleting 0<t<ε
+changes this part of the limiting measure by
+O(√ε) for bounded tests. This cannot rule out
+an atom or a competing power from a simultaneous
+collision in the original spin sum.
+
+## 2. Three angular traces and the one missing direction
+
+Use the actual auxiliary first determinant at
+the small-face limit of R1425, leaving out oab.
+Take the approach within the edge after the
+earlier semiclassical limit. The other three
+spokes oaℓ have doubled areas r_ℓ=t L_ℓ,
+L_ℓ=|b∧ℓ|. For this paragraph the star is
+coupled to the entire old exterior and remaining
+cells. Keep the exterior metric and old interior
+poles as tangents of the first phase. At t=0
+remove all four spoke traces and use the twelve
+vertex slides. The fast complement X is that
+of R1327 §2 with the full old block included.
+On the line being evaluated the actual incidence
+normals are the following, with N_blm the future
+normal of ablm.
+
+| Port | Both incidences |
+| --- | --- |
+| bi | p on the axis |
+| bj, ij | N_bij |
+| bk, ik | N_bik |
+| jk | N_bjk |
+
+Retain the six bℓ slides as tangents of the
+auxiliary determinant. Compare to X using the
+two actual ratios r_j,r_k as normals and
+r_i=t L_i for the longitudinal tangent. The
+remaining 24 angular variables are the six
+ij,ik,jk slides and the three CP triples.
+All three small rays per spoke have been
+contracted exactly. This is the same change
+of variables as R1328 §1. It can also be
+counted by removing three spin and eighteen
+CP coordinates and adding five tangents
+(t removed and six extra slides). Thus the
+fast count drops by 26. All held old variables
+and the calibrated character are unchanged.
+
+We show that the leading angular matrix at
+order t is invertible on the 23 coordinates
+obtained by holding one jk slide fixed. The
+γ≠0 derivation of R1328 divided by γ. Here
+take the actual zero-coupling quadratic of
+[R1425 §3](EDGE_OF_TRIANGLE.md). In each
+trace use the order in which 1 is the held
+bℓ port, and write l₁,l₂,l₃ for the positive
+projective multipliers, l₂≠l₃. First take
+finite p. For a real null, zero loss gives
+
+    y₁=y₂=y₃=Y,       x₁=x₃,       d_q=−l_q Δx_q.
+
+The x rows give (l_q²−l_(q+1)²)Y=0, hence
+Y=0. Sum the three y rows. The terms in the
+two slide sums cancel, leaving
+(l₂²−l₃²)(x₁−x₂)=0 up to sign. Put all x=X₀.
+Then all differences vanish and the remaining
+y rows give
+
+    M_q=(l₁²/l_q−l_q) X₀,        q=2,3.
+
+Indeed l_q M_q+l_q² X₀ is constant around the
+cycle, with M₁=0. Only CP rows were used, so
+these equations hold also with shared slides.
+The trace j has its held normal equal to the
+one at ij, forcing both ij velocities to vanish.
+The same holds for k and ik. Trace i then
+vanishes since l₂≠l₃. Only the common mean
+at jk could survive. Holding one of those
+velocities removes it. Nonnegative loss
+proves the complex minor invertible.
+
+The two ends of p involve only trace i.
+The j,k argument has already fixed its slides.
+At the lower end l₁=0 the other two losses
+force all x equal and all y equal. The x,y
+rows at distinct l₂,l₃ now force both common
+values zero. At the upper end the isolated
+two-slope block of R1269 §3 is invertible
+also at γ=0 by its Gaussian and Fourier form.
+The remaining slope is killed by loss. The
+minor is thus uniform in normalized charts.
+In particular coincidences at finite p do
+not require cutting out either scalar wall.
+
+## 3. The three remaining columns
+
+Use the differentiated development of R1328 §3,
+moving o=t b+ε i through the triangle abi.
+Keep the same orientation for the one-sided
+oab plane. Subtract a tangent to hold r_i
+fixed. The resulting velocity V replaces the
+omitted jk column with Jacobian magnitude c/t
+since the jk normal is perpendicular to j,k,o
+and N_bjk·i≠0. The three bℓ frames stay fixed.
+With K the auxiliary first Hessian and P_b
+the removed trace phase per doubled area,
+differentiating full stationarity gives
+
+    K V=−r_b′ dP_b,       Vᵀ K V=0,           |r_b′|=L_i.
+
+This argument applies at γ=0 along the actual
+developed section, with the old cells fixed.
+The last equality uses the constant ab plane
+and constant bℓ frames. The derivative of that
+trace has no component on the other 23 angular
+coordinates. All its normalized first entries
+are bounded by R1328. The identity in particular
+supplies a nontrivial null of the leading
+24-dimensional angular block by multiplication
+by t and projection onto the angular variables.
+
+Scale the 23 ordinary angular columns by
+t^−1/2. The remaining limiting matrix is the
+fast vertex block with three borders, the
+linear sources of P_j,P_k and −r_b′ P_b.
+Indeed the high phase starts quadratically
+in the centered X for every slide, and the
+displacement is O(t) uniformly since bi stays
+exactly axial. The three trace gradients in
+the angular variables vanish individually at
+the center. Thus the mixed entries with the
+23 columns tend to zero after scaling. These
+estimates use the same normalized frames as
+R1328 §4. No log compensation is needed in
+the compact phase. The old exterior precision
+is part of this fast block.
+
+For a real loss-free null restore the old
+tangent rows and subtract old length changes.
+Every border kills those tangents by the
+aligned trace identity, including when its
+slides are varied. The ordinary old cells
+satisfy the first reconstruction of R1395
+and R1410, so the five supplied bases are
+fixed. The regular child omitting a supplies
+a trial displacement Z by its four distances
+to b,i,j,k. They have independent derivatives
+at a. With the orientations of R1328 §4
+the three border coefficients are equivalent
+to the small spatial sources
+
+    W_i=0,   W_j=u_j b∧j,   W_k=u_k b∧k,   W_b=α b∧i.
+
+In the flat child on abij, use the two bounded
+nodes ij,bj. The closure equation R1328 (6)
+in the pin frame has the following **real**
+part at zero coupling, with z the spatial
+projection of Z:
+
+    z × (j−i) = u_j b × j,
+    z × (j−b) = u_j b × j − α b × i.                             (2)
+
+To recall why these are available, the trial
+displacement fixes the spanning output and
+the input pin. On their direct old link only
+an axial excess remains. Its rotation is fixed
+by the calibrated compact step against the
+regular child. Its free boost contributes a
+purely imaginary self-dual multiple of the
+respective edge in this pin frame. The trial
+time displacement contributes a purely imaginary
+multiple too. The differences of the two high
+spatial area vectors therefore give precisely
+the cross products in (2), with the two small
+legs inserted through their moment sources.
+No equation at the potentially unbounded bi
+incidence is used.
+
+Dot with j−i and j−b respectively. Strictness
+of abij gives u_j=0 and α=0 directly. Hence
+z=0 since those edge directions are distinct.
+The analogous abik equations give u_k=0 and
+zero spatial projection onto that base as
+well. The two time normals are independent,
+forcing Z=0. This argument replaces the
+nonzero-γ excess test, which would give
+no constraint on that boost at γ=0.
+
+With the three sources zero, [R1327 §2](VERTEX_TRACE.md)
+applies to the positive block. In particular
+the bounded closure equations restore the
+ideal residual at bi and the two positive
+links on each bivalent node close through
+first order. The spanning outputs consequently
+coincide with their pins up to compact gauge.
+Their boosts have zero variation by the
+imaginary equations on the spanning vectors.
+The old steps fix all remaining relative
+rotations. The exterior fast kernel is the
+ordinary one with its tangents removed. This
+proves the uniform inverse of the bordered
+block by nonnegative real loss. Compactness
+in the normalized end charts then gives
+uniform bounds for small t.
+
+## 4. Weights and limitation
+
+The three restored trace dimensions give
+t^12. The angular and displacement Jacobians
+give t^−23/2 and t^−1. The two actual spin
+ratios are kept as such. Thus the density
+costs t^−1/2. At each escaping bi incidence
+the two high links offset the Haar growth.
+The active trace i supplies exp(−2|p|) in
+total from its two incidences, by R1268.
+The separated oab angular determinant and
+pole Jacobian in R1425 §3 are independent
+of t, since the old axes do not move. Its
+scalar Hessian is R1427 (5), giving exactly
+the two inverse square roots of (1) up to
+a bounded factor. The first curvature penalty
+has modulus at most one by accretivity at
+each positive t, sufficient for this bound.
+The old pole factor is independent of the
+insertion. Equation (1) follows.
+
+Run `julia --check-bounds=yes coupled_endpoint_check.jl --local-only`.
+57 new exact controls and 143 replayed R1328
+checks use the shared angular matrix and
+test the closure rank. An initial failed
+fixture had b=(1,2,3), i=(1,−1,0), j=(1,0,1).
+The vectors are coplanar. It is retained as
+a negative control, since in this case the
+two spatial readings really do lose rank.
+
+This establishes endpoint integrability of
+the extracted law only. To use a fixed spin
+test across a vertex, return to the original
+array with **four** possibly small spokes.
+One needs simultaneous angular ranks, a
+uniform displacement estimate and the real
+phase on their shared solution set. In
+particular R1332's fixed-coupling relation
+between two rapidities cannot be assumed
+at zero coupling.

@@ -1,0 +1,339 @@
+# The odd part of a single boost period cannot vanish identically
+
+R1496 · CYCLE / GLUE / OBS / GR · P24 · 18 December 2026.
+**Analytical and algebraic candidate.** Consider
+the local Gaussian of [R1494](EDGE_DEPENDENCE.md)
+after removing the exterior feedback, at fixed
+old geometry and position. On the line separated
+in [R1495](SINGLETON.md) the part odd in **both**
+of the two remaining directions is generically
+nonzero after integrating the entire boost.
+There is no unknown relative phase between
+intervals of this integral. This is a result
+at fixed τ. Recovering the integral over τ
+requires a further step.
+
+## 1. Setup and test
+
+Use the one-link data, full rank panel and
+T→0 preparation of [R1493](EXTERIOR_REACH.md).
+Take a strict interior point 0<τ<1 on edge pq
+with positive opposite squared height. Name
+the remaining vertices i,j,k and take line i.
+Write dν_τ for the signed line density of
+R1494 in the free rapidity, per dτ. Define
+
+    B_τ(z_j,z_k)=∫ exp(z_pairᵀ L_pair z_pair/2) dν_τ.            (1)
+
+For generic old geometry and τ in this open
+domain at least one coefficient of odd
+degree in each variable is nonzero. Here
+generic excludes a proper algebraic exception
+in the parent positions and τ with the area
+radicals adjoined, in addition to the
+Gaussian and preparation assumptions. A
+specific finite Taylor order at the original
+zero source is not asserted.
+
+Use t the squared slope multiplier on
+the two repeated legs of the paired port,
+with the other two fixed axes at t=α,β,
+and write A=t(t−α)(t−β). By
+[R1425](EDGE_OF_TRIANGLE.md), [R1428 §4](EDGE_SUM.md)
+and [R1433 §3](JOINT_EDGE.md), at the original
+feedback the line density μ_τ is a nonzero
+constant times
+
+    t dt / (√|A| √P_C(t)) .                                     (2)
+
+P_C has degree four with nonzero constant
+and leading coefficients and no zero on
+the positive axis. There is one continuous
+root on that axis. Both polarities have
+already been added. In particular the
+integral is nonzero by the single-line
+sector argument of R1428 §4. That argument
+uses the four-column Schur form at the
+free axis, followed by the two-real-column
+accretive Gaussian of R1321 §4. A common
+constant phase puts the integrand strictly
+in an open half-plane. We use this conclusion
+only at the original feedback.
+
+Use the three active coordinates of R1494.
+For any symmetric matrix W put
+
+    P_W = P_C det(I+(W−C) U)
+        = P_C det(I+W L)/det(I+C L).                             (3)
+
+Then P_W is a polynomial in t of degree
+at most four, with coefficients polynomial
+in W. To verify this, use the private
+determinant a(t) and fixed-cut update D
+of R1491 in the developed R1423 coordinates.
+Up to a common nonzero factor independent
+of W,t the expression is
+
+    a(t) det(I+(W−g)D(t)).                                      (4)
+
+Indeed (4) at W=C gives the coupled determinant
+after removing the fixed bare exterior.
+The t-dependent polar measure is already the
+numerator of (2). For every W, (4) is
+Laurent polynomial. Write D by restricting
+the stationary difference to three fixed
+right inverse columns of the active rows,
+with all spins and frames included in the
+inner Schur calculation. The only t-dependent
+inverse is that of the private block. Border
+that block with the three columns and rows
+in the determinant lemma to clear the
+inverse with a single factor a(t). Its entries
+use only constants, t and 1/t at the varying
+port. In (3) U is uniformly bounded by
+R1494. Thus (4) is bounded as t↓0 and
+O(t⁴) at infinity. This proves the degree
+claim without assumptions about cancellation
+of principal minors.
+
+For ‖W‖<1 there are no zeros on the closed
+positive line, including the two end coefficients.
+This follows by the upper and lower determinant
+bounds in (3), since ‖L‖≤1 and ‖C‖<1.
+Use continuation from C as prescribed in R1494.
+The integrated determinant with measure ν_τ
+and factor det(I+W L)^−1/2 is therefore (2)
+with P_W in place of P_C, including the same
+constant. All such periods are analytic in
+this matrix ball. This assertion is about
+the extracted integrals.
+
+## 2. Odd moments as determinant derivatives
+
+Choose any diagonal W in that ball, with
+entries w_i,w_j,w_k. Write P=P_W and
+
+    N=∂_(w_j) P_W,      R=½ ∂_y P_(W+y(e_j e_kᵀ+e_k e_jᵀ)) at y=0.
+
+Here e_j,e_k are coordinate vectors.
+N and R have degree at most four in t.
+The determinant is affine in w_j. Moreover
+R is independent of w_j since each of
+the two cross entries uses either the
+row or column of the w_j entry. Consequently
+the mixed derivatives once in y and r
+times in w_j of the integrated period are
+nonzero constants times
+
+    ∫₀^∞ t R N^r dt / (√|A| P^(r+3/2)).                          (5)
+
+If the odd part of (1) vanishes identically
+these numbers vanish for all such W and
+all r. Indeed one may set w_i=0 first.
+The diagonal heat transform of an exponential
+with matrix L has value at zero
+det(I+W L)^−1/2, with operator
+exp(−Σ w_a ∂_a²/2) acting on the Gaussian.
+Adding the y entry differentiates by
+−∂_j∂_k. Equivalently compare Taylor
+coefficients at W=0 by the elementary
+Gaussian identity in R1494 §5. The mixed
+derivatives then use only odd powers of
+both variables. The power series near
+zero can be integrated by the contraction
+bound and the identity extends by analyticity.
+The scalar i contributes only a nonzero
+factor independent of t by R1495 (1), so
+w_i can be arbitrary in the ball as well.
+
+## 3. A finite obstruction to these zeros
+
+Assume P squarefree, coprime to A and of
+degree four. Take coefficients of powers
+0 through 29 in these thirty polynomials,
+
+    t R N^r P^(5−r),                             0≤r≤5,
+    2 A P (t^l)′ + (A′P−11 A P′) t^l,           0≤l<24.          (6)
+
+If this matrix is invertible, (5) cannot
+vanish for all six r. We give the proof,
+since a nonzero scalar period at W=C need
+not remain nonzero at one chosen diagonal W.
+
+Use the two detoured loops of R1433 §2
+with Y²=A P and the common linear combination
+giving bank multipliers (1,1,1). At the
+three subintervals, the two normalized
+loops have multipliers (1,i,1) and
+(1,−i,1). The combination uses weights
+(1−i)/2 and (1+i)/2. In this paragraph
+i in complex constants denotes √−1.
+Use the fixed loops for polynomial periods
+of the form f(t) dt/(P^m Y). At m=6 the
+first six columns of (6) are precisely (5)
+by bank contraction, justified since the
+endpoint degrees give convergence and the
+two finite walls are integrable. The last
+24 give exact differentials 2 d(t^l Y/P⁶).
+Thus if all six vanish, every polynomial f
+of degree at most 29 has zero period at m=6.
+
+For m=0 take f=t^a P⁶ in that conclusion
+for a=0,…,5. All higher polynomial periods
+at m=0 vanish by subtracting 2 d(t^l Y)
+in order of increasing degree, with leading
+coefficient (2l+7) lc(A P). Now raise m
+one at a time. Modulo P the numerator of
+2 d(h Y/P^m) at denominator P^m Y is
+
+    (1−2m) A P′ h.
+
+It is possible to match any residue modulo
+P, by the coprimality and squarefree tests.
+After subtracting the exact form the
+denominator drops by one P. This proves
+vanishing for every polynomial numerator at
+every m≥0 on the same pair of loops.
+
+Vary W slightly. The Taylor coefficients
+of t dt/√(A P_W) on the loops have just
+these polynomial numerators and denominators
+at the starting W. The loops stay away
+from all roots and keep the same orientations.
+The scalar period thus vanishes in a
+neighborhood. Analytic continuation within
+the norm ball gives vanishing also at C,
+contradicting §1. This uses neither open
+integrals of divergent monomials nor
+an assumption that the two real interval
+phases can be chosen independently.
+
+## 4. Algebraic certificate and generic scope
+
+Run `julia --check-bounds=yes odd_period_check.jl --local-only`.
+289 checks passed with the R1492 data. Use
+pq=12, i=3, j=5, k=6, τ=3/5 in the
+seed 701 development. With the paired basis
+of `shape_blocks.jl`, the two walls reduce
+to 1 and 720016. Use the active first legs
+in log sign as in R1494 §6. The diagonal
+variables are free. In that convention use
+
+    M = active log update,
+    G = raw log covariance on the three first legs,
+    V = diag(2,3,5)−G,     P = det(private log block) det(I+V M),
+    (N,R) = P times entries (jj,jk) of M(I+V M)⁻¹.
+
+This parameterization is valid for testing
+a polynomial nonidentity. The first-leg
+change is an invertible diagonal congruence.
+By the last section of R1494, replacing the
+normalized g by the raw covariance in those
+coordinates adds only a fixed diagonal shift,
+absorbed in the three free variables. Log
+sign reverses both matrices. Thus the
+diagonal variables undergo an invertible
+affine change and the y derivative a
+nonzero scaling. The common prefactor in
+(4) has no effect on invertibility in (6).
+No condition on the norm of a finite-field
+specialization is used.
+
+The script interpolates the four quartics
+including the analogous kk derivative from
+five t values and verifies all at 1,…,37.
+This is sufficient even directly in the
+field. In the bordered expression only
+18 rows vary, with Laurent powers from
+−1 to 1 in each. Clearing by t¹⁸ leaves
+degree at most 36 including the proposed
+quartics. Every solve is checked. The
+constant and leading entries of P are
+836665+256965i and 844868+262335i. The
+resultant of P,P′ and the evaluations at
+both finite positive walls are nonzero
+in the field. Use the exact columns of
+`slide_period_rank.jl` at order six with
+the six new odd columns. The determinants
+of (6), using the jj and kk derivatives
+in turn, are respectively
+
+    626510+868592i,      121307+388561i.
+
+Both inverses multiply back to the identity.
+Only one determinant is required.
+
+The specialization is on the private and
+bare blocks. The reference outer slots
+are used only to choose right inverses in
+(4). In particular the restriction to the
+active rows of E may use a right inverse
+with arbitrary values on the other two
+rows since the stationary difference has
+the R1492 support. The algebraic claim
+depends on the parent geometry alone.
+Use the independent area classes of R1425 §5
+and R1424 §3, taking the two subareas on each
+old pq l as proportional to that **same**
+old radical. All entries are algebraic
+with the same chiral conventions as in
+those arguments. Nonzero at this τ proves
+nonidentity also for the joint variables
+including τ. For generic old data the
+polynomials in the diagonal parameters
+therefore meet all rank and coprimality
+conditions simultaneously for a dense
+set of diagonal choices at generic
+admissible interior τ. In particular one
+can choose them inside the norm ball.
+The modular abscissa need not belong to the
+real admissible interval of a particular
+old metric.
+
+Relabeling the parent transports the result.
+The change of orientation if needed conjugates
+the real-coordinate Gaussian and exchanges
+polar conventions. The odd nonvanishing
+test is invariant under conjugation, nonzero
+diagonal basis changes and rescaling the
+boost variable. Use direct parent coordinates
+also at a curved old solution. The local
+nonidentity uses no common flat development
+of its whole exterior. For the allowed open
+families and generic vacuum pullback use
+R1394 and R1411 §6.
+
+On each strict open τ interval the coefficients
+of (1) are real analytic. This also holds on
+exterior intervals with their proper signed
+weights. Use local analytic normal gauges,
+choosing the two repeated legs and the
+singleton by positive three-leg closure
+on the chosen interval as in R1456 §3.
+The argument of R1425 §2 uses just the two
+repeated legs, their positive weighted mean
+and the strict partial-row test. Reordering
+the legs preserves it. In the resulting t
+coordinate the fixed axes are independent
+of τ. The continued polynomial bounds of
+§1 persist on a neighborhood of each τ by
+compactification t/(1+t). Matrix entries
+of L are logarithmic determinant derivatives
+of P_W at W=0 (with the factor two for the
+off-diagonal derivatives). Thus the integrals
+of their fixed products against ν_τ are
+analytic by local domination using (2).
+All remaining scalar factors on a strict
+interval are the nonzero analytic factors
+of R1428 and R1456 with fixed signs. Only
+interior intervals require the rank witness.
+
+The result does not rule out cancellation
+after integrating τ. In particular (1) is
+not a measurement at a specified position.
+The next issue is whether the real pushforward
+of R1495 can vanish by superposition from
+distinct positions. The analytic claim,
+the polar covariance change and the
+positive-axis sector of R1428 require
+independent verification.

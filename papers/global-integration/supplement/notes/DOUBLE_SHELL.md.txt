@@ -1,0 +1,511 @@
+# Two independently sliding ends on a positive shell
+
+R1482 · CYCLE / SPIN / GEOM / GR · P24 · 18 December 2026.
+Analytical candidate. At a projected fold on
+both sides of a marked triangle, zero coupling
+removes a step used in R1296. A scalar mismatch
+still survives. We derive a first bound using
+the **true perturbed gradient** for the width.
+An estimate from its distance to the unperturbed
+center in all angular variables would lose
+a large power of the shell radius.
+
+## 1. Regimes and conclusion
+
+Keep the experiment of [R1477](REGULAR_SHELL.md)
+and any smooth weights on a fixed compact
+positive annulus. This note treats neighborhoods
+of the remaining double folds of R1481. Write
+R for the shell radius, J^a≤λ≤C√J and
+R₀≤R≤J^K as there. On these charts the first
+bound, with the old window of R1410 at
+η_old=1/(20r) for r old poles, is
+
+    C |N_J| R^−9 λ^(11/20).                                     (1)
+
+In particular R≥λ^(1/10) already gives
+C |N_J| R^(−7/2). On the smaller shells
+we can remove the deep ends specified in
+§5 and every mixed orientation of the three
+regular cells. Further real oscillation
+is needed on the remaining signs.
+
+## 2. Geometry and the partial section
+
+Use the triangle 123, opposite vertices a,b,
+and index the two collapsed facets by their
+**included** vertex i=a,b. The limiting
+R1474 data have Δ=0 and Y in the plane
+parallel to 123. Indeed at a double marked
+fold c_i²=c_j²=Δ and the two projected
+transverse components vanish. Since the
+pin normals differ, the equations of R1459
+give c_i=c_j=Δ=0. The projection of 123
+is a line, with three distinct points.
+There is at most one further ordinary
+mark by R1476 §2. If present relabel so
+its triangle is 1ab. Denote its count by m.
+This mark uses only regular children.
+
+Use [R1469 §1](PLANE_MISMATCH.md) at the
+actual distances of R1477 (2) with the
+long direction and its heights divided by R.
+Take vertex 1 as origin. In the normal
+Lorentz plane to 123 let w(h_i) be the
+oriented spatial directions of the pins.
+Use absolute rapidities H_i of the port
+with signed conventions as in R1469. Put
+
+    α_i=sech(H_i−h_i),       τ_i=tanh(H_i−h_i),
+    Y=y+Z,       P_i=Z·w(h_i),       t_i=P_i τ_i,
+    r_i=α_i P_i,     s=r_a−r_b,      Δ=r_a²−Z².                  (2)
+
+The planar y has two components. For m=1
+one may be replaced by the actual scaled
+ordinary port Gram, with its square root
+in turn replaced by the first modulus u
+of R1479. The second mismatch there is
+e=b₂−b_* as in that note. The two slides
+use ordinary axial variables or actual
+polar moduli at either end. The bounded
+pin changes of R1481 §2 are smooth through
+the ends. Use the common signed orientation
+of the axial line also when the two ends
+have opposite dominant poles as in R1298.
+
+On the partial section use (2) for the
+regular data and all spin labels. Use
+the two separate signed local lifts on
+the collapsed sides, with the first
+tuple for the shared collinear port.
+The difference of their squared rest
+heights is s(r_a+r_b). This is the R1469
+graph in uniform scaled coordinates.
+Every area divided by R is separated from
+zero. In the planar rest frame the large
+rays tilt by O(r_i) from their poles,
+uniformly up to either end. Thus the
+occupied CP coordinates extend smoothly.
+No infinite boost angle is differentiated
+as a bounded coordinate. Retain all rest
+directions, including the old one.
+
+### The heavy tangent entries
+
+Use the seven lengths of [R1296 §1](DOUBLE_TRACE.md),
+
+    12, 13, a1, a2, b1, b2, ab,
+
+omitting ab if m=1. Add a3,b3 and the two
+axial readings and m first moduli. These
+are **eleven** heavy entries before imposing
+s=0. They parametrize the section together
+with the five completing parameters h,B
+of R1477 and the unaffected old data.
+Here h is the vector of four relative
+heights on the old vertices, distinct
+from the two pin rapidities h_i.
+
+For the minor at P=0 let the projected
+points be 0,L l,c L l along a unit spatial
+line l. The two others have coordinates
+l_i l+b_i w(h_i) in the three-dimensional
+projection, absorbing the positive scale.
+Both b_i are nonzero and sinh(h_a−h_b)≠0
+by rank three. The seven displayed lengths
+recover L,c,l_i,b_i and h_a−h_b up to
+discrete choices. The two transverse changes
+of the point 3 give changes of the two
+squared i3 lengths by the independent rows
+−2b_i w(h_i) on this normal plane. On the
+old side projection of the variation of
+the long direction gives precisely these
+two degrees of freedom. More explicitly,
+at Δ=0 the map from L_old,Y to a rank-three
+D,h,B has inverse G(L_old)=(G(D)+h hᵀ)/B
+with Y recovered by h. The rank-three
+condition ensures Y²=B. All rank-three
+length variations are thus available.
+The collinear stratum corresponds to
+P=0 and the first variation of Δ in (2)
+is zero. For m=1 the transverse ordinary
+Gram has nonzero ab derivative at fixed
+other retained lengths: its sides 1a,1b
+are fixed and Heron's zero is simple in
+ab. These arguments prove the stated
+minor including the two changes off the
+line. It persists at finite R.
+
+Choose ambient entries of the heavy part
+independently of the old normals. In
+particular reference a slide to a strict
+nonbase frame as in R1481. At the limiting
+fold this just changes its rapidity origin
+and has nonzero axial derivative also in
+polar coordinates at the ends. Center
+all deviations by the full section.
+For the comparison below denote by A_h
+the 179−m remaining heavy deviations,
+and by w the old ones. Use raw heavy
+and old gradient rows before these
+translations. The heavy phase per JR
+is independent of the old variables.
+
+## 3. The first comparison
+
+Use the full ordinary compact rows, including
+the two i3 spin rows. At an infinite end
+omit the radial derivative. Normalize each
+heavy row of the compact first action per J
+by 1/√R and keep the ordinary old rows in
+their J units. Call the row operator D₀.
+Use the same scaling for coordinate
+differentiations. We claim, after removing
+the compact constant, that
+
+    √Re F_R + |D₀ F_R| ≥ c ρ,
+    ρ² = R (|A_h|²+|e|²+s²) + |w|².                             (3)
+
+The first phase is quadratic in the indicated
+deviations with bounded coefficients in
+these scales, also after the smooth tangent
+derivatives at fixed s described in R1470.
+Indeed it is constant and critical at
+A_h=e=s=w=0. At ordinary points divide
+by s and at the double end use the analytic
+division on α_a P_a−α_b P_b of R1469 §2.
+The alignment errors and the raw gradient
+rows are linear combinations of the same
+deviations. Heavy terms involve only the
+heavy deviations and s,e. The additional
+old terms have bounded unscaled derivatives.
+It remains to check the limiting linear
+comparison, including the formal s column.
+
+### At least one finite end
+
+Work first in the leading heavy problem.
+A zero of the alignment and gradient
+variations restores all leading projectors
+and closures. Set the seven fixed rows
+above, the two slide variations and the
+ordinary first modulus variation to zero
+by subtracting section tangents within
+s=0. Here we do **not** set both i3
+variations to zero. At the linearization
+point changes of pin origins do not
+affect ds. If there is an ordinary mark
+its slope test removes the second modulus
+variation and longitudinal closure fixes
+ab. The collinear longitudinal row fixes
+23. Let Z′ be the trial displacement of
+projected point 3 determined by the two
+remaining i3 readings. By the minor in
+§2 this is also the displacement induced
+by the corresponding first P changes
+on the developed length locus.
+
+For each side define the transverse change
+T_i of the difference of the directed
+13 and c times the 12 axes. Use the
+complexified Lorentz three-space of R1296.
+At a finite end,
+
+    T_i=x_i w(H_i)+i_complex y_i n(H_i),
+    w(h_i)·(T_i−Z′)=0,                                          (4)
+
+where n is the future normal and x_i,y_i
+are real. The equality is the change of
+the squared i3 distance with the known
+axial part subtracted. At an ideal end
+T_i is a complex multiple of the corresponding
+null vector by [R1298 §2](IDEAL_DOUBLE.md).
+The same dot equation fixes that multiple
+to be real. Its rest slope is zero.
+
+At any finite end the full i3 compact
+step forces the component of T_i−Z′
+along n(h_i) to have zero imaginary part.
+For detail, all nodes in this circuit
+are strict, also in the case of the extra
+1ab mark. The regular children agree in
+their compact derivatives with the trial
+development by the fixed Gram argument
+of R1294 and R1300 §3. Reversal does not
+change the compact map. In the remaining
+child the oriented sine numerator is
+the triple determinant against i3. For
+T_i−Z′=z_i n(h_i) its difference from
+trial has first variation a nonzero real
+multiple of i_complex z_i, by R1296 §3.
+The zero-coupling row takes its real part.
+This imposes Im z_i=0. In contrast with
+fixed γ no condition Im z_i/g is available.
+Equation (4) now gives
+
+    y_i=0,     x_i=α_i w(h_i)·Z′.
+
+At an ideal end the limiting x_i is zero.
+The shared rest tuple with its calibrated
+azimuth gives x_a=x_b. This is exactly
+δs=0 up to a common nonzero conversion:
+on the section the real transverse change
+of the 13 minus c times 12 vector in its
+pin is δP_i times the quarter turn of
+the old edge combination 13−c 12. That
+combination is nonzero and parallel to
+the limiting long direction in 123.
+The first projected distance changes in
+the two readings of (4) are therefore
+the same multiple of δP_i. The old
+triangle fixes the common oriented bases
+in this comparison.
+
+The remaining variation is a tangent of
+the matching section. Subtract it. All
+lengths and both defects T_i now vanish
+to first order. The remaining axes are
+fixed by their Gram and the fixed directed
+collinear relation. The strict frames and
+seam tilts follow. A 12 spin step fixes
+the relative axial rotation and the
+ab step fixes the extra marked rotation
+if present. These two circuits do not
+visit each other's marked port. This
+kills all heavy deviations.
+
+### The formal column at two ideal ends
+
+At both ideal ends ds vanishes at P=0.
+Use the comparison of singular-line
+predictions of R1469 §2 with **two
+private directions** 13,12 instead of
+one private and one old. Send the two
+occupied signs to the same pole and
+subtract the predicted unit directions
+in a common rest basis. Differences
+between the two predictions from the
+two children are bounded by linear
+combinations of the alignment and CP
+errors by the normalized slope inverse
+of R1292 §1. At zero modulus all signed
+predictions in a child agree for any
+nearby ordinary data, so their difference
+has zero derivative in the other normal
+columns. On the section the variation
+in transverse direction, after undoing
+the fixed normalizations, is
+
+    s times the quarter turn of (13−c 12)
+
+to first order in the divided expression.
+Indeed the individual rest area vectors
+have transverse parts r_i times the
+quarter turns of their edges. The change
+of normalization has a factor s(r_a+r_b).
+The coefficient at the origin is nonzero.
+The analytic division in (3) therefore
+forces the formal s column to vanish.
+At fixed P=0 the closure and null-line
+tests above with Z′=0 then fix all
+remaining variables. This argument
+requires no ratio of the two end moduli.
+
+For the old compression use the three
+regular facets as in R1481 §3. Both
+folded facets have three usable edges
+against regular neighbors. A missing
+component of the projection vector in
+their basis is handled by the final
+diagonal argument there. At fixed heavy
+data on this stratum the old completing
+minor is the one in §2, with the old
+frame motions out of the heavy part.
+The old edge readings on 123 are polar
+on both sides. Thus the old compression
+is invertible. The scaled comparison (3)
+follows by the same compactness argument
+as R1479 §3. In particular the derivative
+of the joint map of scaled alignment
+errors and D₀ F_R is injective in
+(√R A_h,w) at fixed s,e and tangents.
+
+## 4. Diameter around a displaced center
+
+Use annuli of size A≥1 (including a
+central ball) in the joint quantity
+
+    √J (|loss errors| + |D₀(F_R−iγΦ_R)|),
+
+where loss errors include the √R-scaled
+heavy alignment errors and the ordinary
+old errors with the exterior Gaussian.
+Use smooth local error coordinates and
+the Euclidean norm. Here Φ_R is the
+real phase per λ. Truncate the absolute
+logarithms at C_N log J and write B₀
+for one plus the sum of their sizes,
+including the two absolute slide sizes.
+
+On such a box (3) implies
+
+    √J ρ ≤ C (A+√R B₀),         √J |w| ≤ C (A+B₀).              (5)
+
+The first follows from the true perturbation
+gradient. For the second use the old rows
+alone with the heavy changes fixed, as
+in R1479 §4. In particular
+√J (|e|+|s|+|A_h|)≤C(A+B₀).
+
+At fixed slow parameters, s and e, the
+volume in √R A_h,w costs at most
+
+    C (A/√J)^p,        p=dim(A_h,w).                            (6)
+
+Indeed the derivative of the joint map
+restricted to these variables remains
+uniformly close to its injective limiting
+linear map on a small convex box. The
+real perturbation changes this derivative
+by O(γ B₀) by the heavy scaling, at
+fixed radial coordinates. Equivalently
+use a left inverse for the limiting map
+and the integral first difference. The
+diameter of the inverse image of the ball
+is therefore at most C A/√J. There is
+**no √R B₀ shift in (6)**. This is the
+reason for keeping the entire gradient
+in the partition instead of charging (5)
+as a width in all p variables.
+
+On noncentral annuli either loss gives
+exp(−c A²), or integration by parts with
+D₀ on the full exponential gives arbitrary
+inverse powers of A. In detail take
+derivatives on the 1/√J scale of D₀.
+The gradient in these units is of order A,
+its higher derivatives bounded, including
+the actual norm part by γ B₀=O(1).
+The joint cutoffs have bounded derivatives
+since the scaled alignment derivatives
+are bounded too. The wing and exterior
+cutoffs cost O(√(λ/J)), and no small
+modulus is differentiated. Thus a transfer
+using the conjugate gradient gains O(1/A)
+per order. Do this in the ordinary
+coordinates, before resolving s by a
+change that divides by a small α. One
+can discard A≥J^ε at arbitrary polynomial
+accuracy. The diameter bound applies
+also to the supported transferred weights.
+The large-loss part uses direct integration
+with the same support. These assertions
+do not assume existence of a real stationary
+center for the perturbed gradient.
+
+## 5. Integrated first power
+
+Now put η²=α_a²+α_b² and change variables
+
+    (P_a,P_b)=t (α_b,α_a)/η + s (α_a,−α_b)/η².
+
+The Jacobian is 1/η. The polar weight
+per dH_a dH_b including this change is
+bounded by a constant times
+
+    W=α_a² α_b²/η,
+
+integrable with any fixed powers of the
+absolute rapidities. The change uses
+the old-pin H's on the section. This
+volume calculation can use these H's
+instead of the heavy axial readings since
+the derivative of the bounded pin change
+and its inverse are bounded on unit
+rapidity boxes. All estimates (5)–(6)
+hold at fixed actual angular tangents
+of the section, independently of which
+coordinates express them.
+
+Pay C(A+B₀)/√J separately for s and
+the possible e strip. Relative to
+R1477 (5) these widths lose at most
+R^((1+m)/2) times polynomial A,B₀ factors.
+Indeed the remaining heavy Jacobian is
+R^−((179−m)/2) and 179−m+1+m=180.
+The total first J power is unchanged.
+At an ordinary mark use the weight u b₂
+and the b₂ width as in R1479 §4. On
+b₂ comparable to u this leaves u² du.
+All log powers are integrable in these
+weights. For u≤2λ^−1/4 use the cut
+B₀≤C_N log J and the integral bound
+in R1479 §4 directly. The loss in this
+region has the extra small factor
+O(λ^−3/4) up to log powers, including
+b₂ far below u. Away from that cut (5)
+gives comparability or rapid error.
+
+Use the R1410 pole windows at the size
+of §1. By the old bound in (5) they
+apply also to the tangent variables
+with a constant enlargement on the
+retained annuli. In units of |N_J| the
+unused real estimates cost λ^(11/20)
+as in R1479, proving (1). The thin ordinary
+part is therefore O(|N_J| R^−9) and so
+is η≤2λ^−1/4, since the integral of W
+there costs O(λ^−3/4) up to log powers.
+Take the η cut at the actual polar ends
+before the ordinary transfers, with the
+bounded conversion factors absorbed into
+the transition. Equivalently insert a
+smooth partition after transfer for the
+volume bound. In either use the lower
+bounds below up to constant factors.
+Near a bounded axial parameter no such
+cut is needed.
+
+For mixed regular signs R1476 gives a
+stratum derivative gap at order λR, even
+with the additional mark. Use the tube
+(5) with A≤J^ε and the true phase as in
+R1481 §4. Hold the P's and the two slide
+parameters fixed in pin-relative coordinates,
+so that s stays fixed. At the planar end
+the coefficient of the scalar log divided
+by R is O(r_a²) on the section. At the
+second incidence use |r_a|≤|r_b|+|s|.
+Thus the error from a large log is bounded
+by C(α_i² P_i²+s²+J^(−1/2+2ε)) times
+its magnitude, also for derivatives tangent
+to the stratum. The ordinary mark obeys
+the estimate of R1481. The limiting
+phase per λR is the projected stratum
+action since the collapsed axial terms
+pair with the signed zero sum. The
+compact exponent costs O(R J^(2ε))
+per tangent derivative on the enlarged
+smooth tube up to log powers. Use the
+initial comparison to insert that tube,
+then work with a smooth tube cut, as in
+R1481. Real transfers give rapid error.
+This leaves two common signs and the
+moderate radii R≤λ^(1/10).
+
+## 6. Verification and open estimate
+
+Run `julia --check-bounds=yes double_shell_check.jl --local-only`.
+2609 new and 13798 shared checks include
+the zero-coupling projections, formal
+mismatch, exact translated sublevels and
+power budgets. Independent review should
+test the heavy section minor, relative
+polar slopes, compact-step comparison
+and diameter bound. A collective
+orientation reversal is still possible
+in (1). In the remaining regime one must
+recover a real phase estimate with
+differentiated weights from the displaced
+annuli. The first bound alone is too
+large near the bottom of the moving tail.

@@ -1,0 +1,431 @@
+# A summable moving-shell estimate on regular positive supports
+
+R1477 · CYCLE / SPIN / GEOM / GR · P24 · 18 December 2026.
+**Theorem candidate for independent review.** Connect the
+projected Regge action to an estimate on the actual array
+of [R1472](COMPACT_RESPONSE.md). The order-R action leaves
+a simultaneous reversal. The ordinary boundary momentum
+test removes it. This estimate needs positive limiting
+lengths, strict projected triangles and noncollapsed
+projected tetrahedra.
+
+## 1. The test and bound
+
+Keep the state, old generic data and N_J of R1472,
+with J^a≤λ=Jγ≤C√J. Let Φ be smooth on the ten
+private doubled labels divided by JR, supported
+in a fixed compact subset of the positive orthant.
+Every length triple in each of the ten triangles
+of a passing limiting list must be strict. Require
+in addition that all five three-edge determinants
+of each passing list are nonzero. Here one may
+use just the measurable coordinates. On a passing
+list all triangle Gram determinants are positive
+and all tetrahedral Gram determinants negative.
+Require the support to avoid the respective zero
+sets on the admissible lists of R1474. This allows
+a compact support entirely in the open strict
+Lorentzian region, for example near the geometry
+of the curvature check in R1476. The assumptions
+impose no angle, spin-step or frame insertions.
+
+For any fixed K, sufficiently large R₀ and
+R₀≤R≤J^K the proposed bound is
+
+    |Ψ_J[Φ(n/(JR));v]| ≤ C_Φ |N_J| R^(−21/2).                  (1)
+
+Here the notation specifies the actual insertion
+and n is the vector of twice the private spins.
+The constants are uniform on bounded sets of
+smooth functions on the stated common support
+and bounded momentum offsets v. A dyadic sum
+starting at M≥R₀ costs O(|N_J| M^(−21/2)).
+No uniformity as the support reaches a singular
+stratum is asserted. In particular (1) does
+not sum an exhaustion of the whole shell by
+such supports.
+
+## 2. All ten growing spins as coordinates
+
+Take [R1474](HOMOGENEOUS_SUPPORT.md) on this
+support. Strict triangles imply strict ports
+and exclude all ideal nodes, since at such a
+node the three positive lengths would close
+on a line. Use the R1410 wing reduction with
+**fixed** small outer neighborhoods of the
+old data. The remote gap proof in R1410 §6
+suffices. No shrinking pole cutoff is needed.
+All limiting frames are bounded in their pin
+gauges. The positive transverse readings and
+the nonzero imaginary heights in R1474 recover
+the axes with both time choices. In each
+regular child two independent rest axes fix
+each incidence frame after the axes have been
+transported. The ordered triple sign in its
+rest frame is fixed by the oriented bivectors
+in (2) of R1474. Equivalently one may construct
+the limiting data by projecting as in R1475 §1.
+The old leg and the two independent large
+legs fix the same rest readings on the shared
+port. There is no free rotation of such a port.
+
+Use full parity grids and matched Poisson
+charts as in R1414. The lattice has not been
+changed to the projected lengths. The fixed
+comparisons of R1474 first exclude the
+complement of neighborhoods of these regular
+data. They can be taken with successively
+smaller fixed tolerances before choosing
+the charts. All spins in the replacement grow,
+with strict polygon margins. Work on the
+whole smooth chart inside the comparisons,
+with a partition equal to one on the smaller
+passing set. Equivalently, use nested fixed
+cutoffs in the comparison order of R1432 §4.
+On the compact overlap their transition
+regions away from the passing set have a
+fixed loss or first derivative gap at the
+corresponding scale. Off reciprocal modes
+use ordinary spin integration by parts,
+with the old Gaussian cost O(√J) per spin
+ratio derivative against frequency J and
+bounded logarithms. These estimates can
+beat any polynomial in R,J in this range.
+
+Take an origin at old vertex 1 and use the
+joint variables L,h,B of R1475. With Y·p_i=h_i
+the finite virtual distances are
+
+    z'_i=R² B−2R h_i+L_1i.
+
+Use the exact areas d^(R)_ij in units JR
+on the metric section. They satisfy
+
+    (d^(R)_ij)² = (B−2h_i/R+L_1i/R²)L_ij
+                − [h_j−h_i−(L_1j−L_1i−L_ij)/(2R)]².             (2)
+
+Consequently the old ten L may be exchanged
+for the ten d^(R) on the section at fixed
+h,B. The squared Jacobian matrix in the
+sense of squared outputs tends to B I.
+Here B>0 and h,B are bounded on the fixed
+support. Indeed the old and projected Gram
+matrices are related by a rank-one subtraction.
+Unbounded B would approximate the invertible
+old Gram by a rank-one matrix. B cannot
+approach zero by any positive edge. This
+also bounds h. The same rank test shows
+uniqueness of B for given old and limiting
+lengths, and h is determined up to sign.
+
+The seven old exterior and three old pole
+lengths of the replaced cell are independent
+among x,z. Keep all other old parameters.
+We can thus use the **actual** ten independent
+spin ratios as tangents, completing by h,B
+and the other old parameters. Revert to
+x,z,Y,Δ as tangent coordinates after the
+first integration. Both changes have smooth
+bounded inverses on the chosen charts, through
+rank three of the projected Gram. In particular
+the normal integration can move the actual
+exterior lengths off their tangent values.
+
+The exact centers of the compact first phase
+are the regular geometric configurations in
+these distances. To construct them, put the
+new point in each old pin at the spatial
+projection of RY with the signed time height
+specified by z'. The residual time height
+divided by R tends in magnitude to |t_i|>0.
+Use the intrinsic tetrahedron frames and the
+oriented face axes as in R1414. After dividing
+the long edges by R the port Grams are strictly
+spacelike, so these centers are smooth in 1/R
+including the limit. All regular sign changes
+are allowed. The compact transport around
+each face on this length family has constant
+discrete spin step by the adapted normal
+boost description of R1461 §2. Its value
+is the passing limiting one. Retain only
+passing cosets and lifts. Thus after stripping
+the character the compact action is constant
+and critical on the whole family. This uses
+the zero-coupling action. The rapidity part
+is still present in the integral.
+
+## 3. An angular rank and the old compression
+
+Use the variables of [R1289 §1](STRICT_RANK.md).
+At fixed d (now the actual ratios), the
+growing part has 180 real angular variables u,
+including frames, private directions and
+CP points. Pin one of its four frames in
+each child and slice each seam rotation by
+two of the large rays. The five relative
+motions to the old bases are old variables.
+Use the simultaneous change of CP coordinates
+when changing the pin. Thus in units J the
+negative first phase and the real phase are
+
+    F_R=R f(d,u)+g,              Φ_R=R b(d,u)+p,                (3)
+
+where the additional terms depend smoothly
+on the full data with bounded derivatives.
+Here p includes the exterior subtraction,
+and b is the private log-norm term with its
+spin weights. The old spin powers, measures
+and bump are outside the exponent. At fixed
+d the leading angular geometry u₀(d) is
+independent of the old variables. Indeed the
+three large legs close with fixed pair products
+in each port and determine the sliced rays.
+Each projected tetrahedron has nonsingular
+Gram and thus fixed oriented axes up to
+common Lorentz motion and discrete choices.
+The CP points follow by alignment.
+
+The Hessian f_uu is invertible there even
+though the spin rows of R1289 §2 no longer
+force the projected determinant to vanish.
+For a real null, zero loss and the CP rows
+give the transported projector equations, and
+the rotation rows give closure. These tests
+hold at zero coupling as in R1473 §2. With
+d fixed the seam directions are fixed in
+their slices. The differences of generators
+at the four frames of a child are complex
+multiples of the complementary edge axes.
+Around every triangle of generators the
+three axes are independent by the nonsingular
+projected tetrahedron Gram. Thus all differences
+vanish and the common motion has been removed.
+Alignment fixes the remaining CP changes.
+The nonnegative real part makes the complex
+kernel the complexification of the real one.
+
+We need one more cancellation at u₀:
+
+    ∂_u b(d,u₀)=0.                                              (4)
+
+In the CP derivative the occupied line is
+a singular line of the relative map, hence
+stationary for its log norm ratio. Equivalently
+this is the aligned projector equation for
+all real γ. A frame boost derivative is the
+weighted sum of the occupied axes at that node,
+zero by the **leading three-leg closure**.
+Rotations give zero, and the norm ratio has
+no separate coherent-ray dependence. These
+statements hold also on the reversed regular
+lifts. This is consistent with a nonzero
+derivative in the spin variables. Treating
+one of them as a heavy normal would in
+general lose (4).
+
+Compress g by holding u=u₀(d). The entire
+limiting family is critical for this
+restriction. Indeed the exact centers differ
+from u₀ by O(1/R) with derivatives, and
+the heavy action is constant plus a quadratic
+error in the angular displacement, also with
+d derivatives in these centered coordinates.
+The constant is independent of d by the
+matched compact step on the family.
+
+To see the complementary old rank, hold
+d,h,B and all other old completing parameters
+fixed by a smooth minor. Such a minor exists
+in the old variables. At fixed d the old
+length map in h,B is immersive since
+G(L)=(G(D)+h hᵀ)/B, G(L) has rank four,
+and h≠0 by nonzero projected time heights.
+Old exterior coordinates and pole readings
+supply these entries. By symmetry against
+the tangents, a null on the remaining
+compression satisfies every restricted row.
+Zero loss, old CP and frame tests restore
+the actual old length variations x,z and
+all pin readings by R1410 §4 and R1461 §3.
+No first comparison at nonzero γ is needed.
+
+In the moving pin frames the angular axes
+still add linearly, with fixed squared
+lengths. Their real old readings are shared
+by the old CP equations. Linearize R1288
+§§1–2 as in R1289 §4. The imaginary map
+is scalar on the edges, the real map is
+skew because the scalar is nonzero, and
+the signed height differences and B agree
+between children. This recovers precisely
+the differential of G(L) above, **without**
+a determinant constraint on D. Thus the
+completing rows force all old lengths fixed.
+The axes are now fixed since all signed
+heights are regular. Two independent axes
+fix each relative old frame, and the old
+rays and CP points follow. This proves
+invertibility of the old compression. In
+particular this replacement for R1289 uses
+the actual exterior family and its old
+normal variables, not the old open-state
+count of 105.
+
+## 4. A normal estimate uniform in R and J
+
+Center the heavy and old normals at the
+**finite** section at fixed tangents. Use
+U=√R (u−u_*) and unscaled old deviations w.
+The first Hessian in U,w tends to the two
+diagonal blocks of §3 with mixed terms
+O(1/√R). All derivatives of order at least
+two remain bounded on fixed small balls,
+including fixed tangent derivatives. The
+same bound holds for the second phase, and
+its normal gradient at the center is O(1).
+Indeed (4) and u_*−u₀=O(1/R) give even
+O(1/√R) in U. The estimates hold with any
+fixed number of tangent derivatives, by
+smooth centered Taylor expansion at fixed d.
+This is where it matters that d is held
+exactly, including in old normal variations.
+
+The part |U|≥δ for fixed small δ inside
+the angular chart is rapidly negligible.
+Use the u gradient on annuli |u−u₀|∼ρ
+with ρ≥c/√R. It has size at least c′Rρ
+in the first phase by the heavy inverse,
+with O(1) old terms absorbed for large R.
+The γ perturbation costs O(γ(1+Rρ)) by
+(4). On rescaling to the annulus each
+integration gains O((JRρ²)^−1) as in
+R1396 §2. Choose the complementary old
+entries independently of u so the exterior
+bump is unaffected. This step does not use
+a large-radius Taylor bound for w.
+
+In a fixed small ball in U,w the combined
+phase can now be treated by R1396 §2
+uniformly. Write ρ for the joint normal
+radius. Beyond C/√J the complex gradient
+test gives a gain O((Jρ²)^−1) per step,
+since λ/√J is bounded. With the central
+phase extracted, tangent derivatives cost
+O(1+Jρ²+λρ) per order. Derivatives hitting
+the shrinking exterior bump need care.
+Use the tangent coordinates x,z,Y,Δ to
+differentiate. The actual x is the tangent
+x plus an O(ρ) error with the same bound
+for all tangent derivatives of the error.
+Hence at fixed tangent x the bump costs
+O(1+√λ ρ) per derivative, including unit
+annulus normal derivatives. Tangent x
+derivatives cost O(√λ) each in addition.
+All powers involving ρ are summable by
+taking more normal steps. On ρ≤C/√J
+integrate directly in scaled variables.
+The part ρ≥J^(−1/2+η), for fixed 0<η<1/4,
+is rapidly negligible, so the resulting
+symbol may have tangent x restricted to
+|x−x_*|≤C′/√λ. These bounds survive the
+bounded tangent coordinate changes of §2.
+
+The first normal count increases by 231
+as in [R1414](PLACEMENT_LAW.md) and
+R1461 §4, since the same five virtual
+parameters label the first section.
+Of these, 180 are heavy. The replacement
+has 100 additional J powers in the measure
+and 80 R powers, seven per private face
+plus its spin differential. Thus besides
+the old first factors we have
+
+    J^(100−231/2) R^(80−180/2) = J^(−31/2) R^(−10).             (5)
+
+No enhancement from a signed sum of
+absolute values has been used. The
+differentiated bound is for the symbol
+after integrating the normal oscillations.
+
+## 5. Two distinct real frequencies
+
+The remaining phase per λ has form
+R S∞/2 + O(1) in smooth norms by R1475 §1,
+using ordinary areas. The exterior subtraction
+is in the bounded part. At nonzero defect,
+or at mixed signs on a development, R1475
+and [R1476](PROJECTED_SIGNS.md) give a
+derivative gap of order R in the full
+tangents. Indeed L varies among x,z.
+Integration by parts gains arbitrary powers
+of 1/(√λ R) even charging the full exterior
+derivative loss. This estimate applies on
+fixed neighborhoods off the continued
+charts. There is no assumption of uniform
+separation up to a stationary set.
+
+On either remaining chart center at Δ=0.
+For **each R** the exact signed development
+identities of R1414 §3 give a real phase
+
+    S_old,σ(x,z) − P_ext(x) + R Δ² A_R(x,z,Y,Δ).
+
+Here σ includes the common sign of the five
+children as the sign of the replaced parent.
+Simultaneous reversal changes the entire
+parent term on the developed section.
+The coefficients A_R are smooth with uniform
+derivatives by the strict scaled geometry,
+Taylor division and exact vanishing of the
+first defect derivative. At Δ=0 their
+limiting magnitude is one quarter of
+R1476 (1), from the second derivative and
+ordinary area units. This is bounded below.
+The parameter Morse change in Δ and a real
+quadratic estimate supply (λR)^−1/2 with
+the same differentiated symbol bounds after
+extracting the old phase. The Morse change
+fixes tangent x. All remaining Y integrations
+are over a bounded set.
+
+The old phase is now tested at frequency λ.
+The exterior cost remains √λ. A wrong old
+central sign, including a common reversal
+on this star, has a separated derivative by
+the unique rim edge test of R1411 §6 at
+the supplied coarse solution. No competing
+central parent uses that rim edge. Shrink
+the fixed old patch as needed. On the
+correct signs the old pole Hessian gives
+λ^−r/2 on its r variables and the exterior
+support gives λ^−h_ext/2 on the h_ext
+boundary lengths. Together with the old
+powers, (5) and the scalar factor this is
+(1). A finite cover suffices at the regular
+support. Notice that the old phase test
+would have been lost by replacing the
+action by its homogeneous limit everywhere.
+
+## 6. Checks and next question
+
+Run `julia --check-bounds=yes regular_shell_check.jl --local-only`.
+731 new and 4013 shared checks include the
+exact finite matrix in (2), both signs of
+the defect, displaced quadratic forcing
+and an uncancelled linear control that
+grows as √R. They do not certify the
+compressed old rank or uniform integration
+by parts. Review especially the restoration
+of the old rows with moving x and matching
+of lifts on the actual parity lattice.
+
+For (3) of R1472 there are still positive
+directions with folds or null triangles
+and the one-missing-edge collars of R1474.
+At a fold the fixed-length angular rank
+can fail. At a null triangle three large
+rays no longer provide the rotation slice
+used here. Both require new estimates before
+extending the bound. The theorem is for the
+prepared finite experiment. The signed total
+and choice of a physical pairing remain open.

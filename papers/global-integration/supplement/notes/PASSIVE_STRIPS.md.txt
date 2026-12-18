@@ -1,0 +1,347 @@
+# The whole exterior trace across nonfold null walls
+
+R1563 · CYCLE / GEOM / GR / OBS · P24 · 18 December 2026.
+**Analytical theorem candidate for independent verification.**
+The coherent placement formula of [R1558](PLACEMENT_TRACE.md)
+extends through simultaneous null contacts without a volume
+weight or a prescribed momentum. This step uses a transfer
+in exterior lengths on the original first sublevels, before
+a central phase has been identified.
+
+## 1. Scope
+
+Take the one-star experiment, exterior bump b, old signed
+stationary sections and notation P_J,λ,T of R1558 §1.
+Use the generic narrow old boxes of §2, with fixed finite n.
+Let g be a smooth compact test of the ten private j/J in the
+positive orthant. Allow also a fixed smooth factor on the
+old parent ratios. Use all spins, intertwiners, parity sectors
+and real integrations with this insertion and the same exterior
+Gaussian and character. Remove the spin regulator first.
+
+For **every** parent L in the old box over the exterior
+patch use the test in [R1464 §1](POSITIVE_NONFOLD.md).
+Namely take all virtual solutions of
+
+    4d_ij² = 2 L_ij(z_i+z_j)−L_ij²−(z_i−z_j)²
+
+for doubled private ratios d in twice the support, with
+z_i=(Y−p_i)²+t, every child squared time height nonnegative
+and every new squared tetrahedral transverse height Q_l≥0.
+Require all five squared time heights **positive** for such
+solutions. It is enough to impose this where the old weight
+can also be supported. There is no strict lower bound on Q_l
+and no signed area test. The virtual variables are compact
+by R1464 §1, so the nonfold condition gives a uniform margin.
+
+Then the entire expansion R1558 (1), the norm and Gram
+law (2) and the density prescription (3) hold. The placement
+integrals in (3) are absolutely convergent up to the null
+walls, which contribute no extra term. Both orientations
+and every old wing fold are included. The expansion is
+in L²(dx), with absolute error o(P_J). In particular
+where [R1553 §2](STRICT_TRACE.md) supplies the lower bound,
+the norm ratio to the unrestricted ket is O(log⁻² λ).
+
+This genuinely crosses the previous signed-area boundary.
+Use a generic single ordinary mark in R1464 §1. The unique
+virtual inverse there and compactness give an open neighborhood
+of parent lengths and ratios satisfying the nonfold condition.
+Take the whole old box in that neighborhood by the construction
+below. The marked tetrahedron has a signed area equality.
+Strict placements approach it from Q>0. No restriction on
+whether the integrated coefficient vanishes is necessary.
+
+## 2. Supplying the full range of old geometries
+
+Use the [R1409 §1](INTERIOR_RETURN.md) compression and second
+split procedure to put the entire old hidden length box in a
+small fixed neighborhood of generic central data before
+choosing the exterior patch. Require the old hypotheses of
+[R1457](POSITIVE_SUPPORT.md), [R1458](ALL_IDEAL.md),
+[R1459](VIRTUAL_WALLS.md) and [R1460](SPATIAL_CONTACTS.md)
+throughout this neighborhood. Here are details of this use
+of genericity.
+
+* The exclusions with several ideal children in R1457 use
+  finite algebraic data. In particular the dimension argument
+  of [R1453 §5](ZERO_SUPPORT.md) for the six pair equations
+  and a Gram minor uses quadratic equations, real Gram
+  realization, affine intersections and projections. The
+  exceptional images are semialgebraic of dimension less
+  than ten, hence their closures have empty interior. This
+  last fact also follows by writing a projected sign formula,
+  since a null set of that kind is contained in a finite
+  union of nonzero polynomial zero sets. The one-genuine
+  child bisectors and associated affine conditions are
+  likewise finite algebraic tests. The all-ideal area
+  ranks and slope separations of R1458 are finite.
+* R1459 uses exclusions of integral angle relations to
+  control marked incidence graphs. Only finitely many
+  signed row patterns on five vertices are involved.
+  For each row dependency choose a fixed integer basis
+  of the left nullspace. The inconsistency tests need
+  only finitely many nonzero combinations. They are
+  open by continuity and generic by R1459 §2. There is
+  no assumption that full rational independence is open.
+* The old simplex can vary over an open set at development
+  by varying its five positions. First fix generic central
+  shapes in that family and then narrow using the wing
+  splits away from them. At the end take the generic
+  exterior patch of R1398 and R1553. No old vacuum
+  condition is imposed on the lengths in this box.
+
+At fixed x use [R1410 §§2–4](FREE_CORE.md), before its
+momentum comparison, with the compact positive test. As
+in R1553 the ordinary central neighbors supply all five
+old bases. The calibrated old paths of R1457 still follow
+from the actual high-spin steps. The compact transport
+through an old parent is fixed by the complete old face
+increment as in [R1432 §2](EDGE_SELECTION.md), with the
+zero-coupling compensation of R1395. This argument uses
+the metric data actually supplied. Other cell reversals
+leave their compact parts unchanged and at an old fold
+use the signed continuation. It does not require the
+second real exterior momentum equation. In particular
+the exterior Gaussian allows the old unit steps also
+in the absence of any phase in x.
+
+Thus R1457–60 leave either twenty escaping incidences
+(all ideal), or the virtual data above. In the latter
+case all children are genuine by the nonfold condition.
+Use compactified neighborhoods and the integrated tests
+before the frame partitions as in R1464 §2. A signed
+fold of an old wing is a smooth stationary coordinate
+l_e replacing z_e as in R1398 §2. With x,l fixed, the
+wing inverse of R1410 (2) fixes the supplied variations
+also at such a fold. This is the only change to the
+old part of the fixed-parameter injectivity arguments
+of R1458 §3 and [R1461 §3](POSITIVE_STRIPS.md).
+In particular a folding wing still has its active
+link spin row. It would be wrong to hold its pole
+squared length fixed in the linearized inverse instead
+of holding its signed coordinate fixed.
+
+## 3. A transfer with an unresolved central integral
+
+On a small old chart choose for **every** wing a regular
+reserved diagonal x_e missing its collapsing cell and
+with separated mixed derivative, as in R1398 §3. Use
+the actual pole as l_e on a regular chart and reparameterize
+a fold by z_e=g_e(x)±l_e². Neither g_e nor any central
+argument on the metric family depends on these diagonals.
+Let S_w be the signed wing phase. If a term at fixed l
+after removal of exp(iλ S_w) has modulus and diagonal
+derivatives through two in each variable bounded by A,
+the old integration in dl, with the exterior norm,
+costs at most
+
+    C A λ^−r/2 (1+log λ)^(r/2).                                  (1)
+
+Indeed use the transfer kernel and row estimates of
+R1553 §5 directly, keeping every old fold. No stationary
+condition in l, smoothness in l or limiting central phase
+is required. The constant is for a fixed finite chain.
+An integrated absolute majorant for the differentiated
+density at each fixed l suffices. Smooth exterior and
+old coordinate partitions are understood.
+
+We justify the derivative budget for the first sublevels.
+Let M be the old first normal dimension of R1396, D₀=M+256,
+and set
+
+    a = 1/(100(D₀+4+4r)),         h=λ^a/√J.
+
+Use the active wing coordinates of R1410 §4, with deviations
+w from their metric values including passive cut deviations.
+The central variables and passive arguments can all be
+held fixed under each of the chosen diagonal derivatives X
+at fixed l,w. Use natural central coordinates, in particular
+the two absolute moduli at a marked pair, for this step.
+The fixed old pole readings in R1458 and R1461 are
+implemented by l. At a signed wing fold use its own local
+boost, in a cell not meeting the diagonal. The estimates
+of R1410 (4) apply to mixed X derivatives by the same
+auxiliary completion: the added ordinary central cells
+are independent of all these diagonals. On |w|≤C h one
+or more such derivatives of the exponent after extraction
+of the wing phase therefore cost at most
+
+    C (J |w|² + λ |w|) ≤ C′ λ^(2a).                               (2)
+
+One can keep the original central exponential intact
+in (2), independent of X. Any unassigned passive spin
+character can be placed there. Only matched active
+wing rows survive the preliminary localization.
+
+For clarity, truncate the logarithms of the ideal
+moduli at C_N log J by the scalar tails of R1458.
+Use smooth sublevel cuts at size h on the deviations w,
+the square root of first loss (cut on loss at h²) and
+the ordinary nonradial zero-coupling gradient at h.
+Take all the ordinary rows needed in R1458 or R1461,
+including spin rows, allowing the full gradient in
+these variables. One may first work with all ordinary
+rows in the adapted coordinates, since the inverse
+tests use subsets or bounded smooth combinations.
+In particular the constraints can include derivatives
+in the old stationary coordinates before the transfer.
+Outside the cuts there is rapid integrated error by
+the active wing localization and the annular argument
+of R1458 §4. The true log forcing perturbs a row by
+O(J^−1/2 log J)=o(h). Nonradial integration by parts on
+the h scale gains arbitrary powers of (Jh²)⁻¹ beyond
+the cuts. This step precedes holding l fixed for (1).
+
+These smooth sublevel cutoffs have bounded X derivatives.
+Indeed the X derivatives of the zero-coupling phase
+are O(|w|²) as functions on the chart by R1410 (4).
+One ordinary derivative of that identity costs at
+most one power of w, by Taylor expansion in the same
+smooth coordinates. This gives O(h) for the differentiated
+gradient and O(h²) for the differentiated loss.
+The w cutoff is fixed in the lift. Local angular
+partitions can be taken in smooth normalized coordinates
+and moduli independent of the diagonals on the central
+side. Changes to compute volumes below can be made
+**after** differentiation. Thus a density estimated
+absolutely on these sublevels loses at most λ^(4ar)
+in applying (1), besides the cost of h in the volume.
+No derivative of a discontinuous indicator in passive
+arguments is being bounded.
+
+## 4. First sublevels with a power to spare
+
+Measure the following costs relative to the old first power
+J^(−789n−813/2). The ordinary target for one star has
+another J^(−31/2). We still need λ^−1/2 after (1).
+
+* At the all-ideal zeros R1458 §§3–4 give the sublevel
+  volume O(h^(M+216+40)) at fixed x,l. There are twenty
+  moduli, each costing h² including its weight. Their
+  O(h) size follows from the two-sided slope mismatch
+  with moving pins, not from a hypothetical exact section
+  at neighboring L. Thus apart from λ^(aD₀) the relative
+  first power is J^(100−216/2−20)=J^−28. Compared to the
+  star target this gains J^−25/2, or a constant times
+  λ^−25. This argument does not call the prepared-momentum
+  estimate of R1458 (1) after removing its windows.
+* On the five-genuine charts use R1461 (2)–(3). At a
+  mark with moduli u,v the exact center of v is ±u times
+  a smooth positive unit, and the signed strip has width
+  O(h). In the measure u du v dv an opposite pair costs
+  O(h⁴). At a matched pair restricted by u≤2d the cost
+  is O(h d²(d+h)). A general such pair costs O(h).
+  With m marks use h^(M+231−m) for the ordinary columns
+  and one h per mark. This yields the required first
+  power up to λ^(a(M+231)). An opposite pair gains
+  h³. A thin matched pair, with d=λ^−1/5, gains
+  O(λ^−3/5). The cuts on these original moduli can be
+  made independently of the chosen diagonal variables.
+
+The volume and transfer losses combined are bounded by
+λ^(a(D₀+4r)), less than λ^(1/100), up to fixed log powers.
+In the opposite case count the extra 3a in the volume
+within D₀. Even the thin gain pays the missing λ^−1/2,
+all fold logarithms in (1) and these losses. Thus every
+such contribution is o(P_J) in the full norm.
+
+## 5. Remaining metric charts
+
+At positive marks above the thin split use the actual
+first normal estimate R1461 §4, not the enlarged
+sublevel loss. The preceding sublevel cuts may be
+removed again on these remaining support pieces with
+rapid integrated error by the same nonradial tests.
+The signed old l coordinates and x are parameters.
+The parameter estimate uses the scaled normal annuli
+and the second modulus divided by its positive center.
+After the first powers have been removed the resulting
+density satisfies [R1562 (1)](NULL_FORCE.md), including
+fixed derivatives holding Q constant and logarithmic
+Q derivatives. The smooth transition at u of order
+λ^−1/5 respects these estimates. Strict pieces use
+the joint estimate of R1396 as in R1558. We now have
+the actual old action with the replaced parent removed,
+plus the private action S at fixed L.
+
+Away from the matched developments apply R1562 inside
+R1553 §5. For this term one could even retain all r
+fold logarithms because (2) of R1562 gives a strict
+power gain. Take the diagonal derivatives in the
+amplitude before the private estimate. Trading unused
+exterior coordinates at each folded parent pole for
+its endpoint makes all ten L entries available in
+the squared estimate, exactly as in R1553. This proves
+o(P_J) without assuming that the differential of
+a private phase in the **old** lengths must vanish.
+
+Near matched developments all logarithmic coefficients
+of the real action vanish by [R1464 §3](POSITIVE_NONFOLD.md).
+The Q coordinates are independent at t=0 with L fixed.
+The action is the full old signed action plus t² A
+with A smooth up to the corner and A at t=0 a nonzero
+unit times the sphere power. Use a collar min Q≤2δ
+with smooth transitions. Its contribution in units
+of P_J is at most
+
+    C √δ (1+|log δ|)^C                                          (3)
+
+in limsup. To check this, the old signed phase at t=0
+has separated gradient or invertible Hessian near each
+point by R1398. The same holds for the old phase perturbed
+by t² A with t sufficiently small and the Q's kept fixed.
+At A≠0 near a stationary point use the ordinary joint
+old and t Hessian. At a sphere zero take a separated
+placement derivative of A. Allow this to be a Q derivative.
+The density and one placement derivative, also with
+the required old derivatives, have bound
+
+    C (1+Σ |log Q|)^C (1+Σ 1/Q_l) ∏ √Q_l.
+
+The same bound holds through both collar cutoffs. Its
+integral in the placement coordinates over the collar
+obeys (3). For λt²>1 integrate by parts **once** in
+the indicated placement direction, retaining the
+full phase for the old stationary estimate. Otherwise
+use the undifferentiated bound. Integration of
+min(1,(λt²)⁻¹) costs O(λ^−1/2). Old nonstationary
+charts may simply use further old derivatives.
+This proves (3) through the crossing with no shrinking
+x windows and no old momentum term.
+
+Outside the collar the ordinary leading integrals
+are R1558 §3 locally. The limiting first density at
+fixed positive Q inherits the same majorant without
+the derivative loss. After scalar integration the
+additional factor |D|^−1/2 is locally integrable by
+the simple sphere test. Thus the coefficient is
+absolutely convergent also at the wall. Take J large
+first and then δ small by (3). Reversal and the
+positive Gram calculation of R1558 §4 now apply
+unchanged. This completes the assertion.
+
+## 6. Boundary of the result
+
+A nonzero four-volume was essential for the null
+Schur comparison, signed continuation and angular
+inverse. The estimates do not yet handle positive
+ratios at a simultaneous child collapse and ideal
+port, a planar family, or the zero and large ratios
+that enter the unrestricted leading answer. They
+also use a restricted open family of old boxes, the
+specified exterior preparation and γ→0 at fixed size.
+A full upper estimate on the unrestricted norm and
+the physical meaning of its pairing remain open.
+
+Run `julia --check-bounds=yes passive_strips_check.jl --local-only`.
+[The routines](passive_strips.jl) expose the old normal
+count, first losses and opposite and thin strip rates.
+[The 1,406 checks](passive_strips_check.jl) include exact
+paired volumes and dimension budgets, tested also for
+large finite r. R1562, R1461, R1458, R1553, R1410 and
+R1464 controls passed. These are algebraic checks. The
+analytical estimates warrant separate review of the
+lift of the old derivatives before first integration,
+the injectivity with signed old folds, the calibrated
+paths and the parameter dependence in (3).

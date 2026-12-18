@@ -1,0 +1,248 @@
+# A common projected metric for the large private spin shells
+
+R1474 · CYCLE / SPIN / GEOM / GR · P24 · 18 December 2026.
+Analytical candidate. We recover the missing-direction part
+of [R1301](STELLAR_RAYS.md) in the moving-coupling problem,
+and put the remaining positive directions in the same
+coordinates. This is an exclusion argument on the real
+cycle. No inference of a nonzero contribution from
+satisfaction of these tests is intended.
+
+## 1. Result
+
+Use the prepared one-replacement problem of
+[R1472](COMPACT_RESPONSE.md) with generic old lengths.
+Write R→∞ for an annular scale with R≤J^K for fixed K.
+Use smooth weights on a fixed compact annulus in the
+ten variables n_e/(JR), where n_e is twice the spin
+and e is an old edge. Write d_e for their limits.
+Allow every zero pattern except the origin. At the
+simultaneous limiting tests there are a parent vector
+Y and B>0 such that
+
+    d_e² = B e² − (Y·e)²,     Δ = B − Y²,                        (1)
+    c_i = Y·N_i,             t_i² = c_i² − Δ ≥ 0,
+    Q_ij = B − |Y_ij|² ≥ 0.
+
+Use time negative, N_i the future unit normal of
+the old facet omitting i, and Y_ij the projection
+of Y on the vector plane of the old triangle
+common to i,j. In particular Y is a **direction
+with scale**. There is no affine origin term here.
+For every child the projected axes have the form
+in §4, including the folds t_i=0. No child can have
+all four incidences escaping relative to its pin.
+
+If a d_f vanishes, it is the sole zero. Then Y=s f,
+B=s² f² with s real nonzero. Thus d is exactly
+|s| times the old ray B_f of R1301, with strictly
+spacelike projected opposite triangle. The signs of
+the two regular lifts are still to be tested. There
+is no bound here on n_f/J. For positive d we retain
+Δ as a variable. In particular we do not import the
+isolated-root test at fixed γ of R1288 §3.
+
+## 2. Which simultaneous tests?
+
+Use the polynomial maximum moment of [R1410 §2](FREE_CORE.md)
+and its wing reduction before old localization. On
+the stated annulus polynomial losses are harmless
+for fixed-gap exclusions. As in [R1229 §1](HIGH_SPOKE.md)
+and [R1432 §4](EDGE_SELECTION.md), use the full parity
+grids, integrated closure before frame cuts, integrated
+angular tests before CP localization, then actual
+projective loss and compact steps. The closure test
+uses the sum of incident dimensions for its scale.
+At the old pins this is order J. At a port with a
+positive leading label divide by JR. Where all leading
+labels vanish the latter closure is empty. In every
+case the three limiting private vectors add to zero
+in the port. In particular d is a pseudometric.
+
+Use the comparisons on old labels at scale J and
+positive leading private labels at JR. A smooth
+annular test has step cost O(1/(JR)), and closure
+cutoffs at a fixed relative tolerance have step costs
+bounded by a constant times the reciprocal incident
+scale on the tested labels. As in R1432 these are
+comparisons on full grids with the old exterior
+Gaussian, including increments of old spins. Use
+the integrable pin bounds to cut rapidities at C log J
+with arbitrary polynomial accuracy by increasing C
+after fixing K. Thus γ log J tends to zero. Each old
+two-wedge replacement has the calibrated compact
+polar rotation of the direct path at zero coupling.
+Use R1090 also at ideal ends. Neither a step nor a
+transport is required on any vanishing leading label.
+
+These comparisons give rapid exclusion on fixed
+compact annular supports separated from all admissible
+limits. Indeed a failure to separate by fixed tolerances
+for sufficiently large J,R would give a simultaneous
+limiting sequence. One may use relative neighborhoods
+of the limiting spin lists, leaving all untested
+labels free on each. This argument supplies no rate
+of approach to an admissible list, or removal of
+preliminary cuts inside a shrinking stationary tube.
+
+## 3. A short combinatorial reduction
+
+Call a child I when all four incidences besides its
+old base escape. Otherwise use [R1291 §§1–2](IDEAL_DEVELOPMENT.md)
+and [R1311 §3](IDEAL_CORNERS.md). Assign zero to
+missing bivectors before transport. The old weights
+drop out of closure but their **unit** axes still give
+real signed readings on both sides of the shared port.
+With at most three ideal nodes the auxiliary null
+residuals cancel individually. Hence the oriented
+leading self-dual vectors extend linearly from edges
+of the old facet and their imaginary part is a scalar
+times the edge. A G has nonzero scalar and every
+edge positive. A V has zero scalar. On each positive
+link of V at least one endpoint is the pin normal,
+so its compact corner is identity. This permits
+several other normals away from the pin when their
+mutual links vanish.
+
+Two rules suffice.
+
+* The three indices complementary to a positive edge
+  cannot be all non-G with at least one V. Use the
+  calibrated hyperbolic triangle test of
+  [R1453 §2](ZERO_SUPPORT.md). I carries one incident
+  old line to the other. A triple of I is allowed
+  at this stage.
+* Within any I the lengths of opposite edges are
+  equal, including zeros. Give the links their
+  polar signs relative to the toward directions,
+  equal at the two ends by R1247. Each of the four
+  signed row sums is zero. Adding two rows and
+  subtracting the other two equates the opposite
+  signed entries.
+
+Four I equate all ten lengths by the second rule.
+Indeed three I with common edge pq equate pq to
+each edge among the remaining three vertices and
+equate all six cross lengths to one another. A
+fourth equates the two groups. Equal positive
+lengths violate collinear closure.
+
+With zero G a V is therefore present. All six
+lengths on its other four vertices vanish by the
+first rule. The four spokes then have equal positive
+length. Each other child has a positive edge opposite
+a zero so cannot be I. This violates the first rule
+on a spoke. With one G indexed by p there must again
+be a V, say v. For every i outside p,v the first
+rule forces pi zero. This identifies three vertices
+of the G facet, impossible.
+
+With two G indexed by p,q only pq could vanish.
+If positive, the other three children are I.
+Their two groups of lengths are L and L/2 by
+collinearity on pqi. This is generically excluded
+by the argument of R1291 §3, which needs no boost
+angle test. Explicitly the two G give a common
+B and signed height differences on their nine
+edges as below. Thus the nine old squared lengths
+are determined by L/√B and four relative heights
+divided by √B. Even with pq free, a smooth image
+of six parameters misses generic ten-length data.
+If pq vanishes each remaining child has a single
+missing edge and must be V by the second rule.
+With at least three G all edges are positive.
+
+## 4. The same projection in every pin
+
+With Y_i the spatial projection of Y in facet i,
+the G formula, in the sign convention of R1288, is
+
+    X_i(e) = Y_i × e + i_complex t_i e.                         (2)
+
+Indeed first derive the formula with an individual
+spatial vector by skew symmetry as in
+[R1288 §§1–2](STRICT_DEVELOPMENT.md). The two signed
+axial readings on a shared old triangle determine
+the restriction of its linear functional to that
+plane by the positive old Gram determinant. Thus
+two G define a single functional on their sum,
+the full parent space. Any further G agrees on
+two triangles spanning its pin. Their individual
+B=|Y_i|²−t_i² agree on shared edges and are positive
+by the length formula. This gives (1) on all
+covered edges and the stated height squares on G.
+
+On any V choose two triangles against G. Their
+common edge is positive. Subtract Y_i × e from
+its vector. The two old readings leave b e,
+with b real and b²=Δ−c_i². As in R1432 §3 the
+old circular multiplier on either strict triangle
+is positive real. Its G factor is purely imaginary
+so the V factor b+i_complex p must have b=0,
+where p is the component of Y_i along the old
+triangle normal. On a null triangle b²+p²=0
+already suffices. Here Q is the transverse square
+divided by e², readable in the actual rest tuple.
+Strict Q precludes an ideal incidence by the
+two independent directions. The same multiplier
+propagates (2) to the whole strict triangle by
+linearity in the circular edge component. On a
+null triangle all transverse components in V
+vanish and the old readings suffice. Linear
+closure gives the sixth edge, even if missing.
+Thus every V has (2) with t_i=0.
+
+With at least three G, a remaining I shares all
+its triangles with projected children unless
+there are two I. Two I have an additional mutual
+triangle. To avoid assuming its height equation,
+first observe that opposite lengths in an I give
+flatness of **every** triangle in that facet
+by scalar closure. All its d_e are already given
+by (1) from G. For a plane with old Gram U the
+squared area determinant of the projected lengths
+is B det(U) Q by the rank-one determinant identity.
+Thus all four Q vanish, even on an I–I pair.
+In the Euclidean pin with face normals n_h,
+
+    (Y_i·n_h)² = |Y_i|²−B
+
+for all four faces. A zero common value would force
+Y_i=0 and B=0. A positive one gives a signed zero
+sum of the four old face areas by outward closure,
+excluded generically as in R1291 §3. This removes
+I. The same determinant and triangle inequalities
+give Q≥0 on every triangle.
+
+Finally if f=pq is missing, the three V satisfy
+Y_i × f=0. Two of their time normals are independent
+and orthogonal to f, so their two planes spanned by
+f and the respective normal intersect in just the
+line through f. Hence Y=s f and Δ=0. The opposite
+Q must be positive by the generic Gram exclusion
+of [R1473 §1](EDGE_MASS.md).
+
+## 5. Remaining test
+
+At positive d the metric inequalities allow either
+sign of Δ. Start with a strict spacelike direction
+with all t_i nonzero and change B slightly. This
+preserves also the positive relative spatial signs
+in R1460 by continuity. This observation does not
+assert that every such assignment solves the full
+phase equations. The five c_i now obey a homogeneous
+relation, so the affine independence proof of R1459
+requires a new argument. Determine how the real
+phase at frequency λR acts on these data, and
+bound the missing-edge neighborhoods with their
+smaller scales retained. Both are needed for the
+tail test of R1472.
+
+Run `julia --check-bounds=yes homogeneous_support_check.jl --local-only`.
+700 exact checks include all 52 partitions against
+243 type words, the opposite-edge equivalences, all
+ten zero directions, and projected Gram tests of
+both defect signs. A failed trial with a direction
+spatially parallel to an old edge gave a negative
+squared area and is retained as a rejection control.
+These checks do not establish the analytic reduction.
