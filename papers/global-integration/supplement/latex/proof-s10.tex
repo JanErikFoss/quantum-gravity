@@ -13,13 +13,13 @@ From \texttt{supplement/julia} in the repository use Julia 1.12.3 with standard 
 \small\verb|julia --startup-file=no --threads=1 -O1 --check-bounds=yes|\\[-2pt]
 \verb|    STEM_check.jl --local-only|
 \end{center}
-The two displayed lines form one command. The \href{https://github.com/JanErikFoss/quantum-gravity/tree/dc58c820932d0d06800f4774c7bb846e30c146a9/papers/global-integration/supplement}{code guide} gives copyable commands. Local mode avoids transitive research replays. No sampling service, private data, field embedding lookup or external register is required.
+The two displayed lines form one command. The \href{https://github.com/JanErikFoss/quantum-gravity/tree/2242e60f7cf0bd7ca89e558654ba5f3df8388cdf/papers/global-integration/supplement}{code guide} gives copyable commands. Local mode avoids transitive research replays. No sampling service, private data, field embedding lookup or external register is required.
 \begin{center}\small
 \begin{tabular}{@{}lrl@{}}
 \toprule
 Stem & Passes & Scope of comparison\\
 \midrule
-\texttt{unrestricted\_trace}&53&Packet and orientation identities\\
+\texttt{unrestricted\_trace}&62&Packets, signs and normalization by insertion\\
 \texttt{null\_threshold}&617&Moving walls and a cancellation control\\
 \texttt{geometry\_reach}&69&Fifteen complex columns\\
 \texttt{boost\_reach}&4072&Stacked derivative and gauge comparison\\
@@ -35,4 +35,4 @@ Stem & Passes & Scope of comparison\\
 \bottomrule
 \end{tabular}
 \end{center}
-These are assertions in 13 test invocations, many on the same identity. They are not independent trials. The modular nonidentity deductions apply to the displayed algebraic models, subject to Problem~\ref{app:rankbridge}. The floating-point and quadrature examples are diagnostics. No check integrates the full growing complex. For provenance, the paired research snapshot is \texttt{011d7cd5f4c33bdea5a53adc5ee72401ff0ccf99}.
+These are assertions in 13 test invocations, many on the same identity. They are not independent trials. The modular nonidentity deductions apply to the displayed algebraic models, subject to Problem~\ref{app:rankbridge}. The floating-point and quadrature examples are diagnostics. No check integrates the full growing complex. The paper adds the four-column normalization test of Proposition~\ref{app:observables} to the controls from research snapshot \texttt{011d7cd5f4c33bdea5a53adc5ee72401ff0ccf99}.

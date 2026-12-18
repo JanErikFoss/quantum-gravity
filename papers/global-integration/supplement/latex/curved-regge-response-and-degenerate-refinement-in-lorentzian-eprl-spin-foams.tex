@@ -21,7 +21,7 @@
 \newcommand{\norm}[1]{\lVert#1\rVert}
 \newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
 \newcommand{\supp}{\operatorname{supp}}
-\newcommand{\notes}{\href{https://github.com/JanErikFoss/quantum-gravity/tree/dc58c820932d0d06800f4774c7bb846e30c146a9/papers/global-integration/supplement/julia}{Julia sources}}
+\newcommand{\notes}{\href{https://github.com/JanErikFoss/quantum-gravity/tree/2242e60f7cf0bd7ca89e558654ba5f3df8388cdf/papers/global-integration/supplement/julia}{Julia sources}}
 \setlength{\emergencystretch}{1.5em}
 \raggedbottom
 \title{Curved Regge response and degenerate refinement\\in Lorentzian EPRL spin foams}
@@ -30,7 +30,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-A curved vacuum Regge response can survive the full internal spin sum even when every placement contributing to the leading term has a collapsed triangle. We derive this conditional result for one stellar subdivision of a finite Lorentzian EPRL complex with a coherent exterior preparation. We remove the spin regulator first and take $J\to\infty$ with $\gamma=T/\sqrt J$ at fixed $T>0$. Under a compact spin asymptotic and uniform shell estimates, we control the amplitude in the full exterior $L^2$ norm without selecting a momentum. Its leading coefficient samples the ten lines through the parent edges. For a one-link family we give sufficient conditions for a curved vacuum branch to carry positive weight at every finite $T>0$ for almost every admissible geometry. For regular placement perturbations obeying the stated compact law, order-one distinguishability requires retaining at most $O((\log(J\gamma))^{-4})$ of the baseline exterior intensity. Thus recovering coarse gravitational equations does not certify propagation through nondegenerate refined cells.
+A curved vacuum Regge response can survive the full internal spin sum even when every placement contributing to the leading term has a collapsed triangle. We derive this conditional result for one stellar subdivision of a finite Lorentzian EPRL complex with a coherent exterior preparation. We remove the spin regulator first and take $J\to\infty$ with $\gamma=T/\sqrt J$ at fixed $T>0$. Under a compact spin asymptotic and uniform shell estimates, we control the amplitude in the full exterior $L^2$ norm without selecting a momentum. Its leading coefficient samples the ten lines through the parent edges. For a one-link family we give sufficient conditions for a curved vacuum branch to carry positive weight at every finite $T>0$ for almost every admissible geometry. A spin insertion vanishing on these edge placements has vanishing relative response at fixed positive acceptance when the baseline has positive leading weight. If, in addition, a regular placement perturbation has exterior norm $O(P_J)$ against the baseline scale $P_J\log^2(J\gamma)$, order-one conditional distinguishability requires retaining at most $O((\log(J\gamma))^{-4})$ of that intensity. Thus recovering coarse gravitational equations does not certify propagation through nondegenerate refined cells.
 \end{abstract}
 
 \section{What does the exterior detect?}
@@ -229,7 +229,11 @@ If $g$ vanishes on every area list in \eqref{edge}, then $\norm{bK_J[g]}_2=o(D_J
 \begin{proof}
 Every placement in the $pq$ term has $a_{pq}(Y)=0$. Apply the compact formula to $\chi_M g$ and then \eqref{exhaust}.
 \end{proof}
-The sum over line and polarity choices inside a row precedes the square. Even a nonnegative $g$ need not yield a nonzero row. When $Z=2\sum_\alpha\norm{bE_\alpha[1]}_2^2>0$, the normalized ket is approximated in norm by the phase sum in \eqref{compact} with $f=1$, including $b$ and divided by $\sqrt Z$. The approximating vector still oscillates with $J$.
+The sum over line and polarity choices inside a row precedes the square. Even a nonnegative $g$ need not yield a nonzero row. For a scalar insertion define its own leading intensity
+\begin{equation}\label{intensity}
+ Z[g]=2\sum_\alpha\norm{bE_\alpha[g]}_2^2,\qquad Z=Z[1].
+\end{equation}
+When $Z[g]>0$, \eqref{gram} gives $\norm{bK_J[g]}_2/D_J\to\sqrt{Z[g]}$. The normalized ket is therefore approximated in norm by the phase sum in \eqref{compact} with $f=g$, including $b$ and divided by $\sqrt{Z[g]}$. The approximating vector still oscillates with $J$. If $Z[g]=0$, this expansion gives no normalized law for the insertion. In particular, normalizing a smaller signal separately is different from measuring its size relative to the baseline.
 
 \subsection{A bounded response test with no upper spin cutoff}
 The suppression statement can be made uniform over exterior measurements. For $u=(u_1,\dots,u_{10})$ the ten undoubled new ratios define
@@ -267,7 +271,7 @@ Under Theorem~\ref{global}, the matrix density $(U_\lambda F)^*U_\lambda F$ in t
  W_a=(2\pi)^{-h/2}\int w(y)
  e^{i\sigma y^t S_\alpha''(X)y/2-iv\cdot y}\,dy .
 \]
-The omitted mass outside the neighborhood tends to zero.
+The omitted mass outside the neighborhood tends to zero. For a scalar $g$ with $Z[g]>0$, divide the displayed limit by $Z[g]$ for the probability density. For a row of probes, the diagonal entry for each probe has its own denominator.
 \end{theorem}
 \begin{proof}
 First translate momentum on all of $\R^h$ for a single summand. Multiply by $\lambda^{-h/4}$ and remove the constant phase at $X$. With $y=\sqrt\lambda(x-X)$ the result is the unitary Fourier transform in $y$ of
@@ -337,14 +341,26 @@ Lemma \ref{app:boost} uses the ratio $t_f=(h_f+A_f V_f)/(h_f-A_f V_f)$, with $h_
 \section{Consequences and limits}
 A--C suffice for the exterior norm limit and suppression of tests vanishing on the edge lists. D identifies the full line integral. Separation of the wing readings gives the coarse geometric interpretation. The fixed-parent hypotheses give a positive vacuum fraction on the one-link family. For longer chains that positivity requires further evidence.
 
-One can quantify the distinction between sectors. If a strict compact placement test has squared norm $P_J^2(Z_{\rm reg}+o(1))$ under the extra asymptotic discussed after Proposition \ref{app:observables}, its ratio to the unrestricted squared norm is $(Z_{\rm reg}/Z+o(1))/\log^4\lambda$. If the squared norm for a compact positive-ratio test is $P_J^2\log^2\lambda\,(Z_{\rm tri}+o(1))$, the corresponding ratio is $(Z_{\rm tri}/Z+o(1))/\log^2\lambda$. These comparisons require the respective additional asymptotics and $Z>0$. They compare coherent experiments. Their values cannot be added as probabilities of disjoint classical placements.
+Assume $Z=Z[1]>0$. For any fixed insertion $g$ let $F=bK_J[1]$ and $G=bK_J[g]$. We compare $\norm G^2$ to $\norm F^2$, keeping the same exterior window. This comparison does not add probabilities of disjoint classical placements. For compact symbols supported away from every coordinate face, Corollary~\ref{loss} gives $\norm G/\norm F=o(1)$ without a rate.
+
+\paragraph{Additional hypotheses for rates.}
+For a specified smooth test compactly supported in the open positive orthant we consider two possible upper bounds.
+\begin{align}
+ \norm{G}_2 &\le C_g P_J
+          &&\text{(regular placement)},\label{regsize}\\
+ \norm{G}_2 &\le C_g P_J(1+\log\lambda)
+          &&\text{(triangle scale)}.\label{trisize}
+\end{align}
+Here and below $\norm{G}_2$ denotes the exterior $L^2$ norm. The second bound is part of the proposed reduction in \ref{app:edgeproblem}(1). Neither bound follows from the leading expansion B alone. In particular the regular rate requires \eqref{regsize} separately, even when the spin support is strictly positive. For a concrete geometric restriction one can require a fixed positive lower bound on every absolute signed sum of the four ratios at each new tetrahedron, including its parent face. Such a restriction excludes collinear closed data by the one-dimensional closure equation. It is not by itself a proof of \eqref{regsize}. We use these estimates only for the stated experiment and make no extension to an arbitrary additional parent multiplier.
+
+If the stronger squared-norm equivalents $P_J^2(Z_{\rm reg}+o(1))$ or $P_J^2\log^2\lambda\,(Z_{\rm tri}+o(1))$ hold, \eqref{intensity} gives the respective relative intensities $(Z_{\rm reg}/Z+o(1))/\log^4\lambda$ and $(Z_{\rm tri}/Z+o(1))/\log^2\lambda$. Those equivalents are unnecessary for the upper bounds below.
 
 \subsection{How rare must an informative exterior outcome be?}
-Small norm need not imply small distinguishability after separate normalization. Consider a baseline $F=bK_J[1]$ and a perturbation $G=bK_J[g]$ at one of the smaller orders. Suppose the exterior event described by a contraction $B$ has baseline fraction $p_B=\norm{BF}^2/\norm F^2>0$. If the unit vectors obtained by normalizing $BF$ and $B(F+G)$ differ by at least $\epsilon>0$, the proof of Corollary~\ref{selection} gives
+Small norm need not imply small distinguishability after separate normalization. Consider the baseline and perturbation above. Suppose the exterior event described by a contraction $B$ has baseline fraction $p_B=\norm{BF}^2/\norm F^2>0$. If the unit vectors obtained by normalizing $BF$ and $B(F+G)$ differ by at least $\epsilon>0$, the proof of Corollary~\ref{selection} gives
 \begin{equation}\label{cost}
  p_B\le \frac{4}{\epsilon^2}\frac{\norm G^2}{\norm F^2}.
 \end{equation}
-This necessary condition also holds for a separation of at least $\epsilon$ in pure-state trace distance, which is bounded by the vector distance. A strict placement perturbation therefore requires $p_B=O(\log^{-4}\lambda)$ for order-one conditional separation. For a triangle perturbation the corresponding upper bound is $O(\log^{-2}\lambda)$.
+This necessary condition also holds for a separation of at least $\epsilon$ in pure-state trace distance, which is bounded by the vector distance. For order-one conditional separation, \eqref{regsize} gives $p_B=O(\log^{-4}\lambda)$, while \eqref{trisize} gives $p_B=O(\log^{-2}\lambda)$. From loss of the leading term alone one obtains only $p_B=o(1)$.
 
 \paragraph{Sharpness in the exterior Hilbert space.}
 For $0<\eta=\norm G/\norm F\le1$ let $P$ project onto $F$ and take $B=\eta P+(I-P)$. Then $p_B=\eta^2$. Suppose $\norm{(I-P)G}\ge c\norm G$ for some fixed $c>0$. The trace distance of the two conditional pure states is
@@ -365,15 +381,16 @@ A curved old response thus coexists with collapsed new triangles under the state
 Conclusion & Inputs to check independently\\
 \midrule
 Exterior amplitude & A and B for the compact law, then C for the norm limit. D supplies the absolute integral.\\[3pt]
-Measured branch weights & The norm limit and separated gradients. Normalized probabilities also require $Z>0$.\\[3pt]
+Measured branch weights & The norm limit and separated gradients. Normalized probabilities for $g$ require $Z[g]>0$.\\[3pt]
 Regular coarse lengths & Endpoint exclusion, inverse slopes and common-sign comparisons in \ref{app:branch} and \ref{app:observables}.\\[3pt]
+Selection rates & A positive baseline $Z[1]$ and the separate norm bound \eqref{regsize} or \eqref{trisize}.\\[3pt]
 Positive curved fraction & Cut and line identifications \ref{app:cut}--\ref{app:line}, rank identification \ref{app:rankbridge} and a common patch \ref{app:common}.\\
 \bottomrule
 \end{tabular}
 \end{center}
 Appendix \ref{proof:10} gives the controls and reproduction instructions. The \notes{} for all thirteen suites are pinned to the second revision below.\par\smallskip\noindent{\small
 Research\quad\texttt{011d7cd5f4c33bdea5a53adc5ee72401ff0ccf99}\\
-Julia code\quad\texttt{dc58c820932d0d06800f4774c7bb846e30c146a9}}\smallskip
+Julia code\quad\texttt{2242e60f7cf0bd7ca89e558654ba5f3df8388cdf}}\smallskip
 \par\noindent The checks cover rank, endpoints, packet identities and shell estimates on specified models. They do not certify the uniform estimates on the original integral. The deterministic moment proof uses no inherited statistical confidence assumption (\ref{proof:10}).
 
 Jan Erik Sola Foss used OpenAI GPT-6.3 through Codex for research, derivations, implementation, analysis and manuscript preparation. Earlier stages of the research program used GPT-6.2. The author is responsible for the claims.
