@@ -1,0 +1,54 @@
+\section{Algebraic lift and real rank}
+\begin{lemma}[Area radicals and specialization]\label{lift}
+On the unrestricted space of developed old vertex positions over $\C$, the squared doubled areas of distinct triangles have independent square classes. A nonzero specialization of a rational expression in those positions, $i$, and the area radicals, at which all its denominators are units, certifies nonidentity if the same polynomial relations are respected and coefficients are reduced in a localized integral ring.
+\end{lemma}
+\begin{proof}
+For independent edge differences $u,v$ the polynomial $p=u^2v^2-(u\cdot v)^2$ is primitive over $\C[u]$ since the off-diagonal coefficients include all pairwise coordinate products with no common factor. Its generic rank as a quadratic in $v$ is three, so even two linear factors over the algebraic closure of $\C(u)$ cannot give it. Gauss's lemma and a linear change of free positions prove irreducibility. Distinct old triangles involve different vertex sets and give nonassociated irreducibles. Valuation at each irreducible proves square-class independence. Thus the ring obtained by adjoining the square roots has the square-free monomials as a free basis over the polynomial ring, and embeds in the multiquadratic field. For the edge specialization $o=(1-\tau)p+\tau q$, subareas on $pql$ are signed multiples of the \emph{same} radical. On the interior interval use $\tau$ and $1-\tau$. Other new triangles $ojk$ with $j,k$ outside the edge use two independent differences over $\C(\tau)$, with support $\{p,q,j,k\}$. Different outside pairs have different support. The vanished triangle is omitted. These are all cases, so the argument extends over $\C(\tau)$.
+
+Clear denominators in the integral ring with $i^2=-1$ and these monic relations. An identity in characteristic zero has zero reduced numerator in the free basis, hence also under any specialization respecting the relations and denominators. Contraposition proves the claim. The specialization need not be a real geometry. A nonzero germ on this connected algebraic cover cannot vanish on an open real position chart with a fixed analytic choice of roots. Complexify the real coordinates and apply the one-variable identity theorem successively.
+\end{proof}
+
+\paragraph{How to read the exact calculations.}
+Use $\mathbb F_{1000003}[i]$, $i^2=-1$ (the prime is $3$ modulo four). In vertex order fill the four coordinates per old vertex by $s_0=701$, $s_{k+1}=48271s_k\bmod 2147483647$, reducing the resulting integers in the prime field. The Julia code implements the field in \texttt{slide\_field.jl}. The area roots use the power $(p+1)/4$ for a square and $i$ times the same power otherwise. For a nonsquare $a$, Euler's criterion gives $(a^{(p+1)/4})^2=-a$, verifying the second branch. Operate in the resulting field by exact inverses. Real-locus conjugate rows are formed \emph{before} specialization by reversing the incidence signs, with unchanged radicals. Applying Frobenius to the final matrix would also act on nonsquare area roots and would test a different assertion.
+
+The developed spinor representation uses $X(u)=u^0 I+\vec u\cdot\sigma$ and the Pauli matrices. With $U=\operatorname{adj} X(u) X(v)$ and $A^2=u^2v^2-(u\cdot v)^2$, the traceless part $W=i(U-\tr(U)I/2)$ satisfies $W^2=A^2 I$ by Cayley--Hamilton. The two projectors $(I\pm W/A)/2$ and unnormalized normal matrices from the three-edge minors avoid adjoining normalized volume roots. Use dual rows rather than conjugating a field value. Each elimination in the supplied programs uses a linear solve or a pivot minor. The claim certified by Lemma~\ref{lift} is about those algebraic matrices. Identifying the chosen polar frame, real log convention and omitted gauge directions with the geometric Hessian is a separate task.
+
+\begin{proposition}[Interpretation of the two certificates]\label{cert}
+Assume the code matrices are the algebraic cut and developed derivatives in Problems~\ref{cut} and \ref{line}, up to invertible row changes and nonzero factors fixed on the differentiated slice. The following exact calculations suffice for the indicated nonidentity statements.
+\end{proposition}
+\begin{proof}
+For Lemma~\ref{odd} take $pq=12$, $i,j,k=3,5,6$ and $\tau=3/5$. In the raw logarithm convention use the update $M$, first-leg covariance $G$ and $V=\operatorname{diag}(2,3,5)-G$. Compute $P=\det(H_{\rm priv})\det(I+VM)$ and $(N,R)$ as $P$ times entries $(jj,jk)$ of $M(I+VM)^{-1}$. This parameter substitution requires an invertible diagonal congruence and a constant diagonal translation in the free variables. The finite field does not test positivity of this change. Under the stated identification it preserves nonidentity in the diagonal parameters.
+
+The two reduced walls are $1,720016$. The calculation in \texttt{odd\_period\_check.jl} interpolates from five arguments and compares at $1,\ldots,37$. The bordered determinant has at most 18 varying rows with entries of powers $-1,0,1$, hence clearing by $t^{18}$ gives degree at most 36, including the comparison polynomial. The 37 distinct comparisons determine the reduced expression. This interpolation does not prove the proposed quartic degree over characteristic zero. That is required in Problem~\ref{line}. The constant and leading coefficients of $P$ are $836665+256965i$ and $844868+262335i$. The resultant with $P'$ and evaluations at both walls are nonzero. The degree-$29$ matrix determinants with $jj$ and $kk$ derivatives respectively are
+\[
+ 626510+868592i,\qquad121307+388561i .
+\]
+The checks include multiplication by the computed inverses. Only one nonzero determinant is needed. By Lemma~\ref{lift}, after excluding proper algebraic exceptions, the polynomial tests hold for generic $\tau$ and generic free diagonal entries. A nonzero polynomial cannot vanish on the whole diagonal ball. Relabeling the five parent vertices changes ordering and possibly conjugates a signed chart. The same implication for a different edge requires the transported cut conventions. The real certificate applies on an interval, without identifying $3/5$ with a point in that interval.
+
+For the rank calculation write $H$ for the full bare matrix with the five columns $E^t$ extended by zero on the eliminated inner variables. Take $f=(1,4,5)$ and the spin column $e_f$. For
+\[
+ Z=H^{-1}[E^t,e_f],\qquad Y_f=EH^{-1}e_f
+\]
+the variation of the contracted block is $-Z^t(dH)Z$ at fixed columns. This follows by differentiating $HH^{-1}=I$. The calculation in \texttt{boost\_reach\_check.jl} takes the upper triangle of the leading five-by-five block in row order and the first five entries of the sixth column. Stack the same twenty rows with the reversed-sign rows. Differentiate in the four position components at vertex 4 and then at vertices 7 through 15. These are forty directions leaving the parent fixed. The successive leading minors for the first 15, 20 and 40 rows and columns are
+\[
+ 186259+915211i,\qquad919245+873156i,\qquad228228+541173i.
+\]
+Both gauges and the weighted simultaneous derivative reproduce the columns. Thus the stacked minor involving $dY_f$ is not identically zero. It has not yet been shown nonzero for the logarithmic force. This is the purpose of the next lemma.
+\end{proof}
+
+\begin{lemma}[One logarithmic period]\label{boost}
+Suppose the developed exterior force is $z_0=\sum_g b_gY_g$, $b_g=\kappa_g\log t_g+\mathrm{const}$ real on the physical chart with nonzero constants $\kappa_g$ and
+\[
+ t_g=(h_g+A_gV_g)/(h_g-A_gV_g).
+\]
+Here $h_g=\tr(\operatorname{adj}(P_g)Q_g)/2$ for the two endpoint normal matrices and $V_g$ is the signed determinant of their four-edge union. Assume these are in the unnormalized convention where $h_g^2-\det P_g\det Q_g=A_g^2 V_g^2$. If the 40-row certificate of Proposition~\ref{cert} applies, $d_y(C,z_0)$ has real rank forty at generic developed points.
+\end{lemma}
+\begin{proof}
+The endpoint ratio is the eigenvalue ratio by the quadratic characteristic equation. The stated discriminant identity follows when the normals are the dual wedges of the three edges. Project the two extra vectors into the Lorentzian normal plane of the triangle. The two perpendiculars differ in scale from the normals by the doubled area. Their Gram determinant is minus the squared two-dimensional determinant, and $V_g$ is that determinant times $A_g$, up to sign. Thus a flip of $A_f$ inverts only $t_f$. For the indicated boundary triangle the two endpoint tetrahedra have distinct opposite vertices. Vary one of them transverse to the triangle at fixed other endpoint. The relative rapidity changes, so $t_f$ is nonconstant.
+
+Complexify the real germs of all algebraic entries and their real-locus conjugates. The common real $b_f$ occurs in both stacks. Since $db_g$ is algebraic, the determinant with rows for $dz_0$ is a polynomial of degree at most ten in $b_f$, with degree-ten coefficient the computed stack for $dY_f$. Choose a generic algebraic point where that coefficient is nonzero. On the connected radical cover there is a loop with nonzero winding of $t_f$. Indeed restrict to a generic curve on which the function varies, normalize and compactify, and circle a pole, avoiding the other excluded divisors. Connect back to the point by a path and its inverse. The image under the radical flip reverses that winding and preserves all others. Transport the image loop to the base point and concatenate its inverse with the first loop. All algebraic entries return, other boosts are restored and $b_f$ changes by $4\pi i k\kappa_f$, $k\ne0$. An identically vanishing determinant would then vanish for infinitely many arguments of a nonzero polynomial. On the real chart the stacked conjugate rows are an invertible recombination of real and imaginary rows. The real analytic zero set is null on each open chart by complexification and the same derivative-cover argument as in S3.
+\end{proof}
+
+\begin{testcase}[Bridge from the array to the field calculation]\label{rankbridge}
+Verify directly from \eqref{wedge} the real normal forms and logarithm signs used by the programs, including reversal of all incidence signs at fixed area roots. In particular, when varying exterior vertices at fixed parent, prove that the contracted mismatch lift $E$ is constant in the chosen cut gauge, or include the two $dE$ terms. Establish telescoping of the old force to the endpoint ratios for the actual projected spin columns. For the period certificate verify the diagonal change of basis and single quartic denominator in characteristic zero, with the same relative phases on all strict components. A nonzero modular minor alone cannot settle these identifications.
+\end{testcase}

@@ -1,0 +1,82 @@
+\section{A signed measure and a nonzero moment}
+For the rest of the supplement restrict to one link and the regular vacuum row. Write $\ell$ for the ten parent lengths and $y$ for remaining coordinates on the vacuum section. Symbols $C,L$ in this section denote matrices, distinct from the character and the shell logarithm. Transposes in a complex quadratic form are bilinear.
+
+\begin{lemma}[Feedback elimination]\label{feedback}
+Let $B_0$ be the bare exterior normal matrix, $E$ the five mismatch rows, $g$ a fixed inner compression, and suppose the refined matrix is $B_0+E^t D E$ with $D=L(I+gL)^{-1}$. Set
+\[
+ V=EB_0^{-1}E^t,\quad C=g+V,\quad z_0=EB_0^{-1}b_0 ,
+\]
+where $b_0$ is the real boost force. For symmetric matrices with $\norm g,\norm C<1$, $\norm L\le1$, the determinant ratio is $\det(I+CL)/\det(I+gL)$ and the correction to the source exponent is $T^2 z_0^t L(I+CL)^{-1}z_0/2$.
+\end{lemma}
+\begin{proof}
+Use $\det(I+AB)=\det(I+BA)$ and $I+VD=(I+CL)(I+gL)^{-1}$. Direct multiplication gives the inverse correction $-B_0^{-1}E^tD(I+VD)^{-1}EB_0^{-1}$. Contract with $iTb_0$. No invertibility of $D$ is needed. Along $g+tV$ the strict ball is convex. The square root on this path is the quotient of the two roots continued from zero. A separate sign from the inner density cannot be dropped.
+\end{proof}
+
+\begin{testcase}[Identification of the cut Gaussian]\label{cut}
+Cut the five old tetrahedra in a common gauge with independent coherent resolutions at both ends of every shared face. At fixed crossing spins the twenty rays have forty real coordinates less fifteen rotations. Keep all ten crossing spins, giving a 35-variable cut. Verify on the true inner complements that the refined minus bare cut Schur form is $E^tDE$, that the force is the same after the inner elimination, and that $E,g$ can be fixed at fixed parent. Establish the norms of Lemma~\ref{feedback} in a single unit polar convention. Verify that the remaining factor, including the ratio of inner determinant roots, both scalar signatures, the trace of the shrinking face and all line-dependent Jacobians, consists of a nonzero common factor times a finite complex measure $d\mu_\ell$ independent of $y$. This must hold on both exterior portions of the lines as well as the interior portions. Proving the determinant identity alone cannot prove that independence.
+\end{testcase}
+
+Under this identification the reduced coefficient is
+\[
+ F_\ell(C,Tz_0),\qquad
+ F_\ell(W,z)=\int \frac{\exp(z^tL(I+WL)^{-1}z/2)}
+                                {\sqrt{\det(I+WL)}}\,d\mu_\ell .
+\]
+It is holomorphic for symmetric $\norm W<1$ and all $z\in\C^5$ by uniform bounds on compact subsets. The singular values of $I+WL$ are at least $1-\norm W$.
+
+\begin{testcase}[Structure of a single line]\label{line}
+For each edge $pq$ with complementary triple $i,j,k$, require that $L$ is supported on the triple. On line $i$ require $L_{ij}=L_{ik}=0$ and, up to a fixed unit phase, $L_{ii}=f(\tau)$ independent of boost. In the rest frame of $pqjk$ write the oriented area normals as $u,v,a,b$ with $u,v$ through $pq$, $s=u+v=-a-b$. The candidate scalar is
+\[
+ f=c_d/(c_d+c_P+c_Q),\qquad
+ 2c_t=\min_r\sum_{l=1}^4|X_l-r\times n_l|^2/|n_l|,
+\]
+where $X$ rotates the first pair by generator $-s$ and vanishes on the last pair. The lists are $(u,v,a,b)$, $(-\tau u,-\tau v,-a,a+\tau s)$ and $((\tau-1)u,(\tau-1)v,-b,-a-\tau s)$. The three-dimensional normal matrix of this minimum is $\sum_l(|n_l|I-n_ln_l^t/|n_l|)$, positive definite since the normals are not parallel. A zero minimum would require the rotation to fix the last two independent normals and to move the first pair. Thus $0<f<1$ on strict intervals.
+
+Require the following additional identification of the boost integral. In the squared slope parameter $t>0$, for a symmetric matrix $W$ on the triple, integrating the determinant weight against the line measure gives, up to a common nonzero factor,
+\begin{equation}\label{period}
+ I(W)=\int_0^\infty\frac{t\,dt}{\sqrt{|A(t)|}\sqrt{P_W(t)}},
+ \quad A=t(t-\alpha)(t-\beta),\quad 0<\alpha<\beta ,
+ \qquad
+ P_W=P_C\frac{\det(I+WL)}{\det(I+CL)} .
+\end{equation}
+Here $P_W$ must be a polynomial of degree four, with nonzero end coefficients and no positive root throughout the open ball. The root of $P_W$ must be continuous through the two walls. Establish $I(C)\ne0$ for the reference feedback, for instance by placing the integrand in one strict rotated half-plane. For applying the endpoint argument below, the line moment densities must be real analytic in position on each strict interval with the stated support. These conditions concern the extracted complex density before taking any absolute squares. None follows merely from $L$ being a contraction.
+\end{testcase}
+
+\begin{lemma}[An odd period certificate]\label{odd}
+At a diagonal $W$ in the ball put $P=P_W$, $N=\partial_{w_j}P$ and $R=\partial_y P_{W+y(e_je_k^t+e_ke_j^t)}|_{y=0}/2$. Assume $P$ squarefree and coprime to $A$. Form a matrix in monomial degrees $0,\ldots,29$ with columns
+\[
+ \begin{array}{ll}
+ t R N^r P^{5-r}, &0\le r\le5,\\
+ 2AP(t^l)' +(A'P-11AP')t^l,&0\le l<24.
+ \end{array}
+\]
+Under Problem~\ref{line}, nonsingularity implies that the series $\int\exp(z^t Lz/2)\,d\mu_{\ell,\tau}$ on this line has a term odd in both $z_j,z_k$.
+\end{lemma}
+\begin{proof}
+Suppose all odd-pair coefficients vanish. The determinant weight at diagonal $W$ is the Gaussian series obtained by applying $\exp(-\sum w_a\partial_a^2/2)$ at $z=0$ to $\exp(z^tLz/2)$. This identity follows by completing a real Gaussian square for small negative diagonal entries and continuing analytically. A symmetric off-diagonal derivative inserts $-\partial_j\partial_k$. Series near zero can be integrated by boundedness of $L$ and finite variation, then continued. Since the singleton factor is independent of the boost, all derivatives once in $y$ and $r$ times in $w_j$ vanish. By determinant multilinearity $P$ is affine in $w_j$ and $R$ independent of $w_j$ (each cross entry uses its row or column). Thus the periods with integrands $t R N^r/(\sqrt{|A|}P^{r+3/2})$ vanish.
+
+Put $Y^2=AP$. Join 0 to infinity along the positive line detouring around $\alpha,\beta$ on opposite sides. Take the boundary of a thin slit neighborhood on the sphere enclosing just the two endpoint branch points, avoiding all roots of $P$. A branch of $Y$ exists on the collar since total monodromy is even. The two banks have opposite signs by a turn around zero. Normalize their combined integral to the real first interval. Passing a simple wall multiplies the inverse root by $i$ or $-i$ according to the detour, and the opposite detour undoes the factor. The two contours give interval weights $(1,i,1)$ and $(1,-i,1)$, so combine them with $(1-i)/2,(1+i)/2$. For the six integrable columns the turns at the walls vanish by inverse square root integrability, and at the ends the differential is $O(\sqrt{s})\,ds$ for $s=t$ or $1/t$. Keep the contours fixed for all remaining algebra.
+
+At denominator $P^6Y$ the last 24 columns are exact differentials $2\,d(t^lY/P^6)$. Invertibility would force the combined functional to vanish for every polynomial of degree at most 29 at this denominator. Taking $t^aP^6$ for $0\le a\le5$ gives vanishing at denominator $Y$ through degree five. Subtract $2\,d(t^lY)$ successively, whose numerator at that denominator has degree $l+6$ with leading coefficient $(2l+7)\operatorname{lc}(AP)$. This covers every degree. At denominator $P^m Y$, $m\ge1$, the numerator of $2\,d(hY/P^m)$ modulo $P$ is $(1-2m)AP'h$. Coprimality permits any remainder, lowering $m$ inductively. All derivatives of the integrand of \eqref{period} on the fixed loops now have zero period by polynomiality. Hence $I$ vanishes on a neighborhood and by continuation also at $C$, a contradiction. No divergent polynomial has been integrated on the open real ray.
+\end{proof}
+
+\begin{lemma}[Movable walls and signed moments]\label{walls}
+Assume Problem~\ref{line} and the odd certificate on a generic interior point of a line. Suppose the nonzero pair coefficient is analytic on the strict intervals and not identically zero on the interval from zero to the first interior height wall. Then for generic parent lengths in the two-wall family, $F_\ell(\cdot,0)$ is not identically zero.
+\end{lemma}
+\begin{proof}
+The scalar $f$ is piecewise analytic semialgebraic by the positive matrix formula. At $\tau\downarrow0$, $c_P\to0$ by using the zero rotation and $c_Q\to c_d$, so $f\to1/2$. At the regular tetrahedron take
+\[
+ u=(1,1,1),\quad v=(1,-1,-1),\quad a=(-1,1,-1),\quad b=(-1,-1,1).
+\]
+Substitute into the minimum, eliminating the direction $(0,1,-1)/\sqrt2$ by a two-by-two Schur complement. At $\tau=1/2$ the two first-coordinate penalties in $d$ are both $4/\sqrt3$, and in $P,Q$ they are $m=2/\sqrt3$ and $r=m+\sqrt2-(2/3)/(\sqrt3+1/\sqrt3)$. Minimizing $m(2-x)^2+rx^2$ gives $c_P=c_Q=2mr/(m+r)$, $c_d=4/\sqrt3$. Hence $f(1/2)=(m+r)/(m+3r)<1/2$. Analyticity in the connected positive tetrahedral Gram cone gives nonconstancy on the interior interval generically.
+
+At a generic projected parent choose two vertices $p,q$ with coefficients of the same sign in its unique spatial affine dependence. Their segment crosses the plane of the other three. After small positive time compression its two normal projections are spacelike in opposite components and independent. The segment crosses both null lines. To move the two crossings keep $pqjk$ fixed. In the normal three-space of $jk$ put $P,Q$ in a spatial plane, $x(\tau)=(1-\tau)P+\tau Q$ and the remaining vertex at $(u,T_i)$. Direct projection gives
+\[
+ q_{pq}(\tau)=\frac{\det(u,x(\tau))^2-T_i^2 |x(\tau)|^2}{|u|^2-T_i^2}.
+\]
+The directions of the roots differ from that of $u$ by $\pm\arcsin(|T_i|/|u|)$ modulo $\pi$. Since $\det(P,Q)\ne0$, changing the angle and ratio moves the two endpoints independently without changing $f$.
+
+Write $a_0$ for the first crossing. Avoid the finite set of critical, constant-piece and limiting endpoint values of $f$ and also the value at the other moving endpoint. This is possible by the independent variation, semialgebraicity and interior nonconstancy. Let $g(\tau)$ be the selected odd coefficient density. If its pushforward by $f$ were zero, the sum of densities of all other inverse branches near $f(a_0)$ would vanish on the side with no endpoint branch. Those densities are analytic through the value (use $g/|f'|$ on each inverse branch). Their sum must vanish on both sides, forcing the single endpoint density to vanish on an interval, impossible. Thus the pushforward is a nonzero finite measure on $[0,1]$ with no atom at zero. Some positive integer moment is nonzero by polynomial approximation applied to the measure multiplied by the coordinate.
+
+This moment gives a coefficient with positive even degree in $z_i$ and odd degrees in $z_j,z_k$. The other singleton choices miss that parity, and every other edge misses a variable. A fixed unit phase on the singleton multiplies this coefficient by a nonzero constant. Finally put $W=-zz^t$ near zero. The determinant lemma gives $(1-z^t Lz)^{-1/2}$ whose homogeneous components are nonzero multiples of those of the exponential. Thus $F_\ell(W,0)$ cannot vanish identically.
+\end{proof}

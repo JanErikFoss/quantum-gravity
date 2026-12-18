@@ -1,0 +1,39 @@
+\section{Audit, related work and reproduction}
+\paragraph{Statistical scope.}
+There is no statistical confidence level in the implication proved here. The earlier calculation called R292 used sampled profile events from R286, with nominal joint coverage at least $0.92$ under sampling, numerical bias and quadrature hypotheses. R319 inherited them for a polar selection statement at $\gamma=0.37$ with vacuum exterior on a refined rim. Those estimates would be conditional if invoked. Neither a polar-sector winner, a calibrated vertex lower bound nor a vacuum normalization from that strip occurs in S1--S9. In particular Lemma~\ref{endpoint} proves the needed magnetic inequality without the sampled score tests in earlier angular studies. Theorem~\ref{moment} proves the fixed-scale tail directly. The unresolved stationary and uniform estimates are deterministic proof obligations. Their absence cannot be quantified by a success probability from the older experiments.
+
+\paragraph{Comparison with the literature.}
+P.~Don\`a and P.~Frisoni, \emph{Summing bulk quantum numbers with Monte Carlo in spin foam theories}, \arx{2302.00072}, Eq.~(4), Appendix A and conclusions, study the same local vertex-renormalization combinatorics numerically. They report evidence for convergence using boundary spin $1/2$, $\gamma=0.1$, common face cutoff $K\le10$ and extrapolation from virtual truncation $\Delta l=10$. The explicit intermediate dimension in their pairing is consistent with S1. For intermediate dimension $l$, a raw pair of Wigner $3jm$ tensors is two isometries joined by a signed reversal divided by $l$. Its squared norm is $l/l^2=1/l$. Thus $\sum_l l|R_l\rangle\langle R_l|=\sum_l |W_l\rangle\langle W_l|$ with $W_l=\sqrt l R_l$. A second dimension in the orthonormal basis changes the array. Proposition~\ref{ten} concerns the direct projected wedges and neither controls a virtual truncation nor uses a Monte Carlo inference.
+
+D.~Qu, S.~Tobin, H.~Liu and M.~Han, \emph{Numerical Implementation and Tests of the Quadratic Effective Action for Lorentzian Spinfoam Amplitudes}, \arx{2611.25031}, test the Regge term and quadratic curvature correction about flat data, including a $1$--$5$ move and a refinement. Their comparison with nonlinear complex critical values at perturbed fixed lengths tests a local expansion in length displacement. Here the issue is the weight of a regular branch relative to other real-cycle contributions after summation, including vanishing area ratios. A local action remainder does not give the joint angular bound of Problem~\ref{edgeproblem}. Conversely, the packet statement does not determine their quadratic effective-action coefficients. We claim no priority for small-$\gamma$ Regge asymptotics or for studying the subdivision.
+
+\paragraph{Computational controls.}
+From \texttt{supplement/julia} use Julia 1.12.3 with standard libraries and one BLAS thread. For every stem in the table run the following, replacing \texttt{STEM} with the chosen name.
+\begin{center}
+\small\verb|julia --startup-file=no --threads=1 -O1 --check-bounds=yes|\\[-2pt]
+\verb|    STEM_check.jl --local-only|
+\end{center}
+The two displayed lines form one command. The adjacent README gives copyable commands. Local mode avoids transitive research replays. No sampling service, private data, field embedding lookup or external register is required.
+\begin{center}\small
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Stem & Passes & Scope of comparison\\
+\midrule
+\texttt{unrestricted\_trace}&53&Packet and orientation identities\\
+\texttt{null\_threshold}&617&Moving walls and a cancellation control\\
+\texttt{geometry\_reach}&69&Fifteen complex columns\\
+\texttt{boost\_reach}&4072&Stacked derivative and gauge comparison\\
+\texttt{edge\_trace}&11809&Recombination, dyadic models\\
+\texttt{exterior\_tail}&13301&Displacement and folded rows\\
+\texttt{relative\_tail}&12625&Strips, shifts, product costs\\
+\texttt{projected\_radial}&1076&Projected derivatives and failure cases\\
+\texttt{positive\_tail}&996&Thin regions and mixed kernels\\
+\texttt{singleton}&3738&Isolated scalar on individual lines\\
+\texttt{odd\_period}&289&Exact odd-period columns\\
+\texttt{edge\_mass}&151&Radial powers and ray tests, including 47 shared\\
+\texttt{exterior\_recovery}&2936&Polynomial recovery and boundary jets\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are assertions in 13 test invocations, many on the same identity. They are not independent trials. The modular nonidentity deductions apply to the displayed algebraic models, subject to Problem~\ref{rankbridge}. The floating-point and quadrature examples are diagnostics. No check integrates the full growing complex. For provenance, the paired research snapshot is \texttt{011d7cd5f4c33bdea5a53adc5ee72401ff0ccf99}. OpenAI GPT-6.3 through Codex assisted the derivations, code, analysis and writing. Earlier work used GPT-6.2.
+\end{document}

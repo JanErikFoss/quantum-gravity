@@ -1,13 +1,26 @@
-# Reproducing the exterior expansion checks
+# Mathematical supplement and reproducibility
 
-This supplement accompanies *Curved Regge response and degenerate refinement in Lorentzian EPRL spin foams*. The derivations and Julia sources come from research commit `011d7cd5f4c33bdea5a53adc5ee72401ff0ccf99`, under `Quantum gravity research/experiments/113-bulk-tensors`. This identifier belongs to the separate research repository. No access to it is needed for the nine checks below.
+[Read the mathematical supplement](proofs-and-dependencies.pdf) · [Article](../curved-regge-response-and-degenerate-refinement-in-lorentzian-eprl-spin-foams.pdf) · [Supplement source](latex/proofs-and-dependencies.tex)
+
+The article and supplement form the review copy. No research register is required. A **verification problem** in the supplement is an open input to a stated implication. The proposed example remains conditional.
+
+| Question | Independent reading path |
+| --- | --- |
+| Which array and limits? | Constructions S1.1–S1.2 and Lemma S1.3 fix the conventions. Theorem S2.5 proves a deterministic moment at fixed scale. |
+| What is established about old stationary data? | S3.1–S3.4 treat the geometric family. S3.5 asks whether the original cycle reduces to that family. |
+| Does the compact law survive removing the cutoff? | S4.2, S5.3 and S6.2 list the unverified uniform estimates. S4.3, S5.4 and S6.3 give the deductions from them. |
+| Does the regular curved term survive cancellation? | S7.2–S7.3 and S8.4 specify the missing identifications. S7.4–S7.5 and S8–S9 separate the signed moment, rank and simultaneous patch questions. S9.3 is still open. |
+| Where do numerical results enter? | S10 distinguishes exact finite calculations, diagnostic checks and earlier statistical inputs. |
+
+The Julia sources and archived notes come from research commit `011d7cd5f4c33bdea5a53adc5ee72401ff0ccf99`, under `Quantum gravity research/experiments/113-bulk-tensors`. This identifier belongs to the separate research repository. No access to it is needed for the thirteen checks below. The article cites a separate Git commit in this repository that fixes this review supplement.
 
 ## What the checks cover
 
-Run from this directory with Julia 1.12.3 and its standard libraries. The files here are the local checks and their dependencies. The `--local-only` switch excludes recursive replay of earlier studies in the research archive.
+Use Julia 1.12.3 and its standard libraries. Run the following in a POSIX shell from the supplement directory. In PowerShell replace the export line with `$env:OPENBLAS_NUM_THREADS='1'`. The files here are the local checks and their dependencies. The `--local-only` switch excludes recursive replay of earlier studies in the research archive.
 
 ```sh
 cd julia
+export OPENBLAS_NUM_THREADS=1
 julia --startup-file=no --threads=1 -O1 --check-bounds=yes unrestricted_trace_check.jl --local-only
 julia --startup-file=no --threads=1 -O1 --check-bounds=yes null_threshold_check.jl --local-only
 julia --startup-file=no --threads=1 -O1 --check-bounds=yes geometry_reach_check.jl --local-only
@@ -17,6 +30,10 @@ julia --startup-file=no --threads=1 -O1 --check-bounds=yes exterior_tail_check.j
 julia --startup-file=no --threads=1 -O1 --check-bounds=yes relative_tail_check.jl --local-only
 julia --startup-file=no --threads=1 -O1 --check-bounds=yes projected_radial_check.jl --local-only
 julia --startup-file=no --threads=1 -O1 --check-bounds=yes positive_tail_check.jl --local-only
+julia --startup-file=no --threads=1 -O1 --check-bounds=yes singleton_check.jl --local-only
+julia --startup-file=no --threads=1 -O1 --check-bounds=yes odd_period_check.jl --local-only
+julia --startup-file=no --threads=1 -O1 --check-bounds=yes edge_mass_check.jl --local-only
+julia --startup-file=no --threads=1 -O1 --check-bounds=yes exterior_recovery_check.jl --local-only
 ```
 
 | Check | Expected passes | Diagnostic |
@@ -30,12 +47,27 @@ julia --startup-file=no --threads=1 -O1 --check-bounds=yes positive_tail_check.j
 | [Relative collars](julia/relative_tail_check.jl) | 12,625 | Angular strips and displacement bounds |
 | [Projected radius](julia/projected_radial_check.jl) | 1,076 | Derivative tests and counterexamples |
 | [Positive shells](julia/positive_tail_check.jl) | 996 | Strip integrals, mixed kernel and a moving amplitude |
+| [Isolated scalar](julia/singleton_check.jl) | 3,738 | Boost independence and support of the scalar in a line model |
+| [Odd period](julia/odd_period_check.jl) | 289 | The two determinants in S8.2 are 626510 + 868592 i and 121307 + 388561 i |
+| [Residue tail](julia/edge_mass_check.jl) | 151 | Ray and quotient tests including 47 shared checks |
+| [Exterior recovery](julia/exterior_recovery_check.jl) | 2,936 | Polynomial reproduction, boundary derivatives and character controls |
 
-The nine local suites produced 44,618 passing assertions in total. Many are parameter sweeps of the same identity.
+The thirteen local suites produced 51,732 passing assertions in total. Many are parameter sweeps of the same identity.
 
 These are local identities, examples and algebraic rank tests. They neither evaluate the full spin sum numerically nor validate uniform asymptotic bounds. No precomputed run files are required.
 
-## Reading the estimates
+## Typesetting
+
+From the supplement directory with Tectonic 0.15.0 run both commands.
+
+```sh
+tectonic --outdir . latex/proofs-and-dependencies.tex
+tectonic --outdir .. latex/curved-regge-response-and-degenerate-refinement-in-lorentzian-eprl-spin-foams.tex
+```
+
+<details>
+<summary>Optional historical derivations and provenance</summary>
+
 
 The [selected notes](notes/) are verbatim UTF-8 source snapshots with a final .txt extension to preserve the original formulas, relative archive references and historical qualifications. R numbers are stable research identifiers. References inside the snapshots can point to earlier archive studies outside this selection. The table links the relevant included files. The archive is not a self-contained proof of every input to this draft.
 
@@ -57,6 +89,4 @@ The earlier momentum-selected calculation in R1489 is not itself an estimate in 
 * For the compact law read [R1427](notes/EDGE_INTERFERENCE.md.txt), [R1428](notes/EDGE_SUM.md.txt), [R1434](notes/COUPLED_ENDPOINT.md.txt), [R1550](notes/ORIENTATION_PAIR.md.txt) and [R1563](notes/PASSIVE_STRIPS.md.txt). The large-radius determinant calculation in [R1473](notes/EDGE_MASS.md.txt) concerns the extracted coefficient only.
 * For shell coverage see [R1474](notes/HOMOGENEOUS_SUPPORT.md.txt), [R1475](notes/PROJECTED_REGGE.md.txt) and [R1487](notes/MISSING_CYCLE.md.txt). Compare [R1477](notes/REGULAR_SHELL.md.txt), [R1482](notes/DOUBLE_SHELL.md.txt), [R1483](notes/POSITIVE_SHELL.md.txt) and [R1565](notes/SLIDE_MEASURE.md.txt) for the different stationary charts. The change to the exterior norm uses [R1570](notes/EXTERIOR_RECOVERY.md.txt).
 
-## Typesetting
-
-From the supplement directory, run `tectonic --outdir .. latex/curved-regge-response-and-degenerate-refinement-in-lorentzian-eprl-spin-foams.tex` with Tectonic 0.15.0. The diagram uses native LaTeX picture commands.
+</details>

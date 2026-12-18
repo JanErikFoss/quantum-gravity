@@ -1,0 +1,50 @@
+\section{Which generic conditions can be combined?}
+\begin{proposition}[Transfer to curved lengths]\label{transfer}
+Assume the matrix identification in Problem~\ref{rankbridge}. The full real rank condition, the two-wall condition and the regular vacuum section with nonzero deficit can be imposed together locally for one link, provided the reference box is a strict open set of developed positions as in S3.
+\end{proposition}
+\begin{proof}
+In a generic spatial projection any four of the five parent vertices are independent. The compatible two-wall edge of Lemma~\ref{walls} persists on an open set after small positive time compression. The determinant nonidentities of Lemmas~\ref{vac}, \ref{lift} and \ref{boost} cannot vanish on that open set. Intersect their full-measure sets there. At the resulting developed point, moving any vertex outside the parent preserves all ten parent lengths. For such a flat variation the hidden poles still solve the old equations, so by the implicit function theorem these variations are tangent to the actual vacuum section. In particular their boundary image at fixed $\ell$ carries the nonzero derivative minor. If a developed variation had zero exterior differential it would have zero pole differential by invertibility and hence zero derivative of any intrinsic response in the fixed gauge. Thus no extra forty-dimensional freedom of the physical controls has been assumed.
+
+The submersion of Lemma~\ref{vac} gives product coordinates $(\ell,y)$ near that point. By continuity of the regular Hessian solve, the forty-dimensional minor stays nonzero on a smaller product neighborhood. The deficit derivative of Lemma~\ref{vac} supplies curved points arbitrarily near it. Shrink there away from the zero of one deficit. By Fubini, exceptional parent lengths from the moment argument pull back to null sets. Proposition~\ref{branch} permits a final generic choice of exterior point and shrinking around its finite stationary list. This does not automatically cover exceptional sets defined on all compactified spin charts.
+\end{proof}
+
+\begin{lemma}[Zero avoidance]\label{avoid}
+On this product patch suppose the fixed-parent measure conditions and Lemma~\ref{walls} apply for almost all $\ell$. For almost all geometries the reduced row is nonzero simultaneously at every finite $T\ge0$, with a positive minimum in modulus on each compact $T$ interval.
+\end{lemma}
+\begin{proof}
+At a fixed good parent $F_\ell$ is a nonzero holomorphic function on complex dimension twenty. Its zeros lie in a countable union of real dimension 38 patches. At each zero use a predecessor of a first nonzero complex derivative and the regular level theorem. Map each patch times $T>0$ by $(W,z,T)\mapsto(W,z/T)$. Compact exhaustion gives a countable family of Lipschitz images of dimension at most 39, null in forty dimensions. The $T=0$ case uses the proper zero set of $F_\ell(\cdot,0)$ times $\C^5$. Pull back by the real submersion, using local coordinates and Fubini. Measurability follows for measurable coefficient families by taking the infimum on rational dense sets of compact intervals. Continuity gives the positive compact minimum. This assertion at zero concerns the continued coefficient only. There is no uniform-in-$T$ asymptotic remainder in this argument.
+\end{proof}
+
+\begin{testcase}[Simultaneous domain of the analytic estimates]\label{common}
+The transfer proposition concerns the regular vacuum section. To conclude positive weight in the full norm one needs the compact and shell comparisons also at \emph{every competing old section} on the same exterior patch. Supply a finite stratified cover of the normalized positive directions, the one-missing collars, vertex collisions and their ideal intersections, with the following tests.
+\begin{enumerate}
+\item At central length data verify the rank conditions in Problems~\ref{complete}, \ref{edgeproblem}, \ref{shell} and \ref{det} on the relevant normalized fibers. On every stratum where a monomial coordinate vanishes, show that the restrictions to the remaining free coordinates still project submersively to the old independent lengths, or give a separate estimate there. Normalized rapidity ends have to be included before cutting into log boxes.
+\item Show the exclusions have empty-interior closures in the actual central length domain, including after any required lift or projection. A lower-dimensional semialgebraic image has this property. A countable union of generic conditions, or a statement for almost every individual hidden length, need not provide an open neighborhood working for an entire pole box.
+\item Verify that the construction can put the whole signed pole box inside that neighborhood while retaining the developed rank and endpoint margins. In particular one needs the central margins chosen before making the second split narrow, with no loss of the needed simple-fold and noncollision tests. Then take the final exterior patch.
+\end{enumerate}
+If these conditions hold, properness on the compact normalized fibers and openness of full rank give finitely many charts with common margins. Cover the fiber by rank neighborhoods and project the compact complement, whose closed image omits the chosen base point. Shrink away from this image. On the resulting open set one can apply Proposition~\ref{transfer} and Lemma~\ref{avoid}. We have not established all three tests for this array. This is the precise difference between a generic rank result and an exhibited common domain of the unrestricted law.
+\end{testcase}
+
+\begin{proposition}[What follows for observables]\label{observables}
+Assume the signed list of Proposition~\ref{branch}, the compact expansion and C. The limiting normalized exterior intensity has the weights in the main paper when $Z>0$. With D and the cut, line, rank and common-domain identifications, the regular curved one-link pair has positive weight for a bump nonzero on the good patch.
+\end{proposition}
+\begin{proof}
+For a smooth cutoff at $M$ in new ratios, sum normalized dyadic errors beyond $M$ using C and growth $R^s$. The two intermediate series are bounded by $C M^{s-5}$. The high series starts at $\lambda^{1/10}$ and is $o(1)$ since $s<1/2$. Theorem~\ref{moment} pays the absolute remainder above $J^K$. For compact symbols, cross terms between distinct gradients go to zero by smooth approximation in $L^1$ and integration by parts. Thus the squared norm of a compact difference tends to the sum of the branch squared norms. The same tail bound makes the coefficient rows Cauchy, proving the unbounded expansion by completion. Proposition~\ref{tail} identifies their absolute line integral under D. Lemma~\ref{avoid} then gives a positive vacuum squared norm when integrated against the nonzero bump. It is the identification of the explicit row, not evaluation of a pointwise limit, that allows this step.
+
+More explicitly, write $a=(\alpha,\sigma)$, $A_a=bE_\alpha[g]$, $p_a=\sigma dS_\alpha$ and $Z=\sum_a\int |A_a|^2dx$ for a scalar symbol. For a smooth compact unit $L^2$ window $w$, apply the kernel
+\[
+ (\lambda/2\pi)^{h/2}\lambda^{h/4}w(\sqrt\lambda(x-X))
+ e^{-i\lambda p\cdot(x-X)}
+\]
+to $bK_J[g]/D_J$. This is an isometry by Plancherel in $p$ and integration in $X$. On the nearest-branch region of $a$ put $v=\sqrt\lambda(p-p_a(X))$. For that branch alone, after multiplying by $\lambda^{-h/4}$ for the Jacobian and removing its constant phase, the amplitude converges in $L^2(dX\,dv)$ to
+\[
+ A_a(X)(2\pi)^{-h/2}\int w(y)
+ e^{i\sigma y^t S_\alpha''(X)y/2-iv\cdot y}\,dy .
+\]
+Indeed substitute $x=X+y/\sqrt\lambda$. In the Fourier preimage the amplitude translation tends to zero in difference norm by $L^2$ continuity, and Taylor's cubic remainder tends uniformly to zero on the bounded window. Separated gradients place the discarded part at $|v|\gtrsim\sqrt\lambda$, of vanishing norm by strong convergence. Sum over the finite list. By Cauchy--Schwarz, intensities converge in $L^1$. The normalized branch weights are $\int|A_a|^2dx/Z$ and $v$ is tight on every positive branch.
+
+For the wing reading use the two partial diagonal derivatives of the incident cells at a trial pole, with all four choices of their signs. When testing a collapsed endpoint omit its incident block. A false endpoint or a distinct regular pole matching the remaining readings would match three independent blocks, excluded by the distinct-pole argument of Proposition~\ref{branch}. At a regular true pole at least one diagonal has nonzero slope by the same proof. A wrong sign tying the true value in one such block is generically excluded by a disjoint-edge derivative in the changed cell and a spare block for the actual pole equation. Locally the corresponding residual grows at least linearly. Off a neighborhood use compactness. Remaining link and rim momenta distinguish a wrong common sign by the equal-length argument. Hence momentum errors of order $\lambda^{-1/2}$ in probability yield the same length error and the threshold $\lambda^{-1/4}$ separates the finite list.
+\end{proof}
+
+\paragraph{Two additional size assumptions.}
+The lower-order cost examples of the article require the bounds $\norm{bK_J[g]}_2=O(P_J)$ for strict regular placement tests and $O(P_J\log\lambda)$ for positive compact tests avoiding zero ratios. The full edge law alone gives only $o(D_J)$ for the latter. The first order requires a nondegenerate scalar normal (a single real Gaussian power). The second permits a product critical phase with one additional logarithm. The model-specific uniform versions remain inputs. The algebraic selection inequality in the article is independent of them.

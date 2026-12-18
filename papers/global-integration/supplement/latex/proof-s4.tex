@@ -1,0 +1,50 @@
+\section{Compact symbols and the edge residue (B)}
+Write $P_J=J^{-789n-422}\lambda^{-(r+1)/2}$, $L_\lambda=1+\log\lambda$ and $D_J=P_J\log^2\lambda$. For a symbol smooth up to the closed positive orthant require that $R^{-s}g(R\,\cdot)$ be bounded in each fixed $C^k$ on a common compact annulus for $R\ge1$, with $0\le s<1/2$. We work in $\mathcal H=L^2(dx)$, absorbing $b$ in every estimate. Use one orientation representative per old pair. The opposite signature and action are accounted for only in the final oscillatory factors. No sign is summed incoherently within an individual edge.
+
+\begin{lemma}[Private lattice and scale]\label{grid}
+For a parity-compatible old list the ten new doubled spins admit sixteen parity extensions. Prescribing one bit leaves eight. The bulk lattice density in doubled variables is consequently $1/64$ in either slicing.
+\end{lemma}
+\begin{proof}
+Differences $p_{ij}$ on triangles $oij$ have $p_{ij}+p_{ik}+p_{jk}=0$ on every triple. Thus $p_{ij}=u_i+u_j$ with one common bit redundant. Existence follows by solving first for all triangles through vertex 1 and using the old tetrahedron equations on $1ijk$ for the remaining consistency. Each bit is a nonzero linear functional on the four free bits. Hence $16/2^{10}=8/2^9$. The density describes full classes. Near an admissibility boundary it is essential to establish a smooth extension before taking finite differences.
+\end{proof}
+
+\paragraph{Candidate residue in an exhausted chart.}
+For edge $pq$, write $Y=p+\tau(q-p)$, $m=N_{opq}/J$ and $\Lambda=\lambda m$. Denote by $q_{pq}$ the signed squared height over the opposite plane. Where $q_{pq}>0$ and $\tau\ne0,1$, use the three possible choices $i$ of the remaining vertex whose collinear port $pqoi$ carries the free boost $H$. For each use the signed incidence order of S1. The prescription for a single-polarity density $r_i(\tau,H)$ is as follows. Apply the first complex Gaussian at fixed old coordinates, using the full external Gaussian and its linear forcing. In transverse real coordinates with negative log Hessian $Q$ and linear imaginary source $iT u$, its multiplier in dimension $d$ is
+\[
+ (2\pi)^{d/2}\exp[-T^2u^t Q^{-1}u/2]\exp[-\tr\operatorname{Log} Q/2].
+\]
+This follows by completing the square for a real positive matrix and analytic continuation in the accretive cone, with $Q+\epsilon I$ used at an invertible boundary value. Include the chart Jacobian and transformed density from S1, the lattice factor of Lemma~\ref{grid} with the rescaling Jacobian, the real old stationary magnitude $(2\pi)^{r/2}/\sqrt{|\det S''|}$ and the angular normal magnitudes. In the triangle coefficient per $d\tau\,dm\,dH$ omit the remaining real scalar signature, multiply by $m$ and take the one-sided limit at zero. This prescription presupposes the existence and matching of the charts. It is not a closed evaluated formula for the density.
+
+\begin{testcase}[Local normal reduction and exhaustion]\label{edgeproblem}
+First justify the following dimension count at fixed $x$. With $v$ cells, $d=(5v-q)/2$ internal tetrahedra, $F$ internal and $b_{\rm ext}=2q$ exterior faces, there are $44v$ real frame and projective coordinates ($4\cdot6+10\cdot2$ per cell), $5d$ coherent join coordinates ($4\cdot2-3$ after rotations), and $F+b_{\rm ext}$ spin variables. On the old complex the proposed normal rank is $M=44v+5d+F+b_{\rm ext}-r$. The exponent from wedges, boundary weights, resolutions, internal face weights, spin differentials and the normal integral would then be
+\[
+ 10v+b_{\rm ext}/2+4d+2F+b_{\rm ext}-M/2=-789n-813/2 .
+\]
+Replacement adds $4$ cells, $10$ internal tetrahedra and $10$ internal faces, thus $100$ measure powers. Five additional tangent coordinates would leave $44\cdot4+5\cdot10+10-5=231$ new normal directions. Then $100-231/2=-31/2$, and $r+1$ ordinary real oscillatory half-powers give $P_J$. The five tangent directions proposed on the regular locus are the new squared lengths from the inserted vertex. A dimension count cannot prove maximal transverse rank or its replacement at a singular stratum.
+
+For every fixed compact spin symbol smooth through zero the following comparisons must be established on the same patch as S3.
+\begin{enumerate}
+\item On support away from all coordinate faces, show $O(P_J L_\lambda)$ in $\mathcal H$ even at planar critical points and at ideal limits where frames escape. At zero faces show that the only survivors at scale $D_J$ lie on a single old edge or at its endpoint. For the union of the five vertex collars of size $\eta$ prove $\limsup_J\norm{bK_J[\chi_{\rm vert,\eta}g]}/D_J\le C\sqrt\eta$ by a four-small-spoke comparison. A bound on the limiting density at a vertex cannot replace this prelimit estimate.
+\item At a single shrinking face retain its exact $(N+1)^4$ from the face and three wedges. Show that the nine remaining small-angle normals give $N^{-9/2}$ on the large-$N$ part, with the residual $\sqrt\gamma$ in $P_J$ units. Equivalently the radial factor is $\sqrt\Lambda\,dm/m$. Prove the extension of the other nine grids across the polygon boundaries with calibrated phases and control all nonzero Poisson frequencies. In particular, after the old integrations the relative reversals should cost at most $C L_\lambda^{3/2}\sqrt{N/J}$ per dyadic shell $N\lesssim J$. A shell means the full sum over the block.
+\item For continued signs and compact intervals of $\tau,H$ away from crossings, derive the limiting angular coefficient per $\log\Lambda$ in this radial normalization, after including $\sqrt\Lambda$. It must equal $r_i(e^{i\pi/4}+e^{-i\pi/4})=\sqrt2\,r_i$ after both polarities. Check equality of the two complex densities, the Jacobian of the height coordinate and the equality on old reversal. Equality of absolute determinants is insufficient.
+\item For each retained shell after division by $P_J$ prove an $\mathcal H$ bound by $C\sqrt\Lambda L_{2+\Lambda}/\sqrt{1+\Lambda}$ times a summable chart weight. In particular, for the six log-rapidity ends the proposed weight is a fixed polynomial in the log-box indices times $\prod_\ell p_\ell^{1/2}$, with $p_\ell$ the corresponding exponentially small end parameters. At the opposite threshold with signed moduli $u\asymp u_0$, $v\asymp v_0$, require the additional factor $u_0^2 v_0$ per logarithmic box, including the $v$ integral. Prove these bounds for intersections with old folds, retaining relative strip coordinates before differentiating. For the angular product crossing the area discarded at displacement $D$ and scale $\eta'$ is of proposed order $|D|/\eta'$. Integrating in $dD/\eta'$ with rapid decay in $\sqrt N|D|$ then costs $O((N\eta'^2)^{-1})$. One needs the two end weights to pay this factor on the \emph{joint} support.
+\end{enumerate}
+These are requirements on the actual array, including its discarded terms. The dyadic bounds by themselves do not identify the limiting complex coefficient.
+\end{testcase}
+
+\begin{lemma}[Logarithmic extraction]\label{logs}
+Suppose the reductions in Verification problems~\ref{complete} and \ref{edgeproblem} hold, with local errors tending to zero after division by the logarithmic weight as $m\downarrow0$, $\Lambda\to\infty$ in the integrated shell expansion. Then the compact law B holds.
+\end{lemma}
+\begin{proof}
+The reversed shells sum to $O(L_\lambda^{3/2})$ since $\sum_{N\lesssim J}\sqrt{N/J}$ is bounded on dyadic scales. The small-$\Lambda$ shells cost a bounded geometric series. At any fixed lower bound on $m$ only $O(1)$ dyadic shells remain on a compact symbol, each $O(L_\lambda)$. At a fixed upper bound on $\Lambda$ the cost is bounded independently of $J$. Between these cuts the radial main term has integral
+\[
+ \int_{1/\lambda}^{m_0}\log(\lambda m)\frac{dm}{m}
+       =\tfrac12\log^2(\lambda m_0).
+\]
+For a doubled unit grid, the discrepancy between summing $\log(\gamma N)/N$ and integrating it above $1/\gamma$ is bounded by its endpoint value plus total variation, $O(\gamma)$ since it increases and then decreases. At a fixed parity use step two and the corresponding half density. This calculation applies to the extracted main term only. The error on an exhausted chart is bounded by any prescribed multiple of the main scale by first choosing the two cuts, then increasing $J$. The omitted log boxes cost a vanishing multiple by summability, since their weight series has tails tending to zero. Send the vertex collar size to zero last. The positive compact remainder costs $o(D_J)$ at each fixed collar size. This yields
+\[
+ E_\alpha[g]=\frac12\sum_{p<q}\int_{q_{pq}>0}
+ g(a(Y))\sum_{i\ne p,q}\int_\R\sqrt2\,r_i(\tau,H)\,dH\,d\tau ,
+\]
+where $a(Y)$ is the ordinary, undoubled area list. Multiplication by the two signed old phases gives B by the finite sum inequality in $\mathcal H$. None of these steps yields a relative error at a zero.
+\end{proof}
