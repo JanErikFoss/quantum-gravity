@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · Jan Erik Sola Foss · 18 December 2026
 
-[Article with proof appendices](curved-regge-response-and-degenerate-refinement-in-lorentzian-eprl-spin-foams.pdf) · [Earlier version on alphaXiv](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-regge-response)
+[Article with proof appendices](curved-regge-response-and-degenerate-refinement-in-lorentzian-eprl-spin-foams.pdf) · [alphaXiv v2](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-regge-responsev2) · [Original version](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-regge-responsev1)
 
 *Can a boundary measurement recover curved vacuum Regge equations even when the leading refined geometries are degenerate?*
 
