@@ -42,7 +42,7 @@ julia --startup-file=no --compiled-modules=existing --check-bounds=yes -t2 -O1 r
 julia --startup-file=no --compiled-modules=existing --check-bounds=yes -t2 -O1 fifth_check.jl
 ~~~
 
-The height calculation can take several minutes. The small-dimension program reconstructs positive witnesses for the 77 multiple entries. It also prints an earlier size-31 comparison near 0.544507451. The proof uses the tighter ordered size-40 comparison near 0.537618003. The former cannot replace the latter in the final 0.56 argument. These local runs are separate from the 49,915 main assertions.
+The height calculation can take several minutes. The small-dimension program reconstructs positive witnesses for 77 multiple-corner entries. It also prints a historical size-31 comparison near 0.544507451. The earlier 0.56 proof used the size-40 calculation below. The current 0.52 proof uses the scalar recurrence. The local runs are separate from the 50,028 assertions in the twelve main suites.
 
 Optional historical programs can read older sampled controls. None is required by the commands above. To investigate the interval calculation, see INTERVALS.md. The interval generator creates a temporary table named upper.tsv in a new output directory three levels above its script, under output/spinfoam/110-transfer-gap/runs. Pass the printed directory to interval_check.jl. Use a disposable workspace with the archive extracted under two nested folders for these generators. The constant table generator can rewrite constant_prices.tsv. The archive is a technical source selection. A complete independent enclosure of every band remains an open review task.
 
@@ -54,7 +54,9 @@ From the supplement directory run the following with Julia 1.12.3.
 julia --startup-file=no --compiled-modules=existing --check-bounds=yes -t1 -O1 julia/envelopes.jl
 ~~~
 
-In Appendix A of the revised manuscript check the first single-corner sum using the 21 entries with one scalar corner. For the other small multiple entries use the upper bound at each maximum from 2 through 7. Every subsequent sum has six terms plus a tail integral. All table entries are upper bounds, including the exterior coefficients. The 113 assertions in the new suite include finite controls on the generating function and two counterexamples. The proof of concentration is analytical.
+For the first single-corner sum in the scalar recurrence, retain the 21 entries with exactly one scalar corner. For sorted dimensions (1, m, H) with 2 ≤ m ≤ H ≤ 7, divide the printed integer by 1000H. The other 56 triples have three active corners. For H from 2 through 7 their respective bounds are 0.214, 0.170, 0.169, 0.163, 0.163 and 0.145. These six numbers already include the dimension factor. They also bound the first 21 entries after division.
+
+The first step retains the single-corner coefficients through 31. Later sums use six terms and an integral bound on the tail. The 113 assertions check the arithmetic, finite generating-function examples and two counterexamples. The proof of concentration is analytical.
 
 | Height | Active-center correction | Upper bound for all nonempty rims |
 | ---: | ---: | ---: |
