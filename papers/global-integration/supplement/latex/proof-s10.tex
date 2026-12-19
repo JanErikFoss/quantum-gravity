@@ -1,52 +1,24 @@
 \clearpage
 \section{Audit, related work and reproduction}\label{proof:10}
 \paragraph{Statistical scope.}
-There is no statistical confidence level in the implication proved here. The earlier calculation called R292 used sampled profile events from R286, with nominal joint coverage at least $0.92$ under sampling, numerical bias and quadrature hypotheses. R319 inherited them for a polar selection statement at $\gamma=0.37$ with vacuum exterior on a refined rim. Those estimates would be conditional if invoked. Neither a polar-sector winner, a calibrated vertex lower bound nor a vacuum normalization from that strip occurs in \ref{proof:1}--\ref{proof:9}. In particular Lemma~\ref{app:endpoint} proves the needed magnetic inequality without the sampled score tests in earlier angular studies. Theorem~\ref{app:moment} proves the fixed-scale tail directly. The angular, moving-shell and source-rank arguments are analytical. The probability in the packet law comes from the normalized exterior state.
+The earlier study R292 assumed sampled profile bounds from R286 with nominal joint coverage of at least $0.92$ under sampling, bias and quadrature hypotheses. R319 used them for polar selection at $\gamma=0.37$ on a refined rim. Neither enters this proof. Lemma~\ref{app:endpoint} and Theorem~\ref{app:moment} give deterministic magnetic and tail bounds. The packet probabilities refer to the normalized exterior state.
 
 \paragraph{Comparison with the literature.}
 Donà and Frisoni~\cite{df}, Eq.~(4), Appendix A and conclusions, study the same local vertex-renormalization combinatorics numerically. They report evidence for convergence using boundary spin $1/2$, $\gamma=0.1$, common face cutoff $K\le10$ and extrapolation from virtual truncation $\Delta l=10$. The explicit intermediate dimension in their pairing is consistent with \ref{proof:1}. For intermediate dimension $l$, a raw pair of Wigner $3jm$ tensors is two isometries joined by a signed reversal divided by $l$. Its squared norm is $l/l^2=1/l$. Thus $\sum_l l|R_l\rangle\langle R_l|=\sum_l |W_l\rangle\langle W_l|$ with $W_l=\sqrt l R_l$. A second dimension in the orthonormal basis changes the array. Proposition~\ref{app:ten} concerns the direct projected wedges and neither controls a virtual truncation nor uses a Monte Carlo inference.
 
 Qu et al.~\cite{qu} test the Regge term and quadratic curvature correction about flat data, including a $1$--$5$ move and a refinement. Their comparison with nonlinear complex critical values at perturbed fixed lengths tests a local expansion in length displacement. Here the issue is the weight of a regular branch relative to other real-cycle contributions after summation, including vanishing area ratios. A local action remainder does not give the joint angular bound of Theorem~\ref{app:edgeproblem}. Conversely, the packet statement does not determine their quadratic effective-action coefficients. We claim no priority for small-$\gamma$ Regge asymptotics or for studying the subdivision.
 
-\paragraph{Computational controls.}
-From \texttt{supplement/julia} in the repository use Julia 1.12.3 with standard libraries and one BLAS thread. For every stem in the table run the following, replacing \texttt{STEM} with the chosen name.
-\begin{center}
-\small\verb|julia --startup-file=no --threads=1 -O1 --check-bounds=yes|\\[-2pt]
-\verb|    STEM_check.jl --local-only|
-\end{center}
-The two displayed lines form one command. The guide in \texttt{supplement/README.md} alongside the \notes{} gives copyable commands. Local mode avoids transitive research replays. No sampling service, private data, field embedding lookup or external register is required.
-\begin{center}\small
-\begin{tabular}{@{}lrl@{}}
-\toprule
-Stem & Passes & Scope of comparison\\
-\midrule
-\texttt{unrestricted\_trace}&105&Packets, normalization and signed cell momenta\\
-\texttt{null\_threshold}&617&Moving walls and a cancellation control\\
-\texttt{geometry\_reach}&74&Fifteen complex columns and a rational split\\
-\texttt{boost\_reach}&4072&Stacked derivative and gauge comparison\\
-\texttt{edge\_trace}&11809&Recombination, dyadic models\\
-\texttt{exterior\_tail}&13301&Displacement and folded rows\\
-\texttt{relative\_tail}&12625&Strips, shifts, product costs\\
-\texttt{projected\_radial}&1076&Projected derivatives and failure cases\\
-\texttt{positive\_tail}&996&Thin regions and mixed kernels\\
-\texttt{singleton}&3738&Isolated scalar on individual lines\\
-\texttt{odd\_period}&289&Exact odd-period columns\\
-\texttt{edge\_mass}&151&Radial powers and ray tests, including 47 shared\\
-\texttt{exterior\_recovery}&2936&Polynomial recovery and boundary jets\\
-\texttt{held\_vertex}&3153&Single large spoke and vertex symmetries\\
-\texttt{comparable\_vertex}&7992&Comparable spokes and angular constraints\\
-\texttt{weak\_spoke}&2538&Shared vertices and separated scales\\
-\texttt{intermediate\_cut}&2884&Intermediate integer on an annulus\\
-\texttt{held\_shell}&457&Moving shell with one small spin\\
-\texttt{held\_angles}&759&Angular loss on the held edge\\
-\texttt{positive\_matching}&3856&Matching equations and null contacts\\
-\texttt{real\_edge}&504&Real edge phase and residue\\
-\texttt{edge\_displacement}&588&Response to an edge displacement\\
-\texttt{projective\_pole}&324&Exact projective connection at a pole\\
-\bottomrule
-\end{tabular}
-\end{center}
-These counts report assertions across 23 invocations. Many test the same identity. They give no statistical estimate of proof reliability. The fifteen-column and null-threshold controls are comparisons with earlier sufficient tests. Neither establishes the real rank on the physical graph, for which we use Theorem~\ref{app:rank}. The first row includes 43 checks at 384-bit precision of single-cell momenta and collapse behavior. They do not test the full reconstruction. The floating-point and quadrature examples are diagnostics. No check integrates the full growing complex.
+\paragraph{Local check of Lemma~\ref{app:narrow}.}
+Take $P=0$, $I,J',K$ the spatial unit vectors, $Q=(-1,1,2,\delta)$, $\delta=2^{-10}$, $f_i=2$, $f_j=1/2$, $0<\epsilon\le1/64$. The intersection has $c=1/2$, $(\alpha_i,\alpha_j,\alpha_k)=(-1/2,1/2,1)$. At pole perturbations $\Delta=0,-8\epsilon\delta^2,+8\epsilon\delta^2$ the three four-cell Gram determinant signs in order of omitted $i,j,k$ are respectively $(-,-,-)$, $(-,+,-)$ and $(+,-,-)$. The tetrahedral Grams are positive definite at both ends, hence throughout by affine dependence on $\Delta$.
 
-\paragraph{Code revision.}
-The controls in \texttt{papers/global-integration/supplement/julia} are available at Git commit \texttt{6b08260548d13d0f36e834588f0d3cdb84ca2640}. The guide lists the source revisions and expected results.
+To reproduce the certificate, order $P,Q,I,J',K,W$ and root each subset at its first point. Form Gram entries $(l_{a0}+l_{b0}-l_{ab})/2$ from squared lengths with root $0$. Take three leading minors per tetrahedron at each end ($2\cdot3\cdot5\cdot3=90$), plus the nine full determinants times the claimed signs. Scale the $W$ row and column by $s$ when present. The resulting polynomials in $x=64\epsilon$ have degree at most eight. Interpolate in the Bernstein basis $\binom8k x^k(1-x)^{8-k}$ at $j/8$, $0\le j\le8$. Of the $9\times99$ rational coefficients, 28 vanish and the rest are positive, including the entire $k=8$ row. This proves strict positivity on $0<x\le1$. The test concerns the local split only.
+
+\paragraph{Reproduction.}
+The \notes{} at the revision on page~\pageref{sec:credits} use Julia 1.12.3, its standard libraries and one BLAS thread. From \texttt{supplement/julia}, start with
+\begin{center}
+\verb|julia --startup-file=no --threads=1 -O1 --check-bounds=yes|\\
+\verb|    geometry_reach_check.jl --local-only|
+\end{center}
+Join the lines into one command. The \texttt{LocalSplit} test verifies the certificate above. Substitute \texttt{unrestricted\_trace\_check.jl} to check packet normalization and signed momenta, including 43 single-cell checks at 384 bits.
+
+The 23 commands and expected counts are in \texttt{supplement/README.md}. The 74,844 assertions include repeated parameter sweeps, floating-point diagnostics and earlier sufficient tests. They establish neither the rank on the physical graph nor the complete asymptotic law. Local mode needs no private data or research register.

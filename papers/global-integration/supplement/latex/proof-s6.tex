@@ -1,4 +1,3 @@
-\clearpage
 \section{Residual integration after the limit (D)}\label{proof:6}
 \begin{alemma}[Normal density and forcing]\label{app:quotient}
 Suppose a complex symmetric normal form has a real tangent kernel. Changing the lift of a quotient basis by tangent vectors does not change its Hessian matrix. A real basis change $B$ in the quotient multiplies the Gaussian denominator in magnitude by $|\det B|$, canceled by the real change of measure. For an invertible accretive normal matrix $Q$ and a real source $u$, $|\exp(-u^tQ^{-1}u/2)|\le1$.
@@ -33,19 +32,7 @@ old boxes.
 
 \subsubsection{Center the two phases separately}\label{pr:ra:s1}
 
-Use $p$ for the actual 35 cut entries below, distinct
-from the vertex $p$. Let $L$ denote the ten parent
-squared lengths supplied by the old section.
-Write $B(L,p)$ for the imaginary part of the
-zero-coupling bare negative log per $J$, evaluated
-at the metric bare frames and projective points
-but with actual cut data. Keep the cut coordinates
-independent of $L$. Denote the outside and inside
-compact negative logs per $J$ by $F_o,F_i$. The
-inside here is the high part of \S\ref{pr:ax} at zero
-missing weight. The small projective integral
-belongs to the later angular factor. Include
-the matched spin characters. Work with
+Now $p$ denotes the 35 cut entries, independent of the ten supplied lengths $L$. Let $B(L,p)$ be the imaginary part of the zero-coupling bare negative log per $J$ at metric frames and projective points but actual cut data. Write $F_o,F_i$ for the outside and inside compact negative logs per $J$ with matched characters. Use the high part of \S\ref{pr:ax} at zero missing weight for $F_i$, reserving the small projective integral for the angular factor. Split the phase as
 \begin{equation}\label{pr:ra:e2}
 F_o+\mathrm i B,\qquad
               \Psi=F_i-\mathrm i B .
@@ -410,32 +397,13 @@ including at simultaneous old folds. The second
 old stationary determinant is bounded away from
 zero by the signed hypotheses.
 
-When $K$ is invertible the Schur term
-$C-B^t K^{-1}B$ has nonnegative real part. Test
-the first matrix in the inequality on
-$(-K^{-1}Bv,v)$. Therefore
+For invertible $K$, testing on $(-K^{-1}Bv,v)$ gives $\operatorname{Re}(C-B^tK^{-1}B)\ge0$. The last Schur matrix has least singular value at least $c$, so
 \begin{equation}\label{pr:rb:e2}
 |\det G|\ge c^{35}|\det K| .
 \end{equation}
-Indeed the last Schur matrix has least singular
-value at least $c$. The real force has modulus
-factor at most one in the full matrix before
-the exterior solve by Lemma~\ref{app:quotient}. We
-use that estimate before any real change of
-quotient lifts. For the determinant one may
-change private coordinates and add tangents,
-including in the cut columns. The full compensated
-inner first jet vanishes along the split and
-six slide parameters, including in $W$. Its
-Hessian kills those tangents. Keep the absolute
-basis Jacobian in the density.
+Bound the real forcing by Lemma~\ref{app:quotient} before elimination or changing lifts. For the determinant, tangents may be added even in cut columns, since the full compensated first jet, including $W$, vanishes along the split and six slides. Include the absolute basis Jacobian.
 
-For the limiting angular factor use \S\ref{pr:ax}
-at each finite $H$. The two small projective
-weights involving the moving pole cancel its
-two slope Jacobians there. In particular,
-besides bounded old factors, the scalar and
-nine angular directions cost at most
+For finite $H$ the two small projective weights involving the moving pole cancel its two slope Jacobians by \S\ref{pr:ax}. Up to bounded old factors the scalar and nine angular directions cost at most
 \begin{equation}\label{pr:rb:e3}
 |\sinh(H-h_2)\sinh(H-h_3)|^{-1/2}.
 \end{equation}

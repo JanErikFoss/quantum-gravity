@@ -1,6 +1,6 @@
 \clearpage
 \section{From moving centers to shell bounds (C)}\label{proof:5}
-This section concerns normalized dyadic annuli in the ten ratios. Using doubled rather than ordinary ratios changes their radii by two only. One may split the transition annulus with cutoffs at comparable radii. A bound for one prescribed exterior momentum is insufficient for all the estimates here.
+Use dyadic annuli in the ten ratios. Doubling the ratios multiplies the radii by two, handled by finitely overlapping cutoffs.
 
 \begin{alemma}[Exact recovery and mixed oscillation]\label{app:mixed}
 For an integer $k\ge0$ let $d$ be even and at least $k+2$, $p=k+2$, $m=d+k+1$. Set $H(t)=t^{d-1}(1-t^p)^m/(d-1)!$ and $B(t)=-H^{(d)}(t)$ on $(0,1)$, both zero elsewhere. For smooth $f$,
@@ -14,16 +14,7 @@ where $K_I$ uses $H$ on $I$, $B$ elsewhere. In addition, for a compact smooth am
 The $(d-1)$st derivative has jump one at zero and the lower derivatives vanish there. At one the first $d-1$ derivatives vanish. Both extended kernels are $C^k$. Thus $H^{(d)}=\delta_0-B$ distributionally. Tensorize and rescale, using even $d$. For the second assertion square, then integrate first in $z$. The phase difference derivative has magnitude at least $c|\rho-\rho'|$ by fixed sign. The next two derivatives are $O(|\rho-\rho'|)$. Two integrations by parts give the kernel bound $C A^2\min(1,D^2/(\mu^2|\rho-\rho'|^2))$. Its integral in either radial variable is $O(A^2D/\mu)$. Use the trivial bound for $\mu<D$. A separated $F_\rho$ gives the stronger $O(A D/\mu)$ by one radial integration by parts if $F_{\rho\rho}$ is bounded and the derivative allowance holds in $\rho$ instead.
 \end{proof}
 
-\begin{alemma}[A folded length]\label{app:fold}
-Consider a signed coordinate $l$ on one side of a fold and a reserved diagonal $q$ for which $|\partial_q(S(l)-S(l'))|\ge c|l^2-l'^2|$ with its next two derivatives bounded by $C|l^2-l'^2|$. Integrating first in $q$ in the squared norm, with two bounded amplitude derivatives per factor, gives a row cost at most
-\[
- \int_0^C\min(1,(\lambda|l^2-u^2|)^{-2})\,du
-       \le \frac{C'}{\sqrt\lambda(1+\sqrt\lambda |l|)} .
-\]
-\end{alemma}
-\begin{proof}
-Use the two transfers of Lemma~\ref{app:mixed}. For $\sqrt\lambda |l|\le2$ scale $u$ by $\sqrt\lambda$ and integrate the fourth-power tail. Otherwise $|l^2-u^2|\ge |l||l-u|$ on the nonnegative side, giving $O(1/(\lambda|l|))$. Reflect the negative side before squaring and use the triangle inequality between sides. Integration in $l$ gives $O(L_\lambda/\lambda)$. A regular coordinate with a linear gap gives $O(1/\lambda)$. With separate diagonal variables and the corresponding mixed derivative bounds, iterate the integrations. A term independent of a tested diagonal cancels from its phase derivative. For $r$ variables with $f$ folds this costs $\lambda^{-r/2}L_\lambda^{f/2}$ in norm. The independence of the tested phase derivatives from the other diagonals is necessary for this product argument.
-\end{proof}
+For a gap $c|l^2-u^2|$ across a fold, the two transfers give the row integral in Proposition~\ref{app:outer}. Its integral in $l$ is $O((1+\log\lambda)/\lambda)$, compared with $O(1/\lambda)$ for a linear gap. Iterate only on independent diagonal blocks.
 
 \begin{atheorem}[Uniform annular comparison]\label{app:shellpowers}
 Let $R_0\le R\le J^K$ and use a bounded smooth family on a common annulus in the closed orthant. In $P_J$ units the full norm costs $O_T(R^{-5/2})$ above $R=\lambda^{1/10}$. Below, the single missing direction costs $O_T(R^{-5}L_\lambda^2)$ and the remaining directions $O_T(R^{-8}L_\lambda^{3/2})$.
@@ -34,27 +25,7 @@ First fix the angular cover on the normalized annulus. Inserting the identity of
 \subsection{Surviving directions on the rescaled annulus}\label{pr:HOMOGENEOUS_IDEALS}
 \subsubsection{Active labels and geometry}\label{pr:HOMOGENEOUS_IDEALS:s1}
 
-Work on a finite chain
-with one replacement, regulator removed at fixed $J$,
-$\gamma=T/\sqrt J$ for fixed $0<T<\infty$. Keep
-the unprepared exterior and common old symbol
-of Proposition~\ref{app:outer}, with the
-joint character in Lemma~\ref{app:grid}
-before separating parities. Take a subsequence
-$R\to\infty$, $R\le J^K$ for fixed $K$, with
-$d_{ab}=\lim n_{oab}/(JR)$, $n$ twice the spin.
-The ten entries lie on a compact nonnegative
-annulus excluding the origin. Require the
-calibrated crossing comparisons on all ten old
-triangles at scale $J$, and the private comparisons
-only where $d_{ab}>0$. A polynomial diameter
-cut in the frame norms gives $\gamma\log J=o(1)$
-in a single step. We keep the full spin powers.
-Use rotation closure in the actual rest frames.
-At an internal tetrahedron the three directed
-private vectors close after division by JR.
-The old weight drops out there, while its unit
-axis is still observed. Thus $d$ is a pseudometric.
+Use the common exterior test of Proposition~\ref{app:outer} and the joint character \eqref{pr:ri:e2}. Along $R\to\infty$, $R\le J^K$, take a subsequential limit $d_{ab}=\lim n_{oab}/(JR)$ of doubled ratios on a compact annulus excluding zero. Test every crossing at scale $J$ and just the private labels with $d_{ab}>0$ at scale $JR$. The diameter cut gives $\gamma\log J=o(1)$ per step. Keep the full powers. Rest-frame closure divided by $JR$ drops the old weight but retains its axis. The three private vectors close, so $d$ is a pseudometric.
 
 Number the children by the omitted vertices of
 the old nondegenerate Lorentzian simplex with
@@ -1934,11 +1905,9 @@ C_T\left[R^{-19/2}\mathscr L^2+
 
 Let $\Phi_c$ denote the real local phase per $\lambda$ extracted above. It includes the subtraction of the auxiliary parent and depends on $L_t$. The consistency of the two regular signs refers to continuation on the chosen exterior portion of the edge, with the signs of $\tau$ and $1-\tau$ as in \S\ref{pr:ax:s2}. All original choices are retained.
 
-For one relative reversal the leading term in $\Phi_c/R$ is
-\[
-\pm |b_*|\ell\, S_{\rm tet}
-\]
-up to a term constant in $b_*$. Here $S_{\rm tet}$ is the signed three-dimensional length action of the strict projected tetrahedron $0,U_1,U_2,U_3$, using its six lengths. Indeed the two unchanged developments telescope at zero small weight. The reversed regular child's contribution changes by twice its negative. Its large doubled areas divided by $R$ tend to $|b_*|\ell$ times those six lengths and its normals to the projected facet normals, as in \S\ref{pr:HOMOGENEOUS_IDEALS}. The factor two converts the doubled areas. The other terms have $b_*$ derivatives of all needed orders $O(1/R+\delta)$ in these units by the scaling in \S\ref{pr:INTERMEDIATE_CUT:s2} and the log cancellation below. Require $S_{\rm tet}\ne0$ on the old neighborhood for each admitted edge. This is a finite generic condition. The projected Gram varies freely and the Schläfli derivatives in its six lengths are the nonzero signed boosts of adjacent strict facets. Thus the zero set is proper in each strict chamber. These finitely many local norm exclusions are independent of the choice of $T$. For sufficiently large $R_0$ and small $\delta_0$ the longitudinal derivative of the actual normalized phase is separated. At fixed $L_t$ integrate by parts in $b_*$ on the fixed sign interval. The transfer cost is at most $C R/(\lambda R)$ per order up to the allowed annular powers. This gives rapid decay even using volume for the old variables.
+With one relative reversal the leading term of $\Phi_c/R$, up to a constant in $b_*$, is $\pm|b_*|\ell S_{\rm tet}$. Here $S_{\rm tet}$ is the signed three-dimensional action of the strict projected tetrahedron $0,U_1,U_2,U_3$. Indeed the continued terms telescope at zero small weight. Reversal subtracts twice one regular child, converting its doubled areas to ordinary weights. After division by $R$ the doubled areas tend to $|b_*|\ell$ times the six lengths and the normals to the projected facet normals by \S\ref{pr:HOMOGENEOUS_IDEALS}. The remaining $b_*$ derivatives are $O(1/R+\delta)$ by \S\ref{pr:INTERMEDIATE_CUT:s2} and the preceding log cancellation.
+
+Require $S_{\rm tet}\ne0$ on each admitted edge. These finite exclusions are generic and independent of $T$ since the projected Gram varies freely and the Schläfli derivatives are nonzero signed boosts. For large $R_0$ and small $\delta_0$ the longitudinal derivative stays separated. At fixed $L_t$ each integration by parts in $b_*$ on its sign interval costs $O(R/(\lambda R))$ up to the allowed annular powers, giving rapid decay even with the old variables estimated by volume.
 
 Finally sum the geometric series and restore the old powers. Above $\lambda^{1/10}$ both costs are at most $C_T R^{-8}\sqrt\lambda L_\lambda^{3/2}\lesssim R^{-5/2}$ since $L_\lambda^{3/2}\lesssim\lambda^{1/20}$. Below it the last angular bound is $O_T(R^{-5}L_\lambda^2)$ and the positive bound was proved separately. The radius factors absorb the log box powers. This gives the claimed uniform estimates on the original ket.
 \end{proof}

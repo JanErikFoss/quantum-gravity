@@ -1,6 +1,6 @@
 \clearpage
 \section{The sign and the physical source}\label{proof:7}
-The cut and rank arguments in Appendices \ref{proof:7}--\ref{proof:9} concern the regular vacuum row of one link. Write $\ell$ for the ten parent lengths and $y$ for remaining coordinates on the vacuum section. Symbols $C,L$ in this section denote matrices, distinct from the character and the shell logarithm. Transposes in a complex quadratic form are bilinear.
+Use one regular vacuum branch on one link. Write $\ell$ for the ten parent lengths and $y$ for the remaining coordinates. The matrices $C,L$ are as in \eqref{hol}. All quadratic forms use the bilinear transpose.
 
 \begin{alemma}[Feedback elimination]\label{app:feedback}
 Let $B_0$ be the bare exterior normal matrix, $E$ the five mismatch rows, $g$ a fixed inner compression, and suppose the refined matrix is $B_0+E^t D E$ with $D=L(I+gL)^{-1}$. Set
@@ -14,20 +14,7 @@ Use $\det(I+AB)=\det(I+BA)$ and $I+VD=(I+CL)(I+gL)^{-1}$. Direct multiplication 
 \end{proof}
 
 \begin{aproposition}[Physical cut formula]\label{app:cut}
-Use the regular oriented vacuum section and nonsingular simplex area maps. Set $n_{\rm link}=1$.
-
-Remove the old oscillation and its real signature,
-and leave the bump out. Let $a_{\rm old}(x,T)$ be
-the unrefined coefficient in units
-$J^{-789n_{\rm link}-813/2}\lambda^{-r/2}$ with $r=2n_{\rm link}+1$. It is a single oriented stationary
-coefficient. It is nonzero on the regular patch by
-the bare normal and signed length inverses of
-Theorem~\ref{app:complete}, positive densities
-and the exponential of a finite quadratic. For the
-same branch let $E[\phi]$ denote the coefficient in
-Theorem~\ref{global} at the scale
-$J^{-789n_{\rm link}-422}\lambda^{-(r+1)/2}\log^2\lambda$.
-We have
+Assume nonsingular simplex area maps. Let $a_{\rm old}$ be the unrefined coefficient for this orientation in units $J^{-789n_{\rm link}-813/2}\lambda^{-r/2}$, $n_{\rm link}=1$, with the oscillation, signature and window removed as in \eqref{compact}. It is nonzero by Theorem~\ref{app:complete} (invertible normal and length Hessians, positive densities and a finite Gaussian exponent). For the same branch at scale $D_J$,
 \begin{equation}\label{pr:qs:e1}
 \frac{E[\phi](x,T)}{a_{\rm old}(x,T)}
  =\int \phi(A/2)
@@ -54,44 +41,11 @@ We first prove the sign assertion for the quotient at fixed crossing spins. We t
 \subsection{The closed determinant and its inertia}\label{pr:EDGE_CLOSED_PHASE}
 \subsubsection{Domain and result}\label{pr:EDGE_CLOSED_PHASE:s1}
 
-Use the oriented star of Appendix~\ref{proof:1} with the regulator already removed. The calculation is for the
-first, zero-coupling Hessian in the $\gamma=T/\sqrt J$ expansion.
-Take a Lorentzian parent on $p,q,i,a,b$ with nonzero four-volume,
-all tetrahedra strictly spacelike and invertible old area Jacobian.
-Set
-\[
-e=q-p,\qquad o=p+\tau e,\qquad \tau\ne0,1 .
-\]
-Require the opposite port $oiab$ strictly spacelike. Use the
-developed signed data, including the actual area orientations for
-$\tau<0$ and $\tau>1$. Omit the label and three projective
-points of opq \emph{in the auxiliary matrix only}.
+At zero coupling use the developed signed data of \eqref{edge}, including the area orientations for $\tau<0$ and $\tau>1$. Take a strict Lorentzian parent $p,q,i,a,b$ with spacelike tetrahedra, nonsingular area map, $e=q-p$, $o=p+\tau e$, $\tau\ne0,1$ and strictly spacelike opposite port $oiab$. Only in this auxiliary Hessian omit the label and three projective points of $opq$.
 
-Pair the five children with the conjugate bare simplex as a
-determinant calculation at the old cut. Fix the ten old spins.
-There are three regular cells, namely the bare one and the two
-children missing $p$ or $q$. The remaining three are
-$opqjk$ for pairs $j,k$ of the three rim vertices $i,a,b$.
-Each lies in the spacelike pin pqjk. Its three strict tetrahedra
-are pqjk, opjk and oqjk. The two other ports are paired, of
-type opqj, with three occupied, collinear, oriented area vectors.
-Choose a common unit future normal in the normal plane of pqj
-for its two incidences, independently at each paired port.
-All strict and paired ports use parallel rest frames, with the
-usual common rotations divided out. The two incident flat pin
-normals at each paired port are distinct by the parent volume.
+At fixed old spins pair the five children with the conjugate bare simplex. The bare cell and children missing $p$ or $q$ are regular. For each pair $j,k$ in the rim $i,a,b$, the cell $opqjk$ lies in its pin $pqjk$, with strict ports $pqjk,opjk,oqjk$. Each paired port $opqj$ has three collinear occupied area vectors. Give its two incidences a common future unit normal in the normal plane of $pqj$, independently per pair. Their flat pin normals are distinct by parent volume. Use parallel rest frames modulo common rotations.
 
-Use the compact logarithm at alignment with calibrated spin
-steps. Its stationarity
-follows from aligned transport, oriented closure and telescoping
-in a developed basis. A line parallel to the collinear axis is
-rescaled by a positive real factor under either axial boost.
-Thus the six independent axial boosts are tangents, even though
-the point of evaluation uses common normals. The axial position
-is another tangent. Fix one split spin, $e$.g. opi, which varies at
-nonzero rate on the chosen interval. Keep the eight remaining
-private spins. The compact character and one-sided scalar
-signatures of the coefficient are separate from this Hessian.
+Aligned transport, closure and telescoping make the calibrated compact log stationary. Positive axial rescalings preserve the occupied lines, so all six independent boosts are tangent even at common normals. Remove the position tangent by fixing one split spin of nonzero derivative (say $opi$), leaving eight private spins. The compact character and scalar signatures are separate.
 
 On the real quotient write the negative log Hessian as
 \[

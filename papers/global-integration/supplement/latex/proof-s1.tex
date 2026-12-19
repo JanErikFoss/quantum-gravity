@@ -8,44 +8,38 @@
 \setlength{\emergencystretch}{2em}
 \pdfbookmark[1]{Proof guide}{proofguide}
 \section*{Proof guide}\label{app:overview}
-Theorem~\ref{global} controls the full exterior amplitude. Theorem~\ref{avoid} controls near cancellation on the curved one-link family. Theorem~\ref{packet} gives the boundary law. Proposition~\ref{app:common} constructs the common geometric domain.
+The estimates for Theorem~\ref{global} occupy \ref{proof:1}--\ref{proof:6}. Theorem~\ref{avoid} adds \ref{proof:7}--\ref{proof:9}. The proof of Theorem~\ref{packet} is in Section~\ref{sec:cost}. The PDF bookmarks open the individual arguments.
+
 \begin{center}
-\begin{tabular}{@{}p{.21\linewidth}p{.71\linewidth}@{}}
+\begin{tabular}{@{}p{.20\linewidth}p{.75\linewidth}@{}}
 \toprule
-Where to start & Question and conclusion\\
+Appendix & Where to check each step\\
 \midrule
-\ref{proof:1}--\ref{proof:2}, p.~\pageref{proof:1} & Which contraction is being estimated? Theorem~\ref{app:moment} gives the absolute moment used beyond a polynomial cap.\\[4pt]
-\ref{proof:3}, p.~\pageref{proof:3} & Which old branches survive? Theorem~\ref{app:complete} leaves the actual parent data in a test of 35 real variables.\\[4pt]
-\ref{proof:4}, p.~\pageref{proof:4} & Where do the logarithms come from? A compact comparison isolates one integer. The singular angular coefficient precedes its sum.\\[4pt]
-\ref{proof:5}, p.~\pageref{proof:5} & Can the new spins escape? Recover the parent metric before estimating moving centers.\\[4pt]
-\ref{proof:6}, p.~\pageref{proof:6} & Is the coefficient absolutely integrable? Bound its determinant at the vertices, null thresholds and infinity.\\[4pt]
-\ref{proof:7}, p.~\pageref{proof:7} & Can complex contributions cancel? Identify the square root and average the physical transform at fixed feedback.\\[4pt]
-\ref{proof:8}--\ref{proof:9}, p.~\pageref{proof:8} & Can the source actually move? Count ten real directions on the curved section and construct the common patch.\\[4pt]
-\ref{proof:10}, p.~\pageref{proof:10} & What do the computational controls test?\\
+\ref{proof:1}, p.~\pageref{proof:1} & Construction~\ref{app:array} fixes the array. Lemma~\ref{app:char} checks the phase on every parity extension.\\[6pt]
+\ref{proof:2}, p.~\pageref{proof:2} & Theorem~\ref{app:moment} controls regulator removal and the spins beyond the polynomial cutoff.\\[6pt]
+\ref{proof:3}, p.~\pageref{proof:3} & \emph{A.} Proposition~\ref{app:branch} separates the signed branches. Theorem~\ref{app:complete} retains the 35 fluctuating variables at the parent.\\[6pt]
+\ref{proof:4}, p.~\pageref{proof:4} & \emph{B.} The compact law (p.~\pageref{app:logs}) combines one small spin (p.~\pageref{app:edgeproblem}), the vertex regions (p.~\pageref{app:vertex}) and positive ratios (p.~\pageref{app:positive}). The vertex limit uses \S\ref{pr:rb}.\\[6pt]
+\ref{proof:5}, p.~\pageref{proof:5} & \emph{C.} Theorem~\ref{app:shellpowers} bounds growing shells before passage to the limit. Check the moving center in \S\ref{pr:INTERMEDIATE_CUT}.\\[6pt]
+\ref{proof:6}, p.~\pageref{proof:6} & \emph{D.} Theorem~\ref{app:tail} bounds the absolute integral after passage to the limit, including the ends of the extended edges.\\[6pt]
+\ref{proof:7}, p.~\pageref{proof:7} & Proposition~\ref{app:cut} fixes the determinant branch. Lemma~\ref{app:mass} gives a positive Gaussian average at fixed feedback.\\[6pt]
+\ref{proof:8}, p.~\pageref{proof:8} & Theorem~\ref{app:rank} supplies ten real directions on the stationary graph. The final rank count is on p.~\pageref{pr:qt}.\\[6pt]
+\ref{proof:9}, p.~\pageref{proof:9} & Proposition~\ref{app:common} constructs the common patch. Lemma~\ref{app:avoid} (p.~\pageref{app:avoid}) bounds near cancellation. Propositions~\ref{app:observables} and \ref{app:retain} justify the tests in \eqref{curvprob} and \eqref{retain}.\\[6pt]
+\ref{proof:10}, p.~\pageref{proof:10} & Comparison with prior work and scope of the Julia checks.\\
 \bottomrule
 \end{tabular}
 \end{center}
-In the main text, $n$ counts core triangles, $J$ is the common scale, $N_f=2j_f$ is an integer and $\lambda=T\sqrt J$. Local spin coordinates in the proofs often use $N_f/J$, twice the argument of an insertion. Every constant can depend on the fixed chain, the chosen compact geometry and a compact subinterval of $0<T<\infty$.
 
-
-\paragraph{Where to check the long estimates.}
-For the compact law start at Theorem~\ref{app:logs} on page~\pageref{app:logs}. It combines the one-small-spin estimate (p.~\pageref{app:edgeproblem}), the vertex bound (p.~\pageref{app:vertex}) and the positive region (p.~\pageref{app:positive}). Check the vertex end of the limiting coefficient in \S\ref{pr:rb} before closing that proof. For large spin ratios use Theorem~\ref{app:shellpowers} on the original sum and \S\ref{pr:ra} on the extracted coefficient.
-
-\paragraph{Where to check noncancellation.}
-Lemma~\ref{app:mass} (p.~\pageref{app:mass}) gives a Gaussian average at fixed feedback. Lemma~\ref{app:avoid} (p.~\pageref{app:avoid}) converts it into a bound over a whole interval of $T$. Its final step uses the ten real directions assembled in \S\ref{pr:qt} (p.~\pageref{pr:qt}). This estimate enters \eqref{retain} on page~\pageref{retain}.
-
-\paragraph{Where to check the curvature test.}
-Equation~\eqref{curvprob} on page~\pageref{curvprob} counts all accepted curved branches. Proposition~\ref{app:observables} on page~\pageref{app:observables} reconstructs the lengths using the diagonal separation in Proposition~\ref{app:branch}. Proposition~\ref{app:retain} (p.~\pageref{app:retain}) bounds what survives selection by exterior lengths.
+\paragraph{Conventions.}
+The proofs often use doubled areas $N_f/J=2j_f/J$. Insertions take the undoubled ratios. The scale is $\lambda=T\sqrt J$. Constants may depend on the finite chain, the compact geometry and the fixed positive $T$ unless an interval is specified.
 
 \clearpage
+\small
 \makeatletter
-\renewcommand*\l@section[2]{\addpenalty{-\@highpenalty}\vskip .8em plus .15em
-  \begingroup\bfseries\@dottedtocline{1}{0em}{2.3em}{#1}{#2}\endgroup}
-\renewcommand*\l@subsection{\@dottedtocline{2}{2.3em}{3.4em}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-2.5ex plus -.6ex minus -.2ex}{1ex plus .2ex}{\normalfont\large\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+  {-1.9ex plus -.5ex minus -.2ex}{.7ex plus .2ex}{\normalfont\normalsize\bfseries}}
 \makeatother
-\setcounter{tocdepth}{2}
-\tableofcontents
-\clearpage
 \section{Array, phases and admissible metrics}\label{proof:1}
 \begin{recipe}[Incidence list]\label{app:inc}
 Take $H_l=(l,l+1,l+2)$ and $R_l=(n+3l,n+3l+1,n+3l+2)$ for $1\le l\le n$. Include the union of each $H_l$ with each pair in $R_l$. Process core edges in first occurrence order, omitting each vertex in order within each $H_l$. For an edge $e=PQ$ start with the first incident ring and take twelve successive layers of three vertices. Use fresh consecutive labels after $4n+2$, except that the last ring is the other incident ring if it exists. For each unordered pair of positions $a<b$ in a layer from $s$ to $d$ use
@@ -78,11 +72,7 @@ Use increasing omitted-vertex order for the two ports of a wedge. Insert the inv
 
 At every node contract the four leg indices against a real orthonormal singlet basis, with a common sorted face order across a join. For example couple the first two and last two legs, then contract equal intermediate spins to a unit singlet. Sew an internal tetrahedron by summing the same index once. For a boundary node use the components of the product of its four normalized coherent spinors on this basis, with the incoming duals fixed as above. The spinors point along outward face normals of the Euclidean tetrahedron realized by $x$ in its rest frame. Use any smooth local lifts, for example the unit positive eigenspinor of $\hat n\cdot\sigma$ with first nonzero coordinate real positive in a fixed chart. Do not divide by the projected norm. A coherent resolution on an internal leg, if inserted, is $d\int |v_N\rangle\langle v_N|\,d\Omega/(4\pi)=I$. It gives no additional weight after contraction.
 
-Multiply by $d_f$ once per internal face and $\sqrt{d_f}$ once per boundary face. Sum all internal $N_f\ge0$ with all allowed singlets. An empty invariant space contributes zero. Use the actual external half-spins $l$ in the coherent powers. With $A_f$ the ordinary positive triangle area and $x$ exterior squared lengths, the external factor is
-\[
- b(x)\psi(l/J,x)\exp[-J|l/J-A_b(x)|^2/2]\,C_{\rm ext}(l,x)^{-1}.
-\]
-Sum over the exterior half-grid as well. Denote the resulting function by $bK_J[g]$, where $g$ is the spin insertion. Here $b$ and $\psi$ are fixed smooth compact windows, the second equal to one in a smaller positive tube. They are input parameters. For a concrete smooth plateau use $\eta(2-s)/(\eta(2-s)+\eta(s-1))$, $\eta(t)=e^{-1/t}$ for $t>0$ and zero otherwise, at scaled squared distance $s$. Radii must lie inside the geometric domain specified below. The test function on the ten new spins has arguments $N_f/(2J)$. The exterior norm is with respect to Lebesgue $dx$, without a boundary dimension density beyond the factors above.
+Multiply by $d_f$ once per internal face and $\sqrt{d_f}$ once per boundary face. Sum all internal $N_f\ge0$ with all allowed singlets. An empty invariant space contributes zero. Use the actual external half-spins $l$ in the coherent powers. Apply \eqref{ket} with the exterior bump $b$, insertion arguments $N_f/(2J)$ and Lebesgue measure $dx$. Choose $b,\psi$ smooth with compact support inside the stated patches. For a concrete plateau in scaled squared distance $s$, take $\eta(2-s)/(\eta(2-s)+\eta(s-1))$ with $\eta(t)=e^{-1/t}$ for $t>0$ and zero otherwise.
 \end{recipe}
 
 \paragraph{Handedness of the measured state.}
@@ -104,6 +94,3 @@ In a face basis the normal boost gives a positive eigenvalue. At $\gamma=0$ the 
 
 Write $c_f$ for these unit phases and take $C_{\rm ext}=\prod c_f^{N_f}$ for any extension with the prescribed exterior spins and even sums on tetrahedra. Two extensions differ modulo two by a relative two-cocycle. Since $H^2(B^4,\partial B^4;\mathbb F_2)=0$, test just coboundaries of interior edges. The link of one such edge is an oriented triangulated sphere with $t$ triangles. Orient the dual face paths consistently. Each of its $3t/2$ dual edges contributes one reversed bridge. At a dual vertex the three wedge traversals have one or two reversals according to the orientation of the ordered link triangle. The two types occur equally often because the integer cochain taking one on each increasing edge has coboundary one on each increasing triangle and evaluates to zero on the closed cycle. Thus wedge parity is $t/2$ and total parity is zero. This proves independence. For absent parity extensions the corresponding term is zero. This calculation does not classify other critical paths.
 \end{proof}
-
-\paragraph{Limit protocol.}
-First form the projected wedges. Remove a common spin cutoff at fixed $J$, or use a uniformly bounded regulator tending pointwise to one. Then let $J\to\infty$ with fixed $n$, fixed windows and fixed $T>0$, $\gamma=T/\sqrt J$, $\lambda=J\gamma$. For the asymptotic proof take a fixed smooth truncation at size $M$ in ratio space, estimate the remainder on the original array, and send $M$ to infinity \emph{after} a large-$J$ limsup. A compact chart exhaustion inside the coefficient extraction is separate from this last operation. No supremum in $T$ at infinity, no pointwise representative of an $L^2$ error and no absolute value inside the signed residue are used.

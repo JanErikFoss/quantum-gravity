@@ -1,9 +1,9 @@
 \clearpage
 \section{One common open set and the order of the quantifiers}\label{proof:9}
-The norm estimate requires uniform geometry along every competing signed interval. The real rank is needed only at the selected vacuum. We first show how to make those two requirements compatible.
+The norm bound needs all competing intervals. The rank argument needs just one vacuum.
 
 \begin{alemma}[Narrowing at a fixed central metric]\label{app:narrow}
-In the one-link construction there is a nonempty open set of developed central configurations on which the following holds. After fixing the central vertices one may make every wing interval arbitrarily short around its developed pole length without changing the central metric. All the tetrahedra remain spacelike throughout the resulting box. The assertions are strict at each sufficiently small positive split parameter. No lower bound on the unscaled volumes independent of that parameter is claimed.
+On an open one-link family of developed central data, fix the central vertices. The wing intervals can be made arbitrarily short around the developed lengths, with strictly spacelike tetrahedra throughout each box. No uniform lower bound on unscaled volumes is required.
 \end{alemma}
 \begin{proof}
 Start before the last split in Construction~\ref{app:box}. Take generic projected positions and the split choices there. Keep the strict signs of the two intersection parameters divided by $\epsilon$. The constants $f_i,f_j$ may be perturbed in these open ranges. Use $P$ as origin and denote vectors by capital letters, using $I,J',K$ for the three link vertices. The new point is
@@ -31,23 +31,8 @@ The $K,U$ submatrix does not change. Choosing the upper bound on $\delta$ small 
 Fix such a positive $\delta$ before the last choice of $\epsilon$. The old inequalities, including the rescaled Gram margins, survive on a neighborhood of the original positions. One may therefore perturb the central vertices in an open set, choose them once, and then narrow the wings as required. After choosing a finite split, small generic perturbations also preserve the achieved width bound if it was chosen with slack.
 \end{proof}
 
-\paragraph{Exact local check of Lemma~\ref{app:narrow}.}
-For an independently reproducible instance use $P=0$, $I,J',K$ the three spatial coordinate vectors, $Q=(-1,1,2,2^{-10})$, $f_i=2$, $f_j=1/2$ and $0<\epsilon\le1/64$. The projected intersection has $c=1/2$ and $(\alpha_i,\alpha_j,\alpha_k)=(-1/2,1/2,1)$. Set $\delta=2^{-10}$ and vary just the squared pole length by $\Delta$. At $\Delta=0$ all three cell Gram determinants are negative. At the two ends of the test interval the signs, in order of omitted vertex $i,j,k$, are
-\[
- \begin{array}{c|rrr}
- \Delta & i & j & k\\\hline
- -8\epsilon\delta^2 & - & + & -\\
- +8\epsilon\delta^2 & + & - & -
- \end{array}
-\]
-Every tetrahedral Gram is positive definite at both ends and hence throughout by affine dependence on $\Delta$ and convexity. In particular each near collapse occurs inside this interval. This checks a split, not the global placement or the analytic comparisons.
-
-Here is an exact finite certificate. Order the points $P,Q,I,J',K,W$, inherit that order on each subset and root its Gram at the first point. With squared lengths $l_{ab}$ use $(l_{a0}+l_{b0}-l_{ab})/2$ for the entry at $a,b$, where $0$ denotes that root. At both ends take all three leading principal minors of the five tetrahedra in each of the three cells. Include the three full determinants at both ends and at zero, multiplying the full determinants by their claimed signs. This gives $90+9$ tests. If $W$ occurs in a minor, scale its row and column by $s$. With $x=64\epsilon$ all entries are now polynomials of degree at most two, including the changed $Q,W$ entry. Each signed minor has degree at most eight. Recover its Bernstein coefficients $b_k$ exactly from
-\[
- p(j/8)=\sum_{k=0}^8 b_k \binom{8}{k}(j/8)^k(1-j/8)^{8-k},
- \qquad j=0,\ldots,8 .
-\]
-The basis is independent by successive orders of vanishing at zero, and the evaluation map is invertible by the degree bound. In the resulting $9\times99$ rational array, 28 entries vanish, all others are positive and the entire $k=8$ row is positive. Thus every polynomial is strictly positive throughout $0<x\le1$. The \texttt{LocalSplit} test in \texttt{geometry\_reach\_check.jl} supplies this calculation. It uses no finite-field choice of signs.
+\paragraph{Local check.}
+The independent rational example in \texttt{geometry\_reach\_check.jl} verifies the two endpoint signs and all port minors by 99 Bernstein polynomial tests. See Appendix~\ref{proof:10}. The construction above uses no sample.
 
 \begin{aproposition}[Common domain]\label{app:common}
 For one link and each choice of the replaced central cell there exists a nonempty open exterior patch on which the signed-list reduction and the compact and growing-shell estimates hold together. The patch can be chosen relatively compact with nonzero deficit on the regular vacuum, with constant rank of $(H,C)$ and full source rank along its fibers as in Theorem~\ref{app:rank}. For a longer chain the norm assertion uses a regular box with the same inclusion of the whole parent range in the good length neighborhood.
@@ -58,7 +43,7 @@ For one link and each choice of the replaced central cell there exists a nonempt
 
 \subsubsection{A finite projection argument}\label{pr:COMMON_PARENT:s2}
 
-The useful fact is the following. Let $L$ vary over an open set in ten coordinates. Use a finite list of relations in $(L,z)$ definable over the reals with restricted analytic functions and the real exponential. The entries of $z$ may be unbounded, and different relations may use different $z$. Include also a finite list of such exceptional images in $L$ known to be null, even if their dimension proof used countably many charts. There is a dense open subset of $L$ avoiding the closures of these images with the following property. At \emph{each} point of \emph{each} relation above this subset, every infinitesimal variation of $L$ can be lifted in a differentiable sheet of the relation through the point.
+For finitely many relations in $(L,z)$ definable with restricted analytic functions and the real exponential, there is a dense open set of ten-length data $L$ on which every infinitesimal change of $L$ lifts to a differentiable sheet through each point of each relation. The auxiliary variables $z$ can differ and need not be bounded. We may also avoid the closures of finitely many definable null images in $L$.
 
 Indeed apply cylindrical $C^1$ cell decomposition compatible with each relation, $L$ first, and to the exceptional images in the base. Over a full-dimensional base cell, follow a graph by its defining function and a band locally by keeping the coordinate at its interior value. Induction gives a local section through any chosen point. A null image contains no open cell. The finite collection of lower-dimensional base cells has nowhere dense closure. One can see this inductively as well. A cell over a base of nowhere dense closure has the same property. Over an open base, the graph of a continuous function is relatively closed with empty interior there, and the base boundary is nowhere dense. Intersect the finitely many open dense sets so obtained. This uses \href{https://smf.emath.fr/system/files/2017-08/smf_ast_326_131-142.pdf}{Wilkie, \emph{O-minimal structures}, Section 5.2} including the extension by van den Dries, Macintyre and Marker, and \href{https://personalpages.manchester.ac.uk/staff/marcus.tressl/papers/IntroductionO-minimalApplicationToNeuralNetworkLearning.pdf}{Tressl, Section 5.4 and its differentiable version}. No effective decision procedure is needed.
 
@@ -165,7 +150,7 @@ The first $N$ terms cost $O(MN)$. The tail exceeds $M$ on volume at most $c2^{-N
 \emph{Return to the physical coefficient.}
 Use constant-rank coordinates for $(H,C)$ as in Proposition~\ref{app:common}, with $H$ the 249 fixed squared lengths of Appendix~\ref{proof:8}. These fix the oriented parent. By Theorem~\ref{app:rank} we can use the ten real components of $z$ as coordinates along the fibers and complete them to a chart. Shrink to a product box with compact closure in this chart. The Jacobian into exterior data, source radius and chart volumes are bounded and $\norm C\le r<1$. On each fiber the transform is fixed. Its dependence on the base is measurable by compact exhaustion of \eqref{pr:qs:e5}.
 
-Use the integral representative of Theorem~\ref{app:tail}. Proposition~\ref{app:cut} gives $E_{\rm vac}[1](x,T)=a_{\rm old}(x,T)\,m\, f(Tz)$. Even if this equality is taken only almost everywhere for each $T$, intersect the full-measure sets for a countable dense subset of $\mathcal I$. Continuity in $T$ on both sides gives the identity throughout $\mathcal I$ there, and the minimum modulus is the measurable infimum on that subset. Arbitrary $T$-dependent changes on null sets need not preserve the minimum.
+Theorem~\ref{app:tail} fixes \eqref{edge} continuously in $T$. By Proposition~\ref{app:cut}, $E_{\rm vac}[1]=a_{\rm old}\,m\, f(Tz)$. Even for an almost-everywhere identity at each $T$, take a countable dense subset of $\mathcal I$ and intersect the full-measure sets. Continuity gives equality throughout the interval and makes the minimum the measurable infimum over that subset. Arbitrary $T$-dependent null changes would not suffice.
 
 The bare factor is continuous and nonzero on the closed regular patch times ${\mathcal I}$. For the mass choose a closed rectangle of positive area strictly inside the allowed region of \eqref{pr:qs:e5}, away from both pins. Its positive continuous density has a common positive lower bound after shrinking the patch once, independently of ${\mathcal I}$. Thus $|a_{\rm old}|m\ge c_{\mathcal I}>0$. Apply \eqref{pr:qt:e6} with threshold $\eta/c_{\mathcal I}$ and integrate over the remaining coordinates, using the whole box for large thresholds. This proves the asserted exterior volume bound.
 \end{proof}
@@ -210,6 +195,3 @@ The bound extends to $a=0$, and $q=1$ gives the claim for $p_{\rm vac}$.
 
 For fixed $T$ the finite-$J$ normalization tends to $Z$ by \eqref{gram} after division by $D_J^2$. Both normalized marginals (total and restricted, with the same denominator) converge in $L^1(dX)$. For the restricted one, first multiply the packet densities by the moving test indicator. The $L^1$ error in Theorem~\ref{packet} cannot increase. Against the limiting density the indicators converge by Proposition~\ref{app:observables} and the threshold comparison after \eqref{curvprob}. Dominated convergence and integration over $v$ give the assertion. Thus both integrals against $q_J$ change by $o(1)$ uniformly in the rule. The power of $a$ is Lipschitz on $[0,1]$, proving \eqref{retain}. The selection acts on outcomes of the same instrument. Varying the prepared window $b$ with $J$ would require control of the input error for that family.
 \end{proof}
-
-\paragraph{When would the probe cost improve to $O(\log^{-4}\lambda)$?}
-For a smooth probe compactly supported in the open orthant suppose $bK_J[g]/P_J$ is a sum of terms $\sqrt\lambda\int e^{i\lambda\phi(x,t,z)}a(x,t,z)\,dt\,d\nu(z)$ plus a bounded $L^2$ remainder. On each chart assume a real phase with $|\phi_{tt}|\ge c>0$ on an interval. Let $H(x,z)$ bound the supremum and total variation of $a$ in $t$. The derivative estimate in the proof of Lemma~\ref{app:angular} and Minkowski give an $O(P_J)$ bound on the response if $\sum_{\rm charts} c^{-1/2}\int\norm{H(\cdot,z)}_2\,d|\nu|(z)$ is bounded uniformly in $J$. This reduction and bound remain unproved.

@@ -1,9 +1,8 @@
-\clearpage
 \section{A deterministic bound before stationary phase}\label{proof:2}
-This section proves the extreme-tail part of input C. It treats absolute values of channel entries after forming each projected wedge. It does not take absolute values inside a coherent resolution or assert convergence of an auxiliary virtual-spin series. Constants may depend on the fixed complex.
+At fixed $J$ remove a common cutoff, or any uniformly bounded regulator tending pointwise to one, by absolute convergence after forming the projected wedges. No virtual-spin series or termwise absolute bound inside a coherent resolution is required.
 
 \begin{alemma}[Positive endpoint bound]\label{app:endpoint}
-Write $\phi(r)=r/\sinh r$ with $\phi(0)=1$ and $w=\min(1,[d\min(r,1)^2]^{-1})$. For the positive singular-value operator $S$ at either end of a wedge after dividing by $\phi$, one has $S\le I$ and $\tr S/d\le Cw$, uniformly for real $\gamma$.
+Put $\phi(0)=1$, $\phi(r)=r/\sinh r$ for $r>0$. Write $w=\min(1,[d\min(r,1)^2]^{-1})$. For the positive singular-value operator $S$ at either end of a wedge after dividing by $\phi$, one has $S\le I$ and $\tr S/d\le Cw$, uniformly for real $\gamma$.
 \end{alemma}
 \begin{proof}
 Compact end rotations are unitary. For the diagonal boost with entries $e^{\pm r/2}$ integrate the azimuth in \eqref{app:wedge}. With $s=(r+\log\norm y^2)/(2r)$ the absolute Jacobian $|dt|/\norm y^2$ is $\phi(r)\,ds$. The two products of normalized component magnitudes are $\sinh(r(1-s))/\sinh r$ and $\sinh(rs)/\sinh r$. For $h=\log(\sinh r/r)$ convexity of the same function of $r$ gives $\sinh(rs)/\sinh r\le s e^{-h(1-s)}$. Hence the stripped entry of index $k$ is bounded by
@@ -87,4 +86,3 @@ At $H_l i$ the polygon inequality bounds $d_{H_l}$ by the sum of its three incid
 \]
 for both choices. Low maxima cost only a polynomial in $J$. This proves the result by independent dyadic summation and compact exterior integration. In particular the discarded tail for growth $s<t$ is at most $C J^{B_n-K(t-s)}$. Choose $K(t-s)>B_n+789n+422+(r+1)/4$ for $o(D_J)$ at fixed $T$.
 \end{proof}
-The relatively weak exponent $11/20$ suffices. The proof requires neither a sampled angular profile nor a vacuum transfer gap. It does not give an error at $D_J$ on intermediate shells.

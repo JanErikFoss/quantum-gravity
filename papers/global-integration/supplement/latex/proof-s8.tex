@@ -9,57 +9,9 @@ We use three different kinds of independence. The lengths on the graph obey diff
 \subsection{Independent length germs on a stationary section}\label{pr:CURVED_VACUUM_RANK}
 \subsubsection{Setting}\label{pr:CURVED_VACUUM_RANK:s1}
 
-Take the bare ball with $n$ links, twelve layers, the two
-subdivisions in the second layer on each wing and the
-ordinary oriented old solution of
-Construction~\ref{app:box}. Start in any open strict
-development chart with freely varying positions and fixed
-orientation conventions, all four-simplices nondegenerate
-Lorentzian with strictly spacelike tetrahedra. Work on
-the analytic vacuum section through a generic point of
-that chart. The argument is local and applies in particular
-before the final open restrictions on the one-link patch
-of \S\ref{pr:COMMON_PARENT}. Generic here means off
-a closed null set with empty interior in a sufficiently
-small connected chart, with the initial development tests
-made in position space first.
+Use the regular bare vacuum through a generic strict development of Construction~\ref{app:box}. First vary vertex positions freely, then work on a sufficiently small connected analytic chart of the stationary graph. Generic exclusions here are closed null sets on such charts. We impose the final open restrictions of \S\ref{pr:COMMON_PARENT} afterwards.
 
-Here is the incidence needed below. The core triangles are
-$(k,k+1,k+2)$ for $1\le k\le n$. Each has a disjoint
-three-vertex rim. Join the core to the three rim edges
-to make three central cells. For each distinct core edge
-PQ attach the wing consisting of PQ joined to a triangulated
-disk (one incident core) or cylinder (two incident cores).
-The disk runs from its rim for twelve layers to a final
-triangle ring capped by three triangles to a fresh vertex.
-The cylinder ends at the other rim. A layer from $S$ to $T$
-has, for $1\le i<j\le3$, triangles
-\[
-S_i S_j T_j,\qquad S_i T_i T_j .
-\]
-All intermediate rings are fresh and private to their
-wing. The two triangle subdivisions add two private
-vertices and four triangles, leaving layers five and
-six intact. Use the order in Construction~\ref{app:inc}.
-
-Use the following counts. Write
-$\ell=(u,x)$ for all squared lengths with interior
-$u$ and exterior $x$, $L$ for the ten parent entries, and $I$
-for the interior triangles. Then
-\[
-\begin{aligned}
-  r=\#u&=2n+1,& h=\#x&=388n+209,& m=\#\ell&=390n+210,\\
-  \#I&=84n+43,& \#\partial&=620n+328,& F=\#\text{triangles}&=704n+371 .
- \end{aligned}
-\]
-In fact the interior edges are exactly the core edges.
-The interior triangles are the $n$ cores and all PQi where
-$i$ runs through the vertices of that wing link, including
-its rims. Every other triangle occurs in a boundary
-tetrahedron. The $n+2$ disks have 42 link vertices each,
-the $n-1$ cylinders 41 each. Their respective 79 and
-76 link triangles each give two boundary tetrahedra.
-All $78n+45$ vertices are on the boundary.
+By Construction~\ref{app:inc} the squared lengths $\ell=(u,x)$ consist of $r=2n+1$ interior and $h=388n+209$ exterior entries, $m=390n+210$ in total. Write $L$ for the ten parent entries. Among $F=704n+371$ triangles the $84n+43$ interior ones form $I$, comprising the cores and the $PQi$ for every wing vertex $i$, including the rims. There are $620n+328$ boundary triangles. The two splits leave layers five and six intact.
 
 Use $A_f$ for positive doubled areas and $\beta_f$ for
 signed boost forces per doubled spin, including boundary
@@ -82,12 +34,6 @@ development $\beta_I=0$, so there $dE=G_u^t D\,d\ell$.
 Away from it the term $(dG_u)^t\beta$ is essential.
 No equation sets all the individual interior boosts to
 zero on the vacuum.
-
-The regulator, Gaussian and spin lattice are unchanged.
-The statements concern the geometry of one old stationary
-section for the S1 experiment with regulator removed first
-and $\gamma=T/\sqrt J$. They use no T-dependent variations,
-extra spin phases or source settings.
 
 \subsubsection{A test on the development for constant relations}\label{pr:CURVED_VACUUM_RANK:s2}
 
@@ -120,13 +66,7 @@ Thus $D_{fe}/A_f$ is rational in $p$. So is $dE/d\ell$
 there because $A_f G_{fe}$ is rational. We use two
 properties of this last matrix.
 
-\emph{Hidden inverse.} Its $u$ block is generically invertible
-by Lemma~\ref{app:vac}.
-Each wing supplies an independent private coordinate
-changing only its diagonal. The mixed derivative of
-the determinant once in each such coordinate is the
-product of the nontrivial diagonal derivatives. The
-implicit function theorem gives $u=u(x)$.
+By Lemma~\ref{app:vac} its $u$ block is generically invertible, giving $u=u(x)$.
 
 \emph{Remote compensation.} For any specified triangle $f$,
 in each wing choose a rim-free link edge ab deep enough
@@ -313,19 +253,7 @@ derivatives of all these functions follow from \eqref{pr:CURVED_VACUUM_RANK:e5}.
 \subsection{Eliminating the shapes with real spin inputs}\label{pr:SPIN_DISSIPATION}
 \subsubsection{Setting and normalizations}\label{pr:SPIN_DISSIPATION:s1}
 
-Use the regular \emph{bare} S1 branch of
-\S\ref{pr:VOLUME_CHARACTERS} regulator removed first,
-$\gamma=T/\sqrt J$ with $0<T<\infty$ fixed. The Hessian is
-taken at zero coupling. Keep the term linear in $T$ separate.
-Work at fixed exterior geometry $x$, including the actual exterior
-Gaussian. This argument is local to an aligned stationary
-configuration. It also works on any such finite complex of
-regular Lorentzian simplices with spacelike tetrahedra, paired
-or prescribed ports, a compatible directed line convention and
-invertible ten-area maps. Hold the exterior lines fixed.
-Connected incidence around each edge is needed when identifying
-a global length variation. All assertions about inverse
-contractions are on the normal quotient.
+Work on the bare branch at fixed $x$, with the actual exterior Gaussian and fixed exterior lines. Use the zero-coupling Hessian, keeping the linear force separate. Assume invertible ten-area maps and connected incidence around each edge for the global length variation. All inverse contractions use the normal quotient.
 
 Write $m$ for a variation of $N/J$ from the doubled area A.
 Use the \emph{negative} log Hessian $H$, so the real quadratic cost
@@ -1332,12 +1260,9 @@ also on the regular side needed below.
 
 \subsection{Survival after deleting observations}\label{pr:DISK_OBSERVATION}
 
-Use the disks of Construction~\ref{app:inc}, each with
-twelve layers, the two subdivisions and one cap. A wing
-cell is the pole pair PQ together with a triangle $D$ of
-the disk. Across an internal link edge ij it has a
-neighboring wing cell. Edges of the initial rim face
-central cells. Let $Y_\partial$ be the ten real response
+In each disk of Construction~\ref{app:inc} a cell $PQD$ adjoins another wing cell across each internal edge of $D$ and a central cell across a rim edge. The dilation and singular-length limits below test algebraic minors on independent symmetric lengths. Only the coefficient formulas undergo these limits, before multiplication of the source by $T$.
+
+Let $Y_\partial$ be the ten real response
 rows on exterior spin forces defined by the two real stacks of the source solve in \S\ref{pr:qs}.
 
 \emph{Exterior assertion.} In each disk take any subset of
@@ -1564,32 +1489,7 @@ a closed edge cochain is required.
 \subsection{Two scalar boundary systems}\label{pr:WING_ENERGY}
 \subsubsection{Setup and scope}\label{pr:WING_ENERGY:s1}
 
-Use the one-link bare Gaussian of \S\ref{pr:DISK_OBSERVATION} with
-the original packet, complete spin solve and one
-central replacement. The regulator is removed first,
-$\gamma=T/\sqrt J$ with fixed $0<T<\infty$. As in
-the rank argument there, form the first normal
-at zero coupling, and take the auxiliary dilation
-limit on \emph{regular} symmetric lengths. Here the
-dilation is a test of algebraic minors. The estimates
-below concern its limiting disk equations.
-
-Use squared triple, pair and cross lengths $s,t,d_0$
-respectively.
-The letter $d$ without a subscript is the linear shape
-coefficient there. Work near $(1,6/5,3/5)$ with
-$s,t$ fixed at regular choices and
-\[
-\delta=d_0-t/2\longrightarrow0 .
-\]
-The tetrahedra remain spacelike and the four-volume
-is nonzero. The \emph{area map} becomes singular.
-The symmetric assignment is an algebraic test on
-individual cells with common intrinsic lengths.
-No flat development of the whole chain is required.
-The estimates do not concern a singular physical
-vacuum, uniform stationary phase in $\delta$,
-or a limit of the coupling parameter $T$.
+In the limiting disk equations of \S\ref{pr:DISK_OBSERVATION} use squared triple, pair and cross lengths $s,t,d_0$ (reserve $d$ for the linear shape coefficient). Take the auxiliary dilation limit on regular lengths, then let $\delta=d_0-t/2\to0$ near $(1,6/5,3/5)$ at fixed regular $s,t$. The area map becomes singular while the tetrahedra stay spacelike and the four-volume remains nonzero.
 
 We use real variables $a_i,y_D$ for one component
 of the vertex and triangle unknowns in \S\ref{pr:DISK_OBSERVATION}. Put
@@ -1823,18 +1723,6 @@ failure at a regular cell.
 \subsection{Variation of the disk parameter}\label{pr:WING_PARAMETERS}
 \subsubsection{Scope and statement}\label{pr:WING_PARAMETERS:s1}
 
-Use the one-link experiment, packet and bare first
-normal of \S\ref{pr:DISK_OBSERVATION} before multiplication of the
-source by $T$. The regulator is removed first and
-$\gamma=T/\sqrt J$ for fixed finite $T>0$. As in
-the earlier rank proof we study local cells on
-independent symmetric lengths to prove algebraic
-nonidentities. The cell limits in this argument are
-taken only on coefficient formulas, independently
-of the original-cycle asymptotics.
-
-Use squared lengths $s$ of the equilateral triple,
-$t$ of the pole pair and $d_0$ of each cross edge.
 For $s=3$ put the three equatorial vertices at
 unit vectors $n_i$ in the yz plane $120^\circ$
 apart, at time zero. Put $P$ and $Q$ at spatial points
@@ -2215,15 +2103,7 @@ there.
 \subsection{The ten unchanged strips}\label{pr:TEN_STRIPS}
 \subsubsection{The two limiting tests}\label{pr:TEN_STRIPS:s1}
 
-Keep the one-link geometry, parent choices, original
-spin solve and bare Gaussian of \S\ref{pr:DISK_OBSERVATION}. The
-regulator has been removed first and $\gamma=T/\sqrt J$
-for fixed $0<T<\infty$. All limits in this subsection are
-tests for nonidentity of minors. None is a further
-limit of the physical coupling, spins or exterior norm.
-
-We use the incidence of Construction~\ref{app:inc}.
-Each of twelve annuli joins lower vertices $x_1,x_2,x_3$
+In Construction~\ref{app:inc} each of twelve annuli joins lower vertices $x_1,x_2,x_3$
 to upper vertices $z_1,z_2,z_3$. Before subdivision put
 \[
 A_{ij}=x_i x_j z_j,\quad B_{ij}=x_i z_i z_j\quad(i<j),

@@ -1,40 +1,22 @@
 \clearpage
 \section{Compact symbols and the edge residue (B)}\label{proof:4}
-Write $P_J=J^{-789n-422}\lambda^{-(r+1)/2}$, $L_\lambda=1+\log\lambda$ and $D_J=P_J\log^2\lambda$. For a symbol smooth up to the closed positive orthant require that $R^{-s}g(R\,\cdot)$ be bounded in each fixed $C^k$ on a common compact annulus for $R\ge1$, with $0\le s<1/2$. We work in $\mathcal H=L^2(dx)$, absorbing $b$ in every estimate. Use one orientation representative per old pair. The opposite signature and action are accounted for only in the final oscillatory factors. No sign is summed incoherently within an individual edge.
+Use \eqref{scales} with $n_{\rm link}$ cores. Costs include $b$ in $\mathcal H=L^2(dx)$ and are in $P_J$ units unless a cut power is indicated. Keep one orientation per pair until the final oscillatory sum. Locally $n=N_{opq}$ is the held doubled spin, $N$ a dyadic scale for $1+n$, $m=n/J$ and $\Lambda=\gamma n=\lambda m$. The leading regime has $m\downarrow0$ and $\Lambda\to\infty$. Write $L$ for the ten parent lengths, $L_\lambda=\mathscr L=1+\log\lambda$.
 
-\paragraph{Local notation.}
-In the power counts $n_{\rm link}$ is the number of core triangles, written $n$ in \eqref{scales}. In a calculation at one edge, $n=N_{opq}$ instead denotes the held doubled spin, $m=n/J$ its doubled area ratio and $N$ a dyadic scale for $1+n$. Thus $\gamma n=\lambda m$. The symbol $L$ often denotes the ten supplied squared lengths. The logarithmic factor is $L_\lambda$, also denoted by $\mathscr L$. We write $O$ for an old tetrahedron in a child and use $G,I,V$ for the geometric cases specified below. A local insertion expressed in doubled spin ratios is evaluated at half those ratios when substituted into the main formula.
-
-\begin{alemma}[Private lattice and scale]\label{app:grid}
-For a parity-compatible old list the ten new doubled spins admit sixteen parity extensions. Prescribing one bit leaves eight. The bulk lattice density in doubled variables is consequently $1/64$ in either slicing.
-\end{alemma}
-\begin{proof}
-Differences $p_{ij}$ on triangles $oij$ have $p_{ij}+p_{ik}+p_{jk}=0$ on every triple. Thus $p_{ij}=u_i+u_j$ with one common bit redundant. Existence follows by solving first for all triangles through vertex 1 and using the old tetrahedron equations on $1ijk$ for the remaining consistency. Each bit is a nonzero linear functional on the four free bits. Hence $16/2^{10}=8/2^9$. The density describes full classes. Near an admissibility boundary it is essential to establish a smooth extension before taking finite differences.
-\end{proof}
-
-The ratio $m=n/J$ can tend to zero as $\Lambda=\gamma n$ tends to infinity. We first localize on the real cycle, identify the coefficient on strict parts of an edge, then prove that passage to those parts is exhaustive. All prelimit costs, unless a cut power is indicated, are in units of $P_J$.
-
-For clarity, with $v$ cells, $d=(5v-q)/2$ internal tetrahedra, $F$ internal and $b_{\rm ext}=2q$ exterior faces, the old normal count from Theorem~\ref{app:complete} is $M=44v+5d+F+b_{\rm ext}-r$. Each cell has $4\cdot6+10\cdot2$ coordinates and an internal coherent resolution has $4\cdot2-3$. Thus
+With $v$ cells, $d=(5v-q)/2$ internal tetrahedra, $F$ internal and $2q$ exterior triangles, Theorem~\ref{app:complete} gives $M=44v+5d+F+2q-r$ old normals ($4\cdot6+10\cdot2$ per cell and $4\cdot2-3$ per join). Thus
 \[
- 10v+b_{\rm ext}/2+4d+2F+b_{\rm ext}-M/2=-789n_{\rm link}-813/2 .
+ 10v+3q+4d+2F-M/2=-789n_{\rm link}-813/2 .
 \]
-The increments are four cells, ten tetrahedra and ten faces. The five extra tangents in a regular chart leave $44\cdot4+5\cdot10+10-5=231$ normals, so the power increment before the last real oscillation is $100-231/2=-31/2$.
+Four additional cells, ten joins and ten faces with five extra tangents give $44\cdot4+5\cdot10+10-5=231$ new normals. Before the last real oscillation the change in power is $100-231/2=-31/2$.
 
 \subsection{Grids before localization}\label{pr:ri}
 \subsubsection{Conditional and joint densities}\label{pr:ri:s1}
 
-Use doubled labels. On the five old vertices let $D$ take edges
-to triangles by coboundary over the two-element field. Write
-$t$ for the ten crossing labels and $v$ for the ten private labels,
-indexed by old triangles and edges respectively. For old
-admissible parity choose $v^0$ with $Dv^0=\bar t$. Existence
-follows by coning the triangle cocycle to any of the five
-vertices. The solutions are
-\[
-\bar v_{ij}=v^0_{ij}+b_i+b_j .
-\]
-Indeed the difference sums to zero on every triangle and its
-values on edges from one fixed vertex determine all the rest.
+\begin{alemma}[Private lattice]\label{app:grid}
+For compatible old parity the ten new doubled spins have sixteen parity extensions, eight with one prescribed bit. In either case the density on the remaining grids is $1/64$.
+\end{alemma}
+\begin{proof}
+Let $D$ be the edge-to-triangle coboundary on the parent over $\mathbb F_2$, $t$ the crossing labels and $v$ the private labels. Coning the cocycle $\bar t$ to any vertex gives $Dv^0=\bar t$. Every solution has $\bar v_{ij}=v^0_{ij}+b_i+b_j$, since differences sum to zero on triangles. The five bits have one common redundancy. Fixing one edge removes one free bit, so $16/2^{10}=8/2^9$.
+\end{proof}
 
 Hold $k$ entries of $v$ at prescribed integers, on the graph $H$
 with all five vertices and $c$ connected components including
@@ -54,27 +36,11 @@ $\bar t=0$ gives zero for odd sum and $1/32$ for even sum.
 Thus the forest rule cannot be assumed in an arbitrary
 multiple-zero exclusion.
 
-Jointly there is \emph{always} density $2^{-10}$ on the
-$20-k$ grids. Each assignment on the $10-k$ edges fixes
-the crossing bits uniquely. To check that the surrounding
-array supplies precisely the right weighting, S1 gives
-$704n_{\rm link}+371$ old triangles, $390n_{\rm link}+210$ old edges and $78n_{\rm link}+45$
-vertices. Since the chain is a ball, compatible triangle
-words are the coboundaries on edges, of dimension
-$312n_{\rm link}+166$. Restriction to the ten crossings has rank six.
-Indeed any edge cochain on the simplex extends by zero on
-the other edges. The old compatible fraction on the cut
-is $2^{-4}$ and the remaining old fraction conditional
-on it is
+Joint density on the $20-k$ remaining grids is always $2^{-10}$ since each private assignment fixes all ten crossing bits. By \ref{proof:1}, on the old ball compatible words are edge coboundaries of dimension $(390n_{\rm link}+210)-(78n_{\rm link}+45)+1=312n_{\rm link}+166$. Restriction to the crossings has rank six by extension of edge cochains by zero. The other old bits therefore have conditional density
 \[
-2^{312n_{\rm link}+166-6-(704n_{\rm link}+371-10)}=2^{-392n_{\rm link}-201}.
+ 2^{312n_{\rm link}+166-6-(704n_{\rm link}+371-10)}=2^{-392n_{\rm link}-201}.
 \]
-So the bare full density is $2^{-392n_{\rm link}-205}$ and the
-refined full density, even with any $H$ fixed, is
-$2^{-392n_{\rm link}-211}$ relative to the unrestricted \emph{remaining}
-grids. These are parity counts only. Polynomial weights,
-positive-rescaling Jacobians and polygon support still
-have to be treated.
+Multiplication by $2^{-4}$ on the old cut or $2^{-10}$ on the refined cut gives $2^{-392n_{\rm link}-205}$ or $2^{-392n_{\rm link}-211}$ respectively. These are parity counts before weights, Jacobians and polygon support.
 
 In the proof of Proposition~\ref{app:outer} keep the unsquared old
 test with the same smooth windows for every compatible
@@ -225,7 +191,7 @@ The squared normal height over the opposite triangle is nonnegative. Exterior pa
 
 There is also a positive-ratio alternative in \S\ref{pr:STELLAR_RINGS:s7}. The comparison is uniform on compact subsets of the good parent data. No step at a missing face is used even if the integer on it grows. Throughout, a statement that a configuration survives means that it passes the necessary real-cycle tests. There is no assigned stationary weight.
 
-At fixed $L$, Proposition~\ref{app:outer} localizes the supplied old tetrahedral data on the first scale. Away from any fixed neighborhood the Schwartz tail beats every polynomial. One can use Lemma~\ref{app:grid} with all private labels tending to zero in ratio \emph{held} in a limiting argument and all strictly positive ones active. Equivalently use its dyadic cover and ignore any extra tests on vanishing ratios. The bound on frame diameters is $C\log J$ at any requested power accuracy. The following facts apply simultaneously on every positive limiting link.
+At fixed $L$, Proposition~\ref{app:outer} localizes the supplied old tetrahedral data on the first scale. Away from any fixed neighborhood the Schwartz tail beats every polynomial. Use \S\ref{pr:ri:s2} with all private labels tending to zero in ratio \emph{held} in a limiting argument and all strictly positive ones active. Equivalently use its dyadic cover and ignore any extra tests on vanishing ratios. The bound on frame diameters is $C\log J$ at any requested power accuracy. The following facts apply simultaneously on every positive limiting link.
 
 \par\noindent\textit{1.} Outward area vectors close at each node by the rotation test. The limiting equations ignore zero weights in the actual rest frames.
 \par\noindent\textit{2.} Across each wedge the corresponding projectors transport at finite distance and converge to the same indexed singular pole at diverging distance. Consecutive projectors on a contracted path agree after the specified incidence duals.
@@ -334,11 +300,11 @@ With all ratios positive and at most two $G$, every triple of non-G indices must
 
 If an $I$ occurs in this latter list, all four triangles in its pin have zero transverse square. For the projected $Y_i$ this means equal unsigned distances $r$ to its four face planes, $r^2=c_i^2-\Delta$. These positions form a finite set. For a fixed pattern of distance signs solve the four plane equations in the point and $r$. The three normal columns are independent and the offset column is outside their span by affine independence. If the sign column lies in that span no solution exists. Otherwise the full system is invertible. Radius zero is impossible. These are precisely necessary restrictions. There is no inference of vector closure for an all-I child or of zero defect in the positive case.
 
-To turn the support assertions into exclusions, take compact ratio sets and fixed small neighborhoods of the stated limits in the supplied lengths, ratios and limiting direction data. If a closed portion away from those lists survived arbitrarily small errors in the grid tests, pass to convergent subsequences of the lengths, bounded ratios, ray data, compact factors and future normals in their projective compactification. On the positive limiting faces all the \S\ref{pr:STELLAR_RINGS:s1} tests pass. The missing faces enter only through vanishing rest-frame weights. The contradiction gives a fixed excluded neighborhood of a compact forbidden subset, with rapid error by that ordered comparison. In particular one may first work near a closed subset of the zero boundary and then shrink its ratio collar. This gives no decay rate \emph{on} the allowed lists.
+A compact set outside the lists has a fixed test gap. Otherwise pass to a convergent subsequence of lengths, ratios, rays, compact factors and projectively compactified future normals. Positive limiting faces satisfy \S\ref{pr:STELLAR_RINGS:s1}, and missing faces have zero limiting rest weights, a contradiction. Section~\ref{pr:ri:s2} gives rapid decay off these neighborhoods only.
 \end{proof}
 \subsection{Normalization at one edge}\label{sec:normaledge}
 
-For edge $pq$, write $Y=p+\tau(q-p)$, $m=N_{opq}/J$ and $\Lambda=\lambda m$. Denote by $q_{pq}$ the signed squared height over the opposite plane. Where $q_{pq}>0$ and $\tau\ne0,1$, use the three possible choices $i$ of the remaining vertex whose collinear port $pqoi$ carries the free boost $H$. For each use the signed incidence order of \ref{proof:1}. The prescription for a single-polarity density $r_i(\tau,H)$ is as follows. Apply the first complex Gaussian at fixed old coordinates, using the full external Gaussian and its linear forcing. In transverse real coordinates with negative log Hessian $Q$ and linear imaginary source $iT u$, its multiplier in dimension $d$ is
+Use the line, port and free boost of \eqref{edge}, with incidences from \ref{proof:1}. For a single polarity first integrate the transverse Gaussian at fixed old coordinates, including the exterior Gaussian. With negative log Hessian $Q$ and source $iTu$ in dimension $d$ its multiplier is
 \[
  (2\pi)^{d/2}\exp[-T^2u^t Q^{-1}u/2]\exp[-\tr\operatorname{Log} Q/2].
 \]
@@ -615,55 +581,11 @@ On compact parts of the edge separated from its vertices and the opposite null m
 
 \subsubsection{Nineteen active grids and one actual integer}\label{pr:ax:s1}
 
-Use the matched exterior Poisson integral \emph{before} doing
-the outside Gaussian in Theorem~\ref{app:complete}. The active old terms have
-the same calibrated log and density on every admissible
-crossing parity. At the private joins use full identities
-after integration on invariant tensors, filling polygon
-holes before any frame localization. This is valid also
-at fixed $n$, since all integrated tensors at the holes
-vanish. At positive distance from the nine other coordinate
-faces only $n$ needs to remain discrete. A crossing triangle
-has two stellar wedges and a private triangle three.
-The small label carries exactly $(n+1)^4$ with its face
-weight. The small projective lines carry no dimension
-factor in addition to these four powers.
+Use Theorem~\ref{app:complete} before the exterior Gaussian, filling polygon holes on integrated tensors as in \S\ref{pr:ri:s2}. Away from the nine other private faces keep only $n$ discrete. Each crossing has two stellar wedges and each private triangle three. Including its face weight the small label thus carries exactly $(n+1)^4$.
 
-In doubled bits write $t_{abc}$ for a crossing and $v_{ab}$
-for a private spin, $D v$ for triangle sums. The joint
-condition is $t=Dv$ modulo two. Indeed it says precisely
-that each new tetrahedron is even and implies the old
-equations. At fixed $n$ the private bits other than that
-of pq are free before assigning $t$. The joint density
-on the nineteen grids is $2^9/2^{19}=2^{-10}$. Relative
-to the admissible old cut the factor is $2^{-6}$ since
-the triangle map has rank six. These two factors describe
-the same count. The sign calculation in Theorem~\ref{app:complete} includes
-$n$, with the reversal on each augmented old path and odd
-total reversal on each private circuit. At development
-the occupied spinor is the same on both sides of each
-seam in a common frame. This holds at either small pole
-and for either sign of each oriented subarea. Thus the
-combined signs cancel on every allowed coset. There is
-no alternating factor left in $n$ on this chart.
+Equation~\eqref{pr:ri:e2} gives density $2^{-10}$ on the nineteen grids, equivalently $2^{-6}$ relative to the admissible cut. At development the occupied spinors agree in common seam frames for either pole and either sign of each oriented subarea. The reversals on augmented paths and private circuits cancel on every allowed coset, including the held bit. There is no alternating factor in $n$.
 
-For a local contribution one can restrict the extended
-integral by smooth compact windows near the finite match.
-This statement concerns the value of that part of the
-partition. It uses no prior cancellation on its complement.
-Apply Poisson at fixed bits to the nineteen grids.
-After the calibrated lift choice the nonzero frequencies
-are separated by at least a constant times their largest
-index, by continuity of the matched logs. The small power
-does not depend on the active integers in the original
-variables. All compact windows have bounded derivatives
-in ratios and the exterior Gaussian is in the exponent.
-Repeated integration by parts with the complex derivative
-gives arbitrary powers of $J$ and summable decay in the
-frequency. The full active density relative to unrestricted
-doubled grids is $2^{-392n_{\rm link}-201}2^{-10}$ for $n_{\rm link}$ cores, for
-either bit of $n$. No spin or frame change centered on a
-moving metric was used before Poisson.
+On smooth compact windows near this finite match the calibrated nonzero Poisson frequencies are separated by a constant times their largest index. The small power is independent of the active integers in the original variables. With the exterior Gaussian in the exponent, repeated integration by parts gives rapid decay summable in frequency by \S\ref{pr:ri:s2}. This argument precedes any change to a moving center.
 
 \subsubsection{Moving centers and the high matrix}\label{pr:ax:s2}
 
@@ -940,15 +862,7 @@ both extensions and cancels in the quotient. Thus
 2A_0(0,0,H)=\chi\sigma\,
       \frac{\sinh(H-a)\sinh(H-b)}{2\sinh\kappa}
 \]
-for a common sign $\chi$. The old stationary solve
-uses $H$,$d$ and tilt fixed on this strict patch. The
-implicit shift is $O(m\beta^2 d^2)$ with smooth
-quotient and changes the divided coefficient by
-that same order, by integration of the critical
-value derivative. The unperturbed signature is
-therefore the old one on the axes. Use the
-parameter Morse reduction used in Appendix~\ref{proof:3}
-on the differentiated symbols of \S\ref{pr:ax:s3}.
+for a common sign $\chi$. At fixed $H,d,\beta$, Lemma~\ref{app:movingold} gives an $O(m\beta^2 d^2)$ shift and the same change in the divided coefficient. The old signature persists on the axes. Apply the parameter Morse reduction of Appendix~\ref{proof:3} to the differentiated symbols of \S\ref{pr:ax:s3}.
 
 Away from the two simple zeros straighten
 $d\sqrt{|A_m|}$ and integrate the quadratic in
@@ -990,17 +904,7 @@ real widths gives $\sqrt\gamma$ in $P_J$ units.
 The exact small factor $(n+1)^4 n^{-9/2}$ tends
 relatively to $n^{-1/2}$. Thus each integer carries
 $\log(\gamma n)/n$ after the scalar integration.
-The sum from $1\le\gamma n$ through $n\le m_0J$
-is $\tfrac12\log^2(\lambda m_0)+O(\gamma)$ by
-the total variation of $\log(\gamma t)/t$.
-Taking a larger fixed lower threshold on $\gamma n$
-or a smaller fixed upper threshold on $m$ does not
-alter the leading coefficient. Use this observation
-after the uniform joint limit, with the cutoff
-ranges controlled separately. The compact $x$ support
-and uniform estimates give the same local statement
-in the full exterior norm. No division by the integrated amplitude enters this calculation.
-
+Apply Lemma~\ref{app:logsum} after the uniform joint limit. The bounds hold in exterior norm by compact $x$ support.
 \end{proof}
 \begin{alemma}[Reversal of the signed section]\label{app:reversal}\label{pr:EDGE_LIMIT}
 Integrating the density in $H$ gives the same complex row on the opposite old branch.
@@ -1050,7 +954,7 @@ Here smallness in $C^2$ in the displayed variables in fixed regular charts suffi
 
 \subsubsection{Projectors, including a finite isolated case}\label{pr:HELD_ANGLES:s2}
 
-Use the common traversal convention and the normalized endpoints of Lemma~\ref{app:grid}. At equality of their lines across each seam, the projective derivative on an individual wedge is the difference between the endpoint connection forms. This follows by replacing the neighboring unit vectors in the logarithmic overlap derivatives by the aligned endpoints with their phases. Thus the two covectors of the input and its normalized image pulled back to the input agree. Testing both directions of a complex slope is equivalent to the input being an eigenline of the squared singular matrix. With loss zero to first order the differentiated statement holds as well, since the error is a smooth multiple of the endpoint mismatches. Equivalently the rank-one projector intertwines the full relative map. At equal singular values this equation is still used in differentiated form.
+Use the common traversal convention and the normalized endpoints of \eqref{app:wedge}. At equality of their lines across each seam, the projective derivative on an individual wedge is the difference between the endpoint connection forms. This follows by replacing the neighboring unit vectors in the logarithmic overlap derivatives by the aligned endpoints with their phases. Thus the two covectors of the input and its normalized image pulled back to the input agree. Testing both directions of a complex slope is equivalent to the input being an eigenline of the squared singular matrix. With loss zero to first order the differentiated statement holds as well, since the error is a smooth multiple of the endpoint mismatches. Equivalently the rank-one projector intertwines the full relative map. At equal singular values this equation is still used in differentiated form.
 
 At an escaping wedge use singular bases. The two projective images have slopes $z,\epsilon z$ relative to the occupied index, possibly swapping sides or using antipodes. Here $\epsilon=\exp(-\text{relative distance})$. The measure after the dimension is
 \[
@@ -1154,7 +1058,7 @@ by $N$ at aligned endpoints is
 \end{equation}
 Indeed differentiating the normalized first ket and
 second bra gives their connection difference. The
-phase of the norm ratio in Lemma~\ref{app:grid}
+phase of the norm ratio in \eqref{app:wedge}
 gives $\gamma\,d\log(\|Z\|/\|Y\|)$. These are the
 signs of S1 in the original order. The fixed dual is
 unitary and transposition does not conjugate scalar
@@ -2520,7 +2424,7 @@ has two small wedges and keeps a full radius weight.
 
 In each case the absolute estimates hold with active
 strong grids replaced by their passing Poisson integrals.
-Use Lemma~\ref{app:grid} before the transfers. The
+Apply \S\ref{pr:ri:s2} before the transfers. The
 inverse proofs above integrate continuous ratios before
 the optional lattice thickening. Use precisely those
 volumes with the original grid Jacobians. At fixed $n$
@@ -3126,9 +3030,9 @@ Use $L$ for the supplied lengths and $\mathscr L=L_\lambda$. Separate neighborho
 
 \subsubsection{Which equations are tested}\label{pr:FULL_POSITIVE_CUT:s2}
 
-Use Lemma~\ref{app:grid} with all twenty labels active. Keep the normalized coherent resolutions in the ten private tetrahedra. Quotient each common rotation using a frame at an incidence, including when all four rays are collinear. The integrated invariant identities fill the polygon holes before any frame windows. The ordering is diameter, relative projective latitude, rotation closure, then the joint parity and unit-step test. At fixed $L$ take the common test of Lemma~\ref{app:grid} before splitting cut cosets. With $D$ the edge-to-triangle coboundary on the old five vertices the parity projector is the sum of the characters $(\sigma,D^t\sigma)$ times $2^{-10}$. Only the passing reciprocal mode in each smooth lift remains, with this density in doubled labels. A conditional private density $1/64$ must not be multiplied into this again.
+Apply \S\ref{pr:ri:s2} with all twenty labels active and normalized coherent resolutions on the ten private tetrahedra. The single passing character in \eqref{pr:ri:e2} already includes the full density $2^{-10}$. Use common windows across the cut cosets.
 
-Use fixed small tolerances in that ordered argument. Once later windows are inserted one cannot simply repeat the azimuth average. For sufficiently small fixed tolerances the entire surviving set lies in smooth charts around the limiting solutions by compactness and \S\ref{pr:STELLAR_RINGS}. At a wedge with sufficiently small relative distance the latitude window is constant in a neighborhood of distance zero. At positive bounded distance the singular projectors are smooth. In the large-distance case the close latitudes and proximity to the limiting poles put the two images in the occupied chart. In singular bases the less concentrated slope $z$ is small, and the other is $\epsilon z$, $\epsilon$ the singular ratio. Hence the squared discrepancy is smooth in $|z|^2,\epsilon$. It is the sum of squares of the differences of the two component moduli, whose possibly nonsmooth common $|z|$ occurs only squared. The singular data here extend smoothly as described in \S\ref{pr:FULL_POSITIVE_CUT:s3}. The rotation window uses the actual endpoint images. All fixed windows thus have bounded ordinary derivatives in these charts. The diameter restriction can use smooth cutoffs in the individual pinned rapidities, constant near zero and of width one at the large end. The same scalar tail applies on changing the constant. They may all be left \emph{in} throughout the first transfers. On a fixed angular transition with zero loss and cut error the ordinary CP and rotation rows imply the latitude and closure equations, so the transition is rapid by those transfers. This explains the use of smooth full integrals near the sections. No derivative of a vanishing-tolerance angular cutoff is needed.
+By \S\ref{pr:STELLAR_RINGS} and compactness, fixed small tolerances suffice. Keep the smooth windows through the first transfers. The latitude test is constant near zero relative distance and uses smooth singular projectors at positive bounded distance. At escape the slopes $z,\epsilon z$ in the occupied chart give the smooth affinity in \S\ref{pr:ri:s2}. The singular data extend by \S\ref{pr:FULL_POSITIVE_CUT:s3}. Use actual endpoint images for the rotation window and fixed-width cutoffs in pinned rapidities, constant near zero. On angular transitions at zero loss and cut error, the ordinary projective and rotation rows imply the latitude and closure equations, so the transfers give rapid decay. No further azimuth average or shrinking angular cutoff is used.
 
 Let $F$ be this compensated zero-coupling negative log, with selected reciprocal mode, and $\Phi$ the actual norm phase. Test
 \begin{equation}\label{pr:FULL_POSITIVE_CUT:e2}
@@ -3148,7 +3052,7 @@ for real integration dimension and initial $J$ power. The last two integer tens 
 
 A child is pinned at its old tetrahedron. Call it $I$ if all four other nodes escape. Otherwise \S\ref{pr:STELLAR_RINGS} gives directed complex doubled vectors on edges $e=b-a$ in the pin. They are $(a-u)\times e+i t e$ in a genuine child $G$ with $t\ne0$. A $V$ has zero imaginary part and the projected position supplied by \S\ref{pr:STELLAR_RINGS}. The positive alternatives are all $I$, or at least three $G$ with common squared distances $z_a=(Y-a)^2+\Delta$. A remaining $I$ in the latter case would require four contacts, excluded by the incidence conditions in \S\ref{pr:COMMON_PARENT}. In particular we have used no real stationary equation to force $\Delta=0$.
 
-At an escaping node the four incident singular ratios each contain its modulus $u=\exp(-|H|)$. A wedge escaping at both ends has ratio the product of the two moduli times a smooth positive unit. Indeed remove the large scalar in the product of the two polar matrices. Their leading rank-one factors have nonzero pairing since the two ideal axes in the pin are distinct. The top singular line is then simple and the determinant gives the ratio. The occupied CP chart above has bounded density times one power of that ratio, by the pulled-back projective measure of Lemma~\ref{app:grid} (at the other pole change the input end). Haar growth is $O(u^{-3}du)$, leaving $u\,du$ on each incidence. The sole unbounded scalars in the real phase are explicit logarithms. Compact rotations, normalized projective images and their derivatives in ordinary directions are bounded.
+At an escaping node the four incident singular ratios each contain its modulus $u=\exp(-|H|)$. A wedge escaping at both ends has ratio the product of the two moduli times a smooth positive unit. Indeed remove the large scalar in the product of the two polar matrices. Their leading rank-one factors have nonzero pairing since the two ideal axes in the pin are distinct. The top singular line is then simple and the determinant gives the ratio. The occupied CP chart above has bounded density times one power of that ratio, by the pulled-back projective measure in \eqref{app:wedge} (at the other pole change the input end). Haar growth is $O(u^{-3}du)$, leaving $u\,du$ on each incidence. The sole unbounded scalars in the real phase are explicit logarithms. Compact rotations, normalized projective images and their derivatives in ordinary directions are bounded.
 
 Here are the first tests in more detail.
 
@@ -4160,7 +4064,7 @@ minors and outside the matched locus. The phase
 at zero discrepancy is the signed metric phase.
 The density keeps the exponential of the true
 discrepancy. Its finite derivative costs are
-polynomial in $\delta^{-1}$ by \S\ref{pr:FULL_POSITIVE_CUT},(6)
+polynomial in $\delta^{-1}$ by \S\ref{pr:FULL_POSITIVE_CUT:s4} and the derivative bounds following \eqref{pr:rh:e6}
 at fixed offsets. The first annular powers are
 absorbed by taking sufficiently many initial
 transfers. The number of boxes is polynomial
@@ -4210,36 +4114,4 @@ On each strict exhaustion apply Lemmas~\ref{app:polarity}, \ref{app:reversal} an
  g(a(Y))\sum_{i\ne p,q}\int_\R\sqrt2\,r_i(\tau,H)\,dH\,d\tau ,
 \]
 where $a(Y)$ is the ordinary, undoubled area list. Multiplication by the two signed old phases gives \eqref{compact} by the finite sum inequality in $\mathcal H$. None of these steps yields a relative error at a zero.
-\end{proof}
-
-\begin{alemma}[Uniform estimate at a displaced product crossing]\label{app:angular}
-Let $N\ge1$, $0<\Lambda=\gamma N\le N$ and let $r_1,r_2\in(0,1]$ be fixed dyadic sizes on two end boxes. Write $\eta=(r_1^2+r_2^2)^{1/2}$. Take $u,v$ in a sufficiently small fixed square, $D\in\R$, and a real phase
-\[
-  G(u,v,D)=u^2 v^2 C(u,v)+G_1(u,v,D),
-  \qquad |C|\ge c,\quad \norm C_{C^2}\le C_0 .
-\]
-Assume $|\partial_u^2G_1|+|\partial_v^2G_1|\le C_0|D|/\eta$ on the square. Suppose the amplitude has sup norm and total variation on every coordinate segment bounded by $H(x)(1+\sqrt N|D|)^{-3}$, with $H\in L^2(dx)$ independent of the scales. Then
-\[
- \left\|r_1^2 r_2^2\int_{\R}\int e^{i\Lambda G}a(x,u,v,D)
- \,du\,dv\,\frac{\sqrt N\,dD}{\eta}\right\|_2
- \le C'\norm H_2\, r_1r_2\,
- \frac{\log(2+\Lambda)}{\sqrt{1+\Lambda}} .
-\]
-The constants are uniform for the stated bounds, including phases depending on $x$. Smooth factors of comparable radii must be included in the amplitude bounds.
-\end{alemma}
-\begin{proof}
-At fixed $D$ extract the amplitude bound. For $\Lambda\ge1$ discard the central square of radius $C_1\max(\Lambda^{-1/4},\sqrt{|D|/\eta})$ by area. Outside it use dyadic square annuli of radius $a_0$ and split according to the larger coordinate. When $|v|\ge |u|$, $|v|\asymp a_0$, and
-\[
- \partial_u^2(u^2v^2 C)=v^2(2C+4uC_u+u^2 C_{uu}).
-\]
-Shrink the fixed square and choose $C_1$ large. The absolute second derivative of $G$ in $u$ is bounded below by a positive constant times $a_0^2$. On a segment with $|G_{uu}|\ge b$ the set $|G_u|\le\sqrt{b/\Lambda}$ has length at most $2/\sqrt{\Lambda b}$ by monotonicity. On its complement one integration by parts against the monotone reciprocal derivative gives the same bound times sup norm plus variation. Each annulus section consists of a bounded number of intervals. The $v$ width $O(a_0)$ cancels the resulting factor $a_0^{-1}$. Reverse $u,v$ on the other part. There are at most $C\log(2+\Lambda)$ annuli. Even when the central square covers the domain, this proves a bound
-\[
- C\left(\frac{\log(2+\Lambda)}{\sqrt{1+\Lambda}}+\frac{|D|}{\eta}\right).
-\]
-Below unit frequency use the area of the fixed square. Integrating the majorant in $D$ with the stated decay and Jacobian now costs
-\[
- C\left(\frac{\log(2+\Lambda)}{\eta\sqrt{1+\Lambda}}+
-              \frac{1}{\sqrt N\,\eta^2}\right).
-\]
-Both terms obey the claim because $r_1r_2\le\eta^2/2$, $\eta\le\sqrt2$ and $\Lambda\le N$. Take the exterior norm last. In particular, if $r_i=2^{-k_i}$, a fixed polynomial in all end indices is harmless against $2^{-k_1-k_2}$ and positive exponential weights on the other indices. The bound handles the displacement before removing the end cutoffs.
 \end{proof}
