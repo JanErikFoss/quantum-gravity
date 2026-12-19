@@ -2,7 +2,7 @@
 
 [Article with proof appendices](../curved-regge-response-from-degenerate-refinement-in-lorentzian-eprl-spin-foams.pdf) · [Appendix sources](latex/proofs-and-dependencies.tex)
 
-[Revision 4 on alphaXiv](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-regge-responsev4) includes the argument in the same PDF as the article. The reader needs no private data, notebook, research register or saved run. The computational checks test specific identities, counterexamples and normalization conventions. They cannot establish uniformity in the spin scale.
+Revision 5 keeps the article and all ten proof appendices in one PDF. The public preprint is [alphaXiv v4](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-regge-responsev4). The reader needs no private data, notebook, research register or saved run. The computational checks test specific identities, counterexamples and normalization conventions. They cannot establish uniformity in the spin scale.
 
 ## How to review the proof
 
@@ -17,9 +17,9 @@
 
 ## Versions
 
-The exact [Julia tree](julia/) in the paper is fixed at papers commit `351acea5383057eb9e7684b094addcba1bfd99c9`. The same paths are included in this revision. From the repository root, `git diff 351acea5383057eb9e7684b094addcba1bfd99c9 -- papers/global-integration/supplement/julia` should produce no output on an unchanged checkout of revision 4.
+The exact [Julia tree](julia/) in the paper is fixed at papers commit `351acea5383057eb9e7684b094addcba1bfd99c9`. The same paths are included in this revision. From the repository root, `git diff 351acea5383057eb9e7684b094addcba1bfd99c9 -- papers/global-integration/supplement/julia` should produce no output on an unchanged checkout of revision 5.
 
-The [published PDF and sources for revision 4](https://github.com/JanErikFoss/quantum-gravity/tree/7fb935de51dcdce7e771525876ff85c0529053ad/papers/global-integration) are fixed at papers commit `7fb935de51dcdce7e771525876ff85c0529053ad`. Only the title has changed in the repository edition. The SHA-256 digest of the original alphaXiv PDF is `08c3dfd19e66ccd1fd425904473122b1e5e554e4924aa069fee3677d529e0fff`.
+The [published PDF and sources for revision 4](https://github.com/JanErikFoss/quantum-gravity/tree/7fb935de51dcdce7e771525876ff85c0529053ad/papers/global-integration) are fixed at papers commit `7fb935de51dcdce7e771525876ff85c0529053ad`. Revision 5 reorganizes the main text around Theorems 1–3 and Corollary 1 and updates the proof guide. The SHA-256 digest of the published v4 PDF is `08c3dfd19e66ccd1fd425904473122b1e5e554e4924aa069fee3677d529e0fff`.
 
 The published v3 source is papers commit `630ce594c6381f8baf0a0fdd3192548378502e51`. The analytical synthesis is R1993 at research commit `586d826860e49bc209c85d580201ece0efdd73cb`, with underlying derivations at `7fd3abe6d50d35a7e896c73dbf6b3c647d0d543b`. These last two hashes refer to the separate research repository and document provenance only.
 

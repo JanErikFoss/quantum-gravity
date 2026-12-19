@@ -8,7 +8,7 @@
 \setlength{\emergencystretch}{2em}
 \pdfbookmark[1]{Proof guide}{proofguide}
 \section*{Proof guide}\label{app:overview}
-Two arguments meet in the proof of Theorem~\ref{avoid}. One starts with the regulated spin sum, removes the regulator and derives a norm approximation. The other starts with the coefficient in that approximation and asks whether a particular complex integral can vanish.
+Theorem~\ref{global} controls the full exterior amplitude. Theorem~\ref{avoid} prevents cancellation on the curved one-link family. Theorem~\ref{packet} turns these results into a boundary probability. The common geometric domain is constructed in Proposition~\ref{app:common}.
 \begin{center}
 \begin{tabular}{@{}p{.21\linewidth}p{.71\linewidth}@{}}
 \toprule
@@ -28,8 +28,11 @@ Where to start & Question and conclusion\\
 In the main text, $n$ counts core triangles, $J$ is the common scale, $N_f=2j_f$ is an integer and $\lambda=T\sqrt J$. Local spin coordinates in the proofs often use $N_f/J$, twice the argument of an insertion. Every constant can depend on the fixed chain, the chosen compact geometry and a compact subinterval of $0<T<\infty$.
 
 
-\paragraph{Two routes through the longer proofs.}
-For the expansion, read the statements of Theorems~\ref{app:edgeproblem}, \ref{app:positive} and \ref{app:logs} first. The first isolates the small face. The second controls the remaining positive region. The third combines these estimates with the vertex bound. For noncancellation, start with the Gaussian average in Lemma~\ref{app:mass} and the dimension argument in Lemma~\ref{app:avoid}. These explain why Theorem~\ref{app:rank} needs ten \emph{real} directions at fixed feedback.
+\paragraph{Where to check the long estimates.}
+For the compact law start at Theorem~\ref{app:logs} on page~\pageref{app:logs}. It combines the one-small-spin estimate (p.~\pageref{app:edgeproblem}), the vertex bound (p.~\pageref{app:vertex}) and the positive region (p.~\pageref{app:positive}). Theorem~\ref{app:shellpowers} controls the sum outside compact sets. Its elementary estimates, Lemmas~\ref{app:mixed} and \ref{app:fold}, can be read independently.
+
+\paragraph{Where to check noncancellation.}
+Read Lemma~\ref{app:mass} on page~\pageref{app:mass} and Lemma~\ref{app:avoid} on page~\pageref{app:avoid} first. These show why Theorem~\ref{app:rank} needs ten \emph{real} directions at fixed feedback. Section~\ref{pr:qt} on page~\pageref{pr:qt} assembles that rank argument.
 
 \clearpage
 \makeatletter
