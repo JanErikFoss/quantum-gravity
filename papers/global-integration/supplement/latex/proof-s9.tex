@@ -120,53 +120,64 @@ through an arbitrary folded section.
 
 \end{proof}
 
-\begin{alemma}[Avoiding all positive dilations of the zero set]\label{app:avoid}
-On the common patch of Proposition~\ref{app:common}, outside a single null set of exterior data, the regular vacuum coefficient of the identity is nonzero for every finite $T>0$.
+\subsection{How small can the curved coefficient be?}\label{sec:smallvolume}
+\begin{alemma}[Small values over an entire interval]\label{app:avoid}
+On a sufficiently small open patch $U$ of Proposition~\ref{app:common}, the volume estimate of Theorem~\ref{avoid} holds for the coefficient \emph{before} multiplication by the exterior window. The patch is independent of the compact interval ${\mathcal I}=[T_-,T_+]\subset(0,\infty)$.
 \end{alemma}
 \begin{proof}
-On each fiber the oriented parent and feedback are fixed. By Proposition~\ref{app:cut} and Lemma~\ref{app:mass} the coefficient, after division by a nonzero old factor, is $F_C(Tz)$ with $F_C$ entire and nontrivial at this fixed feedback.
-At a zero of a nontrivial holomorphic function
-a predecessor of a first nonzero derivative
-vanishes with nonzero differential. The regular
-level sets of these predecessors have countable
-atlases of real dimension eight and cover all
-zeros. The maps $(w,T)\mapsto w/T$ on those
-charts times $0<T<\infty$ therefore have images
-of dimension at most nine on compact exhaustions,
-null in ten real coordinates. Theorem~\ref{app:rank} makes
-the physical $z$ a submersion onto ten real
-coordinates along the fibers. Pullback is null
-in those coordinates and the remaining fiber
-coordinates by product charts. The exceptional
-event is measurable by continuity in $T$, using
-the minimum modulus on each $[1/j,j]$ computed
-as an infimum on a countable dense set. The
-formula is measurable in old data by taking
-strict compact exhaustions. Apply Fubini over
-the base of the constant-rank charts and take
-a countable union. This gives
+We first work in the ten real coordinates of the source at fixed parent and feedback. Write $m=\nu(\mathrm{all})>0$, $f=F_C/m$. For any $R<\infty$ and $\norm C\le r<1$ we will prove
 \begin{equation}\label{pr:qt:e6}
-\text{a.e. }x,\quad
-           E_{\rm vac}[1](x,T)\ne0
-             \quad(0<T<\infty).
+ \left|\left\{z\in\C^5: |z|\le R,\ \min_{T\in {\mathcal I}}|f(Tz)|\le\eta\right\}\right|
+ \le A\eta^\beta,\qquad 0<\eta<1 ,
 \end{equation}
-The projection argument uses a positive dilation and supplies no test of the value at $T=0$.
+with $A,\beta>0$ depending only on $R,r,{\mathcal I}$. Bars around sets denote Lebesgue volume. Uniformity in the normalized positive measure is essential when integrating over the other coordinates.
+
+\emph{A point with controlled value.}
+By \eqref{hol}, $|f(w)|\le (1-r)^{-5/2}\exp(|w|^2/[2(1-r)])$. Also $\mathbb E f(DX)=1$ by Lemma~\ref{app:mass}. In that proof the combined Gaussian precision has Hermitian part at least $(1-r)/(1+r)^2$ times the identity. Thus the absolute tail on $|X|>L_0$ is bounded by the corresponding integrable Gaussian tail times $(1-r)^{-5/2}$, uniformly in the measure. Choose $L_0$ so the tail is less than $1/2$. Since $\norm D\le1$, some $|a|\le L_0$ has $|f(a)|\ge1/2$.
+
+\emph{Spherical averages.}
+Fix $P>4(1+L_0+T_+R)$, $d=10$ and $0<\delta\le1$. Put
+\[
+ u=\tfrac12\log(|f|^2+\delta^2),\qquad
+ d\omega=\frac{\Delta u}{|S^{d-1}|}\,dx .
+\]
+Use the real Laplacian in source space. On $B(0,8P)$ we have $u\le M$ for a common $M\ge1$, and $u(a)\ge-\log 2$. For the spherical mean $m_y(s)$ about $y$, the divergence theorem gives
+\[
+ J_y(s)=s\,m_y'(s)=s^{2-d}\omega(B(y,s)).
+\]
+This is nonnegative and nondecreasing in $s$. Indeed on a complex line the Laplacian of the restriction is $2\delta^2|f'|^2/(|f|^2+\delta^2)^2$. The same identity in real dimension two makes the logarithmic radial derivative of each circular mean nonnegative and nondecreasing. Averaging the circles over unit complex directions gives the spherical mean.
+
+For $|y|\le T_+R$ the mean of $M-u$ over $B(a,4P)$ is at most $M+\log 2$. Since $M-u\ge0$ there and $B(y,2P)\subset B(a,4P)$, the volume ratio bounds the mean on the smaller ball too. Consequently $m_y(2P)\ge-cM$. Comparing with $m_y(4P)\le M$ and integrating $J_y$ against $ds/s$ gives $J_y(s)\le cM$ for $s\le2P$. In particular $\omega(B(0,P))\le cMP^{d-2}$. Constants $c$ below may change and depend only on $R,r,{\mathcal I}$.
+
+\emph{One real parameter.}
+For $\rho_l=2^{-l}$, $l\ge0$, set $U_l(z)=\sup_{T\in {\mathcal I}}J_{Tz}(\rho_l)$. Then
+\[
+ 0\le U_l\le cM,\qquad \int_{|z|\le R}U_l(z)\,dz\le cM\rho_l .
+\]
+In fact a mesh of ${\mathcal I}$ of spacing at most $\rho_l/(1+R)$ needs at most $c/\rho_l$ points $T_j$. Each ball in the supremum lies in some $B(T_jz,2\rho_l)\subset B(0,P)$. Sum the enlarged ball masses and integrate first in $z$. For each fixed point of the mass the corresponding $z$ volume is at most $c(\rho_l/T_-)^d$. The net power is $\rho_l^{2-d}\rho_l^{-1}\rho_l^d=\rho_l$. This is where the one-dimensional scan and $T_->0$ enter.
+
+Integrating the spherical means down to radius zero, first to one and then dyadically, gives
+\[
+ \sup_{T\in {\mathcal I}}[-u(Tz)]\le cM+(\log 2)\sum_{l\ge0}U_l(z).
+\]
+The first $N$ terms cost $O(MN)$. The tail exceeds $M$ on volume at most $c2^{-N}$ by its integral. Hence the left side exceeds $K(1+N)$ on volume at most $c2^{-N}$ for fixed $K$ independent of $\delta$. These strict exceedance sets increase as $\delta\downarrow0$. Taking $N=\lfloor\log(1/\eta)/(2K)\rfloor$ for $\log(1/\eta)>2K$ proves \eqref{pr:qt:e6} with $\beta=(\log 2)/(2K)$. Increase $A$ for the remaining $\eta$.
+
+\emph{Return to the physical coefficient.}
+Use constant-rank coordinates for $(H,C)$ as in Proposition~\ref{app:common}, with $H$ the 249 fixed squared lengths of Appendix~\ref{proof:8}. These fix the oriented parent. By Theorem~\ref{app:rank} we can use the ten real components of $z$ as coordinates along the fibers and complete them to a chart. Shrink to a product box with compact closure in this chart. The Jacobian into exterior data, source radius and chart volumes are bounded and $\norm C\le r<1$. The fixed transform on each fiber is measurable in the base by compact exhaustion. Compute its minimum modulus using a countable dense subset of $\mathcal I$ and continuity.
+
+By Proposition~\ref{app:cut}, $E_{\rm vac}[1](x,T)=a_{\rm old}(x,T)\,m\, f(Tz)$. The bare factor is continuous and nonzero on the closed regular patch times ${\mathcal I}$. For the mass choose a closed rectangle of positive area strictly inside the allowed region of \eqref{pr:qs:e5}, away from both pins. Its positive continuous density has a common positive lower bound after shrinking the patch once, independently of ${\mathcal I}$. Thus $|a_{\rm old}|m\ge c_{\mathcal I}>0$. Apply \eqref{pr:qt:e6} with threshold $\eta/c_{\mathcal I}$ and integrate over the remaining coordinates, using the whole box for large thresholds. This proves the asserted exterior volume bound.
 \end{proof}
 
 \begin{aproposition}[Recovering the old lengths]\label{app:observables}
-On the separated patch of Proposition~\ref{app:branch}, perturb the momentum of a signed stationary branch at $X$ by at most $\rho=o(\epsilon)$ in maximum norm. As $\epsilon\downarrow0$ the rule of Section~\ref{sec:cost} rejects every folded branch, recovers every regular squared pole length to $O(\rho)$ and passes the orientation test precisely on regular common orientations.
+On the patch of Proposition~\ref{app:branch}, fix $X$ and perturb a signed branch momentum by at most $\rho=o(\epsilon)$ in maximum norm. As $\epsilon\downarrow0$ the rule of Section~\ref{sec:cost} rejects every folded branch, recovers every regular squared pole length to $O(\rho)$ and passes the orientation test precisely on regular common orientations.
 \end{aproposition}
 \begin{proof}
 At either endpoint of each pole interval omit the diagonal incident to the collapsing cell if present. Reject if at any endpoint every remaining distance to $\mathcal P_{ij}$ is below $\epsilon$. At a true fold these distances are at most $\rho$. Indeed varying a retained diagonal leaves the endpoint fixed and differentiates just its two incident cells. A false endpoint would need at least three independent matches at distinct lengths, impossible by Proposition~\ref{app:branch} on the generic patch.
 
-For a regular branch minimize on the closed interval, taking the least minimizer in a tie. The true pole gives residual at most $\rho$. No distinct trial length fits the exact readings by the same three-block argument. Compactness separates lengths outside a neighborhood of the true pole. At the true pole a diagonal has nonzero slope by Proposition~\ref{app:branch}. A different pair of signs tying this value costs a further equation by the disjoint-edge derivative in the changed cell, with a spare block for the actual pole equation. Exclude these finitely many ties on the generic patch. The true signed reading then has a local Lipschitz inverse. Its change at the minimizer is at most $2\rho$, giving the asserted error.
+For a regular branch choose the least minimizer on the closed interval. After rescaling to $[0,1]$ it is at most $q$ exactly when the minima on $[0,q]$ and $[0,1]$ coincide. Both minima depend continuously on the data, giving measurability. The true pole gives residual at most $\rho$. No distinct trial length fits the exact readings by the same three-block argument. Compactness separates lengths outside a neighborhood of the true pole. A diagonal has nonzero slope at the true pole by Proposition~\ref{app:branch}. A tied sign choice costs one more equation by the disjoint-edge derivative in the changed cell, reserving a spare block for the true pole equation. Excluding the finitely many ties leaves a local Lipschitz inverse. The fitted reading changes by at most $2\rho$, proving the rate.
 
 Reject an endpoint minimizer. For each link edge $j$, including the rim and the diagonals already used, compare $p_j$ to $\eta\,\partial_{X_j}S(X,\hat z)$ at fixed $\hat z$. Require maximum error below $\epsilon$ for the same $\eta\in\{1,-1\}$ throughout. At a regular common solution stationarity cancels all length derivatives in the chain rule, so the error is $O(\rho)$. A mixed sign leaves a positive gap on a nonrim edge of a changed wing or, if all wings agree, on a rim edge of a changed central cell. This is the equal-length separation argument of Proposition~\ref{app:branch} with only the true length equations imposed.
 \end{proof}
 
 \paragraph{A sufficient criterion for the stronger rate.}
-For a smooth probe compactly supported in the open orthant the bound $\norm{bK_J[g]}_2=O(P_J)$ would follow if $bK_J[g]/P_J$ were a sum of terms
-\[
- \sqrt\lambda\int e^{i\lambda\phi(x,t,z)}a(x,t,z)\,dt\,d\nu(z)
-\]
-plus an $L^2$-bounded remainder. Assume on each chart a bounded interval in $t$ with $|\phi_{tt}|\ge c>0$ for a real phase, and bound the amplitude supremum plus total variation in $t$ by $H(x,z)$ with $\int\norm{H(\cdot,z)}_2\,d|\nu|(z)<\infty$. Use uniform bounds in $J$ and assume that the resulting bounds divided by $\sqrt c$ sum over the charts. The derivative estimate in the proof of Lemma~\ref{app:angular} cancels $\sqrt\lambda$. Apply Minkowski's inequality. The required reduction and integrable bounds through all chart ends remain unproved.
+For a smooth probe compactly supported in the open orthant suppose $bK_J[g]/P_J$ is a sum of terms $\sqrt\lambda\int e^{i\lambda\phi(x,t,z)}a(x,t,z)\,dt\,d\nu(z)$ plus a bounded $L^2$ remainder. On each chart assume a real phase with $|\phi_{tt}|\ge c>0$ on an interval. Let $H(x,z)$ bound the supremum and total variation of $a$ in $t$. The derivative estimate in the proof of Lemma~\ref{app:angular} and Minkowski give an $O(P_J)$ bound on the response if $\sum_{\rm charts} c^{-1/2}\int\norm{H(\cdot,z)}_2\,d|\nu|(z)$ is bounded uniformly in $J$. This reduction and bound remain unproved.

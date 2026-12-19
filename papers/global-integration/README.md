@@ -13,10 +13,12 @@ A boundary observer can detect a curved vacuum solution of the coarse Regge equa
 | Result | Scope | Where to check it |
 | --- | --- | --- |
 | **Theorem 1 · Global asymptotics** | For any fixed finite chain on the specified geometric boxes, the unrestricted spin sum has a leading expansion in the full exterior norm. Its coefficient is a coherent integral over the ten lines through the parent edges. | Section 3 and S1–S6 |
-| **Theorem 2 · Noncancellation** | On an open one-link family the curved coefficient is nonzero for almost every geometry, simultaneously for every finite T > 0. | Section 4 and S7–S9 |
-| **Theorem 3 · Boundary measurement** | The limiting momentum distribution gives a curvature test with positive acceptance on the one-link family. It may detect several curved solutions. | Section 5, Eq. (10) and Proposition S9.4 |
+| **Theorem 2 · Quantitative noncancellation** | On an open one-link family the curved coefficient survives for almost every geometry simultaneously for all T > 0. A power bound controls near cancellation over a whole interval. | Section 4 and S7–S9 |
+| **Theorem 3 · Boundary measurement** | For each fixed nonzero exterior window in that family, the limiting probability of detecting curvature stays bounded away from zero on each compact positive T-interval. The test can accept several solutions. | Section 5, Eq. (10) and Proposition S9.4 |
 
-The test rejects collapsed cells in the **coarse** solution, inconsistent orientations and flat solutions. It can still detect curvature when the **refined** placements are degenerate. Corollary 1 explains why selecting these outcomes cannot restore a leading response to admissible probes vanishing on the edge placements.
+For a fixed interval bounded away from zero and infinity, look at every geometry where the curved coefficient falls below a threshold η in modulus at least once. The volume of this set in exterior squared lengths is at most Aηᵝ for some A, β > 0. This describes the limiting coefficient. It supplies neither a numerical detection probability nor a uniform finite-spin error.
+
+In the limit, the test rejects collapsed cells in the **coarse** solution, inconsistent orientations and flat solutions. It can still detect curvature when the **refined** placements are degenerate. Corollary 1 explains why selecting these outcomes cannot restore a leading response to admissible probes vanishing on the edge placements.
 
 The calculation replaces one four-simplex. The regulator is removed at fixed J before the limit J → ∞ with γ = T/√J at fixed T > 0. Survival at T = 0, fixed nonzero γ, repeated refinement, a physical inner product and a continuum limit remain outside the result.
 
@@ -24,7 +26,7 @@ The calculation replaces one four-simplex. The regulator is removed at fixed J b
 
 1. Check the angular estimates at ideal ends and the moving-center derivatives before the annulus sum in S4–S5.
 2. Follow the determinant normalization through the cut and the sign of the measure in S6–S7.
-3. Check that the real rank on the physical stationary section in S8 holds with the parent and feedback fixed. Then check the common domain and the exceptional-set argument in S9.
+3. Check that the real rank on the physical stationary section in S8 holds with the parent and feedback fixed. In Lemma S9.3 check the one-parameter covering estimate and the two factors restored on returning to the physical coefficient.
 4. Trace the error from the five diagonal readings in Proposition S9.4 through the shrinking curvature threshold in Eq. (10). The single-cell Julia check tests the momentum formula only.
 
 ## Versions

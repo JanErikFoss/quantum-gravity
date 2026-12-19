@@ -40,7 +40,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-A boundary measurement can detect a curved solution of the vacuum Regge equations with positive limiting probability even when every placement contributing at leading order has a collapsed triangle. We establish this for a single $1\to5$ subdivision in a family of Lorentzian EPRL spin foams. We remove the spin regulator before taking $J\to\infty$ with $\gamma=T/\sqrt J$ at fixed $T>0$. For any fixed finite chain satisfying our geometric hypotheses, we sum all admissible internal spins on the original cycle and derive the leading amplitude in the full exterior $L^2$ norm. An angular crossing and a spin sum produce a $\log^2(J\gamma)$ enhancement. Its coefficient is a coherent integral over the ten lines through the parent edges. For one link we construct an open set on which the curved branch survives interference for almost every geometry simultaneously for every finite $T>0$. We derive the limiting boundary momentum law and construct a test that distinguishes curvature from flatness without imposing the vacuum equations. Conditioning on detection cannot restore a leading response to admissible probes vanishing on those lines. A curved vacuum signal alone therefore cannot certify nondegenerate refinement.
+A boundary measurement can detect a curved vacuum Regge solution with positive limiting probability even when every placement in the leading amplitude has a collapsed triangle. We prove this for a single $1\to5$ subdivision in Lorentzian EPRL spin foams. We remove the regulator before taking $J\to\infty$ with $\gamma=T/\sqrt J$ at fixed $T>0$. For each fixed finite chain satisfying our geometric hypotheses, we sum all admissible internal spins on the original integration cycle and derive the leading amplitude in the full exterior $L^2$ norm. An angular crossing and a spin sum produce a $\log^2(J\gamma)$ enhancement supported on the ten lines through the parent edges. For an open one-link family the curved coefficient survives interference for almost every geometry simultaneously for all $T>0$. On each compact positive $T$-interval the volume of geometries where its modulus ever falls below $\eta$ is $O(\eta^\beta)$ for some $\beta>0$. The limiting detection probability stays bounded away from zero there for each fixed nonzero exterior window. Our boundary test distinguishes curvature from flatness without imposing the vacuum equations. Even after detection, admissible probes vanishing on the edge placements have no leading response. Thus a curved boundary signal alone cannot certify nondegenerate refinement.
 \end{abstract}
 
 \section{What can a boundary measurement establish?}
@@ -49,7 +49,7 @@ Insert a vertex in a four-simplex and join it to the five boundary tetrahedra. I
 Two different geometries enter the answer. On regular branches the measured momenta recover the lengths of the original complex, where the Regge equations admit curved solutions. The coefficient of that signal comes from degenerate placements of the new vertex in the refined complex.
 
 \paragraph{Three results.}
-Theorem~\ref{global} determines the leading exterior \emph{vector}. Its ten edge contributions add before taking the squared norm and could cancel. Theorem~\ref{avoid} rules out complete cancellation for the curved branch on a one-link family. Theorem~\ref{packet} gives the limiting measurement law. The curvature test in \eqref{curvprob} retains a positive fraction of outcomes, yet remains insensitive at leading order to probes supported away from the extended edges (Corollary~\ref{selection}).
+Theorem~\ref{global} determines the leading exterior \emph{vector}. Its ten edge contributions add before taking the squared norm and could cancel. Theorem~\ref{avoid} bounds the volume of geometries where the curved coefficient is small. Theorem~\ref{packet} gives the limiting measurement law. The curvature test in \eqref{curvprob} retains a positive fraction of outcomes, yet remains insensitive at leading order to probes supported away from the extended edges (Corollary~\ref{selection}).
 
 A placement labels a contribution to the amplitude. We assign probabilities only to exterior outcomes. The \hyperref[app:overview]{proof guide} on page~\pageref{app:overview} gives a reading path for each result.
 
@@ -139,7 +139,7 @@ The corresponding Gram matrices satisfy
 \end{theorem}
 
 \begin{proof}
-The proof uses four estimates from Appendices~\ref{proof:3}--\ref{proof:6}. The distinction between C and D matters. C controls the sum before the limit, while D allows absolute values inside the limiting integral.
+We use four estimates from Appendices~\ref{proof:3}--\ref{proof:6}. Their order matters. B uses the local part of D near the vertices. C and the estimate at infinity in D address different tails.
 
 \medskip\noindent\emph{A. Reduce the original integral.}
 Theorem~\ref{app:complete} integrates the old complex up to the parent cut. The ten spin ratios and twenty-five ray coordinates at the cut still fluctuate. Keeping them in the test function permits the moving parent to be recovered before taking the exterior norm.
@@ -183,7 +183,7 @@ Choose a smooth radial cutoff $\chi_M$ equal to one up to $M$ and zero above $2M
 \[
   \sum_{k\ge0}\big[(2^kM)^{s-5}+(2^kM)^{s-8}\big]\le C M^{s-5}.
 \]
-The third starts at a growing radius. Its cost is $O(\lambda^{(s-5/2)/10}/\log^2\lambda)=o(1)$. Constant changes of shell boundaries can be absorbed by splitting the partitions at the thresholds. Above $J^K$ the cost is at most $C J^{B-K(t-s)}/D_J$, which tends to zero for $K$ sufficiently large at fixed $n,T$. Thus
+The third starts at a growing radius. Its cost is $O(\lambda^{(s-5/2)/10}/\log^2\lambda)=o(1)$. Classify a shell by its scale $R$, keeping the same smooth annular cutoff even if the support crosses a threshold. For $R>J^K$ the moment bound applies on $|u|\gtrsim J^K$, where $u$ lists the ten ratios. The cost is $O(J^{B-K(t-s)}/D_J)=o(1)$ for sufficiently large $K$ at fixed $n,T$. Thus
 \begin{equation}\label{exhaust}
  \limsup_{J\to\infty}D_J^{-1}\norm{bK_J[(1-\chi_M)g]}_2
        \le C M^{s-5}.
@@ -192,7 +192,7 @@ Apply B at fixed $M$. D controls the difference on the coefficient side, so the 
 
 For two distinct signed actions the difference phase has gradient bounded away from zero. The product of the corresponding $L^2$ amplitudes belongs to $L^1$. Approximate it in $L^1$ by smooth compact functions on the separation patch and integrate by parts on each approximant. The approximation error is uniform in $\lambda$. This removes all cross terms between distinct signed actions. Cauchy--Schwarz controls products with the remainder. The two diagonal signs give the factor two in \eqref{gram}.
 
-One can isolate the role of D. The compact Gram identity applied to $(\chi_M-\chi_N)g$ and \eqref{exhaust} already make the coefficient rows Cauchy in the direct sum of exterior $L^2$ spaces. This yields the expansion with a norm limit for the coefficient. Estimate D identifies that limit with \eqref{edge} without choosing a summation prescription.
+For clarity, \eqref{exhaust} and the compact Gram identity applied to $(\chi_M-\chi_N)g$ make the coefficient rows Cauchy in exterior $L^2$ even without the estimate at infinity in D. The latter identifies the limit with the absolutely convergent line integral.
 \end{proof}
 
 For a scalar insertion set
@@ -202,32 +202,35 @@ For a scalar insertion set
 If $Z[g]>0$, the exterior unit vector differs by $o_{L^2}(1)$ from the oscillatory sum in \eqref{compact}, including $b$ and divided by $\sqrt{Z[g]}$. The sum still depends on $J$. If $Z[g]=0$, this order gives no normalized law.
 
 \section{Why the curved branch survives}\label{sec:reach}
-Distinct signed actions separate in \eqref{gram}. Within a single $E_\alpha$, however, the ten edge integrals and the three boost choices on each edge add \emph{before} the square. A nonzero density on one interval cannot rule out cancellation.
+The Gram limit separates distinct signed actions. Within one coefficient the edge contributions add \emph{before} squaring. Even a large contribution on one interval could be canceled by the others.
 
-\begin{theorem}[Noncancellation on a curved vacuum family]\label{avoid}
-For one link with parent $(1,2,3,5,6)$ there is an open set of exterior geometries on which a regular vacuum solution has a nonzero interior deficit. For almost every geometry in this set,
+\begin{theorem}[Quantitative noncancellation]\label{avoid}
+For one link with parent $(1,2,3,5,6)$ there is an open patch $U$ of exterior geometries with a regular vacuum branch of nonzero interior deficit. For each compact interval ${\mathcal I}\subset(0,\infty)$ there are $A_{\mathcal I},\beta_{\mathcal I}>0$ such that for $0<\eta<1$,
 \[
- E_{\rm vac}[1](x,T)\ne0\qquad\text{for every finite }T>0 .
+ \left|\left\{x\in U:\min_{T\in {\mathcal I}}|E_{\rm vac}[1](x,T)|\le\eta\right\}\right|
+ \le A_{\mathcal I}\eta^{\beta_{\mathcal I}}.
 \]
-The exceptional set is independent of $T$. For every smooth bump $b$ supported in the patch and nonzero on an open subset, $Z[1]>0$.
+Volume is in exterior squared lengths $dx$. Thus for almost every $x\in U$ the coefficient is nonzero simultaneously for every finite $T>0$. For a fixed nonzero bump $b$ supported in $U$, $Z[1]>0$.
 \end{theorem}
 \begin{proof}
-Proposition~\ref{app:common} places the signed solutions and the source variations on a common patch. Divide the vacuum coefficient by the nonzero unrefined coefficient. Proposition~\ref{app:cut} gives the quotient $F_C(Tz)$, where
+On the patch of Proposition~\ref{app:common}, divide by the nonzero unrefined coefficient. Proposition~\ref{app:cut} gives the quotient $F_C(Tz)$, with $z\in\C^5$ and
 \begin{equation}\label{hol}
  F_C(w)=\int\exp\left\{\tfrac12 w^t L(I+CL)^{-1}w
                -\tfrac12\tr\operatorname{Log}(I+CL)\right\}\,d\nu(L).
 \end{equation}
-Here $z\in\C^5$ denotes the source, distinct from the old lengths $z_e$. The symmetric matrices $L$ (written $\mathcal L$ in Appendix~\ref{proof:7}) and $C$ obey $\norm L\le1$ and $\norm C<1$. They describe the subdivision and the exterior feedback, respectively. The transpose is bilinear. The determinant branch fixed in Appendix~\ref{proof:7} leaves a finite positive measure $\nu$ of nonzero mass, depending only on the oriented parent.
+The symmetric matrices $L$ and $C$ describe the subdivision and exterior feedback, with $\norm L\le1$, $\norm C<1$. The transpose is bilinear. The determinant branch in Appendix~\ref{proof:7} gives a finite positive measure $\nu$ of nonzero mass depending only on the oriented parent.
 
-Two facts are essential. First, at fixed parent and feedback, $F_C$ is entire and cannot vanish identically. For a factorization $C=DD^t$ with $\norm D^2=\norm C$ and a standard real Gaussian vector $X$, Lemma~\ref{app:mass} gives
+At fixed parent and feedback, $F_C$ is entire. For $C=DD^t$ with $\norm D^2=\norm C$ and a standard real Gaussian $X$, Lemma~\ref{app:mass} gives
 \[
                   \mathbb E F_C(DX)=\nu(\mathrm{all})>0 .
 \]
-Second, the actual exterior geometries on the stationary graph vary $z$ in ten independent real directions even with the parent and $C$ fixed (Theorem~\ref{app:rank}). Independence of formal spin forces alone would not suffice.
+Theorem~\ref{app:rank} gives ten independent real source directions on the physical stationary graph even at fixed parent and feedback. This permits a volume estimate in $\C^5$. Lemma~\ref{app:avoid} starts from the Gaussian average, controls small values along the entire interval and restores both the measure's mass and the unrefined coefficient.
 
-The zeros of $F_C$ lie in a countable union of real eight-dimensional charts. To allow \emph{every} positive $T$, map these charts times $(0,\infty)$ by $(w,T)\mapsto w/T$. The images have dimension at most nine, hence zero volume in the ten real source coordinates. Lemma~\ref{app:avoid} handles singular zeros and pulls this null set back to exterior data. The vacuum term in \eqref{intensity} is therefore positive.
+Let $\eta\downarrow0$ and take the countable union over $\mathcal I=[1/k,k]$, $k\ge1$. The exceptional set remains null. The vacuum term in \eqref{intensity} is therefore positive.
 \end{proof}
-The simultaneous statement concerns the coefficient. The error in Theorem~\ref{global} is for each fixed $T$. The Gaussian average does not decide whether $F_C(0)$ vanishes.
+The volume bound concerns the coefficient before multiplication by $b$. Its constants may depend on the patch and interval. Theorem~\ref{global} still takes $J\to\infty$ at fixed $T$. No conclusion about $T=0$ or a varying $T(J)$ follows.
+
+Why verify all ten real directions? In \eqref{hol} take $C=0$ and equal masses $1/2$ at $L=\pm i e_1e_1^t$. Then $F_0(Tz)=\cos(T^2z_1^2/2)$. On the real slice $z\in\R^5$ every source with $\sqrt\pi/2\le |z_1|\le\sqrt\pi$ hits a zero for some $T\in[1,2]$. This example concerns the transform alone. Positivity of its measure cannot replace the geometric rank argument.
 
 \section{What the boundary signal tells us about the geometry}\label{sec:cost}
 For a unit $L^2$ window $w\in C_c^\infty(\R^h)$ define
@@ -284,7 +287,7 @@ Every point $Y$ in the $pq$ integral of \eqref{edge} satisfies $a_{pq}(Y)=0$. An
 \[
  g_*(u)=\frac{10^5\prod_{i=1}^{10}u_i}{(1+|u|^2)^5}.
 \]
-Here $u$ lists the ten undoubled spin ratios. The arithmetic--geometric mean inequality gives $0\le g_*\le1$. This probe is positive throughout the open orthant and satisfies the symbol estimates with $s=0$.
+For the ten undoubled ratios $u$, the arithmetic--geometric mean inequality gives $0\le g_*\le1$. The probe is positive on the open orthant and has order $s=0$.
 
 \begin{corollary}[Exterior selection of finite weight]\label{selection}
 Suppose $Z>0$ and let $g$ be any scalar probe of Theorem~\ref{global} vanishing on the area lists in \eqref{edge}. Put $F_J=bK_J[1]$ and $G_J=bK_J[g]$. For each $\delta>0$, uniformly over contractions $B_J$ from the exterior space to any Hilbert space satisfying $\norm{B_JF_J}^2\ge\delta\norm{F_J}^2$,
@@ -294,13 +297,13 @@ Suppose $Z>0$ and let $g$ be any scalar probe of Theorem~\ref{global} vanishing 
 The normalized vectors obtained from $B_J(F_J+cG_J)$ and $B_JF_J$ approach each other in norm for bounded complex $c$.
 \end{corollary}
 \begin{proof}
-By \eqref{compact} the numerator is $o(D_J)$ uniformly in $B_J$, while the denominator is at least $\sqrt\delta\,D_J(\sqrt{Z[1]}+o(1))$. Apply the reverse triangle inequality to normalize the vectors. More generally, for $F=bK_J[1]$, $G=bK_J[g]$ and any contraction $B$, the distance between the normalized nonzero vectors $BF$ and $B(F+G)$ is at most $2\norm G/\norm{BF}$. Hence separation by $\epsilon>0$ requires
+The numerator is $o(D_J)$ uniformly, the denominator at least $\sqrt\delta\,D_J(\sqrt Z+o(1))$. By the reverse triangle inequality, normalizing $BF$ and $B(F+cG)$ gives distance at most $2|c|\norm G/\norm{BF}$ when both are nonzero. Thus for $F=F_J$, $G=G_J$, $c=1$ separation by $\epsilon>0$ requires
 \[
        \frac{\norm{BF}^2}{\norm F^2}\le
              \frac{4}{\epsilon^2}\frac{\norm G^2}{\norm F^2}.
 \]
 \end{proof}
-In particular take $B_J$ to be the packet transform followed by restriction to the accepted outcomes in \eqref{curvprob}. The fraction $\norm{B_JF_J}^2/\norm{F_J}^2$ tends to $p_{\rm curv}$, so the corollary applies on the patch of Theorem~\ref{avoid}.
+\phantomsection\label{sec:probbound}Restrict the packet transform to the curvature test. Its acceptance tends to $p_{\rm curv}\ge p_{\rm vac}$. In Theorem~\ref{avoid} both limits are bounded away from zero on each compact interval $\mathcal I\subset(0,\infty)$. Indeed choose a set $V$ of positive volume on which $|b|\ge b_0>0$ and take $A_{\mathcal I}\eta^{\beta_{\mathcal I}}<|V|/2$. Then $2\norm{bE_{\rm vac}[1]}_2^2\ge b_0^2\eta^2|V|$ throughout ${\mathcal I}$. Theorem~\ref{app:tail} bounds $Z$ there by the unit bound on the forcing exponential in Lemma~\ref{app:quotient}. This gives no finite-$J$ rate.
 
 For a smooth probe compactly supported in the open orthant, Theorem~\ref{app:positive} gives $\norm G=O(P_J(1+\log\lambda))$, so fixed separation requires acceptance $O(\log^{-2}\lambda)$. A stronger $O(\log^{-4}\lambda)$ bound would follow from $\norm G=O(P_J)$, an additional condition discussed in Appendix~\ref{proof:9}. Neither rate is asserted for $g_*$.
 
