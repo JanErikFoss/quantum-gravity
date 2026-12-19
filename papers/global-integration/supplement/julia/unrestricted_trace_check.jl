@@ -32,7 +32,7 @@ function check()
     end
 end
 
-# Proposition S9.4. Each column must use its own leading intensity.
+# Theorem 3. Each column must use its own leading intensity.
 function symbol_normalization()
     w = [1, 2]
     # Two reversal pairs, two positions and the symbols 1, 2, 0 and 1+i.
@@ -65,9 +65,81 @@ function packets()
         @test norm(abs2.(U)-abs2.(packet_map(a,w))-abs2.(packet_map(b,w)))<1e-10
     end
 end
-@testset "Complete exterior Gram, packet normalization and orientation separation" begin
+
+# Section 5. Perturb squared edge lengths directly, without re-solving any
+# stationary equations. The five vertices are P, Q, i, j, k in that order.
+# Only PQ changes along this family. The sign of t selects the orientation.
+function wing_lengths(t)
+    X = BigFloat[2//5  1//3          0  1  0
+                 1//4  1//2          0  0  1
+                 2    -3*cosh(t)     0  0  0
+                 0    -3*sinh(t)     0  0  0]
+    metric = Diagonal([1, 1, 1, -1])
+    [dot(u - v, metric * (u - v)) for u in eachcol(X), v in eachcol(X)]
+end
+
+# Independent formulas for the oriented action and its predicted derivatives.
+# The upper triangle of p stores one component per unordered squared edge.
+function cell_action(L, orientation)
+    gram(a, rest) = [(L[a,i] + L[a,j] - L[i,j]) / 2 for i in rest, j in rest]
+    volume = orientation * sqrt(-det(gram(1, 2:5)))
+    action = zero(eltype(L))
+    p = zero(L)
+    for i in 1:4, j in (i+1):5
+        face = setdiff(1:5, (i, j))
+        G = gram(first(face), [face[2:3]; i; j])
+        R = G[1:2, 1:2]
+        twice_area = sqrt(det(R))
+        # Project the opposite vertices normal to the triangle.
+        D = G[3:4, 3:4] - G[3:4, 1:2] * (R \ G[1:2, 3:4])
+        @assert min(D[1,1], D[2,2]) > 0
+        theta = -asinh(volume * sign(D[1,2]) / (twice_area * sqrt(D[1,1] * D[2,2])))
+        action += theta * twice_area / 2
+        for k in face
+            a, b = setdiff(face, (k,))
+            p[a,b] += theta * (L[a,k] + L[b,k] - L[a,b]) / (8 * twice_area)
+        end
+    end
+    return action, p
+end
+
+function signed_momenta()
+    step = BigFloat("1e-33")
+    tol = BigFloat("1e-34")
+    for t in BigFloat[1//1024, 1//4096, -1//8192]
+        L = wing_lengths(t)
+        function displaced(i, j, h)
+            M = copy(L)
+            M[i,j] += h
+            M[j,i] += h
+            return cell_action(M, sign(t))
+        end
+        derivative(f, i, j) = (f(displaced(i, j, step)) - f(displaced(i, j, -step))) / (2step)
+        _, p = cell_action(L, sign(t))
+        @test iszero(norm(p + last(cell_action(L, -sign(t)))))
+        for i in 1:4, j in (i+1):5
+            @test abs(derivative(first, i, j) - p[i,j]) < tol
+        end
+        # Mixed derivatives for disjoint edges agree in both orders.
+        H = derivative(last, 3, 4)
+        @test abs(H[1,2] - derivative(last, 1, 2)[3,4]) < tol
+        @test abs(H[1,5] - derivative(last, 1, 5)[3,4]) < tol
+        @test abs(H[1,2]) > 1 && abs(H[1,5]) > 1
+    end
+    # The leading action is cubic as the cell collapses on this path.
+    value(t) = first(cell_action(wing_lengths(t), sign(t)))
+    h = BigFloat("1e-10")
+    @test abs(value(2h) / value(h) - 8) < BigFloat("1e-12")
+end
+
+@testset "Exterior Gram, packet normalization and signed momenta" begin
     check()
     symbol_normalization()
     packets()
+    setprecision(BigFloat, 384) do
+        @testset "Cell momenta near a fold" begin
+            signed_momenta()
+        end
+    end
 end
 end
