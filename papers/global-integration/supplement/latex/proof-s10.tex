@@ -1,11 +1,12 @@
+\clearpage
 \section{Audit, related work and reproduction}\label{proof:10}
 \paragraph{Statistical scope.}
-There is no statistical confidence level in the implication proved here. The earlier calculation called R292 used sampled profile events from R286, with nominal joint coverage at least $0.92$ under sampling, numerical bias and quadrature hypotheses. R319 inherited them for a polar selection statement at $\gamma=0.37$ with vacuum exterior on a refined rim. Those estimates would be conditional if invoked. Neither a polar-sector winner, a calibrated vertex lower bound nor a vacuum normalization from that strip occurs in \ref{proof:1}--\ref{proof:9}. In particular Lemma~\ref{app:endpoint} proves the needed magnetic inequality without the sampled score tests in earlier angular studies. Theorem~\ref{app:moment} proves the fixed-scale tail directly. The unresolved stationary and uniform estimates are deterministic proof obligations. Their absence cannot be quantified by a success probability from the older experiments.
+There is no statistical confidence level in the implication proved here. The earlier calculation called R292 used sampled profile events from R286, with nominal joint coverage at least $0.92$ under sampling, numerical bias and quadrature hypotheses. R319 inherited them for a polar selection statement at $\gamma=0.37$ with vacuum exterior on a refined rim. Those estimates would be conditional if invoked. Neither a polar-sector winner, a calibrated vertex lower bound nor a vacuum normalization from that strip occurs in \ref{proof:1}--\ref{proof:9}. In particular Lemma~\ref{app:endpoint} proves the needed magnetic inequality without the sampled score tests in earlier angular studies. Theorem~\ref{app:moment} proves the fixed-scale tail directly. The angular, moving-shell and source-rank arguments are analytical. The probability in the packet law comes from the normalized exterior state.
 
 \paragraph{Comparison with the literature.}
 Donà and Frisoni~\cite{df}, Eq.~(4), Appendix A and conclusions, study the same local vertex-renormalization combinatorics numerically. They report evidence for convergence using boundary spin $1/2$, $\gamma=0.1$, common face cutoff $K\le10$ and extrapolation from virtual truncation $\Delta l=10$. The explicit intermediate dimension in their pairing is consistent with \ref{proof:1}. For intermediate dimension $l$, a raw pair of Wigner $3jm$ tensors is two isometries joined by a signed reversal divided by $l$. Its squared norm is $l/l^2=1/l$. Thus $\sum_l l|R_l\rangle\langle R_l|=\sum_l |W_l\rangle\langle W_l|$ with $W_l=\sqrt l R_l$. A second dimension in the orthonormal basis changes the array. Proposition~\ref{app:ten} concerns the direct projected wedges and neither controls a virtual truncation nor uses a Monte Carlo inference.
 
-Qu et al.~\cite{qu} test the Regge term and quadratic curvature correction about flat data, including a $1$--$5$ move and a refinement. Their comparison with nonlinear complex critical values at perturbed fixed lengths tests a local expansion in length displacement. Here the issue is the weight of a regular branch relative to other real-cycle contributions after summation, including vanishing area ratios. A local action remainder does not give the joint angular bound of Problem~\ref{app:edgeproblem}. Conversely, the packet statement does not determine their quadratic effective-action coefficients. We claim no priority for small-$\gamma$ Regge asymptotics or for studying the subdivision.
+Qu et al.~\cite{qu} test the Regge term and quadratic curvature correction about flat data, including a $1$--$5$ move and a refinement. Their comparison with nonlinear complex critical values at perturbed fixed lengths tests a local expansion in length displacement. Here the issue is the weight of a regular branch relative to other real-cycle contributions after summation, including vanishing area ratios. A local action remainder does not give the joint angular bound of Theorem~\ref{app:edgeproblem}. Conversely, the packet statement does not determine their quadratic effective-action coefficients. We claim no priority for small-$\gamma$ Regge asymptotics or for studying the subdivision.
 
 \paragraph{Computational controls.}
 From \texttt{supplement/julia} in the repository use Julia 1.12.3 with standard libraries and one BLAS thread. For every stem in the table run the following, replacing \texttt{STEM} with the chosen name.
@@ -13,7 +14,7 @@ From \texttt{supplement/julia} in the repository use Julia 1.12.3 with standard 
 \small\verb|julia --startup-file=no --threads=1 -O1 --check-bounds=yes|\\[-2pt]
 \verb|    STEM_check.jl --local-only|
 \end{center}
-The two displayed lines form one command. The \href{https://github.com/JanErikFoss/quantum-gravity/tree/765e070d0403abda1edd708dbb7e2d96bf36ad95/papers/global-integration/supplement}{code guide} gives copyable commands. Local mode avoids transitive research replays. No sampling service, private data, field embedding lookup or external register is required.
+The two displayed lines form one command. The guide in \texttt{supplement/README.md} alongside the \notes{} gives copyable commands. Local mode avoids transitive research replays. No sampling service, private data, field embedding lookup or external register is required.
 \begin{center}\small
 \begin{tabular}{@{}lrl@{}}
 \toprule
@@ -32,7 +33,20 @@ Stem & Passes & Scope of comparison\\
 \texttt{odd\_period}&289&Exact odd-period columns\\
 \texttt{edge\_mass}&151&Radial powers and ray tests, including 47 shared\\
 \texttt{exterior\_recovery}&2936&Polynomial recovery and boundary jets\\
+\texttt{held\_vertex}&3153&Single large spoke and vertex symmetries\\
+\texttt{comparable\_vertex}&7992&Comparable spokes and angular constraints\\
+\texttt{weak\_spoke}&2538&Shared vertices and separated scales\\
+\texttt{intermediate\_cut}&2884&Intermediate integer on an annulus\\
+\texttt{held\_shell}&457&Moving shell with one small spin\\
+\texttt{held\_angles}&759&Angular loss on the held edge\\
+\texttt{positive\_matching}&3856&Matching equations and null contacts\\
+\texttt{real\_edge}&504&Real edge phase and residue\\
+\texttt{edge\_displacement}&588&Response to an edge displacement\\
+\texttt{projective\_pole}&324&Exact projective connection at a pole\\
 \bottomrule
 \end{tabular}
 \end{center}
-These are assertions in 13 test invocations, many on the same identity. They are not independent trials. The modular nonidentity deductions apply to the displayed algebraic models, subject to Problem~\ref{app:rankbridge}. The floating-point and quadrature examples are diagnostics. No check integrates the full growing complex. The paper adds the normalization test of Proposition~\ref{app:observables} and the local split certificate of Lemma~\ref{app:narrow} to the controls from research snapshot \texttt{011d7cd5f4c33bdea5a53adc5ee72401ff0ccf99}.
+These counts report assertions across 23 invocations. Many test the same identity. They give no statistical estimate of proof reliability. The fifteen-column and null-threshold controls are comparisons with earlier sufficient tests. Neither establishes the real rank on the physical graph, for which we use Theorem~\ref{app:rank}. The floating-point and quadrature examples are diagnostics. No check integrates the full growing complex.
+
+\paragraph{Code revision.}
+The controls in \texttt{papers/global-integration/supplement/julia} are available at Git commit \texttt{351acea5383057eb9e7684b094addcba1bfd99c9}. The guide lists the source revisions and expected results.

@@ -6,30 +6,40 @@
 \renewcommand{\theequation}{S\arabic{equation}}
 \renewcommand{\theHequation}{proof.\arabic{equation}}
 \setlength{\emergencystretch}{2em}
-\pdfbookmark[1]{Proofs and verification problems}{proofguide}
-\section*{Appendices \quad Proofs and verification problems}\label{app:overview}
-\noindent\textbf{Scope.}
-The exterior measurement law depends on three distinct steps. Absolute convergence at fixed scale admits a direct proof. Branch separation and several oscillatory and algebraic reductions admit proofs under explicit geometric conditions. Identifying all of those reductions with one Lorentzian integral still requires the verification problems below. The central physical example remains conditional.
-
-\medskip
+\pdfbookmark[1]{Proof guide}{proofguide}
+\section*{Proof guide}\label{app:overview}
+Two arguments meet in the proof of Theorem~\ref{avoid}. One starts with the regulated spin sum, removes the regulator and derives a norm approximation. The other starts with the coefficient in that approximation and asks whether a particular complex integral can vanish.
 \begin{center}
-\begin{tabular}{@{}p{.25\linewidth}p{.66\linewidth}@{}}
+\begin{tabular}{@{}p{.21\linewidth}p{.71\linewidth}@{}}
 \toprule
-Question & Where to check it\\
+Where to start & Question and conclusion\\
 \midrule
-Which integral? & \ref{proof:1} specifies the array, signs, coherent test and limits.\\
-Can the cutoff come off? & \ref{proof:2} proves a maximum moment by positive estimates, without statistical inputs.\\
-A. Old branches & \ref{proof:3} gives the signed fold and separation proofs on a regular geometric box.\\
-B. Compact spin law & \ref{proof:4} isolates the uniform residue and proves the logarithmic limit from it.\\
-C. Growing shells & \ref{proof:5} gives the analytic estimates after chart reduction and specifies the missing uniform bounds.\\
-D. Residue tail & \ref{proof:6} treats the quotient, rank budget and absolute integration separately.\\
-Can the row vanish? & \ref{proof:7}, \ref{proof:8} and \ref{proof:9} treat the complex measure, real rank and simultaneous hypotheses.\\
-What has been tested? & \ref{proof:10} lists evidence, failure modes and reproducible controls.\\
+\ref{proof:1}--\ref{proof:2}, p.~\pageref{proof:1} & Which contraction is being estimated? Theorem~\ref{app:moment} gives the absolute moment used beyond a polynomial cap.\\[4pt]
+\ref{proof:3}, p.~\pageref{proof:3} & Which old branches survive? Theorem~\ref{app:complete} leaves the actual parent data in a test of 35 real variables.\\[4pt]
+\ref{proof:4}, p.~\pageref{proof:4} & Where do the logarithms come from? A compact comparison isolates one integer. The singular angular coefficient precedes its sum.\\[4pt]
+\ref{proof:5}, p.~\pageref{proof:5} & Can the new spins escape? Recover the parent metric before estimating moving centers.\\[4pt]
+\ref{proof:6}, p.~\pageref{proof:6} & Is the coefficient absolutely integrable? Bound its determinant at the vertices, null thresholds and infinity.\\[4pt]
+\ref{proof:7}, p.~\pageref{proof:7} & Can complex contributions cancel? Identify the square root and average the physical transform at fixed feedback.\\[4pt]
+\ref{proof:8}--\ref{proof:9}, p.~\pageref{proof:8} & Can the source actually move? Count ten real directions on the curved section and construct the common patch.\\[4pt]
+\ref{proof:10}, p.~\pageref{proof:10} & What do the computational controls test?\\
 \bottomrule
 \end{tabular}
 \end{center}
-\noindent A numbered \emph{verification problem} is an unproved input to the indicated implication. In particular a code test, an expression obtained at a formal critical point, or an earlier proof proposal does not discharge it. Throughout, $n$ counts core triangles, $J$ is the common scale and $N_f=2j_f$ is an integer.
+In the main text, $n$ counts core triangles, $J$ is the common scale, $N_f=2j_f$ is an integer and $\lambda=T\sqrt J$. Local spin coordinates in the proofs often use $N_f/J$, twice the argument of an insertion. Every constant can depend on the fixed chain, the chosen compact geometry and a compact subinterval of $0<T<\infty$.
 
+
+\paragraph{Two routes through the longer proofs.}
+For the expansion, read the statements of Theorems~\ref{app:edgeproblem}, \ref{app:positive} and \ref{app:logs} first. The first isolates the small face. The second controls the remaining positive region. The third combines these estimates with the vertex bound. For noncancellation, start with the Gaussian average in Lemma~\ref{app:mass} and the dimension argument in Lemma~\ref{app:avoid}. These explain why Theorem~\ref{app:rank} needs ten \emph{real} directions at fixed feedback.
+
+\clearpage
+\makeatletter
+\renewcommand*\l@section[2]{\addpenalty{-\@highpenalty}\vskip .8em plus .15em
+  \begingroup\bfseries\@dottedtocline{1}{0em}{2.3em}{#1}{#2}\endgroup}
+\renewcommand*\l@subsection{\@dottedtocline{2}{2.3em}{3.4em}}
+\makeatother
+\setcounter{tocdepth}{2}
+\tableofcontents
+\clearpage
 \section{Array, phases and admissible metrics}\label{proof:1}
 \begin{recipe}[Incidence list]\label{app:inc}
 Take $H_l=(l,l+1,l+2)$ and $R_l=(n+3l,n+3l+1,n+3l+2)$ for $1\le l\le n$. Include the union of each $H_l$ with each pair in $R_l$. Process core edges in first occurrence order, omitting each vertex in order within each $H_l$. For an edge $e=PQ$ start with the first incident ring and take twelve successive layers of three vertices. Use fresh consecutive labels after $4n+2$, except that the last ring is the other incident ring if it exists. For each unordered pair of positions $a<b$ in a layer from $s$ to $d$ use
@@ -68,6 +78,15 @@ Multiply by $d_f$ once per internal face and $\sqrt{d_f}$ once per boundary face
 \]
 Sum over the exterior half-grid as well. Denote the resulting function by $bK_J[g]$, where $g$ is the spin insertion. Here $b$ and $\psi$ are fixed smooth compact windows, the second equal to one in a smaller positive tube. They are input parameters. For a concrete smooth plateau use $\eta(2-s)/(\eta(2-s)+\eta(s-1))$, $\eta(t)=e^{-1/t}$ for $t>0$ and zero otherwise, at scaled squared distance $s$. Radii must lie inside the geometric domain specified below. The test function on the ten new spins has arguments $N_f/(2J)$. The exterior norm is with respect to Lebesgue $dx$, without a boundary dimension density beyond the factors above.
 \end{recipe}
+
+\paragraph{Handedness of the measured state.}
+Orient the ball and use increasing simplex orders. Write $h_{cT}$ for the coefficient of the increasing tetrahedron $T$ in the boundary of the oriented cell $c$, and $h_{Tf}$ for the incidence of the increasing triangle $f$ in the increasing $T$. In a proper rest frame let $\chi_T$ be the ordered tetrahedron determinant sign and $n_{Tf}$ the normalized cross product of the two ordered triangle edges. Use ket axes
+\[
+                    h_{cT}h_{Tf} n_{Tf}.
+\]
+They close by the oriented area identity. The signs oppose across a wedge by boundary of boundary and across a join by orientation. To realize the axes as outward normals, realize the measured lengths with ordered determinant sign $h_{cT}$. Indeed multiplying all three proper rest coordinates by $h_{cT}\chi_T$ preserves every cross product and changes the original outward normals $\chi_T h_{Tf}n_{Tf}$ by that factor. In computing transport use the proper tangent basis or the actual aligned matrix element. Negating only the two ordered tangent vectors inserts a half turn. Its spinor eigenvalue $\pm i$ changes the step-two phase by $-1$.
+
+For $\epsilon=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$ put $\mathcal J u=\epsilon\bar u$. A fundamental wedge has overlap $(u^t\epsilon z)(\widehat y^*v)$ with $\widehat y=y/\|y\|$. Its two occupied lines are $[\mathcal Ju]$ and $[v]$. On a join, the common compact rotation $\epsilon_N^{-1}$ fixes singlets. Its resolution is $(N+1)\int v_N(u)v_N(\mathcal Ju)^t\,d\Omega/(4\pi)$ by the coherent identity. This realizes opposite axes on the two copies even off closure.
 
 \begin{alemma}[Extension of the aligned character]\label{app:char}
 On a regular component connected to a flat development, suppose ordered aligned paths use one adapted triangle basis at each shared port. The zero-coupling character computed from any compatible internal extension of the exterior parity is independent of that extension.

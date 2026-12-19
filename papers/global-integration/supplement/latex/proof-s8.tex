@@ -1,89 +1,2927 @@
-\section{Algebraic lift and real rank}\label{proof:8}
-\begin{alemma}[Area radicals and specialization]\label{app:lift}
-On the unrestricted space of developed old vertex positions over $\C$, the squared doubled areas of distinct triangles have independent square classes. A nonzero specialization of a rational expression in those positions, $i$, and the area radicals, at which all its denominators are units, certifies nonidentity if the same polynomial relations are respected and coefficients are reduced in a localized integral ring.
-\end{alemma}
+\clearpage
+\section{Ten real directions on the stationary graph}\label{proof:8}
+\begin{atheorem}[Rank on a physical fiber]\label{app:rank}
+On the one-link stationary family there are generically ten independent real directions of the complex source $z$ at fixed parent and fixed feedback $C$. In fact one may keep the 249 squared lengths outside the three disk interiors fixed. Here the lengths varied are the nonrim edges of the link disks, before solving the vacuum and feedback equations.
+\end{atheorem}
 \begin{proof}
-For independent edge differences $u,v$ the polynomial $p=u^2v^2-(u\cdot v)^2$ is primitive over $\C[u]$ since the off-diagonal coefficients include all pairwise coordinate products with no common factor. Its generic rank as a quadratic in $v$ is three, so even two linear factors over the algebraic closure of $\C(u)$ cannot give it. Gauss's lemma and a linear change of free positions prove irreducibility. Distinct old triangles involve different vertex sets and give nonassociated irreducibles. Valuation at each irreducible proves square-class independence. Thus the ring obtained by adjoining the square roots has the square-free monomials as a free basis over the polynomial ring, and embeds in the multiquadratic field. For the edge specialization $o=(1-\tau)p+\tau q$, subareas on $pql$ are signed multiples of the \emph{same} radical. On the interior interval use $\tau$ and $1-\tau$. Other new triangles $ojk$ with $j,k$ outside the edge use two independent differences over $\C(\tau)$, with support $\{p,q,j,k\}$. Different outside pairs have different support. The vanished triangle is omitted. These are all cases, so the argument extends over $\C(\tau)$.
+We use three different kinds of independence. The lengths on the graph obey differential equations but admit no polynomial relation. We can therefore test algebraic minors on independent lengths. The real response to spin forces has to survive even after removing some of the available triangles. Finally a second count of logarithmic differentials turns this response into derivatives with respect to actual exterior geometry. Only the last step concerns the real fibers in the assertion.
 
-Clear denominators in the integral ring with $i^2=-1$ and these monic relations. An identity in characteristic zero has zero reduced numerator in the free basis, hence also under any specialization respecting the relations and denominators. Contraposition proves the claim. The specialization need not be a real geometry. A nonzero germ on this connected algebraic cover cannot vanish on an open real position chart with a fixed analytic choice of roots. Complexify the real coordinates and apply the one-variable identity theorem successively.
-\end{proof}
+\subsection{Independent length germs on a stationary section}\label{pr:CURVED_VACUUM_RANK}
+\subsubsection{Setting}\label{pr:CURVED_VACUUM_RANK:s1}
 
-\paragraph{How to read the exact calculations.}
-Use $\mathbb F_{1000003}[i]$, $i^2=-1$ (the prime is $3$ modulo four). In vertex order fill the four coordinates per old vertex by $s_0=701$, $s_{k+1}=48271s_k\bmod 2147483647$, reducing the resulting integers in the prime field. The Julia code implements the field in \texttt{slide\_field.jl}. The area roots use the power $(p+1)/4$ for a square and $i$ times the same power otherwise. For a nonsquare $a$, Euler's criterion gives $(a^{(p+1)/4})^2=-a$, verifying the second branch. Operate in the resulting field by exact inverses. Real-locus conjugate rows are formed \emph{before} specialization by reversing the incidence signs, with unchanged radicals. Applying Frobenius to the final matrix would also act on nonsquare area roots and would test a different assertion.
+Take the bare ball with $n$ links, twelve layers, the two
+subdivisions in the second layer on each wing and the
+ordinary oriented old solution of
+Construction~\ref{app:box}. Start in any open strict
+development chart with freely varying positions and fixed
+orientation conventions, all four-simplices nondegenerate
+Lorentzian with strictly spacelike tetrahedra. Work on
+the analytic vacuum section through a generic point of
+that chart. The argument is local and applies in particular
+before the final open restrictions on the one-link patch
+of \S\ref{pr:COMMON_PARENT}. Generic here means off
+a closed null set with empty interior in a sufficiently
+small connected chart, with the initial development tests
+made in position space first.
 
-The developed spinor representation uses $X(u)=u^0 I+\vec u\cdot\sigma$ and the Pauli matrices. With $U=\operatorname{adj} X(u) X(v)$ and $A^2=u^2v^2-(u\cdot v)^2$, the traceless part $W=i(U-\tr(U)I/2)$ satisfies $W^2=A^2 I$ by Cayley--Hamilton. The two projectors $(I\pm W/A)/2$ and unnormalized normal matrices from the three-edge minors avoid adjoining normalized volume roots. Use dual rows rather than conjugating a field value. Each elimination in the supplied programs uses a linear solve or a pivot minor. The claim certified by Lemma~\ref{app:lift} is about those algebraic matrices. Identifying the chosen polar frame, real log convention and omitted gauge directions with the geometric Hessian is a separate task.
-
-\begin{aproposition}[Interpretation of the two certificates]\label{app:cert}
-Assume the code matrices are the algebraic cut and developed derivatives in Problems~\ref{app:cut} and \ref{app:line}, up to invertible row changes and nonzero factors fixed on the differentiated slice. The following exact calculations suffice for the indicated nonidentity statements.
-\end{aproposition}
-\begin{proof}
-For Lemma~\ref{app:odd} take $pq=12$, $i,j,k=3,5,6$ and $\tau=3/5$. In the raw logarithm convention use the update $M$, first-leg covariance $G$ and $V=\operatorname{diag}(2,3,5)-G$. Compute $P=\det(H_{\rm priv})\det(I+VM)$ and $(N,R)$ as $P$ times entries $(jj,jk)$ of $M(I+VM)^{-1}$. This parameter substitution requires an invertible diagonal congruence and a constant diagonal translation in the free variables. The finite field does not test positivity of this change. Under the stated identification it preserves nonidentity in the diagonal parameters.
-
-The two reduced walls are $1,720016$. The calculation in \texttt{odd\_period\_check.jl} interpolates from five arguments and compares at $1,\ldots,37$. The bordered determinant has at most 18 varying rows with entries of powers $-1,0,1$, hence clearing by $t^{18}$ gives degree at most 36, including the comparison polynomial. The 37 distinct comparisons determine the reduced expression. Interpolation alone gives no degree bound in characteristic zero. Lemma~\ref{app:quartic} gives one under explicit end estimates. The constant and leading coefficients of $P$ are $836665+256965i$ and $844868+262335i$. The resultant with $P'$ and evaluations at both walls are nonzero. The degree-$29$ matrix determinants with $jj$ and $kk$ derivatives respectively are
+Here is the incidence needed below. The core triangles are
+$(k,k+1,k+2)$ for $1\le k\le n$. Each has a disjoint
+three-vertex rim. Join the core to the three rim edges
+to make three central cells. For each distinct core edge
+PQ attach the wing consisting of PQ joined to a triangulated
+disk (one incident core) or cylinder (two incident cores).
+The disk runs from its rim for twelve layers to a final
+triangle ring capped by three triangles to a fresh vertex.
+The cylinder ends at the other rim. A layer from $S$ to $T$
+has, for $1\le i<j\le3$, triangles
 \[
- 626510+868592i,\qquad121307+388561i .
+S_i S_j T_j,\qquad S_i T_i T_j .
 \]
-The checks include multiplication by the computed inverses. Only one nonzero determinant is needed. By Lemma~\ref{app:lift}, after excluding proper algebraic exceptions, the polynomial tests hold for generic $\tau$ and generic free diagonal entries. A nonzero polynomial cannot vanish on the whole diagonal ball. Relabeling the five parent vertices changes ordering and possibly conjugates a signed chart. The same implication for a different edge requires the transported cut conventions. The real certificate applies on an interval, without identifying $3/5$ with a point in that interval.
+All intermediate rings are fresh and private to their
+wing. The two triangle subdivisions add two private
+vertices and four triangles, leaving layers five and
+six intact. Use the order in Construction~\ref{app:inc}.
 
-For the rank calculation write $H$ for the full bare matrix with the five columns $E^t$ extended by zero on the eliminated inner variables. Take $f=(1,4,5)$ and the spin column $e_f$. For
+Use the following counts. Write
+$\ell=(u,x)$ for all squared lengths with interior
+$u$ and exterior $x$, $L$ for the ten parent entries, and $I$
+for the interior triangles. Then
 \[
- Z=H^{-1}[E^t,e_f],\qquad Y_f=EH^{-1}e_f
+\begin{aligned}
+  r=\#u&=2n+1,& h=\#x&=388n+209,& m=\#\ell&=390n+210,\\
+  \#I&=84n+43,& \#\partial&=620n+328,& F=\#\text{triangles}&=704n+371 .
+ \end{aligned}
 \]
-the variation of the contracted block is $-Z^t(dH)Z$ at fixed columns. This follows by differentiating $HH^{-1}=I$. The calculation in \texttt{boost\_reach\_check.jl} takes the upper triangle of the leading five-by-five block in row order and the first five entries of the sixth column. Stack the same twenty rows with the reversed-sign rows. Differentiate in the four position components at vertex 4 and then at vertices 7 through 15. These are forty directions leaving the parent fixed. The successive leading minors for the first 15, 20 and 40 rows and columns are
+In fact the interior edges are exactly the core edges.
+The interior triangles are the $n$ cores and all PQi where
+$i$ runs through the vertices of that wing link, including
+its rims. Every other triangle occurs in a boundary
+tetrahedron. The $n+2$ disks have 42 link vertices each,
+the $n-1$ cylinders 41 each. Their respective 79 and
+76 link triangles each give two boundary tetrahedra.
+All $78n+45$ vertices are on the boundary.
+
+Use $A_f$ for positive doubled areas and $\beta_f$ for
+signed boost forces per doubled spin, including boundary
+terms. The signs are those of the developed orientation
+in \S\ref{pr:qs:s1}. These are real log norm
+differences on the geometric branch. A calibrated
+compact spin character is separate. Write
+\begin{equation}\label{pr:CURVED_VACUUM_RANK:e2}
+G_{fe}=\partial_{\ell_e} A_f,\quad
+         D_{fe}=\partial_{\ell_e}\beta_f,\quad
+         E=G_u^t\beta,\qquad E=0.
+\end{equation}
+Here $D$ and $G$ are taken with lengths \emph{independent},
+$G_u$ denotes the columns for $u$ and the last equation
+defines the old vacuum. Each exterior row of $G_u$ is
+zero. Equation \eqref{pr:CURVED_VACUUM_RANK:e2} follows by the simplex Schläfli
+identity, or by cancellation of the frame and projective
+derivatives in the signed norm sum at closure. On a
+development $\beta_I=0$, so there $dE=G_u^t D\,d\ell$.
+Away from it the term $(dG_u)^t\beta$ is essential.
+No equation sets all the individual interior boosts to
+zero on the vacuum.
+
+The regulator, Gaussian and spin lattice are unchanged.
+The statements concern the geometry of one old stationary
+section for the S1 experiment with regulator removed first
+and $\gamma=T/\sqrt J$. They use no T-dependent variations,
+extra spin phases or source settings.
+
+\subsubsection{A test on the development for constant relations}\label{pr:CURVED_VACUUM_RANK:s2}
+
+Use a cell $C$ containing $f$ with opposite vertices $j$,$k$.
+Let $S$ be the two-by-two Gram of the differences to $j$,$k$
+projected off $f$ from one vertex of $f$. Put $V_C$ equal to
+the signed determinant of four ordered differences of $C$.
+With the fixed abstract cell orientation $\epsilon_C$,
+the contribution to the differential is
+\begin{equation}\label{pr:CURVED_VACUUM_RANK:e3}
+d\beta_{Cf}=\frac{\epsilon_C A_f}{2 V_C}
+  \left(dS_{jk}-\frac{S_{jk}}2
+      \left(\frac{dS_{jj}}{S_{jj}}+\frac{dS_{kk}}{S_{kk}}\right)\right).
+\end{equation}
+Indeed the normalized dot is the signed hyperbolic
+cosine of the relative rapidity. Its differential divides
+by the signed transverse determinant, equal up to
+permutation to $V_C/A_f$. The face-first permutation
+is precisely the incidence factor in the directed
+half-rapidity. Equivalently fix the sign by putting
+$d\ell_{jk}=1$ alone. Then $dS_{jk}=-1/2$, giving
+$-\epsilon_C A_f/(4V_C)$ in our convention. In particular the sign
+convention in \eqref{pr:CURVED_VACUUM_RANK:e3} is common to all faces of a cell.
+The formula includes exterior faces by summing their
+actual incident wedges.
+
+On the freely developed positions $p$ the signed
+determinants are polynomials up to fixed signs.
+Thus $D_{fe}/A_f$ is rational in $p$. So is $dE/d\ell$
+there because $A_f G_{fe}$ is rational. We use two
+properties of this last matrix.
+
+\emph{Hidden inverse.} Its $u$ block is generically invertible
+by Lemma~\ref{app:vac}.
+Each wing supplies an independent private coordinate
+changing only its diagonal. The mixed derivative of
+the determinant once in each such coordinate is the
+product of the nontrivial diagonal derivatives. The
+implicit function theorem gives $u=u(x)$.
+
+\emph{Remote compensation.} For any specified triangle $f$,
+in each wing choose a rim-free link edge ab deep enough
+that no incident cell contains $f$. For example use layers
+five or ten, choosing an internal cross edge with the two
+incident triangles in that layer. These two choices have
+disjoint noncore vertices. A triangle containing a core
+vertex outside PQ cannot be in either cell, and every
+other triangle needs at least one noncore vertex.
+Varying $\ell_{ab}$ affects only the PQ row of $E$ and
+has generically nonzero derivative in that row.
+
+To check nonzero derivative use one of those cells
+PQijk with $a,b$ two of $i$,$j$,$k$. On a test spatial
+three-plane take $P$,$Q$ at distance one and the other
+three vertices halfway along that axis with an
+equilateral transverse triple of radius one and
+centroid zero. For each PQi the two projected vectors
+sum to zero, with $S$ diagonals $3/4$ and off-diagonal
+$-3/4$. The bracket of \eqref{pr:CURVED_VACUUM_RANK:e3} is half the differential
+of the projected squared norm of their sum. In
+independent squared lengths it equals
+$-\sum_{v<w} r_v r_w d\ell_{vw}/2$ with
+$r=(-3/2,-3/2,1,1,1)$ in order $P$,$Q$,$i$,$j$,$k$. Indeed $r$
+is the affine dependence and differentiating the
+projection coefficients adds zero by orthogonality.
+For the ab column the bracket is $-1/2$ and
+$4A_{PQi}G_{PQi,PQ}=3/2$ on all three choices.
+Their simple volume poles cannot cancel. The remaining
+vertices can be generic so no other cell degenerates,
+since any four of the five points are affinely independent.
+Moving one point transversely tests the pole of the
+rational entry. The formal ab derivative and this motion
+are different. The same test with the PQ column gives
+the pole used for the hidden inverse. Clearing denominators
+makes both proofs valid on any open development chart.
+
+It follows that no individual $d\beta_f$ vanishes
+identically on the full vacuum tangent at developments.
+Take any cell through $f$ and vary its edge opposite $f$.
+Only this cell contains both that edge and $f$. By \eqref{pr:CURVED_VACUUM_RANK:e3}
+the derivative is nonzero. Correct the $r$ entries of
+$dE$ by the $r$ remote columns just constructed, leaving
+$d\beta_f$ unchanged. This gives a vector tangent to
+the stationary section, including if the original
+opposite edge was hidden. The vector need not be
+tangent to the flat locus.
+
+\emph{Independence over constants.} Suppose a constant
+complex linear combination of the $\beta_f$ were
+constant on the stationary chart. Differentiate in
+every $x$ direction of that section, then restrict
+to freely developed $p$. Each summand is $A_f$ times
+a rational function of $p$, since the implicit derivative
+$u_x=-E_u^{-1}E_x$ is rational there. The individual
+area radicals are independent square classes over
+$\mathbb C(p)$. For two independent four-vector
+differences a,$b$ the polynomial $a^2 b^2-(a\cdot b)^2$
+is primitive as a quadratic in $b$ (the mixed coefficients
+already have gcd one) and has generic rank three.
+It is irreducible since a product of linear forms has
+rank at most two. Different triangles have different
+vertex support. The valuations at these irreducibles
+prove the square-class assertion. Flipping just one
+area radical in the differentiated identity forces
+its coefficient to vanish by the preceding nonzero
+tangent test. Thus \emph{all $F$ forces are independent
+modulo constants over the constant field}.
+
+One must differentiate before restricting. The
+interior forces themselves vanish on the whole
+developed locus. The test used their derivatives in
+the surrounding curved section.
+
+\subsubsection{The field on the physical section}\label{pr:CURVED_VACUUM_RANK:s3}
+
+We give the differential argument to delimit the exact
+meaning of independence. It is the logarithmic
+differential argument behind the differential theorem
+of \href{https://annals.math.princeton.edu/1971/93-2/p03}{Ax, \emph{On Schanuel'$s$ conjectures}, Annals of Mathematics 93 (1971), 252--268}.
+No statement about transcendence of values at a
+specified point is needed.
+
+\emph{Dimension lemma.} Let $K$ be a finitely generated field
+over $\mathbb C$ of meromorphic germs in $h$ variables,
+containing the $h$ coordinates. Suppose $K$ contains
+$y_i,t_i=\exp(y_i)$ for $1\le i\le F$ and the $y_i$
+are rationally linearly independent modulo constants.
+Then
+\begin{equation}\label{pr:CURVED_VACUUM_RANK:e4}
+\operatorname{trdeg}_{\mathbb C} K\ge h+F.
+\end{equation}
+
+For a proof take the space of algebraic differentials
+of $K$ over $\mathbb C$. It has dimension the transcendence
+degree by taking a transcendence basis and differentiating
+the finite separable algebraic extension. In this space
+put $\omega_i=dy_i-dt_i/t_i$. Analytic coordinate
+differentiation, with values in the larger germ field,
+annihilates all these forms. It has rank $h$ because
+the coordinate germs belong to $K$.
+
+We show independence of the forms over $K$. In a minimal
+relation normalize one coefficient to one. Apply exterior
+differentiation and contract by any analytic coordinate
+derivative. Each form is closed and has zero contraction.
+Thus the differentiated coefficients give a relation
+on the remaining independent forms, after scalar extension
+to the germ field. All derivatives of the normalized
+coefficients vanish, so they are complex constants.
+
+Such a relation would read
+$dB=\sum_i c_i\,dt_i/t_i$ for $B\in K$, with constants
+$c_i$ not all zero. Expand the constants in a rational
+basis of their span and clear denominators. This gives
 \[
- 186259+915211i,\qquad919245+873156i,\qquad228228+541173i.
+dB'=\sum_j b_j\,dT_j/T_j
 \]
-Both gauges and the weighted simultaneous derivative reproduce the columns. Thus the stacked minor involving $dY_f$ is not identically zero. It has not yet been shown nonzero for the logarithmic force. This is the purpose of the next lemma.
-\end{proof}
+with rationally independent complex $b_j$ and $T_j$
+nontrivial integral monomials in the $t_i$. Each $T_j$
+is nonconstant by logarithmic differentiation and the
+hypothesis on the $y_i$. Extend $T_1$ to a transcendence
+basis and take the field trace to the resulting rational
+function field after applying the partial derivative
+in $T_1$. The trace of a derivative is the derivative
+of the trace, and the trace of a logarithmic derivative
+is the logarithmic derivative of the norm. Both statements
+follow by summing over embeddings, since the derivation
+extends uniquely. The left side now has zero residue
+at $T_1=0$ by Laurent expansion. The right side has
+residue an integral combination of the $b_j$, with
+coefficient of $b_1$ the positive extension degree.
+This is impossible. Independence follows, and counting
+the $h$ analytic directions gives \eqref{pr:CURVED_VACUUM_RANK:e4}. In particular no
+assumption that analytic derivatives preserve $K$ was
+made.
 
-\begin{alemma}[One logarithmic period]\label{app:boost}
-Suppose the developed exterior force is $z_0=\sum_g b_gY_g$, $b_g=\kappa_g\log t_g+\mathrm{const}$ real on the physical chart with nonzero constants $\kappa_g$ and
+Apply \eqref{pr:CURVED_VACUUM_RANK:e4} to germs on the section through the generic
+development, using complexified $x$ coordinates. Include
+in $K$ all lengths, all angles, their $t_f=\exp(4\beta_f)$,
+and the finitely many algebraic quantities needed in
+\eqref{pr:CURVED_VACUUM_RANK:e2}--\eqref{pr:CURVED_VACUUM_RANK:e3}. Take $y_f=4\beta_f$. Each $t_f$ is algebraic
+over the length field, since in a wedge the exponential
+of a signed rapidity is obtained from the projected dot
+and its quadratic discriminant. Products, inverses and
+constant signs do not change algebraicity. By \S\ref{pr:CURVED_VACUUM_RANK:s2} the
+independence hypothesis holds. The dimension count
+uses formulas for the forces on the full stationary
+section, including all exterior endpoint terms.
+
+The matrix $G_u$ has rank $r$. Each edge PQ has a
+private triangle PQi containing no other interior
+edge, and its derivative in PQ is generically nonzero.
+Consequently $r$ angles can be eliminated by \eqref{pr:CURVED_VACUUM_RANK:e2} over
+the algebraic length field. The two dimension bounds
+give
+\begin{equation}\label{pr:CURVED_VACUUM_RANK:e5}
+h+F\ \le\ \operatorname{trdeg}_{\mathbb C}K
+            \ \le\ m+F-r=h+F .
+\end{equation}
+
+This proves the following statements on every such
+connected chart by analytic continuation.
+
+\par\noindent$\bullet$ The $m$ squared lengths as functions of the $h$ free
+  exterior entries are algebraically independent.
+\par\noindent$\bullet$ Over the algebraic length field the $F-r$ remaining
+  boosts are algebraically independent after solving
+  \eqref{pr:CURVED_VACUUM_RANK:e2} for \emph{any} nonsingular set of $r$ pivot columns.
+  Every polynomial identity in the angles over that
+  field belongs to the ideal of those linear equations.
+  This follows by substituting for the pivots and
+  applying independence to the remainder. Further
+  finite algebraic extensions do not change the count.
+
+For one link this gives 600 independent length germs
+in 597 variables and 1,072 free angle germs over the
+algebraic length field. This is Zariski density in the
+specified sense, even though the stationary graph has
+real dimension only 597. Neither arbitrary independent
+values in a real neighborhood nor independent analytic
+derivatives of all these functions follow from \eqref{pr:CURVED_VACUUM_RANK:e5}.
+
+\subsection{Eliminating the shapes with real spin inputs}\label{pr:SPIN_DISSIPATION}
+\subsubsection{Setting and normalizations}\label{pr:SPIN_DISSIPATION:s1}
+
+Use the regular \emph{bare} S1 branch of
+\S\ref{pr:VOLUME_CHARACTERS} regulator removed first,
+$\gamma=T/\sqrt J$ with $0<T<\infty$ fixed. The Hessian is
+taken at zero coupling. Keep the term linear in $T$ separate.
+Work at fixed exterior geometry $x$, including the actual exterior
+Gaussian. This argument is local to an aligned stationary
+configuration. It also works on any such finite complex of
+regular Lorentzian simplices with spacelike tetrahedra, paired
+or prescribed ports, a compatible directed line convention and
+invertible ten-area maps. Hold the exterior lines fixed.
+Connected incidence around each edge is needed when identifying
+a global length variation. All assertions about inverse
+contractions are on the normal quotient.
+
+Write $m$ for a variation of $N/J$ from the doubled area A.
+Use the \emph{negative} log Hessian $H$, so the real quadratic cost
+after stationary elimination of all variables other than the
+spins is
 \[
- t_g=(h_g+A_gV_g)/(h_g-A_gV_g).
+D(m)=\tfrac12 m^t\operatorname{Re} H_s\,m
+                 \qquad(m\text{ real}).
 \]
-Here $h_g=\tr(\operatorname{adj}(P_g)Q_g)/2$ for the two endpoint normal matrices and $V_g$ is the signed determinant of their four-edge union. Assume these are in the unnormalized convention where $h_g^2-\det P_g\det Q_g=A_g^2 V_g^2$. If the 40-row certificate of Proposition~\ref{app:cert} applies, $d_y(C,z_0)$ has real rank forty at generic developed points.
-\end{alemma}
-\begin{proof}
-The endpoint ratio is the eigenvalue ratio by the quadratic characteristic equation. The stated discriminant identity follows when the normals are the dual wedges of the three edges. Project the two extra vectors into the Lorentzian normal plane of the triangle. The two perpendiculars differ in scale from the normals by the doubled area. Their Gram determinant is minus the squared two-dimensional determinant, and $V_g$ is that determinant times $A_g$, up to sign. Thus a flip of $A_f$ inverts only $t_f$. For the indicated boundary triangle the two endpoint tetrahedra have distinct opposite vertices. Vary one of them transverse to the triangle at fixed other endpoint. The relative rapidity changes, so $t_f$ is nonconstant.
+Here $H_s$ is the spin Schur complement. The packet contributes
+$\sum_{f\in\partial}m_f^2/8$ once per exterior triangle.
+We can form $H_s$ before deleting any old metric tangents.
 
-Complexify the real germs of all algebraic entries and their real-locus conjugates. The common real $b_f$ occurs in both stacks. Since $db_g$ is algebraic, the determinant with rows for $dz_0$ is a polynomial of degree at most ten in $b_f$, with degree-ten coefficient the computed stack for $dY_f$. Choose a generic algebraic point where that coefficient is nonzero. On the connected radical cover there is a loop with nonzero winding of $t_f$. Indeed restrict to a generic curve on which the function varies, normalize and compactify, and circle a pole, avoiding the other excluded divisors. Connect back to the point by a path and its inverse. The image under the radical flip reverses that winding and preserves all others. Transport the image loop to the base point and concatenate its inverse with the first loop. All algebraic entries return, other boosts are restored and $b_f$ changes by $4\pi i k\kappa_f$, $k\ne0$. An identically vanishing determinant would then vanish for infinitely many arguments of a nonzero polynomial. On the real chart the stacked conjugate rows are an invertible recombination of real and imaginary rows. The real analytic zero set is null on each open chart by complexification and the same derivative-cover argument as in \ref{proof:3}.
-\end{proof}
+Resolve every join by normalized coherent rays. At each
+tetrahedron take four selected incoming slopes a, weighted
+by $\sqrt{A_f}$ in orthonormal rest bases. Use a row on a
+positive incidence and a column on a negative one. On the other
+side the selected slopes are their conjugates, in matched
+bases. See \S\ref{pr:qs:s1}. The resolution
+introduces no change of the stationary spin quadratic. Indeed
+on each leg its log adds $-|p|^2+p\bar u+\bar p v$ in the
+intermediate variable $p$, and elimination restores $\bar u v$.
+There is no mixed $p$ and spin term at alignment. The selected
+mismatch reads $p-u$ and becomes $v-u$ on this lift. Its
+bilinear self-covariance gets no direct term because the
+centered second moment of $p$ with itself vanishes. This last
+statement uses the transpose, see \S\ref{pr:PASSIVE_FEEDBACK}.
 
-\begin{testcase}[Bridge from the array to the field calculation]\label{app:rankbridge}
-Verify directly from \eqref{app:wedge} the real normal forms and logarithm signs used by the programs, including reversal of all incidence signs at fixed area roots. In particular, identify the first-leg rows in Lemma~\ref{app:fixedcolumns} with the geometric quotient of Proposition~\ref{app:fiverows} up to a nonsingular parent-only basis change. Identify the old force with the oriented rapidity sum in that lemma after eliminating the original inner variables. For the period certificate verify the diagonal change of basis and the end estimates and determinant normalization in Lemma~\ref{app:quartic}, with the same relative phases on all strict components. A nonzero modular minor alone cannot settle these identifications.
-\end{testcase}
+\subsubsection{A unitary identity and one shape per side}\label{pr:SPIN_DISSIPATION:s2}
 
-
-\begin{alemma}[Fixed columns in the implemented developed gauge]\label{app:fixedcolumns}
-For the bare matrix, complement and first-leg rows of the attached calculation, the six columns used in Proposition~\ref{app:cert} are constant along the specified fixed-parent variations. On a developed face path the sum of oriented log norm ratios telescopes if each incidence uses the same transported eigenline at a shared port.
-\end{alemma}
-\begin{proof}
-In \texttt{shape\_blocks.jl}, \texttt{bare} places the cut rotation pins on the unchanged side. Let $v$ be the 44 unpinned frame and projective indices on the restored parent, and $b$ the remaining indices. No spin column belongs to $v$. With $H$ in that order the lift of the exterior coordinates is
+Pin one frame of a cell $c$. At fixed incoming rays and spins
+let $H_c$ be the 44-dimensional Hessian on the other four
+frames and ten projective lines in real coordinates. Let $F$
+read the twenty selected inner slopes. The real loss on these
+variables is $\|F X\|^2/2$. Thus
 \[
- X_b=I,\qquad X_v=-H_{vv}^{-1}H_{vb}.
+H_c+H_c^*=F^*F+F^t\bar F .
 \]
-In \texttt{slide\_hessian.jl} the two half-edge terms and the cross term for a given incidence use only the tetrahedron normal, the face area and its two spinor bases, and the fixed incidence signs and index maps. Any term meeting $v$ belongs to a parent tetrahedron $d$ and a face $f\subset d$. Even its cross term couples two slots at this same $d$. The function \texttt{reference} selects the auxiliary normal of each such $f$ from a tetrahedron of the parent. All entries of $H_{vv},H_{vb}$ are therefore fixed when exterior vertices move. This is an identity on the open pivot chart, independent of the value of a tested minor.
+Recall the local rigidity input of
+\S\ref{pr:EDGE_CLOSED_PHASE}. On a real zero-loss
+solution of the inner equations the varied face currents
+are real in every moving rest frame. Closure gives ten
+bivectors from the six at a vertex. On each tetrahedral span
+the first variation of the wedge pairing vanishes. The four
+spans through the vertex leave only complementary pairings,
+and the fifth makes them proportional to the wedge form.
+This is precisely the exterior-square derivative of a
+four-dimensional linear change of edges. Hence the solution
+is metric. At fixed areas the invertible area map kills the
+edge variation. The remaining changes rotate the rest tuples,
+and fixing the tuples and the cell pin kills these as well.
+In particular $H_c$ is invertible. For a complex null vector
+take its loss first, then separate real and imaginary parts
+in the remaining purely imaginary equations.
 
-The function \texttt{mismatches} applies the same half-edge forms on the two sides of each parent port to $X$, subtracts their selected polar slots and takes the first face in each tuple. Every coefficient is fixed by the preceding argument. The spin column $e_f$ is a fixed coordinate vector. Thus no $dE$ terms are missing in differentiating the \emph{implemented} contraction. If the physical identification uses a basis $M(y)$ varying with the exterior, one must still differentiate that basis. For example $d(MVM^t)$ contains $(dM)VM^t+MV(dM)^t$ in addition to $M(dV)M^t$.
+Suppress $c$ on the following local matrices. At fixed spins set
+\[
+E=I-F H_c^{-1} F^*,\qquad K=\bar F H_c^{-1}F^* .
+\]
+The lift of the selected a is $X=H_c^{-1}F^*a$ by the ordered
+pairing. $E$ is the mismatch, $K$ gives the opposite inner slots.
+Writing $P$ for the stack of $F,\bar F$, multiplication using
+$P^*P=H_c+H_c^*$ proves $I-PH_c^{-1}P^*$ unitary. In particular
+\begin{equation}\label{pr:SPIN_DISSIPATION:e1}
+E^*E+K^*K=I,\qquad K^t=K .
+\end{equation}
+We give details of the strict part, since using a strict
+contraction on all twenty entries would give a wrong bound.
 
-For the last statement transport a common developed spinor on the chosen line to successive rest frames, obtaining nonzero vectors $u_0,\ldots,u_m$. For the unit input $u_j/\norm{u_j}$ the output norm in the next frame is $\norm{u_{j+1}}/\norm{u_j}$, up to a unit lift factor. The signed logarithms sum to $\log(\norm{u_m}/\norm{u_0})$, zero on a closed developed path. On an open path the endpoint squared norm ratio is the eigenvalue of the relative positive Hermitian forms on that line. Dividing by the eigenvalue on the other line removes their scalar normalizations. The two eigenvalues of $\operatorname{adj}(P_f)Q_f$ are $h_f\pm A_f V_f$ by Lemma~\ref{app:boost}. This gives the claimed ratio up to inversion. Fixing the line, conversion factor and incidence orientation in the differentiated action is still essential.
-\end{proof}
+For each port choose real rotation generators, with columns $R$
+equal to their selected slopes, orthonormalized so $R^*R=I_3$.
+This can be done over the reals. Their Gram is real by closure
+(the alternating part pairs the commutator with the total
+signed area vector), and a rotation fixing the four distinct
+axes is zero infinitesimally. The four-by-three matrix has
+complex rank three, since a complex projective generator
+fixing three distinct lines is zero. Dual rows are converted
+by the alternating form here. The opposite port uses $\bar R$.
+Use $R$ also for the direct sum over a cell. The real rotations
+lift exactly, giving $E R=0$ and $K R=\bar R$.
 
-\begin{alemma}[A single Laurent determinant and the degree bound]\label{app:quartic}
-Suppose on the three active rows that $D=K-B^t A^{-1}B$ in fixed right-inverse coordinates, with invertible private block $A$ and Laurent polynomial entries in $A,B,K$ in the real positive slope $t$. Assume $D=L(I+gL)^{-1}$ as in Lemma~\ref{app:feedback}. With the common determinant normalization set
+Conversely $Ea=0$ identifies a with $F X$ for $X$ in the kernel
+of $H_c-F^*F$. That matrix is entrywise purely imaginary.
+On a real solution supply the slopes $FX$ as incoming data.
+The same metric argument leaves only the fifteen port
+rotations. This proves $\ker E=\operatorname{ran}R$ after
+complexification. Complete $R$ at each port by a unit vector $r$
+in the orthogonal complement and take conjugate choices at
+the opposite incidences. By \eqref{pr:SPIN_DISSIPATION:e1}, $K$ maps the $r$ spaces to the
+$\bar r$ spaces. In those coordinates write its restriction as
+$K_c^{\rm sh}=r^t K r$. Put
 \[
- P_W(t)=c\,\det A(t)\det(I+(W-g)D(t)),\qquad c\ne0
+Q=\bigoplus_c K_c^{\rm sh},\qquad q=\max_c\|K_c^{\rm sh}\|<1 .
 \]
-independent of $t,W$ in the prefactor. If $|P_C(t)|\asymp(1+t)^4$ for $t>0$, then each $P_W$ for $\norm W<1$ is a quartic with nonzero end coefficients and no positive root.
-\end{alemma}
-\begin{proof}
-Border the private block. With $U=W-g$ the determinant divided by $c$ equals
+In particular $q$ can be fixed independently of the size of a
+complex built in a common compact regular family. This is a
+fixed-spin assertion. Here the first normal
+has zero coupling and all faces can change their spins.
+
+\subsubsection{Independent metric lifts and the join equation}\label{pr:SPIN_DISSIPATION:s3}
+
+For a \emph{real} spin variation $m$ solve each cell'$s$ ten-area
+linear system for its own length variations. Differentiate
+its geometric solution and read the selected incoming slopes
 \[
- \det\begin{pmatrix} A&B\\ UB^t&I+UK\end{pmatrix}.
+a^0=R h+r g .
 \]
-Thus possible poles from the private solve have canceled with a single factor $\det A$. Only a Laurent polynomial remains. By multiplication on the right with $I+gL$,
+The vectors $h$ and $g$ include all incidences. The lift is
+matched, including the inner equations, by the differentiated
+metric solution with the actual spin weights. This uses
+closure and the simultaneous eigenlines, as in
+\S\ref{pr:EDGE_CLOSED_PHASE:s7}. A change of the rest rotations
+changes $h$ by a real vector. Take $\operatorname{Re} h=0$.
+Thus $g$ is the complex change of shape modulo the rotations
+and the three remaining real components of $h$ fix the closure
+at the varied areas. They need not vanish.
+
+At a join the two $h$ entries can be taken conjugate. Here is a
+direct check. With a prescribed a allowed to vary, the
+stationary inner selected and opposite values are
+\begin{equation}\label{pr:SPIN_DISSIPATION:e2}
+a-E(a-a^0),\qquad \bar a^0+K(a-a^0).
+\end{equation}
+This follows by subtracting the above matched lift, so all
+mixed spin derivatives are included. In the \emph{log} quadratic
+the terms involving a after eliminating the cell interior are therefore
 \[
- P_W/P_C=\det(I+WL)/\det(I+CL).
+-\tfrac12\|a\|^2+a^t(\bar a^0-Ka^0)+\tfrac12 a^t K a .
 \]
-In dimension three this quotient has modulus between $(1-\norm W)^3/(1+\norm C)^3$ and $(1+\norm W)^3/(1-\norm C)^3$. It is uniformly bounded above and away from zero on compact feedback sets. The upper growth bound eliminates every negative power at zero and every power above four at infinity. The lower bound supplies both end coefficients and excludes all positive roots. The ratio square root is fixed by continuation from $C$ on the convex ball. A relative phase between different lines is not fixed by this calculation.
+Indeed the non-normalization derivative is the opposite slot
+in \eqref{pr:SPIN_DISSIPATION:e2}. Positive top phases can be used at the cut. Other
+section phases cancel between the two sides. In the rotation
+coordinates the linear coefficient is $\bar h-h$. If $p$ is
+the rotation coordinate on the first side, the other side
+has $\bar p$. The sum of the quadratic parts there is
+$-\|p\|^2+(p^t p+\bar p^t\bar p)/2$. Its real translations
+are the common rotation gauges. The linear coefficient in
+a real translation must vanish, also for variable spins,
+since rotating the common rays and both frames is an exact
+symmetry. Thus $\Im h_1+\Im h_2=0$. This proves the assertion.
+The vertical stationary equations are solved by $p=h_1$,
+uniquely modulo the common rotations, since the quadratic
+part is $-2\|\Im p\|^2$.
+
+Use indices $I$ for paired incidences, $B$ for exterior ones,
+and let $J$ denote the exchange of the two shape slots of
+each join, extended by zero on $B$. This $J$ is a matrix local to
+the formulas below, unrelated to the large spin scale.
+Write $s$ for the selected shape coordinates at the stationary
+lift. They are complexified: at a join the opposing slots
+are now independent. We have $s_B=0$. All internal vertical
+mismatches have been removed, and exterior vertical ones do
+not enter the shape equations by \eqref{pr:SPIN_DISSIPATION:e1}. Put
+\[
+\delta=s-g,\qquad v=Q\delta,\qquad
+ d_I=(J\bar g)_I-g_I,\qquad d_B=-g_B .
+\]
+Stationarity in each selected slot equates its opposite
+inner value to the selected value from the neighboring cell.
+Equation \eqref{pr:SPIN_DISSIPATION:e2} gives
+\begin{equation}\label{pr:SPIN_DISSIPATION:e3}
+(Js)_I=\bar g_I+v_I,\qquad
+             \boxed{\delta=(I-JQ)^{-1}d.}
+\end{equation}
+The norm bound in \S\ref{pr:SPIN_DISSIPATION:s2} proves invertibility. Together with the
+vertical calculation and the cell inverses this proves existence
+of the spin Schur complement. All steps here are elimination
+identities of the first normal. No contour is replaced by
+complex shape coordinates.
+
+For $d_I$ each physical mismatch occurs twice, with opposite
+conjugate values. Upon fixing the spins \eqref{pr:SPIN_DISSIPATION:e3} also implies a
+distance bound. If a block of $d$ is supported at cells at
+dual graph distance at least $k$ from a chosen set, its effect
+on $\delta$ there has norm at most $q^k\|d\|/(1-q)$, using
+just that block for $d$. In the inverse series each $J$ step
+crosses at most one join. This estimate concerns the response
+to a prescribed change of spin data before the spin solve.
+
+\subsubsection{Exact loss and uniform bounds}\label{pr:SPIN_DISSIPATION:s4}
+
+Set $D_0=\sum_{\partial} m_f^2/8+\|h_B\|^2$. In the conventions
+of \S\ref{pr:SPIN_DISSIPATION:s1} the result is
+\begin{equation}\label{pr:SPIN_DISSIPATION:e4}
+\begin{aligned}
+  4(D(m)-D_0)
+       &=\|\delta\|^2-\|v\|^2+\|\bar g_B+v_B\|^2,                  \\
+  \frac{1-q}{1+q}\|d\|^2
+       &\le 4(D(m)-D_0)\le\frac{2}{1-q}\|d\|^2 .
+ \end{aligned}
+\end{equation}
+In particular the last exterior term in \eqref{pr:SPIN_DISSIPATION:e4} cannot be
+discarded in an equality.
+
+To prove \eqref{pr:SPIN_DISSIPATION:e4}, work first in real coordinates before elimination.
+For a complex stationary lift $X$ of a real $m$, including $m$ itself,
+\[
+2D(m)=\operatorname{Re}(X^* H X)=X^*(\operatorname{Re}H)X.
+\]
+Indeed the eliminated rows are zero. The loss of a normalized
+overlap on a real variation is half the squared mismatch in
+the weighted selected slot. If $U$ reads that difference, its
+extension to $X$ contributes
+$(\|UX\|^2+\|\bar U X\|^2)/4$ to $D$. Here the bar on $U$ conjugates
+the coefficients in \emph{real} coordinates. After elimination
+the two outputs need not be conjugates.
+
+By \eqref{pr:SPIN_DISSIPATION:e2}, the selected differences are $E r\delta$ in each
+cell, including the exterior since $ER=0$. Their total
+squared norm is $\|\delta\|^2-\|v\|^2$ by \eqref{pr:SPIN_DISSIPATION:e1}. The opposite
+differences vanish at every internal incidence by \eqref{pr:SPIN_DISSIPATION:e3} and
+the vertical equation. On $B$ they are, up to sign, the two
+orthogonal components $\bar g_B+v_B$ and $\bar h_B-h_B$.
+The second has squared norm $4\|h_B\|^2$. This gives \eqref{pr:SPIN_DISSIPATION:e4}.
+
+For the lower estimate use
+$\|v\|\le q\|\delta\|$ and $\|d\|\le(1+q)\|\delta\|$.
+For the upper estimate insert $\delta=d+Jv$ into \eqref{pr:SPIN_DISSIPATION:e4}.
+The right hand side becomes
+\[
+\|d\|^2+\|g_B\|^2+
+          2\operatorname{Re}\{d^*Jv+g_B^t v_B\} .
+\]
+The two cross terms together have absolute value before the
+factor two at most $\|d\|\|v\|$ by disjoint supports.
+Use $\|v\|\le q\|d\|/(1-q)$ to get \eqref{pr:SPIN_DISSIPATION:e4}.
+
+As normalization checks, if the shape block is zero, one
+interior pair contributes half the squared distance between
+the two reconstructed complex shapes after conjugation.
+One prescribed shape contributes half its squared displacement.
+One purely vertical exterior displacement with imaginary
+coordinate $i$ times a real vector costs its full squared
+length. The imaginary coordinate is essential because a
+change of real rotation alone has no cost in the reduced
+cell problem.
+
+\subsubsection{Kernel, physical forcing and joint rank}\label{pr:SPIN_DISSIPATION:s5}
+
+First take real $m$. Vanishing loss forces zero spin change at
+the exterior, $h_B=g_B=0$, and matching shapes on $I$. Since
+the rotation parts can be made equal as well, the complete
+face area vectors at every join agree to first order in a common
+rest frame. Three independent vectors determine the intrinsic
+tetrahedron by the invertible three-dimensional cofactor map.
+The local edge variations therefore glue, and the exterior
+edges are fixed. Conversely such a global length variation
+has zero loss. On the chain the remaining edge motions are
+the $r$ hidden ones, eliminated by fixing one PQi spin with
+nonzero PQ derivative for each core edge PQ. Hence on that
+section $\operatorname{Re} H_s>0$, with no uniform spectral
+bound asserted as the geometry or chain changes.
+
+\subsection{Changing the sign of one cell volume}\label{pr:VOLUME_CHARACTERS}
+\subsubsection{The reduction at one wedge}\label{pr:VOLUME_CHARACTERS:s2}
+
+Use the original coherent resolution also at the old joins.
+Retain the incoming cut rays, the parent variables and all
+spins on the first normal quotient. The intermediate-ray
+Schur identity in \S\ref{pr:PASSIVE_FEEDBACK} justifies this even for the
+bilinear covariance of the measured rows. For each real spin
+covector $b$ let
+\[
+Yb=N^* Q H^{-1}P^t b .
+\]
+Here $H$ is the negative log matrix at zero coupling with the
+spin Gaussian, $Q$ the parent mismatch, $N$ the unit five-column
+basis, and $P$ reads the spin variables with zeros on deleted
+directions. Include the fixed overall source convention if
+required. A common invertible change of five complex outputs
+at fixed $L$ preserves the test. At a physical stationary
+point $z=Y\beta$. The first real force has only spin entries
+by closure and orthogonality in \S\ref{pr:qs:s1}.
+The contracted feedback is $C=N^*QH^{-1}Q^t\bar N$.
+Choose one interior wing spin deletion per hidden length
+with nonzero area derivative, as in \S\ref{pr:VOLUME_CHARACTERS}. A change of
+these deletions changes the extension $Y$ on general spin
+covectors by rows of $G_u^t$. Indeed the difference factors
+through the restriction of the covectors to the three
+geometric tangents. On $E=0$ the source is unchanged, and
+its derivative along the section is unchanged. The probes $Q$
+annihilate these tangents.
+
+We prove a local symmetry for a cell outside the parent.
+Write $M$ for the relative map of a wedge in the endpoint
+rest bases. With the two prescribed unit spinors a,$b$ and
+the first-end projective coordinate $\zeta$, the compact
+log per doubled spin is
+\[
+\log\frac{a^\dagger\zeta}{\|\zeta\|}
+       +\log\frac{(M\zeta)^\dagger b}{\|M\zeta\|}.
+\]
+Here a,$b$ are local to this formula. One may exchange the
+two ends or use the conjugate convention consistently.
+The change to the first-end variable keeps the stationary
+value and Schur form. Its projective Jacobian has no large
+spin in its logarithm.
+
+Near a strict aligned point choose smooth singular frames
+with the occupied line first, on either branch. In them $M$
+has positive diagonal entries $\sigma,\sigma^{-1}$ and
+$d=\sigma^{-2}$. For $M^{-\dagger}$ the same frames work
+with $d^{-1}$. They can be used as functions of the original
+frames on the entire small chart. They need not be sorted
+by the larger singular value. Write the slopes of a,$b$ as
+$x$,$y$ and that of $\zeta$ as $p$ in these frames, with the
+top unit phases separated. With the endpoint phase
+difference $i\phi$, the second order expansion is
+\[
+i\phi-\tfrac12(|x|^2+|y|^2)
+       -\tfrac{1+d^2}{2}|p|^2+\bar x p+d\bar p y .
+\]
+The phase term includes its dependence on the moving
+frames. It is the same under inverse adjunction. The real
+projective block is invertible. Eliminate $p$ by a bilinear
+Schur complement, equivalently treat $p$ and $\bar p$ as
+independent in this quadratic. The last three terms give
+\begin{equation}\label{pr:VOLUME_CHARACTERS:e3}
+\frac{2d}{1+d^2}\bar x y .
+\end{equation}
+This is invariant under $d\mapsto d^{-1}$. The expression
+is also valid on the other occupied line by taking it
+first. In particular the endpoint phase and its mixed
+derivative with spin have been retained. This calculation
+uses the full normalized columns. An argument interchanging
+just the magnitudes of two boost factors in the original
+Hessian would miss the change in the projective block.
+
+Inverse adjunction of all frames \emph{of that one cell} is
+an automorphism on the relative maps and fixes compact
+rotations. The compact data on all of its incidences can
+therefore stay unchanged. Apply \eqref{pr:VOLUME_CHARACTERS:e3} to the ten wedges,
+including the exterior ones. The resulting second order
+forms agree after pulling back the frame variables by this
+involution. Central lift changes only add constants linear
+in spin. The frame rows vanish by closure, so second
+derivatives of the coordinate change give no extra Hessian
+term. Gauge quotients give the same contractions. The
+parent probes in the resolved representation have no
+variable in the changed cell. Elimination of its projective
+variables thus preserves both $C$ and the entire spin map $Y$.
+This proves the required Gaussian identity. It does not
+assert equality of two full signed real phases at positive
+coupling. Compare the global change of variables in
+Lemma~\ref{app:reversal}.
+
+\subsubsection{Independent signs and the physical graph}\label{pr:VOLUME_CHARACTERS:s3}
+
+Use the length field on the old stationary graph from
+\S\ref{pr:CURVED_VACUUM_RANK}. We recall the exact
+input to the argument. The 600 squared length germs are
+algebraically independent there. The only algebraic
+relations of the 1,075 signed logarithms over the
+algebraic length field are generated by the three equations
+$E=0$. In particular a polynomial identity with algebraic
+coefficients on this graph holds upon setting $\beta=0$.
+The differential rule \emph{before} that substitution is the
+ordinary $d\beta=D\,da$ with independent-length $D$. For
+clarity \S\ref{pr:CURVED_VACUUM_RANK} uses nontriviality of the interior first
+variations on the developed locus after the three equations,
+and independence of the exterior logarithms there. The
+geometric hidden inverse used for that result has the
+analytic proof in Lemma~\ref{app:vac}. We use no
+computed feedback minor as input to that theorem.
+
+For each cell $c$ let $V_c$ be its signed four-edge determinant
+and $\epsilon_c$ its fixed abstract orientation. The field
+of independent lengths allows independent changes of sign of
+the $V_c$ at fixed face areas, tetrahedral volumes and edge
+lengths. In fact the edge squares of a simplex transform
+invertibly linearly to its Gram entries. The determinant of
+a generic symmetric matrix is irreducible, since its zero
+variety is the irreducible closure of matrices $U U^t$ with
+one fewer column than rows and there is a simple zero at
+corank one. Distinct simplices have different edge support.
+Valuations at the distinct determinants give independence
+modulo squares, including the lower dimensional minors.
+This is an argument on the independent length field.
+It would fail on the locus of positions developed throughout
+the ball, where the signed cell volumes are already
+determinants of position coordinates.
+
+Here are details on the extension of these involutions to the
+Gaussian. Choose oriented rest triangles and tetrahedra by
+successive Gram constructions, using edge, area and
+three-volume roots. In each cell pin a base tetrahedron in
+the zero-time plane. The spatial projection of the fifth
+point is obtained from inner products with its three edges.
+Its signed time coordinate is $V_c$ divided by the oriented
+base determinant up to a fixed sign. Reversing just $V_c$
+is time reflection of this cell. For another tetrahedron
+the proper future rest map is determined by its three
+ordered spatial edges and the future unit normal. Under time
+reflection $J$ of the cell this map $B$ becomes $JBJ$: on
+spatial edges it agrees by construction, and on the time
+axis the extra minus restores the future normal. In particular
+all rest axes, including incidence duals, can be kept.
+In the two-spinor convention this is inverse adjunction up
+to central sign. Indeed time reflection on Hermitian vector
+matrices is $X\mapsto-\operatorname{adj} X$, which conjugates
+the Lorentz action to that of the inverse adjoint. The
+dual-frame convention in \S\ref{pr:qs:s1} uses the same automorphism.
+
+No extra square root chosen to write a frame lift is needed
+as an \emph{independent sign restriction}. More explicitly,
+complexify the real-locus formulas, including both the frame
+and its formal adjoint. The action $X\mapsto B X B^\dagger$
+determines the products of their entries by applying it to
+matrix units. Two lifts in determinant one differ only by a
+common central sign, invisible to the log derivatives.
+Thus whichever extension of an involution is used on the
+spin lift, the transformed real-locus pair of matrices is
+the prescribed pair up to that sign. Likewise on a rest
+spinor line use a nonzero component of its projector for
+a local section, with its norm in the denominator. Changes
+of the unit phases at resolved internal rays cancel.
+One can compute the log derivatives with unnormalized
+representatives and log squared norms, without their
+individual square roots. At the parent use a fixed
+algebraic compression, for example five independent raw slots, and restore the fixed parent conversions at the
+end. To phrase the field assertion without specifying
+extensions, first keep the parent data fixed. All remaining
+second derivatives and spin contractions descend to the
+Gram root field by the lift and normalization cancellations
+just described. Extra parent area and unit conversions may
+be kept in a parent-only algebraic extension. The wing
+volume square classes remain independent there because
+each depends on fresh wing variables, with a simple
+determinant divisor. Alternatively use the raw parent
+rows for the entire rank test. At fixed $L$ the changes in
+$C$ are converted by the fixed invertible congruence from the parent basis and the source by its fixed output map.
+
+Consequently \eqref{pr:VOLUME_CHARACTERS:e3} proves that the two real-locus stacks of
+$Y$ and $C$ are invariant under each of the selected wing
+volume involutions. Partial length differentiation commutes
+with such algebraic involutions by uniqueness of extension
+of the derivations in characteristic zero. Thus $dC|_V$
+has the required invariance. In this step an inverse
+adjoint at a \emph{fixed geometry} would not alone prove a
+statement about algebraic conjugation. The pinned
+reconstruction is needed.
+
+In contrast \S\ref{pr:CURVED_VACUUM_RANK} gives for the contribution of $c$ to
+$D\,da$ at face $f$ opposite $j$,$k$
+\begin{equation}\label{pr:VOLUME_CHARACTERS:e4}
+d\beta_{cf}=\frac{\epsilon_c}{2V_c}\,
+      A_f\left(dS_{jk}-\frac{S_{jk}}2
+        \left(\frac{dS_{jj}}{S_{jj}}+\frac{dS_{kk}}{S_{kk}}\right)
+                                                  \right).
+\end{equation}
+$S$ is the two by two Gram after projecting off $f$, calculated
+from the cell edge squares. Only $1/V_c$ changes sign.
+Equation \eqref{pr:VOLUME_CHARACTERS:e4} includes the boundary triangles. The sign is
+common to the faces of a cell once the face convention has
+been set. There is no analytic continuation of the full
+integral and no use of values of the actual logarithms on
+a reflected geometry.
+
+\subsection{An independent symmetric test cell}\label{pr:PARENT_POLARS}
+\subsubsection{Local facts, including a singular area map}\label{pr:PARENT_POLARS:s2}
+
+We recall the parts of \S\ref{pr:SPIN_DISSIPATION} needed here. At a port use
+a unit shape vector in the orthogonal complement of the
+three complexified rotation columns of the four weighted
+selected slopes. At the opposite side take conjugate
+coordinates. The freedom of a unit phase will be kept.
+For each cell let $g$ be the five shape coordinates of the
+metric lift of its ten spin variations under the inverse
+area map. They are the classes of the changes of the face
+directions after rotation and closure have been taken into
+account. Let $Q_c$ be the symmetric five-by-five matrix
+sending a change of the selected shape input to the change
+of the opposite inner shape output at fixed spins. With
+$Q=\bigoplus Q_c$ and $P$ exchanging paired slots and zero
+on the prescribed exterior, the selected shape discrepancy
+is
+\begin{equation}\label{pr:PARENT_POLARS:e1}
+\delta=(I-PQ)^{-1}(P\bar g-g).
+\end{equation}
+The polar reading equals this discrepancy followed by an
+injective local map. Here and below the bar on a linear
+map applied to $m$ conjugates its coefficients, with $m$ real
+first and complexified afterwards. Independent phase choices
+at the two sides just insert unit factors in $P$.
+
+For clarity we extend only the \emph{fixed-spin} cell statement
+to a simplex with singular area Jacobian, still with strict
+tetrahedra and nonzero four-volume. In real variables $X$
+pin one frame, write $H$ for the negative log cell Hessian
+on 44 variables at fixed incident rays, and $F$ for the
+twenty selected inner slots. It remains true that $H$ is
+invertible. A real zero-loss kernel vector has all these
+slots zero and hence all opposite slots zero. The linear
+frame and projective equations at matching give metric
+variations by the bivector test of
+\S\ref{pr:EDGE_CLOSED_PHASE}. This step uses closure,
+the real currents in the moving rest frames and the five
+tetrahedral bivector spans, without inverting the area map.
+All four area vectors at every tetrahedron are fixed now,
+so its edge variations vanish by the strict cofactor
+inverse. After the pin only the zero vector remains.
+For a complex null vector, positivity of the real loss
+first kills the real part of the matrix on both real and
+imaginary components, so the real argument applies separately.
+
+Put $E=I-FH^{-1}F^*$, $K=\bar F H^{-1}F^*$ and let $r$
+insert the five unit shape lines. As in \S\ref{pr:SPIN_DISSIPATION},
+\begin{equation}\label{pr:PARENT_POLARS:e2}
+K r=\bar r Q_c,\qquad
+     \|Er v\|^2+\|Q_c v\|^2=\|v\|^2 .
+\end{equation}
+Indeed $H+H^*=F^*F+F^t\bar F$ gives the isometry by
+multiplication, and rotations map to their opposite slots
+with no selected mismatch. For a regular area map
+$\|Q_c\|<1$.
+
+At a singular area map $\ker(Er)$ is precisely the complex
+span of the shapes of \emph{real length motions fixing the ten
+areas}. To see necessity take $a=rv$ and $X=H^{-1}F^*a$.
+If $Er v=0$, $FX=a$ and $(H-F^*F)X=0$. This latter matrix
+is entrywise purely imaginary. Split $X$ into its real and
+imaginary parts. For each part supply the corresponding
+matched incoming slots FX. The same metric argument applies
+to these real solutions. Project back to the shape lines
+to prove the inclusion. Conversely a real fixed-area motion
+lifts with all slots matched. Its rotation components can
+be removed. At fixed areas the infinitesimal closure equations
+leave precisely rotations and a complex shape, as also
+follows from the rotation calculation of \S\ref{pr:SPIN_DISSIPATION} with
+no spin variation. More explicitly, on the four spheres
+the linearized closure map is onto since a vector parallel
+to all four normals is zero. The infinitesimal rotations
+are its three moment-map generators, so the kernel is the
+symplectic orthogonal of their span, equivalently
+$\Im R^*a=0$ for the weighted selected slopes with the
+oriented signs of \S\ref{pr:qs:s1}. This last
+formula follows by pairing each varied area vector with
+a rotation axis in its unit line chart. Hence the rotation
+coefficients are real. The remaining matched shape $v$ gives
+$Er v=0$ and $Q_c v=\bar v$.
+
+The matrices in \eqref{pr:PARENT_POLARS:e2} are continuous through such a singular
+area map by invertibility of $H$. No inverse area Jacobian or
+$g$ is evaluated at that singularity.
+
+\subsubsection{A symmetric simplex with three and two ports}\label{pr:PARENT_POLARS:s3}
+
+Divide the vertices into a triple A and a pair $B$. Use
+squared lengths $s$ inside A, $t$ inside $B$, and $d$ across.
+Take A equilateral in a spatial plane with center zero,
+the two members of $B$ at $\pm\sqrt t/2$ on the perpendicular
+axis and common time $\tau$, with A at time zero. Thus
+\[
+\tau^2=s/3+t/4-d>0 .
+\]
+The tetrahedra are strict for $d>s/3$ and $d>(s+t)/4$.
+The first condition tests A with one more vertex. The
+second tests two opposite perpendicular edges with squared
+separation of midpoints $d-(s+t)/4$. The group of
+permutations of A coupled to exchanging $B$ on odd permutations
+acts by proper spatial rotations preserving time. Conjugating this action by a different embedding leaves
+it proper and future preserving.
+
+Write $I$ for the three ports omitting one member of A, and
+$O$ for the two omitting a member of $B$. These labels are local
+to this cell. In a wing $I$ are precisely the internal ports.
+In a central cell $I$ face the wings and $O$ face the two other
+central cells.
+
+\emph{Shape representations.} In compatible unit bases $I$ carries
+the permutation representation on three letters. $O$ carries
+the irreducible two-dimensional complex representation of
+the same group. Here are the details. At a tetrahedron
+convert incoming rows to columns by the invariant alternating
+form, using the corresponding opposite lines. The shape
+quotient is the derivative of the cross ratio of the four
+distinct projective lines. Its kernel is exactly the three
+complex rotations, by fixing any three lines, as in
+\S\ref{pr:EDGE_CLOSED_PHASE:s7}. The stabilizer of an $I$ port
+acts on its four legs by a double transposition. This fixes
+the cross ratio as a function, hence acts as the identity
+on the shape line. Transport one unit basis around its orbit.
+For an $O$ port a three-cycle of A acts on the cross ratio by
+a nonidentity fractional linear map of order three, for
+example $z\mapsto1/(1-z)$ in a suitable ordering. At the
+fixed cross ratio the derivative is a primitive cube root.
+The exchange interchanges the two $O$ ports and inverts the
+three-cycle, so its two eigenspaces there have distinct
+nontrivial eigenvalues and neither line is invariant under
+the exchange. This proves irreducibility.
+
+These actions respect the weighted norms. They intertwine
+the local lift $g$ with its relabeling and $Q_c$ with the map
+from the selected representation to its conjugate. Indeed
+the rotations transport the aligned rest axes, the cell
+equations and the orientation. A change of leg direction
+is accompanied by the opposite pole and the dual slot,
+as in \S\ref{pr:qs:s1}. Overall vertex order signs are preserved
+by these even permutations of the five vertices. Changing
+the pinned frame has no effect on the slot values. This
+explains why dual rows and columns must be identified
+before reading the action. It follows in the $I$ bases that
+\begin{equation}\label{pr:PARENT_POLARS:e3}
+(Q_c)_{II}=\alpha I_3+\eta\,{\bf1}{\bf1}^t .
+\end{equation}
+Only the diagonal and off-diagonal orbits occur. In particular
+$|\alpha|<1$ at a regular area map.
+
+\emph{Area test.} Let $x_{ij}$ be the variations of the three
+squares in A, $y$ that of $t$, and $u_{Pi}$ those between a
+member $P$ of $B$ and $i$ in A. Denote the other member of $B$
+by $R$. The variations of the squared doubled areas are
+\begin{equation}\label{pr:PARENT_POLARS:e4}
+\begin{array}{ll}
+    A:      & (s/2)\sum x_{ij},\\
+    Pij:    & (d-s/2)x_{ij}+(s/2)(u_{Pi}+u_{Pj}),\\
+    PRi:    & (d-t/2)y+(t/2)(u_{Pi}+u_{Ri}) .
+ \end{array}
+\end{equation}
+Each follows by differentiating the two-edge Gram determinant.
+If these vanish then $\sum x_{ij}=0$. For each $P$ the three
+pair sums determine $u_{Pi}$ with zero sum and the same
+values for $R$. The last line when summed gives $y=0$ if
+$d\ne t/2$, then $u_{Pi}=0$. Thus the area map is regular
+for $d\ne s/2,t/2$. At $d=s/2\ne t/2$ the kernel is exactly
+the two-dimensional sum-zero $x$ space, with $u=y=0$.
+
+Two consequences will be used at different types of cell.
+
+\par\noindent$\bullet$ \emph{Private variation in a wing.} At a regular symmetric
+  wing simplex change only the area of the triangle A.
+  The resulting $g$ is invariant, so $g_O=0$ and $g_I$ is
+  constant across the three slots. The constant is nonzero:
+  some A edge changes by \eqref{pr:PARENT_POLARS:e4}. It belongs to an $I$ tetrahedron
+  whose four areas are fixed. If its shape were unchanged
+  its complete rest tuple would be fixed up to rotation,
+  forcing its edge lengths fixed. Therefore
+  \begin{equation}\label{pr:PARENT_POLARS:e5}
+(\bar g-Q_c g)_I=\kappa{\bf1},\qquad \kappa\ne0 .
+\end{equation}
+  Vanishing would contradict $\|Q_c\|<1$ because $g_O=0$.
+
+\par\noindent$\bullet$ \emph{Transmission in a central cell.} At $d=s/2\ne t/2$
+  with the stated strictness, the block $(Q_c)_{IO}$ has
+  rank two. Indeed a nonzero real fixed-area motion of \eqref{pr:PARENT_POLARS:e4}
+  changes an edge of A. Its shape has nonzero projection
+  on $I$ and on $O$ since the changed edge occurs in both
+  classes and the tetrahedral areas are fixed. On complexifying
+  the sum-zero $x$ space its projection to $O$ is an isomorphism.
+  It is a nonzero intertwiner between two irreducible spaces
+  of dimension two. Irreducibility of the sum-zero space
+  follows from the two three-cycle eigenlines and the exchange,
+  as for $O$ above.
+
+  If $(Q_c)_{IO}=0$, symmetry of the matrix gives
+  $(Q_c)_{OI}=0$ as well. For the shape $v$ of the real motion,
+  $Q_c v=\bar v$ by \S\ref{pr:PARENT_POLARS:s2}. Then $Q_c(v_I,0)=(\bar v_I,0)$.
+  By \eqref{pr:PARENT_POLARS:e2} this nonzero vector $(v_I,0)$ belongs to
+  $\ker(Er)$, impossible since the latter is the complex
+  span just proved to project injectively to $O$. Thus the
+  block is nonzero. Its kernel is an invariant subspace of
+  $O$, hence zero. This proves the two-column rank, which
+  persists for nearby regular cells by continuity.
+
+\subsection{The antisymmetric variation on an edge}\label{pr:REAL_PARENT_POLARS}
+\subsubsection{Geometry, conjugation and local shape coordinates}\label{pr:REAL_PARENT_POLARS:s2}
+
+Use the symmetric cell of \S\ref{pr:PARENT_POLARS}. Its triple A has
+internal squared lengths $s$, its pair $P$,$Q$ squared length
+$t$, and every cross length square $d$, with
+\[
+s,t>0,\qquad
+  \max(s/3,(s+t)/4)<d<s/3+t/4 .
+\]
+The triple is equilateral in a spatial plane and the
+pair is separated along its spatial perpendicular,
+at a common nonzero time. Let $I$ be the three ports
+omitting one triple vertex and $O$ the two omitting
+$P$ or $Q$. In wing cells only the $I$ ports are joined.
+
+Use the unit shape at a tetrahedron, the complex
+orthogonal complement to the three rotation columns
+in its four weighted incoming slopes. In such units
+write $g$ for the shape of the individual metric lift
+of a real spin change and $Q_c$ for the symmetric
+matrix mapping an incoming shape change to the
+opposite inner change at fixed spins. At a regular
+cell the latter is strictly contractive. We use
+the following facts of \S\ref{pr:PARENT_POLARS} also at a singular
+\emph{area map} with strict tetrahedra and nonzero
+four-volume. The fixed-spin cell inverse is regular
+there, $Q_c$ is contractive, and its isometric
+directions are exactly the complex span of the
+shape variations of real length motions keeping
+all ten areas fixed. On such a real variation $v$,
+$Q_c v=\bar v$.
+
+Here are details of the symmetry used below.
+With incoming rows converted to columns by the
+alternating form, the four ordered rest lines are
+the oriented face directions with a common outward
+or inward convention. This follows from the
+alternating face signs at a port in \S\ref{pr:qs:s1}.
+Changing all four to the opposite convention is
+antipodal conjugation. The three complex rotation
+columns are the infinitesimal projective maps.
+Consequently a shape is the derivative of a cross
+ratio up to one fixed complex scalar at the
+reference point. Its norm is the quotient norm
+on the four lines, with squared cost
+\begin{equation}\label{pr:REAL_PARENT_POLARS:e1}
+\sum_f A_f\,\frac{|dz_f|^2}{(1+|z_f|^2)^2}
+\end{equation}
+before taking the quotient. Here $A_f$ is doubled
+area and $z$ is a stereographic coordinate, using
+$1/z$ at infinity. This follows by removing the
+component along the unit spinor, or by the factor
+$1/2$ between infinitesimal unit spinor and Bloch
+sphere distances. Changing orientation conjugates
+the shape and reverses the sign of the imaginary
+inner product. Its absolute value is intrinsic.
+
+Even permutations preserving A and the pair act
+unitarily on these slots, and odd ones act
+antiunitarily, with simultaneous conjugation on
+the opposite slots. To verify the latter, represent
+the spatial reflection as a proper rotation times
+one fixed coordinate reflection. In Hermitian
+two-by-two vector matrices the latter can be
+taken as entrywise conjugation. It sends the
+aligned spinor data to conjugate data, with the
+same permutation of their legs. Indeed the area
+cross product under an improper map acquires a
+minus sign, and the oriented incidence sign
+acquires the second minus under the odd relabeling
+of the simplex. In ordered cell and port bases
+this is the boundary sign rule of \S\ref{pr:qs:s1} applied
+twice. Rest bases can differ by proper rotations.
+Conjugating both the spinors and frame matrices
+conjugates the normalized compact overlaps and
+preserves their real norms. The alternating dual
+is real. Any central signs and phase choices at
+the reference cancel in the slot derivatives,
+or use the opposite top phases on the two sides
+of a join. Thus the compact stationary linear
+equations intertwine these maps, also after
+elimination. In particular, for the pair exchange
+alone, its antilinear action on incoming shape
+coordinates commutes with the geometric response,
+with the conjugate action on the outputs of $Q_c$.
+
+At $I$ choose a real unit basis using the intrinsic
+change of its triple edge at fixed four face areas,
+symmetric under the separate endpoint exchanges.
+Such a direction exists. In the tetrahedron with
+two perpendicular opposite edges of squares $s$,$t$
+and cross squares $d$, the two independent squared
+area constraints in these symmetric data are
+$sd-s^2/4$ and $td-t^2/4$. At regular values solve
+for the other two variables given a change in $s$
+when $d\ne t/2$. At $d=s/2\ne t/2$ just change $s$.
+The fixed-area shape change cannot be zero since
+fixed normals and areas determine the edges.
+Choose the unit vector for increasing $s$. The
+resulting $I$ basis is permuted by every even
+symmetry and conjugated under the odd ones. Across
+an internal wing join the two vectors match by
+conjugation, since the tetrahedron and its specified
+intrinsic variation agree. Thus the exchange matrix
+at these joins has coefficient one. At $d=t/2$
+one can use the $t$ variation instead or continue
+the line up to sign. No chosen rank test will
+take place there.
+
+By the even permutations of \S\ref{pr:PARENT_POLARS} and the
+pair exchange, in these coordinates
+\begin{equation}\label{pr:REAL_PARENT_POLARS:e2}
+(Q_c)_{II}=\alpha I_3+\eta{\bf1}{\bf1}^t,\qquad
+                    \alpha,\eta\in\mathbb R .
+\end{equation}
+The constants agree on all congruent wing cells.
+A reversal of the overall orientation conjugates
+the matrix and leaves this real block unchanged.
+A variation of ijk alone has
+$(\bar g-Q_c g)_I=\kappa{\bf1}$ with real
+$\kappa\ne0$ by pair exchange and \S\ref{pr:PARENT_POLARS}.
+
+Consider now variations of the cross \emph{squares}
+$Pi,Qi$ given respectively by $h_i,-h_i$ in one
+cell, with the other squares unchanged. Only
+the Pij and Qij areas vary, oppositely, with
+changes proportional to $h_i+h_j$ by \S\ref{pr:PARENT_POLARS}.
+The factor is a fixed nonzero real number.
+In an oriented order $(i,j,k)$ of the triple,
+\begin{equation}\label{pr:REAL_PARENT_POLARS:e3}
+(\bar g-Q_c g)_{I,i}=i_{\mathbb C}\,b(h_j-h_k)
+                            \quad\text{cyclically},
+\end{equation}
+where $i_{\mathbb C}^2=-1$ and $b$ is real. Indeed
+exchange of the pair makes the vector purely
+imaginary. A transposition of two triple vertices
+conjugates the response while permuting its
+entries, and a cycle just permutes it. These
+properties give \eqref{pr:REAL_PARENT_POLARS:e3} by comparing coefficients.
+Orient the link triangles consistently with the
+ordered pair $P$,$Q$ and the cell orientation. In
+these orders $b$ is common within a wing. The next
+section proves that $b$ is generically nonzero.
+
+\subsubsection{Nonzero odd coefficient by a strict local inequality}\label{pr:REAL_PARENT_POLARS:s3}
+
+Set $d=s/2$ and $2s/3<t<s$. The cell and tetrahedra
+are strict. By \S\ref{pr:PARENT_POLARS} the fixed-area kernel is the
+two-dimensional real space of sum-zero changes
+$x_i=\delta |j-k|^2$ of the triple edges. Let $v$ be
+the shape of this motion, and $w$ that of the cross
+variation in \S\ref{pr:REAL_PARENT_POLARS:s2} with $\sum h_i=0$. Use the actual
+metric variations throughout. No singular area
+inverse is used. We will prove, for
+$D=\sum_{\rm cyc} x_i(h_j-h_k)\ne0$,
+\begin{equation}\label{pr:REAL_PARENT_POLARS:e4}
+\left|\Im\langle v_I,w_I\rangle\right|=\frac{|D|}{8s},
+ \qquad
+ \left|\Im\langle v_O,w_O\rangle\right|
+            \le\frac{(1+\sqrt3)|D|}{6s(2+4/\sqrt3)}
+            <\frac{|D|}{8s}.
+\end{equation}
+The inner product is conjugate linear in its first
+entry. The absolute comparison avoids comparing
+orientation signs at different types of port.
+
+\emph{I computation.} At the tetrahedron opposite $i$
+take $j$,$k$ to be $(\pm a,0,0)$ and $P$,$Q$ to be
+$(0,\pm b_0,H)$, where
+\[
+a=\sqrt s/2,\quad b_0=\sqrt t/2,\quad
+  H^2=d-a^2-b_0^2,\quad l_x^2=H^2+a^2,\quad l_y^2=H^2+b_0^2.
+\]
+Use outward normals. The pair opposite $j$,$k$ has
+vertical component $a/l_x$ and doubled area
+$2b_0 l_x$ per face. The pair opposite $P$,$Q$ has
+vertical component $-b_0/l_y$ and doubled area
+$2a l_y$. Within each pair the two horizontal
+components are opposite. In stereographic
+coordinates write $L$ for the difference of the
+mean log coordinates of the two pairs, using
+local branches. Its differential annihilates
+the projective vector fields $1,z,z^2$ by
+opposite pairing. Its quotient norm squared is
+the squared log difference times
+\[
+N_I=\frac{a b_0 H^2}{a l_x+b_0 l_y}.
+\]
+Indeed by \eqref{pr:REAL_PARENT_POLARS:e1} the two mean log costs are
+$b_0 H^2/l_x$ and $a H^2/l_y$ times the squared
+moduli. The two within-pair differences are
+orthogonal to the means, and one minimizes over
+a common complex log shift.
+
+The real log difference is
+$-\operatorname{arsinh}(a/H)-\operatorname{arsinh}(b_0/H)$
+using stereographic modulus $\tan(\theta/2)$ for polar
+angle $\theta$. The $v$ motion keeps the two horizontal
+edge directions perpendicular, fixes $b_0,d$ and
+has $\delta a=x_i/(8a)$, $H\delta H=-a\delta a$.
+Thus its log change is real, of magnitude
+\[
+\frac{l_x+a b_0/l_y}{H^2}\frac{|x_i|}{8a}.
+\]
+For $w$ the relevant variation of the scalar product
+of the two horizontal unit edge axes is
+$-(h_j-h_k)/(4a b_0)$ by subtracting the cross
+squares. The antisymmetric part in $j$,$k$ can be
+realized just by this infinitesimal shear. The
+symmetric part makes no shape change, since
+exchange of $j$,$k$ fixes it and exchange of $P$,$Q$
+negates it, while their product acts trivially
+on the shape. The horizontal projections of the
+first pair of normals are perpendicular to the
+second edge axis and conversely. Thus the log
+difference change is imaginary with magnitude
+$|h_j-h_k|/(4a b_0)$. Multiply these two changes
+by $N_I$ and use $l_y=a$. The result is
+$|x_i(h_j-h_k)|/(32a^2)$. The signed coefficient
+is common cyclically by the even cycle, giving
+the first equality of \eqref{pr:REAL_PARENT_POLARS:e4}.
+
+\emph{O computation.} Consider A with $P$. The base is
+equilateral of circumradius $R=\sqrt{s/3}$, apex
+height $\sqrt{s/6}$ and centered foot. Use the
+outward normals with the base at stereographic
+infinity. The three other normals have vertical
+component $c=1/\sqrt3$ and coordinates
+$z_j=-r\omega^j$ for cyclic indices $j=0,1,2$,
+$\omega=\exp(2\pi i/3)$, $r^2=2-\sqrt3$.
+One may conjugate all coordinates if necessary.
+For the side log derivatives $l_j=dz_j/z_j$ and
+the base derivative $u=d(1/z_{\rm base})$, put
+$\widehat f=\sum_j\omega^{-j}f_j/3$. The shape
+functional is
+\[
+\widehat l-r u .
+\]
+For $dz=\chi z^2$ the two terms both equal $-r\chi$
+before subtraction. Constant and linear fields
+also give zero. The doubled areas are $s/2$ at
+each side and $\sqrt3 s/2$ at the base. The cost
+of each $l_j$ in \eqref{pr:REAL_PARENT_POLARS:e1} is $(s/2)(1-c^2)/4=s/12$.
+Consequently the squared norm of the quotient is
+the squared functional times
+\[
+N_O=\big(4/s+2r^2/(\sqrt3 s)\big)^{-1}
+                     =s/(2+4/\sqrt3).
+\]
+This follows by taking the inverse dual norm of
+the functional, so the base contribution must be
+included even when its coordinate is stationary.
+
+Keep the base plane horizontal, so $u=0$. Under $v$
+both circumradius and height have zero differential
+by symmetry and $\sum x_i=0$. With base vertices
+at angles $\theta_i$ choose their mean rotation
+zero. The relation
+$\delta\theta_{i+2}-\delta\theta_{i+1}=\sqrt3 x_i/s$
+follows from the squared chord, so
+$\widehat{\delta\theta}=i_{\mathbb C}\widehat x/s$.
+The distance of the foot to side $i$ has change
+$-3R x_i/(4s)$ by differentiating the cosine of
+half the angular separation. The side normal
+azimuth changes by $-\delta\theta_i/2$. Its log
+modulus is minus the inverse hyperbolic sine
+of that distance divided by the apex height,
+with derivative $-2/\sqrt s$ in the distance.
+These formulas give
+\[
+\widehat l_v=\frac{\sqrt3+1}{2s}\widehat x .
+\]
+Under $w$ the foot moves by a planar vector $p$ with
+$-2R p\cdot e_i=h_i$ for base unit radial vectors
+$e_i$. The height has zero change by the zero sum.
+The foot-to-side distance changes by $p\cdot e_i$
+and the azimuth is fixed. Thus
+$\widehat l_w=\sqrt3\,\widehat h/s$.
+Now $|\Im(\overline{\widehat x}\widehat h)|
+=\sqrt3 |D|/18$. Multiply by the two factors
+and $N_O$, and include the other $O$ port with
+the same absolute bound. This proves \eqref{pr:REAL_PARENT_POLARS:e4}, since
+$8(1+\sqrt3)<6(2+4/\sqrt3)$.
+
+\emph{Passing from the metric motions to \eqref{pr:REAL_PARENT_POLARS:e3}.} The
+antilinear pair exchange fixes $v$ and negates $w$.
+Use the $I$ bases already chosen, and on $O$ allow a
+unitary mixing of the two shape slots to make
+the exchange ordinary conjugation. This is possible
+by taking a real orthonormal basis of its fixed
+space, or by the images of the sum-zero $x$ plane
+under $v_O$ after a common normalization. The
+latter map is injective by \S\ref{pr:PARENT_POLARS}. Its Hermitian
+Gram on real $x$ is real by the pair exchange and
+scalar by the even symmetries. The opposite
+coordinates transform by the conjugate unitary.
+In these coordinates $Q_c$ is real symmetric,
+$v$ real and $w=i_{\mathbb C}u$ with $u$ real.
+
+In the standard two-dimensional representation of
+the even group there are two copies, the sum-zero
+$I$ plane and $O$. Identify each isometrically with
+the real $x$ plane by its normalized $v$ map. Write
+$v=(a_1 x,a_2 x)$ on them with $a_1,a_2>0$.
+Every real commuting operator on the standard plane
+is scalar, as seen by commuting first with the
+cycle and then the reflection. The two-copy block
+of $Q_c$ is thus a real symmetric two-by-two
+matrix tensored with the identity. It has eigenvalue
+one on $(a_1,a_2)$ and other eigenvalue
+$-1<\theta<1$ by the isometric kernel in \S\ref{pr:REAL_PARENT_POLARS:s2}.
+The trivial $I$ summand does not pair with $v_I$.
+Therefore
+\begin{equation}\label{pr:REAL_PARENT_POLARS:e5}
+\begin{split}
+  \langle v_I,[(I+Q_c)u]_I\rangle
+     &=(1+\theta)\langle v_I,u_I\rangle\\
+     &\quad +(1-\theta)\frac{a_1^2}{a_1^2+a_2^2}
+                           \langle v,u\rangle .
+ \end{split}
+\end{equation}
+By \eqref{pr:REAL_PARENT_POLARS:e4} the two inner products on the right have
+the same nonzero sign. Hence
+$(\bar w-Q_c w)_I=-i_{\mathbb C}[(I+Q_c)u]_I$
+is nonzero. This proves nonvanishing of $b$ at the
+test geometry on metric motions, with no inverse
+of the singular area map.
+
+The squared norm of this odd output for a fixed
+nonconstant $h$ vector is real analytic locally on
+the entire strict symmetric cell domain. Use
+the explicit cross length motions, so no area
+inverse occurs, and the fixed-spin inverse is
+regular everywhere there by \S\ref{pr:PARENT_POLARS}. Orientation
+or basis choices leave the norm unchanged.
+The domain is convex in $s,t,d$. Thus the nonzero
+test implies nonvanishing on an open dense subset,
+also on the regular side needed below.
+
+\subsection{Survival after deleting observations}\label{pr:DISK_OBSERVATION}
+
+Use the disks of Construction~\ref{app:inc}, each with
+twelve layers, the two subdivisions and one cap. A wing
+cell is the pole pair PQ together with a triangle $D$ of
+the disk. Across an internal link edge ij it has a
+neighboring wing cell. Edges of the initial rim face
+central cells. Let $Y_\partial$ be the ten real response
+rows on exterior spin forces defined by the two real stacks of the source solve in \S\ref{pr:qs}.
+
+\emph{Exterior assertion.} In each disk take any subset of
+at least 41 triangles. Use the exterior unit columns
+at the chosen private triangles ijk and the differences
+of unit columns at Pij and Qij for the internal link
+edges of these triangles. On this subspace
+\begin{equation}\label{pr:DISK_OBSERVATION:e1}
+\operatorname{rank}Y_\partial=10 .
+\end{equation}
+This is generic on the physical vacuum, simultaneously
+for all these subsets and for each of the three individual
+parent choices. A shared face has just one force. In
+particular the two cells adjacent to a measured edge
+do not get independent tests.
+
+\subsubsection{Retaining the interior adjoint}\label{pr:DISK_OBSERVATION:s2}
+
+Use the symmetric independent-length assignment of
+\S\ref{pr:REAL_PARENT_POLARS} varying the squared triple edge, pair edge
+and cross edge in the common open strict set, off
+the exceptional area maps. Take the normal section
+deleting one PQi on the \emph{initial rim} of each wing.
+Its derivative in PQ is nonzero there. The three
+deletions are independent, since the only core edge
+of PQi is PQ. The exterior response is invariant
+under this choice by \S\ref{pr:VOLUME_CHARACTERS}.
+
+Dilate all squared lengths by $t$. In the unit-scale
+congruence described below the change in the negative
+spin block is $(t-1)P_\partial^tP_\partial/4$,
+where $P_\partial$ reads exterior spins. Write
+$K_s=P-Q_{\rm joined}$ for the joined shape matrix,
+$R$ for the spin-to-shape linear coefficient, $B$ for
+the negative spin matrix before shape elimination
+at unit scale, A for the restriction to the parent and
+$G$ for its metric shape map. The spin Schur form is
+$H_s(t)=B+(t-1)P_\partial^tP_\partial/4-R^t K_s^{-1}R$,
+and $Z=A K_s^{-1}R-G$ gives the parent discrepancy.
+Here the superscript $t$ on a matrix means transpose.
+
+To verify the scaling, measure the rays in undilated units, multiply spin variations by $\sqrt t$ and divide the frame variations by $\sqrt t$. The factor $t$ in the areas cancels from the pure angular terms and the mixed terms are unchanged. Only the packet acquires $t$. An invertible change of output preserves the real rank. At the assigned regular strict cells zero loss in \S\ref{pr:SPIN_DISSIPATION} fixes the exterior spins and lines, so a metric motion has matching shapes and only hidden length changes remain. The three deletions kill these. This uses individual cells and matched intrinsic lengths, without global flatness or stationary spin values. The real part of $H_s(1)$ is positive definite. Adding the positive packet difference therefore bounds $H_s(t)^{-1}$ uniformly for $t\ge1$.
+
+If \eqref{pr:DISK_OBSERVATION:e1} fails at arbitrarily large dilation, take unit
+complex parent columns $b$ giving a zero real response on
+the selected forces. Pass to limits of $b$ and
+$a=H_s(t)^{-1} Z^t b$. The coercivity at unit scale in
+the undilated system bounds a and the exterior equations give
+$P_\partial a=O(1/t)$ before taking the limit. Denote
+the limits by the same letters. Extend a by zero on
+the deleted entries. Then the shape column $x$ and the
+spin residual satisfy
+\begin{equation}\label{pr:DISK_OBSERVATION:e3}
+K_s x=A^t b+R a,\qquad g=R^t x-G^t b-Ba .
+\end{equation}
+On every \emph{undeleted interior} spin $g_i=0$ as a
+complex equation. On the chosen exterior columns
+the real pairing with $g$ vanishes. Indeed the packet
+term pairs to zero in the real equation at finite $t$.
+We set no condition on the unobserved exterior rows.
+The norm of $b$ is still one.
+
+In one wing use $a_i$ for a at PQi, and $x_{D,k}$
+for the $I$ shape slot facing the edge opposite $k$ in
+$D=ijk$. The $I$ basis and exchange are those of \S\ref{pr:REAL_PARENT_POLARS}. Put
+\[
+F_D=\sum_{i\in D}a_i,\qquad z_D=\sum_{i\in D}x_{D,i}.
+\]
+These local sums are distinct from the physical
+source $z$. On the wing the $I$ block of $Q$ is
+$\alpha I+\eta{\bf1}{\bf1}^t$, and the PQi columns
+of $R$ there are $cI+d{\bf1}{\bf1}^t$. These four
+coefficients are real, the same on all the cells.
+Put
+\[
+u=\alpha+3\eta,\quad L=(c+3d)/(1-u),\qquad
+ h=\frac{2c+(1-\alpha)L}{3},\quad |\alpha|,|u|<1 .
+\]
+On $D=ijk$, $E=jil$ across ij, \eqref{pr:DISK_OBSERVATION:e3} gives
+\begin{equation}\label{pr:DISK_OBSERVATION:e4}
+x_{E,l}=\alpha x_{D,k}+\eta z_D+c a_k+d F_D .
+\end{equation}
+Keep the complex equation, including its reverse.
+
+The interior spin block incident on the wing can
+be counted cell by cell. Assign half the vertical
+stationary correction at a joined tetrahedron to
+each side, also at the rim. This split is exact
+by the conjugate vertical lifts of \S\ref{pr:SPIN_DISSIPATION}. With
+the three PQi labels in a wing cell the resulting
+local $B$ block has the form $B_1 I+B_2{\bf1}{\bf1}^t$.
+Indeed pair exchange fixes the labels and conjugates
+the matrix, and the three-cycle permutes them. The
+two prescribed $O$ ports have no vertical integration.
+All cells containing an interior \emph{link vertex} $i$
+are wing cells of this disk when testing PQi. The
+equation in \eqref{pr:DISK_OBSERVATION:e3} for each such $i$ thus reads
+\begin{equation}\label{pr:DISK_OBSERVATION:e5}
+\sum_{D\ni i}(c x_{D,i}+d z_D)
+            =\sum_{D\ni i}(B_1 a_i+B_2 F_D).
+\end{equation}
+There are 39 of these equations. We never impose
+\eqref{pr:DISK_OBSERVATION:e5} at a rim vertex, where central terms occur.
+
+One identity fixes the constant mode,
+\begin{equation}\label{pr:DISK_OBSERVATION:e6}
+B_1+3B_2=(1-u)L^2 .
+\end{equation}
+Restore the deleted spin and vary PQ alone, giving
+all the PQi in this wing value one after normalization.
+The matched $I$ shapes have value $L$, and neither
+external lines nor exterior areas change. The real
+spin Schur form kills this variation by \S\ref{pr:SPIN_DISSIPATION}
+and positivity. Use its row at any interior vertex
+in \eqref{pr:DISK_OBSERVATION:e5}, with these real values. This gives \eqref{pr:DISK_OBSERVATION:e6}.
+No constant solution of the full pinned problem is
+presupposed.
+
+\subsubsection{The two scalar equations}\label{pr:DISK_OBSERVATION:s3}
+
+Define the triangle variable $y$ and the difference $q$ by
+\[
+h y_D=\eta z_D+(c+d)F_D,\qquad q_D=y_D-F_D,\qquad
+                  \eta(z_D-LF_D)=h q_D .
+\]
+On the regular assignment take $\eta,h$ and
+$K_0=B_1-c^2/(1-\alpha)$ nonzero. The next subsection verifies
+these choices on a generic symmetric germ. Define
+\begin{equation}\label{pr:DISK_OBSERVATION:e7}
+p=\frac{(1+\alpha)(1-u)}{\eta},\qquad
+ v=\frac{(1-u)h^2}{(1-\alpha)\eta K_0}.
+\end{equation}
+For slot $k$ of $D$ write $Y_{D,k}=y_E$ if the opposite
+edge has a wing neighbor $E$. Solving \eqref{pr:DISK_OBSERVATION:e4} both ways gives
+\begin{equation}\label{pr:DISK_OBSERVATION:e8}
+(1-\alpha)x_{D,k}=
+       \frac{h}{1+\alpha}(Y_{D,k}+\alpha y_D)
+                                  -c(F_D-a_k).
+\end{equation}
+Indeed $\eta z_D+c a_k+dF_D=h y_D-c(a_i+a_j)$
+and the last summand is common across ij. If the
+edge faces the center, \emph{define} the missing
+$Y_{D,k}$ by \eqref{pr:DISK_OBSERVATION:e8}. This is just one scalar for
+the unknown boundary entry.
+
+Summing \eqref{pr:DISK_OBSERVATION:e8} over $k$ and substituting the definitions
+gives
+\begin{equation}\label{pr:DISK_OBSERVATION:e9}
+\sum_{k\in D}Y_{D,k}=3 y_D+p(y_D-F_D).
+\end{equation}
+For example the coefficient of $y_D$ on the right
+before combining terms is
+$(1-\alpha^2)/\eta-3\alpha=3+p$.
+At a rim triangle \eqref{pr:DISK_OBSERVATION:e9} specifies the missing value.
+It imposes no constraint there on the actual $y$ values.
+This leaves 76 equations on the other triangles.
+
+At an interior vertex $i$ sum \eqref{pr:DISK_OBSERVATION:e9} over its incident
+triangles. Each edge through $i$ is shared by two such
+triangles, so the terms across those edges sum to
+$2\sum_{D\ni i}y_D$. The remaining terms satisfy
+\[
+\sum_{D\ni i}Y_{D,i}=\sum_{D\ni i}(y_D+p q_D).
+\]
+This applies even when the opposite edge is on the
+rim. Use it in \eqref{pr:DISK_OBSERVATION:e8}, multiply by $c$ and add the $d z_D$
+terms of \eqref{pr:DISK_OBSERVATION:e5}. The coefficient of $a_i$ on the left
+is $c^2/(1-\alpha)$. After $z_D=LF_D+h q_D/\eta$
+the coefficient of $q_D$ there is
+\[
+\frac{h}{\eta}\left(\frac{c\eta}{1-\alpha}+d\right)
+       +\frac{chp}{1-\alpha^2}
+          =\frac{(1-u)h^2}{(1-\alpha)\eta}.
+\]
+The remaining coefficient after subtraction is fixed
+by \eqref{pr:DISK_OBSERVATION:e6} at $F_D=3a_i$, $q_D=0$. Hence
+\[
+\sum_{D\ni i}(a_i-F_D/3)=v\sum_{D\ni i}(y_D-F_D).
+\]
+Writing $d_i$ for vertex degree and counting each
+incident edge twice gives the second equation
+\begin{equation}\label{pr:DISK_OBSERVATION:e10}
+(2+3v)d_i a_i+(6v-2)\sum_{j\sim i}a_j
+                           -3v\sum_{D\ni i}y_D=0 .
+\end{equation}
+Conversely \eqref{pr:DISK_OBSERVATION:e8} with \eqref{pr:DISK_OBSERVATION:e9} recovers the correct sum
+$z_D$ and both directed equations on internal edges.
+The summation just performed then gives \eqref{pr:DISK_OBSERVATION:e5}. Only
+the central equations have been set aside.
+
+\paragraph{The two observations.}
+
+For the private face of $D$ the real test gives
+$\Re(z_D-LF_D)=0$. In detail, its
+$R$ column is $\kappa{\bf1}$ with real nonzero
+$\kappa$. Against the PQi columns the $B$ row is
+real constant by permutation and conjugation.
+The restored hidden variation used in \eqref{pr:DISK_OBSERVATION:e6}
+determines the constant as $\kappa L$.
+Thus the first observation is
+\begin{equation}\label{pr:DISK_OBSERVATION:e11}
+\Re q_D=0 .
+\end{equation}
+
+For the difference at an internal edge ij with
+$D=ijk$, $E=jil$, the test is
+$\Im(x_{D,i}-x_{D,j}-x_{E,i}+x_{E,j})=0$.
+Indeed the odd $R$ term is nonzero by \S\ref{pr:REAL_PARENT_POLARS}.
+The local mixed spin term is imaginary and
+antisymmetric in $i$,$j$ by pair and vertex exchange.
+It cancels between the two orders of the edge.
+The real vertical terms have no odd-even entry,
+since vertical terms couple only through the rotation spaces and the common area variations. In particular, at an internal edge the pairs of face variations are opposite under pole exchange whereas the vertical variations induced by PQi are even. This uses the \emph{same}
+$a_i,a_j$ on the two cells. Now in \eqref{pr:DISK_OBSERVATION:e8} both the
+own-triangle terms and the vertex difference drop
+out. Thus the second observation is
+\begin{equation}\label{pr:DISK_OBSERVATION:e12}
+\Im(Y_{D,i}-Y_{D,j}-Y_{E,i}+Y_{E,j})=0 .
+\end{equation}
+A rim triangle may use its extrapolated value from
+\eqref{pr:DISK_OBSERVATION:e9} in this formula. In particular no integration of
+a closed edge cochain is required.
+
+\subsection{Two scalar boundary systems}\label{pr:WING_ENERGY}
+\subsubsection{Setup and scope}\label{pr:WING_ENERGY:s1}
+
+Use the one-link bare Gaussian of \S\ref{pr:DISK_OBSERVATION} with
+the original packet, complete spin solve and one
+central replacement. The regulator is removed first,
+$\gamma=T/\sqrt J$ with fixed $0<T<\infty$. As in
+the rank argument there, form the first normal
+at zero coupling, and take the auxiliary dilation
+limit on \emph{regular} symmetric lengths. Here the
+dilation is a test of algebraic minors. The estimates
+below concern its limiting disk equations.
+
+Use squared triple, pair and cross lengths $s,t,d_0$
+respectively.
+The letter $d$ without a subscript is the linear shape
+coefficient there. Work near $(1,6/5,3/5)$ with
+$s,t$ fixed at regular choices and
+\[
+\delta=d_0-t/2\longrightarrow0 .
+\]
+The tetrahedra remain spacelike and the four-volume
+is nonzero. The \emph{area map} becomes singular.
+The symmetric assignment is an algebraic test on
+individual cells with common intrinsic lengths.
+No flat development of the whole chain is required.
+The estimates do not concern a singular physical
+vacuum, uniform stationary phase in $\delta$,
+or a limit of the coupling parameter $T$.
+
+We use real variables $a_i,y_D$ for one component
+of the vertex and triangle unknowns in \S\ref{pr:DISK_OBSERVATION}. Put
+$F_D=\sum_{i\in D}a_i$ and $q_D=y_D-F_D$.
+Our norms use these variables, with $a_1=0$,
+and the observations in \eqref{pr:DISK_OBSERVATION:e11} and \eqref{pr:DISK_OBSERVATION:e12}
+\emph{after} the nonzero factors there are removed.
+They do not specify the conditioning of the
+original exterior force matrix when the area
+map degenerates.
+
+\subsubsection{Signs and scale from one cell}\label{pr:WING_ENERGY:s2}
+
+Use the coefficients of \S\ref{pr:DISK_OBSERVATION} \eqref{pr:DISK_OBSERVATION:e4}--\eqref{pr:DISK_OBSERVATION:e7}, with
+actual unit shapes. Set
+\[
+B_0=B_1+3B_2,\qquad
+       K_0=B_1-c^2/(1-\alpha),\qquad
+       u=\alpha+3\eta .
+\]
+At the limit one has
+\begin{equation}\label{pr:WING_ENERGY:e1}
+B_{0,*}>0,\qquad K_{0,*}>0,\qquad u_*=1,\qquad
+                   |\alpha_*|<1 .
+\end{equation}
+We justify in particular the first two strict
+inequalities since the inverse metric area map
+cannot be used to prove them at the limit.
+
+In the isolated wing cell allow real spin changes
+$m$ on its three PQi only. Fix both $O$ tetrahedra,
+including their incoming lines. Use real variations
+of the three $I$ shapes in the bases of
+\S\ref{pr:REAL_PARENT_POLARS} with the
+vertical coordinates giving linearized closure.
+Their stationary choice is real as a variation
+of the lines, since the imaginary part in rotation
+coordinates is the required real tilt and the
+real rotation is a gauge. More explicitly, the
+vertical linear term is purely imaginary in the
+real rotation basis by rotation invariance.
+In complex slope coordinates it is
+$\bar\rho-\rho$ with $\Re\rho=0$. The vertical
+log on a single port is
+$-\|\rho'\|^2/2+(\rho')^t\rho'/2+
+(\rho')^t(\bar\rho-\rho)$, stationary at $\rho$.
+This gives exactly the per-incidence correction
+at the join in \S\ref{pr:SPIN_DISSIPATION}. The formula continues from the
+regular side by the fixed-input inner inverse,
+without continuing a divergent shape lift.
+
+In negative Hessian units twice the reduced real
+loss for $I$ shape entries $x$ is
+\begin{equation}\label{pr:WING_ENERGY:e2}
+m^t(B_1 I+B_2{\bf1}{\bf1}^t)m
+       -2x^t(cI+d{\bf1}{\bf1}^t)m
+       +x^t[(1-\alpha)I-\eta{\bf1}{\bf1}^t]x .
+\end{equation}
+Here only a single cell is used and the incoming
+normalization is included. The fixed-spin inverse
+is regular at the limiting cell by
+\S\ref{pr:PARENT_POLARS}. All entries in
+\eqref{pr:WING_ENERGY:e2} are therefore finite and continuous in
+continued real unit bases.
+
+The loss is nonnegative and zero requires a
+metric variation with those spins and $O$ data.
+For detail use the real part identity of
+\S\ref{pr:SPIN_DISSIPATION} on the full
+quadratic with fixed real supplied variables and
+the stationary inner lift. Its real part is the
+positive sum of overlap losses on the real and
+imaginary parts of that lift. If it vanishes,
+both real vectors annihilate the real loss
+matrix. The complex inner equations then give
+the imaginary phase equations on the real lift,
+since the real matrix applied to its imaginary
+part vanishes. Thus the real lift is an aligned
+solution of the linearized cell equations. The
+metric reconstruction in \S\ref{pr:PARENT_POLARS} applies before
+requiring any area inverse. Equivalently, in
+the bivector proof the differentiated areas add
+multiples of the original bivectors. Simplicity,
+tetrahedral closure and the linearized wedge
+identities are still obeyed, so the variation
+comes from an edge motion. Fixing the $O$ data
+fixes all six edge lengths in each $O$ tetrahedron
+by reconstruction from its areas and normals.
+Together these fix all edges except PQ. Varying
+PQ alone has zero first variation of every PQi
+area at $\delta=0$, since its squared doubled
+area is $t d_0-t^2/4$. Thus at the limiting
+cell no nonzero $m$ can have zero loss in \eqref{pr:WING_ENERGY:e2}.
+
+On the other hand, at zero spin variation the
+PQ motion itself gives a nonzero constant $I$
+shape change and zero $O$ motion at this cell.
+It is the entire fixed-area kernel by the area equations proved in \S\ref{pr:WING_PARAMETERS} below.
+The fixed-spin isometry statement of \S\ref{pr:PARENT_POLARS}
+gives $u_*=1$ and $|\alpha_*|<1$ since the
+sum-zero sector is strictly contracted. Now
+test \eqref{pr:WING_ENERGY:e2} at $x$ zero and constant nonzero $m$.
+This gives $B_{0,*}>0$. On sum-zero $m$ take
+$x=c_* m/(1-\alpha_*)$. Strict positivity
+there gives $K_{0,*}>0$. This proves \eqref{pr:WING_ENERGY:e1}.
+
+The common shape change $L$ per unit PQi variation
+has a simple pole in $\delta$. Indeed its numerator
+for a unit PQ length-square change tends to a
+nonzero real shape change as just proved. The
+area derivative is $\delta/(2 A_{PQi})$.
+By \eqref{pr:DISK_OBSERVATION:e6} and \eqref{pr:DISK_OBSERVATION:e7},
+\begin{equation}\label{pr:WING_ENERGY:e3}
+\begin{gathered}
+    1-u=B_0/L^2,\qquad \eta_*=(1-\alpha_*)/3>0,\qquad
+                 h=(2c+(1-\alpha)L)/3,\\
+      p=\frac{(1+\alpha)(1-u)}{\eta}\asymp\delta^2,\qquad
+      v=\frac{(1-u)h^2}{(1-\alpha)\eta K_0}
+                    \longrightarrow v_*=\frac{B_{0,*}}{3K_{0,*}}>0 .
+ \end{gathered}
+\end{equation}
+In particular both coefficients in the disk equations
+are positive near the limit, off it. This part uses
+no special value of a computed Hessian.
+
+\subsubsection{Dirichlet principle and a fixed rational pair of operators}\label{pr:WING_ENERGY:s3}
+
+The following calculation works on a connected
+triangulated disk with connected triangle adjacency,
+where a triangle touching the rim has only one
+exposed edge, as in Construction~\ref{app:inc}.
+Keep the rim vertices and rim triangles fixed.
+For $p,v>0$ minimize
+\begin{equation}\label{pr:WING_ENERGY:e4}
+\mathcal E=
+   \sum_D\sum_{i\in D}(a_i-F_D/3)^2
+   +\frac vp\sum_{D\sim E}(y_D-y_E)^2
+   +v\sum_D (y_D-F_D)^2 ,
+\end{equation}
+counting unordered adjacent pairs once. At an
+interior vertex $i$ the derivative divided by two
+is $\sum_{D\ni i}(a_i-F_D/3-vq_D)$. At an
+interior triangle it is $v/p$ times
+$\sum_{E\sim D}(y_D-y_E)+p q_D$. These are
+exactly \S\ref{pr:DISK_OBSERVATION}. Nonnegative \eqref{pr:WING_ENERGY:e4} vanishes
+only on $a_i=c_0,\ y_D=3c_0$ by connectivity.
+Thus the solution with prescribed boundary data
+exists and is unique. Fixing $a_1=0$ on the
+three-vertex rim leaves exactly five real data
+per component without a computed rank.
+
+There is a bounded description even at $p$ zero.
+Let $P$ be the matrix $(Pa)_D=F_D$. Let $T$ and $W$
+be the inverses of the two ordinary Dirichlet
+matrices on triangles and vertices respectively,
+extended by zero at the boundary on both input
+and output. For $T$ take the graph Laplacian with
+one unit per neighboring triangle. For $W$ take
+the matrix of the first term of \eqref{pr:WING_ENERGY:e4}, whose interior
+rows are $2/3$ times the ordinary vertex Laplacian.
+Both are positive semidefinite on extension.
+Let $a^0,y^0$ be the separate harmonic extensions
+of the two boundary lists. Then
+\begin{equation}\label{pr:WING_ENERGY:e5}
+\begin{split}
+     y&=y^0-p Tq,\qquad a=a^0+v W P^t q,\\
+     q&=(I+pT+vPWP^t)^{-1}(y^0-Pa^0).
+ \end{split}
+\end{equation}
+The signs follow from the two derivatives above.
+The inverse in \eqref{pr:WING_ENERGY:e5} has operator norm at most one
+for $p,v\ge0$. All graph operators are rational
+and fixed independently of the local geometry.
+Here $T$ is a matrix used only in the disk formulas,
+distinct from the positive physical parameter.
+Thus the five-data reconstruction extends regularly
+to $p=0$ at finite $v$, although \eqref{pr:WING_ENERGY:e4} itself has a
+singular coefficient.
+
+\subsubsection{Observations on selected triangles}
+
+Work on the actual twelve-layer disk with the two
+subdivisions and cap. Use real scalars for either
+component. For $D=ijk$, $E=jil$ use $Y_{D,k}=y_E$
+as in \S\ref{pr:DISK_OBSERVATION}. At a missing neighbor impose
+\[
+\sum_{k\in D}Y_{D,k}=3y_D+p q_D .
+\]
+Write $O$ for the list over \emph{all} internal edges ij
+of the differences
+$Y_{D,i}-Y_{D,j}-Y_{E,i}+Y_{E,j}$.
+Let $\bar y$ be the value at the first rim triangle.
+
+Write the five rim readings as $(b,w)$ where $b$
+contains the two differences of the other rim
+triangle values from $\bar y$, and $w$ contains
+$\bar y$ and the two unfixed rim vertices.
+
+Here is a way of testing a masked version that
+keeps the weak directions. Let $O_0 b$ use the
+harmonic triangle extension at zero $p$ with data
+$(b,0)$ and the corresponding missing values.
+Define $J$ on any triangle vector $q$ by taking the
+same edge differences with slots
+\[
+-(Tq)_E \quad\text{for actual neighbors},\qquad
+    q_D+\sum_{E\sim D}(Tq)_E \quad\text{for a missing neighbor}.
+\]
+In the last expression $D$ is a rim triangle so
+$(Tq)_D=0$. These are the exact coefficients
+of $p$ in the slots for fixed $q$. Put
+$Q_v(b,w)=(I+vPWP^t)^{-1}(y^0-Pa^0)$ with the
+indicated boundary data. For any fixed choice
+of retained rows the limiting tests are the
+corresponding row restrictions of
+\begin{equation}\label{pr:WING_ENERGY:e10}
+\begin{array}{ll}
+    \text{private} & (b,w)\longmapsto Q_{v_*}(b,w),\\[2mm]
+    \text{edge} & (b,w)\longmapsto O_0 b+J Q_{v_*}(0,w).
+ \end{array}
+\end{equation}
+Indeed $O=O_0 b+pJq$ exactly. The second map
+is the limit using $(b,w/p)$ as boundary data,
+by linearity and \eqref{pr:WING_ENERGY:e5}. For a given mask full
+column rank in \eqref{pr:WING_ENERGY:e10} is sufficient for the
+corresponding \S\ref{pr:DISK_OBSERVATION} test near the singular
+surface. This is now a one-scalar rational test
+in $v_*$. Failure of a limit test need not imply
+failure at a regular cell.
+
+\subsection{Variation of the disk parameter}\label{pr:WING_PARAMETERS}
+\subsubsection{Scope and statement}\label{pr:WING_PARAMETERS:s1}
+
+Use the one-link experiment, packet and bare first
+normal of \S\ref{pr:DISK_OBSERVATION} before multiplication of the
+source by $T$. The regulator is removed first and
+$\gamma=T/\sqrt J$ for fixed finite $T>0$. As in
+the earlier rank proof we study local cells on
+independent symmetric lengths to prove algebraic
+nonidentities. The cell limits in this argument are
+taken only on coefficient formulas, independently
+of the original-cycle asymptotics.
+
+Use squared lengths $s$ of the equilateral triple,
+$t$ of the pole pair and $d_0$ of each cross edge.
+For $s=3$ put the three equatorial vertices at
+unit vectors $n_i$ in the yz plane $120^\circ$
+apart, at time zero. Put $P$ and $Q$ at spatial points
+$\pm b e_x$ at common time $\tau$. On the
+singular family use
+\begin{equation}\label{pr:WING_PARAMETERS:e1}
+b^2=1-\tau^2,\qquad t=4b^2,\qquad
+       d_0=2b^2=t/2,\qquad 0<\tau<1/2 .
+\end{equation}
+The $I$ tetrahedra, each omitting one equatorial
+vertex, have squared separation of the opposite
+edges $b^2-3/4>0$. The $O$ tetrahedra omitting one
+pole have squared altitude $b^2-\tau^2>0$.
+The determinant of four edge vectors is a nonzero
+constant times $b\tau$. The five spatial points
+at $\tau=0$ lie on one sphere.
+
+Use the \S\ref{pr:WING_ENERGY} limits in $\delta=d_0-t/2$ first,
+so $B_0$ and $K_0$ below are the \emph{limiting} values
+there, evaluated at each $\tau>0$. They are the
+constant and sum-zero coefficients of the three
+PQi spin changes with both $O$ inputs fixed, after
+vertical correction and minimization in the real
+$I$ shapes as in \S\ref{pr:WING_ENERGY}. In the constant sector
+the $I$ coefficient $1-u$ and its mixed entry
+both vanish on \eqref{pr:WING_PARAMETERS:e1}, so one may set the shape to
+zero. We show
+\begin{equation}\label{pr:WING_PARAMETERS:e2}
+B_0(\tau)\asymp\tau^{-2},\qquad
+          0<K_0(\tau)\le C,\qquad
+              v_*(\tau)=B_0(\tau)/(3K_0(\tau))
+                          \longrightarrow+\infty .
+\end{equation}
+We only claim an upper bound on $K_0$ near zero.
+
+The fixed-spin inner inverse and the coefficients
+are analytic for $0<\tau<1/2$. Indeed the kernel
+of the ten-area Jacobian on this interval is the
+single $t$ variation. For the direct check, the
+PQi squared area equations force opposite changes
+of Pi and Qi. Subtracting the Pij and Qij equations
+then makes all their pair sums zero. Hence all
+cross changes vanish. The triple edge changes
+vanish since $d_0-s/2>0$. The $t$ derivative in
+each PQi equation is zero. Now use the fixed-spin
+isometry of \S\ref{pr:PARENT_POLARS} and
+\S\ref{pr:WING_ENERGY}. In particular $|\alpha|<1$ in the
+sum-zero sector, and the same strict-positivity
+proof for $B_0,K_0$ applies throughout \eqref{pr:WING_PARAMETERS:e1}.
+There is no inverse area Jacobian on this curve.
+
+\subsubsection{How the two frame directions become free}\label{pr:WING_PARAMETERS:s2}
+
+Pin one $O$ frame and use real coordinates for the
+other four frames and ten projective points. Hold
+all incoming rest lines fixed in the inner solve.
+Use the negative log Hessian
+\begin{equation}\label{pr:WING_PARAMETERS:e3}
+H(\tau)=D^t D+iN
+\end{equation}
+with $D$ the ordinary weighted linear endpoint
+mismatches and $N$ real symmetric. Equivalently take
+the real and imaginary parts of each complex slope
+in $D$. All coefficients are real analytic through
+zero, including the aligned reference, by using
+the five actual tetrahedral frames and smooth local
+sections of their triangle lines. One may choose
+the spatial projections for the rest triads by
+orthonormalizing the ordered edges with their
+spacelike Gram, using a fixed orientation on each.
+The frame for the reflected cell at $-\tau$ is
+the inverse adjoint of the original lift up to
+central signs, with the same rest data as in
+\S\ref{pr:VOLUME_CHARACTERS}. Which
+orientation is used in the integral is unchanged.
+
+Here is a uniform estimate for \emph{real} inner
+variations $U$,
+\begin{equation}\label{pr:WING_PARAMETERS:e4}
+|\tau|\,\|U\|\le C(\|DU\|+\|NU\|) .
+\end{equation}
+Represent the frame generators in a common
+developed basis by complex three-vectors $X_a$
+using rotation plus $i$ times boost, with zero
+at the pin. For two ports a,$b$ let $n_{ab}$
+be the common transported unit bivector of their
+triangle in those coordinates, up to the incidence
+sign. Use the complex bilinear dot and cross.
+The fixed-input equations imply
+\begin{equation}\label{pr:WING_PARAMETERS:e5}
+X_a-X_b=\ell_{ab} n_{ab}+O(\|DU\|+\|NU\|).
+\end{equation}
+To verify the error estimate, take the occupied
+and opposite eigenlines of the face projector as
+basis in the developed frame. This uses the two
+distinct eigenvalues of the normalized area
+matrix, independent of any gap in a relative
+boost. The bases and their inverses are bounded
+since the triangles stay strict. In that basis
+write a generator with diagonal $r,-r$, upper
+entry $q$ and lower entry $p$. A common input slope $z$
+has endpoint variation $z+p$ up to a bounded
+nonzero factor. Thus the two lower entries differ
+by $O(\|DU\|)$. The two upper entries agree up
+to $O(\|NU\|+\|DU\|)$ by the two real projective
+rows. Explicitly the differentiated normalized
+dual at a matched endpoint has transverse entry
+$q$ plus a bounded multiple of the conjugate
+endpoint error. The projective derivative pairs
+the difference of the duals against both real
+slope directions. This is the single-wedge
+calculation of \S\ref{pr:HELD_EDGE:s4}
+and \S\ref{pr:EDGE_CLOSED_PHASE} with
+both partners prescribed. The local weights have
+positive lower bounds. The remaining diagonal
+is exactly the complex axial generator in \eqref{pr:WING_PARAMETERS:e5}.
+The same slope formula bounds projective changes
+by the frames and $D$.
+
+On a three-port cycle the three faces have a
+common edge $e$. The three unit bivectors have
+complex determinant of magnitude comparable to
+$|\tau|$. Indeed, before division by areas the
+bivectors are duals, up to common convention
+factors and individual signs, of
+$e\wedge w_1,e\wedge w_2,e\wedge w_3$ with
+the three vectors from the first endpoint to
+the other vertices. In a spatial axial frame for
+$e$ the complex columns are a signed permutation
+of the two transverse spatial entries and $i$ times
+the time entry of each $w$, multiplied by $|e|$.
+The determinant has magnitude
+$|e|^2|\det(e,w_1,w_2,w_3)|$. Thus summing
+\eqref{pr:WING_PARAMETERS:e5} around the cycle and using bounded cofactors
+bounds every $\tau\ell_{ab}$ by the errors.
+This proves \eqref{pr:WING_PARAMETERS:e4} using the pin. It does not use
+a small inverse boost angle in the projective
+rows.
+
+At zero, real null vectors are exactly the two
+solutions obtained as follows. Interpolate heights
+one on $P$,$Q$ and zero on the equatorial vertices
+affinely on each spatial tetrahedron. The gradients
+are $g_{I_i}=2 n_i$ and $g_{O_P}=-e_x,\ g_{O_Q}=e_x$
+for $P$ positive. Subtract the pinned gradient.
+Use this same list as infinitesimal rotations $R$
+or as infinitesimal boosts $L$, with the projective
+changes fixed by alignment. Indeed the gradients
+differ across every face by a nonzero multiple
+of its normal. The endpoint equations hold since
+the relative generator is axial, the projective
+dual equations hold for the same reason, and
+the remaining frame equations are closure at
+the fixed rest lines. This verifies both real
+nulls, including their slope entries. Conversely
+\eqref{pr:WING_PARAMETERS:e5} at zero suffices. On a cycle any two of the
+three spatial normals are independent by strictness
+of their common tetrahedron. The relation on the
+three normals is unique up to scalar. The known
+gradient differences supply it with no zero
+coefficient. Overlapping cycles in the complete
+five-port graph fix the same complex multiple
+throughout. The pin and the slopes finish the
+claim. The complex kernel of $H(0)$ is the
+complexification of these real nulls by taking
+the Hermitian part first.
+
+Both directions are fixed by the three-cycle of
+the equatorial vertices, including the induced
+proper rotation of the spatial axes. Choose
+coordinates respecting this action, for instance
+developed frame generators and tangent planes of
+the projective lines with local bases carried
+around each orbit. For a fixed line the action is
+a rotation of order dividing three and has constant
+type. Use an invariant real inner product and a
+fixed complement. The kernel thus lies entirely in
+the invariant component. On the component with zero
+cyclic average the inner inverse remains bounded
+through zero. In these coordinates a cyclic
+permutation preserves the directed quadratic.
+This uses the even permutation and the two leg
+signs of \S\ref{pr:REAL_PARENT_POLARS}.
+
+\subsubsection{The rotation row to first order}\label{pr:WING_PARAMETERS:s3}
+
+For the lower bound in \eqref{pr:WING_PARAMETERS:e2}, a linear coupling of
+$R$ to either null direction in \eqref{pr:WING_PARAMETERS:e3} could spoil the
+argument. We prove
+\begin{equation}\label{pr:WING_PARAMETERS:e6}
+R^t H(\tau)R=O(\tau^2),\qquad
+             R^t H(\tau)L=O(\tau^2).
+\end{equation}
+Use $R$,$L$ at zero, transported by any smooth coordinate
+trivialization. The first derivatives of these
+pairings are unaffected by the choice since both
+are null at zero.
+
+For the first pairing eliminate only the ten
+projective variables (two real entries each).
+Their Hessian is invertible even at zero by the
+endpoint loss at fixed frames. The reduced Hessian
+is analytic. Under time reversal and inverse
+adjunction it agrees on the transported frames
+by \S\ref{pr:VOLUME_CHARACTERS}, including endpoint phases. That
+identity can be applied for $\tau\ne0$ first.
+There is no need for smooth sorted singular
+vectors at $\tau=0$. The reduced rotation lift
+can be taken invariant under this change in
+generator coordinates since inverse adjunction
+fixes rotations. Its quadratic entry is even
+and vanishes at zero. Lifting through the
+projective solve gives a smooth extension of
+$R$ with the same pairing. This proves the first
+estimate.
+
+For the second pairing it is important to take a
+different variation from the tangent to \eqref{pr:WING_PARAMETERS:e1}.
+At a point of \eqref{pr:WING_PARAMETERS:e1} keep $s,d_0$ fixed, vary the
+actual time coordinate $\tau'$ of the poles,
+and use
+\[
+b(\tau')^2=d_0-1+(\tau')^2 .
+\]
+The equator stays fixed. Differentiate at
+$\tau'=\tau$. This changes only the PQ squared
+length, at rate $8\tau$. All ten areas have
+\emph{zero} derivative there by $d_0=t/2$. Each
+rest tuple has derivative $O(\tau)$ in smooth
+intrinsic bases because its Gram changes at
+that rate. Denote the collective rest derivative
+by $a'$. The derivative of the actual aligned
+inner solution is $L+O(\tau)$ up to a common
+sign convention. Indeed at zero the pole
+spatial derivative vanishes. Each tetrahedral
+time graph has gradient derivative $g_a$, so
+the infinitesimal frame change is just the boost
+of that vector up to sign and pin subtraction.
+The spatial rotations have zero derivative in
+the parallel spatial bases. The slopes are fixed
+by alignment.
+
+Let $M$ be the mixed block of the inner rows against
+the supplied line coordinates. Differentiate the
+inner stationary equations along this motion.
+They give
+\[
+H(\tau)(\pm L+O(\tau))+M(\tau)a'=0 .
+\]
+At zero $R^tM(0)=0$. In fact the mixed part
+of the prescribed pairing reads the derivative
+of the opposite inner slope in the incoming
+variation, and along $R$ both inner line changes
+are zero in each rest frame. This is also the
+mixed entry in \S\ref{pr:SPIN_DISSIPATION} at zero mismatch.
+A top phase of the supplied section has no
+inner derivative. Thus $R^t M(\tau)a'=O(\tau^2)$.
+Since $R^tH(\tau)=O(\tau)$, this proves the
+second estimate. Holding just the other nine
+areas fixed on an arbitrary regular family
+would have left a spin term in this calculation.
+
+\subsubsection{A singular invariant response and a bounded complement}\label{pr:WING_PARAMETERS:s4}
+
+Supply the real unit-list variation $m$ with value
+one at each PQi and zero elsewhere, with \emph{all}
+incoming lines held fixed for the moment. Denote
+its mixed column in the inner equations by $f$.
+Then
+\begin{equation}\label{pr:WING_PARAMETERS:e7}
+R^t f(0)\ne0 .
+\end{equation}
+At alignment the spin derivative along $R$ is
+the signed imaginary axial phase increment.
+Indeed in the two line charts it is the
+difference of the two top phases. For a
+relative spatial rotation about the occupied
+axis this is one half the signed rotation angle
+in doubled spin units. The relative rotation at
+PQi has magnitude $|2n_j-2n_k|=2\sqrt3$ on
+this generator. All three signs agree by the
+proper three-cycle, so the sum is nonzero.
+Equivalently even arbitrary signs on three
+equal nonzero real magnitudes could not sum
+to zero. Pin changes and phases depending only
+on the supplied data drop out.
+
+Let $X$ solve $H X=-f$, and write $d_X=\|DX\|$,
+using the complex linear extension and Hermitian
+norm. The column $f$ is bounded. Thus
+$\|NX\|\le C(1+d_X)$, and applying \eqref{pr:WING_PARAMETERS:e4} on the
+two parts gives
+\begin{equation}\label{pr:WING_PARAMETERS:e8}
+\|X\|\le C(1+d_X)/|\tau| .
+\end{equation}
+Write $X$ as its component in the complex span
+of $R$,$L$ and a complement $Z$. The restriction of
+$H(0)$ to the complement is invertible onto
+the complementary rows, by symmetry and the
+kernel computation. Consequently
+\[
+\|Z\|\le C(1+|\tau|\|X\|)\le C'(1+d_X).
+\]
+Pair the solve with $R$. By \eqref{pr:WING_PARAMETERS:e6}--\eqref{pr:WING_PARAMETERS:e8},
+\[
+0<c\le |R^t f|\le C(\tau^2\|X\|+|\tau|\|Z\|)
+                              \le C'|\tau|(1+d_X).
+\]
+Hence $d_X\gtrsim1/|\tau|$. Conversely
+$d_X^2=\Re(X^* H X)\le C\|X\|$ and \eqref{pr:WING_PARAMETERS:e8} give
+$d_X\lesssim1/|\tau|$.
+
+The real spin quadratic on $m$ after inner
+elimination, before the vertical correction,
+is exactly $d_X^2$. The spin changes alone
+have no overlap loss and no mixed real loss
+at alignment. This follows also by applying
+the real part identity of
+\S\ref{pr:SPIN_DISSIPATION} to $(X,m)$.
+The vertical correction from \S\ref{pr:SPIN_DISSIPATION} stays
+bounded. To see this without bounding an inner
+inverse on every column, its rotation projection
+is fixed by closure. Rotate the four supplied
+lines and the incident frame together. The
+only spin-dependent first variation from the
+chosen top sections is the weighted sum of the
+four axial phases. Its derivative at fixed
+incident directions in the spin variation is
+bounded, independently of the inner lift. In
+unit rotation coordinates this is precisely
+the vertical mixed coefficient, since the
+eliminated frame row is zero. Equivalently use
+the surjective closure differential on each
+strict tetrahedron to solve for the imaginary
+rotation reading, as in \S\ref{pr:PARENT_POLARS}. The relevant
+Gram inverses are bounded through zero. Thus
+$3B_0=d_X^2+O(1)$.
+
+For a unit sum-zero $m$ the mixed column has
+zero cyclic average. The bounded complementary
+solve of \S\ref{pr:WING_PARAMETERS:s2} and the same vertical estimate
+give bounded $B_1$. Minimizing \eqref{pr:WING_ENERGY:e2}
+can only decrease that coefficient, so
+$0<K_0\le B_1=O(1)$. This completes \eqref{pr:WING_PARAMETERS:e2}.
+
+\subsubsection{Open range and reduction to the disk alone}\label{pr:WING_PARAMETERS:s5}
+
+The ratio $v_*$ is positive and analytic on the
+connected open interval \eqref{pr:WING_PARAMETERS:e1}. By \eqref{pr:WING_PARAMETERS:e2} it cannot be
+constant on any open subinterval. In particular
+one can choose a point with $v_*'(\tau)\ne0$
+as close as needed to the symmetric test geometry
+of \S\ref{pr:WING_ENERGY}, which after the common scale change
+has $b^2=9/10$. There one can impose the open
+strict central conditions also. The flat endpoint
+used to prove nonconstancy was needed only for
+the wing formulas.
+
+Allow transverse variation $\delta=d_0-t/2$
+at fixed $t=4(1-\tau^2)$ now, using $\tau$ to
+label the point on \eqref{pr:WING_PARAMETERS:e1}. In these coordinates
+the actual time coordinate away from \eqref{pr:WING_PARAMETERS:e1} is
+$\sqrt{\tau^2-\delta}$. By \S\ref{pr:WING_ENERGY},
+\begin{equation}\label{pr:WING_PARAMETERS:e9}
+p=p_2(\tau)\delta^2+O(\delta^3),\qquad
+     v=v_*(\tau)+O(\delta),\qquad p_2(\tau)>0 .
+\end{equation}
+The remainders are analytic since the t-motion
+reading $L$ of \S\ref{pr:WING_ENERGY} has a simple pole with
+nonzero residue and $1-u=B_0/L^2$ cancels its
+square. In the order $\delta,\tau$ the Jacobian
+is $2p_2 v_*'\delta+O(\delta^2)$. This gives a
+real open image on the regular side. Additional
+open dense symmetric conditions of \S\ref{pr:DISK_OBSERVATION}, including
+the odd-column condition of \S\ref{pr:REAL_PARENT_POLARS}, can be imposed
+there.
+
+\subsection{The ten unchanged strips}\label{pr:TEN_STRIPS}
+\subsubsection{The two limiting tests}\label{pr:TEN_STRIPS:s1}
+
+Keep the one-link geometry, parent choices, original
+spin solve and bare Gaussian of \S\ref{pr:DISK_OBSERVATION}. The
+regulator has been removed first and $\gamma=T/\sqrt J$
+for fixed $0<T<\infty$. All limits in this subsection are
+tests for nonidentity of minors. None is a further
+limit of the physical coupling, spins or exterior norm.
+
+We use the incidence of Construction~\ref{app:inc}.
+Each of twelve annuli joins lower vertices $x_1,x_2,x_3$
+to upper vertices $z_1,z_2,z_3$. Before subdivision put
+\[
+A_{ij}=x_i x_j z_j,\quad B_{ij}=x_i z_i z_j\quad(i<j),
+ \qquad
+ (a,b,c,d,e,f)=(A_{12},B_{12},B_{13},A_{13},A_{23},B_{23}).
+\]
+These are cyclic neighbors. Use the same lower-case
+letters for their values. The third neighbor of a
+triangle $i$ has value $t_i$. It is across the lower
+edge for an A, across the upper edge for a $B$. The
+three triangles joining the last ring to the cap
+vertex are indexed in order $12,13,23$.
+
+At $p=0$ write $Y$ for the harmonic triangle field,
+$3Y_D=\sum_{E\sim D}Y_E$ except on the three initial
+rim triangles. Write $u$ for the vertex field called
+a in \S\ref{pr:DISK_OBSERVATION}, $F_D(u)=\sum_{i\in D}u_i$. The interior
+vertex equation is
+\begin{equation}\label{pr:TEN_STRIPS:e1}
+u_i=\frac{6\epsilon}{d_i}\sum_{j\sim i}u_j+
+ \frac{3v}{(2+3v)d_i}\sum_{D\ni i}Y_D,\qquad
+ \epsilon=\frac{2-6v}{6(2+3v)} .
+\end{equation}
+Here $d_i$ is vertex degree. The shift $(u,Y)\mapsto
+(u+\lambda,Y+3\lambda)$ fixes the observations.
+Set the sum of cap values of $Y$ to zero. We justify
+this choice of coordinates below. Split the data into
+
+\par\noindent$\bullet$ two \emph{harmonic} parameters giving $Y$ and a particular
+  solution of \eqref{pr:TEN_STRIPS:e1} with zero initial rim $u$,
+\par\noindent$\bullet$ three \emph{homogeneous} parameters giving a solution $U$
+  of \eqref{pr:TEN_STRIPS:e1} with $Y$ zero and arbitrary initial rim $U$.
+
+The private test is $q_D=Y_D-F_D(u)$ for the combined
+solution. The edge test uses a triangle field
+$w=Y+W$ with
+\begin{equation}\label{pr:TEN_STRIPS:e2}
+\sum_{E\sim D} W_E=3W_D-F_D(U)
+\end{equation}
+off the initial rim triangles. Choose $W$ zero on the cap.
+The particular vertex solution driven by $Y$ is absent
+from \eqref{pr:TEN_STRIPS:e2}. Indeed the second test in \eqref{pr:WING_ENERGY:e10} first
+divides the three weak columns by $p$. On these columns
+one can shift the constant rim triangle value to zero,
+giving all three rim vertex values freely. Then at $p$
+zero $q=-F(U)$ and the first triangle correction is
+the Dirichlet inverse applied to $F(U)$. This gives
+\eqref{pr:TEN_STRIPS:e2}. Changing its cap values adds a harmonic field,
+whose constant part drops out of the edge differences
+and whose other two components can be absorbed into $Y$.
+These are separate five-dimensional tests, one for
+the real and one for the imaginary part.
+
+Index cyclically from 0 in order a through $f$. On the
+edge from $i$ to $i+1$ the edge test on $w$ is
+\begin{equation}\label{pr:TEN_STRIPS:e3}
+g_i=\sigma_i(w_{i-1}-t_i)-\sigma_{i+1}(w_{i+2}-t_{i+1}),
+       \qquad \sigma=(1,-1,-1,1,1,-1).
+\end{equation}
+In fact the common endpoints are one lower and one
+upper. In the slot difference of \S\ref{pr:DISK_OBSERVATION}, lower
+endpoint first, an A has its opposite upper slot
+across the lower edge and a $B$ has the reverse order.
+For example $g_0=f-t_a-t_b+c$. Invisibility of triangle
+$i$ requires both $g_{i-1}=0$ and $g_i=0$. No slots
+of the initial rim are used.
+
+All maps are rational in $\epsilon$ by \S\ref{pr:WING_ENERGY}.
+Equation \eqref{pr:TEN_STRIPS:e1} has a regular solve at zero, where
+$v=1/3$. We work over the rational function field
+and count identically vanishing outputs on nonzero
+rational input vectors. Failure of full generic rank
+would supply such a vector by elimination. We can
+therefore use Laurent orders at zero even though the
+test \emph{at} zero may fail.
+
+\paragraph{Transmission from the cap.}
+
+For harmonic data the three cap values determine the
+three $B$ values in the adjacent strip by the cap
+equations. In a strip put $B=(b,c,f)$, $N=(t_b,t_c,t_f)$.
+Knowing $B$,$N$ gives
+\begin{equation}\label{pr:TEN_STRIPS:e4}
+a=3b-c-t_b,\qquad d=3c-b-t_c,\qquad e=3f-a-t_f .
+\end{equation}
+Then $t_i=3w_i-w_{i-1}-w_{i+1}$ on the three A'$s$
+gives $B$ for the strip below, with new $N=(a,d,e)$.
+For \eqref{pr:TEN_STRIPS:e2} the same recursion subtracts $F_i(U)$ in
+each equation for a neighbor, including at the cap.
+
+To see that cap coordinates are free it remains to
+check the modified strip for zero harmonic cap data.
+Write its rings as $D,E,F$ and $G,H,J$. The two
+subdivisions of DEH introduce $P$ then $Q$, replacing
+DEH by EHP, DEP, HPQ, DPQ, DHQ, with respective
+values $r,s,l,m,k$. In the generator the second
+deletion picks DHP. All three $B$ values and their
+upper neighbors are already zero. The equations
+at DGH, DGJ, EHJ give $k=0$, $DFJ=0$, $EFJ=-r$,
+where triangle names also denote values. Now
+\[
+l+m=0,\qquad 3l=r+m,\qquad 3m=s+l,\qquad 3r=s+l .
+\]
+Thus $r=4l,\ s=-4l$ and $l=0$. All entries vanish.
+The equations at the three lower edges give zero $B$
+in the first strip, and \eqref{pr:TEN_STRIPS:e4} finishes the argument.
+Ordinary Dirichlet uniqueness and existence with
+three rim values follow from the graph Laplacian.
+Hence the cap evaluation is an isomorphism, also
+allowing the change of particular solution in \eqref{pr:TEN_STRIPS:e2}.
+
+\subsubsection{Harmonic data separate the six readings}\label{pr:TEN_STRIPS:s2}
+
+Index the ten ordinary strips from $n=0$ (layer 3)
+through $n=9$ (layer 12). We prove that in each strip
+$n\ge1$ a nonzero harmonic leading term has at most
+one zero private reading at $\epsilon=0$ and no
+invisible edge triangle. In this section $Y$ is the
+leading harmonic coefficient, with zero cap sum.
+$B$ cannot be constant in any strip, since constant
+Dirichlet data $B$ force the entire part above them
+to be constant, including the cap.
+
+\paragraph{An averaging inequality independent of the length.}
+
+Cut just above $B$. The three values $N$ immediately
+above are $N=KB$ where $K$ is symmetric positive
+definite, entrywise positive and stochastic.
+Indeed the upper graph has ordinary Laplacian
+plus unit diagonal at the three contacts. This
+matrix is positive definite, and $K$ is its inverse
+restricted to those contacts. The maximum principle
+gives positivity and the constant solution gives
+the row sums. Write
+\[
+h=K_{12},\quad i=K_{13},\quad j=K_{23},
+ \qquad D=hi+ij+jh .
+\]
+Each off-diagonal entry is at most $1/2$ by
+$K_{rr}K_{ss}\ge K_{rs}^2$ and the row sums.
+Moreover
+\begin{equation}\label{pr:TEN_STRIPS:e5}
+i+j\ge 4/13.
+\end{equation}
+Apply unit data at the third $B$ and zero elsewhere.
+The third contact value is $1-i-j$. In the strip above,
+the second contact $d$ is adjacent to the third $e$, and
+the first a is two steps away via $f$. All equations
+are three-term averages with nonnegative summands.
+Thus $j\ge(1-i-j)/3$ and $i\ge(1-i-j)/9$. The same
+bounds hold with the cap immediately above, where
+all contacts are adjacent. This proves \eqref{pr:TEN_STRIPS:e5}.
+
+\paragraph{The private reading.}
+
+Subtract the common value $f$ and write the two
+coordinates as $(b-f,c-f)$. This is legitimate
+locally since at $\epsilon=0$ the vertex reading
+is the sum of incident values divided by $3d_i$.
+All vertices in this calculation are interior.
+For a strip with an ordinary strip above and
+below, the rows of $18q$ in these coordinates are
+\begin{equation}\label{pr:TEN_STRIPS:e6}
+\begin{array}{c|rr}
+ a&12+7h+6i&-5-7h-j\\
+ b&4-h-2i&-6+h-j\\
+ c&-7-h+3i&5+h+4j\\
+ d&22+11h+20i&-7-11h+9j\\
+ e&-4+h-12i&-8-h-13j\\
+ f&-15-9h-5i&11+9h+4j
+\end{array}
+\end{equation}
+Here are explicit steps for deriving the rows.
+The lower and upper ring sums of incident values
+within one strip are respectively
+\[
+L=(a+b+c+d,a+e+f,d+e),\qquad
+ M=(b+c,a+b+f,c+d+e+f).
+\]
+Subtract from 18 times each triangle value the
+corresponding three vertex sums, taken from
+$L+M_{\rm below}$ and $M+L_{\rm above}$. For the
+lower strip use \eqref{pr:TEN_STRIPS:e4} with its $B$,$N$ computed after
+\eqref{pr:TEN_STRIPS:e4}. For the upper strip $(a',d',e')=N$ and
+\[
+f'=3e'-d'-f,\qquad b'=3a'-f'-b,\qquad c'=3d'-e'-c .
+\]
+For the last strip $K=(I+{\bf1}{\bf1}^t)/4$.
+Replace $L_{\rm above}$ by $(a'+d',a'+e',d'+e')$
+and multiply the three total upper sums by $6/4$,
+$6/5$, $6/6$ respectively. The resulting rows
+of $40\cdot18q$ are
+\begin{equation}\label{pr:TEN_STRIPS:e7}
+(596,-264),\ (101,-229),\ (-275,245),\
+ (1190,-300),\ (-270,-460),\ (-754,586).
+\end{equation}
+
+In both cases the slopes (second entry divided by
+first) satisfy
+\begin{equation}\label{pr:TEN_STRIPS:e8}
+s_b<s_c<s_f<s_a<s_d<0<s_e .
+\end{equation}
+For \eqref{pr:TEN_STRIPS:e7} this follows by cross multiplication.
+For \eqref{pr:TEN_STRIPS:e6} the signs of both coordinates follow
+from $0<h,i,j\le1/2$. Writing $[u,v]$ for the
+two-row determinant, the four comparisons before
+$s_d$ use
+\[
+\begin{aligned}
+ {}[b,c]&=-22+8i+9j-5D<0,\\
+ [c,f]&=-2-14h+58i+32j+32D>0,\\
+ [a,f]&=57+35h+41i+33j+19D>0,\\
+ [a,d]&=26+28h+58i+130j+74D>0 .
+\end{aligned}
+\]
+For the second line use $-9+32(4/13)>0$.
+Thus no nonzero input can kill two of the rows.
+
+\paragraph{The edge reading.}
+
+Equation \eqref{pr:TEN_STRIPS:e3} using \eqref{pr:TEN_STRIPS:e4} gives the following rows
+of $g/2$, including at the cap end.
+\[
+\begin{array}{c|rr}
+ 0&-3-h-i&2+h\\
+ 1&-1-2h-i&1+2h+j\\
+ 2&2i&2+2j\\
+ 3&-2-4i&-1-4j\\
+ 4&3+h+3i&-h+2j\\
+ 5&3+2h+3i&-2-2h+j
+\end{array}
+\]
+The determinants of each row with the next,
+including the last with the first, are
+\[
+\begin{aligned}
+ &-1-2h+i-3j-D,\quad -2-4h-4i-2j-4D,\quad 4+6i+4j,\\
+ &3+3h+3i+8j+4D,\quad -6-5h-6i-3j-3D,\quad -h+4i+3j+D .
+\end{aligned}
+\]
+None vanishes, the last being at least
+$-1/2+3(4/13)>0$. This proves the harmonic
+claim. Only the presence of an ordinary strip
+below was used for \eqref{pr:TEN_STRIPS:e6}--\eqref{pr:TEN_STRIPS:e7}. We can allow all six
+readings at $n=0$ to vanish in the harmonic case.
+
+\subsubsection{The homogeneous vertex solution}\label{pr:TEN_STRIPS:s3}
+
+Suppose the input $U$ is nonzero. Its values at the
+lower ring of strip 0 are nonzero as a vector over
+the rational function field. Indeed in the solve of
+\eqref{pr:TEN_STRIPS:e1} with $Y$ zero the first transfer from the rim
+to this ring is $\epsilon^2$ times a product of
+two invertible triangular matrices. Each is
+\[
+L_0=\begin{pmatrix}1&0&0\\1&1&0\\1&1&1\end{pmatrix}
+\]
+multiplied on the left by the diagonal $6/d_i$
+of the receiving ring. Expand \eqref{pr:TEN_STRIPS:e1} in powers by
+successive substitution. Only shortest paths of
+two steps contribute. The two inserted vertices
+cannot occur on such a path and no old edge was
+removed. Thus this transfer has a nonzero leading
+determinant, including with the modified degrees.
+
+Rescale the whole input by a power of $\epsilon$
+so this ring starts at order zero. Denote the
+lower ring of strip $n$ by index $n$, with ring 10
+at the top. Through ring 9 we have
+\begin{equation}\label{pr:TEN_STRIPS:e9}
+\begin{aligned}
+ U^{(n)}&=\epsilon^n(X_n+\epsilon X'_n+O(\epsilon^2)),\\
+ X_n&=(A,B+nA,C+nB+n(n+1)A/2)=(x,y,z),\\
+ X'_n&=L_0 X'_{n-1}+({\bf1}{\bf1}^t-I)X_n\quad(1\le n\le9).
+\end{aligned}
+\end{equation}
+Here $(A,B,C)\ne0$, with $B$ now scalar. Solve the
+upper part with ring 0 fixed. Every further step
+costs one power and the degree is six at rings
+1 through 9. Thus $X_n=L_0 X_{n-1}$, and the
+first correction comes from the two other vertices
+of the ring and the preceding correction. The next
+ring contributes only two orders later. Ring 10 is
+$O(\epsilon^{10})$ with its own degree factors.
+
+In strip $n$ the coefficients at order $n$ of the
+private homogeneous reading, up to an overall sign,
+are
+\begin{equation}\label{pr:TEN_STRIPS:e10}
+(x+y,x,x,x+z,y+z,y).
+\end{equation}
+For the edge reading work down from zero cap $W$
+in \eqref{pr:TEN_STRIPS:e2}. The three $B$ values and their upper
+neighbors in strip $n$ are $O(\epsilon^{n+1})$.
+This starts with the cap equations and follows by
+downward induction using \eqref{pr:TEN_STRIPS:e4} with the forcing.
+At order $n$ the strip values of $W$ are
+$(-x,0,0,-x,x-y,0)$, and $(t_a,t_d,t_e)$
+have coefficients
+$(-4x-y,-5x+y-z,4x-4y-z)$. Thus \eqref{pr:TEN_STRIPS:e3} gives
+\begin{equation}\label{pr:TEN_STRIPS:e11}
+g^{[n]}=(4x+y,0,-6x+2y-z,9x-5y,-6x+4y+z,-5x).
+\end{equation}
+
+\subsubsection{Allowing cancellations between the two parts}\label{pr:TEN_STRIPS:s4}
+
+Call a triangle invisible for the private test if
+its $q$ is zero, and for the edge test if both its
+cyclic edge differences are zero. Count the two
+tests separately. We show that at most \emph{21} of
+the 60 triangles are invisible for any nonzero
+input in either test.
+
+If $U$ is absent, \S\ref{pr:TEN_STRIPS:s2} gives at most $6+9$.
+Otherwise after the normalization in \S\ref{pr:TEN_STRIPS:s3} let $t$ be
+the lowest order of the harmonic cap data, with
+$t=+\infty$ if absent. For $n>t$ the harmonic
+leading term applies, giving at most one invisible
+triangle per strip for $n\ge1$. For $n=t$ allow
+all six unless specified. Negative $t$ therefore
+poses no issue. On $n<t$ use \eqref{pr:TEN_STRIPS:e10} or \eqref{pr:TEN_STRIPS:e11}.
+When the \emph{next} coefficient is needed use it
+only for $n\le8$ and $n+1<t$. At most one of
+the strips $n<t$ fails this extra condition,
+namely the last of them. In particular there is
+no assumption excluding destructive interference
+at the transition.
+
+\emph{Case $A\ne0$.} Over all $n<t$ the six entries
+of \eqref{pr:TEN_STRIPS:e10} are nonzero polynomials of degrees
+$1,0,0,2,2,1$. Thus there are at most six zeros.
+For \eqref{pr:TEN_STRIPS:e11} use $g_5$ on a and $f$, $g_0$ on $b$,
+$g_2$ on $c$ and $g_3$ on $d$ and $e$. The corresponding
+degrees sum to five. With at most six at the
+transition and nine above it this suffices.
+
+\emph{Case $A=0$, $B\ne0$.} Now $x=0$, $y=B$,
+$z=C+nB$. In \eqref{pr:TEN_STRIPS:e10} a and $f$ never vanish and
+$d$ and $e$ have at most one zero each. On $b$ and $c$
+the next coefficients of the unsigned sums are
+\[
+X'_{n,1}+X_{n+1,1}+X_{n+1,j},\qquad j=2,3 .
+\]
+Each is quadratic with nonzero quadratic term,
+since $X'_{n,1}-X'_{n-1,1}=B+C+nB$. Hence there
+are at most four such zeros, plus two allowed
+on the last homogeneous strip. This gives eight
+in total below $t$. For $2\le t\le9$ add six at $t$
+and at most seven above. For $t=0,1$ even
+$6(t+1)+9-t\le20$ suffices. For $t>9$ there is
+no transition. In \eqref{pr:TEN_STRIPS:e11} the nonzero $g_0,g_3$
+exclude a,$b$,$d$,$e$ and $g_2,g_4$ give at most one
+zero each for $c$,$f$. This is already sufficient.
+
+\emph{Case $A=B=0$, $C\ne0$.} Now $d$ and $e$ cannot
+vanish in \eqref{pr:TEN_STRIPS:e10}. For a,$b$,$c$,$f$ the next coefficients
+of the unsigned sums are respectively
+\[
+X'_{n,1}+X'_{n,2},\quad X'_{n,1},\quad X'_{n,1}+C,\quad
+ X'_{n,2}+C .
+\]
+By \eqref{pr:TEN_STRIPS:e9} the first coordinate of $X'_n$ has
+increments $C$ and the second has increments
+$X'_{n-1,1}+C$. Thus the four degrees are
+$2,1,1,2$. Allow four more on the last strip
+below $t$, giving ten. At $1\le n=t\le9$ only
+$d$ and $e$ have a nonzero homogeneous coefficient
+at that order, so \S\ref{pr:TEN_STRIPS:s2} allows at most three
+invisible triangles, including those two. This
+gives at most $10+3+8$. At $t=0$ use $6+9$
+and at $t>9$ use ten.
+
+For \eqref{pr:TEN_STRIPS:e11}, $g_2,g_4$ exclude $c$,$d$,$e$,$f$. On a,$b$
+use $g_0$ at order $n+1$. For $n\le8$ this
+coefficient in the homogeneous contribution is
+\[
+4X'_{n,1}+X'_{n,2}+\text{constant}.
+\]
+Indeed the part from $X'_n$ is \eqref{pr:TEN_STRIPS:e11} by linearity.
+All other terms at that order come from the upper
+ring $X_{n+1}=(0,0,C)$ and the leading $W$ and
+lower neighbor values of strip $n+1$ just before
+\eqref{pr:TEN_STRIPS:e11}, also functions of this same triple. This
+includes $n=8$ since the last strip has the same
+leading formula. The coefficient is quadratic
+with nonzero quadratic term. Count at most two
+roots for each of a,$b$ plus two possible omissions
+on the last strip below $t$. This gives at most
+$6+6+9$. The proof of the bound is complete.
+
+\subsubsection{Transfer and scope}\label{pr:TEN_STRIPS:s5}
+
+If any 22 triangles in these strips are selected,
+no nonzero rational null vector can exist in either
+test. For each selection there is a nonzero maximal
+minor for each of the two maps in \eqref{pr:WING_ENERGY:e10}.
+There are finitely many selections. Outside a finite
+exceptional set of $v$ the limiting tests all have
+rank five. By \S\ref{pr:WING_PARAMETERS} the limiting physical $v_*$
+varies on an interval even with the open central
+conditions. Pick a common point avoiding these
+exceptions. \eqref{pr:WING_ENERGY:e10} transfers the conclusion
+to nearby regular symmetric parameters with $p>0$,
+undoing the column rescaling there. Equivalently
+use the open image in \S\ref{pr:WING_PARAMETERS} after clearing
+denominators. The point $v=1/3$ itself is never
+required to give rank five or to be physical.
+
+Of the 79 triangles only 19 are outside the ten strips. Thus any 41 suffice. Apply the private test to the real part and the edge test to the imaginary part. Both sets of five boundary values vanish. The Dirichlet solve, the missing-slot formula and \eqref{pr:DISK_OBSERVATION:e8} then kill every wing variable.
+
+Apply this argument to the three disks in \eqref{pr:DISK_OBSERVATION:e3}.
+The central $I$ entries vanish by exchange with
+the wings. Among interior spins only 123 can
+remain. On either unchosen central cell the
+$I$ equations have on one side its coefficient
+times a nonzero constant vector and on the other
+the $I$ from $O$ block on the two remaining entries.
+That block has sum-zero image and rank two by
+\S\ref{pr:PARENT_POLARS} and the real odd coefficient in \S\ref{pr:REAL_PARENT_POLARS}. Thus
+the core coefficient and those $O$ entries vanish.
+Exchange kills the $O$ entries on the chosen cell
+as well. This gives $A^t b=0$ in \eqref{pr:DISK_OBSERVATION:e3}, contradicting
+unit norm. Hence \eqref{pr:DISK_OBSERVATION:e1} holds at sufficiently large
+finite dilation of a suitable symmetric assignment.
+The finite list of subsets and parents causes no
+uniformity issue.
+
+Use the real algebraic transfer of \S\ref{pr:VOLUME_CHARACTERS} and \S\ref{pr:CURVED_VACUUM_RANK}. After clearing denominators the response
+minors in both conjugate stacks continue on the
+connected cone of strict tetrahedral Grams, using
+inverse adjunction under reversal of each cell
+height. Their nonidentity transfers to the actual
+vacuum by \S\ref{pr:CURVED_VACUUM_RANK}. The exceptional set for each
+minor has measure zero on regular analytic charts.
+This proves \eqref{pr:DISK_OBSERVATION:e1}.
+
+\subsection{Transfer to the physical differential}\label{pr:qt}
+\subsubsection{The source as a function on the physical graph}\label{pr:qt:s1}
+
+Before the three stationary equations the independent
+squared lengths are $\ell=(u,x)$, with three hidden
+entries and 597 exterior entries. There are $F=1075$
+spin forces $\beta_f$, in the doubled conventions of
+\S\ref{pr:qs}. Use
+\begin{equation}\label{pr:qt:e1}
+G=d_\ell A,\qquad D=d_\ell\beta,\qquad
+     e=G_u^t\beta=0,\qquad Z=Y\beta,\qquad
+           M=\begin{bmatrix}Y\\G_u^t\end{bmatrix}.
+\end{equation}
+Here A is the list of doubled areas, $G_u$ the three
+hidden columns, and $Z$ stacks the real and imaginary
+parts of the five complex entries $z$. $Y$ is given by
+\S\ref{pr:qs}, using all spin columns with zeros
+at the chosen three deletions. The feedback $C$ of
+that calculation is now viewed as thirty real functions.
+Both $C$ and $Y$ are length-algebraic on local charts,
+using algebraic orthonormal bases on the parent
+obtained from independent columns by Gram--Schmidt.
+In taking the real and imaginary parts use the same
+real spin variation for the two stacks. In particular
+\begin{equation}\label{pr:qt:e2}
+dZ=(dY)\beta+Y D\,d\ell .
+\end{equation}
+The first term cannot be omitted by freezing the
+exterior Gaussian or choosing different deletions.
+
+The three disks of Construction~\ref{app:inc}
+each have $12\cdot6+3+4=79$ triangles and
+$(3\cdot79-3)/2=117$ nonrim link edges. Let $V$ vary
+these 351 squared lengths and $H$ collect the remaining
+249, including $u$ and the parent. Thus $G_u$ is
+constant on $V$, since the only affected area rows of
+$G_u$ concern the core and the triangles PQi with
+hidden edge PQ. Set
+\[
+b=\operatorname{rank}dC|_V,\qquad U=V\cap\ker dC .
+\]
+Ranks here are generic. We require no value of $b$
+besides $b\le30$.
+
+\subsubsection{A selected list and the logarithmic derivative test}\label{pr:qt:s3}
+
+Choose $b$ pivot columns $I$ of $dC|_V$ with at most
+ten in each disk. Indeed in the independent length
+formulas cyclic permutation of the three core
+vertices preserves the chosen parent as a set
+and permutes the three disks. Its output basis
+change is constant under $V$. Thus the generic
+single image dimensions agree, and likewise
+the pair dimensions. Submodularity gives lower
+bounds $\lceil b/3\rceil,\lceil 2b/3\rceil$ for
+the two sizes, respectively. Allocate $b$ as evenly
+as possible. For the requested copies of these
+subspaces the dimension of every subsum is at
+least its number of copies. A proper tight
+sublist can be solved first and quotiented out.
+If there is none, choose an arbitrary nonzero
+representative and quotient its line. Induction
+gives independent representatives and expansion
+in actual columns gives $I$. This argument asserts no
+equality between ranks on an individual fixed
+level of $C$.
+
+Mark both triangles of each pivot edge. Select
+ten independent exterior columns of $Y$ successively.
+After $j\le9$ choices, having marked every wing
+occurrence of the chosen labels, each disk still
+has at least $79-20-2j\ge41$ triangles available.
+Equation \eqref{pr:DISK_OBSERVATION:e1} supplies a new private column or a
+difference outside the previous span. In the
+latter case at least one individual column is
+outside it. Assign the chosen face to one of
+these available cells and mark all its occurrences.
+Each choice costs at most two triangles. Finally
+assign one hidden PQi face in an unmarked cell of
+each disk. Its derivative in PQ is generically
+nonzero and the three hidden readings are diagonal
+on these last three columns. The first ten face
+areas have zero hidden derivative. Thus there
+are thirteen distinct columns $S$, assigned to
+distinct cells in order, with
+\begin{equation}\label{pr:qt:e3}
+\det M_S\ne0,\qquad
+     f_i\not\subset c_j\quad(i<j),
+\end{equation}
+where $c_i$ is the cell assigned to $f_i$.
+A hidden face may be a deleted spin in $Y$. It
+still supplies its entry in the vacuum equations.
+
+We now prove a rank inequality on this list.
+For every rational constant matrix $W$ on all
+spin labels we have over the length field
+\begin{equation}\label{pr:qt:e4}
+\operatorname{rank}(WD|_U)
+                   \ge\operatorname{rank}W_S .
+\end{equation}
+We prove this by projecting onto the odd part in chosen volume signs. Choose a
+nonsingular minor of $W_S$ of order $l$ and keep
+its $l$ assignments. Stack the selected rows of
+WD under $b$ independent rows of $dC|_V$.
+Each bottom term from a cell $c$ has one inverse
+signed volume and one area factor, times a
+rational differential in the lengths by
+\S\ref{pr:CURVED_VACUUM_RANK}. The assigned rational rows admit
+an l-column minor away from $I$. For the part $D_{cf}$ from one cell $c$ to its
+assigned face $f$ use \S\ref{pr:VOLUME_CHARACTERS}. On $V$ it is
+$
+               D_{cf}=\frac{\epsilon_c}{2V_c} A_f\,h_{cf},
+$
+with $V_c$ the signed four-edge volume determinant,
+$\epsilon_c$ a convention sign and $h_{cf}$ the
+rational differential in that equation. The support
+in $V$ is on internal link edges of $c$. \emph{Each such
+entry is generically nonzero.} To check this use
+the independent length specialization of
+the three transverse vectors, with half pole
+length a, unit transverse vectors at the midpoint and
+identity transverse Gram. Vary just the off-diagonal
+inverse Gram entries $p_{ij}$ of that section, hence
+individual link squared lengths up to fixed nonzero
+factors. Indeed, with unit diagonal the link lengths are twice one minus the corresponding Gram entries, and the derivative of inversion at the identity is negation. For the two types of exterior rows invert the augmented Gram in the order of the pole axis and the three transverse vectors. The opposite normal to a pole has transverse entries proportional to the all-ones vector and axial entry $\pm1/a$, whereas the remaining duals read one transverse coordinate. Differentiating their normalized products gives the following rows. The private row is proportional to the sum
+of the three entries. For Pij or Qij the single-cell
+part is proportional to
+$
+        \zeta (p_{ij}+p_{ik}+p_{jk})-p_{ij},
+                      \qquad \zeta=1-1/(3+a^{-2}).
+$
+Use small finite $a>0$, so both coefficients are
+nonzero. For PQi use the cosine of the angle at $i$
+in the transverse Gram, with off-diagonal entries
+$s_{ij}$ of the Gram itself. Up to sign this is
+$
+      \frac{s_{jk}-s_{ij}s_{ik}}
+           {\sqrt{(1-s_{ij}^2)(1-s_{ik}^2)}} .
+$
+Its derivative in each entry is nonzero as a
+rational or algebraic germ, including in $s_{ij}$
+by taking $s_{ij}=0$ and $s_{ik}\ne0$. One must
+vary away from the identity for the last two entries.
+These tests prove nonidentities of the rational
+brackets after removal of the area and volume
+factors. The tests may be made at Euclidean Grams.
+They do not change the Lorentzian integral. For each proper
+nonempty subset of disk triangles take an
+internal edge to the complement by connectivity.
+It is private to one remaining row. Eliminate
+and repeat.
+
+Now take those $l$ columns together with $I$ and
+project the determinant onto its odd part in
+each of the $l$ assigned cell volumes. The upper
+rows are invariant by \S\ref{pr:VOLUME_CHARACTERS}, since partial
+derivatives commute with algebraic continuation
+of the signs. The $l$ lower entries must use one
+of each specified volume. None touches $I$.
+Factor out the upper determinant \emph{before}
+separating the area radicals. The coefficient
+of the square-free product of the chosen $l$
+areas in the remainder is the product of the
+two nonzero small minors and common units.
+Indeed \eqref{pr:qt:e3} forces the assignment uniquely,
+starting with the earliest chosen label.
+Different square-free products are independent
+over the rational length field by the distinct
+triangle Gram divisors. This proves \eqref{pr:qt:e4}.
+Doing the area separation on the full expression
+would overlook area factors in the feedback.
+The determinant argument uses only the algebraic
+volume involutions. It does not change signs of
+logarithms on the physical branch.
+
+\subsubsection{One count for the equations and the source}\label{pr:qt:s4}
+
+Let $K$ be the field of meromorphic germs on the
+regular vacuum generated over the complex constants
+by the lengths, $\beta$, $t_f$ and the finite
+algebraic entries above. Real analytic functions,
+including both stacks, are complexified. This
+field admits the 597 analytic coordinate
+derivations by implicit differentiation of $e$
+and the algebraic formula for $D$. They are
+independent by evaluation on $x$. Let $\mathcal P$
+be the K-space of their combinations killing
+$H$, $C$ and $Z$. Put $k=\operatorname{rank}dZ$
+on the kernel of $d(H,C)$ in the vacuum.
+On the ambient lengths $(H,C)$ has rank $249+b$.
+Restriction to the vacuum cannot increase it, so
+\begin{equation}\label{pr:qt:e5}
+\dim_K\mathcal P\ \ge\ 348-b-k .
+\end{equation}
+This is deliberately an inequality. We have
+not assumed that any three more rows are
+independent on $U$.
+
+Let $K_0$ be the common constant field of
+$\mathcal P$ in $K$. Choose independent integral
+rows $W$ spanning the rational combinations of
+$\beta$ in $K_0$ over the rationals, with rank $s$.
+Then $t^W$ also belongs to $K_0$ by logarithmic
+differentiation. Set
+\[
+q=\dim_K(\operatorname{row}W\cap\operatorname{row}M),
+       \qquad a=\operatorname{rank}_K(WD|_U).
+\]
+Restriction to $S$ is injective on the rows of $M$.
+Thus $q\le\operatorname{rank}W_S\le a$ by \eqref{pr:qt:e3}--\eqref{pr:qt:e4}.
+
+In the algebraic differentials of $K$ over $K_0$
+the forms $4d\beta_f-dt_f/t_f$ have rank $F-s$.
+For completeness, choose $F-s$ forces independent
+over the rationals modulo $K_0$. A minimal relation
+of their forms can be normalized to have one
+coefficient equal to one. Exterior differentiation
+and contraction with any derivation in $\mathcal P$
+show the other coefficients are constant under it,
+by minimality and closedness. All coefficients are
+therefore in $K_0$. Group them in a rational basis
+of their span and clear denominators. The relation
+becomes $dB=\sum b_i\,dT_i/T_i$ for rationally
+independent $b_i\in K_0$, $B\in K$ and nonconstant
+integral monomials in the selected $t$ entries.
+No such monomial lies in $K_0$ by logarithmic
+differentiation. The constants are relatively
+algebraically closed in $K$ by separability.
+Extend $T_1$ to a transcendence basis over
+$K_0$, take the partial derivative in $T_1$
+and trace to the rational function field on that
+basis. The left side is a derivative and has
+zero residue at zero. The right side is a sum
+of logarithmic derivatives of norms with integer
+residues and coefficient of $b_1$ equal to the
+positive extension degree. This contradicts
+rational independence. The $s$ relations supplied
+by $W$ give the reverse bound. This proof also
+applies to the initial logarithmic count in \S\ref{pr:CURVED_VACUUM_RANK}
+using all coordinate derivations.
+
+The forms annihilate $\mathcal P$. Hence
+$\operatorname{trdeg}_{K_0}K\ge\dim_K\mathcal P+F-s$.
+For the upper bound the length entries contribute
+at most $351-b-a$, since $H,C,t^W$ are in $K_0$
+with independent-length differentials of rank
+$249+b+a$. The forces satisfy the affine rows
+$W\beta,M\beta$ over the resulting field, of
+rank $s+13-q$. Therefore
+\[
+348-b-k+F-s
+      \le \dim_K\mathcal P+F-s
+      \le 351-b-a+F-(s+13-q).
+\]
+It follows that $k\ge10+a-q\ge10$. There are
+only ten real outputs. Equality is necessary
+throughout, giving also
+$\operatorname{rank} d(H,C)=249+b$ on the vacuum, or equivalently
+$\operatorname{rank} de|_U=3$ in ambient
+coordinates. We have obtained this last fact
+without using it in the proof of \eqref{pr:qt:e5}. The count
+is on the true $Z$ in \eqref{pr:qt:e1}, including both terms in \eqref{pr:qt:e2}. It uses no differentiated rank at a
+fixed arbitrarily assigned spin force.
+
 \end{proof}

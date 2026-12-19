@@ -1,3 +1,4 @@
+\clearpage
 \section{From moving centers to shell bounds (C)}\label{proof:5}
 This section concerns normalized dyadic annuli in the ten ratios. Using doubled rather than ordinary ratios changes their radii by two only. One may split the transition annulus with cutoffs at comparable radii. A bound for one prescribed exterior momentum is insufficient for all the estimates here.
 
@@ -24,46 +25,1920 @@ Consider a signed coordinate $l$ on one side of a fold and a reserved diagonal $
 Use the two transfers of Lemma~\ref{app:mixed}. For $\sqrt\lambda |l|\le2$ scale $u$ by $\sqrt\lambda$ and integrate the fourth-power tail. Otherwise $|l^2-u^2|\ge |l||l-u|$ on the nonnegative side, giving $O(1/(\lambda|l|))$. Reflect the negative side before squaring and use the triangle inequality between sides. Integration in $l$ gives $O(L_\lambda/\lambda)$. A regular coordinate with a linear gap gives $O(1/\lambda)$. With separate diagonal variables and the corresponding mixed derivative bounds, iterate the integrations. A term independent of a tested diagonal cancels from its phase derivative. For $r$ variables with $f$ folds this costs $\lambda^{-r/2}L_\lambda^{f/2}$ in norm. The independence of the tested phase derivatives from the other diagonals is necessary for this product argument.
 \end{proof}
 
-\begin{testcase}[Uniform chart reduction]\label{app:shell}
-The following list specifies the unverified chart inputs used in Proposition~\ref{app:shellpowers}. The growing intervals are $R_0\le R\le J^K$ with $K$ fixed. All estimates must be uniform after integrating the fast variables, including derivatives, in the exterior norm. Put $L=L_\lambda$.
-\begin{enumerate}
-\item Cover the normalized annulus by positive charts and finitely many collars where one direction is missing, with rapidly decreasing integrated errors on the rest. Establish the first comparison in each chart on the original grid. The moving-slice use of Lemma~\ref{app:mixed} requires $J^{-1/2}\partial_x$ estimates on the compensated state before the normal change of variables. In particular the coherent linear phase must cancel the derivative of the character. A bound on the undifferentiated normal volume does not suffice.
-\item In $P_J$ units require the crude positive cost $R^{-8}\sqrt\lambda L^{r/2}$ in positive charts. In a collar with one missing direction require costs $R^{-21/2+d/2}\sqrt{\gamma N}\,L^{r/2}$ for $0\le d\le3$ discrepant ports and dyadic doubled missing label $N\le C JR$. The positive cost comes from $R^{80}$ in measure and at least $176$ scaled real half-powers. Prove uniform inverses including ideal ends and the old comparison at the displaced center. Recover the signed old factor by Lemma~\ref{app:fold} with bounded mixed derivatives in the reserved variables. The power $R$ allowed per general tangent derivative cannot be charged once per old wing.
-\item At intermediate radii $R\le\lambda^{1/10}$ the crude bounds still lack a half-power of $\lambda$. In the positive charts first remove thin regions. With width parameter $h'=C(A+B)/\sqrt J$ (fast annular size $A$, rapidity box size $B$), the modulus strip should cost $C h'(|b_*|+h')$ about its translated center $b_*$. The required ordinary and single-slide volume bounds after the width are $\int_0^{C\lambda^{-1/4}}u(u+h')\,du$ and $\int_{|p|\xi\le c}\xi(|p|\xi+h')\,dp\,d\xi$ on bounded ranges, $c=C\lambda^{-1/3}$. In double slides require weight $\alpha_a^2\alpha_b^2/\eta$, $\alpha_i=\operatorname{sech} H_i$, $\eta^2=\alpha_a^2+\alpha_b^2$, for $\eta\lesssim\lambda^{-1/4}$. Polynomial losses in $A,B$ must be absorbed by summable weights.
-\item Off matched developments require a private radial coordinate $\rho$ with limiting phase $\rho f(z)$ modulo a radial constant and $d(\rho f)\ne0$, including at projected exceptional strata after exclusions. At frequency $\lambda R$ the selected derivatives must cost at most $O(R)$ per order. The mixed variable must remain available after the old comparison with at most three folded rows. On matched charts require after old stationary integration the bound $C R\min(1,V^{-2})$ with $V=\sqrt{\lambda R}|u|$ on ordinary or single-fold charts, and $|u|=|t|\sqrt{1-\operatorname{sech} d}$ at a double fold. Control the displaced phase and all its differentiated errors \emph{before} taking absolute integrals.
-\item In intermediate collars set $m=N/J$, $\Lambda=\gamma N$. For the matched product crossing one sufficient criterion is Lemma~\ref{app:transferproduct} below. Require $C R^{-17/2}\sqrt\Lambda$ times the integrated minimum $\min(1,(\Lambda u^2v^2)^{-1})$ over a bounded rectangle, in $P_J$ units. For the other pieces require total cost $C R^{-17/2}L$ for $m\le c_0$, and $C R^{-17/2}(1+\log R)L^{3/2}$ for $m\ge c_0$ with a smooth overlap. These estimates require first shifting the old stationary point by $O(m)$ on the small side, retaining the exact shifted phase, and freezing the parent lengths on the other side. The old phase at the original point generally has error $O(\lambda m^2)$, which is not uniformly small. Include discarded deep angular pairs in the bound or prove summable smaller errors.
-\end{enumerate}
-\end{testcase}
-
-\begin{aproposition}[Power ledger]\label{app:shellpowers}
-Under Verification problem~\ref{app:shell} the three shell estimates C hold.
-\end{aproposition}
+\begin{atheorem}[Uniform annular comparison]\label{app:shellpowers}
+Let $R_0\le R\le J^K$ and use a bounded smooth family on a common annulus in the closed orthant. In $P_J$ units the full norm costs $O_T(R^{-5/2})$ above $R=\lambda^{1/10}$. Below, the single missing direction costs $O_T(R^{-5}L_\lambda^2)$ and the remaining directions $O_T(R^{-8}L_\lambda^{3/2})$.
+\end{atheorem}
 \begin{proof}
-Above $\lambda^{1/10}$ sum the geometric series in $\sqrt N$. The one-missing power becomes at worst $R^{-17/2}\sqrt\lambda L^{r/2}$. Both crude costs are bounded by $C R^{-5/2}$ since $L^{r/2}\le C_r\lambda^{1/20}$ and $\lambda^{11/20}\le R^{11/2}$. This uses fixed $r$.
+First fix the angular cover on the normalized annulus. Inserting the identity of Lemma~\ref{app:mixed} in the ten supplied lengths $L$ at $L_0=L(x,l)$ gives one recovery measure $J^5\mathcal K(\sqrt J(L-L_0))\,dL$ per term. At fixed physical cut, $\partial_L B(L,p_0(L))=0$ for the compensating compact phase. One scaled exponential derivative thus costs $O(|W|)$ with $W=\sqrt J(p-p_0(L))$. Exponent derivatives of order $k\ge2$ cost $O(J^{1-k/2})$ and the scaled real derivative costs $O(T)$. Take the kernel regularity after fixing the external derivative orders. These operations preserve the requisite Schwartz bounds before changing any spin variable.
 
-Below the transition the first two thin volumes are $O(\lambda^{-3/4}+h'\lambda^{-1/2})$ and $O(c^2+h'c)$ by integrating $p$ up to $\min(C,c/\xi)$ and splitting at $\xi\asymp c$. The double-slide weight is homogeneous of degree three in the small $\alpha$'s, and $dH_i\lesssim d\alpha_i/\alpha_i$ there. Integrating first the smaller variable gives $O(\lambda^{-3/4})$. These powers absorb $\sqrt\lambda$ and any fixed logarithms. Away from matches, either $f$ or a component of $df$ is separated on a smaller box. Lemma~\ref{app:mixed} gives the missing $\lambda^{-1/2}$. With at most three remaining folds the cost is $C R^{-8} L^{3/2}$.
+\subsection{Surviving directions on the rescaled annulus}\label{pr:HOMOGENEOUS_IDEALS}
+\subsubsection{Active labels and geometry}\label{pr:HOMOGENEOUS_IDEALS:s1}
 
-For $Q\ge1$ the integral of $\min(1,(Q|u|)^{-2})$ on a bounded interval is $O(Q^{-1})$. Replacing $u$ by $uv$ costs $O(Q^{-1}(1+\log Q))$, by splitting the $v$ interval at $1/Q$. Since $\sqrt{1-\operatorname{sech}d}\asymp |d|$ near zero and is separated elsewhere, the same bound applies in each double-fold box. Thus the matched positive cost is at most $C R^{-8}R\sqrt\lambda (\lambda R)^{-1/2} L=C R^{-15/2}L$, within C. In the collar use $Q=\sqrt\Lambda$. Below one sum $\sqrt\Lambda$ geometrically. Above one each shell costs at most $C R^{-17/2}(1+\log\Lambda)$ and there are $O(L)$ shells since $\Lambda\le C\lambda^{11/10}$. The remaining stated costs fit $C R^{-5}L^2$. This proves the implication.
-\end{proof}
+Work on a finite chain
+with one replacement, regulator removed at fixed $J$,
+$\gamma=T/\sqrt J$ for fixed $0<T<\infty$. Keep
+the unprepared exterior and common old symbol
+of Proposition~\ref{app:outer}, with the
+joint character in Lemma~\ref{app:grid}
+before separating parities. Take a subsequence
+$R\to\infty$, $R\le J^K$ for fixed $K$, with
+$d_{ab}=\lim n_{oab}/(JR)$, $n$ twice the spin.
+The ten entries lie on a compact nonnegative
+annulus excluding the origin. Require the
+calibrated crossing comparisons on all ten old
+triangles at scale $J$, and the private comparisons
+only where $d_{ab}>0$. A polynomial diameter
+cut in the frame norms gives $\gamma\log J=o(1)$
+in a single step. We keep the full spin powers.
+Use rotation closure in the actual rest frames.
+At an internal tetrahedron the three directed
+private vectors close after division by JR.
+The old weight drops out there, while its unit
+axis is still observed. Thus $d$ is a pseudometric.
 
-\begin{alemma}[A sufficient test for the matched collar]\label{app:transferproduct}
-On $1\le R\le\lambda^{1/10}$ suppose a transferred angular term has phase $\Lambda(G_0+G_1)$ with $\Lambda=\gamma N$, $V=\sqrt\Lambda|uv|$ in a bounded rectangle. On dyadic subrectangles assume one normalized coordinate derivative $X$ satisfies
+Number the children by the omitted vertices of
+the old nondegenerate Lorentzian simplex with
+spacelike facets. Use time negative, future unit
+normals $N_i$ at the old pins and
 \[
- |X(\Lambda G_0)|\ge c V^2,\qquad
- |X^2(\Lambda G_0)|\le C V^2,\qquad
- |X^j(\Lambda G_1)|\le C B^k(\lambda^{-1/5}V+\lambda^{-2/5}).
+C_{ij}=-N_i\cdot N_j=\cosh\theta_{ij},\quad
+ S_{ij}=\sinh\theta_{ij},\quad
+ v_{ij}=(N_j-C_{ij}N_i)/S_{ij}.
 \]
-The last bound is required for $j=1,2$. Here normalized means an ordinary derivative after rescaling that interval to unit size. Take $k\ge0$ and rectangles with $V$ comparable to its value at the center, finite overlap and smooth cutoffs with uniformly bounded rescaled derivatives. Assume the transferred amplitude and its first such derivative cost $H(x)$ and $R H(x)$ respectively, including cutoffs, with $\norm H_2$ uniformly bounded. For a box index $B\ge1$ polynomial losses must be summable against its weights. Then the angular integral costs at most
-\[
- C B^{2k} \norm H_2\, R \frac{\log(2+\Lambda)}{\sqrt{1+\Lambda}}
-\]
-in the exterior norm. This supplies the angular gain in \ref{app:shell}(5) when the remaining prefactor is $R^{-19/2}\sqrt\Lambda$.
-\end{alemma}
-\begin{proof}
-If $V\ge1$, separate the cases $V\ge C_1 B^k$ and $1\le V<C_1 B^k$. In the first case use one integration by parts against the \emph{full} phase.
-For $C_1$ large the total derivative is separated by $cV^2/2$ and the second derivative is $O(V^2)$. The local cost is $O(R H(x)/V^2)$ times the original rectangle area. In the second case use the trivial bound with the additional factor $C_1^2 B^{2k}/V^2$. For $V<1$ use the trivial area bound. Summing the bounded-overlap rectangles gives the integral of $\min(1,V^{-2})$ up to constants and the polynomial factor. Proposition~\ref{app:shellpowers} evaluates that integral by integrating first in $u$.
-\end{proof}
+Each three normals are independent, so each
+triangle of rapidities has strict inequalities.
 
-For example, suppose $|D|\le B\sqrt{R/N}$, $\eta\ge c\lambda^{-1/4}$ and the differentiated perturbation is $O(B^j(E|uv|+E^2))$ with $E=|D|/\eta$. Then
-$\sqrt\Lambda E\le C B\sqrt{\gamma R}\lambda^{1/4}\le C_T B\lambda^{-1/5}$
-because $\gamma=T^2/\lambda$. This gives the required bounds for both derivatives with polynomial losses. It does not supply the transfer through the old variables or a bound on the complementary deep region.
+At a port escaping from pin $i$ the limiting ray is
+$N_i+\alpha_{ij}v_{ij}$ with $\alpha_{ij}=\pm1$,
+by the old axis test. At that port the positive
+private axes and old axis are collinear. In
+fact the other normals in this child, viewed
+from that port, tend to the same direction
+because the old lines at the pin are pairwise
+distinct. The rest tuple is common to the two
+children at the port.
+
+Call a child with four escaping ports $I$. For
+any other child use \S\ref{pr:STELLAR_RINGS}
+with zero leading old weights. On an escaping
+link between normals $U$,$W$ take the signed
+auxiliary bivector $d\,\star(U\wedge W)/(-U\cdot W)$
+with the sign toward the other node equal at
+both ends by indexed pole transport and reversal.
+Assign zero to missing links before any transport.
+For readings against the old axis keep its unit
+bivector separately. Scalar closure at a null
+$U$ leaves a residual $\star(U\wedge z_U)$ with
+$U\cdot z_U=0$. All residuals sum to zero.
+There are at most three distinct null rays and
+they are independent by their Gram determinants. Projecting the
+wedge sum outside their span puts all $z$ in
+the span. Their coefficient matrix is symmetric,
+and its off-diagonal entries times the respective
+mutual products sum to zero in each row. With
+at most three rows each such entry is zero.
+This restores closure without boosting errors.
+
+The self-dual vectors on directed old edges $e$
+now have zero triangle sums, hence are linear
+in $e$. The two independent real old-axis readings
+force the imaginary part to be parallel to $e$.
+A basis and its differences give one scalar
+$t_i$. Call the child $G$ if this is nonzero,
+$V$ otherwise. In $G$ all six edges are positive,
+and reality of their squared norms makes the
+real part skew by polarization. Choose the sign as follows.
+
+In $V$ each positive private link has a pin
+normal at one end. Otherwise two nonzero spatial
+parts along distinct old axes would yield a
+nonzero imaginary part of the self-dual vector.
+Thus its compact corner is identity even if
+the other end escapes, by the polar formula
+of \S\ref{pr:STELLAR_RINGS}. An $I$ corner maps the incoming
+old line to the outgoing one. For a positive
+edge the three complementary children cannot
+all be non-G with at least one $V$. Indeed \eqref{pr:STELLAR_RINGS:e3} gives the image of one tangent as a linear
+combination of both independent tangents with
+two nonzero coefficients, excluding three $V$
+and also one $I$ with two $V$. With two $I$ the
+lines at the $V$ would have to coincide.
+Only the three old steps and this positive
+private step enter that calculation.
+
+In an $I$ the four signed scalar closure equations
+on its tetrahedron give equal opposite lengths,
+including zeros. Indeed signs toward the other
+node agree at both ends, so add two equations
+and subtract the other two. Three $I$ with remaining
+indices $p$,$q$ equate pq with the three edges among
+the $I$ indices, and equate the six cross lengths.
+A fourth $I$ equates the groups, impossible for a
+collinear triple of equal positive lengths.
+Consequently with zero $G$ some $V$ occurs. All
+six lengths on its facet must vanish by the
+corner test, leaving four equal positive spokes.
+Each other child has a positive length opposite
+a zero, so all are $V$, contradicting that test on
+a spoke. With only one $G$ indexed by $p$ some $V$
+again occurs. All three spokes from $p$ avoiding
+this $V$ index vanish by the corner test, identifying
+three vertices of the $G$ facet, impossible.
+
+With two $G$ indexed by $p$,$q$ only pq may vanish.
+If it vanishes, the other three children must
+be $V$ by the opposite-length rule. Otherwise
+all three must be $I$ by the corner test.
+With at least three $G$ all lengths are positive.
+
+\subsubsection{The projection and its directed tests}\label{pr:HOMOGENEOUS_IDEALS:s2}
+
+In each $G$ write $X_i(e)=Y_i\times e+\mathrm i t_i e$.
+The signed old readings fix the projection of
+$Y_i$ on each old triangle plane by its two
+independent edge readings. In the common rest
+tuple reversal affects both factors of a dot
+product. Two $G$ therefore define one linear
+functional $Y$ on the sum of their facets, and
+any further $G$ agrees on two spanning planes.
+Writing $c_i=Y\cdot N_i$, $Y_i=Y+c_iN_i$ gives
+\begin{equation}\label{pr:HOMOGENEOUS_IDEALS:e1}
+d_e^2=B e^2-(Y\cdot e)^2,\qquad
+ B=|Y_i|^2-t_i^2>0,\qquad
+ \Delta=B-Y^2,\quad t_i^2=c_i^2-\Delta.
+\end{equation}
+Here $B$ agrees on shared edges. Use \eqref{pr:HOMOGENEOUS_IDEALS:e1} first
+only on $G$ and edges covered by $G$. Put
+\begin{equation}\label{pr:HOMOGENEOUS_IDEALS:e2}
+p_{ij}=Y\cdot v_{ij}=(c_j-C_{ij}c_i)/S_{ij},\qquad
+ Q_{ij}=p_{ij}^2-c_i^2+\Delta
+       = B-|Y_{ij}|^2=Q_{ji}
+\end{equation}
+where $Y_{ij}$ is the projection on the common
+triangle plane. At a $G$ the measured squared
+length transverse to the old axis is $e^2 Q_{ij}$
+by subtracting its squared reading from \eqref{pr:HOMOGENEOUS_IDEALS:e1}.
+Thus $Q_{ij}\ge0$. A zero, called a mark, forces
+the $G$ port to escape, since proportionality to
+a real old vector under finite transport would
+contradict $t_i\ne0$. Escape at either end forces
+a mark on a pair touching $G$.
+
+For $V$ use two triangles against $G$. Their common
+edge $e$ is positive. The old readings leave at
+most a real multiple of $e$ in $X_i(e)-Y_i\times e$.
+On a strict pair ($Q>0$) both incidences are
+finite. In bases identified by the calibrated
+compact step the remaining transformation is
+a boost along the triangle normal $n$, since each
+factor boosts along the old axis. This preserves
+$\mathbb R(n\times e)+\mathrm i\mathbb R e$,
+so the multiple vanishes. At a mark the real
+transverse component vanishes and gives the
+same conclusion. Comparison of norms gives
+$t_i^2=c_i^2-\Delta=0$. The transverse coefficient
+on a strict triangle is the same for all its
+directed edges by the common boost. At a mark
+it is zero since $p_{ij}=0$ on the $V$ side.
+Thus the two triangles, then the last edge by
+closure, have the projected form, as in \S\ref{pr:STELLAR_RINGS:s5} with no affine term.
+
+We need three signs.
+
+\par\noindent\textit{1.} On a strict pair of projected children,
+   $p_{ij}p_{ji}<0$. The two circular components
+   in the common orientation have coefficients
+   proportional to $p\pm t$ and change by positive
+   real boost factors. Both have the sign of $p$
+   since $p^2>t^2$, and the two own directions
+   $v_{ij},v_{ji}$ are opposite after transport.
+\par\noindent\textit{2.} On all marked incidences at one $G$ the
+   products $\alpha_{ij}p_{ij}$ agree. Its real
+   private bivectors are, up to orientation,
+   $(Y_i\pm t_i N_i)\wedge e$ with one fixed
+   convention for the imaginary component.
+   The auxiliary starred wedge annihilates its
+   null ray. Since $e$ is orthogonal to that ray,
+   contraction gives $\alpha_{ij}p_{ij}=\pm t_i$.
+
+\par\noindent\textit{3.} On a triangle with six escaping incidences
+   and a positive complementary edge, exactly
+   \emph{two} vertices have different incoming and
+   outgoing signs $\alpha$. In the joint
+   character the private sign after the directed
+   reversals is the product of the three crossing
+   signs. Thus the lifted corners alternated
+   with old sides must give $+I$. The limiting
+   polar turn at each vertex is the exterior
+   angle of the oriented hyperbolic triangle,
+   reduced by $\pi$ if the signs differ. The
+   three ordinary turns with side transports
+   give $-I$ by contracting to an infinitesimal
+   triangle with total turn $2\pi$. The plane
+   normal is parallel, so among zero through
+   three reductions only two give $+I$.
+   This uses no step on any other private label.
+
+\subsubsection{Two G and three I}\label{pr:HOMOGENEOUS_IDEALS:s3}
+
+Let $p$,$q$ be the two $G$. Every edge is positive.
+Their mutual pair is strict, since otherwise
+all four ports of $p$ would escape. Each $I$ index $l$
+is marked to both $G$. Order $p$,$q$ so that
+\emph{at $p$ the signs of all three $p_{pl}$ agree}.
+Here are details of why this is possible, using
+only pairs incident to $p$ or $q$.
+
+For $\Delta<0$ use $c=\sqrt{-\Delta}\sinh x$.
+Equation \eqref{pr:HOMOGENEOUS_IDEALS:e2} gives $\theta_{pq}<|x_p-x_q|$
+and $\theta_{gl}=|x_g-x_l|$ for $g=p,q$ by
+substitution. At $\Delta=0$ the marks force
+all $c$ nonzero of one sign, since $c_p,c_q$
+are nonzero, and the same statements hold
+with $x=\log|c|$. Order $x_p>x_q$. The strict
+triangle inequality forces $x_q<x_l<x_p$,
+giving a common sign at $p$ by \eqref{pr:HOMOGENEOUS_IDEALS:e2}.
+
+For $\Delta>0$ the marks give $c_l^2\ge\Delta$
+and force one sign $\sigma$ throughout. Write
+$c=\sigma\sqrt\Delta\cosh x$, $x\ge0$. Then
+\begin{equation}\label{pr:HOMOGENEOUS_IDEALS:e3}
+S_{ij}^2 Q_{ij}/\Delta=
+ [C_{ij}-\cosh(x_i-x_j)][C_{ij}-\cosh(x_i+x_j)] .
+\end{equation}
+Above the upper root the two $p$ readings have
+the same sign. Thus order $x_p>x_q$ with
+$\theta_{pq}<x_p-x_q$. Since
+$\theta_{ql}\le x_q+x_l$, a sum distance
+$\theta_{pl}=x_p+x_l$ violates the strict
+triangle inequality. Nor can $x_l\ge x_p$,
+as $\theta_{ql}\ge x_l-x_q$ would then exceed
+$\theta_{qp}+\theta_{pl}$. Thus
+$\theta_{pl}=x_p-x_l$ and all $p_{pl}$ have
+sign $-\sigma$.
+
+By the second sign test at $p$ the three escape
+signs agree. For each pair of $I$ indices $i$,$j$
+the triangle $p$,$i$,$j$ has six escaping incidences.
+By the third sign test both $i$ and $j$ must change.
+Thus at each $I$ the signs toward the other two $I$
+both oppose its sign toward $p$. On the triangle
+of the three $I$ there is \emph{no} change. Its
+private label pq is positive, a contradiction.
+
+\subsubsection{At least three G}\label{pr:HOMOGENEOUS_IDEALS:s4}
+
+All lengths now have \eqref{pr:HOMOGENEOUS_IDEALS:e1}. At any $I$ the four
+triangles are collinear in their private lengths
+by scalar closure. For an old triangle with
+edge Gram $U$ the determinant for the $d$ lengths
+is $B\det(U)Q_{ij}$ by the rank-one formula.
+Thus every pair at $I$ is marked, including a
+possible I--I pair. Also $c_i^2>\Delta$ there.
+Equality would make all four $p_{ij}$ vanish,
+forcing $Y_i=0$ by the spanning face normals
+and then $B=0$ by \eqref{pr:HOMOGENEOUS_IDEALS:e2}. Every strict pair is
+between projected children and has the first
+sign test. All $Q$ are nonnegative.
+
+An $I$ would have degree four in the graph of
+marks. For negative defect the distances obey
+$\theta_{ij}\le |x_i-x_j|$ with equality exactly
+at marks. A mark can only join consecutive
+heights in the order, by strict triangle
+inequalities. At zero defect apply this to
+each sign of nonzero $c$ separately. An $I$ has
+nonzero $c$ and can only be marked within its
+own group. Degree four is impossible.
+
+At positive defect use \eqref{pr:HOMOGENEOUS_IDEALS:e3} within each common
+sign group. Opposite signs cannot be marked.
+By the first sign test every pair within a
+group has either $\theta_{ij}\le|x_i-x_j|$
+or $\theta_{ij}=x_i+x_j$ with both heights
+positive. In the first case say the higher
+contains the lower. Containment is transitive
+and a two-step containment is strict in
+distance. An endpoint of a sum pair cannot
+contain anyone, since for such a pair ij and
+a contained $h$ one would have
+\[
+x_i+x_j < \theta_{ih}+\theta_{hj}
+          \le x_i-x_h+x_h+x_j .
+\]
+All participants of sum pairs therefore form
+a clique of sum pairs. No $V$ participates. At
+each $G$ in the clique the readings toward the
+others are $-\sigma\sqrt\Delta\sinh x_i$.
+A triple in the clique containing two $G$ fails
+the third sign test, since neither $G$ changes
+and all six incidences escape. There are at
+most two $I$, so the clique has size at most
+three. This last count allows two $I$ before
+excluding either of them.
+
+Outside the clique the vertices are ordered
+and contain every participant. Marks among
+them are consecutive and only the lowest can
+be marked to the clique. A participant thus
+has degree at most three. A nonparticipant
+could have degree four only as the lowest
+with three participants and an upper neighbor.
+But a clique of size three already uses both
+possible $I$. Thus \emph{no $I$ has degree four}.
+This finishes the exclusion. With all $I$ gone
+the clique size is at most two, leaving the
+path and possible terminal triangle in the homogeneous problem.
+
+It follows that a vanishing entry fixes the long direction to that old edge up to sign. All nine others are separated there by strict spacelike old tetrahedra. Take the missing-ratio collars first, with a fixed positive overlap, then a positive cover of the complement. Indeed a sequence outside every selected neighborhood would converge after compactification to a passing limit, using \S\ref{pr:ri} with the vanishing list held. The contradiction gives fixed tolerances and the error is rapid at any chosen cap.
+
+\subsection{Positive annuli and the two groups of columns}\label{pr:SCALED_POSITIVE_CUT}
+In each child take a bounded nonbase node as frame origin and change the projective points simultaneously. There is such a node since no $I$ occurs. Quotient seam rotations by two independent large rays or, at a collinear triple, by an incidence frame. The 190 large-scale variables consist of
+\[
+4\cdot5\cdot6-5\cdot6+30\cdot2+30\cdot2+10-10\cdot3
+\]
+from frames, private rest rays, private projective points, private labels and rotation quotients. The other 135 variables are the 30 pin motions, 20 old rest-ray entries, 40 crossing projective entries, 35 cut entries and ten $L$ entries. The total initial power is $J^{255/2}R^{80}$ outside the recovery measure, as in \S\ref{pr:FULL_POSITIVE_CUT}. The $R$ powers are seven dimension factors per private face (face, three wedges and three coherent identities) and the ten grid differentials.
+
+In these gauges the stripped negative compact log per $J$ and the real phase per $\lambda$ have the form
+\begin{equation}\label{pr:SCALED_POSITIVE_CUT:e4}
+F_R=R f+g_0,\qquad \Phi_R=R b_1+b_0.
+\end{equation}
+The leading terms depend only on the 190 variables. The remaining terms include the cut compensations with signs $-iB$ and $-\Phi_b$. Work on smooth charts through $1/R=0$. Near an escape use the actual modulus $\exp(-|H|)$ referred to the bounded nonbase frame, and an ordinary axial frame coordinate at finite $H$. A bounded change of pin multiplies the modulus by a smooth positive unit. In the occupied projective charts, singular ratios are one modulus or a product of two times a smooth positive unit, by the simple leading singular line of the normalized polar product at separated axes. All compact terms have bounded derivatives there. The only unbounded scalars in the real terms are explicit logs. Four wedge factors against Haar growth give $u\,du$ per ideal incidence with modulus $u$, as in \S\ref{pr:FULL_POSITIVE_CUT}. This count retains the old wedge at the incidence.
+
+Take vertex 1 as origin, old positions $p_i$ and $h_i=Y\cdot p_i$ with $h_1=0$. The five exact squared distances to the inserted point on the metric section are
+$z_i=R^2 B-2R h_i+L_{1i}$. Its squared doubled areas in JR units are
+\begin{equation}\label{pr:SCALED_POSITIVE_CUT:e5}
+D_{ij}^{(R)}=(B-2h_i/R+L_{1i}/R^2)L_{ij}
+              -[h_j-h_i+(L_{1i}-L_{1j}+L_{ij})/(2R)]^2.
+\end{equation}
+Thus at fixed $h$,$B$ the ten lengths $L$ map with limiting derivative $B I$ to the ten squared ratios. $B$ is bounded above and below. The lower bound follows from a positive edge, and an unbounded $B$ would approximate a nonsingular old Gram by a rank-one matrix since $G(D)=B G(L)-hh^t$ at the limit. This also bounds $h$. Here $G$ is the four-edge Gram at vertex 1, $D$ the limiting array and $h_1$ removed in matrices. At fixed $D$ the old map $(h,B)\mapsto(G(D)+hh^t)/B$ has rank five. A vector in its kernel equates a multiple of the rank-four old Gram to a matrix of rank at most two, then uses $h\ne0$ by the non-Euclidean projected Gram. Thus choose five completing entries in \emph{L}, using a fixed linear minor. The same choice persists in the charts below at fixed leading entries. At a collapsed or marked center the omitted squared-length derivatives are fixed by their determinant or longitudinal rows. In the double case the two independent transverse readings are included among the leading entries. Hence holding the indicated entries fixes $D$ to first order in every case. All choices are local with uniform bounds on a finite cover.
+
+\paragraph{Singular coordinates.}
+
+We summarize the actual minors being used. A fold is a zero signed time height, an ordinary mark a zero $Q$ between regular facets, a mixed mark a zero $Q$ with one folded side. At positive limiting lengths the strict spatial signs and incidence test are \S\ref{pr:COMMON_PARENT} applied at homogeneous scale. Folds number at most two. At positive defect two folds have opposite signs of $c$ and cannot be joined by a marked path. At zero defect two folds force the common triangle to project to a line. A fold has at most one mark since two would give a zero private length. For regular marks retain both spatial signs at this stage.
+
+\par\noindent$\bullet$ With $m$ ordinary or mixed marks each gives a row with three signed unit entries in $d$, the flat triangle relation. The degree is at most three and every component has at most one cycle by the signed height equations and the old angle exclusions of \S\ref{pr:COMMON_PARENT}. In any subgraph take an edge at a leaf or, when none remain, on a cycle. Its endpoints have at most two other neighbors together. A third vertex outside this set gives a complementary length in just that row. Eliminate successively, obtaining a triangular minor. A flat positive triangle determinant has precisely this differential up to a unit. Generically $m\le4$ since normalized projected shapes then have dimension $9-m$ and recovering $L$ adds at most five parameters. This count uses only the length rows.
+\par\noindent$\bullet$ Drop these $m$ pivot spins. At each ordinary mark take the first modulus $u$, solving for the port volume square, equal to $u^2$ times a positive unit, and predict the second modulus $b_*=\pm u C$ with $C$ a positive smooth unit. At a mixed mark use the folded axial reading $H$ as a leading parameter. In old-pin coordinates the folded spatial reading $p$, time height $t$ and $Q$ satisfy
+\begin{equation}\label{pr:SCALED_POSITIVE_CUT:e6}
+t=p\tanh H,\qquad Q=p^2\operatorname{sech}^2 H,\qquad
+             b_*=\pm p\operatorname{sech} H\,C .
+\end{equation}
+Here $p$ is a scalar projection distinct from the cut. All long heights are divided by $R$. At finite $R$ they use $Y-p_i/R$ in place of $Y$ with the appropriate old plane vertex. The actual axial reading in the first coordinates uses the bounded nonbase frame. Solve for the old-pin $H$ on the graph, an invertible smooth change also in polar coordinates. In the determinant equations use $t^2=p^2\tanh^2 H$. At $p=0$ the fold determinant row is proportional to the marked triangle row because the opposite planar affine dependence has zero entry off the common line. Solve this equation once. The other equation follows from $Q=p^2-t^2$. The parameter $p$ remains free.
+\par\noindent$\bullet$ For each unmarked fold drop an extra length in its facet outside all marked triangles and the other folded facet. Its signed volume replaces it. The determinant differential is the rank-one adjugate with nonzero pair products. The pivot choices and exceptional exclusion for two folds with all three regular pairs marked follow by using signed height and the spatial reading. For example in that exceptional pattern independent fold rows on the three common edges give five independent equations including the marks. If dependent the two planar affine tuples over the common triangle coincide, so all six lengths from the two omitted vertices to the common vertices equal half the remaining side between them by flatness. Either alternative has at most four shape dimensions and is generically excluded. The joint change leaves ten leading parameters.
+\par\noindent$\bullet$ At the double marked fold use the two independent projections, with vertices 123 on the line and the two sides indexed by \emph{included} vertices a,$b$. Write $h_i^0$ for the pin origins in the normal plane of 123, $H_i$ for absolute slide rapidities and $w(h_i^0)$ for the oriented spatial units. Set
+\begin{equation}\label{pr:SCALED_POSITIVE_CUT:e7}
+\begin{gathered}
+ \alpha_i=\operatorname{sech}(H_i-h_i^0),\quad Y=y+Z,\quad P_i=Z\cdot w(h_i^0),\\
+ t_i=P_i\tanh(H_i-h_i^0),\quad r_i=\alpha_i P_i,\quad s=r_a-r_b,\quad \Delta=r_a^2-Z^2 .
+\end{gathered}
+\end{equation}
+Use the first side for the labels, common rest tuple and regular children, each folded side'$s$ own lift for its local frames and projective poles. The discrepancy in their squared rest heights is $s(r_a+r_b)$. At most one ordinary mark remains, say on 1ab. Use the seven lengths $12,13,a1,a2,b1,b2,ab$, replacing ab by the first modulus if marked, then $a3,b3$ and the two slides. These eleven entries describe the partial section before imposing $s=0$. In the projected rank-three picture the seven lengths give the line configuration and the two off-line positions up to isometry and discrete choices. The two extra length rows see the transverse displacement of 3 with independent coefficients proportional to the pin spatial units. Indeed the two transverse offsets of a,$b$ are nonzero and their rapidity difference is nonzero by rank three. The first variation of $\Delta$ vanishes at this center, and every rank-three variation is available by \eqref{pr:SCALED_POSITIVE_CUT:e5}. The extra mark can use ab by the simple triangle determinant derivative.
+
+Use the fixed-length minors below and the generic projection of \S\ref{pr:COMMON_PARENT}. In particular for nonzero defect a mixed incidence uses a zero diagonal and the \emph{unsquared} incident entry in the barycentric inverse Gram. At zero defect use the independent ordinary marks even at fixed defect and folded old heights. These are submersions on the indicated strata in the joint variables. Projection to $L$ at a regular value gives the required independence at fixed $L$. Apply the implicit function theorem to the finite scaled minors at $1/R=0$. This gives the same uniform changes for large $R$, taking the signed lifts before taking derivatives at zero. In particular the section parameters can also be written as a tangent metric $L_t$ and five private coordinates (six on the partial section). Use deviations in the five complementary $L$ entries by additive translation. Keep the cut displacement $p-p_0(L)$ in the old deviations.
+
+Use the following compact sections. On the strict metric graph the adapted normal boosts have positive eigenvalues. Compact steps are discrete, fixed by the limiting calibrated step and lifts. Closure, projector transport and the opposite diagonal coherent differentials give all first rows, including the compensating cut rows. Continue through signed heights. A spatially opposite mark uses the signed compact continuation by a half turn at the second incidence and stripping its constant column phases. Only the predicted center may be negative. The physical integration and all real logarithms stay at positive moduli.
+
+\subsubsection{The two first tests}\label{pr:SCALED_POSITIVE_CUT:s4}
+
+Take all raw ordinary gradient rows of \eqref{pr:SCALED_POSITIVE_CUT:e4}, including old cut rows, the ten spin rows at each scale and any held nonradial rows, \emph{before} translating the normal variables. No derivative in a small polar modulus is used. Let $D_0$ denote this gradient with large-scale rows divided by $\sqrt R$ in $J$ units. Use a for the remaining ordinary large-scale deviations about the section, $e$ for the physical second moduli minus their predictions, and $w$ for the 130 old deviations. At a double marked fold include $s$ of \eqref{pr:SCALED_POSITIVE_CUT:e7}, otherwise omit $s$. With the compact constant removed the test is
+\begin{equation}\label{pr:SCALED_POSITIVE_CUT:e8}
+|p-p_0(L)|+\sqrt{\Re F_R}+|D_0F_R|
+ \ \ge c\,[\sqrt R(|a|+|e|+|s|)+|w|].
+\end{equation}
+Use cut $p$ on the left. The ordinary rows and the normalized overlap errors admit linear factorizations in the deviations, and $F_R$ a quadratic one in the indicated scales. At a double end this means the extended $s$ column even when $ds=0$. These claims are about the compact phase at zero coupling. We spell out which inverse arguments they need, since just having 310 excess variables would not suffice.
+
+\paragraph{Large-scale columns.}
+
+At the limiting corner first test the 190-variable part $f$. Its order-one errors and rows do not depend on $w$. Test a,$e$,$s$ at fixed leading parameters. Aligned CP rows impose projector transport. At a pole this follows from the nonsingular slope derivative in \S\ref{pr:FULL_POSITIVE_CUT}. Rotation rows and the invariant restoration of the seam gauge impose three-leg closure. Thus the directed vectors add on the projected triangles. At up to three ideal nodes per child the same individual null residuals vanish to first order as in \S\ref{pr:STELLAR_RINGS:s2}, using the longitudinal rows and the quadratic dependence of the neighbor projector on the polar modulus. A singular vector equation is never differentiated by boosting a small error to the pin.
+
+\par\noindent\textit{1.} The polar longitudinal equations and the folded determinant differentials fix the omitted spins by the triangular minor of \S\ref{pr:SCALED_POSITIVE_CUT}. At a fold the determinant of the three-edge Gram is a square of a complex volume and has zero differential in realizable vector variations at the plane. A regular child has three independent projected edges. Its fixed Gram fixes their variation up to common complex orthogonal motion, removed by the bounded reference frame with two nonparallel sliced rays. The finite frames follow from independent rest axes. At a G--G mark the relative variations of the three rest poles at the first end vanish with its held modulus. At the second they are the modulus variation times differences of the three horospherical positions. These differences do not all vanish. Equality at two distinct ideal neighbors is impossible by their distinct rays. With one other ideal neighbor, equality puts a finite neighbor on the geodesic joining the two ideal directions, contradicting its noncollinear closure. With finite neighbors only, all would lie on a single geodesic to the given end. This uses just the three large rays. It fixes the second modulus variation.
+\par\noindent\textit{2.} A strict folded child has one remaining complex flex. In planar coordinates assign heights at its four points, take the affine interpolating gradients in the four triangles and rotate by a quarter turn. Their differences are parallel to the shared edges, as required for the differences of infinitesimal frame generators. Quotienting by affine heights leaves one dimension with every difference nonzero. Conversely the three coefficients on a generator cycle have a single relation space since the three edges from the complementary vertex span a plane. The cycles overlap on edges. This proves the count. The selected spin row through just this fold and no mark kills the real rotation flex. The signed volume reading detects its imaginary boost partner. Here the compact spin row has zero boost coefficient at $\gamma=0$. The further marked spin rows kill the remaining axial rotations by the same signed triangular minor since the rotation about a polar line is paired with the three signed spins.
+\par\noindent\textit{3.} At a mixed incidence the folded projected plane $\Pi$ contains a line of three distinct points. Pin a strict triangle through the off-line point and two line points. With all lengths fixed, the other point can move only in the complex normal line to $\Pi$ by polarization. At finite $H$ the transmitted relative slope from the regular end for a nonzero second modulus increment has a nonzero real component within $\Pi$. To see the direction, differentiate the section in $p$ of \eqref{pr:SCALED_POSITIVE_CUT:e6} with the bounded axial reading held. The derivative of $b_*$ is nonzero. Changes of all other data at $b_*=0$ do not change relative pole slopes. Write $Y_i=u+p n$ in that pin with $n$ the old triangle normal. Combine the in-plane edges to give $u$ at the center. Its leading vector is zero, and the real transverse change is $n\times u\ne0$ in $\Pi$ by \eqref{pr:HOMOGENEOUS_IDEALS:e1}. Changes of the in-plane edges and the longitudinal normalizations contribute only along $n$. This tests the difference of two normalized directions since their central combination vanishes. Hence the second modulus increment must be zero. At infinite $H$ the fixed folded modulus already forces zero rest slope. The remaining pinned transverse variation after subtracting the common ray belongs to the complex isotropic line about the axis. It cannot lie in the complex normal line of the real plane unless zero. This is the mixed test above. The remaining axial boost is held and the rotation tested as above.
+\par\noindent\textit{4.} At \eqref{pr:SCALED_POSITIVE_CUT:e7} use the full two $i3$ rows even though $i3$ are leading entries. Here are details of the divided test of \S\ref{pr:rj}. At a finite side subtract matched section tangents, fixing the seven initial entries, slides and possible first modulus. The longitudinal rows fix 23 and, if needed, ab. The two $i3$ changes specify a trial transverse displacement $Z'$ of projected vertex 3 in the rank-three geometry. Use the directed difference of the 13 vector and $c$ times the 12 vector if the central positions are $0,L'\ell,c L'\ell$. In the complexified projected Lorentz three-space the transverse change at a finite incidence has form
+\[
+T_i=x_i w(H_i)+\mathrm i y_i n(H_i),\qquad
+       w(h_i^0)\cdot(T_i-Z')=0 ,
+\]
+where $n$ denotes the timelike unit and $x_i,y_i$ are real. For the first relation the change of the common frame drops out because the central difference is zero. The two real transverse rest bivectors can be represented by the long unit direction wedged with $w(H_i)$ and the line direction wedged with $w(H_i)$. In self-dual coordinates the second is the imaginary multiple, up to sign, of the long direction wedged with $n(H_i)$. The second is the squared $i3$ reading. Write $T_i-Z'=z_i n(h_i^0)$. The $i3$ compact spin row forces $\operatorname{Im} z_i=0$. Indeed all three nodes in that circuit are strict and the two regular wedges agree to first order with the trial development by the fixed Gram argument. In the third wedge the oriented sine numerator is the triple determinant. Its difference from trial has derivative a nonzero real multiple of $\mathrm i z_i$ from the line length and the transverse offset of $i$. The two transverse denominators stay nonzero and the sine differential at zero or $\pi$ is nonzero. The zero-coupling step tests precisely the real part, by the finite boost formula with zero boost coefficient. Thus $y_i=0$ and $x_i=\alpha_i w(h_i^0)\cdot Z'$. At an ideal side the pinned relative difference is a complex multiple of the null ray, real by the same squared-length reading, with zero rest slope. Equating the rest readings gives $\delta s=0$. The conversion from $\delta P_i$ is the same on both sides since the transverse derivative is the quarter turn of the common old edge combination $13-c\,12$ in the calibrated bases. The remaining variation is a matched tangent. Subtract it and the strict axes, tilts and CP points are fixed. The 12 step fixes the common collinear azimuth and ab fixes the other if present.
+
+At both ideal sides $\alpha_a P_a-\alpha_b P_b$ has zero first differential at the center. Use the analytic division of the two-root argument in the two polar coordinates and P'$s$. It applies uniformly in $1/R$ after normalizing the long direction. All the regular labels remain separated from zero. The compact first value and first derivatives vanish on the regular cone, first with finite slides, then by analytic continuation. Thus the value divides twice and the error rows once in $s$ at zero other deviations. For the formal column use the \emph{two private directions} 13,12, sending opposite poles to a common pole. Compare the singular-line predictions after subtracting the two directions within each child. The predicted difference across the seam is a smooth combination of CP and alignment errors by the slope inverse. Its derivatives in other deviations vanish at both moduli zero since the predictions then agree within each child for arbitrary such data. On the partial section the divided difference at the corner is a nonzero multiple of the quarter turn of $13-c\,12$ by the cross product with the rest heights. Replacing second-side labels by first-side labels changes the numerator by $O(s(|r_a|+|r_b|))$. The indicated combination of old edges is nonzero since 123 was a nondegenerate old triangle. This detects $s$. At fixed $P_i=0$ the null-line argument with $Z'=0$ then gives the rest of the inverse. No common rate of the two large boosts is assumed.
+
+\paragraph{Old columns on the cut.}
+
+At the limit with leading entries fixed the compact old rows see $g_0$ and the cut displacement. Their variation kills all old columns at zero first errors. Here is why the compression on the cut has the needed data.
+
+A vanishing displacement variation means $\delta p=p_0'(L)\delta L$. The cut first derivatives of the actual outside and the compensating term agree \emph{along} this metric section by Proposition~\ref{app:outer}. Differentiate that identity in $L$. This restores the metric pin readings with the same crossing comparison as the closed proof for a moving $L$, as in Proposition~\ref{app:outer}. Equivalently the cut spin variation tests the relative azimuth of the two old wedges against the entire parent wedge in these moving frames. The old CP equations supply the actual axes and the old legs are retained even at a polar vertex. This uses no second stationary equation for the old lengths. Taking all ordinary raw rows avoids any need for an inverse of a Hessian with the cut rows deleted.
+
+With the leading geometry fixed, changing the pin motion acts on its vectors by a common complex orthogonal generator. The real axial readings against both old normals for every edge and linear closure give the differential of \eqref{pr:HOMOGENEOUS_IDEALS:e1} in each $G$. Indeed the imaginary map preserves the six edge lines and so is scalar. Nonzero $t_i$ then forces the real skew map by the six reality equations. Two overlaps give a common variation of $h$,$B$, and the at least three $G$ cover the ten edges. Thus $\delta G(L)$ is the differential of $(G(D)+hh^t)/B$ at fixed $D$. The five fixed completing entries of $L$ force it and $\delta h,\delta B$ to vanish. This fixes all $G$ pin motions. On a $V$ consider three usable edges given by the pairwise intersections of three old triangles against regular neighbors. They form a basis at a common vertex. The change $M$ of its vector map is diagonal in this basis by the two fixed readings on each. But $M Y_i=0$ since the change is a generator acting on $Y_i\times e$. At most one coordinate of $Y_i$ can vanish since all lengths are positive. If two independent image vectors are killed the generator is zero. If the two killed images are collinear the generator is along their common real line. Its action on the third image is parallel to $Y_i$ and cannot be parallel to the third edge by positivity. This again kills it. The old incidence rays and projective points now follow from alignment. This proves the old test including the one-sided and double slides.
+
+Finally in the scaled variables $(\sqrt R a,\sqrt R e,\sqrt R s,w)$ the leading rows are independent of $w$, and the old rows against large-scale deviations are $O(R^{-1/2})$. Use the Taylor expansion of the error map including alignment, cut displacement and raw gradient rows, with the formal division just given. A fixed limiting left inverse gives \eqref{pr:SCALED_POSITIVE_CUT:e8} throughout small charts and large $R$. The error relative to the scaled size is small on small \emph{unscaled} charts because the large-scale part of \eqref{pr:SCALED_POSITIVE_CUT:e4} has no old variables. One does not need $\sqrt R\,a$ small. The same proof gives the old-column test alone with errors of order $|a|+|e|+|s|$ allowed. Only real left inverses are asserted here.
+
+\subsection{Radial test away from development}\label{pr:FOLD_OBSTRUCTION}
+\subsubsection{Domain and implication}\label{pr:FOLD_OBSTRUCTION:s1}
+
+Use the positive limiting doubled lengths of
+\S\ref{pr:HOMOGENEOUS_IDEALS}
+\[
+D_{ij}=d_{ij}^2=B L_{ij}-(h_i-h_j)^2,\qquad d_{ij}>0,\quad
+ B>0,\quad \Delta=B-Y^2\ne0,\qquad h_i=Y\cdot(p_i-p_1).
+\]
+Here $L$ denotes the ten squared lengths of the old strict
+Lorentzian parent with spacelike tetrahedra. Keep the
+spatial signs of the ordinary contact test, including matching at
+ordinary marks. In the five projected tetrahedra use
+the real signed action $\sum_e d_e\Theta_e$, with
+either overall orientation independently per regular
+tetrahedron and zero action for a folded one. The
+$\Theta_e$ are sums of incident dihedral boosts in
+the Schläfli convention. At null faces take the
+continuous action along their stratum.
+
+Write $G$ for the four-edge Gram, $U=(-\mathbf1\ I_4)$,
+$K=U^t G^{-1}U$. A fold $c$ has $K_{cc}=0$. The remaining
+indices are regular. Mark a pair for a null triangle
+opposite it, using $K_{ci}=0$ for a mixed mark at a
+fold. Let $f$ count folds, $m$ all marks. Use the incidence
+properties in the signed contact calculation. In particular there are at most
+two folds, the marked graph is a union of paths and
+each fold meets at most one mark. Two folds have
+opposite old height signs and are not joined by a
+mark. Assume
+\begin{equation}\label{pr:FOLD_OBSTRUCTION:e1}
+f+m\le4.
+\end{equation}
+
+\emph{Claim.} On this stratum the differential of the
+action in the joint variables $L,h,B$ is nonzero.
+Retain the stratum, including the unsquared mixed
+equations. In fact it suffices to vary the lengths
+free of marks while keeping $h,B$ fixed. Use the full
+cone before any shape normalization.
+
+The fold and mark equations have independent differentials by the triangular signed length relations and the unsquared inverse-Gram pivots. The nine normalized projected Gram entries therefore have dimension at most four when there are more than four relations. Lifting by one scale and four relative heights yields dimension at most nine, excluded in the parent projection.
+
+\subsubsection{Necessary edge equations}\label{pr:FOLD_OBSTRUCTION:s2}
+
+We give the reductions to fix the signs and
+length units. A length ab is free of marks when its
+complementary triple contains no marked pair. Fix the
+other lengths to first order. Ordinary marks are
+preserved, since the three lengths of each marked
+triangle are fixed. The remaining tangency equations
+are $dK_{cc}=0$ and $dK_{ci}=0$ at folds and mixed
+marks. These variations are realized in the full
+stratum by its independent constraints. Vary $L$ at
+fixed $h,B$ using $B\,\delta L=\delta D$. The
+height functional adjusts with the old basis.
+
+The tangential derivative on these vectors is just
+the finite sum of $\Theta_{ab}\,\delta d_{ab}$ on
+the free edges by Schläfli applied on a strict approximation (a null triangle contributes a log times its signed length sum, zero on the stratum). In particular a divergent
+boost on a marked triangle is never tested in
+isolation. Differentiating the inverse Gram gives
+$\partial_{d_{ab}}K_{ij}
+=d_{ab}(K_{ia}K_{jb}+K_{ib}K_{ja})$. Hence stationarity
+would give common real multipliers on all free edges,
+\begin{equation}\label{pr:FOLD_OBSTRUCTION:e2}
+\Theta_{ab}=2d_{ab}\sum_c A_c K_{ca}K_{cb}
+       +d_{ab}\sum_{ci} B_{ci}(K_{ca}K_{ib}+K_{cb}K_{ia}).
+\end{equation}
+The second sum is over mixed marks, with $c$ folded.
+A folded cell contributes zero on these edges.
+
+A triple of regular vertices with no mark has
+nonzero boost sum on its complementary edge for
+every time sign, by the cofactor test below.
+In brief, for its sign-normalized Gram with diagonal
+one and entries $x,y,z$, $P=1+2xyz-x^2-y^2-z^2<0$.
+A vanishing sum would give a singular Gram of three
+points on a boost line. The normalized cofactor
+matrix is nonsingular, and the other triple-product
+sign in its determinant requires a zero of
+$1+x+y+z$ up to even switches. This is impossible
+since $(1+x+y+z)^2+P=2(1+x)(1+y)(1+z)>0$ after
+these switches. The original switched entries are
+all greater than one at positive defect or all have
+absolute value less than one at negative defect.
+
+For no folds the unmarked graph contains a triangle,
+by two-coloring the marked forest. Equation \eqref{pr:FOLD_OBSTRUCTION:e2}
+contradicts the preceding test. With one fold $c$
+a strict regular triple is again impossible because
+its complementary edge has endpoint $c$ and
+$K_{cc}=K_{ci}=0$ for any mixed ci. With two folds
+$c$,$b$ the three regular indices must likewise contain
+a mark, using edge cb. We are left only with
+$\Delta>0$.
+
+\subsubsection{The common distance law and its signs}\label{pr:FOLD_OBSTRUCTION:s3}
+
+Represent $K$ by the five barycentric gradient vectors
+$n_i$ in signature $(3,1)$. Fix a fold $c$, set $N=n_c$
+and choose a null vector $W$ with $N\cdot W=1$. For
+each regular index $i$ with $K_{ci}\ne0$ write
+\[
+n_i/K_{ci}=W+Y_i+\tfrac12(r_i^2-|Y_i|^2)N,\qquad
+  r_i=\sqrt{K_{ii}}/|K_{ci}|,\qquad S_i=\operatorname{sgn}K_{ci}.
+\]
+The $Y_i$ lie in the Euclidean plane orthogonal to
+$N$ and $W$. Define $V=\sqrt{-\det G}$ and
+$s_{ij}=|Y_i-Y_j|$. The normalized switched entry
+and the complementary length for triple cij are
+\begin{equation}\label{pr:FOLD_OBSTRUCTION:e3}
+x_{ij}=\frac{S_i S_j K_{ij}}{\sqrt{K_{ii}K_{jj}}}
+       =\frac{r_i^2+r_j^2-s_{ij}^2}{2r_i r_j}\ge1,\qquad
+ d_{ab}=V |K_{ci}K_{cj}|\,s_{ij}.
+\end{equation}
+The first inequality uses the compatible spatial
+signs. The second formula follows by the complementary
+Gram minor. Consequently
+\[
+0<s_{ij}\le |r_i-r_j|,
+\]
+with equality precisely at a mark. The radii are
+distinct, and the closed disks with these centers
+and radii are nested.
+
+At a strict pair, suppose $r_i>r_j$. The two nonzero
+unsigned boosts on ab have
+\[
+\sinh H_i=\frac{s_{ij}}{r_j\sqrt{x_{ij}^2-1}},\qquad
+ \sinh H_j=\frac{s_{ij}}{r_i\sqrt{x_{ij}^2-1}},\qquad H_i>H_j .
+\]
+Their difference and sum in absolute value are
+$2\operatorname{atanh}(s_{ij}/q)$ with $q$ respectively
+$r_i+r_j$ and $r_i-r_j$, by the half-angle formulas
+of \S\ref{pr:FOLD_OBSTRUCTION}.
+
+We need the relative sign across different edges
+of one regular tetrahedron only for the last case
+of \S\ref{pr:FOLD_OBSTRUCTION:s4}. For outward unit normals $u$,$v$ the boost sign
+is $\operatorname{sgn}(u\cdot v)$ up to a common
+orientation $\epsilon_i$ for tetrahedron $i$.
+Indeed with $H=\operatorname{arcosh}|u\cdot v|$
+this sign gives $d(u\cdot v)/\sinh H$ as signed
+differential. For faces of areas $F_u,F_v$,
+$F_uF_v\sinh H$ is a common positive constant
+times their shared edge length. This follows by
+projecting the two opposite edges off the shared
+edge and computing the absolute three-volume.
+Thus closure $\sum F_u u=0$ gives Schläfli.
+The relative signs are forced as well. On strict
+tetrahedra the six normal products determine the
+lengths smoothly up to scale, since the kernel
+of their Gram gives the four area ratios and
+the same product formula restores length ratios.
+Hence the differential of the six unsigned boosts
+has rank five and this Schläfli relation is unique
+up to scale. At other marked faces use the strict
+regularization in the signed contact calculation and take the limit on
+the free edges.
+
+In tetrahedron $i$ the scalar product in question
+has sign that of $K_{cj}-K_{ci}K_{ij}/K_{ii}$,
+by projecting the two gradients off $n_i$.
+Both face normals reverse together when passing
+from gradients to outward normals. Since
+$r_i/r_j>x_{ij}>r_j/r_i$, the sign is $S_j$.
+In tetrahedron $j$ it is $-S_i$. Therefore
+\begin{equation}\label{pr:FOLD_OBSTRUCTION:e4}
+S_iS_j\Theta_{ab}=E_i H_i-E_j H_j,\qquad
+                      E_i=\epsilon_i S_i .
+\end{equation}
+In particular the sign on the left is $E_i$ for
+the \emph{larger} radius. The denominator $q$ is the
+sum of the radii for equal $E$ and their absolute
+difference for opposite $E$.
+
+Here are the cases where \eqref{pr:FOLD_OBSTRUCTION:e2} forces \emph{one signed
+constant} on all strict pairs of these planar points,
+\begin{equation}\label{pr:FOLD_OBSTRUCTION:e5}
+S_iS_j\Theta_{ab}/s_{ij}=A.
+\end{equation}
+
+\par\noindent$\bullet$ For $c$ with no mixed mark take all regular vertices.
+  Equation \eqref{pr:FOLD_OBSTRUCTION:e3} gives $A=2V A_c\prod_{l\ne c}K_{cl}$.
+  If $b$ is a second fold the complementary edge has
+  endpoint $b$, so its diagonal and any mixed term
+  there vanish by $K_{bb}=0$ and $K_{bm}=0$ at a
+  mixed bm. Include $K_{cb}$ in the product.
+\par\noindent$\bullet$ With one fold and mixed mark cm, use the three
+  other regular vertices. The complementary edge
+  is $ml$ with $l$ the remaining one of the three.
+  Only $d_{ml}B_{cm} K_{cl}K_{mm}$ remains in \eqref{pr:FOLD_OBSTRUCTION:e2}.
+  Thus $A=V B_{cm}K_{mm}\prod_{l\notin\{c,m\}}K_{cl}$.
+  In this bullet $m$ denotes the adjacent vertex.
+
+In each case the product uses the actual unswitched
+$K$. The signs in \eqref{pr:FOLD_OBSTRUCTION:e5} turn the two absolute factors
+in the distance formula back into the signed factors.
+
+\subsubsection{A triangle cannot have exactly one mark}\label{pr:FOLD_OBSTRUCTION:s4}
+
+Suppose a planar triple obeying \eqref{pr:FOLD_OBSTRUCTION:e5} has just one
+marked pair $i$,$j$ with $r_i>r_j$. Write $k$ for the
+third point. Set $a=|A|>0$ since the two strict
+pairs have nonzero sums. For either strict distance
+$s$ the corresponding denominator $q$ obeys
+\begin{equation}\label{pr:FOLD_OBSTRUCTION:e6}
+q=s\coth(as/2),\qquad 0<\frac{dq}{ds}<1 .
+\end{equation}
+Indeed, putting $x=as/2$, the derivative is
+$(\cosh x\sinh x-x)/\sinh^2x$. Its numerator is
+positive and $\sinh x\,e^{-x}<x$. It follows that
+\begin{equation}\label{pr:FOLD_OBSTRUCTION:e7}
+|q_{ik}-q_{jk}|<r_i-r_j.
+\end{equation}
+For different distances use \eqref{pr:FOLD_OBSTRUCTION:e6} and the reverse
+triangle inequality with $s_{ij}=r_i-r_j$. For
+equal distances the left side is zero.
+
+If $r_j<r_k<r_i$, the two strict distance bounds
+give $s_{ik}+s_{jk}<r_i-r_j$, impossible. If
+$r_k>r_i$, the two denominators are $r_k\pm r_i$
+and $r_k\pm r_j$. Their difference in absolute
+value is at least $r_i-r_j$. Finally if $r_k<r_j$,
+\eqref{pr:FOLD_OBSTRUCTION:e4}--\eqref{pr:FOLD_OBSTRUCTION:e5} force $E_i=E_j$ because $i$ and $j$ are the
+larger members on the two strict pairs. Both
+denominators then use the same choice of sign
+on $r_k$. Their difference is $r_i-r_j$, again
+contradicting \eqref{pr:FOLD_OBSTRUCTION:e7}.
+
+For \emph{one fold}, the graph on the four regular
+vertices must have two disjoint marked edges.
+Otherwise a forest of paths there has an independent
+triple, forbidden by \S\ref{pr:FOLD_OBSTRUCTION:s2}. With no mixed mark it is
+either two disjoint edges or a path on four vertices.
+Both have an induced triple with exactly one mark,
+contradicting \eqref{pr:FOLD_OBSTRUCTION:e7}. With mixed cm, \eqref{pr:FOLD_OBSTRUCTION:e1} permits at
+most two ordinary marks, necessarily the disjoint
+ones. Deleting the vertex $m$ leaves exactly one
+mark in the three planar points of the second
+case of \eqref{pr:FOLD_OBSTRUCTION:e5}. This too is impossible.
+
+For \emph{two folds with a mixed mark}, \eqref{pr:FOLD_OBSTRUCTION:e1} and \S\ref{pr:FOLD_OBSTRUCTION:s2}
+force precisely one ordinary and one mixed mark.
+Take $c$ to be the fold without a mixed mark. The
+three planar points then have exactly one mark
+and \eqref{pr:FOLD_OBSTRUCTION:e5} applies. This finishes every use of \eqref{pr:FOLD_OBSTRUCTION:e4}.
+
+\subsubsection{Two folds with no mixed mark}\label{pr:FOLD_OBSTRUCTION:s5}
+
+Take folds $c$,$b$ and choose $W=n_b/K_{cb}$. Write
+$i$,$j$,$k$ for the three regular vertices. Define
+\[
+s_i=|Y_i|,\qquad
+   t_i=r_i^2-s_i^2=\frac{2K_{bi}}{K_{cb}K_{ci}}>0,\qquad
+   F(q,s)=\frac{2\operatorname{atanh}(s/q)}{s},\quad q>s\ge0 ,
+\]
+with $F(q,0)=2/q$. The sign of $t_i$ follows from the
+switched entries, and $s_i>0$ by the complementary
+edge for cbi. The single nonzero boost on jk has
+$\cosh H=(r_i^2+s_i^2)/t_i$ and
+$d_{jk}=V|K_{cb}K_{ci}|s_i$. By \eqref{pr:FOLD_OBSTRUCTION:e2},
+\begin{equation}\label{pr:FOLD_OBSTRUCTION:e8}
+\begin{split}
+ f_i:=F(r_i,s_i)&=|A+C/t_i|,\\
+ A&=2V A_c K_{cb}\prod_{l=i,j,k}K_{cl},\\
+ C&=2V A_b K_{cb}\left(\prod_{l=i,j,k}K_{cl}\right)
+                    \frac{K_{cb}^2}{4}\prod_{l=i,j,k}t_l .
+ \end{split}
+\end{equation}
+Indeed the ratio multiplying $A_b$ relative to
+$A_c$ before factoring is
+$K_{bj}K_{bk}/(K_{cj}K_{ck})=K_{cb}^2 t_j t_k/4$.
+The edge jk is free even when jk is a marked
+\emph{pair of indices}, since its complementary
+triple cbi has no marks.
+
+We use the identity
+\begin{equation}\label{pr:FOLD_OBSTRUCTION:e9}
+F(q,|Z|)=2\,\mathbb E\frac{1}{q+\omega\cdot Z},
+\end{equation}
+with $\omega$ uniform on the ordinary unit two-sphere
+in three-space and the planar vector $Z$ embedded with
+third component zero. The component in a fixed unit
+direction is uniform on $[-1,1]$ by the spherical
+area formula. Integrating the reciprocal proves \eqref{pr:FOLD_OBSTRUCTION:e9}.
+This expectation denotes an exact integral.
+
+For $r_i>r_k$ the two endpoints $r_i\pm s_i$ are
+respectively at least $r_k\pm s_k$, since
+$|s_i-s_k|\le s_{ik}\le r_i-r_k$. At least one
+inequality is strict. Thus
+\begin{equation}\label{pr:FOLD_OBSTRUCTION:e10}
+t_i>t_k,\qquad f_i<f_k,\qquad t_i f_i>t_k f_k.
+\end{equation}
+For the second comparison use \eqref{pr:FOLD_OBSTRUCTION:e9} in one common
+direction with lengths $s_i,s_k$. For the third,
+$t_i f_i=F(r_i/t_i,s_i/t_i)$, with endpoints
+$1/(r_i\mp s_i)$ in reversed order of size across
+the vertices. Among the three nonzero signed
+numbers $A+C/t_l$ two have the same sign. Flip
+both constants if necessary so both are positive,
+and apply \eqref{pr:FOLD_OBSTRUCTION:e10} to these two. Subtract their
+equations first for $f$, then for $tf$. This forces
+$C>0$ and $A>0$. Hence on \emph{all three} indices
+\begin{equation}\label{pr:FOLD_OBSTRUCTION:e11}
+f_l=a+c_*/t_l,\qquad a=|A|,\quad c_*=|C| .
+\end{equation}
+
+Choose a strict regular pair $i$,$k$, which exists
+in a path forest. Order it by $r_i>r_k$. By \eqref{pr:FOLD_OBSTRUCTION:e5},
+$a=F(r_i\pm r_k,|Y_i-Y_k|)$. The difference choice
+is impossible. Indeed the reciprocal denominator
+for that choice in \eqref{pr:FOLD_OBSTRUCTION:e9} is
+$(r_i+\omega\cdot Y_i)-(r_k+\omega\cdot Y_k)$.
+It is positive by strictness and strictly smaller
+than $r_i+\omega\cdot Y_i$. This would give
+$a>f_i$ in contradiction with \eqref{pr:FOLD_OBSTRUCTION:e11}.
+
+Now interchange the two folds. With the same
+orthogonal two-plane the new radii and vectors
+are
+\[
+r'_l=\frac{2r_l}{|K_{cb}|t_l},\qquad
+  Y'_l=\frac{2Y_l}{K_{cb}t_l}.
+\]
+This follows by replacing the divisor $K_{cl}$
+by $K_{bl}$ in the planar component of $n_l$.
+The magnitude of the new multiplier \eqref{pr:FOLD_OBSTRUCTION:e5} is
+$2V|A_b K_{cb}\prod_l K_{bl}|=|K_{cb}|c_*/2$.
+Use $F(uq,us)=F(q,s)/u$ for $u>0$. After removing
+the common scale, the same difference choice is
+impossible since $t_l f_l=a t_l+c_*>c_*$.
+We conclude
+\begin{equation}\label{pr:FOLD_OBSTRUCTION:e12}
+\begin{split}
+ a&=F(r_i+r_k,|Y_i-Y_k|),\\
+ c_*&=F(r_i/t_i+r_k/t_k,|Y_i/t_i-Y_k/t_k|).
+ \end{split}
+\end{equation}
+
+\emph{The square obstruction.} Put
+$X=r_i+\omega\cdot Y_i$, $Z=r_k-\omega\cdot Y_k$,
+both strictly positive. By \eqref{pr:FOLD_OBSTRUCTION:e9}, \eqref{pr:FOLD_OBSTRUCTION:e11} and \eqref{pr:FOLD_OBSTRUCTION:e12},
+both functions below have zero mean.
+\[
+\begin{split}
+ D_i&=\frac1X-\frac1{X+Z}-\frac{t_k}{t_k X+t_i Z}
+      =\frac{t_i Z^2-t_k X^2}{X(X+Z)(t_k X+t_i Z)},\\
+ D_k&=\frac1Z-\frac1{X+Z}-\frac{t_i}{t_k X+t_i Z}
+      =\frac{t_k X^2-t_i Z^2}{Z(X+Z)(t_k X+t_i Z)} .
+ \end{split}
+\]
+Yet
+\begin{equation}\label{pr:FOLD_OBSTRUCTION:e13}
+\boxed{\displaystyle
+ \sqrt{t_i}D_i+\sqrt{t_k}D_k
+ =\frac{(\sqrt{t_i}Z-\sqrt{t_k}X)^2(\sqrt{t_i}Z+\sqrt{t_k}X)}
+        {XZ(X+Z)(t_k X+t_i Z)} .}
+\end{equation}
+Continuity forces $\sqrt{t_i}Z=\sqrt{t_k}X$ for
+every direction. Thus $Y_i/\sqrt{t_i}=-Y_k/\sqrt{t_k}$.
+This puts $n_i,n_k,n_b,n_c$ in the span of the two
+null vectors and one planar vector, of dimension
+at most three. Any four barycentric gradients are
+independent because $K$ has rank four and kernel
+the constants. This contradiction proves the claim.
+
+\subsection{Mixed orientations on the developed cone}\label{pr:NULL_CHORD_GAP}
+\subsubsection{The one-fold test}\label{pr:NULL_CHORD_GAP:s1}
+
+Use the compatible positive projected lengths of
+\S\ref{pr:HOMOGENEOUS_IDEALS}
+\[
+D_{ij}=d_{ij}^2=B L_{ij}-(h_i-h_j)^2,\quad
+  \Delta=B-Y^2,\quad h_i=Y\cdot(p_i-p_1).
+\]
+Take $d_{ij}>0$, $B>0$, $\Delta=0$. The five projected
+points span Minkowski three-space. Use the signed
+tetrahedral action $S_\infty=\sum_e d_e\Theta_e$ in
+length units and compare regular orientations with
+the common development. Take one fold $f$ and four
+regular indices split two against two. Use the
+forest and $F+m\le3$ of the projected dimension count, with $F$ folds
+and $m$ ordinary marks. The collinear face of two
+folds is excluded from $m$.
+
+Here are the tangent tests giving the last case.
+Use the full joint $L,h,B$ differential preserving
+the fold and marks. With $h,B$ fixed the ten $D$
+variations are unrestricted before those equations.
+The folded tetrahedron opposite $f$ is planar with
+no three points collinear, so every edge derivative
+in its determinant constraint is nonzero by the
+rank-one adjugate. All its faces are strict. The
+marked triangles involve $f$ and are in regular
+tetrahedra. On the stratum the fold action is zero.
+
+For any unmarked pair of regular indices $i$,$j$ the
+complementary edge to fij is in the folded tetrahedron
+and in no marked triangle. Its finite boost sum is
+zero on equal choices, twice a nonzero boost up to
+sign on differing choices. This follows from the
+two regular contributions canceling on development
+and the folded one vanishing. The normals used at $i$
+and $j$ are independent. On the subspace of these
+edge variations, stationarity would make the boost
+vector a single multiple of the determinant gradient.
+Indeed the other constraints are unchanged to first
+order and the tangent vectors are realizable by
+the rank conditions of the projected dimension count. There are four
+cross pairs and at most two marks. Thus the multiple
+would be nonzero, forcing \emph{both} equal-sign pairs
+to be marked. Call the pairs 12 and 34. Every
+cross pair is strict.
+
+Consider the two edges $f4,f3$, complementary to
+123 and 124. Their lengths do not occur in the
+fold determinant. Only the marked triangle opposite
+12 contains them, and its signed length relation
+has coefficients of equal absolute value. One may
+vary just these two lengths to first order at equal
+absolute speed, choosing the relative sign to
+preserve the relation. This is a tangent to the
+actual mark and fold stratum. At zero defect the
+differential of the fold determinant is proportional
+to $d\Delta$. Keeping the fold does not require
+every nearby point of the curve to have $\Delta=0$.
+The projection of this tangent to a normalized
+chart is included below.
+
+The derivative on this vector has two terms
+with magnitudes $2H_3$ and $2H_4$ for unit absolute
+speeds, where $H_k$ is the unsigned boost in
+tetrahedron $k$ between the two faces opposite 1
+and 2. To see this even on the null triangles,
+choose the common reference agreeing with 1
+and 2, reversing the full development if needed.
+The reference action has zero differential here
+on the fixed-fold stratum. Indeed on strict
+developments with this fold all deficits telescope,
+the folded angles being zero. In the fold stratum
+approach the two marks along such developments
+using the independent null coordinates of the projected dimension count.
+The logarithmic coefficients in the reference
+boost sums vanish separately. Each is constant
+on the signed chart and can be tested by closing
+just its own null face on development with the
+other faces strict. The remaining functions are
+smooth in the fold stratum by the signed null residue calculation. Hence
+the reference derivative is zero also on the
+indicated tangent. This uses telescoping of the
+individual boost sums before restricting the
+length velocities.
+
+Changing the signs of 3 and 4 subtracts twice
+their signed actions. In tetrahedron 3 only $f4$
+moves, and it lies outside its marked face. In
+tetrahedron 4 only $f3$ moves, likewise outside
+its marked face. All velocities on each of their
+marked faces vanish. Thus Schläfli gives the two
+finite contributions above, by the single-cell
+regularization of the signed length sum.
+In particular the proof never takes a difference
+of two unspecified infinite angles. Stationarity
+would require
+\begin{equation}\label{pr:NULL_CHORD_GAP:e1}
+H_3=H_4 .
+\end{equation}
+
+\subsubsection{A strict inequality between the two boosts}\label{pr:NULL_CHORD_GAP:s2}
+
+Use signature $(+,+,-)$ in the dual normal
+coordinates of the projected dimension count. For clarity, choose
+regular index a and the other four projected
+points as an affine basis. Write $b_i$ for its
+affine coordinates, $\lambda_i=b_i(P_a)$ at the
+omitted point. Set $q_a=0$ and
+$q_i=\nabla b_i/\lambda_i$ at the other regular
+indices. The three denominators are nonzero.
+The four regular q'$s$ are affinely independent,
+since any three gradients of the basis are
+independent. The normal to the triangle opposite
+regular $i$,$j$ is parallel to $q_i-q_j$, by evaluating
+the affine functions on its three vertices.
+Consequently each of 12,34 is a null chord and
+each cross chord is timelike.
+
+All pairs being causal, the points are totally
+ordered by time. A null pair is consecutive,
+since a sum of two future causal vectors is null
+only for proportional null vectors, which would
+contradict independence. Relabel within pairs
+and interchange the pairs if needed so the order
+is 1,2,3,4. The preceding test then uses the
+first pair for the marked triangle containing
+the two moving edges. Put
+\[
+u=q_2-q_1,\qquad d=q_3-q_2,\qquad v=q_4-q_3 .
+\]
+In the rest frame of $d$, for positive $\tau,a_0,b_0$
+and unit planar directions $e$,$g$, write
+\[
+d=(0,0,\tau),\qquad u=a_0(e,1),\qquad v=b_0(g,1).
+\]
+In particular $1+e\cdot g>0$, since even antiparallel
+spatial projections would make $u,d,v$ dependent.
+
+Define $A_k=-(q_k-q_1)^2$, $B_k=-(q_k-q_2)^2$ for
+$k=3,4$. Both are positive, with $A_k>B_k$.
+The two normals differ, before normalization,
+by the null vector $u$. Thus
+\[
+\cosh H_k=\frac{A_k+B_k}{2\sqrt{A_k B_k}},
+      \qquad H_k=\tfrac12\log(A_k/B_k).
+\]
+This uses magnitudes, so reversing a normal has
+no effect. The rest frame gives
+\[
+\frac{A_3}{B_3}=1+\frac{2a_0}{\tau},\qquad
+ \frac{A_4}{B_4}=1+
+  \frac{2a_0[\tau+b_0(1-e\cdot g)]}{\tau(\tau+2b_0)} .
+\]
+In particular
+\begin{equation}\label{pr:NULL_CHORD_GAP:e2}
+\boxed{\displaystyle
+  \frac{A_3}{B_3}-\frac{A_4}{B_4}
+        =\frac{2a_0 b_0(1+e\cdot g)}{\tau(\tau+2b_0)}>0 .}
+\end{equation}
+This contradicts \eqref{pr:NULL_CHORD_GAP:e1}. The derivative in \S\ref{pr:NULL_CHORD_GAP:s1} has
+absolute value at least
+$\log(A_3 B_4/(A_4 B_3))>0$ in length units.
+The proper algebraic exception used in the mixed-sign test
+has no points on this admissible configuration
+space. In particular the equality test no longer
+requires a sample point or an irreducibility
+argument.
+
+\subsubsection{Combined differential test}\label{pr:NULL_CHORD_GAP:s3}
+
+Keep the pre-existing exclusions of incompatible
+signs, the geometric dimension bounds, the fixed
+parent minors and the other rank requirements.
+The following is a joint statement on the positive
+limiting cone.
+
+\par\noindent$\bullet$ At $\Delta\ne0$ apply \S\ref{pr:FOLD_OBSTRUCTION} after the geometric
+  discard $F+m>4$, counting mixed marks as in
+  that result. The proof permits arbitrary
+  regular time signs.
+\par\noindent$\bullet$ At $\Delta=0$ retain $F+m\le3$ in the convention
+  of \S\ref{pr:NULL_CHORD_GAP:s1}. On mixed regular signs with one minority
+  use the minority argument. The minority tetrahedron can vary
+  one length outside its marked faces. The omitted
+  point enforces the other null equations in the
+  ambient space, the fold plane or the common
+  line, respectively. The resulting test works
+  within development, including two folds.
+\par\noindent$\bullet$ For the two-against-rest split without folds
+  use the mixed-sign test up to its first paragraph. A strict
+  mixed triple exists. Vary its complementary
+  edge freely to test the finite minority boost.
+  For one fold use \S\ref{pr:NULL_CHORD_GAP:s1}--\ref{pr:NULL_CHORD_GAP:s2} above. Two folds leave
+  only three regular signs.
+
+Consequently the limiting differential on the
+indicated strata can vanish only at zero defect
+with all regular signs common relative to the
+development. Both common signs must still be
+retained. No claim of a nonzero derivative in the private lengths alone is made.
+
+\subsection{Restricting the test to fixed parent lengths}\label{pr:PRIVATE_PROJECTED_DERIVATIVE}
+\subsubsection{The projection and its quantifiers}\label{pr:PRIVATE_PROJECTED_DERIVATIVE:s2}
+
+In addition to the geometric list of \S\ref{pr:COMMON_PARENT} take the following finite list of relations. In each pattern of folds, marks and regular signs take the smooth normalized equalities above together with $f=0$. Keep the open nondegeneracy conditions for the chart and the full joint row rank test. One may restrict to a smaller incidence subset \emph{when projecting} as long as the differentiated rows remain the ones just specified. In particular at mixed developed points the differential is of the extended action on regular cells, with folded cells zero on their fold stratum. Requiring a larger tangent for a differential does not require that every vector of it be realized in the smaller subset.
+
+Here are explicit reasons why a finite list suffices.
+
+\par\noindent\textit{1.} With $\rho=1$ the old difference Gram, four normalized heights and the projected distances determine the regular tetrahedral Grams by polarization. The fold, mark and sign equations and finite choices of nonsingular coordinate minors use algebraic operations and order tests, including the unsquared mixed entries of \S\ref{pr:HOMOGENEOUS_IDEALS}. A folded cell contributes zero on its stratum. For a regular one use the inverse of its own three-edge Gram for the barycentric inner products. In particular this inverse does not use the determinant of the full four-edge projected Gram at zero defect.
+\par\noindent\textit{2.} At a null face the action on the stratum is given by omitting the vanishing log term by the signed length identity. The remaining factors are logs of positive algebraic expressions. Every other face has positive squared timelike magnitude in the convention of that formula. This gives smooth extensions for the needed restriction by just omitting the identically zero terms in a neighborhood. Different extensions agree on tangent derivatives. The same construction covers a regular neighbor of a mixed fold. Equations selecting critical ranks use derivatives of these expressions.
+\par\noindent\textit{3.} Consequently the relations are definable in the structure used in \S\ref{pr:COMMON_PARENT}. They involve no lattice variables or integer resolution, and no family indexed by $T$. The fold and mark equations suffice without including a continuum of separate conditions at fixed values of the axial slides. The action on the stratum is independent of those slides.
+
+Apply the finite projection lemma of \S\ref{pr:COMMON_PARENT} with $L$ first. More explicitly, take differentiable cylindrical cells of the relations over the same decomposition of $L$. Discard closures of the base cells of dimension below ten. This is a closed nowhere dense null exclusion by definable dimension. Above each remaining $L$ any chosen point of any relation lies in a cell admitting a differentiable local section through that point. Successively follow graph coordinates and keep each band coordinate locally at its interior value. Write $E(L,w)$ for the independent normalized rows with $f$ appended in ambient private coordinates $w$. Differentiating the section gives
+\[
+\operatorname{im}E_L\subseteq\operatorname{im}E_w.
+\]
+Thus $E_w$ alone has full row rank. By elementary elimination the differential of $f$ on the kernel in $w$ of the other rows is nonzero. In free normalized coordinates this proves
+\begin{equation}\label{pr:PRIVATE_PROJECTED_DERIVATIVE:e1}
+f\ne0\quad\hbox{or}\quad \partial_{z_j} f\ne0
+                   \quad\text{for some private }z_j.
+\end{equation}
+If there is no free coordinate the second alternative is impossible, so the zero has no point over a good $L$. The same argument can be read as transversality to value zero on every fiber, with definability used to remove the closure of the exceptional base values. No regularity of a global section is required.
+
+This is simultaneous over all projected directions in these relations. It gives neither an effective list of exceptional $L$ nor a uniform lower bound on a noncompact stratum. Select the old center as in \S\ref{pr:COMMON_PARENT} inside the additional dense open set. Its availability follows from the open ten-length image there. Use open tests first at the common signs, then at the mixed developments, then on the remaining nonzero-defect pieces, as in \S\ref{pr:NULL_CHORD_GAP}. Include the limiting slide and sign data. The compact cover and subsequent narrowing in \S\ref{pr:COMMON_PARENT} give fixed margins on the selected charts. A cell that becomes folded may approach the limiting test from either permitted sign. The full supplied parent range has to be put in this neighborhood \emph{before} taking the spin limit. This selection preserves room for the one-link construction under its other hypotheses. It makes no assertion about all lengths of a preassigned patch.
+
+\subsection{Widths about the actual moving center}\label{pr:qx}
+Use the first tests and the physical contact calculation of Appendix~\ref{proof:4}. In particular
+at an opposed ordinary contact the two radii are
+controlled by their sum. Do not continue a physical
+opening through a negative modulus. At a regular
+pair of escaping ends hold the first modulus and
+write $e=v-b_*$ for the second modulus minus its
+section value. At a mixed mark use the folded
+slide and a spatial projection $p$ with
+$b_*=\pm p\,\xi$ times a smooth positive unit,
+$\xi=\operatorname{sech}H$. This $p$ is a scalar,
+distinct from the cut tuple.
+\par\noindent$\bullet$ On a double fold use the two slides of \S\ref{pr:SCALED_POSITIVE_CUT}.
+Write $\alpha_i=\operatorname{sech}(H_i-h_i^0)$
+for $i=a,b$, $\eta^2=\alpha_a^2+\alpha_b^2$.
+Write the two spatial projections as
+\begin{equation}\label{pr:qx:e2}
+(P_a,P_b)=t(\alpha_b,\alpha_a)/\eta
++s(\alpha_a,-\alpha_b)/\eta^2 .
+\end{equation}
+Thus $s=\alpha_aP_a-\alpha_bP_b$. Keep $s$ as
+a \emph{formal} column at both ideal ends in the
+first errors before making \eqref{pr:qx:e2}. In particular
+do not take a minimum of the norm of $ds$ there.
+The divided column is nonzero by \eqref{pr:rj:e1}.
+The difference of the predicted signed directions
+for 13 and 12 across the seam has zero other
+columns at both ends and its $s$ coefficient there
+is proportional to $n\times(e_{13}-c e_{12})$,
+nonzero by the old triangle. The two signed
+centers may be at opposite ends.
+
+Write a for ordinary large deviations and $w$ for the
+130 old deviations. Center them by translation
+from their values at the leading readings and five
+completing entries, keeping the additive complementary
+$L$ entries and actual cut displacement among $w$.
+These section readings can then be parametrized by
+ten tangent lengths $L_t$ and five private coordinates,
+six before imposing $s$ in \eqref{pr:qx:e2}. In particular varying $w$
+at fixed section readings changes \emph{no} large entry.
+This is why $w$ can have width $J^{-1/2}$ in a test
+containing terms of size $JR$. In solving for the
+section one uses the unsquared spatial reading at
+a mixed contact. Differentiating only its square
+at $p$ zero would lose this coordinate.
+
+\subsubsection{First locate the contribution with coarse widths}\label{pr:qx:s2}
+
+Use the first transfers of \S\ref{pr:SCALED_POSITIVE_CUT} before dividing
+by any small slide size. For clarity, the tested array
+consists of real and imaginary parts of the ordinary
+gradient of the full exponent in inverse square-root
+units, the weighted alignment errors and the scaled
+cut displacement. Ordinary means that no singular
+modulus derivative is used. Alignment errors have
+weights $\sqrt{JR}$ or $\sqrt J$ according to their
+legs. Keep all raw spin rows. On an annulus of test
+size $A\ge1$ the initial decay is faster than any
+fixed inverse power of A, after the choice of
+transfer orders. Indeed use the cut Schwartz bounds,
+the actual exponential loss, or transfer against
+the scaled gradient divided by its squared norm.
+All higher ordinary scaled derivatives of the
+exponent from order two have bounded size, using
+the leading independence in the coordinate construction and
+$\gamma(1+\log J)=o(1)$. This argument applies on
+enlarged smooth supports. Retain $A\le J^{1/32}$ and
+denote by $B_0$ one plus the sum of the absolute
+logarithmic and rapidity box indices. The initial
+polynomial truncation gives $B_0=O_K(1+\log J)$
+with $K$ fixed.
+
+Put $h'=C_T(A+B_0)/\sqrt J$, $q=A/\sqrt{JR}$.
+Normalize the tested array once more by dividing
+by $\sqrt{JR}$ and call it $E_\gamma$, of size
+$O(q)$. At zero coupling use the same tests and
+write $E_0$. The perturbation in this normalization
+is $O(\gamma B_0)$ in the large rows, and
+$O(\gamma B_0/\sqrt R)$ in the old ones. The first
+inverse, followed by the old block alone in \S\ref{pr:SCALED_POSITIVE_CUT}, gives
+\begin{equation}\label{pr:qx:e3}
+|a|+|w|+|e|+|s|\le h'.
+\end{equation}
+Absent rows are omitted throughout. At opposed pairs
+include both actual radii among the errors. At fixed
+section data and \emph{all} actual small moduli the
+diameter in $(a,w/\sqrt R)$ is $O(q)$. Indeed the
+limiting derivative in these columns is injective,
+and its variation from the central derivative on
+a small unscaled chart is small by smoothness and
+the block scaling. The perturbation derivative is
+$O(\gamma B_0)$ with these moduli held. Integrate
+on segments with the same section and moduli to
+obtain the diameter, without any smallness
+condition on the translated center relative to $q$.
+
+Now write $L_t=L_0+v_0/\sqrt J$. Its Jacobian
+cancels $J^5$ and \eqref{pr:qx:e3} bounds $|v_0|$ by
+$C(1+A+B_0)$ on the kernel. Each delayed second
+width costs $C h'(|b_*|+h')$ by $v\,dv$.
+A forced pair costs $C(h')^4$ in place of one
+delayed width and a bounded first integration.
+On a double \eqref{pr:qx:e2} has Jacobian $1/\eta$ and $s$
+costs $O(h')$. The weight after that width in
+$dt\,dH_a\,dH_b$ is
+\[
+W_s=\alpha_a^2\alpha_b^2/\eta .
+\]
+Here the polar density $u\,du$ at an end becomes
+a bounded smooth factor times $\alpha_i^2\,dH_i$.
+In a bounded $H$ chart use a bounded factor of that
+same order. Changes to a bounded nonbase origin
+multiply a small polar radius by a positive smooth
+unit. The Jacobian in \eqref{pr:qx:e2} is at fixed slides and
+$L_t$.
+
+With $j$ delayed widths, $j\le4$ and $j\le2$ on
+the double, this leaves the initial power
+\begin{equation}\label{pr:qx:e4}
+J^{255/2}R^{80}(JR)^{-(180-j)/2}J^{-(130+j)/2}
+\le J^{-55/2}R^{-8}.
+\end{equation}
+Here and below polynomial factors in A are paid
+by transfers. Integrating fixed log powers at a
+second radius near zero is legitimate by keeping
+its actual density on dyadic boxes and summing
+its upper size times its interval length. A first
+radius retains $u\,du$, a mixed slide retains
+$\xi^2\,dH$ and on the double $W_s$ decays
+geometrically. The $v_0$ range costs only a
+fixed polynomial in the same indices. Thus \eqref{pr:qx:e4}
+is uniform on the polynomial cap. For the
+following discards even a fixed power of
+$1+\log J$ is harmless.
+
+\emph{One threshold for the intermediate positive part.}
+Take $c=\lambda^{-3/8}$. Discard the opposed pairs,
+and the respective unions of first ordinary radius
+$u\lesssim c$, mixed $|p|\xi\lesssim c$, and double
+$\eta\lesssim c$. Use smooth overlap. Their extra
+factors in \eqref{pr:qx:e4}, before log losses, are bounded by
+\[
+(h')^3,\qquad c^3+h'c^2,\qquad c^2+h'c,\qquad c^3 .
+\]
+The ordinary integral uses $u(u+h')\,du$.
+At a mixed end integrate $\xi(|p|\xi+h')\,dp\,d\xi$
+for $|p|\le C\min(1,c/\xi)$, splitting at $\xi=c$.
+On bounded slide intervals integrate in $p$ directly.
+For the double, $W_s\le\min(\alpha_i)^2\max(\alpha_i)$
+in the logarithmic measures. Each thin estimate
+is valid after the first transfers. No derivative
+of these windows was used to obtain \eqref{pr:qx:e3}.
+
+Multiplying \eqref{pr:qx:e4} by the old prefactor
+$J^{-789n_{\rm link}-813/2+12}\lambda^{-r/2}\mathscr L^{3/2}$
+of Proposition~\ref{app:outer} and dividing by $P_J$ costs
+$R^{-8}\sqrt\lambda\,\mathscr L^{3/2}$.
+Uniformly $h'=O_T(\lambda^{-15/16})$ on the retained
+first annuli for large $J$. In $P_J$ units, even the
+largest discard therefore costs at most a log
+power times
+\begin{equation}\label{pr:qx:e5}
+R^2\sqrt\lambda\,c^2\le \lambda^{-1/20}.
+\end{equation}
+
+\subsubsection{A diameter for all the deviations on the remaining set}\label{pr:qx:s3}
+
+Here $R\le\lambda^{1/10}$. On the remaining part
+each predicted second radius satisfies $b_*\gtrsim c$
+by \eqref{pr:qx:e3} and positivity of the actual radius. On the
+double $\eta\gtrsim c$. One of its two secants
+can still be much smaller than $c$. Fix $L_t$, the
+private coordinates other than $s$, and the slide
+readings in \eqref{pr:qx:e2}. Put
+\[
+Z=(a,e,s,w/\sqrt R).
+\]
+The following estimate is on \emph{raw} tests. For
+any two tested points in a sufficiently small chart,
+\begin{equation}\label{pr:qx:e6}
+|Z_1-Z_2|\le Cq .
+\end{equation}
+
+To prove this first use the factored compact errors
+of the coordinate construction, in the form $E_0=\mathcal A Z$. Here are the
+derivative details. In unscaled coordinates the
+large rows before division by $\sqrt{JR}$ arise
+from large variations of the leading action plus
+$1/R$ times variations of the old action in those
+same entries, after extracting the common scale.
+The normalized old rows have weight $1/\sqrt R$.
+In the leading functions there is no $w$. The $w$
+coefficients in the large rows thus carry $1/R$
+before rescaling $w$, those in the old rows carry
+$1/\sqrt R$. The same bookkeeping applies to
+the two groups of alignment errors and the cut.
+Consequently the columns of $\mathcal A$ and
+their ordinary unscaled derivatives are bounded
+on compact sections before \eqref{pr:qx:e2}. For the $s$ column
+this uses the actual analytic division by $s$ in
+\S\ref{pr:POSITIVE_CONTACTS}, including the two-end case. At a
+finite slide the coordinate change is regular.
+The central matrix is uniformly left invertible
+on sufficiently small charts by the first tests
+above, with the formal $s$ column at a double end.
+
+On the segment between the two points all unscaled
+offsets stay $O(h')$. The $P$ variation due to $s$ is
+$O(h'/\eta)=o(1)$, so take a slightly enlarged box.
+First radii and sliding end moduli are either held
+or a held small size times a smooth positive unit.
+Every predicted second radius remains at least a
+fixed multiple of $c$ on that segment. For instance
+at the double the only possible additional mark
+is ordinary, with prediction equal to a held first
+size times a positive unit. Equivalently the
+general change bound $O(h'/c)=o(c)$ suffices.
+Thus all second radii stay positive. We have
+\[
+\|\partial_Z\mathcal A\|\le C\sqrt R/c,\qquad
+\|(\partial_Z\mathcal A)Z\|\le C\sqrt R\,h'/c=o(1).
+\]
+The factor $\sqrt R$ allows the derivative in
+$w/\sqrt R$, and $1/c$ the conversion from $s$
+in \eqref{pr:qx:e2}. The entire compact derivative is therefore
+close to the fixed injective matrix by shrinking
+the original unscaled charts and then taking
+large $J$. More explicitly, at $s$ zero the change
+of the partial section in any direction keeping
+$s$ zero lies in the kernel of the first errors.
+Thus a change of the section coordinates used
+when varying $s$ leaves its column unchanged at
+that point. At two ideal ends the divided
+coefficient has this same property by continuity
+before \eqref{pr:qx:e2}. The factorization is used here to
+bound its variation off $s$ zero.
+
+For the actual gradient perturbation take the
+raw ordinary row first. Its extra terms, divided
+by $\gamma$, are smooth functions or smooth
+coefficients times explicit log moduli. A second
+radius logarithm costs at most $C/c$ in the
+unscaled variables. A logarithm of either held
+slide modulus has only the derivative of the
+log of its smooth unit, even when that modulus
+is much smaller than $c$. The logarithms themselves
+cost $O_K(1+\log J)$ on this segment by the initial
+truncation and these comparisons. Hence
+\begin{equation}\label{pr:qx:e7}
+\|\partial_Z(E_\gamma-E_0)\|
+\le C_K\gamma\sqrt R(1+\log J)c^{-2}
+\le C_{K,T}\lambda^{-1/5}(1+\log J)=o(1).
+\end{equation}
+One factor $1/c$ allows the log derivative and
+the other the slide conversion. These are
+derivatives of the test as a map, \emph{after}
+the first transfers. There is no integration by
+parts in a small radius. Integrate the derivative
+on the segment and compare with the fixed left
+inverse. The two endpoint tests are $O(q)$.
+This proves \eqref{pr:qx:e6}.
+
+\subsubsection{Differentiate the density, then use the diameter}\label{pr:qx:s4}
+
+The volume in \eqref{pr:qx:e6}, with the Jacobian of the old
+rescaling restored, gives the power
+\begin{equation}\label{pr:qx:e8}
+J^{255/2}R^{80}(JR)^{-180/2}J^{-130/2}
+=J^{-55/2}R^{-10}.
+\end{equation}
+The remaining weights include $u^2\,du$ at an
+ordinary pair since $v\asymp b_*\asymp u$, and
+$|p|\xi^3\,dp\,dH$ at a mixed pair. Keep $W_s$
+at \eqref{pr:qx:e2}. These absorb every fixed power of the
+corresponding box indices. To apply \eqref{pr:qx:e8} in the
+real comparisons integrate the first variables
+\emph{after} differentiating the density. In
+particular \eqref{pr:qx:e6} need not estimate any derivative
+of a sublevel volume.
+
+Here are the derivative costs. Extract the
+unshifted exponential of the signed phase at
+$L_0,s=0$ and zero other deviations. Put
+$\eta=1$ off the double. The allowance per
+adapted derivative in the remaining weight is
+\begin{equation}\label{pr:qx:e9}
+V=R/\eta\lesssim\lambda^{19/40},\qquad
+V/\sqrt\lambda\lesssim\lambda^{-1/40}.
+\end{equation}
+For this statement use the fields of \S\ref{pr:SCALED_POSITIVE_CUT}
+holding $a,e,s,w,v_0$ fixed. In particular the
+kernel sees $v_0+\sqrt J(L-L_t)$ with additive
+old deviations. The central small radii change
+by their own order in each fixed derivative,
+by the normalized $Q$ or mixed coordinates.
+Use absolute slides for old derivatives in
+the matched charts and relative slides on
+the radial sections off the matches. At fixed $s$
+the normalized projection change in \eqref{pr:qx:e2} costs
+$O(|s|/\eta)$ to every fixed order. This also
+bounds the shift when interpolating to $s$ zero.
+The cutoffs at $c$ have bounded derivatives in
+these fields.
+
+\par\noindent$\bullet$ By the quadratic and linear divisions in the coordinate construction,
+each positive fixed derivative order of the
+compact exponent costs $O((A+\sqrt R B_0)^2)$
+and that of the raw scaled rows costs
+$O(A+\sqrt R B_0)$, with log powers allowed.
+For derivatives hitting the transferred
+coefficients use the quotient rule as in
+the differentiated bounds below. Only hit factors pay the derivative
+cost, so increasing the initial transfer
+order absorbs the fixed polynomial in A.
+\par\noindent$\bullet$ At a second modulus the shifted log
+$\log(1+e/b_*)$ costs $O(|e|/b_*)$ with these
+derivatives. Its central coefficient per
+$\lambda R$ is $O(b_*^2)$. Indeed with
+incident projections $s_i$, old triangle
+edges $e_i$, private ratios $D_i$ and old
+doubled area $F$, the signed planar area sum gives
+$\sum s_i=F/R$ and $D_i^2=s_i^2+Q|e_i|^2$.
+Hence
+\[
+\sum\operatorname{sgn}(s_i)D_i-F/R
+= Q\sum |e_i|^2/(s_i+\operatorname{sgn}(s_i)D_i).
+\]
+All denominators are separated and $Q=O(b_*^2)$.
+On the double the common labels give
+$Q=(\alpha_a P_a)^2$ for both slide logs.
+No constant old term is left multiplying
+an unrestricted log.
+\par\noindent$\bullet$ Other coefficient changes cost $O(h')$
+against the retained logs at the partial
+section. Interpolate in $s/\eta$ and then
+in $L_t-L_0$, with the
+same radius controls on enlarged supports.
+The resulting total exponent change and
+its adapted derivatives cost at most
+$C\lambda R B_0(h'+|v_0|/\sqrt J+|s|/\eta)$.
+This is bounded by $V$ times a fixed polynomial
+in $A,B_0$. There is no replacement of this
+exponential by one.
+
+This proves the density estimate of the differentiated bounds below
+with the powers \eqref{pr:qx:e8}, \eqref{pr:qx:e9}, using \eqref{pr:qx:e6} at each
+parameter value on the enlarged supports. This estimate keeps the weights from both slides. In
+particular no assertion of an unweighted $O(R)$
+per derivative independent of the two slides
+is needed. Even $W_s/\eta^3$ need not decay on
+comparable deep ends. We use the small ratio
+in \eqref{pr:qx:e9} for high orders and integrate the loss
+of a half power of $\eta$ below.
+
+\subsubsection{Restoring the exterior norm}\label{pr:qx:s5}
+
+Use frequency $\mu=\lambda R$. Off common
+developments the needed geometric test is the
+\emph{joint} stratum test of
+\S\ref{pr:PRIVATE_PROJECTED_DERIVATIVE} the coordinate construction,
+\S\ref{pr:FOLD_OBSTRUCTION} and
+\S\ref{pr:NULL_CHORD_GAP}, including the
+enlarged strata at mixed signs. At the limit
+$\rho f(z)$ modulo a radial constant, either
+the radial derivative or a mixed derivative
+in $\rho,z_i$ is separated. The $z$ coordinates
+include the ten $L_0$. Use persistence on
+the finite cover by \S\ref{pr:SCALED_POSITIVE_CUT}. In the first
+case one transfer costs $O(V/\mu)$. In the
+second square the radial integral and transfer
+twice in $z_i$. The first derivative of the
+phase difference dominates $|\rho-\rho'|$
+and the next two are bounded by a constant
+times that distance. Thus after \eqref{pr:qx:e8} the kernel
+costs a constant times
+\[
+\min(1,V^2/(\mu^2|\rho-\rho'|^2))
+\]
+against the squared weights. The row integral
+is $O(V/\mu)$, giving $O((\lambda\eta)^{-1/2})$
+in the length norm. If the selected variable
+is private use Cauchy--Schwarz on its bounded
+interval. Take fixed translated Fourier tests
+as in \S\ref{pr:SHIFTED_EDGE} first and
+sum their seminorm costs by increasing the
+input Schwartz order. This permits the test
+supremum inside the length norm in Proposition~\ref{app:outer}.
+Apply that estimate with its old logarithmic
+loss as in \S\ref{pr:qx:s2}.
+
+On common developments restore the actual old
+phase. Use \S\ref{pr:SCALED_POSITIVE_CUT} and
+\S\ref{pr:STELLAR_HALF_ANGLE}
+\S\ref{pr:SLIDING_DEFICITS}
+for the phase $\lambda S_{\rm old}+\mu u^2 C_R$.
+Here $u$ denotes the scalar defect, the difference
+of the time lift and signed height, or
+$t\sqrt{1-\operatorname{sech}d}$ with
+$d=H_a-H_b$, respectively. Use the separated
+coefficient or its simple zero in a height or
+angular variable as in \S\ref{pr:rf}. In particular
+for small $d$ the derivative near a zero uses
+the sum of the relative slide rapidities,
+keeping $d$ fixed. These are inputs on the
+real phase, independent of the width proof.
+
+On dyadic boxes of $\omega=\mu u^2$ use
+the logarithmic scalar away from a zero
+and the specified transverse field near one.
+For $\omega\ge\sqrt\lambda$ each transfer gains
+$O(\lambda^{-1/40})$ by \eqref{pr:qx:e9}, enough at high
+fixed order even for all old widths at fixed $h$.
+Below this threshold take the better of zero
+and one transfer. Remaining old derivatives
+cost at most $\sqrt\lambda$ per order since $u$
+is held in these derivatives. On signed old
+annuli at distance $Z'/\sqrt\lambda$ from
+a critical point the scaled gradient dominates
+$Z'$ by the old Hessian. Repeated old transfers
+absorb the annular volume for $Z'\ge1$, with
+direct integration on the inner ball and
+the ordinary gradient test off the stationary
+patches. This costs
+\[
+C\lambda^{-r/2}\min(1,V/\omega).
+\]
+Integrate the minimum in the scalar. The cost
+is $O(\sqrt{V/\mu})$, with one extra factor
+$\mathscr L$ on the double from the integral
+of $\min(1,\sqrt{V/\mu}/|d|)$ near zero.
+
+In either comparison
+$W_s/\sqrt\eta\le\min(\alpha_i)^2\max(\alpha_i)^{1/2}$
+is summable on the unit slide boxes with all
+fixed log powers. Thus the remaining factor
+$\lambda^{-1/2}$ pays the mismatch in \S\ref{pr:qx:s2}
+with \eqref{pr:qx:e8} in place of \eqref{pr:qx:e4}. Thus the positive annuli cost $O_T(R^{-8}\mathscr L^{3/2})$ in the lower range and $O_T(R^{-8}\sqrt\lambda\,\mathscr L^{3/2})$ above it.
+
+\subsection{One small direction on either ray}\label{pr:HELD_SHELL}
+Use $n=N_{opq}$, $m=n/J$, $\delta=m/R\le\delta_0$ and $\Lambda=\gamma n$. Use all nineteen other active labels and the parity projection of \S\ref{pr:ri} including the held bit. Write $v=q-p$, $\ell=|v|$, and project the three other vertices off $v$ to $U_i$, with $U_0=0$. The allowed rays have a strict limiting projected tetrahedron. The leading coefficient of the opposite height is nonzero by the parent exclusions. With $p$ placed at the origin use the exact finite section.
+
+\paragraph{The exact section and the powers.}
+
+At zero missing weight use $o=\tau v$, $\tau=R b_*$ with $0<c\le |b_*|\le C$ on either exterior ray. Use the actual finite-R areas. For example the two subareas on pqi are $|\tau|,|\tau-1|$ times its area. Their signed difference closes with that old leg. The projected oriented planes give transport and closure including the degenerate ports. The compact first derivatives vanish on the section after the matched characters are stripped. In adapted oriented plane frames each transport is a normal boost times fixed incidence signs. The additional slides act on the three occupied lines by positive magnitudes in the parallel gauges, leaving the compact spin steps unchanged. At the cut use the opposite endpoint connection forms from the parent as in Proposition~\ref{app:outer}. Inverting an individual regular lift by conjugating self-dual columns leaves rest data and compact multipliers unchanged. These are the axial first equations, with \emph{zero} coupling in the compact part. Each nonmatching discrete choice can instead be rejected at the active step.
+
+Pin one strict nonbase frame in each child, changing projective variables simultaneously. Divide out the ten seam rotations by smooth local slices, using an incidence frame when the directions are axial. Parameterize the section by $L_t,b_*$ and the six slides. Six of the growing spins serve as coordinates together with five completing entries in $L_t$. At infinity their normalized limits are
+\[
+|b_*|\, |v|\,|U_i-U_j|,\qquad U_0=0,\quad 0\le i<j\le3 .
+\]
+The squared distances parameterize the full three by three projected Gram, which varies freely in the old metric. Take as completion $|v|^2$, the three axial squared-length contrasts $L_{pi}-L_{qi}$ and one squared length $L_{p1}$. They determine the axial positions and one nonzero projected scale, and hence $|b_*|$ and all remaining lengths from the six readings. This inverse persists through $1/R=0$ on either sign chart. Allow five additional complementary length shifts by fixed additive coordinates, so $L=L_t+Ew_L$ with $E$ fixed. In particular replacing $L_t$ by actual $L$ at fixed deviations has Jacobian one in these coordinates.
+
+Let a denote the large deviations, $w$ the old deviations including $w_L$ and $p-p_0(L)$. Use the three paired differences divided by JR as independent variables in a, displaced from their exact collinear values. This is after extending and integrating the active grids. No smaller difference window is used. The direct count is
+\begin{equation}\label{pr:HELD_SHELL:e4}
+\begin{aligned}
+  \dim a &=5\cdot3\cdot6-10\cdot3+2\cdot3\cdot9+9-6-6=111,\\
+  \dim w &=5\cdot6+10\cdot2\cdot2+35+10-5=110 .
+ \end{aligned}
+\end{equation}
+The large frame count has already removed the five nonbase pins, and the old count includes the five old base motions. The last two subtractions in the first line remove the six representative spins and six slides. outside the recovered length integral the power is
+\begin{equation}\label{pr:HELD_SHELL:e5}
+J^{47+9+9+35/2}R^{45}(1+n)^4 .
+\end{equation}
+There are 27 large and 20 crossing wedge dimensions, nine large face factors, nine large differentials and the cut normalization of Proposition~\ref{app:outer}. Thus $45-111/2=-21/2$. Inserting another 27 coherent resolutions would add 54 columns and the compensating 27 powers of $JR$.
+
+\paragraph{Regularity through an axial end.}
+
+At each axial incidence orient the two large paths in the same incidence sense by the fixed incidence order, retaining the constant signs. In common coordinates their projective columns $Z$ are independent. So are their normalized image lines $Y$. Normalize local representatives so the map is
+\[
+H=Y\,\mathrm{diag}(c,c^{-1})Z^{-1}
+\]
+with the determinant condition understood. The log magnitude and compact argument of $c$ complete these coordinates. The two inverse squared norm factors cancel their magnitude powers and conditional Haar is translation invariant in the log and argument. This follows at fixed $Z$ by right diagonal multiplication in that basis. The compact large action is independent of the magnitudes off the section as well. At equal weights the diagonal arguments cancel. Unequal weights give the relative turn paired to the difference. Use the angle without a coupling-dependent shift.
+
+At an end one may equivalently take the ordinary singular decomposition of $H$ relative to the bounded pin with a positive exponential modulus $u$ and use pole charts on the two large wedges. Here are details on the equivalence used below. In the singular bases, with diagonal proportional to $(1,u)$, the source columns near the two poles are $(1,z_1)$ and $(u z_2,1)$. Their normalized image lines have slopes $u z_1,z_2$ respectively. Bounded changes at the other endpoint act by smooth projective changes. In the reverse direction $|c|^{-1}H$ (or the interchanged formula) has a nonzero rank-one limit at $|c|^{-2}=0$. Its singular directions are smooth by the simple singular value, and $u=|c|^{-2}$ times a positive smooth unit. Read $z_1$ at the first input and $z_2$ at the second output. This gives inverse smooth charts through the ends, including the compact turns. On the section either radial coordinate can be calibrated to the incidence reading $r_{ij}=\operatorname{sech}(H_{ij}-h_{ij})$ of \S\ref{pr:HELD_ANGLES}. Here $H_{ij}$ denotes the signed slide, with origin $h_{ij}$ at the flattened pin. Below keep the column reading fixed in the fast derivatives. At finite $H$ use an ordinary regular chart.
+
+At the old paired point with opposite to occupied magnitude ratio $l$ use the slope $Cz$ at input and $S O z$ at output in these columns, with $C=(1+l^2)^{-1/2}$, $S=l C$ and $O$ a rotation. The density supplies $l C^2$ times a smooth bounded factor, hence $O(r_{ij})$ per log interval. No old action depends on a small projective point. The small wedge may see two large boosts. The scaled relative matrix has nonzero rank-one limit because the possible null endpoints perpendicular to $U_i,U_j$ are distinct by their positive two-plane Gram. Its singular ratio is the product of the participating moduli times a smooth positive unit. Thus \S\ref{pr:HELD_ANGLES} gives one more factor $r_{ij}$ per escaping incidence in occupied charts. Outside these charts the integrated positive density is bounded by the same product times a polynomial in $B_0=1+\sum|\log r_{ij}|$, by the distance over its hyperbolic sine. In particular the combined density in escaping angular coordinates is bounded by
+\begin{equation}\label{pr:HELD_SHELL:e6}
+C B_0^C\prod r_{ij}\,dr_{ij} .
+\end{equation}
+The compact normalized maps extend smoothly through the moduli. The actual boost phases have explicit logarithms with smooth coefficients. Only bounded rapidities and directions with bounded logarithmic increments of the small moduli enter the first transfers.
+
+\subsubsection{Two independent sets of rows}\label{pr:HELD_SHELL:s3}
+
+Use as first rows the real alignment errors and the real and imaginary parts of the actual exponential gradient in the corresponding variables, before taking absolute values. Add the cut displacement to the old errors. We first establish the needed \emph{unscaled} minors at zero coupling, $1/R=0$, $n/(JR)=0$. For the large gradients divide by JR, and for the old gradients divide by $J$. Take derivatives in a and $w$ at fixed six representatives, completing entries and slides, with the cut displacement as an independent variable. Thus the large part is independent of $w$. The compact normalized rows are smooth in $1/R$. To see the old rows have a limit, the large terms see only large paths, with no motion of their data in $w$, and the cut compensation occurs only with the old terms. Choose the small projective variables using the actual large frames so their term is independent of $w$ too.
+
+\paragraph{The 111 large columns.}
+
+At fixed large lengths and fixed equal-pair turns first take the angular part. There are 105 such columns. Zero loss to first order identifies the two copies of every rest ray. Projective rows transport the full projectors to first order by the connection identity of \S\ref{pr:HELD_ANGLES}. Frame rotations impose closure. These assertions at a finite reference slide suffice for the leading test at every slide, since the compact large action, the large alignments and their a derivatives in column coordinates are independent of the diagonal magnitudes. At equal pair weights the compact turn is also a symmetry. The common rotations can be restored by invariance, and the pinned node by a common frame change. In particular it is legitimate to use the angular calculation below at zero coupling. Here is its direct-trace version.
+
+At each strict triple the fixed lengths and closure fix the three directions modulo rotation. At each pair the two opposite directions are likewise fixed modulo rotation. Subtract the corresponding rotations. With fixed rays the variations of neighboring frame generators differ along the complex line of the transported axis, by differentiating the rank-one projector. Conversely the projective source is already fixed by the frame and one endpoint. The axis lines are the self-dual images of $v\wedge e$ for complementary old edges $e$. The linear map from the complex quotient by $v$ to these self-dual coordinates is invertible since contraction of the dual with $v$ vanishes while contraction of the original is $v^2e-(v\cdot e)v$. In a regular child a generator cycle of length three therefore has three independent lines. All generators are common. In a flat child the two degree-three nodes have difference on the opposite edge line, and the path through a degree-two node puts the same difference on a distinct line, so it is zero. Each remaining node can move only along its own complex axis. Its real boost is a held slide and its compact change is either the common port rotation or the relative turn. This proves the angular injectivity with the stated gauges. At an independent regular reversal use complex conjugation in that child'$s$ frame calculation, leaving real rest data fixed.
+
+Restore the three differences and three relative turns. The turn row against each difference is a nonzero imaginary constant, with zero against the fixed-length angular block and the turns themselves, since it differentiates the two reciprocal scalars. Hence a null first has zero differences. The angular test now applies. The three difference rows then give zero turns. This gives 111 independent real columns using only large errors and gradients.
+
+\paragraph{The 110 old columns.}
+
+Fix these large variables in the limit. A zero of the linear cut error has $\delta p=p_0'(L)\delta L$. Thus all five old base tetrahedra have the metric changes of the same old lengths. In particular each of their four old directions is prescribed in the old rest frame. If a cut row is restored from the outside description, differentiate Proposition~\ref{app:outer} on this metric section. No equality of fixed-L Hessians off this section is used.
+
+Use the seven strict old transmissions before imposing any paired old projective equation. At these transmissions the old projective equations and loss restore equality of the full ordered old triangle bivectors. The nonbase frames here are fixed in the large slice. When the geometry of a regular child uses the other lift, conjugate all its self-dual transport equations, including their variations. All rest columns are real. One can thus express the seven equalities in the original common developed coordinates, independently of the two choices. Each transmitted triangle in a placed old base stays in the prescribed three-plane spanned by $v$ and its two reference sides.
+
+Project the two complete bases $p123,q123$ to $v^\perp$. The two face planes meeting along an edge project to planes intersecting in its given line, by independence of the three projected vectors. Edge addition makes the projected placements multiples of the reference, one scale per base. The ordered rim bivector fixes the two scale changes to be equal, and its axial components fix the differences of the rim heights relative to the two origins to be the same for all three vertices. The two placements join with one unknown axial separation $D$. In the mixed base pqij use the two strict triangles pij and qij. The squared norm of the difference of their ordered parallelogram bivectors is
+\[
+D^2 L_{ij}
+       -\tfrac14[(L_{pi}-L_{qi})-(L_{pj}-L_{qj})]^2 .
+\]
+Compute it also in that base with $D^2=L_{pq}$. All other entries agree and $L_{ij}>0$, so the separation is fixed to first order. The five completing data now force the entire length change to vanish by \S\ref{pr:HELD_SHELL}. The two nonparallel ordered triangles also fix each mixed base placement. An infinitesimal Lorentz transformation preserving the two bivectors preserves their spatial three-plane and has zero spatial rotation there. Thus all old base motions are fixed. The strict projective changes follow by alignment.
+
+For the remaining six old slopes the opposite bounded endpoint losses force $Cz=0$ at each. If $C$ vanishes, use the actual projective gradient at that endpoint. On the surviving coordinates the seam quadratic, up to rotation, conjugation and a nonzero common weight, is
+\[
+(|z|^2+|w'|^2)/2-\overline{w'}z .
+\]
+Indeed the opposite endpoint and scalar-normalization derivatives through the input slope vanish for $C=0$, and $S=1$ there. Here $w'$ denotes the other slope, set to zero if already fixed. Each single-end restriction has identity Hessian in real coordinates. For both ends, loss forces $z=w'$ and the imaginary cross term then forces zero by its nondegenerate alternating pairing against an independent slope variation. This covers simultaneous ends including different choices of occupied index. Thus the old columns are injective without a boost coefficient on the axial spin rows.
+
+Consequently one can select 111 large and 110 old real rows with invertible triangular differential in $(a,w)$ on the section. These are drawn separately from the two scales. Neither a complex determinant evaluated at a shifted critical point nor a lower bound for the real loss alone is required.
+
+\subsubsection{Transfers and the order of taking slices}\label{pr:HELD_SHELL:s4}
+
+On regular nonzero small overlaps write the negative exponent, up to constant characters, as
+\[
+\mathcal H= JR(f-i\gamma b_1)+J(g-i\gamma b_0)+n(F-i\gamma\psi).
+\]
+Here $f$ uses only the nine large paths, $g$ the crossing paths and compensation, $F$ the small trace. Besides the large and old first gradients, for $n\ge1$ use the gradient in the six \emph{small projective} coordinates alone divided by $n$, together with their three seam alignment errors. These are the angular tests of \S\ref{pr:HELD_ANGLES}. Take no derivative in the held spin and require no small-trace rapidity equation. Denote the three groups of unscaled rows by $E_a,E_w,E_s$. For example the large gradient includes $(n/(JR))\partial_a(F-i\gamma\psi)$. Their compact versions omit every term with $\gamma$, retaining $n$ in the compact gradient. Use smooth local logarithms only on nonzero factors.
+
+Include also the large projective rows at fixed physical frames in normalized relative singular charts at escaping incidences, divided by JR, in $E_a$. These extra tests will only be used in \S\ref{pr:rm:s2}. To see they are available, take a large projective variation in those coordinates, holding the frames and all other physical projective points fixed. In physical singular coordinates it acts on that one large wedge and its neighboring overlaps only. It has bounded coefficients in the column charts, including bounded increments of the logarithmic slide. Indeed the two chart systems of \S\ref{pr:HELD_SHELL} have radial parameters differing by smooth positive units. For an old pole one can read the normalized slope at whichever end has the larger coefficient $C$ or $S$, also a smooth coordinate change with bounded inverse. The small singular charts may be taken in the physical frames from the start. The seam quotient can use the same compact slice in both, or restore the compact gauge in taking these rows. Thus their scaled transfers are permissible. In particular differentiation at fixed columns alone is not being identified with a physical projective derivative at fixed frames. Use no extra row in the selected square minors.
+
+Take dyadic sizes $A\ge1$, including the unit ball, of
+\begin{equation}\label{pr:HELD_SHELL:e7}
+\sqrt{JR}|E_a|+\sqrt J|E_w|+\sqrt n|E_s|.
+\end{equation}
+The actual scaled second and higher exponent derivatives in the transfer variables are bounded up to fixed powers of $B_0$. In particular the large to small cross derivative costs $O(\sqrt{n/(JR)})$ apart from bounded log factors. The old to large entry is $O(R^{-1/2})$, with no small to old interaction. Higher derivatives obey the same bounds since each sector is smooth in its original coordinates and the logs enter with $\gamma B_0=o(1)$. Positive scaled derivatives of the scaled mismatch and test rows are bounded in these directions. The recovery kernel costs a bounded derivative in the old units and the large derivatives do not move $L$. Restrict to smooth annuli in \eqref{pr:HELD_SHELL:e7}. A large mismatch is paid by the exponential, large $W$ by Schwartz decay and a large scaled gradient by integrating by parts with its conjugate divided by its squared norm in the scaled variables. Each such transfer gains at least one inverse A by the derivative bounds. One therefore has arbitrary $A^{-M}B_0^{C_M}$ decay against the remaining volume on the enlarged annulus, choosing fixed orders and test seminorms sufficiently large.
+
+For $n=0$ omit the small rows and integrate the full positive small measures. For a separated small overlap failure differentiate the exact powers as weights with the auxiliary a,$w$ transfers alone, at polynomial $n$ cost against exponential decay. At large relative separation outside the two small pole charts use the azimuthal gap of \S\ref{pr:HELD_ANGLES} when the overlaps are close to unit. At fixed singular input latitude, differentiation of the normalized output and of its log stretch in the separation is bounded in positive orders by the logistic formula in \S\ref{pr:HELD_EDGE}. Likewise the positive density derivatives cost a constant times the density. Its integral is the distance over its hyperbolic sine. Thus auxiliary transfer derivatives at fixed latitude cost only polynomial powers of $n$ and $B_0$, followed by arbitrary inverse $n$ powers by azimuthal integration. The angular cutoffs on these regions can be taken in the two endpoint latitudes or the overlaps, with bounded azimuth derivatives. The high windows are independent of the small projective point. These estimates use the auxiliary rows without $F$ or $\psi$ in \eqref{pr:HELD_SHELL:e7}, preserve \eqref{pr:HELD_SHELL:e6}, and absorb the nine angular half-powers below. No oscillation is claimed in a small-face spin sum.
+
+Here is the volume argument allowing an arbitrary shift at large $R$. First take all transfers at \emph{fixed tangent} coordinates, with the recovery kernel present. Only in the absolute volume left after those transfers change from $L_t$ to actual $L$ in \S\ref{pr:HELD_SHELL}. The rows in \eqref{pr:HELD_SHELL:e7} still mean the original derivatives. Now at fixed $L$, $b_*$ and angular arguments, their \emph{unscaled} Jacobian minor in $(a,w)$ stays invertible and uniformly bounded away from zero. Indeed at the collinear reference the first two compact row groups vanish for every $L_t$ and every slide. Differentiating $L_t=L-Ew_L$ therefore contributes zero there. The unscaled derivatives vary by arbitrarily little on small charts as $1/R,n/(JR),\gamma B_0$ tend to zero. This includes row gradients measured in the original coordinates. On small convex boxes choose the same minor close to its reference matrix. It is one-to-one by integrating the derivative along each segment. If needed extend the boxes slightly for that argument.
+
+Thus the first two row groups give volume at most
+\begin{equation}\label{pr:HELD_SHELL:e8}
+C A^{221}(JR)^{-111/2}J^{-110/2}.
+\end{equation}
+This is a product of output widths under a single bounded inverse Jacobian. A diameter bound of size A in all \emph{scaled} input coordinates at fixed actual $L$ would require more. In particular a tangent shift multiplied by $\sqrt R$ can be large in those units. Formula \eqref{pr:HELD_SHELL:e8} does not make this assertion. Because $L$ is actually fixed, the kernel integrates at bounded cost even if the unforced metric section is displaced many old widths. Fubini here is for the absolute upper bound after transfers. The extension by larger inverse charts affects no physical domain.
+
+\subsubsection{Adding the angular columns}\label{pr:HELD_SHELL:s5}
+
+On the collinear reference the three small wedges are precisely the angular problem of \S\ref{pr:HELD_ANGLES}. Indeed the mixed pin is also the strict nonbase normal and the axial frame placements relative to it are independent of the position on the line. Use the six slides and six small projective variables as twelve angular coordinates. For these rows the collinear angular test has no $R$ limit ambiguity. The rows are the actual projective variations at fixed frames, even when expressed subsequently in new variables.
+
+If $A/\sqrt n$ is larger than a small fixed constant, \eqref{pr:HELD_SHELL:e8} alone supplies $n^{-9/2}$ at an additional cost $C A^9$. Otherwise narrow the initial chart, take $\delta_0$ small and $J$ large. The small residuals are close in value to those of \S\ref{pr:HELD_ANGLES} on the collinear section, so only neighborhoods of its angular zeros are needed. This includes the isolated finite pole configuration in \S\ref{pr:HELD_ANGLES} which a premature small step could discard. Take the compact angular charts of \S\ref{pr:HELD_ANGLES}. At finite zeros use nine independent ordinary columns $z$, leaving three parameters, also in the rank-twelve case. At an escaping chart call a port affected if some incidence escapes and double if both do. With $k$ escaping incidences and $d$ double ports hold their $k$ moduli fixed. There are $9-d$ nonradial columns $z$ and $3+d-k$ other parameters $t$. In the notation of \S\ref{pr:HELD_ANGLES} the remaining $d$ equations on its partial graph are
+\begin{equation}\label{pr:HELD_SHELL:e9}
+D_i=r_{ij} A_{ij}-r_{ik} A_{ik}.
+\end{equation}
+The coefficients are signed angular readings. In particular \S\ref{pr:HELD_ANGLES} gives smooth combinations of the \emph{small rows alone} equal on the unperturbed chart to $(z,D)$, with $D$ independent of $z$. It obtains a left inverse using a separate rotation at each double seam, held fixed when evaluating the projective derivative. This uses no derivative of a discrepancy with respect to a vanishing modulus.
+
+Here and below choose the angular chart for the section at the actual fixed $L$ (or equivalently with a smooth change using $L_t$). At fixed $L$, $b_*,r_{ij},t$ take the first 221 rows selected in \S\ref{pr:HELD_SHELL:s3} and $9-d$ rows or combinations from the small group measuring $z$. At the limiting reference the first 221 rows have zero angular derivative. The added block on $z$ is invertible. All unscaled coefficients are uniformly smooth here, except for explicit real logs which are multiplied by $\gamma$ and differentiated only at fixed escaping moduli. The same inverse argument as in \S\ref{pr:HELD_SHELL:s4} gives
+\begin{equation}\label{pr:HELD_SHELL:e10}
+C A^{221+9-d}(JR)^{-111/2}J^{-110/2} n^{-(9-d)/2}.
+\end{equation}
+In particular this argument never uses a change of the true angular residual by $O(\sqrt R)$ to enlarge all nine angular widths.
+
+\paragraph{A bound in the true output coordinates.}
+Here $A$ is the size of the first scaled test and $B_0$ counts log indices. Recall the norm identity of \S\ref{pr:rm}, which includes the $\gamma$ term. The angular proof below conditions on the actual selected residuals. It uses no replacement of these outputs by their limiting values.
+
+Apply these tests on the A annulus of
+\S\ref{pr:HELD_SHELL} \emph{after} its original
+transfers using the true exponential. In particular
+use its extra growing projective rows at fixed
+physical frames. These are legitimate scaled
+directions even though their expression in column
+coordinates can change the logarithmic slide.
+The true endpoint directions are within $C A/\sqrt n$
+of their small predictions and $C A/\sqrt{JR}$ of
+their growing predictions at a double. No $J^{-1/2}$
+term has been added to the first width.
+
+Use the signed scalar difference $r_i C_i$ between
+the small and growing predictions at each occurrence
+as in the transfer above. Recall why the radius factors out
+even off the graph. Scale the two relative matrices
+at the escaping port by their positive leading
+powers. Their rank-one limits have the same output
+line, allowing the prescribed antipode, since the
+outer factor is common. At a second escaping end
+the product remains nonzero by the strict projected
+plane. The singular projectors are smooth by the
+simple top eigenvalue. Subtract the signed axes in
+the same rest coordinates and divide by the modulus
+by integrating its derivative from zero. The column
+radius differs from the polar modulus by a smooth
+positive unit. Use one growing path at both occurrences
+and the same transverse projection. The two seam
+errors and \eqref{pr:rm:e2} therefore imply the exact necessary
+test
+\begin{equation}\label{pr:rm:e3}
+|r_1 C_1-r_2 C_2|\le C A/\sqrt n
+\end{equation}
+at each double, at the \emph{actual point}. In particular
+for opposite separated coefficients
+$r_1+r_2\lesssim A/\sqrt n$. This includes the forced
+pair when all three ports are affected by \S\ref{pr:HELD_SHELL}.
+
+\subsubsection{Change to the true outputs first}\label{pr:rm:s2}
+
+Keep $A/\sqrt J,A/\sqrt n$ below a sufficiently small
+fixed number for now. Change from the tangent metric
+to actual $L$ at fixed offsets, after transfers. Fix $L$
+and the longitudinal parameter. Write $x=(a,w,z)$
+for the $111+110+9-d$ variables of \S\ref{pr:HELD_SHELL}, where
+$z$ now denotes angular deviations. Use $t$ for the
+remaining graph parameters at fixed escaping radii
+$r$. Write $U$ for the \emph{unscaled} selected outputs of
+that minor, evaluated with $\gamma$ present, including
+the combinations for the $z$ block. Use no extra growing
+projective test in this minor. The
+original gradients are taken before changing the
+length coordinates.
+
+We justify using \eqref{pr:rm:e3} on slices of fixed $U$. On a
+dyadic box write $r_i=q_i v_i$, with $v_i$ on a
+fixed compact positive interval. In $(x,t,v)$ the
+selected functions with their first two derivatives
+are as close as desired to the limiting section
+functions at the same $r$ on narrowing the charts,
+increasing $R_0$, decreasing $\delta_0$ and then
+increasing $J$. Indeed the normalized compact rows
+are smooth through the radial ends by \S\ref{pr:HELD_SHELL}.
+Every real log remaining in a row has a smooth
+coefficient and costs $O(\gamma B_0)$ with these
+derivatives. This includes a log whose coefficient
+depends on a varied spin. The derivatives of positive
+order of $\log(q_i v_i)$ in $v$ are bounded. The
+rapidity truncation gives $B_0=O_K(1+\log J)$
+with a constant also depending on the desired
+initial precision. No derivative in an absolute
+vanishing radius is required here.
+
+At $1/R=\delta=\gamma=0$, where $\delta=n/(JR)$,
+the solution at $U=0$ is $x=0$ for every $(t,r)$.
+In particular the small selected combinations give
+$z$ exactly on the collinear high section, even in
+the presence of an unmatched double, by the auxiliary
+rotations of \S\ref{pr:HELD_ANGLES}. The first 221 rows vanish
+along this section and their $x$ minor on $(a,w)$
+is invertible. The $z$ block completes the inverse.
+These are the \emph{unscaled} triangular assertions of
+\S\ref{pr:HELD_SHELL}. The inverse function theorem on slightly
+larger boxes therefore gives
+\begin{equation}\label{pr:rm:e4}
+x=X(U,t,v),\qquad \|X\|_{C^1(t,v)}\le \eta
+\end{equation}
+for any prescribed small $\eta$, with the above
+choices and small enough $|U|$. For example subtract
+the reference at $x=0$, apply the uniform inverse
+bound, then differentiate implicitly using that
+the reference right side there is identically zero.
+A finite subdivision suffices uniformly per box.
+Use enlarged local solutions even across the edges
+of the support, retaining the support in the integrand.
+The absolute Jacobian of changing $x$ to $U$ is bounded
+above and below.
+
+\subsubsection{Relative widths}\label{pr:rm:s3}
+
+On a fixed $U$ slice the coefficients in \eqref{pr:rm:e3}, evaluated
+at \eqref{pr:rm:e4}, are arbitrarily close in $C^1(t,v)$ to the
+individual readings of \S\ref{pr:HELD_ANGLES}, with calibrated
+radii. Indeed at the reference the growing direction
+is axial, and the individual small projectors lie on
+the perpendicular circle on the partial graph. The
+transverse reading is exactly $r_i A_i$ separately
+on each incidence. Smooth division in \S\ref{pr:rm:s1} now gives
+the assertion from \eqref{pr:rm:e4}. In particular all relative
+$v$ derivatives of the coefficients can be made
+arbitrarily small, since the reference derivatives
+in absolute radii are bounded. This conclusion would
+not follow for a general additive perturbation of
+the whole discrepancy.
+
+For each double divide \eqref{pr:rm:e3} by its larger size $P$.
+The new row has left side in absolute value
+\[
+v_1 C_1-(Q/P)v_2 C_2 .
+\]
+Use the normalized minor of
+\S\ref{pr:rl}. We give the
+stability details for the present slices.
+
+\par\noindent$\bullet$ With the first coefficient separated use $v_1$.
+  If just the second is separated and $Q/P\ge c$
+  use $v_2$. The diagonal is separated and every
+  other row sees only small derivatives. Here $c$
+  is a sufficiently small fixed number.
+\par\noindent$\bullet$ For $Q/P<c$ with just the second separated use
+  the reference first coefficient as a $t$ coordinate.
+  With both small use both reference coefficients
+  as $t$ coordinates and vary the first one. At zero
+  radii the required derivatives in the opposite
+  readings are diagonal nonzero by \S\ref{pr:HELD_ANGLES}.
+  With just one such reading needed an opposite
+  fold allows retaining it and using the signed
+  height for the other. At two zeros that fold
+  is absent by the original powers. These changes have bounded
+  inverse and bounded derivatives through zero
+  radii. The resulting diagonal is $v_1+O(c+\eta)$
+  in the first case and $v_1+O(\eta)$ in the second,
+  allowing the errors in the charts to be below
+  $\eta$ as well.
+
+For several doubles the coefficients between affected
+ports are separated. At most one other coefficient
+can be small by the distinct absolute projections.
+If there is a single and a double the remaining
+reading set by the single also excludes a zero.
+With all three affected every coefficient is
+separated. Hence at most one $t$ column is used.
+It has bounded entries in the other rows. After
+permutation the matrix is uniformly invertible,
+including on averaging along segments in small convex
+coordinate boxes. Indeed the radial columns are small
+perturbations of diagonal columns of fixed signs,
+and the last diagonal has fixed sign and a positive
+lower bound. Choose $c$ first and the perturbations
+sufficiently small afterwards. This proves injectivity
+and the product volume estimate in the selected
+variables. The constants do not compare $P$ at
+different doubles.
+
+Integrate at fixed $U$. The cost per double including
+the two relative densities is at most
+\[
+C P^2 Q^2\min(1,A/(P\sqrt n))
+              \le C A n^{-1/2} P Q^2.
+\]
+Singles keep $q_i^2$. The $U$ volume is bounded by
+$C A^{230-d}(JR)^{-111/2}J^{-110/2}n^{-(9-d)/2}$.
+This proves the nine widths with $W$, using only
+a product of output widths and the inverse Jacobians.
+For $A\gtrsim\sqrt n$ use the 221 inverse alone
+and pay $A^9$. For $A\gtrsim\sqrt J$ arbitrarily
+many inverse A powers absorb any missing polynomial
+on the fixed cap. These trivial bounds retain the
+two powers per incidence in the relative densities,
+sufficient for $W$. At zero $n$ and on the angular
+rejections use the integrated positive density and
+the separate inverse $n$ powers where needed of
+\S\ref{pr:HELD_SHELL}. Multiplying by \S\ref{pr:HELD_SHELL}, the absolute
+recovery kernel at fixed $L$ and the exterior bound
+of Proposition~\ref{app:outer} as in the transfer above
+gives $C_T R^{-21/2} L_\lambda^{3/2}\sqrt{\gamma/(1+n)}$ per site in exterior units.
+
+Summing the per-site bound over all radii and held labels yields
+$C_T R^{-10}\sqrt\lambda L_\lambda^{3/2}$ before
+the symbol factor. This suffices above
+$R=\lambda^{1/10}$. Below that transition the part
+with any $q_i\lesssim\lambda^{-1/3}$ already costs
+at most $C_T R^{-10}\lambda^{-1/6}L_\lambda^{C'}$.
+On the rest one still needs interference. In particular
+these fixed-output slices are for the absolute bound
+only.
+
+At a triple of affected ports all six incidences escape. At an incidence $ij$ the coefficient at zero radius is $(\sigma_j-a_{ij}\sigma_i)/B_{ij}$, with $a_{ij}=e_i\cdot e_j$ and $B_{ij}=-B_{ji}$ the signed sine. The product of the three within-port sign products is negative by antisymmetry and $|a_{ij}|<1$. Some double is therefore forced. With $A\le\lambda^{1/40}$ and $\Lambda>1$, \eqref{pr:rm:e3} excludes it after the radius cut. Larger $A$ is negligible by transfer. Sum $\Lambda\le1$ by the absolute per-site bound and use the three extra widths at the isolated angular point. For $\Lambda>1$ in the lower range we change variables again in the transferred integral, before taking any of the conditional volumes.
+
+\subsection{Tangent lengths and the displaced angular comparison}\label{pr:INTERMEDIATE_CUT}
+\subsubsection{Where to center the first estimate}\label{pr:INTERMEDIATE_CUT:s2}
+
+Use the notation $v=q-p$, $\ell=|v|$, $x_i-p=t_i v+\ell_i e_i$ for the rim displacements, with $e_i$ unit spacelike in $v^\perp$. In this paragraph $p$ also denotes an old vertex. Use the partial angular graph of \S\ref{pr:HELD_ANGLES}. In a child over pqik it supplies a unit vector
+\[
+Y_{ik}=c_{ik}e_i+s_{ik}w_i(H_{ik})
+       =c_{ki}e_k+s_{ki}w_k(H_{ki}).
+\]
+At an escaping incidence $r_{ik}=\operatorname{sech}(H_{ik}-h_{ik})$, with $h_{ik}$ the pin origin. Then $s_{ik}=r_{ik} A_{ik}$ where $A_{ik}=(c_{ki}-a_{ik}c_{ik})/B_{ik}$, $a_{ik}=e_i\cdot e_k$, $B_{ik}=e_k\cdot w_i(h_{ik})=-B_{ki}$. The two readings at a double port are kept separate. Write $D$ for the $j$ differences of its two $s$ readings, choosing one sign per difference. All the components of $Y$ are bounded. Its transverse and time components in the pin basis are $A_{ik}$ and $A_{ik}\tanh(H_{ik}-h_{ik})$. Fold heights, finite rapidities and the angular complements $z$ of dimension $9-j$ are as in \S\ref{pr:HELD_ANGLES}.
+
+Parametrize the section by $L_t$, the longitudinal coordinate $b_*$ with $\tau=R b_*$, $0<c\le |b_*|\le C$ on either sign interval, and the angular graph parameters including the moduli. In each of the three flattened children use the actual individual placement
+\[
+o_{ik}=p+\tau v+(m/\ell)Y_{ik}.
+\]
+For the two regular children and the labels use the common squared distances from \S\ref{pr:SHIFTED_EDGE}
+\[
+\tau^2\ell^2+(m/\ell)^2,\qquad (1-\tau)^2\ell^2+(m/\ell)^2,\qquad
+ (\tau-t_i)^2\ell^2+\ell_i^2+(m/\ell)^2-2(m/\ell)\ell_i c_i,
+\]
+where $c_i$ is chosen from the smaller \emph{box scale} at a double and is the common reading elsewhere. Keep that choice throughout a smooth box. Use the individual placements for all corresponding local frames and projective centers. The resulting partial section has no assertion of agreement across ports at $D\ne0$.
+
+Here are the regularity details relevant to $m\gg1$.
+
+\par\noindent$\bullet$ The differences of the squared distances divided by $R$ are smooth in $\delta,1/R$, since the $R^2$ term is common. Thus the spatial projections divided by $R$ in the strict pins and the corresponding signed time roots in the regular children extend smoothly. Those roots and the limiting strict port determinants after scaling are separated from zero by \S\ref{pr:HELD_SHELL}. In a flattened child the relative displacement divided by $R$ is exactly $b_*v+(\delta/\ell)Y_{ik}$. In its paired rest plane the transverse change divided by $R$ is $(\delta/\ell)s_{ik}$. Opposite subarea signs on the two exterior rays are kept. No uniform inverse of a four-volume in a flat child is used.
+\par\noindent$\bullet$ In the column frames of \S\ref{pr:HELD_SHELL} the active coordinates of these placements differ from their collinear values by $O(\delta)$ with bounded derivatives after division by $\delta$. For example, in a diagonal lift with ratio $q'=\exp(-|H_{ik}-h_{ik}|)$ the two growing rest tilts are $O(\delta q')$. Undo the diagonal stretch. In the two occupied input columns the off-axis coefficients are respectively $O(\delta q'^2)$ and $O(\delta)$, up to interchanging poles. After division in the contracted chart the normalized data are smooth, including the old projective points. Both small projective endpoints are computed from the actual paired frames. The rank-one product used in \S\ref{pr:HELD_SHELL} stays separated. Changing to the bounded nonbase pin and then to the column chart gives a smooth positive unit on each radial factor, equal to one at $\delta=0$ in calibrated coordinates. These are the scalings in the column normalization. They apply to individual incidences before imposing the discrepancies.
+\par\noindent$\bullet$ Use the actual six large representatives, divided by JR, and five complementary old readings at the new section, in the base coordinates of \S\ref{pr:HELD_SHELL}. In the original auxiliary chart their change and the change of the a,$w$ entries are $O(\delta)$. Keep these base values fixed when extending by $z$ in complementary angular columns at the displaced center. Leave the escaping column magnitudes fixed in this extension. Use additive large and old changes a,$w$ from the displaced entries, with the 111 and 110 dimensions of \S\ref{pr:HELD_SHELL}. In particular $L=L_t+Ew_L$ with the fixed additive complement $E$, and the cut displacement $p-p_0(L)$ is unchanged as an old coordinate. At $\delta=0$ the derivative is triangular with the representative and angular minors of \S\ref{pr:HELD_SHELL}. It remains uniformly invertible for small $\delta_0$, also in relative radial measures. Indeed in the escaping coordinates the new modulus is the original positive modulus times $1+O(\delta)$ with the same log derivative control, including finite changes of the other coordinates. One may work on small overlapping boxes. This constructs a change on the original integral \emph{after} first transfers, independent of any putative displaced critical point.
+
+Use the displaced placements of the centered comparison with
+the six large representatives and five completing
+lengths. The centers depend on the individual
+angular readings, with the smaller box side used
+for the common label at a double. Keep base
+values fixed in the extension by angular normals.
+The section moduli and original moduli differ by
+bounded positive units with bounded logarithmic
+increments. Write
+\[
+X=\sqrt{JR}\,a,\quad Z=\sqrt J\,w,\quad
+ y=\sqrt n\,z,\quad
+ U=|X|+|Z|+|y|+\sqrt n\,|D|.
+\]
+Here $D$ comprises $d$ angular discrepancies. Use
+the two-root argument in the centered comparison. In particular the two-root
+division there uses physical matches of both signs
+of the \emph{root} with both radii positive. It gives
+a compact value quadratic and rows linear in the
+deviations. To check the scales, at $a=w=0$ the
+large and old center shifts are $O(\delta)$.
+The constant compact log divided by $n$ is smooth
+since $JR\delta^2/n=\delta$. Its first a and $w$
+coefficients before division have sizes $O(n)$
+and $O(J\delta)$ respectively. Divide these
+coefficients by their powers before using the
+linear vanishing at match. Their contributions
+are bounded by
+\[
+C\big(\sqrt\delta\,|X|+\sqrt{\delta/R}\,|Z|\big)
+          (|y|+\sqrt n\,|D|).
+\]
+The small term at fixed large frames uses no old
+normal, and remains independent of $w$, since
+neither its frames nor its projective points
+are changed by varying $w$ at fixed base. A small
+to old coefficient of order $\sqrt{n/J}$ would
+invalidate this calculation. The remaining old
+to large interaction costs $O(R^{-1/2})$ in
+the scaled rows. The same factorizations hold
+at fixed offsets in the tangent derivatives of
+the centered comparison. Thus the compact exponent costs $O(U^2)$
+and the first comparison there gives
+\[
+U\le C_T(A+\sqrt R B_0),\quad
+ |Z|\le C_T(A+B_0),\quad
+ |D|\le C_T(A+\sqrt R B_0)/\sqrt n ,
+\]
+where $B_0$ is one plus the sum of absolute log
+indices. The second inequality uses the old rows
+alone after the first. For volume use the unscaled
+minor in Equation~\eqref{pr:HELD_SHELL:e10} at fixed section parameters,
+now with $L_t$ fixed. The change from its reference
+is small in those columns by \S\ref{pr:INTERMEDIATE_CUT} and
+$\gamma B_0=o(1)$. The separate selected widths
+give $O(A^{230-d})$ volume in $X,Z,y$. The $U$
+bound on the location alone would give a spurious
+power of $R$ in each column.
+
+Take $L=L_t+Ew_L$ with fixed additive complement $E$.
+Set $L_t=L_0+v_0/\sqrt J$. The length Jacobian
+cancels $J^5$, the kernel sees $v_0+E Z_L$, and
+$|v_0|\lesssim_T A+B_0$ on its support. Keep
+$v_0,X,Z,y,D$ and the cut displacement fixed
+in tangent derivatives. No derivative of this
+kernel now costs a growing power. The real exponent
+after removal of the displaced value costs
+\[
+C_T B_0(\sqrt R |X|+|Z|+\gamma\sqrt n\,|y|)
+\]
+with the same derivatives. In the $z$ term the
+unperturbed high real value is independent of
+the slides by axial closure, leaving an additional
+$\delta$ on the large scale. Thus even there the
+cost before dividing by $\sqrt n$ is at most
+$C_T\lambda R\delta B_0$. Each differentiated
+weight costs at most $R$ per order times polynomials
+in A and $B_0$. This also holds after raw transfers
+by the centered comparison, since a fixed order of differentiation
+hits only that many factors and the higher raw
+scaled derivatives are bounded up to log powers.
+Integrate the resulting estimates in the centered
+normal variables using the volume above. This
+proves the differentiated estimate in the integrated normal bounds
+in the coordinates needed here.
+
+On a continued chart the
+phase is $\lambda S(x,l)+\Lambda G(L_t,\ldots,D)$.
+The difference of parent completions at $L_t,L_0$
+times $\lambda$ costs $O_T(|v_0|)$ with derivatives
+and stays in the density. For the angular comparison of \S\ref{pr:re} interpolate
+\emph{only the scalar} to its match $G_0$. The strip
+width above is $o(q_*)$ for the least paired scale
+$q_*\gtrsim\lambda^{-1/3}$. The log coefficient
+of \S\ref{pr:INTERMEDIATE_CUT} vanishes quadratically in the smaller
+reading. The mismatch exponential stays in the
+density with derivative cost $V=R/q_*$ up to
+the allowed polynomials, since
+$\Lambda/\sqrt n=T\sqrt m$. In particular
+$V/\sqrt\lambda\lesssim\lambda^{-1/15}$.
+For small $m$ use the exact translated critical
+value \S\ref{pr:re}. Dropping a phase of order
+$\lambda m^2$ would be unjustified. For larger
+$m$ use the ten-length supremum estimate on the
+nonproduct terms. At product crossings split at
+$\Lambda b'^2 e^2=\sqrt\lambda$ for the sizes
+$b',e$ of the two vanishing variables. Above the
+split the two-transfer comparison in the old
+diagonals costs the old logarithms, absorbed by
+$\mathscr L^{3/2}\sqrt V\,\lambda^{-1/4}=o(1)$
+as in \S\ref{pr:re}. Below it the scaled old derivatives
+are bounded. After the angular Jacobians at least
+a half power per radius remains. \S\ref{pr:re} gives
+\[
+C_T\left[R^{-19/2}\mathscr L^2+
+ R^{-9}\{\mathscr L+(1+\log R)\mathscr L^{3/2}\}\right].
+\]
+
+Let $\Phi_c$ denote the real local phase per $\lambda$ extracted above. It includes the subtraction of the auxiliary parent and depends on $L_t$. The consistency of the two regular signs refers to continuation on the chosen exterior portion of the edge, with the signs of $\tau$ and $1-\tau$ as in \S\ref{pr:ax:s2}. All original choices are retained.
+
+For one relative reversal the leading term in $\Phi_c/R$ is
+\[
+\pm |b_*|\ell\, S_{\rm tet}
+\]
+up to a term constant in $b_*$. Here $S_{\rm tet}$ is the signed three-dimensional length action of the strict projected tetrahedron $0,U_1,U_2,U_3$, using its six lengths. Indeed the two unchanged developments telescope at zero small weight. The reversed regular child'$s$ contribution changes by twice its negative. Its large doubled areas divided by $R$ tend to $|b_*|\ell$ times those six lengths and its normals to the projected facet normals, as in \S\ref{pr:HOMOGENEOUS_IDEALS}. The factor two converts the doubled areas. The other terms have $b_*$ derivatives of all needed orders $O(1/R+\delta)$ in these units by the scaling in \S\ref{pr:INTERMEDIATE_CUT:s2} and the log cancellation below. Require $S_{\rm tet}\ne0$ on the old neighborhood for each admitted edge. This is a finite generic condition. The projected Gram varies freely and the Schläfli derivatives in its six lengths are the nonzero signed boosts of adjacent strict facets. Thus the zero set is proper in each strict chamber. These finitely many local norm exclusions are independent of the choice of $T$. For sufficiently large $R_0$ and small $\delta_0$ the longitudinal derivative of the actual normalized phase is separated. At fixed $L_t$ integrate by parts in $b_*$ on the fixed sign interval. The transfer cost is at most $C R/(\lambda R)$ per order up to the allowed annular powers. This gives rapid decay even using volume for the old variables.
+
+Finally sum the geometric series and restore the old powers. Above $\lambda^{1/10}$ both costs are at most $C_T R^{-8}\sqrt\lambda L_\lambda^{3/2}\lesssim R^{-5/2}$ since $L_\lambda^{3/2}\lesssim\lambda^{1/20}$. Below it the last angular bound is $O_T(R^{-5}L_\lambda^2)$ and the positive bound was proved separately. The radius factors absorb the log box powers. This gives the claimed uniform estimates on the original ket.
+\end{proof}

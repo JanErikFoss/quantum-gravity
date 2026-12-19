@@ -1,3 +1,4 @@
+\clearpage
 \section{Residual integration after the limit (D)}\label{proof:6}
 \begin{alemma}[Normal density and forcing]\label{app:quotient}
 Suppose a complex symmetric normal form has a real tangent kernel. Changing the lift of a quotient basis by tangent vectors does not change its Hessian matrix. A real basis change $B$ in the quotient multiplies the Gaussian denominator in magnitude by $|\det B|$, canceled by the real change of measure. For an invertible accretive normal matrix $Q$ and a real source $u$, $|\exp(-u^tQ^{-1}u/2)|\le1$.
@@ -6,21 +7,929 @@ Suppose a complex symmetric normal form has a real tangent kernel. Changing the 
 The first statements follow from symmetry, $Qv=0$ on tangents and the determinant of $B^tQB$. For the last use $\operatorname{Re}Q^{-1}=(Q^{-1})^*(\operatorname{Re}Q)Q^{-1}$ in the Hermitian sense. This bound is used on the original fixed-$x$ slice. A source need not annihilate the new tangent lifts.
 \end{proof}
 
-\begin{testcase}[Uniform residue determinants]\label{app:det}
-On each admitted ray $|\tau|\asymp R$ establish the following bounds for every old signed section. With $v=q-p$, project the other three vertices off $v$ to $U_i$, and set $U_0=0$. The six scaled representative doubled areas tend to $|\tau/R||v|\,|U_i-U_j|$. Use six variations of their Gram data, retaining three paired differences without scaling. Check that this change is uniformly nonsingular on the first quotient, including when a signed fold replaces a pole. On the $228$ growing variables the proposed kernel count is $27$ direction changes and $42$ frame and paired-axis changes. Prove that these are all the nulls, and that the complementary bordered matrix stays invertible after withholding paired old spinor slopes. In particular, at an ideal end one needs a uniform lower bound for the rescaled matrix, not invertibility at each finite boost. Verify that the remaining angular factor, including both lifting signs, has modulus bounded by
-\[
- C\,e^{-2|H|}/\sqrt{|\sinh(H-h_2)\sinh(H-h_3)|}
-\]
-for bounded separated $h_2,h_3$, and that the compact end estimates of \ref{proof:4} also bound the absolute limiting density at finite vertices and null thresholds. The last assertion does not follow from cancellation in a norm estimate.
-\end{testcase}
-
-\begin{aproposition}[Absolute residue tail]\label{app:tail}
-With these determinant and density estimates, D holds.
-\end{aproposition}
+\begin{atheorem}[Absolute residue on each signed section]\label{app:tail}
+The density $r_{\alpha,pq,i}$ is absolutely integrable in the split and boost parameters, locally uniformly in the old data. For symbols of order $s$ the part above private ratio size $M$ costs $O_{T,g}(M^{s-21/2})$ in exterior norm.
+\end{atheorem}
 \begin{proof}
-The leading quadratic coefficient of $q_{pq}$ is the squared length of $v$ projected off the opposite plane. A negative coefficient cuts off both tails. Exclude a zero coefficient. On an admitted end the nine nonzero area slopes are nonzero because each corresponding pair of old edge directions lies in a strict spacelike facet. The paired differences stay bounded by $|\tau|-|\tau-1|=\pm1$. The six squared distances of $0,U_1,U_2,U_3$ determine their Gram matrix by polarization. In the proposed scale change each of nine growing faces supplies seven powers (one face, three wedges, three coherent resolutions). Six differentials give six more. With $228-27-42=159$ fast normal directions the net power is
+Here no supremum over local tests is available. We take the first Gaussian on the original fixed exterior section and estimate its quotient determinant. First consider infinity.
+
+\subsection{The determinant at infinity}\label{pr:ra}
+Write the split as $\tau=R b_*$, $R\gg1$,
+$|b_*|$ on a compact positive band on either
+sign interval. On an admitted ray the projected
+tetrahedron has strict facets by the strict old tetrahedra. At a lift $i$ the
+free common rapidity is $H$ with two pin values
+$a_i,b_i$ in its oriented coordinate. Then the
+density without the insertion obeys
+\begin{equation}\label{pr:ra:e1}
+|r_{\alpha,pq,i}(\tau,H,T)|\le
+ C |\tau|^{-23/2}
+ \frac{\exp(-2|H|)}
+ {\sqrt{|\sinh(H-a_i)\sinh(H-b_i)|}} .
+\end{equation}
+The statement is almost everywhere in $H$. The
+constants may be taken uniformly on the signed
+old boxes.
+
+\subsubsection{Center the two phases separately}\label{pr:ra:s1}
+
+Use $p$ for the actual 35 cut entries below, distinct
+from the vertex $p$. Let $L$ denote the ten parent
+squared lengths supplied by the old section.
+Write $B(L,p)$ for the imaginary part of the
+zero-coupling bare negative log per $J$, evaluated
+at the metric bare frames and projective points
+but with actual cut data. Keep the cut coordinates
+independent of $L$. Denote the outside and inside
+compact negative logs per $J$ by $F_o,F_i$. The
+inside here is the high part of \S\ref{pr:ax} at zero
+missing weight. The small projective integral
+belongs to the later angular factor. Include
+the matched spin characters. Work with
+\begin{equation}\label{pr:ra:e2}
+F_o+\mathrm i B,\qquad
+              \Psi=F_i-\mathrm i B .
+\end{equation}
+This leaves the full matrix unchanged. By
+Proposition~\ref{app:outer} and Theorem~\ref{app:complete}
+the first term is stationary at the old center
+including the $p$ rows. In particular at fixed $p$,
+$B_L(L,p_0(L))=0$ by bare frame and projective
+stationarity.
+
+For the second term temporarily allow $L$ to
+vary freely over all ten entries. This is only
+an extension of the local function. On the
+collinear section of \S\ref{pr:HELD_SHELL}
+we have $\nabla\Psi=0$, \emph{including the added
+$L$ rows}, at every $L$, split and six slides.
+Indeed at each port the large paired signed
+areas differ by the old weight with the calibrated
+sign. Thus all compact frame equations hold by
+closure. The axial boosts act by positive
+scalars on the occupied columns so the compact
+step and projector equations persist. The
+ordered compact steps cancel against the parent
+and the matched characters. The derivative at
+each cut ray is its endpoint connection form,
+identical to the bare one. The remaining explicit
+$L$ derivative is $-\mathrm i B_L$ at fixed $p$.
+These are pointwise identities in $L$, prior to
+relating $L$ to the signed old pole coordinates.
+The compact and real phases play different
+roles. No corresponding vanishing of the real
+boost force is required.
+
+Eliminate the exterior active block $y$ of the
+first term of \eqref{pr:ra:e2} at fixed $p$. in this argument $S$
+includes the $+\mathrm i B_{pp}$ contribution.
+Then $S$ is bounded and $\operatorname{Re}S\ge cI$
+on the cut. Indeed the kernel test Theorem~\ref{app:complete}
+holds also with this addition since the $y$ rows
+and loss are unchanged. If $y$ solves those
+rows and the loss is zero, both real and
+imaginary parts of the lift solve the real
+kernel test separately. Apply this first at
+zero $p$ variation to invert the $y$ block, and
+then at general $p$ variation to get the strict
+Schur loss, as in \S\ref{pr:PASSIVE_FEEDBACK}.
+Compactness on the signed cover makes both
+bounds uniform. In particular $S$ contains no
+uncontrolled stellar response.
+
+\subsubsection{Which derivatives are at fixed metric}\label{pr:ra:s2}
+
+Use the direct traces and coordinates of \S\ref{pr:HELD_SHELL}. Denote its tangent metric by $L_t$,
+the 111 large deviations by a and the 110
+other deviations by $w$. The entries of $w$
+include $W=p-p_0(L)$ without rescaling and
+five complementary old displacements $w_L$.
+With $E$ the fixed inclusion,
+\begin{equation}\label{pr:ra:e3}
+L=L_t+E w_L .
+\end{equation}
+Also use $b_*$ and the six axial readings.
+The reason for this count at \emph{fixed} $L$ is
+worth spelling out. Of nine growing private
+ratios in $JR$ units take six representatives
+and three paired differences. The six readings
+on the section tend to
+$|b_*|\,|v|\,|U_i-U_j|$ for $0\le i<j\le3$,
+where $v=q-p$, $U_0=0$, and the other vertices
+project to $U_i$ in the perpendicular space.
+Complete by the squared length of $v$, three
+axial contrasts and the first squared distance
+from $p$. These data fix the axial coordinates
+and $|U_1|>0$. Thus the first reading fixes
+$|b_*|$, and polarization recovers the whole
+projected Gram and then the five remaining
+lengths. This smooth inverse has bounded
+derivatives on the strict compact sets. It
+persists by continuity at large finite $R$.
+
+Hence at fixed $L$, the six representative
+differentials are exchanged for $db_*$ and
+the five $dw_L$, with a bounded nonzero
+Jacobian. This is the restriction of the
+extended change \eqref{pr:ra:e3}, whose map from $L_t$ to
+$L$ at fixed deviations has determinant one.
+One can take the first representative to be
+a subtriangle on the split line. Using a
+different reading of the split adds a tangent
+to the normal basis. The measure in the
+tangent variable must be changed at the same
+time. The six axial coordinates likewise use
+the same tangent measure in both calculations.
+
+In these coordinates put
 \[
- R^{63+6-159/2}=R^{-21/2}\quad\text{per }d(\tau/R).
+K_R=\partial^2_{(a,w)}\Psi\big|_{L_t\ {\rm fixed}},
+ \qquad P(a,w)=W .
 \]
-Lemma~\ref{app:quotient} permits this change for bounding the magnitude. The boost bound is locally integrable by separated inverse square roots and integrable at infinity. Thus per $d\tau$ the density is $O(|\tau|^{-23/2})$. All new areas are $O(1+|\tau|)$ since the quadratic term of the two-edge wedge vanishes. Above ratio size $M$ it suffices to integrate $C|\tau|^{s-23/2}$ above $cM$, giving $O(M^{s-21/2})$. The constants are uniform on the compact exterior support by the stated hypotheses. The unbounded coefficient can alternatively be defined by Hilbert-space completion without D, as in the main theorem.
+At the center the actual matrix after $y$
+elimination, on the normal slice at fixed $L$, is
+\begin{equation}\label{pr:ra:e4}
+G_R=K_R+P^t S P .
+\end{equation}
+To prove it, differentiate the full first-jet
+identity of \S\ref{pr:ra:s1} for $\Psi$ along the extended
+section. Its Hessian kills every $L_t$ column,
+as well as split and slide tangents. A $w$
+direction at fixed $L$ adds just the tangent
+$-E\,dw_L$ to the direction at fixed $L_t$.
+Thus the restriction of that Hessian is
+unchanged. The point is stationary so there
+are no first derivative terms in the change
+of basis. For the \emph{outside} term use only
+fixed $L$, where the cut variation is exactly
+$dp=dW$. This proves \eqref{pr:ra:e4}. Treating $dp=dW$
+at fixed $L_t$ for the outside would be
+incorrect. No old length coordinate was
+inverted at a fold and no Gaussian was
+introduced on the ten auxiliary lengths.
+
+\subsubsection{Uniform inverse in the direct coordinates}\label{pr:ra:s3}
+
+Let $D_R=\operatorname{diag}(R^{-1/2}I_{111},I_{110})$.
+We claim
+\begin{equation}\label{pr:ra:e5}
+0<c\le|\det(D_R^t G_R D_R)|\le C .
+\end{equation}
+Include both ends of the free boost in the
+compactified coordinate cover. Here is the
+block proof.
+
+At fixed section data the compact expression
+has form $R f+g$ with $f$ independent of $w$.
+Indeed all large paths use the nonbase frames,
+the large projective variables and private
+spins only. The paired differences in a are
+in the same $JR$ units as the representatives.
+Their centers may be of order $1/R$. Keep
+this dependence in the exact phase. At a paired
+incidence write the common-to-rest map using
+its two source and two image columns as
+$Y\operatorname{diag}(c,c^{-1})Z^{-1}$ in
+unit-determinant representatives. The compact
+large log is independent of $|c|$ even at
+unequal weights. The old slope uses complementary
+coefficients $(1+l^2)^{-1/2},l(1+l^2)^{-1/2}$
+at the two ends, $l$ the opposite-to-occupied
+magnitude ratio. Thus the compact terms with
+their first two derivatives in a,$w$ extend to
+the closed boost charts. The strict regular
+frame data stay bounded with $1/R\to0$.
+In particular the mixed scaled block is
+$O(R^{-1/2})$ and the limits of the diagonal
+blocks are the compact large Hessian and the
+old Hessian with $P^t S P$ on $w$.
+
+We give the kernel check to specify exactly
+which first rows of \S\ref{pr:rm:s3}
+are available here. On either limiting block
+the real loss matrix is positive semidefinite.
+A complex null thus splits into two real nulls.
+For a real null the first variation of every
+alignment of positive weight at that scale
+vanishes. This uses the second variation of
+the real negative log overlap, a positive
+multiple of the squared linear mismatch,
+also when spin weights vary.
+
+\par\noindent$\bullet$ \emph{Large block.} Three turn variations force
+  the three paired differences to vanish by
+  their nonzero reciprocal argument derivative.
+  The angular loss and projective rows then
+  impose linearized projector transport and
+  the rotation rows impose closure. To see
+  that all needed rows remain, keep the six
+  spin readings fixed. Restore common frame
+  and seam rotations by invariance. The six
+  omitted slide derivatives of the leading
+  compact function vanish identically in
+  the column variables. Hence the physical
+  angular rows can first be taken at a finite
+  slide, using just these rows and the angular
+  rows of a. The same angular matrix serves
+  at the ideal ends by independence of the
+  column magnitudes. No row in a representative
+  spin was needed. The fixed-line test of
+  \S\ref{pr:HELD_SHELL} now fixes all angular variations
+  modulo the six slides and three relative
+  turns. Specifically the three generator
+  differences in each regular triangle lie
+  on independent lines, and in a flat child
+  two distinct lines kill the difference of
+  the strict generators. At each paired node
+  the remaining complex freedom is axial.
+  The relative turns are killed by the
+  difference rows. This gives zero on a.
+\par\noindent$\bullet$ \emph{Old block.} Strict exterior loss gives
+  $W=0$ in the variation. Read the \emph{inner}
+  equations at fixed $L_t$ as permitted by
+  \eqref{pr:ra:e4}. Now $\delta L=E\,\delta w_L$ and
+  $\delta p=p_0'(L)\delta L$. The six large
+  representatives and the five completing
+  entries of the tangent metric are fixed.
+  The seven strict old transmissions use only
+  alignment and old projective rows at fixed
+  cut and frames. All these projective variables
+  are in $w$. In particular no equation in one
+  of the deleted large lengths has been used.
+  Project
+  the two complete bases off $v$. Their face
+  planes force one common projected scale per
+  base. The common rim equates the two scales
+  and the axial differences. In one mixed
+  base the difference of the strict triangle
+  bivectors fixes the squared separation
+  since its coefficient is the positive
+  opposite squared edge length. Thus this
+  is a metric motion with only a projected
+  scale change and axial motions. The five
+  fixed completing entries force these to
+  vanish. The old bases are fixed by their
+  nonparallel strict triangles. At each paired
+  old slope either the bounded endpoint
+  alignment fixes it or its input coefficient
+  vanishes. On the latter variables the seam
+  quadratic is, in rotated coordinates,
+  $(|z|^2+|z'|^2)/2-\bar z'z$ up to a common
+  positive factor and possible conjugation.
+  Loss identifies the slopes and the imaginary
+  gradient forces zero. This includes the
+  case where the opposite slope was already
+  killed. It proves zero on $w$.
+
+Both limiting blocks therefore have trivial
+kernel. Taking convergent subsequences of the
+compact data in the finitely many regular
+charts proves \eqref{pr:ra:e5}. In particular the estimate
+does not follow just by applying a finite-H
+Gaussian formula inside a noncompact integral.
+It gives
+\begin{equation}\label{pr:ra:e6}
+|\det G_R|^{-1/2}\le C R^{-111/2}
+\end{equation}
+in this specific normal basis. The inverse
+bound at this stage is for the scaled matrix,
+with real normal density still to be included.
+
+\subsubsection{Include the density before taking the absolute integral}\label{pr:ra:s4}
+
+Take the real force estimate in the original
+fixed-x slice of S6. For the full first matrix
+A before the outside Schur operation and real
+force $u$,
+\[
+\operatorname{Re}(u^t A^{-1}u)
+        =(A^{-1}u)^*\operatorname{Re}A\,(A^{-1}u)\ge0 .
+\]
+The absolute exponential is therefore at most
+one. This argument does not move the force
+along a tangent or assume that the effective
+complex source after $y$ elimination is real.
+The remaining determinant from $y$ and the old
+signed stationary magnitude are bounded units
+up to smooth weights on the exterior patches.
+
+In direct coordinates there are 27 growing
+wedge dimensions and nine private face weights.
+The nine spin differentials give nine more
+powers of $R$ \emph{per} $db_*$, including the
+three normalized differences. The bounded
+Jacobian of \S\ref{pr:ra:s2} covers the other five length
+changes. Using \eqref{pr:ra:e6} gives the power
+\[
+27+9+9-111/2=-21/2 .
+\]
+Per $d\tau$ this drops to $-23/2$. In the
+resolved count the 27 inserted identities
+supply 27 more powers and 54 further widths.
+Changing the three differences to unscaled
+units removes three powers of the differential
+and six half powers of the determinant estimate
+in the combined count. Thus the exponent equals
+$63+6-159/2-1$ of S6. Only the direct calculation
+is needed here.
+
+For the remaining $H$ dependence the two large
+projective weights at an axial incidence have
+opposite powers of $|c|$. Haar conditionally
+on $Z$ is translation invariant in $\log |c|$
+and its argument, by multiplication on the
+right by a diagonal map in that basis. The
+other factors are bounded on the column
+charts since the two column lines at each end
+are independent. The old paired projective
+density at its center contributes
+$l/(1+l^2)$ up to bounded factors. At the
+two incidences moving with $H$ these factors
+are bounded by constants times
+$\operatorname{sech}(H-a_i)$ and
+$\operatorname{sech}(H-b_i)$ respectively.
+The other slides are at bounded pin coordinates.
+Together the high measure costs $O(e^{-2|H|})$
+in the rapidity convention of \S\ref{pr:HELD_SHELL}. On the
+collinear section the log magnitude and
+rapidity differ by an additive pin choice and
+a fixed factor in the differential. There is
+no second radial Haar volume to include.
+
+For the angular part use \S\ref{pr:ax} at \emph{each}
+finite $H$. The three Fourier rows from the two
+transverse mean boosts and one real slope have
+determinant magnitude $l_2 l_3|l_2^2-l_3^2|$,
+with $l_j$ the multipliers there. The remaining
+real slope gives $1/l_1$, and the tilt change
+gives $1/(2l_1)$. These cancel the entire
+$l_1^2$ dependence of the small projective
+weight. The other factors are bounded since
+the two pin values are separated. This uses
+the same six omitted slide directions as in
+\eqref{pr:ra:e4}. In particular the small projective
+weights must not be counted again in the
+high angular density. The scalar factor from
+\S\ref{pr:ax} gives the two inverse square roots
+in \eqref{pr:ra:e1}. The same bounds apply to each polarity
+separately. This proves \eqref{pr:ra:e1}.
+
+The $H$ integral is bounded uniformly by separated
+integrable crossings and exponential tails.
+For any fixed finite row of order $0\le s<1/2$
+each area grows at most linearly. The sum over
+the admitted infinite parts above private
+ratio $M$ therefore has absolute cost at most
+\[
+C_g\int_{cM}^{\infty} u^{s-23/2}\,du
+                        =O_g(M^{s-21/2})
+\]
+in the full exterior norm with compact bump.
+
+\subsection{A vertex and the opposite threshold}\label{pr:rb}
+\subsubsection{The form of the estimate}\label{pr:rb:s1}
+
+Write $W$ for the 35 cut deviations in the linear
+coordinates of the first Gaussian. Use the two
+compact logarithms of \S\ref{pr:ra},
+with the bounded purely imaginary metric completion
+on opposite sides. Denote by $H$ the free rapidity
+on a physical line and by $h_2,h_3$ its two pin
+values in this coordinate. After the exterior
+active solve the compact first matrix has the form
+\begin{equation}\label{pr:rb:e1}
+G=\begin{pmatrix}K&B\\ B^t&C+S\end{pmatrix},\qquad
+ \operatorname{Re}\begin{pmatrix}K&B\\ B^t&C\end{pmatrix}
+ \ge0,\qquad \operatorname{Re}S\ge c I_{35}.
+\end{equation}
+$K$ acts on 186 real private normal coordinates.
+The inequalities are for Hermitian parts. The
+strict exterior bound follows from the loss and
+active rows at fixed signed readings as in \S\ref{pr:ra}
+including at simultaneous old folds. The second
+old stationary determinant is bounded away from
+zero by the signed hypotheses.
+
+When $K$ is invertible the Schur term
+$C-B^t K^{-1}B$ has nonnegative real part. Test
+the first matrix in the inequality on
+$(-K^{-1}Bv,v)$. Therefore
+\begin{equation}\label{pr:rb:e2}
+|\det G|\ge c^{35}|\det K| .
+\end{equation}
+Indeed the last Schur matrix has least singular
+value at least $c$. The real force has modulus
+factor at most one in the full matrix before
+the exterior solve by accretivity and S6. We
+use that estimate before any real change of
+quotient lifts. For the determinant one may
+change private coordinates and add tangents,
+including in the cut columns. The full compensated
+inner first jet vanishes along the split and
+six slide parameters, including in $W$. Its
+Hessian kills those tangents. Keep the absolute
+basis Jacobian in the density.
+
+For the limiting angular factor use \S\ref{pr:ax}
+at each finite $H$. The two small projective
+weights involving the moving pole cancel its
+two slope Jacobians there. In particular,
+besides bounded old factors, the scalar and
+nine angular directions cost at most
+\begin{equation}\label{pr:rb:e3}
+|\sinh(H-h_2)\sinh(H-h_3)|^{-1/2}.
+\end{equation}
+The two poles can be estimated separately.
+The $e^{-2|H|}$ needed below comes from the
+\emph{other} part of the density.
+
+\subsubsection{Coordinates at a shrinking endpoint}\label{pr:rb:s2}
+
+Set $a=0$, denote the other vertices by $b,i,j,k$
+in developed coordinates, and take $o=t b$,
+$\delta=|t|$. The letters $b$ and $i$ in this part
+refer to vertices. Use either side of zero and
+interchange a and $b$ for the second endpoint.
+A spoke is the triangle $oa\ell$. Omit the
+spoke $oab$ and its three projective points
+from $K$ as in \S\ref{pr:ax}. The axial port denoted by
+$\ell m$ is $oa\ell m$. Use the free $H$ at bi.
+The other $b$ ports have their matched pin values.
+The two copies at each port have the following
+same future normal, with $N_{blm}$ the normal
+of $ablm$:
+\[
+bj,ij:\ N_{bij},\qquad bk,ik:\ N_{bik},\qquad
+ jk:\ N_{bjk}.
+\]
+At bi use the given common normal perpendicular
+to $b$ and $i$. These statements follow by taking
+the respective spans at $o=tb$ and continuing
+from the common development. All old bases are
+strict and $oijk$ stays strict.
+
+Use the vertex coordinates of
+\S\ref{pr:HELD_VERTEX} with rotations
+removed on frames and direct projective traces.
+After omitting all four spokes, take $X$ transverse
+to the twelve incidence boosts at fixed $W$.
+There are
+\[
+120-30+2\cdot38+6-12=160
+\]
+coordinates in $X$. They contain six private
+spin variables and the 38 high projective
+points. Denote the compensated vertex log by
+$F_0$. Use moving origins $X=0$ for the twelve
+independent boosts. The compact first jet there
+vanishes by closure, projector transport and
+the calibrated compact steps. Changing any
+axial boost multiplies the occupied columns
+by positive scalars. Thus $F_0$ starts at
+second order in $X$ at fixed cut, with the
+same statement after boost differentiation
+on a bounded interval.
+
+Restore the three spokes with doubled area
+ratios $r_\ell=\delta L_\ell$,
+$L_\ell=|b\wedge\ell|>0$ for $\ell=i,j,k$.
+The compact negative log at fixed cut is
+\[
+F_0+\sum_{\ell=i,j,k}r_\ell P_\ell ,
+\]
+where the $P_\ell$ are per unit doubled ratio.
+Use $r_i$ for the split reading, leaving $r_j,r_k$
+as actual normal variables. The six $b$ incidence
+boosts are the deleted slide readings. This
+leaves 24 angles, the eighteen spoke projective
+entries and six incidence boosts at ij,ik,jk.
+The count is $160+2+24=186$.
+
+Only bi can escape in this calculation. Near
+an end use the actual polar charts of
+\S\ref{pr:HELD_EDGE}. The high wedge at
+either pole gives a factor of the singular
+ratio after extracting the dimension. At the
+smaller pole the squared slope Jacobian cancels
+one inverse ratio from the normalization. All
+neighbors of bi on the retained wedges stay
+bounded. At each bi incidence the two high
+legs and spoke $i$ thus give three factors of
+order $s=e^{-|H|}$ up to bounded pin choices,
+against Haar of order $s^{-2}$ per unit
+rapidity. The two measures together cost
+$O(e^{-2|H|})$. This already includes the
+high part of the spoke $i$ integration in $K$.
+
+For clarity about regularity, in the two
+singular bases use endpoint slopes $z,\epsilon z$
+or the reverse order, $\epsilon$ the small
+singular ratio. The rescaled leading line
+and its antipode are smooth through zero by
+the simple top eigenvalue. All compact
+derivatives used below at fixed escaping
+readings are bounded. For the two spoke points
+next to bi one can take the input in a common
+developed gauge, using the singular bases of
+the bi map alone. In bases adapted to the
+occupied pole its slope multiplier is $l$. Take
+the input slope to be $z/\sqrt{1+l^2}$, giving
+the output slope $l z/\sqrt{1+l^2}$ up to
+phase. The opposite endpoint uses a bounded
+matrix on the same input, with norm bounded
+below. This gives the same measure order at
+both extremes and the input chart is independent
+of the other incidence velocities when bi is
+held. Thus the projective rows in \S\ref{pr:rb:s4} can be
+taken in that gauge. On the split section
+the bi planes are exactly axial, and the
+bounded developed data change by $O(\delta)$
+from the vertex with the same $H$. In particular
+$X=O(\delta)$ uniformly at both ends. There
+is no tilt divided by $s$ at that incidence.
+The spoke angular calculation below also
+exhibits the normalized slopes explicitly.
+No real log phase is differentiated at an
+ideal boost.
+
+\subsubsection{The replacement column and the limiting blocks}\label{pr:rb:s3}
+
+Omit
+one \emph{individual} incidence boost at jk
+from the 24 angles. In its place take $V$, the
+one-sided derivative of $o=tb+\eta i$ at zero
+with the omitted $b$ spoke temporarily present.
+This preserves $r_i$ since the extra displacement
+is along $i$. The planes of the $b$ ports admit
+exactly the same chosen normals along the path,
+including the planar bi tuple. The restored
+triangle has fixed plane and doubled area
+derivative $r'_b=\pm L_i$. The ordinary strict
+facets persist at fixed nonzero $t$ for small
+enough displacement, and the two copies of
+the planar tuple use the same realization.
+The occupied lines are transported by normal
+boosts in parallel bases, the directed area
+sums close, and the compact steps telescope.
+These are just the retained stationary rows.
+At an active spin the discrete log branch
+continues its central value. No step at the
+restored spin is needed.
+
+Differentiation of these identities at fixed
+cut gives
+\begin{equation}\label{pr:rb:e4}
+KV=-r'_b\,dP_b,\qquad V^t K V=0 .
+\end{equation}
+For the second equality the three b-port frames
+and the restored triangle plane can be kept
+fixed. Its own projective rows are stationary.
+Use the first equality as a covector identity
+on the quotient. Its right side is imaginary
+by alignment and annihilates the remaining
+angles and the two spin variations. Indeed the
+omitted trace has no dependence on their points,
+frames or labels. Coordinates can hold the $b$
+incidence maps fixed in those variations. The
+high entries of this covector are bounded also
+at an ideal bi. In a diagonal lift at an occupied
+pole only the phase of the diagonal expectation
+contributes to the first variation. Conjugating
+an input variation by the diagonal rescales
+only off-diagonal entries. Equivalently take
+the bounded first derivatives of the normalized
+polar columns with the projective equation
+imposed. In particular this argument asserts
+no bound on $V$ in the original norm.
+
+At jk differentiate orthogonality of the
+moving normal to $tb+\eta i$. Its velocity
+pairs with $b$ to give $-N_{bjk}\cdot i/t$.
+The numerator is nonzero by affine independence,
+and the unit tangent perpendicular to $j$,$k$ in
+the pin has nonzero pairing with $b$ by strictness.
+Thus the magnitude of the omitted coordinate
+on $V$ is a positive unit times $\delta^{-1}$.
+One can read it directly from this physical
+normal, unaffected by seam rotations.
+Rescale the other 23 angular columns by
+$\delta^{-1/2}$. The absolute determinant of
+the whole basis change is a positive unit times
+\begin{equation}\label{pr:rb:e5}
+\delta^{-25/2}.
+\end{equation}
+No change in the other components of $V$ affects
+this calculation.
+
+After congruence $K$ has the limiting direct sum
+\begin{equation}\label{pr:rb:e6}
+A\ \oplus\
+   \begin{pmatrix}F_{0,XX}&G_*\\G_*^t&0_{3\times3}\end{pmatrix},
+ \qquad
+ G_*=(d_XP_j,d_XP_k,-r'_b\,d_XP_b) .
+\end{equation}
+A is the restriction of the angular Hessian
+of $\sum L_\ell P_\ell$ to the 23 columns.
+All entries here are limiting ones. To check
+the orders, the vertex part costs $O(\delta^2)$
+in pure angular derivatives and $O(\delta)$
+in mixed $X$ and angular derivatives because
+its first jet vanishes on the whole boost
+family. The angular gradients of each spoke
+at the vertex are zero separately by the
+projective equations and zero phase derivative
+of a Hermitian boost at alignment. Hence the
+two unscaled spin columns have $O(\delta)$
+entries against angles before rescaling.
+The log is linear in those spins at fixed
+physical variables. Use \eqref{pr:rb:e4} for every entry
+with $V$. The bounded other angles are the only
+boost derivatives used. These estimates persist
+when $\delta$ and $s$ tend to zero in any order
+by \S\ref{pr:rb:s2}. A change of the normalized projective
+coordinates depending on high frames can add
+bounded angular components to an $X$ variation.
+It changes neither the limiting $X$ block nor the
+three covectors since the angular derivatives
+vanish there.
+
+\subsubsection{The angular block at zero coupling}\label{pr:rb:s4}
+
+We give the rank check since an argument
+dividing by the coupling in a projective row
+would fail. For each spoke trace number its
+fixed $b$ port first. In a common developed pole
+basis let $l_q>0$ be the three slope multipliers.
+Then $l_2\ne l_3$ by independence of the old
+directions. Write $x_q+\mathrm i y_q$ for the
+three developed slopes and $\Delta x_q=x_q-x_{q-1}$
+cyclically. The transverse boost increments
+at the two incidences of a port have difference
+$d_q$ and sum $M_q$ in real slope units,
+$d_1=M_1=0$. At each other port the conversion
+factors are nonzero by independence in the
+strict pin. The same physical boost may enter
+two traces. We use only their separate projective
+rows. As in \S\ref{pr:ax} the quadratic log before
+negating is
+\[
+-\tfrac12\sum_q\{(l_q\Delta x_q+d_q)^2+
+                              l_q^2(\Delta y_q)^2\}
+ +\mathrm i\sum_q\{l_q M_q\Delta y_q+
+                  l_q^2(x_{q-1}y_q-y_{q-1}x_q)\}.
+\]
+Complex conjugation of the whole trace gives
+the same kernel test. Axial components of the
+bounded boost increments contribute no slope
+change to first order and no imaginary term
+at this order, since the generator expectation
+is real.
+
+A complex null for any block in \eqref{pr:rb:e6} gives a
+real null by taking the Hermitian loss and
+separating real and imaginary parts. In such
+a null the loss gives common $y$ and $x_1=x_3$.
+The $x$ phase rows then give $y=0$ using
+$l_2^2\ne l_3^2$. The sum of the $y$ phase rows
+gives $(l_2^2-l_3^2)(x_1-x_2)=0$. Hence all
+$x$ equal some X' and the remaining equations read
+\[
+d_q=0,\qquad M_q=(l_1^2/l_q-l_q)X',\quad q=2,3 .
+\]
+In trace $j$ the multipliers at bj and ij coincide,
+so both ij velocities vanish. Likewise $k$ kills
+both ik velocities. One jk velocity was omitted.
+The difference there kills the other, and the
+distinct nonheld multipliers now kill both $j$ and
+$k$ slopes. This fixes every remaining physical
+boost variation. At finite $H$ the $i$ slopes vanish
+as well by the same equations.
+
+At an end only $l_1$ in trace $i$ can become zero
+or infinite. Normalize its two incident developed
+slopes by writing each as $(1+l_1^2)^{-1/2}$
+times the new slope. This is the chart of \S\ref{pr:rb:s2}
+up to bounded units. At zero, the other two
+losses with fixed velocities already give all
+slopes equal. Their phase rows force the common
+value zero. At infinity the two unscaled slopes
+disappear from the terms at the other ports.
+The first port gives the independent negative-log
+form
+\[
+(|z|^2+|w|^2)/2-\bar w z
+\]
+on the two normalized slopes, or its conjugate.
+Its real-coordinate complex Hessian has determinant
+one. The remaining losses kill the middle slope.
+Thus A is invertible throughout the compactified
+chart. The slope normalization in this test is
+already part of the measure of \S\ref{pr:rb:s2}.
+
+\subsubsection{Eliminate the rotation without an old spin row}\label{pr:rb:s5}
+
+Consider a real null of the second block in
+\eqref{pr:rb:e6}. The loss comes entirely from the high
+overlaps because the three added columns are
+imaginary. As in \S\ref{pr:HELD_VERTEX} their effect in the
+closure equations is to add three area sources.
+They have no projective or spin rows. Rotation
+rows give the Pauli direction times the doubled
+weight, with the common half factor. Restore
+any removed common rotation using invariance.
+The omitted boost rows at the vertex can be
+restored at bounded incidences by Hessian
+symmetry and zero spoke boost derivatives.
+
+In developed coordinates write the sources as
+\[
+W_i=0,\quad W_j=u_j b\wedge j,\quad
+ W_k=u_k b\wedge k,\quad W_b=\alpha b\wedge i .
+\]
+Here $W$ with a subscript denotes a bivector,
+distinct from the cut displacement. Nonzero
+units and signs have been absorbed into the
+three real border coefficients. The two spin
+sources use their area planes and the $V$ column
+uses the restored plane in \eqref{pr:rb:e4}. Use the order
+of each spoke consistently across the two
+ports of its wedge. We will only read these
+sources in bounded frames.
+
+The regular child omitting a has no source.
+Its bounded projector, loss and closure rows
+therefore give a metric variation by
+the exterior-square argument of \S\ref{pr:HELD_EDGE:s4}. Its old base is
+fixed. The four remaining distance derivatives
+at a determine a unique displacement $Z$ by
+independence of $b,i,j,k$ in four-space. Thus
+the other four spanning tuples have the trial
+variation of that displacement. In a child with
+base $a\ell mn$ pin the old base and compare
+the output $o\ell mn$ to the trial motion.
+The direct link $\ell mn$ between these two
+fixes the difference of their infinitesimal
+generators to the stabilizer of this triangle.
+It can still have both a boost and a spatial
+rotation about the normal to $\ell mn$.
+The moving-cut proof uses the old spin equation on that
+link to remove the rotation. It is unavailable
+in $K$.
+
+Instead take the base $abij$. Let $z$ be the
+spatial projection of $Z$ in that pin and let
+$g$ be the vector with
+$g\cdot b=g\cdot i=g\cdot j=1$.
+The excess rotation is $\rho g$. On a port
+$\ell m$ whose incidence has the pin normal,
+take the spatial part of closure and identify
+spatial bivectors with their three-vectors.
+With consistent signs it reads
+\begin{equation}\label{pr:rb:e7}
+z\times(m-\ell)+\rho(m-\ell)=W_m-W_\ell .
+\end{equation}
+In \eqref{pr:rb:e7} and its differences the subscripted
+$W$ denotes the spatial dual. To check the signs, take the boundary
+of $(o,a,\ell,m)$ in that order. The high
+part is the triangle $a\ell m$ minus $o\ell m$.
+The latter has directed vector
+$(\ell-z)\times(m-z)$ to first order in the
+spatial variation, plus the rotation contribution
+$\rho g\times(\ell\times m)=\rho(\ell-m)$.
+The extra boost and temporal trial change
+are mixed time-space bivectors so add nothing
+to this spatial equation. The two remaining
+faces have signs plus on $oam$, minus on
+$oa\ell$. Define $W_\ell$ with the negative
+of the $oa\ell$ order. Thus the signs agree
+between the two uses of a given spoke, and
+\eqref{pr:rb:e7} follows. The same $g$ and rotation coefficient
+apply to both equations in this cell.
+
+Use \eqref{pr:rb:e7} at \emph{ij and bj}. Both incidence
+normals are $N_{bij}$ regardless of $H$. Subtract
+the ij equation from the bj equation. This gives
+\[
+z\times(i-b)+\rho(i-b)=W_i-W_b .
+\]
+Dot with $i-b$. The right side is perpendicular
+to it and $|i-b|^2>0$. Hence $\rho=0$ with no
+factor of the coupling. Dot the ij equation
+with $j-i$ and then the bj equation with $j-b$.
+The nonzero triple product of $b,i,j$ gives
+$u_j=0$ and $\alpha=0$. Now $z$ is parallel to
+two independent differences, hence zero.
+In $abik$ repeat with $k$ to obtain $u_k=0$
+and a second zero spatial projection. The two
+pin normals differ by parent nondegeneracy,
+so $Z=0$. We used neither an equation at a
+diverging bi nor a derivative of a fixed
+crossing label.
+
+With the sources gone the remaining vertex
+test is \S\ref{pr:HELD_VERTEX} with fixed data. Here is the
+check of the rows remaining after fixation.
+The high pairs close and transmit the fixed
+pin bivectors. In each flat child at most one
+incidence, bi, can be ideal on this line. At
+such an end the bounded-side projective equation
+reads the normalized singular pole. Its signed
+area bivector is the corresponding spatial
+projection in the bounded frame. The other
+two pairs transmit by ordinary transport and
+closure. The difference at the ideal pair
+therefore vanishes by summing the pin and
+output closures and canceling the direct link
+and the other two pairs. This uses no radial
+derivative at infinity. The output tuple
+spans, so its frame is fixed modulo gauge.
+At bi the strict pin ray fixes the input
+axis. The output pole is fixed modulo common
+rotation. At every pair the last relative
+rotation is read by the \emph{private} spin
+$o\ell m$ passing through it. Its two other
+ports are strict and fixed, and an axial
+rotation on the occupied line has derivative
+$\pm1/2$ in argument per doubled spin. These
+are six different retained spin rows. The
+twelve axial directions are out of $X$ and
+the projective changes are fixed by alignment
+and the pole equations. This proves the
+zero null assertion, including at both ideal
+limits.
+
+\subsubsection{Absolute comparison on each signed section}\label{pr:rb:s6}
+
+By \eqref{pr:rb:e6} and the two kernel tests the scaled
+fixed-cut determinant is bounded away from
+zero by compactness, with each side of the
+vertex treated separately. The 23 angle
+rescalings and $V$ cost \eqref{pr:rb:e5}. Each of the three
+remaining spokes has one face and three
+projective dimension factors, giving
+$\delta^{12}$ in total. The split derivative
+has magnitude $L_i$. All other factors in
+\S\ref{pr:rb:s2} are bounded after extracting the two
+rapidity weights. By \eqref{pr:rb:e2}--\eqref{pr:rb:e3} the one-polarity
+absolute density per $dt\,dH$ is bounded by
+\begin{equation}\label{pr:rb:e8}
+C\,\delta^{-1/2}
+ \frac{e^{-2|H|}}
+      {\sqrt{|\sinh(H-h_2)\sinh(H-h_3)|}} .
+\end{equation}
+The estimate applies without a relative rate
+condition on $H$ and $t$.
+
+For completeness the same fixed-cut comparison
+works at the opposite null threshold. Use \S\ref{pr:HELD_EDGE:s4} for the 186-column private inverse there
+including the independent second modulus.
+Its last rotational rows use the private
+triangle $oij$ at the null port and the three
+$oqa$ rows with a now a rim vertex, none the
+deleted split reading $opi$ ($p$,$q$ the endpoints).
+The key radial test compares four signed
+predicted output slopes. The second modulus
+variation times their coefficients is a
+common shift. Those coefficients cannot all
+be equal because the four independent bounded
+facet forms would have a common first column
+ratio, a real space of dimension two. Hence
+the modulus variation is zero. This is the
+linear test on the independent variables in
+\S\ref{pr:HELD_EDGE:s4}, before imposing
+their geometric relation in the density.
+
+Read the split by the first modulus $u$ and
+keep the second minus its matched value as a
+normal. The two half-line measures give
+$u\,du$ and $b'\,db'$ with $b'\asymp u$
+on the section. This follows from four pole
+factors and the inverse cube in Haar at each.
+The normal determinant has already paid the
+second differential. The first gives
+$u^2 |du|\asymp\sqrt Q\,|dt|$ since $Q$ has
+a simple zero and $Q\asymp u^2$ with a
+smooth positive unit in $u^2$. At each of the
+two moving occurrences of the distinct free
+port the three high pole factors instead
+give one decaying factor per unit rapidity.
+This recovers \eqref{pr:rb:e8} with $\sqrt Q$ in place of
+$\delta^{-1/2}$. On compact strict remainders
+the same proof uses the split reading itself and
+gives the bound with one in its place.
+At infinity use \S\ref{pr:ra}, with power
+$|t|^{-23/2}$. The charts are local on the
+whole compact family of signed old sections.
+
+Thus each angular integral is finite uniformly
+by separation of the two pin values. A strip
+of width $e$ at a vertex costs $O(\sqrt e)$,
+at a simple null threshold $O(e^{3/2})$.
+For the full row of order $0\le s<1/2$ all
+private areas are at most linear in split,
+so beyond ratio $M$ the absolute cost is
+$O_g(M^{s-21/2})$. The same estimates hold
+after the finite sum and compact exterior
+bump in the full length norm.
+
 \end{proof}

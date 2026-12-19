@@ -1,4 +1,5 @@
-\section{A signed measure and a nonzero moment}\label{proof:7}
+\clearpage
+\section{The sign and the physical source}\label{proof:7}
 In Appendices \ref{proof:7}--\ref{proof:9} restrict to one link and the regular vacuum row. Write $\ell$ for the ten parent lengths and $y$ for remaining coordinates on the vacuum section. Symbols $C,L$ in this section denote matrices, distinct from the character and the shell logarithm. Transposes in a complex quadratic form are bilinear.
 
 \begin{alemma}[Feedback elimination]\label{app:feedback}
@@ -12,101 +13,1086 @@ where $b_0$ is the real boost force. For symmetric matrices with $\norm g,\norm 
 Use $\det(I+AB)=\det(I+BA)$ and $I+VD=(I+CL)(I+gL)^{-1}$. Direct multiplication gives the inverse correction $-B_0^{-1}E^tD(I+VD)^{-1}EB_0^{-1}$. Contract with $iTb_0$. No invertibility of $D$ is needed. Along $g+tV$ the strict ball is convex. The square root on this path is the quotient of the two roots continued from zero. A separate sign from the inner density cannot be dropped.
 \end{proof}
 
-\begin{testcase}[Identification of the cut Gaussian]\label{app:cut}
-Cut the five old tetrahedra in a common gauge with independent coherent resolutions at both ends of every shared face. At fixed crossing spins the twenty rays have forty real coordinates less fifteen rotations. Keep all ten crossing spins, giving a 35-variable cut. Verify the aligned, nonsingular inner eliminations and the equality of the first cut derivatives in Proposition~\ref{app:fiverows}. Check that its five rows give the polar variables used here, that the force is the same after the inner elimination, and that $g$ is fixed at fixed parent. Establish the norms of Lemma~\ref{app:feedback} in a single unit polar convention. Verify that the remaining factor, including the ratio of inner determinant roots, both scalar signatures, the trace of the shrinking face and all line-dependent Jacobians, consists of a nonzero common factor times a finite complex measure $d\mu_\ell$ independent of $y$. This must hold on both exterior portions of the lines as well as the interior portions. Proving the determinant identity alone cannot prove that independence.
-\end{testcase}
+\begin{aproposition}[Physical cut formula]\label{app:cut}
+Use the regular oriented vacuum section and nonsingular simplex area maps. Write $h=1$ for the core count.
 
-Under this identification the reduced coefficient is
-\[
- F_\ell(C,Tz_0),\qquad
- F_\ell(W,z)=\int \frac{\exp(z^tL(I+WL)^{-1}z/2)}
-                                {\sqrt{\det(I+WL)}}\,d\mu_\ell .
-\]
-It is holomorphic for symmetric $\norm W<1$ and all $z\in\C^5$ by uniform bounds on compact subsets. The singular values of $I+WL$ are at least $1-\norm W$.
-
-\begin{testcase}[Structure of a single line]\label{app:line}
-For each edge $pq$ with complementary triple $i,j,k$, require that $L$ is supported on the triple. On line $i$ require $L_{ij}=L_{ik}=0$ and, up to a fixed unit phase, $L_{ii}=f(\tau)$ independent of boost. In the rest frame of $pqjk$ write the oriented area normals as $u,v,a,b$ with $u,v$ through $pq$, $s=u+v=-a-b$. The candidate scalar is
-\[
- f=c_d/(c_d+c_P+c_Q),\qquad
- 2c_t=\min_r\sum_{l=1}^4|X_l-r\times n_l|^2/|n_l|,
-\]
-where $X$ rotates the first pair by generator $-s$ and vanishes on the last pair. The lists are $(u,v,a,b)$, $(-\tau u,-\tau v,-a,a+\tau s)$ and $((\tau-1)u,(\tau-1)v,-b,-a-\tau s)$. The three-dimensional normal matrix of this minimum is $\sum_l(|n_l|I-n_ln_l^t/|n_l|)$, positive definite since the normals are not parallel. A zero minimum would require the rotation to fix the last two independent normals and to move the first pair. Thus $0<f<1$ on strict intervals.
-
-Require the following additional identification of the boost integral. In the squared slope parameter $t>0$, for a symmetric matrix $W$ on the triple, integrating the determinant weight against the line measure gives, up to a nonzero factor independent of $W$,
-\begin{equation}\label{app:period}
- I(W)=\int_0^\infty\frac{t\,dt}{\sqrt{|A(t)|}\sqrt{P_W(t)}},
- \quad A=t(t-\alpha)(t-\beta),\quad 0<\alpha<\beta ,
- \qquad
- P_W=P_C\frac{\det(I+WL)}{\det(I+CL)} .
+Remove the old oscillation and its real signature,
+and leave the bump out. Let $a_{\rm old}(x,T)$ be
+the unrefined coefficient in units
+$J^{-789n_{\rm link}-813/2}\lambda^{-r/2}$ for $n_{\rm link}$ links and
+$r=2n_{\rm link}+1$. It is a single oriented stationary
+coefficient. It is nonzero on the regular patch by
+the bare normal and signed length inverses of
+Theorem~\ref{app:complete}, positive densities
+and the exponential of a finite quadratic. For the
+same branch let $E[\phi]$ denote the coefficient in
+Theorem~\ref{global} at the scale
+$J^{-789n_{\rm link}-422}\lambda^{-(r+1)/2}\log^2\lambda$.
+We have
+\begin{equation}\label{pr:qs:e1}
+\frac{E[\phi](x,T)}{a_{\rm old}(x,T)}
+ =\int \phi(A/2)
+    \frac{\exp\{\tfrac12 T^2 z^t\mathcal L
+                       (I+C\mathcal L)^{-1}z\}}
+         {d(I+C\mathcal L)}\,d\nu .
 \end{equation}
-Here $P_W$ must be a polynomial of degree four, with nonzero end coefficients and no positive root throughout the open ball. The root of $P_W$ must be continuous through the two walls. We need no assumption that $I(C)$ is nonzero. For applying the endpoint argument below, the line moment densities must be real analytic in position on each strict interval with the stated support. These conditions concern the extracted complex density before taking any absolute squares. None follows merely from $L$ being a contraction.
-\end{testcase}
+Here A lists the ten private doubled areas with
+one zero, $\phi$ is any of the stated symbols with
+growth order below $1/2$, and an optional parent
+multiplier is evaluated separately. The measure and
+the symmetric contraction $\mathcal L$ use only
+the oriented parent, in a basis chosen on that parent.
+The symmetric feedback $C$ and five-component complex
+source $z$ use the whole old solution. The root is
+$d(M)=\exp(\operatorname{tr}\operatorname{Log}(M)/2)$
+continued from positive damping. The numerator
+uses the \emph{bilinear} transpose.
 
-\begin{alemma}[An odd period certificate]\label{app:odd}
-At a diagonal $W$ in the ball put $P=P_W$, $N=\partial_{w_j}P$ and $R=\partial_y P_{W+y(e_je_k^t+e_ke_j^t)}|_{y=0}/2$. Assume $P$ squarefree and coprime to $A$. Form a matrix in monomial degrees $0,\ldots,29$ with columns
-\[
- \begin{array}{ll}
- t R N^r P^{5-r}, &0\le r\le5,\\
- 2AP(t^l)' +(A'P-11AP')t^l,&0\le l<24.
- \end{array}
-\]
-Under Problem~\ref{app:line}, nonsingularity implies that the series $\int\exp(z^t Lz/2)\,d\mu_{\ell,\tau}$ on this line has a term odd in both $z_j,z_k$.
-\end{alemma}
-\begin{proof}
-Suppose all odd-pair coefficients vanish. The determinant weight at diagonal $W$ is the Gaussian series obtained by applying $\exp(-\sum w_a\partial_a^2/2)$ at $z=0$ to $\exp(z^tLz/2)$. This identity follows by completing a real Gaussian square for small negative diagonal entries and continuing analytically. A symmetric off-diagonal derivative inserts $-\partial_j\partial_k$. Series near zero can be integrated by boundedness of $L$ and finite variation, then continued. Since the singleton factor is independent of the boost, all derivatives once in $y$ and $r$ times in $w_j$ vanish. By determinant multilinearity $P$ is affine in $w_j$ and $R$ independent of $w_j$ (each cross entry uses its row or column). Thus the periods with integrands $t R N^r/(\sqrt{|A|}P^{r+3/2})$ vanish.
-
-Put $Y^2=AP$. Join 0 to infinity along the positive line detouring around $\alpha,\beta$ on opposite sides. Take the boundary of a thin slit neighborhood on the sphere enclosing just the two endpoint branch points, avoiding all roots of $P$. A branch of $Y$ exists on the collar since total monodromy is even. The two banks have opposite signs by a turn around zero. Normalize their combined integral to the real first interval. Passing a simple wall multiplies the inverse root by $i$ or $-i$ according to the detour, and the opposite detour undoes the factor. The two contours give interval weights $(1,i,1)$ and $(1,-i,1)$, so combine them with $(1-i)/2,(1+i)/2$. For the six integrable columns the turns at the walls vanish by inverse square root integrability, and at the ends the differential is $O(\sqrt{s})\,ds$ for $s=t$ or $1/t$. Keep the contours fixed for all remaining algebra.
-
-At denominator $P^6Y$ the last 24 columns are exact differentials $2\,d(t^lY/P^6)$. Invertibility would force the combined functional to vanish for every polynomial of degree at most 29 at this denominator. Taking $t^aP^6$ for $0\le a\le5$ gives vanishing at denominator $Y$ through degree five. Subtract $2\,d(t^lY)$ successively, whose numerator at that denominator has degree $l+6$ with leading coefficient $(2l+7)\operatorname{lc}(AP)$. This covers every degree. At denominator $P^m Y$, $m\ge1$, the numerator of $2\,d(hY/P^m)$ modulo $P$ is $(1-2m)AP'h$. Coprimality permits any remainder, lowering $m$ inductively. Thus the same functional annihilates every polynomial numerator at every denominator $P^mY$.
-
-Choose any root $\zeta$ of $P$. It lies off $[0,\infty)$. For each $m\ge1$ use the polynomial numerator $(P(t)/(t-\zeta))^m$. The resulting differential is $dt/((t-\zeta)^m Y)$. Now the contours may again be collapsed. The detours avoid $\zeta$, the walls and zero have at worst inverse square root singularities, and the density on the ray is $O(t^{-7/2-m})$ at infinity. With the same interval weights as before this gives
-\[
- \int_0^\infty(t-\zeta)^{-m}\,d\nu(t)=0\quad(m\ge1),
- \qquad d\nu(t)=\frac{dt}{\sqrt{|A(t)|}\sqrt{P(t)}} .
-\]
-The measure is finite and its density is nonzero on every open interval between the walls. Its Cauchy transform $G(z)=\int(t-z)^{-1}d\nu(t)$ is holomorphic on the connected slit plane $\C\setminus[0,\infty)$. All derivatives at $\zeta$ vanish, hence $G=0$ there and throughout that plane. But
-\[
- \frac{G(x+i\epsilon)-G(x-i\epsilon)}{2\pi i}
- =\int\frac{\epsilon}{\pi((x-t)^2+\epsilon^2)}\,d\nu(t).
-\]
-Pair with any smooth compact test on the real axis. The kernels have mass one and mass $O(\epsilon/\delta)$ outside $(-\delta,\delta)$, so the convolutions of the test converge uniformly to it. Finiteness permits Fubini and passage to the limit. This forces $\nu=0$, a contradiction. The argument uses neither a phase-sector estimate for $I(C)$ nor an integral of a divergent polynomial on the real ray.
-\end{proof}
-
-\begin{alemma}[Movable walls and signed moments]\label{app:walls}
-Assume Problem~\ref{app:line} and the odd certificate on a generic interior point of a line. Suppose the nonzero pair coefficient is analytic on the strict intervals and not identically zero on the interval from zero to the first interior height wall. Then for generic parent lengths in the two-wall family, $F_\ell(\cdot,0)$ is not identically zero.
-\end{alemma}
-\begin{proof}
-The scalar $f$ is piecewise analytic semialgebraic by the positive matrix formula. At $\tau\downarrow0$, $c_P\to0$ by using the zero rotation and $c_Q\to c_d$, so $f\to1/2$. At the regular tetrahedron take
-\[
- u=(1,1,1),\quad v=(1,-1,-1),\quad a=(-1,1,-1),\quad b=(-1,-1,1).
-\]
-Substitute into the minimum, eliminating the direction $(0,1,-1)/\sqrt2$ by a two-by-two Schur complement. At $\tau=1/2$ the two first-coordinate penalties in $d$ are both $4/\sqrt3$, and in $P,Q$ they are $m=2/\sqrt3$ and $r=m+\sqrt2-(2/3)/(\sqrt3+1/\sqrt3)$. Minimizing $m(2-x)^2+rx^2$ gives $c_P=c_Q=2mr/(m+r)$, $c_d=4/\sqrt3$. Hence $f(1/2)=(m+r)/(m+3r)<1/2$. Analyticity in the connected positive tetrahedral Gram cone gives nonconstancy on the interior interval generically.
-
-At a generic projected parent choose two vertices $p,q$ with coefficients of the same sign in its unique spatial affine dependence. Their segment crosses the plane of the other three. After small positive time compression its two normal projections are spacelike in opposite components and independent. The segment crosses both null lines. To move the two crossings keep $pqjk$ fixed. In the normal three-space of $jk$ put $P,Q$ in a spatial plane, $x(\tau)=(1-\tau)P+\tau Q$ and the remaining vertex at $(u,T_i)$. Direct projection gives
-\[
- q_{pq}(\tau)=\frac{\det(u,x(\tau))^2-T_i^2 |x(\tau)|^2}{|u|^2-T_i^2}.
-\]
-The directions of the roots differ from that of $u$ by $\pm\arcsin(|T_i|/|u|)$ modulo $\pi$. Since $\det(P,Q)\ne0$, changing the angle and ratio moves the two endpoints independently without changing $f$.
-
-Write $a_0$ for the first crossing. Avoid the finite set of critical, constant-piece and limiting endpoint values of $f$ and also the value at the other moving endpoint. This is possible by the independent variation, semialgebraicity and interior nonconstancy. Let $g(\tau)$ be the selected odd coefficient density. If its pushforward by $f$ were zero, the sum of densities of all other inverse branches near $f(a_0)$ would vanish on the side with no endpoint branch. Those densities are analytic through the value (use $g/|f'|$ on each inverse branch). Their sum must vanish on both sides, forcing the single endpoint density to vanish on an interval, impossible. Thus the pushforward is a nonzero finite measure on $[0,1]$ with no atom at zero. Some positive integer moment is nonzero by polynomial approximation applied to the measure multiplied by the coordinate.
-
-This moment gives a coefficient with positive even degree in $z_i$ and odd degrees in $z_j,z_k$. The other singleton choices miss that parity, and every other edge misses a variable. A fixed unit phase on the singleton multiplies this coefficient by a nonzero constant. Finally put $W=-zz^t$ near zero. The determinant lemma gives $(1-z^t Lz)^{-1/2}$ whose homogeneous components are nonzero multiples of those of the exponential. Thus $F_\ell(W,0)$ cannot vanish identically.
-\end{proof}
-
-
-\begin{aproposition}[Five common cut rows, including spin variations]\label{app:fiverows}
-Suppose the bare and refined inner critical points admit invertible normal complements at the cut, with local analytic stationary solutions on fixed slices. Use identical normalized external coherent lifts. Suppose the first cut derivatives of the two inner critical values agree along the open family of geometric cuts after choosing the same spin character. Assume the inner actions are rotation invariant under the simultaneous change of the corresponding cut frames, with invariant stationary families. On a generic parent, the difference of cut Schur forms then factors as $E^t D E$ for five common complex rows $E$ determined by the parent. The same rows work for every replacement with these properties.
 \end{aproposition}
 \begin{proof}
-At zero coupling the ray dependence at an endpoint of \eqref{app:wedge} is a coherent overlap in a spinor or its dual. For each leg choose the incoming spinor coordinate or the independent coordinate of its dual on complexification. Its unnormalized symmetric power is polynomial in that coordinate. The logarithm is holomorphic near a nonzero aligned overlap. The normalization and local lift terms depend only on the crossing spins and rays. They agree for the two inner problems and drop out of the difference. For the leading spin-dependent action this remains true after eliminating the inner variables, by the analytic implicit function theorem on the prescribed slices. The chain rule gives the Schur Hessian $S_{cc}-S_{cu}S_{uu}^{-1}S_{uc}$ for the cut $c$ and eliminated variables $u$.
+We first prove the sign assertion for the quotient at fixed crossing spins. We then allow the crossing spins to vary, and finally restore the wedge and lattice factors.
 
-The gradient of the difference vanishes on the geometric family by hypothesis. Thus its Hessian kills every tangent to that family, including the simultaneous real rotations, even if the rotation changes the slice. Holomorphy of the difference in the selected ray coordinates kills the complex span of the rotations. For a tuple of four distinct projective lines an infinitesimal projective transformation vanishing on three lines is zero, since its vector field in an affine coordinate is quadratic. These three complex directions are the complexified rotations. Sending the first three lines to $0,1,\infty$ leaves the fourth coordinate $Z_d$ as the single cross ratio. The remaining possible variables are therefore the ten crossing spin ratios $a$ and five cross ratios $Z_d$.
+\subsection{The closed determinant and its inertia}\label{pr:EDGE_CLOSED_PHASE}
+\subsubsection{Domain and result}\label{pr:EDGE_CLOSED_PHASE:s1}
 
-The ten squared areas are generically good coordinates on the ten squared lengths. The Jacobian is polynomial and at equal squared lengths is a nonzero multiple of the triangle-edge incidence matrix by Heron's formula. If all triangle sums of edge values $w_{ij}$ vanish, subtract the sums on $ijk$ and $ijl$. Then $w_{ik}-w_{il}=-(w_{jk}-w_{jl})$ for any two of the three indices outside $k,l$. Applying this to all three pairs forces each difference to vanish, and then the common edge value vanishes. The determinant polynomial is nonzero, hence cannot vanish on an open Lorentzian domain. Taking positive area roots preserves rank.
-
-Locally the geometric cuts are the graph $Z=Z_{\rm geo}(a)$. Differentiation of the zero gradient along the graph annihilates its ten tangent columns. In a fixed local gauge the quotient map is therefore
+Use the oriented star of Appendix~\ref{proof:1} with the regulator already removed. The calculation is for the
+first, zero-coupling Hessian in the $\gamma=T/\sqrt J$ expansion.
+Take a Lorentzian parent on $p,q,i,a,b$ with nonzero four-volume,
+all tetrahedra strictly spacelike and invertible old area Jacobian.
+Set
 \[
- E=dZ-(\partial_a Z_{\rm geo})\,da.
+e=q-p,\qquad o=p+\tau e,\qquad \tau\ne0,1 .
 \]
-If $M$ denotes the difference Hessian and $R$ a right inverse of $E$, then $M$ kills $I-RE$. Symmetry gives $M=E^t(R^tMR)E$. Extension by zero on the other exterior coordinates proves the factorization for the remaining matrix. The formula displays the spin correction that would be lost by holding all areas fixed. It does not assert that an arbitrary five rows in a numerical elimination realize the same cut map.
+Require the opposite port $oiab$ strictly spacelike. Use the
+developed signed data, including the actual area orientations for
+$\tau<0$ and $\tau>1$. Omit the label and three projective
+points of opq \emph{in the auxiliary matrix only}.
+
+Pair the five children with the conjugate bare simplex as a
+determinant calculation at the old cut. Fix the ten old spins.
+There are three regular cells, namely the bare one and the two
+children missing $p$ or $q$. The remaining three are
+$opqjk$ for pairs $j,k$ of the three rim vertices $i,a,b$.
+Each lies in the spacelike pin pqjk. Its three strict tetrahedra
+are pqjk, opjk and oqjk. The two other ports are paired, of
+type opqj, with three occupied, collinear, oriented area vectors.
+Choose a common unit future normal in the normal plane of pqj
+for its two incidences, independently at each paired port.
+All strict and paired ports use parallel rest frames, with the
+usual common rotations divided out. The two incident flat pin
+normals at each paired port are distinct by the parent volume.
+
+Use the compact logarithm at alignment with calibrated spin
+steps. Its stationarity
+follows from aligned transport, oriented closure and telescoping
+in a developed basis. A line parallel to the collinear axis is
+rescaled by a positive real factor under either axial boost.
+Thus the six independent axial boosts are tangents, even though
+the point of evaluation uses common normals. The axial position
+is another tangent. Fix one split spin, $e$.g. opi, which varies at
+nonzero rate on the chosen interval. Keep the eight remaining
+private spins. The compact character and one-sided scalar
+signatures of the coefficient are separate from this Hessian.
+
+On the real quotient write the negative log Hessian as
+\[
+H=D^tD+iB,\qquad K=\ker D,\qquad r=\operatorname{rank}D .
+\]
+$D$ reads the real and imaginary parts of weighted slope differences
+on $12\cdot4+3\cdot3=57$ occupied port legs. Thus it has 114
+rows. The dimension after pinning the six cells, deleting the
+three small projective points, dividing out fifteen common port
+rotations and removing the axial tangents is
+\[
+6\cdot44-6-15\cdot3+8-6=215 .
+\]
+We will prove
+\begin{equation}\label{pr:EDGE_CLOSED_PHASE:e1}
+\operatorname{inertia} B=(82,82,51),\qquad
+ \operatorname{inertia}(B|_K)=(133-r,133-r,r-51),\qquad
+ d(H)>0,
+\end{equation}
+where inertia lists positive, negative and zero dimensions.
+Here $d(A)=\exp(\operatorname{tr}\operatorname{Log}(A)/2)$
+on the accretive branch continued from positive damping. No
+particular value of $r$ is assumed.
+
+\subsubsection{The current description at the three collinear ports}\label{pr:EDGE_CLOSED_PHASE:s2}
+
+Work in a common developed frame. Identify real bivectors with
+complex three-vectors by
+\[
+a(u\wedge v)=\vec u\times\vec v+i(u_t\vec v-v_t\vec u).
+\]
+Use bilinear dots and fixed oriented triangles with doubled
+area $A_f>0$, reference vector $a_f$ and real port-rest vector
+$n_f$ of length $A_f$. The reversed chiral convention conjugates
+the argument. Let a cell current variation be a list $b_{cf}$
+closed on every tetrahedron in the cell with
+\[
+a_f\cdot b_{cf}=A_f m_f
+\]
+for common real doubled-area variations $m_f$, zero on fixed spins.
+Set the absent triangle variation to zero everywhere. Signs in
+closure come from the oriented boundary. Write $\mu,k$ for the
+real and imaginary parts of $b$ in each port rest frame. Then $k$
+is transverse. Its class is taken in the space
+\[
+V_d=\{(k_f): k_f\perp n_f,\ \sum s_{df}k_f=0\}
+/\{(v\times n_f)_f\}.
+\]
+Choose signs from one incident cell at each port $d$. A strict
+port gives dimension $8-3-3=2$. At a paired port the closure
+image is the common transverse plane and rotations have rank
+two, giving $6-2-2=2$ again. Thus $V=\bigoplus V_d$ has
+dimension 30. Its alternating form is the sum of
+\[
+\omega_d(X,Y)=\sum_{f\subset d}s_{df}
+                      \frac{n_f\cdot(X_f\times Y_f)}{A_f^2}.
+\]
+All sums omit opq. The form before closure is symplectic.
+The annihilator of the closure kernel consists exactly of the
+rotation lists by the triple-product identity and the ranks
+above. They are closed, so the quotient is symplectic in both
+cases.
+
+Here are the lifts of currents that will be used. Suppose the
+two real lists at each port agree after relative frame rotations
+and the resulting signed axial rotation sums around the retained
+private faces vanish. Then opposite imaginary classes across
+each port give a solution of $Bx=0$. Equal classes give a
+solution of
+\begin{equation}\label{pr:EDGE_CLOSED_PHASE:e2}
+Dx=0,\qquad Bx+D^t\lambda'=0
+\end{equation}
+with real multipliers. The two statements use the same global
+face orientations.
+
+To check these facts at the edge, the following is the local
+calculation with the missing leg removed. Use a
+common chiral eigenbasis per face with the adjoint row basis,
+and positive squared norm ratio $h$ at the incidence. In that
+basis write the developed frame generator as
+$\left(\begin{smallmatrix}r_i&q_i\\p_i&-r_i\end{smallmatrix}\right)$,
+the projective slope as $z$ and $u_i=z+p_i$. Its rest slope is
+$\sqrt h u_i$ up to a unit basis choice. In the purely imaginary
+part of the compact log the cross term is
+$Ah(u_+\bar u_--\bar u_+u_-)/2$. The top log is
+$r_i+p_iq_i/2+q_i z$ to degree two. Differentiating in the
+two real projective directions equates the upper entries
+$q_i+h\bar u_j$ at the two ends of each wedge, where $j$ is the
+neighbor across the port. The chiral current derivative in
+the common basis is consequently
+\[
+\begin{pmatrix}m&2A(q_i+h\bar u_j)\\2Az&-m\end{pmatrix}.
+\]
+The frame equation pairs this with a traceless generator and
+sums with incidence signs to give closure. Indeed the entries
+give $m\,dr_i+A z\,dq_i+A(q_i+h\bar u_j)\,dp_i$ and the
+extra term $A(p_i\,dq_i-q_i\,dp_i)/2$ sums to zero by the
+reference closure applied to the frame commutator. Spin
+differentiation reads the signed imaginary diagonal increments.
+
+Transport to the moving rest frame subtracts $q_i$ in the
+upper slot and adds $p_i$ in the lower, giving the off-diagonal
+slopes $\sqrt h(\bar u_j,u_i)$. These are adjoint between
+the two sides. For \eqref{pr:EDGE_CLOSED_PHASE:e2} include the imaginary multiplier
+$Ah(\eta(u_+-u_-)-\bar\eta(\bar u_+-\bar u_-))/2$.
+Now the upper rest entry uses $\bar u_j+\eta$ and the actual
+lower slopes agree. Thus the two current matrices agree.
+Conversely match real lists by the chosen rotations. Rest
+boosts add arbitrary imaginary rotations of the reference
+list by the complex cross-product action. They lift opposite
+or equal classes to exact opposition or equality of imaginary
+lists. Read $z$ from the developed lower entry, then use the
+rest upper entry to check the opposite case or determine the
+unique multiplier in the equal case. This is a construction
+in the original real tangent variables before removing gauges.
+
+There are three free boost choices at a strict port and two at
+a paired one once the axial boosts are removed. At the latter
+choose one transverse boost freely, then the other is determined
+on its transverse plane. In both problems this gives
+$12\cdot3+3\cdot2=42$ dimensions at fixed current data modulo
+cell gauges. There is no further free axial rotation in these
+counts. Three relative axial rotations are detected by separate
+split spin equations, one per port, since at least one split
+face at each remains free and meets just that paired port.
+In our constructions the aligning rotations have zero axial
+sums from the outset. A cell gauge preserving the current
+reference in a pinned description is trivial because the cell
+has a strict tetrahedron with spanning axes. Equivalently,
+different free boosts at fixed developed currents cannot be
+identified by a change of cell gauges fixing all reference
+bivectors. The 42 choices in \eqref{pr:EDGE_CLOSED_PHASE:e2} count solutions with their
+multipliers, before forgetting the latter.
+
+\subsubsection{Joint kernel on the physical quotient}\label{pr:EDGE_CLOSED_PHASE:s3}
+
+We record the inverse argument, including why its strict port
+test works for arbitrary common slides. A real solution of
+$Dx=Bx=0$ has equal actual slopes and zero imaginary currents
+in the moving rest frames by \S\ref{pr:EDGE_CLOSED_PHASE:s2}. In a regular cell it is metric.
+For recall, identify the variations of six triangles at one
+vertex with a real endomorphism $F$ on bivectors. Closure gives
+the others. On each tetrahedral bivector span the varied wedge
+pairing $JF+F^tJ$ vanishes, because in that rest frame the
+actual variations are real axial vectors. The first four spans
+kill all entries except the three complementary pairs. The
+last span consists of wedges of the three edge differences
+from the fourth endpoint and sets the three remaining entries
+equal with their wedge signs. Thus $JF+F^tJ$ is a multiple of $J$.
+This conformal algebra has dimension 16 and is the exterior-square
+derivative of the four-space endomorphisms, by injectivity
+on a basis of wedges. This proves the metric assertion.
+The strict spatial cofactor map at a tetrahedron is locally
+invertible, so matching those data matches lengths.
+
+The old simplex is rigid to first order at fixed areas. Pin
+it. The two regular children agree on oiab and supply consistent
+variations of all five squared distances from $o$. Write them as
+\[
+\delta z_j=2(o-j)\cdot Z+\delta\Delta .
+\]
+Differences determine $Z$ uniquely, with one common scalar left.
+In a flat cell opqjk consider the three triangles pjk, qjk, ojk.
+Their chiral Gram is $|jk|^2$ times the Gram of the three projections
+from $j$ perpendicular to jk. The equality holds through first order
+since each pair is measured inside one of the three known strict
+nodes. The determinant has zero first variation because the
+three chiral vectors are dependent at the center and their Gram
+determinant is a square. This also holds for the variation from $Z$
+alone. The common $\delta\Delta$ changes only the projected
+$o$ diagonal by $\delta\Delta$, since the axial projection and
+off-diagonal products come from differences. The complementary
+cofactor is nonzero by strictness of pqjk. Hence $\delta\Delta=0$.
+
+Temporarily restore the axial position motion and subtract its
+multiple to make $Z\perp e$. Subtract the trial variation of the
+embedded triangle bivectors with velocity $Z$ on each flat cell'$s$
+three strict ports. There the remainder consists of complex
+rotations, since the three strict spatial Grams have been accounted
+for. Pin pqjk by a cell gauge. In that rest space the two remaining
+rotation vectors are normal to pjk and qjk respectively and their
+difference is normal to ojk. The space has complex dimension one.
+Indeed these normals lie in a two-plane and each two are independent
+since $\tau(1-\tau)\ne0$. A spanning pair is given by the gradients
+of the affine heights of $o$ in opjk and oqjk, zero on pjk and qjk.
+
+Closure at opqj now reads, up to the common orientation,
+\[
+a(e\wedge Z)+\alpha e=0
+\]
+in this pin, where $\alpha$ is the complex coefficient of that
+pair up to sign. For the trial part the missing bivector gives
+the first term. For the excess use
+$\nabla h_p\times((o-p)\times(j-p))=-(j-p)$
+and its $q$ counterpart in difference. Thus its longitudinal
+coefficient is nonzero per unit parameter and independent of
+the slide. The real transverse equation puts the spatial part
+of $Z$ parallel to $e$. After the axial subtraction $Z$ is therefore
+on the pin time normal. Two different flat pins force $Z=0$,
+then all excesses vanish. Undo the subtraction using the fixed
+split area.
+
+The currents are now pure cell gauges. Matching actual frames
+fixes all strict relative variations. At a paired port the
+remaining stabilizers are the two axial boosts already removed
+and a relative rotation fixed by the surviving split spin.
+The slope entries then fix the projective points. This proves
+\begin{equation}\label{pr:EDGE_CLOSED_PHASE:e3}
+K\cap\ker B=0 .
+\end{equation}
+In particular $H$ is complex invertible by its Hermitian part.
+The separate fixed-cut matrices are invertible as well. A
+null of either has zero cut slopes by its own loss and extends
+by zero into the closed system. No nonzero common rotation
+acts trivially on the cut axes of the other part.
+
+\subsubsection{Equal classes with exactly five free spin motions}\label{pr:EDGE_CLOSED_PHASE:s4}
+
+Use one common closed list on the six vertices, zero on opq.
+It has 27 complex coordinates. Indeed all closed lists are
+coboundaries of edge potentials, as is seen by setting potentials
+through $o$ to zero and reading the others from the triangles
+through $o$. Setting one of those ten triangles to zero leaves
+nine complex three-vectors.
+
+The complex map $b\mapsto(a_f\cdot b_f)_f$ on the nineteen
+active faces has rank \emph{sixteen}. At each paired port closure
+along its common axis gives one linear relation among the
+three diagonal slots, with real coefficients and both private
+coefficients nonzero. The three relations are independent.
+The ten old slots can be prescribed by a variation of the old
+simplex using the area Jacobian. For this construction move
+$o$ with the same fixed affine parameter so the absent bivector
+stays zero. Complexify the resulting columns.
+
+For the remaining six slots use potentials on the three
+edges from $o$ to the rim vertices, zero on every other edge.
+At a vertex $j$ of the rim, the coefficient vectors on triangles
+opj, ojk, ojl with $k$,$l$ the other two rim vertices are independent
+over the complex numbers. Indeed the edges to $p$,$k$,$l$ form a
+basis modulo oj because $o\ne p$ and the parent is nondegenerate.
+Wedging with the fixed spacelike edge oj and applying a takes
+a real transverse basis in an adapted frame to two spatial
+directions and $i$ times the third. Thus the three contractions
+of the potential at $j$ can be assigned independently. In
+particular one can set the three opj slots and distribute
+the three independent rim-pair values using either endpoint.
+If the deleted spin is oqj use the collinear relation to trade
+it for opj. This proves the rank and shows that after the
+ten old and one split slots are fixed exactly five real private
+spin variations are attainable, with real diagonals everywhere.
+
+There are $54-16-11=27$ real dimensions after imposing reality
+and those fixed slots. The real parts agree and the imaginary
+classes agree at every port. No relative rotations are needed.
+The image $U$ of the imaginary classes has dimension 21. Indeed
+if all classes vanish, choose frame boosts removing the imaginary
+lists. Section~\ref{pr:EDGE_CLOSED_PHASE:s2} with zero multipliers then gives a joint null.
+By \eqref{pr:EDGE_CLOSED_PHASE:e3} the currents are only cell gauges. Because the common
+currents agree on each strict old port, the cell gauges coincide
+with that of the bare simplex. Conversely one common infinitesimal
+Lorentz motion gives six independent dimensions in this kernel.
+The five spin motions all survive projection to $U$ and lift to
+the radical of the restricted phase by \eqref{pr:EDGE_CLOSED_PHASE:e2}.
+
+\subsubsection{Nine jumps intrinsic to the three flat cells}\label{pr:EDGE_CLOSED_PHASE:s5}
+
+This is the key replacement for the six regular cells. On each
+flat cell separately use in its pin frame a purely imaginary
+closed list $iM_f$ with $M_f$ real, $M_f\perp n_f$, and zero
+on opq. Set all regular cell variations to zero. The five
+independent triangle vectors remaining after closure and
+deletion give 15 real components. There are nine transversality
+tests, with at least two independent relations since the two
+collinear ports each have their own three faces and closure.
+Thus the space has dimension at least eight, or at least five
+after the three imaginary rotations of the pin. Those rotations
+are independent by the strict old base. All area variations
+are zero.
+
+At each strict port of a flat cell its rest frame can be its
+pin frame, up to a common spatial rotation. Its neighbor is
+regular. The means therefore match. At each paired port choose
+common axes with oriented unit normal $u$ to the old triangle
+inside the rest space. The four-dimensional boost between
+either pin and that rest frame fixes the old plane. Use the
+same transverse plane for the two lists and set $J_u v=u\times v$.
+Writing $\theta_c$ for the \emph{signed} rapidity from pin $c$, the
+transverse imaginary and real lists become, up to a common
+chirality convention,
+\[
+\cosh(\theta_c) M_c,\qquad -\sinh(\theta_c)J_u M_c .
+\]
+This follows by exponentiating $iJ_u$ on the transverse plane.
+The rotation lists there are a common transverse vector
+multiplied by the same oriented area coefficients on the three
+legs. Hence $J_u$ preserves both closure and rotations and is
+invertible on the quotient. Matching the means modulo rotations
+imposes precisely
+\begin{equation}\label{pr:EDGE_CLOSED_PHASE:e4}
+\sinh(\theta_1)[M_1]=\sinh(\theta_2)[M_2].
+\end{equation}
+This is at most two conditions per paired port. These tests
+are independent of the choice of imaginary rotation representatives.
+Any remaining mean discrepancy is removed by a \emph{transverse}
+relative rotation, pairing to zero with every incident axis.
+Thus the spin equations still hold.
+
+At least $3\cdot5-3\cdot2=9$ dimensions remain. Call $j$ the
+jump of the imaginary classes and $h$ their half sum. On a paired
+port \eqref{pr:EDGE_CLOSED_PHASE:e4} means their two underlying transverse classes are
+$(\sinh(\theta_2)w,\sinh(\theta_1)w)$ for some $w$. This also
+covers one zero rapidity since the two rapidities are distinct.
+Their jump after multiplying by the coshes is
+$\sinh(\theta_2-\theta_1)w$, up to the order chosen. In
+particular $h$ is a \emph{fixed real multiple of $j$ on each port}.
+This is true on strict ports as well, where one side is zero.
+
+The jump map is injective modulo the three imaginary rotations
+per flat cell already removed. A zero jump forces both classes
+to vanish at each port. The actual lists can then be made
+real by boosts, with the same mean-matching rotations, giving
+a joint null by \S\ref{pr:EDGE_CLOSED_PHASE:s2}. By \eqref{pr:EDGE_CLOSED_PHASE:e3} only cell gauges remain. A pure
+imaginary variation in the pin frame which is a cell gauge
+is an imaginary rotation there, since the three old axes span.
+This proves the claimed lower bound on the jump image itself.
+
+To see its relation to $U$, pair these variations with any common
+list of \S\ref{pr:EDGE_CLOSED_PHASE:s4}. The sum of the \emph{complex} triple-product forms of
+\S\ref{pr:EDGE_CLOSED_PHASE:s2} over all cell-port incidences is zero. For each cell, each
+active triangle occurs twice with opposite signs, and the
+two frame transformations preserve the complex dot and cross
+products. Taking real parts leaves the mean pairing minus the
+imaginary pairing. In the mean part across a port, the common
+list has identical means. A relative rotation $v$ of the other
+list paired with a closed mean $Y$ contributes
+\[
+-\sum_f s_{df}\,(v\cdot n_f/A_f)m_f(Y) .
+\]
+This follows from the triple product and closure. The terms
+vanish separately since the only such rotations needed above
+are transverse at a paired port. Thus $j\in U^\omega$.
+As $\dim V=30$ and $\dim U=21$, the jumps fill $U^\omega$.
+
+Applying the same pairing to two of the flat-cell solutions
+also gives zero mean contribution. One can expand the two
+differences of means by the same rotation formula, using
+$m=0$ and that two rotation lists pair to zero. Therefore
+\[
+\omega(h(x),j(y))=\omega(h(y),j(x)).
+\]
+The left side is alternating in $x$,$y$ by the portwise scalar
+multiples. It vanishes, so $h\in(U^\omega)^\omega=U$.
+Subtract the corresponding common list of \S\ref{pr:EDGE_CLOSED_PHASE:s4}. The jump is
+unchanged and the two sides now have opposite imaginary
+classes, with the same allowed mean rotations. This constructs
+nine dimensions for the unrestricted phase lift. The signed
+hyperbolic difference following \eqref{pr:EDGE_CLOSED_PHASE:e4} stays nonzero even
+at a coincidence with a pin normal.
+
+\subsubsection{Inertia and the actual square root}\label{pr:EDGE_CLOSED_PHASE:s6}
+
+\S\ref{pr:EDGE_CLOSED_PHASE:s2} gives the following lower bounds using \S\ref{pr:EDGE_CLOSED_PHASE:s4}--\ref{pr:EDGE_CLOSED_PHASE:s5}:
+\[
+\dim\ker B\ge 42+9=51,\qquad
+ \dim\operatorname{rad}(B|_K)\ge 42+21-(114-r)=r-51 .
+\]
+Indeed in the unrestricted problem the jump is read from the
+phase solution. In the restricted problem the common classes
+are read from the solution \emph{and} its multipliers. The freedom
+of a multiplier at fixed solution is $114-r$. Both lower
+bounds are sharp. By \eqref{pr:EDGE_CLOSED_PHASE:e3} the kernel of $B$ injects into the
+r-dimensional quotient by $K$. The radical of the restriction
+injects into that quotient'$s$ dual via $B$ and annihilates the
+first image. Thus the sum is at most $r$.
+
+It remains to balance the nonzero indices on $K$. At zero spin
+variation do this before dividing out rotations and axial
+boosts. The matched slopes are complex linear equations in
+the projective and frame variables, using both sides' column
+slopes. On that kernel the cross pairings are real and the
+phase is the imaginary part of a holomorphic quadratic by \S\ref{pr:EDGE_CLOSED_PHASE:s2}.
+Multiplication by $i$ interchanges the positive and negative
+indices. Gauge and axial tangents are radical, so removing them
+preserves balance. In the eight spin directions five independent
+motions extend to the full radical by \S\ref{pr:EDGE_CLOSED_PHASE:s4}. For the remaining three
+observe that a relative rotation around each paired axis lies in
+$K$ and is radical on the zero-spin subspace. In fact on a
+collinear list it adds only the signed diagonal phases to the
+legs and preserves alignment and closure. The mixed terms on
+the spins are exactly the three signed collinear area relations,
+up to nonzero constants. Equivalently evaluate the spin derivative
+of one rotation at the eigenlines, where the diagonal imaginary
+increments have opposite signs at the two poles. These rows have
+rank three since each has a surviving private split leg found
+in neither of the others. Use three spin columns dual to these
+rotations. The six directions give a block
+$\left(\begin{smallmatrix}0&I\\I&C\end{smallmatrix}\right)$.
+Adding rotation components to the other zero-spin vectors makes
+them orthogonal to this block without changing their form.
+The block adds three of each sign. This proves balance on $K$
+with rank $(215-r)-(r-51)=266-2r$.
+
+Split the 51-dimensional kernel of $B$ off orthogonally for
+$D^tD$, positive there by \eqref{pr:EDGE_CLOSED_PHASE:e3}. Next split a nondegenerate phase
+complement to the radical inside $K$ by B-orthogonality. It
+gives a purely imaginary block with balanced indices. On the
+remaining $2(r-51)$ coordinates use the nonsingular pairing
+between the radical and its partners. The matrix becomes
+\[
+\begin{pmatrix}0&iI\\iI&A+iE\end{pmatrix},
+                  \qquad A>0,\quad E=E^t\ \text{real}.
+\]
+Its phase form is balanced by shear. Its determinant is one,
+even on continuously taking A to $I$ and $E$ to zero. At that
+endpoint the eigenvalues come in conjugate pairs, so the
+accretive root is positive throughout. The previous balanced
+imaginary block has positive root as well. Real congruence
+multiplies $d$ by the absolute value of the real change of basis
+determinant, by continuity from strictly positive real matrices
+through strictly accretive ones and then removal of damping.
+This gives \eqref{pr:EDGE_CLOSED_PHASE:e1}, including the root sign and the full phase
+inertia. Merely checking a positive determinant would allow
+the wrong square root.
+
+\subsubsection{Returning to the physical cut}\label{pr:EDGE_CLOSED_PHASE:s7}
+
+We state the phase comparison explicitly because positivity
+of a closed calculation does not by itself imply positivity
+of an open determinant. Use $j$ equal to 0 for the fixed-cut
+bare block $H_0$ of dimension 44 and 1 for the edge block
+$H_1$ of dimension 186, in real coordinates. Let $F_j$ be
+the twenty matching slots including $\sqrt{A_f}$, a row
+slope on a positive inner incidence and a column slope on a
+negative one. Put
+\[
+Z_j=\bar F_j H_j^{-1} F_j^*,\qquad
+ E_0=I-F_0H_0^{-1}F_0^*=NR,\qquad G=F_0 H_0^{-1}F_0^t .
+\]
+$N$ is a 20 by 5 isometry and $R$ is onto. For recall the rank
+here follows at fixed spins from the bare metric test.
+$H_0-F_0^*F_0$ is entrywise purely imaginary because all bare
+loss is on the cut. Its kernel is therefore the complex span
+of its real solutions. Mapping by $F_0$ identifies that kernel
+with $\ker E_0$ by the displayed inverse. For a real solution
+supply the matching slopes as the cut values. The current
+variation is real in every moving rest frame, hence metric
+by \S\ref{pr:EDGE_CLOSED_PHASE:s3}. Old areas are fixed, leaving only the fifteen independent
+rotations of the cut tetrahedra, which all lift. The same
+rotations lift on the refined side. On their real generators
+$a$ one has $Z_0a=Z_1a=\bar a$ by the two matched real lifts.
+Consequently $Z_1=Z_0-R^t M R$ with $M$ symmetric.
+
+Here are the root details of the gluing argument.
+For any invertible accretive matrix A with $A+A^*=P^*P$,
+multiplication proves $I-PA^{-1}P^*$ unitary. Stack $F_j,\bar F_j$
+and the remaining losses with the corresponding normalization.
+This yields $\|Z_1\|\le1$ and on the bare side the unitary
+\[
+\begin{pmatrix} E_0&-G\\-Z_0&E_0^t\end{pmatrix}.
+\]
+With $g=N^*G\bar N$ its identities give $G\bar N=Ng$,
+$W=RR^*=I-gg^*>0$ and
+$I-\bar Z_0Z_1=R^*(I-gM)R$. Applying the unitary to
+$(a,\bar NMRa)$ gives $\|Mx\|\le\|(I-gM)x\|$ on $x=Ra$.
+Thus $I-gM$ is invertible and
+$\mathcal L=M(I-gM)^{-1}$ is a symmetric contraction.
+
+Couple $H_1,\bar H_0$ with upper cross block
+$-\rho F_1^*F_0$ and its transpose, $0\le\rho\le1$.
+The real loss interpolates between separate and joint losses.
+Writing $t=\rho^2$, the determinant divided by the product
+of the two diagonal determinants is
+\begin{equation}\label{pr:EDGE_CLOSED_PHASE:e5}
+(1-t)^{15}\det\left((1-t)I_5+
+             tW^{1/2}(I+g\mathcal L)^{-1}W^{1/2}\right).
+\end{equation}
+Indeed elimination gives $\det(I-t\bar Z_0Z_1)$ and
+$I-gM=(I+g\mathcal L)^{-1}$. The small matrix in \eqref{pr:EDGE_CLOSED_PHASE:e5}
+is strictly accretive. Start at $\rho=0$ to take the root
+and let $\rho$ tend to one. After removal of $(1-t)^{15/2}$
+the root of the right side tends to $\sqrt{\det W}/d(I+g\mathcal L)$
+by congruence with the positive Hermitian square root and
+continuation from identity. At full coupling the nulls are
+precisely the fifteen common rotations by \eqref{pr:EDGE_CLOSED_PHASE:e3}. On them the
+leading lift in $1-\rho$ is positive real, proportional to
+the common slope norm squared. The mixed entries in a real
+split vanish to first order or faster, giving a second-order
+Schur correction. Thus the phase of the coupled root after
+removing the vanishing factor is exactly that of $d(H)$.
+Block root elimination here and below follows by adding positive
+damping, using ordinary determinant elimination with the roots
+continued from the real positive case, then taking limits.
+By \eqref{pr:EDGE_CLOSED_PHASE:e1} this proves
+\begin{equation}\label{pr:EDGE_CLOSED_PHASE:e6}
+\frac{d(H_0)\,d(I+g\mathcal L)}{d(H_1)}>0 .
+\end{equation}
+
+Equation \eqref{pr:EDGE_CLOSED_PHASE:e6} holds separately at each $\tau$, retaining the
+area vectors and the actual signs of their projections throughout. In particular a phase picked by a principal scalar
+square root of the determinant at each point would not implement
+this test.
+
+\subsection{Strict feedback from the outside}\label{pr:PASSIVE_FEEDBACK}
+Resolve the twenty old cut legs with the coherent identities of Appendix~\ref{proof:1}. Divide out the five common rotations using
+the cut tuples. Their axes are strict, so this is a
+smooth real quotient. Keep the ten crossing spins. The
+cut variations $p$ have $40-15+10=35$ real coordinates.
+In this calculation use doubled areas, a constant change on the
+spin coordinates of Proposition~\ref{app:outer}. Remove the old metric tangents
+by the outside readings of that result. On the regular
+one-link patch one may change between these and the
+wing area readings of the regular branch. In either case use the same
+tangents and the same fixed $x$ in the two fillings.
+
+Let $y$ be the active outside variables and denote the
+complex symmetric negative log Hessian of the exterior
+on $(y,p)$ by A. Include the purely imaginary completion
+on the cut of Proposition~\ref{app:outer}, subtracting it from the inner
+term. This leaves the full quadratic unchanged. It has
+no $y$ derivative. Write $R=\operatorname{Re} A\ge0$.
+The partial test is
+\begin{equation}\label{pr:PASSIVE_FEEDBACK:e1}
+v^t R v+\|(Av)_y\|^2\ \ge c\|v\|^2\qquad(v\ \text{real}).
+\end{equation}
+More explicitly, the exterior spin loss fixes the boundary
+areas, and the overlap losses match the exterior coherent
+lines and the two occurrences at the old joins. The outside
+frame and projective equations with the fold spin rows
+reconstruct the regular wings and the other two old
+central neighbors, modulo the old metric tangents. They
+therefore prescribe all five cut tuples. This follows from Theorem~\ref{app:complete}. The regular
+length readings use only join rays away from the cut, so
+the needed testing directions keep the readings fixed.
+At an actual fold the signed tangent has zero first
+metric change and zero cut change. Its row vanishes by
+symmetry of the Hessian and the differentiated stationary
+family. Thus in the loss kernel the retained rows force
+zero after the readings are held, giving \eqref{pr:PASSIVE_FEEDBACK:e1} by compactness
+of the unit sphere. This is why an arbitrary deletion of
+outside rows would not suffice.
+
+\subsubsection{Exterior elimination}\label{pr:PASSIVE_FEEDBACK:s2}
+
+Let
+\[
+S_o=A_{pp}-A_{py} A_{yy}^{-1} A_{yp},\qquad
+       R_o=\operatorname{Re} S_o .
+\]
+Then $A_{yy}$ is invertible and $R_o>0$. To prove both,
+take a complex vector $v$ with $(Av)_y=0$ and $v^*Rv=0$.
+Both real and imaginary parts are killed by $R$. On them A
+acts as $i$ times a real matrix, so each separately has zero
+$y$ rows. Equation \eqref{pr:PASSIVE_FEEDBACK:e1} kills both. For a kernel vector of
+$A_{yy}$ extend by $p=0$ and take the real part of
+$v^*Av$. This proves invertibility. Next let
+$v=(-A_{yy}^{-1}A_{yp}p,p)$. Then
+$p^*R_o p=v^*Rv$ is positive for every nonzero $p$ by the
+same test. This proof does not assume the uneliminated
+outside real loss is strictly positive.
+
+Let $X$ denote the 44 real bare inner coordinates with $p$ fixed.
+Write $H_i$ for their negative log matrix and $F$ for their
+twenty selected matching slopes, with units $\sqrt{A_f}$
+in an orthonormal rest basis on each triangle of doubled
+area $A_f$. For a positive inner incidence select the row,
+and for a negative one the column. If a reads the incoming
+slots, the full mismatch on these variables is
+\[
+Q(X,p)=a(p)-F X .
+\]
+At fixed spin the stationary inner mismatch on independent
+a is $E_0 a=(I-FH_i^{-1}F^*)a=NR_0 a$, with $N$ an isometry
+onto the five-dimensional range and $R_0$ onto. Allowing
+the spin changes leaves the image there, by subtracting
+a geometric area motion by inverting the area Jacobian.
+Denote the mismatch on the inner stationary lift of $p$
+by $NEp$. Put
+\[
+g=N^*F H_i^{-1}F^t\bar N.
+\]
+Here and throughout $t$ is a bilinear transpose. For
+invertible $H$ with $H+H^*=P^*P$, multiplication gives
+unitarity of $I-PH^{-1}P^*$. Apply it to $H_i$ with
+the blocks $F,\bar F$ since its only loss is the fixed-cut
+overlap loss. The first row gives
+$E_0 E_0^*+G G^*=I$ for $G=F H_i^{-1} F^t$.
+In particular $gg^*\le I-R_0 R_0^*<I$.
+
+\subsubsection{Invariance under a coherent resolution}\label{pr:PASSIVE_FEEDBACK:s3}
+
+One must compare the same feedback as in the direct bare
+array. Work first in a real section taking the five rotation
+gauges on the exterior frames, leaving all intermediate
+slopes free. In units incorporating the area root, call a
+selected intermediate complex slope $p$ for this paragraph
+only, and the same inner and outer slots $u$,$v$. Up to
+terms independent of $p$, the exponent of the resolved
+pair of overlaps through degree two is
+\[
+-|p|^2+p\bar u+\bar p v .
+\]
+The top phases of the intermediate ray cancel. Changing
+a crossing spin adds no mixed term here because the
+intermediate first derivative is zero. The S1 resolution
+measure in scaled units is $d\Re p\,d\Im p/\pi$.
+The integral is $\exp(\bar u v)$, with the original
+outside and inner self-terms retained. In particular
+the intermediate mean is $v$, and the centered \emph{bilinear}
+second moment of $p$ with itself is zero. This follows
+by adding $t p$ and differentiating the resulting
+$\exp((\bar u+t)v)$ at zero. The same calculation works
+in the exchanged row and column convention by naming
+the selected slot $p$.
+
+Thus eliminating all the intermediate rays sends
+$Q H^{-1}Q^t$ exactly to the direct contraction with
+mismatch $v-u$. It also preserves $QH^{-1}b$ for forces
+on the other variables, in particular the physical
+spin force on the developed branch. This is a Schur
+identity of complex Gaussians, with positive intermediate
+block. Use a small real damping on the remaining normal
+directions first if needed. The identity would generally
+fail for $QH^{-1}Q^*$.
+
+The common rotations act on both specified lines with
+the same slope at alignment, hence $Q$ kills them. It also
+kills the aligned old tangents. The real force on the
+stationary old section has zero value on those tangents
+by the old length equations. Cell frame gauges leave
+the directions in their rest frames unchanged. The
+contractions therefore pass to any smooth real sections
+of these quotients. In particular one can move the five
+rotation gauges back to the intermediate $p$ tuples before
+eliminating $y$. No extra Haar volume is introduced, as
+the common rotation has probability one.
+
+\subsubsection{A strict bound}\label{pr:PASSIVE_FEEDBACK:s4}
+
+After eliminating $y$ write $H$ for the combined bare
+matrix on $(X,p)$, and $B$ for its Schur complement on $p$
+after eliminating $X$. Its real part is exactly the
+sum of the mismatch loss and the effective exterior loss.
+Indeed at fixed $p$ the only real part inside the simplex
+comes from its twenty overlaps. The pairing with a
+unit line has negative log loss half the squared
+slope difference through degree two. The zero-coupling
+spin terms and subtracted completion are purely imaginary.
+Consequently
+\[
+H+H^*=P^*P,\qquad
+ P=\begin{pmatrix}Q\\\bar Q\\[1pt]0\ \ (2R_o)^{1/2}\end{pmatrix}.
+\]
+The last row block acts just on $p$. Invertibility of $H$
+also follows directly. Any kernel vector would have
+zero $p$ by the last block, then zero $X$ by $H_i$.
+Block inversion gives the physical feedback
+\[
+C=N^*QH^{-1}Q^t\bar N=g+EB^{-1}E^t .
+\]
+This is also the contraction computed before eliminating
+$y$ because $Q$ has no $y$ entry on the resolved cut.
+
+Send $\bar N b$ into the second input block of
+$I-PH^{-1}P^*$, all other inputs zero. Compress the first
+output by $N^*$ and keep the last output in full. The
+$p$ part of $H^{-1}Q^t\bar N b$ is $B^{-1}E^t b$. Hence
+\begin{equation}\label{pr:PASSIVE_FEEDBACK:e2}
+\|C b\|^2+\|(2R_o)^{1/2}B^{-1}E^t b\|^2\le\|b\|^2.
+\end{equation}
+Equality of $\|Cb\|$ and $\|b\|$ forces $Cb=gb$ and
+therefore $b=0$. More quantitatively set
+$r=\|g\|$, $k=\|E(2R_o)^{-1/2}\|$. For $\|b\|=1$ and
+$t=\|Cb\|$ we have $t\le r+k\sqrt{1-t^2}$. Solving
+when $t>r$ and including $t\le r$ gives
+\begin{equation}\label{pr:PASSIVE_FEEDBACK:e3}
+\boxed{\displaystyle
+          \|C\|\le\frac{r+k\sqrt{1+k^2-r^2}}{1+k^2}<1 .}
+\end{equation}
+At a compact set of regular data with the stated
+hypotheses one can take a uniform margin by continuity.
+This bound applies to any finite chain with
+those hypotheses. There is no margin claimed as its
+length grows or the hypotheses degenerate.
+
+\subsection{The measured source}\label{pr:qs}
+We use $\mathcal H$ locally for a Hessian and $P$ for a spin projection. In the language of Lemma~\ref{app:feedback}, $L=\mathcal L$ and $D=M$.
+
+\subsubsection{Specify the two physical readings before elimination}\label{pr:qs:s1}
+
+At the bare stationary point let $\mathcal H$ be
+the full zero-coupling negative-log normal matrix at
+fixed $x$, including the packet. Resolve the old cut.
+On its twenty occupied legs use selected incoming
+slopes a, with factors $\sqrt{A_f}$ in doubled
+units, and the matching inner slots $F_0 X_0$ of
+\S\ref{pr:EDGE_CLOSED_PHASE}. Set
+$Q=a-F_0 X_0$ as a linear map on the full tangent
+space. Write $H_0$ for the 44-dimensional fixed-cut
+bare block, choose an isometry $N$ onto the image of
+$I-F_0 H_0^{-1} F_0^*$, and put $U=N^* Q$. Write $P$
+for projection onto doubled spin variations and
+$\beta$ for the signed log norm differences along
+all paths, including exterior ones. The readings are
+\begin{equation}\label{pr:qs:e2}
+C=U\mathcal H^{-1}U^t,\qquad
+          z=U\mathcal H^{-1}P^t\beta .
+\end{equation}
+
+Here and below these inverses are on real normal slices
+followed by complexification. $Q$ vanishes on matching
+rotations and old metric tangents. On the latter the
+force is $G_u^t\beta=0$, the vacuum equation, where
+$G_u$ differentiates the doubled areas in the three
+hidden lengths for one link. In particular at the
+stationary point the forcing descends to the same
+quotient as $U$. A Gaussian pairing of two descended
+covectors is independent of the transversal. Indeed
+the two inverse images of a descended covector solve
+the same lifted equation and differ by a null vector.
+This allows a change from signed wing readings to
+one deleted spin per hidden length wherever those
+readings are nonsingular.
+
+For a single resolved leg the scaled slope $p$ appears
+in the log as $-|p|^2+p\bar u+\bar p v$, where $v$ is
+the incoming selected slot and $u$ its inner counterpart
+in the real chart. The Gaussian generating integral
+with $t p$ added and measure $d^2p/\pi$ equals
+$\exp((\bar u+t)v)$. Thus replacing $p$ by $v$ in the
+mismatch preserves its mean and its bilinear second
+moment, since the centered moment with itself is
+zero. The other selected convention interchanges $p$
+and its conjugate. The intermediate first derivatives
+cancel at matching, so crossing spin variations do
+not create an extra term here. Take the rotation
+gauges on the outside frames for this calculation
+and then return to the tuple gauges. This proves
+that \eqref{pr:qs:e2} also reads the direct array. A Hermitian
+covariance would acquire an extra term.
+
+The force normalization can be checked without any
+shape variables. in the common developed basis one wedge contributes
+\[
+i\gamma N_f\big(\log\|G_a\xi\|-\log\|G_b\xi\|\big).
+\]
+This is a quarter of the log ratio of the two
+relative \emph{squared-norm} eigenvalues in its
+coefficient per $i\gamma N_f$, with the chosen
+occupied line first. Orthogonality removes
+projective derivatives, closure removes summed
+frame derivatives, and the log norms telescope on
+matched paths. This includes the additional
+crossing wedges and gives zero private spin force.
+It holds at the equal occurrence readings defining
+the physical line. Their variations were independent
+in \S\ref{pr:ax}. At $N_f=J A_f+\sqrt J\,m_f$ the force
+on the scaled normals is consequently $iT P^t\beta$.
+There is no additional half in \eqref{pr:qs:e2}.
+
+\subsubsection{Return the closed positive root to the cut}\label{pr:qs:s2}
+
+Work first at a finite strict point with opq
+removed in the high quadratic, including either
+extension of pq with positive opposite height.
+Use the matching slots $F_1$ and the 186-dimensional
+$H_1$ of \S\ref{pr:ax:s2}. For clarity
+we give the determinant argument on the \emph{same}
+$X$ and $p$ sections used in
+\S\ref{pr:ra}. Define
+\[
+I-F_0 H_0^{-1}F_0^*=NR,\quad G=F_0H_0^{-1}F_0^t,
+ \quad g=N^*G\bar N,\quad Z_j=\bar F_jH_j^{-1} F_j^* .
+\]
+Use the rotation quotient and determinant calculation in \S\ref{pr:EDGE_CLOSED_PHASE:s7}. The real change of slice contributes
+a positive absolute Jacobian. Equating phases gives
+\begin{equation}\label{pr:qs:e3}
+d(H_0)d(I+g\mathcal L)/d(H_1)>0 .
+\end{equation}
+This fixes the sign separately at each retained
+point, without crossing an omitted position.
+
+Next eliminate the fixed-cut inner variables,
+keeping all ten old spins variable. Write $B_0$
+for the resulting bare matrix on the remaining
+variables and $E$ for $U$ on their bare stationary
+lift. Let $b$ be the remaining real unit force.
+In this notation \eqref{pr:qs:e2} gives
+\begin{equation}\label{pr:qs:e4}
+C=g+E B_0^{-1} E^t,\qquad z=E B_0^{-1} b .
+\end{equation}
+The $g$ term is the conditional covariance at
+fixed cut. The force has no component on the
+eliminated block. The refined matrix is
+$B_1=B_0+E^t M E$. Here is why the fixed-spin
+identity extends to all entries. For each change
+of the ten crossing areas use the inverse area
+map to supply its parent motion. Lift this motion
+to the refined star, adjusting the split to keep
+the deleted area fixed, possible because
+$|\partial_\tau A_{opi}|=\Delta_i>0$.
+Keep the corresponding axial gauges and vary
+the common frames. The difference of the first
+derivatives of the inner actions vanishes along
+this family by the ordered path identities,
+also in each spin row. So the difference of
+the two reduced Hessians kills the lift, as does
+the bare mismatch. Subtract this lift from both
+arguments. The remaining difference on the ray
+slots is $Z_0-Z_1$, giving the asserted update by $Z_0-Z_1=R^t M R$.
+
+The exterior loss in \S\ref{pr:PASSIVE_FEEDBACK:s2} is strictly positive
+on the cut after eliminating its active rows.
+Thus $\|C\|<1$ by \S\ref{pr:PASSIVE_FEEDBACK}.
+In fact with $S$ that exterior Schur matrix, include
+$(2\operatorname{Re} S)^{1/2}$ on the cut in the
+stack of loss rows for the unresolved bare
+quadratic. The unitary test on the conjugate
+mismatch input $\bar N w$ gives
+\[
+\|Cw\|^2+
+ \|(2\operatorname{Re} S)^{1/2}
+                    (B_0^{-1}E^t w)_{\rm cut}\|^2
+                  \le \|w\|^2 .
+\]
+Here one may first eliminate the active exterior
+variables and use the corresponding reduced
+$B_0,E$ in this test. Equality of the first
+norm with $\|w\|$ then implies $Cw=gw$ by \eqref{pr:qs:e4},
+impossible for nonzero $w$.
+
+Interpolate the update with strength $0\le t\le1$.
+The determinant divided by its bare value is
+$\det(I+[g+t(C-g)]\mathcal L)/\det(I+g\mathcal L)$.
+The two endpoint Schur matrices are accretive
+and the ratio never vanishes by strict contraction.
+Hence the root ratio is fixed along this path.
+Block elimination for these roots follows by
+adding positive damping and taking its limit.
+The inverse difference is
+\[
+B_0^{-1}-B_1^{-1}
+  = B_0^{-1}E^t\mathcal L(I+C\mathcal L)^{-1} E B_0^{-1}.
+\]
+The two real Gaussian forces give the \emph{plus}
+sign in \eqref{pr:qs:e1} with \eqref{pr:qs:e4}, while \eqref{pr:qs:e3} leaves the
+denominator there and a positive factor. In
+particular the positive factor has no dependence
+on exterior data beyond the oriented parent.
+
+\subsubsection{Normalization of the integral and the fixed basis}\label{pr:qs:s3}
+
+At $o=p+\tau(q-p)$ let $i$ be the free port, $j$,$k$ the
+other two. Use $H$ for the free rapidity, a,$b$ for the
+two pin origins in \S\ref{pr:ax:s2} $\kappa=a-b$,
+$s_{ij},s_{ik}$ for the two absolute sines there,
+and $\Delta_i$ for the doubled area of pqi. On every
+allowed open line interval, away from the two
+individual angular zeros,
+\begin{equation}\label{pr:qs:e5}
+\frac{d\nu_{pq,i}}{d\tau\,dH}=
+ \frac{2^{20}\pi^8\,\Delta_i\,\mathcal J
+        \prod_{f\in\mathcal P}A_f\prod_{f\in\mathcal S}A_f^4}
+      {s_{ij}^2 s_{ik}^2
+       \sqrt{|\sinh\kappa\,\sinh(H-a)\,\sinh(H-b)|}}\,
+ \frac{d(H_0)d(I+g\mathcal L)}{d(H_1)}.
+\end{equation}
+Here $\mathcal P,\mathcal S$ are the ten crossing
+and nine retained private faces. The pole density
+$\mathcal J$ is the product of the squared
+opposite-to-occupied norm ratios on the 37
+retained legs of the ten new joins as in \S\ref{pr:ax:s2}.
+Take the disjoint sum over ten unordered edges
+and three choices per edge.
+
+We detail the comparison with the original law.
+The first limit and equality of the high
+determinants on the two approaches use \S\ref{pr:ax}.
+The area coordinate at opi contributes the one
+absolute derivative $\Delta_i$. With $o$ ordered
+last the relative sign exponent is the sum
+of old crossing and private bits, zero by
+the new tetrahedral parities. At each actual
+held integer exactly eight of the $2^9$ private
+bit choices remain at fixed compatible old bits.
+This supplies $2^{-6}$ once. After cancellation
+of the common cut the positive projective and
+frame ratios are
+$\pi^{-37}\mathcal J(4\pi)^{-16}(8\pi^2)^{-6}$.
+The new high widths relative to the old ones
+give $(2\pi/J)^{(186-44)/2}$. The dimension and
+grid powers are $J^{46+9}$ times the area powers
+shown in \eqref{pr:qs:e5}. The combined high power is $J^{-16}$.
+
+For the shrinking face the normal root in \S\ref{pr:ax}
+is $l_1 l_2 l_3|l_2^2-l_3^2|$ for the positive
+slope multipliers $l_r$. The measure and tilt
+Jacobian contribute $(l_1 l_2 l_3)^2/(2l_1)$
+and the two independent boost pairs give
+$4/(s_{ij}^2s_{ik}^2)$. Their quotient with
+the root is $1/(s_{ij}^2s_{ik}^2|\sinh\kappa|)$.
+The remaining angular constants are
+$(2\pi)^{9/2}\pi^{-3}$. For the scalar integration
+the magnitude of the second derivative coefficient
+is $|\sinh(H-a)\sinh(H-b)/(2\sinh\kappa)|$ by
+\S\ref{pr:SLIDING_DEFICITS}. The two phases
+sum to $\sqrt2$. The held sum gives the radial
+half and the factor $\gamma^{-1/2}\log^2\lambda$
+after combining the exact $(n+1)^4 n^{-9/2}$
+with the scalar logarithm. Thus the factors of
+two from the scalar curvature, phase sum and
+radial half cancel. The numerical constant is
+\[
+(2\pi)^{71+9/2+1/2}\,2^{-6}\pi^{-40}
+            (4\pi)^{-16}(8\pi^2)^{-6}=2^{20}\pi^8 .
+\]
+Also $J^{-16}\gamma^{-1/2}=J^{-31/2}\lambda^{-1/2}$.
+These are precisely the relative powers in \eqref{pr:qs:e1}.
+There is no remaining parity average or factor
+for reversing the whole solution. The latter
+action reverses the old phase and signature and
+preserves the integrated row by
+Lemma~\ref{pr:EDGE_LIMIT}.
+
+By Theorem~\ref{app:tail} and the comparison below, \eqref{pr:qs:e5} is
+integrable including all split and rapidity ends.
+The sign \eqref{pr:qs:e3} gives strictly positive mass already
+on an interior rectangle near a vertex, with
+the free rapidity separated from a,$b$. On a
+compact old patch put $\|C\|\le r_0<1$ and
+$D=T^2\|z\|^2/(2(1-r_0))$. At every point
+\[
+\frac{e^{-D}}{(1+r_0)^{5/2}}
+ \le
+ \left|\frac{\exp\{\tfrac12 T^2 z^t\mathcal L
+                       (I+C\mathcal L)^{-1}z\}}
+         {d(I+C\mathcal L)}\right|
+ \le\frac{e^D}{(1-r_0)^{5/2}}
+\]
+by singular values. Thus the modulus before line integration is comparable to \eqref{pr:qs:e5} after removing
+the common factor, for bounded $T$ and unit symbol.
+This includes the integrable singularities in
+the measure sense. The upper bound suffices for
+the entire insertion class. In taking the limit use Appendix~\ref{proof:4} on fixed strict exhaustions and Appendix~\ref{proof:6} to remove them.
+
+Finally relate $z$ to the real rank problem.
+At a port take the orthonormal three rotation
+columns completed by a unit shape column, with
+conjugate choices on the opposite side. Write
+$r_P$ for the block of five such shape columns
+in the parent. The rotation columns span the
+complex kernel of $I-F_0H_0^{-1}F_0^*$. Hence
+\[
+D_P=N^*(I-F_0H_0^{-1}F_0^*)r_P
+\]
+is invertible. Choose all of these columns by
+the oriented parent data in a local rest gauge.
+They are then constant when that parent is held.
+In the shape coordinates specified in Appendix~\ref{proof:8}
+let $K_s$ be the joined shape matrix, $R_s$ the
+spin-to-shape coefficient, $A_s$ restriction
+to the five parent slots, and $G_s$ the metric
+shape lift on the parent. Let $H_s$ be the
+spin Schur matrix on the chosen deletion slice.
+The physical expression is exactly
+\begin{equation}\label{pr:qs:e6}
+z=D_P(A_s K_s^{-1}R_s-G_s) H_s^{-1}\beta_{\rm kept}.
+\end{equation}
+Indeed on solving the spin forcing the spin
+answer is $H_s^{-1}\beta_{\rm kept}$ before
+multiplication by $iT$. For that spin variation
+subtract the parent metric lift as in \S\ref{pr:qs:s2}.
+The residual vertical components are in the
+complex rotation kernel. The shape differences
+are precisely the five entries in parentheses
+by \S\ref{pr:SPIN_DISSIPATION}. This
+proves \eqref{pr:qs:e6} also for a complex answer by linear
+extension of the real lift. Conjugation of
+lift coefficients does not conjugate the input.
+
+A different deletion used to compute \eqref{pr:qs:e6} can
+change the map on arbitrary forces. The difference
+vanishes on $\ker G_u^t$ by descent in \S\ref{pr:qs:s1} and
+therefore factors locally through $G_u^t$.
+Acting on $\beta$ the change is a smooth matrix
+times the vacuum equations, so its derivative
+on the physical tangent vanishes too. Omitting
+the derivative of the changing spin map itself
+would generally be wrong. This establishes the
+basis and differential identification needed below with no variation
+of $N$ on a parent fiber.
+
+\end{proof}
+\begin{alemma}[A positive Gaussian average]\label{app:mass}
+For the actual fixed parent and feedback of Proposition~\ref{app:cut} the function $F_C$ of \eqref{hol} is entire and is not identically zero.
+\end{alemma}
+\begin{proof}
+Strict contraction bounds both the inverse and the reciprocal root uniformly for $\|\mathcal L\|\le1$. Finite mass gives local uniform convergence and permits differentiation. Factor the symmetric matrix by Takagi'$s$ factorization as $C=DD^t$ with $\|D\|^2=\|C\|$. For standard real Gaussian $X$ in dimension five, the combined precision in the expectation of $F_C(DX)$ is
+\[
+ I-D^t\mathcal L(I+C\mathcal L)^{-1}D=(I+D^t\mathcal L D)^{-1}.
+\]
+Its Hermitian part is at least $(1-\|C\|)/(1+\|C\|)^2$ times the identity, so absolute integration and interchange are valid. Sylvester'$s$ identity gives $\det(I+D^t\mathcal L D)=\det(I+C\mathcal L)$. Scaling $D$ continuously from zero fixes the same root, even for singular $D$. Gaussian integration therefore gives $\mathbb E F_C(DX)=\nu(\mathrm{all})>0$. This argument makes no assertion about the value at the origin.
 \end{proof}
