@@ -8,18 +8,20 @@ Paper and study PDFs cite the commit containing their supporting files. The link
 
 For a new edition, commit the checked supplement first. Use its full commit ID in each GitHub link in the LaTeX source. Open the links in the built PDF and verify that the cited files exist at that revision. Keep cited commits reachable in the published history. Relative links within the Markdown guides follow the reader’s checkout.
 
+The [snapshot before the folder renames](https://github.com/JanErikFoss/quantum-gravity/tree/bbc114a2252f135a1c770cce6a711e5078fba86e/papers) preserves the PDF editions with pinned links. Older directory names in those GitHub links refer to the cited revision.
+
 ## Scope of this edition
 
 The local tag `before-consolidation-2026-12-14` at `f053cc9` preserves the original two preprints and seventeen manuscripts. The integrated manuscripts were assembled in `12ce850` and `627723f`. The two leading manuscripts received additional sensitivity tests in `2fd5690`. The alphaXiv curvature preprint includes the coordinate reconstruction in 9634512. The recovery preprint at 654cc48 links to the reconstruction and wider radial check in 0b1d8ae. The research references below identify a separate experimental archive. Each paper carries its own data record and assumptions.
 
 | Manuscript | What belongs together | When to revise |
 | --- | --- | --- |
-| [Directional curvature](../papers/directional-curvature/README.md) | Independent areas with the affine and moving-normal controls in appendices A and B | A changed orientation, boundary pullback or branch invalidates the comparison until the paired action checks are repeated. A full spin sum requires its own argument. |
+| [Directional curvature](../papers/directional-curvature-response/README.md) | Independent areas with the affine and moving-normal controls in appendices A and B | A changed orientation, boundary pullback or branch invalidates the comparison until the paired action checks are repeated. A full spin sum requires its own argument. |
 | [Coherent recovery](../papers/coherent-recovery/README.md) | Factorization through a boundary record, a witness and a restricted decoder | Recheck after changes to the cutoff, input family, normalizations or access to the intermediate map. |
-| [Angular measurement noise](../papers/angular-measurement-noise/README.md) | The product measurement and its state-independent lower bound | Reopen for a different measurement, a correlated detector or a sharpened saturation argument. |
-| [Complex saddles](../papers/complex-saddles/README.md) | Conditional contacts, within-branch curvature, interference and compact integration | Combine numerical coefficients only when the geometry, contour, sources, weights and regulator agree. |
-| [Tensor poles and interactions](../papers/graviton-dynamics/README.md) | Pole locations, consistent forcing, residue normalization and the local cut | A microscopic loop claim needs all ingredients computed on the same regulated complex. |
-| [Gaussian transfer](../papers/gaussian-transfer/README.md) | Common frames and loss through repeated projection | Reopen the first axis with controlled subspace error. A physical memory dimension needs a canonical realization. |
+| [Angular measurement noise](../papers/coherent-angle-measurement-noise/README.md) | The product measurement and its state-independent lower bound | Reopen for a different measurement, a correlated detector or a sharpened saturation argument. |
+| [Complex saddles](../papers/local-saddles-in-spin-foams/README.md) | Conditional contacts, within-branch curvature, interference and compact integration | Combine numerical coefficients only when the geometry, contour, sources, weights and regulator agree. |
+| [Tensor poles and interactions](../papers/tensor-poles-and-boundary-forcing/README.md) | Pole locations, consistent forcing, residue normalization and the local cut | A microscopic loop claim needs all ingredients computed on the same regulated complex. |
+| [Gaussian transfer](../papers/gaussian-spin-foam-transfer/README.md) | Common frames and loss through repeated projection | Reopen the first axis with controlled subspace error. A physical memory dimension needs a canonical realization. |
 
 ## Other results
 
@@ -42,7 +44,7 @@ The earlier scientific review was frozen at `7e83388` through R127. Follow-ups a
 The frozen research revision for this review is 3320fd94a0cd5013bd9195ae88bd0ede3cc0fc75. Later work on the reflected disk is outside the manuscripts.
 
 - **P21 and P23, R005, R053–054 and R138–139.** [Spin-uniform bounds](../papers/spin-uniform-bounds/README.md) uses the angular estimate from research revision 2f59c39 as its sole vertex proof. The earlier manuscript remains at c1a9a23. The full edge bound gives the fixed bridge result without the R081 localization argument. Its reduction by admissibility improves the chain exponent to 24/5 up to logarithms. Fixed exterior spins and finite size are essential. The fixed-root and paired-seam audit at 1e3d43d gives bridge exponent 5/2 and includes quadratic insertions. Hold release during the active follow-up on the angular exponents. Rebuild if the next committed proof changes the rate or hypotheses, then check it against the physical kernel. Numerical constants alone need not delay a qualitative theorem. No visibility or refinement conclusion follows.
-- **P19, R038–041.** [Complementary resonances](../papers/complementary-resonance/README.md) proves the specified phase separation. Hold the full-amplitude claim until the original-cycle hypotheses in section 4 are established. A seam sign, extra critical family or failed uniform estimate changes the result. The parity obstruction P05 concerns a positive binary model. Spin-ring cumulants test a translation-invariant ensemble. Keep both studies separate. A reduction preserving the actual face weights, lattice and phases would justify revisiting this choice.
+- **P19, R038–041.** [Complementary resonances](../papers/complementary-spin-resonances/README.md) proves the specified phase separation. Hold the full-amplitude claim until the original-cycle hypotheses in section 4 are established. A seam sign, extra critical family or failed uniform estimate changes the result. The parity obstruction P05 concerns a positive binary model. Spin-ring cumulants test a translation-invariant ensemble. Keep both studies separate. A reduction preserving the actual face weights, lattice and phases would justify revisiting this choice.
 
 ## Revision policy
 

@@ -1,6 +1,6 @@
 # Gaussian curvature reversal in a partially summed EPRL saddle
 
-[Part of the consolidated paper](../../papers/complex-saddles/README.md) · Jan Erik Sola Foss · 14 December 2026 · **[Study PDF](gaussian-curvature-reversal-in-a-partially-summed-eprl-saddle.pdf)**
+[Part of the consolidated paper](../../papers/local-saddles-in-spin-foams/README.md) · Jan Erik Sola Foss · 14 December 2026 · **[Study PDF](gaussian-curvature-reversal-in-a-partially-summed-eprl-saddle.pdf)**
 
 *Can the Gaussian contribution reverse the sign of a source curvature?*
 
@@ -27,7 +27,7 @@ Jan Erik Sola Foss initiated the project. GPT-6.2 was used through OpenAI Codex 
 
 ## Related papers
 
-[Overlapping Pachner moves](../../studies/overlapping-pachner-moves/README.md) · [Moving boundary normals](../../studies/moving-boundary-normals/README.md) · [Directional curvature](../../papers/directional-curvature/README.md)
+[Overlapping Pachner moves](../../studies/overlapping-pachner-moves/README.md) · [Moving boundary normals](../../studies/moving-boundary-normals/README.md) · [Directional curvature](../../papers/directional-curvature-response/README.md)
 
 <details>
 <summary>Research notes, data and Julia code</summary>

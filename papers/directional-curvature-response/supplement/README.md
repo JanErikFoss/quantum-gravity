@@ -7,7 +7,7 @@
 The [mask-3 calculation](julia/rebuild_directional_response.jl) starts from the rational coordinates in spinfoam_overlap_boundary_packet_geometry.jl. It needs neither private checkpoints nor archived action rows. Use a checkout of this collection, Julia 1.12.3 and Git. Start at the repository root with a new sibling directory. Keep the working directory outside this collection so that the shared source checker does not scan the external project.
 
 ~~~sh
-julia --startup-file=no shared/verify.jl --assemble directional-curvature ../curvature-run
+julia --startup-file=no shared/verify.jl --assemble directional-curvature-response ../curvature-run
 cd ../curvature-run
 git clone https://github.com/qudx54632/Effective-Spinfoam.git vendor/Effective-Spinfoam
 git -C vendor/Effective-Spinfoam checkout --detach ddfd832b8c2dc22d7a4df79d31a9d13371e0ede3

@@ -19,7 +19,11 @@ Revision 5 keeps the seven-page article and all ten proof appendices in one PDF.
 
 ## Versions
 
-The exact [Julia tree](julia/) in the paper is fixed at papers commit `6b08260548d13d0f36e834588f0d3cdb84ca2640`. The same paths are included in this revision. From the repository root, `git diff 6b08260548d13d0f36e834588f0d3cdb84ca2640 -- papers/global-integration/supplement/julia` should produce no output on an unchanged checkout of revision 5.
+The exact [Julia tree](julia/) in the paper is fixed at papers commit `6b08260548d13d0f36e834588f0d3cdb84ca2640`. To compare it to the committed sources after the folder rename, run the following from the repository root. An unchanged tree produces no output.
+
+~~~sh
+git diff --exit-code 6b08260548d13d0f36e834588f0d3cdb84ca2640:papers/global-integration/supplement/julia HEAD:papers/curved-regge-response/supplement/julia
+~~~
 
 The [published PDF and sources for revision 4](https://github.com/JanErikFoss/quantum-gravity/tree/7fb935de51dcdce7e771525876ff85c0529053ad/papers/global-integration) are fixed at papers commit `7fb935de51dcdce7e771525876ff85c0529053ad`. Revision 5 proves a quantitative bound on near cancellation, derives the curvature test in Eq. (10), bounds its stability in Eq. (11) and obtains the exact minimum for length-based selection in Eq. (12). The signed cell momentum check concerns the input predictions. The selection argument is analytical. The v4 Julia tree remains available at `351acea5383057eb9e7684b094addcba1bfd99c9`. The SHA-256 digest of the published v4 PDF is `08c3dfd19e66ccd1fd425904473122b1e5e554e4924aa069fee3677d529e0fff`.
 

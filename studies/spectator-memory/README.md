@@ -1,6 +1,6 @@
 # Recursive compression of spectator return amplitudes
 
-[Part of the consolidated paper](../../papers/gaussian-transfer/README.md) · Jan Erik Sola Foss · 14 December 2026 · **[Study PDF](recursive-compression-of-spectator-return-amplitudes.pdf)**
+[Part of the consolidated paper](../../papers/gaussian-spin-foam-transfer/README.md) · Jan Erik Sola Foss · 14 December 2026 · **[Study PDF](recursive-compression-of-spectator-return-amplitudes.pdf)**
 
 *How many directions must cross a cut to preserve a signal that later returns?*
 

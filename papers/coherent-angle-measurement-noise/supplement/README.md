@@ -9,7 +9,7 @@ From this directory run `julia --startup-file=no julia/verify_noise.jl`. The [tw
 To regenerate the [tetrahedron spectrum](data/spectrum.txt), use these commands from the repository root with a fresh destination.
 
 ~~~sh
-julia --startup-file=no shared/verify.jl --assemble angular-measurement-noise ../angle-src
+julia --startup-file=no shared/verify.jl --assemble coherent-angle-measurement-noise ../angle-src
 julia --startup-file=no ../angle-src/test_tetra_angular_noise_floor.jl
 ~~~
 

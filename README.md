@@ -8,7 +8,7 @@ How much of a quantum geometry can be inferred from its boundary? These studies 
 
 **[What Four Tetrahedra Cannot See: Hidden Coherence in a Quantum Four-Simplex](papers/what-four-tetrahedra-cannot-see/README.md)** · [PDF](papers/what-four-tetrahedra-cannot-see/what-four-tetrahedra-cannot-see-hidden-coherence-in-a-quantum-four-simplex.pdf) · [alphaXiv](https://www.alphaxiv.org/abs/2612.quantum-four-simplex-hidden-coherence)
 
-**[Directional curvature response from independent internal areas](papers/directional-curvature/README.md)** · [PDF](papers/directional-curvature/directional-curvature-response-from-independent-internal-areas.pdf) · [alphaXiv](https://www.alphaxiv.org/abs/2612.directional-curvature-independent-internal-areas)
+**[Directional curvature response from independent internal areas](papers/directional-curvature-response/README.md)** · [PDF](papers/directional-curvature-response/directional-curvature-response-from-independent-internal-areas.pdf) · [alphaXiv](https://www.alphaxiv.org/abs/2612.directional-curvature-independent-internal-areas)
 
 Why can changing the boundary direction reverse which filling damps more strongly?
 
@@ -18,13 +18,13 @@ Which two amplitudes let an observer distinguish preparations that look identica
 
 ## Global integration
 
-**[Curved Regge response from degenerate refinement in Lorentzian EPRL spin foams](papers/global-integration/README.md)** · [Revision 5 draft with proofs](papers/global-integration/curved-regge-response-from-degenerate-refinement-in-lorentzian-eprl-spin-foams.pdf) · [alphaXiv v4](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-regge-responsev4)
+**[Curved Regge response from degenerate refinement in Lorentzian EPRL spin foams](papers/curved-regge-response/README.md)** · [Revision 5 draft with proofs](papers/curved-regge-response/curved-regge-response-from-degenerate-refinement-in-lorentzian-eprl-spin-foams.pdf) · [alphaXiv v4](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-regge-responsev4)
 
 A curved vacuum solution can appear at the boundary with positive limiting probability even when every leading placement has a collapsed triangle. The paper derives the global spin sum and proves that the curved signal survives interference on a one-link family.
 
 ## Spin sums and refinement
 
-**[Regulator-independent growth and a uniform spectral gap in refined Lorentzian EPRL spin foams](papers/refinement-spectral-gap/README.md)** · [PDF](papers/refinement-spectral-gap/regulator-independent-growth-and-a-uniform-spectral-gap-in-refined-lorentzian-eprl-spin-foams.pdf) · Draft
+**[Regulator-independent growth and a uniform spectral gap in refined Lorentzian EPRL spin foams](papers/refinement-growth-and-spectral-gap/README.md)** · [PDF](papers/refinement-growth-and-spectral-gap/regulator-independent-growth-and-a-uniform-spectral-gap-in-refined-lorentzian-eprl-spin-foams.pdf) · Draft
 
 How does a regulator-independent growth rate coexist with a uniform spectral gap, persistent occupation and the loss of regional vacuum correlations?
 
@@ -32,27 +32,27 @@ How does a regulator-independent growth rate coexist with a uniform spectral gap
 
 When do the dimensions of shared tetrahedra give enough decay to sum all internal spins?
 
-**[Complementary spin resonances in a Lorentzian three-to-three move](papers/complementary-resonance/README.md)** · [PDF](papers/complementary-resonance/complementary-spin-resonances-in-a-lorentzian-three-to-three-move.pdf)
+**[Complementary spin resonances in a Lorentzian three-to-three move](papers/complementary-spin-resonances/README.md)** · [PDF](papers/complementary-spin-resonances/complementary-spin-resonances-in-a-lorentzian-three-to-three-move.pdf)
 
 Two probes distinguish the matched phases. The comparison of complete amplitudes remains conditional.
 
 ## Measurement
 
-**[Intrinsic noise of a product coherent angle measurement](papers/angular-measurement-noise/README.md)** · [PDF](papers/angular-measurement-noise/intrinsic-noise-of-a-product-coherent-angle-measurement.pdf)
+**[Intrinsic noise of a product coherent angle measurement](papers/coherent-angle-measurement-noise/README.md)** · [PDF](papers/coherent-angle-measurement-noise/intrinsic-noise-of-a-product-coherent-angle-measurement.pdf)
 
 Can entanglement eliminate the noise of independent face-normal measurements?
 
 ## Stationary points and dynamics
 
-**[What Local Saddles Can Predict in Lorentzian Spin Foams](papers/complex-saddles/README.md)** · [PDF](papers/complex-saddles/what-local-saddles-can-predict-in-lorentzian-spin-foams.pdf)
+**[What Local Saddles Can Predict in Lorentzian Spin Foams](papers/local-saddles-in-spin-foams/README.md)** · [PDF](papers/local-saddles-in-spin-foams/what-local-saddles-can-predict-in-lorentzian-spin-foams.pdf)
 
 Can local stationary data predict the integrated response when the prefactor, interference and contour all matter?
 
-**[Boundary Frames and Memory in Gaussian Spin-Foam Transfer](papers/gaussian-transfer/README.md)** · [PDF](papers/gaussian-transfer/boundary-frames-and-memory-in-gaussian-spin-foam-transfer.pdf)
+**[Boundary Frames and Memory in Gaussian Spin-Foam Transfer](papers/gaussian-spin-foam-transfer/README.md)** · [PDF](papers/gaussian-spin-foam-transfer/boundary-frames-and-memory-in-gaussian-spin-foam-transfer.pdf)
 
 Can different slabs share one vacuum, and how much information must cross an intermediate cut?
 
-**[Tensor Poles, Boundary Forcing and a Local Gravitational Cut](papers/graviton-dynamics/README.md)** · [PDF](papers/graviton-dynamics/tensor-poles-boundary-forcing-and-a-local-gravitational-cut.pdf)
+**[Tensor Poles, Boundary Forcing and a Local Gravitational Cut](papers/tensor-poles-and-boundary-forcing/README.md)** · [PDF](papers/tensor-poles-and-boundary-forcing/tensor-poles-boundary-forcing-and-a-local-gravitational-cut.pdf)
 
 What must be checked before using a pair of tensor poles to infer an interacting gravitational cut?
 

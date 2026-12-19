@@ -1,6 +1,6 @@
 # What two stationary contributions can repair under refinement
 
-[Part of the consolidated paper](../../papers/complex-saddles/README.md) · Jan Erik Sola Foss · 14 December 2026 · **[Study PDF](what-two-stationary-contributions-can-repair-under-refinement.pdf)**
+[Part of the consolidated paper](../../papers/local-saddles-in-spin-foams/README.md) · Jan Erik Sola Foss · 14 December 2026 · **[Study PDF](what-two-stationary-contributions-can-repair-under-refinement.pdf)**
 
 *Can a second stationary contribution repair both the mean and the edge response?*
 

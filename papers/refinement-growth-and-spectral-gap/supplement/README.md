@@ -18,10 +18,10 @@ The [earlier 40-page PDF and LaTeX sources](https://github.com/JanErikFoss/quant
 To export the paper with this guide from a checkout of the repository, run the following at the repository root.
 
 ~~~sh
-git archive --format=zip --output=refinement-spectral-gap.zip HEAD -- papers/refinement-spectral-gap
+git archive --format=zip --output=refinement-growth-and-spectral-gap.zip HEAD -- papers/refinement-growth-and-spectral-gap
 ~~~
 
-Extract the ZIP into an empty directory and enter `papers/refinement-spectral-gap/supplement`. The verified rebuild used Tectonic 0.15.0 with a cached TeX bundle. All 40 pages matched the saved PDF in extracted text and rendered pixels in the same PyMuPDF environment. PDF bytes may differ because of metadata. The [three diagrams](latex/figures.tex) are LaTeX source and require no artwork download.
+Extract the ZIP into an empty directory and enter `papers/refinement-growth-and-spectral-gap/supplement`. The verified rebuild used Tectonic 0.15.0 with a cached TeX bundle. All 40 pages matched the saved PDF in extracted text and rendered pixels in the same PyMuPDF environment. PDF bytes may differ because of metadata. The [three diagrams](latex/figures.tex) are LaTeX source and require no artwork download.
 
 ## All eleven main suites
 

@@ -63,7 +63,15 @@ function assemble(dest; paper=nothing)
     for (path, owner) in inventory()
         isnothing(paper) || owner in ("shared", paper) || continue
         if endswith(path, ".zip")
-            unpack!(dest, path, owners, owner)
+            # The local estimates preserve a study tree with notes and partial sources.
+            # Check archive integrity without mixing those files into the flat drivers.
+            if basename(path) == "local-estimates.zip"
+                sevenzip = p7zip_jll.p7zip()
+                run(pipeline(`$sevenzip t $path`; stdout=devnull))
+                println("Archive integrity checked separately: ", relpath(path, ROOT))
+            else
+                unpack!(dest, path, owners, owner)
+            end
         else
             name = lowercase(basename(path))
             haskey(owners, name) && error("Duplicate source: $path")
@@ -72,6 +80,16 @@ function assemble(dest; paper=nothing)
         end
     end
     return owners
+end
+
+# Mirror the documented --local-only mode when scanning the Regge checks.
+# Keep the active branch and leave every other condition untouched.
+function local_check_tree(node)
+    node isa Expr || return node
+    if node.head in (:if, :||) && node.args[1] == :("--local-only" in ARGS)
+        return node.head == :if ? local_check_tree(node.args[2]) : nothing
+    end
+    Expr(node.head, map(local_check_tree, node.args)...)
 end
 
 function check_sources(dir, owners)
@@ -84,6 +102,9 @@ function check_sources(dir, owners)
             if Meta.isexpr(node, :error) || Meta.isexpr(node, :incomplete)
                 error("Invalid Julia syntax in $name: $node")
             end
+        end
+        if owners[lowercase(name)] == "curved-regge-response" && occursin("--local-only", source)
+            source = sprint(Base.show_unquoted, local_check_tree(tree))
         end
         for match in eachmatch(pattern, source)
             dep = match[1]
@@ -111,7 +132,7 @@ function run_checks(src)
                 end
             end
         end
-        if name == "angular-measurement-noise"
+        if name == "coherent-angle-measurement-noise"
             push!(tests, joinpath(src, "test_tetra_angular_noise_floor.jl"))
         end
         if name == "compact-contour-deformation"

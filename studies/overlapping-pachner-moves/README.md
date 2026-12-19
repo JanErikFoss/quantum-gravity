@@ -1,6 +1,6 @@
 # A rank-one boundary correction from overlapping local moves
 
-[Part of the consolidated paper](../../papers/directional-curvature/README.md) · Jan Erik Sola Foss · 14 December 2026 · **[Study PDF](a-rank-one-boundary-correction-from-overlapping-local-moves.pdf)**
+[Part of the consolidated paper](../../papers/directional-curvature-response/README.md) · Jan Erik Sola Foss · 14 December 2026 · **[Study PDF](a-rank-one-boundary-correction-from-overlapping-local-moves.pdf)**
 
 *Why does a second local move change a boundary response that the first move leaves intact?*
 
@@ -32,7 +32,7 @@ Jan Erik Sola Foss initiated the project. GPT-6.2 was used through OpenAI Codex 
 
 ## Related papers
 
-[Moving boundary normals](../../studies/moving-boundary-normals/README.md) · [Directional curvature](../../papers/directional-curvature/README.md) · [Gaussian curvature reversal](../../studies/gaussian-curvature-reversal/README.md)
+[Moving boundary normals](../../studies/moving-boundary-normals/README.md) · [Directional curvature](../../papers/directional-curvature-response/README.md) · [Gaussian curvature reversal](../../studies/gaussian-curvature-reversal/README.md)
 
 <details>
 <summary>Research notes, data and Julia code</summary>

@@ -22,7 +22,7 @@ using LinearAlgebra, Test
     end
 end
 @testset "Archived boundary comparisons" begin
-    file=joinpath(@__DIR__,"..","..","..","..","papers","directional-curvature","supplement","data","MOVING_NORMALS.txt")
+    file=joinpath(@__DIR__,"..","..","..","..","papers","directional-curvature-response","supplement","data","MOVING_NORMALS.txt")
     rows=Dict{Tuple{String,String},Float64}()
     for s in readlines(isempty(ARGS) ? file : ARGS[1])
         m=match(r"key = (\([^)]+\)), name = :(\w+), err = ([^,]+)",s)

@@ -1,6 +1,6 @@
 # Two tensor poles and a local gravitational cut
 
-[Part of the consolidated paper](../../papers/graviton-dynamics/README.md) · Jan Erik Sola Foss · 14 December 2026 · **[Study PDF](two-tensor-poles-and-a-local-gravitational-cut.pdf)**
+[Part of the consolidated paper](../../papers/tensor-poles-and-boundary-forcing/README.md) · Jan Erik Sola Foss · 14 December 2026 · **[Study PDF](two-tensor-poles-and-a-local-gravitational-cut.pdf)**
 
 *How much of a two-graviton cut follows from a local pole calculation?*
 

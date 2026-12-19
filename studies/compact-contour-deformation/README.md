@@ -1,6 +1,6 @@
 # Compact contour deformation after a finite spin sum
 
-[Part of the consolidated paper](../../papers/complex-saddles/README.md) · Jan Erik Sola Foss · 14 December 2026 · **[Study PDF](compact-contour-deformation-after-a-finite-spin-sum.pdf)**
+[Part of the consolidated paper](../../papers/local-saddles-in-spin-foams/README.md) · Jan Erik Sola Foss · 14 December 2026 · **[Study PDF](compact-contour-deformation-after-a-finite-spin-sum.pdf)**
 
 *Can a contour reduce cancellation without changing the integral?*
 

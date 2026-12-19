@@ -1,12 +1,12 @@
 # Moving boundary normals and the Regge Hessian difference
 
-[Part of the consolidated paper](../../papers/directional-curvature/README.md) · Jan Erik Sola Foss · 14 December 2026 · **[Study PDF](moving-boundary-normals-and-the-regge-hessian-difference.pdf)**
+[Part of the consolidated paper](../../papers/directional-curvature-response/README.md) · Jan Erik Sola Foss · 14 December 2026 · **[Study PDF](moving-boundary-normals-and-the-regge-hessian-difference.pdf)**
 
 *What must change on the boundary when an edge length changes?*
 
 Across eight Lorentzian geometries a length-constrained fine-minus-coarse response agrees with its Regge counterpart within 1.3 × 10⁻⁹ in relative Frobenius norm. An enlarged quadratic form explains why freezing the exterior rays gives a large discrepancy.
 
-The [geometric check](supplement/julia/verify_normals.jl) tests the Gram and spinor lifts and reads [all eight sets of errors](../../papers/directional-curvature/supplement/data/MOVING_NORMALS.txt). The [full matrix replay](supplement/julia/check_blocks.jl) uses portable text data. The [microscopic reconstruction](supplement/README.md) rebuilds the inputs from two boundary directions and three scalars with the modified solver environment.
+The [geometric check](supplement/julia/verify_normals.jl) tests the Gram and spinor lifts and reads [all eight sets of errors](../../papers/directional-curvature-response/supplement/data/MOVING_NORMALS.txt). The [full matrix replay](supplement/julia/check_blocks.jl) uses portable text data. The [microscopic reconstruction](supplement/README.md) rebuilds the inputs from two boundary directions and three scalars with the modified solver environment.
 
 ## Motivation
 
@@ -34,7 +34,7 @@ Jan Erik Sola Foss initiated the project. GPT-6.2 was used through OpenAI Codex 
 
 ## Related papers
 
-[Overlapping Pachner moves](../../studies/overlapping-pachner-moves/README.md) · [Directional curvature](../../papers/directional-curvature/README.md) · [Gaussian curvature reversal](../../studies/gaussian-curvature-reversal/README.md)
+[Overlapping Pachner moves](../../studies/overlapping-pachner-moves/README.md) · [Directional curvature](../../papers/directional-curvature-response/README.md) · [Gaussian curvature reversal](../../studies/gaussian-curvature-reversal/README.md)
 
 <details>
 <summary>Research notes, data and Julia code</summary>
