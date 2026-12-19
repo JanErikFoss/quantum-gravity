@@ -2,9 +2,9 @@
 
 [Paper](../README.md) · [Reproduction guide](README.md) · [Download the supporting derivations and selected Julia sources](local-estimates.zip)
 
-Theorems in Sections 14 and 15 are implications of the explicit local inequalities (L), real self-adjoint sewing and fixed-depth convergence. The research argument for (L) uses deterministic estimates. Its verification has two parts.
+The uniform spectral bound **σ₂/σ₁ < 0.52** is conditional on the integrated leaf inequalities (L), real self-adjoint counting sewing and uniform absolute H2. The alternative in the paper retains fixed-depth H3 with an additional power of 0.03 at large dimensions. No statistical confidence event is used. The two parts of verification have different status.
 
-* **Propagation.** The [ordered calculation](julia/ordered_check.jl) takes the displayed leaf table as input. The [return checks](julia/return_check.jl) test the routed domain and the intermediate contraction. Both run with the standard library. These are the primary replay targets.
+* **Propagation.** The paper gives an analytical proof using a two-block perturbation inequality, scalar upper bounds and tail integrals. [envelopes.jl](julia/envelopes.jl) checks the displayed rational inequalities and the concentration controls. [ordered_check.jl](julia/ordered_check.jl) and [return_check.jl](julia/return_check.jl) independently replay the earlier comparison through dimension 40 and the routed domain. The earlier calculation is unnecessary for the new bound.
 * **Integrated vertex.** The ZIP contains selected technical sources from research revision `55a9488d09e384514fd763e9354981fb6ba1de0a`, principally experiment 110. These preserve the original notation and provenance. References to omitted studies are marked as archive references. The ZIP includes a SHA256SUMS manifest. They include bounding arguments and verification code. They are not a standalone rerun of the complete integral audit. Some links and commands in the archived notes refer to older studies or exploratory files outside this selection.
 
 ## Reading the technical sources
@@ -46,7 +46,27 @@ The height calculation can take several minutes. The small-dimension program rec
 
 Optional historical programs can read older sampled controls. None is required by the commands above. To investigate the interval calculation, see INTERVALS.md. The interval generator creates a temporary table named upper.tsv in a new output directory three levels above its script, under output/spinfoam/110-transfer-gap/runs. Pass the printed directory to interval_check.jl. Use a disposable workspace with the archive extracted under two nested folders for these generators. The constant table generator can rewrite constant_prices.tsv. The archive is a technical source selection. A complete independent enclosure of every band remains an open review task.
 
-## Expected replay
+## Checking the analytical argument
+
+From the supplement directory run the following with Julia 1.12.3.
+
+~~~sh
+julia --startup-file=no --compiled-modules=existing --check-bounds=yes -t1 -O1 julia/envelopes.jl
+~~~
+
+In Appendix A of the revised manuscript check the first single-corner sum using the 21 entries with one scalar corner. For the other small multiple entries use the upper bound at each maximum from 2 through 7. Every subsequent sum has six terms plus a tail integral. All table entries are upper bounds, including the exterior coefficients. The 113 assertions in the new suite include finite controls on the generating function and two counterexamples. The proof of concentration is analytical.
+
+| Height | Active-center correction | Upper bound for all nonempty rims |
+| ---: | ---: | ---: |
+| 0 | 0.310 | 0.262 |
+| 1 | 0.222 | 0.379 |
+| 2 | 0.100 | 0.477 |
+| 3 | 0.008 | 0.513 |
+| 4 | Total remaining below 0.000063 | 0.514 |
+
+The correction at height j enters the join to j+1. The second singular value in disk units stays below 0.515. Closing the sphere with an error below 0.002 gives 0.517/0.998 < 0.52. The argument does not provide a practical depth threshold. The small and large original connector bounds can be tested independently because their split is internal to the sum.
+
+## Historical comparison through dimension 40
 
 Use the commands in the [guide](README.md). The numerical values below are displays of bounds. The pass decisions use directed integer and rational calculations.
 
@@ -60,7 +80,7 @@ Use the commands in the [guide](README.md). The numerical values below are displ
 
 The table covers all ordered connector dimensions through 40, with integral majorants beyond. The remaining tail keeps the accumulated charge below 0.538. At depth five the routed upper bound is 0.0004624537. This is a disk estimate. It does not specify which subdivision depth makes the original sphere remainder less than 0.002.
 
-The isolated disk secondary ratio is at most 0.556. After sphere closure the final comparison is 0.558 / 0.998 < 0.56. The leading eigenvalue and the vacuum column use different units. Neither comparison specifies a physical time step.
+In that earlier argument the isolated disk secondary ratio is at most 0.556. After sphere closure the final comparison is 0.558 / 0.998 < 0.56. The leading eigenvalue and the vacuum column use different units. Neither comparison specifies a physical time step.
 
 For an additional negative control, run the following from the supplement directory.
 
