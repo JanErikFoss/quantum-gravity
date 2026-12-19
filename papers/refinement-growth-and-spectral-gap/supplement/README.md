@@ -1,19 +1,20 @@
 # Reproducing the manuscript and finite checks
 
-[Proof audit, counterexamples and remaining review](review.md) · [Paper overview](../README.md)
+[Proof audit and counterexamples](review.md) · [Paper overview](../README.md)
 
-**Start here if you received a ZIP.** Extract the whole package and open a terminal in the supplement directory. No Git checkout is needed. The two commands below check the ordered propagation and routed return with Julia 1.12.3. The [local estimate guide](estimates.md) gives a separate procedure for the integral calculations. Rebuilding the PDF requires Tectonic and its TeX bundle.
+Extract the whole package and open a terminal in the supplement directory. No Git checkout is needed. Start with the analytical comparison in Appendix A and its independent Julia replay below. The next two commands check the older ordered comparison and the routed return. Julia 1.12.3 with its standard libraries suffices. See [local estimates](estimates.md) for the separate integral checks.
 
 ~~~sh
+julia --startup-file=no --compiled-modules=existing --check-bounds=yes -t1 -O1 julia/envelopes.jl
 julia --startup-file=no --compiled-modules=existing --check-bounds=yes -t1 -O1 julia/ordered_check.jl
 julia --startup-file=no --compiled-modules=existing --check-bounds=yes -t1 -O1 julia/return_check.jl
 ~~~
 
-Expect 23 assertions in the first run and 3,449 in the second. The ordered run prints a cumulative bound near 0.537618003. The second suite includes a negative control for inserting a projection too early.
+Expect 113, 23 and 3,449 assertions respectively. The first suite brackets fourth roots with integers and checks the scalar bounds using rationals. Its examples with floating point concern synthetic probability laws only. The second suite prints a cumulative bound near 0.537618003 for the previous comparison. The last suite includes a negative control for inserting a projection too early.
 
 ## Exact revisions
 
-The [earlier 40-page PDF and LaTeX sources](https://github.com/JanErikFoss/quantum-gravity/tree/079887ffa3c261c43cc4985700a3cd0ccdb597f6/papers/refinement-spectral-gap) are pinned at `079887ffa3c261c43cc4985700a3cd0ccdb597f6`. Page 39 links to the [archived code and local estimates](https://github.com/JanErikFoss/quantum-gravity/tree/765c294d98320c43ab4124ef572ba1983f13f4e6/papers/refinement-spectral-gap/supplement) at `765c294d98320c43ab4124ef572ba1983f13f4e6`. The Julia files and local estimate archive are identical at both revisions. The current collection PDF also pins the [supplement guide](https://github.com/JanErikFoss/quantum-gravity/tree/8e05126031260d0f4b67462d8d402dfffe92a2d0/papers/refinement-spectral-gap/supplement) and links the three individual resources directly to the archived code revision.
+The [earlier paper and source](https://github.com/JanErikFoss/quantum-gravity/tree/079887ffa3c261c43cc4985700a3cd0ccdb597f6/papers/refinement-spectral-gap) use the original 0.56 comparison. The old [code and local archive](https://github.com/JanErikFoss/quantum-gravity/tree/765c294d98320c43ab4124ef572ba1983f13f4e6/papers/refinement-spectral-gap/supplement) are preserved. This revision adds a short analytical proof, a 0.52 bound and leading-state concentration. The revised PDF pins the [Julia checks and archive](https://github.com/JanErikFoss/quantum-gravity/tree/c798da0efd8c0bb15e23ddb399c803c8ad056aff/papers/refinement-growth-and-spectral-gap/supplement) at `c798da0efd8c0bb15e23ddb399c803c8ad056aff`. For a matching manuscript export the tree containing the revised PDF as described below.
 
 To export the paper with this guide from a checkout of the repository, run the following at the repository root.
 
@@ -21,9 +22,9 @@ To export the paper with this guide from a checkout of the repository, run the f
 git archive --format=zip --output=refinement-growth-and-spectral-gap.zip HEAD -- papers/refinement-growth-and-spectral-gap
 ~~~
 
-Extract the ZIP into an empty directory and enter `papers/refinement-growth-and-spectral-gap/supplement`. The verified rebuild used Tectonic 0.15.0 with a cached TeX bundle. All 40 pages matched the saved PDF in extracted text and rendered pixels in the same PyMuPDF environment. PDF bytes may differ because of metadata. The [three diagrams](latex/figures.tex) are LaTeX source and require no artwork download.
+Extract into an empty directory and enter `papers/refinement-growth-and-spectral-gap/supplement`. The [figures](latex/figures.tex) are included as LaTeX. Rebuild with Tectonic 0.15.0 and its TeX bundle. Metadata may differ across builds.
 
-## All eleven main suites
+## All twelve main suites
 
 Run from this supplement directory with Julia 1.12.3. The checks use only standard libraries, fixed seeds and local includes. Run each entry point in its own process.
 
@@ -40,6 +41,7 @@ julia --startup-file=no --compiled-modules=existing --check-bounds=yes -t1 -O1 j
 julia --startup-file=no --compiled-modules=existing --check-bounds=yes -t1 -O1 julia/r271_validate.jl
 julia --startup-file=no --compiled-modules=existing --check-bounds=yes -t1 -O1 julia/r272_validate.jl
 julia --startup-file=no --compiled-modules=existing --check-bounds=yes -t1 -O1 julia/ordered_check.jl
+julia --startup-file=no --compiled-modules=existing --check-bounds=yes -t1 -O1 julia/envelopes.jl
 julia --startup-file=no --compiled-modules=existing --check-bounds=yes -t1 -O1 julia/return_check.jl
 ~~~
 
@@ -54,7 +56,8 @@ julia --startup-file=no --compiled-modules=existing --check-bounds=yes -t1 -O1 j
 | [Information](julia/r270_validate.jl) | 130 | Nuclear norm, truncation and conditional information |
 | [Activity](julia/r271_validate.jl) | 106 | Recursion, rational entry test and cubic coefficient |
 | [Large parameter](julia/r272_validate.jl) | 649 | Trace, fusion, support and first-join inequalities |
-| [Spectral gap](julia/ordered_check.jl) | 23 | Directed ordered recursion, rim classes, final ratio |
+| [Analytical estimates](julia/envelopes.jl) | 113 | Scalar tails, compression, sector selection and concentration controls |
+| [Previous gap comparison](julia/ordered_check.jl) | 23 | Independent three-dimensional recursion through dimension 40 |
 | [Routed returns](julia/return_check.jl) | 3,449 | Full intermediate sum, fusion constraints and admissible children |
 
 The tests share [disk contractions](julia/r262_disk.jl). The [reflected examples](julia/r265_caps.jl) and [source functions](julia/r267_response.jl) load through the entry points. Floating comparisons in the nested reflection test use absolute and relative tolerances of 1e-12. The finite grid illustrates the determinant argument. The proof in Section 6 uses the full compact set of unit vector pairs.
@@ -75,20 +78,20 @@ These checks do not integrate a Lorentzian vertex, certify numerical values of t
 
 The extension uses R268–R270 as recorded at research revision `096c166c4681b151fba161929f07cbd40132e78e`. The [prescribed return](latex/midpoint.tex) needs the empty-column overlap (P) and, for regions, strip inputs (B). Review their sewn phases separately from H4. The [cut estimate](latex/information.tex) uses the absolute startup bound independently of adaptive reflection.
 
-The [dilute interval](latex/factorization.tex) and [large-parameter estimate](latex/large-gamma.tex) follow R271–R272. The eleven test suites include 49,915 passing assertions, counting 186 repeated controls twice. The large-parameter suite embeds only the Fourier quadrature from R066 to avoid dependencies on the booster project. It omits the independent booster comparisons and other inherited R066 tests. Its first two inequalities check the corrected estimate 2 + 2√(7π) < 12 directly. Review the angular reanchoring, radial measure, sparse cycle factors and doubled complex normalization independently.
+The [dilute interval](latex/factorization.tex) and [large-parameter estimate](latex/large-gamma.tex) follow R271–R272. The twelve test suites include 50,028 passing assertions, counting 186 repeated controls twice. The large-parameter suite embeds only the Fourier quadrature from R066 to avoid dependencies on the booster project. It omits the independent booster comparisons and other inherited R066 tests. Its first two inequalities check the corrected estimate 2 + 2√(7π) < 12 directly. Review the angular reanchoring, radial measure, sparse cycle factors and doubled complex normalization independently.
 
-The [spectral argument](latex/spectral.tex) and [vacuum-column comparison](latex/vacuum-product.tex) use a deterministic local criterion for every real γ. Read the [estimate guide](estimates.md) for assumptions, coverage and the distinction between the 11 entry points above and the archived integral calculations.
+The [spectral argument](latex/spectral.tex) uses [scalar upper bounds](latex/envelopes.tex) and the same compression at each scale. [Leading-state concentration](latex/occupation.tex) and [vacuum-column factorization](latex/vacuum-product.tex) use different normalizations. Inspect the full chain in Sections 10–13 and Appendices A and E. The [analytical local reduction](latex/local-tail.tex) provides a sufficient test for (L) using the single-vertex Frobenius bound. The archived calculations use different, sharper estimates. [The guide to (L)](estimates.md) describes the remaining local verification.
 
 ## Scope of the reconstruction
 
 The [foundation proofs](latex/foundations.tex) use R066–R067 for the unshifted representation and cycle projections, R081–R083 and R093 for ordered sewing, R116, R136, R138, R161 and R178 for scalar and wedge estimates, and R250–R253 for the angular and summability arguments. The [operator schedule](latex/schedule.tex) combines the trilinear comparison of R264 with the uniform rate of R266. Check the passage from the disk lower bound to the full relative error in this adaptation.
 
-The paper uses one fixed vacuum routing map from R254. R255–R257 develop coherent routing and nonzero matching data. Those extensions require separate overlap, channel and carrier estimates. R258–R260 compare several choices of independent sites. The draft uses a direct binary newest-star lower bound and the unrestricted newest-star comparison from R261. It does not claim an estimate for every independently chosen set of older sites. The vacuum regional result omits the fixed matching extension of R268. The paper uses the reflected diagnostic of R269 and the general cut estimate of R270. Sections 14–15 use R511 and R513. The previous draft at `f6f19b7` contains the historical sampled route at γ = 0.37 and the separate prepared-loop and fluctuation work. Those results are outside the proofs in this edition.
+The paper uses one fixed vacuum routing map from R254. R255–R257 develop coherent routing and nonzero matching data. Those extensions require separate overlap, channel and carrier estimates. R258–R260 compare several choices of independent sites. The draft uses a direct binary newest-star lower bound and the unrestricted newest-star comparison from R261. It does not claim an estimate for every independently chosen set of older sites. The vacuum regional result omits the fixed matching extension of R268. The paper uses the reflected diagnostic of R269 and the general cut estimate of R270. The new comparison develops the R511 and R513 recursions. The leading-state concentration proof incorporates R2036 from research commit `de82142`. The previous draft at `f6f19b7` contains the historical sampled route at γ = 0.37 and the separate prepared-loop and fluctuation work. Those results are outside the proofs in this edition.
 
 ## Building the paper
 
 Run from this directory with Tectonic 0.15.0 and its TeX bundle.
 
 ~~~sh
-tectonic --outdir .. latex/regulator-independent-growth-and-a-uniform-spectral-gap-in-refined-lorentzian-eprl-spin-foams.tex
+tectonic --outdir .. latex/regulator-independent-growth-spectral-isolation-and-typical-spin-occupation-in-lorentzian-eprl-refinement.tex
 ~~~

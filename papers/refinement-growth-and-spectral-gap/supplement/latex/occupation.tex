@@ -1,0 +1,130 @@
+\section{Typical spin occupation in the leading state}\label{sec:typical}
+
+An isolated eigenvalue by itself says little about a measurement
+of its eigenvector. The rank-one projection onto
+$(|0\cdots0\rangle+|1\cdots1\rangle)/\sqrt2$ has zero secondary
+singular value. A measurement still gives either zero or unit density
+with equal probability. Here the additional information is the
+accuracy of the product comparison \emph{at every join}.
+
+\begin{theorem}[Fluctuations and regional correlations]\label{th:typical}
+Assume the hypotheses of Theorem~\ref{th:gap}. Measure its unit leading
+eigenvector $\psi$ in the counting basis. Let $X$ be the average over
+the $f=F3^j$ final faces of arbitrary scores in $[0,1]$, each a
+function of its own three seam labels. For every fixed $\eta>0$,
+uniformly in $N$ and real $\gamma$ for all sufficiently large $j$,
+\begin{equation}\label{eq:typical}
+ \Pr_\psi(|X-\mathbb E_\psi X|\ge\eta)\le2e^{-b_\eta 2^j}.
+\end{equation}
+For two disjoint groups of original faces, the covariance of any
+two measured scores bounded by one in absolute value, each using
+only labels in its own group, is $O_\Sigma(e^{-c2^j})$.
+
+Assume also the hypotheses of Theorem~\ref{th:occ} at fixed $\gamma$.
+With the same finite $M$ and $d>0$ as there, for some $b>0$
+independent of $N$,
+\begin{equation}\label{eq:positive}
+ \Pr_\psi(Z_M\le df)\le e^{-b2^j}.
+\end{equation}
+Neither a vacuum overlap nor a differentiability hypothesis is required.
+\end{theorem}
+
+\begin{proof}
+\emph{The comparison at one height.}
+For a height-$k$ empty-rim disk, use child-product units. The
+scalar-center term has a product leader with empty spokes. The norm
+off that line is at most $.515$ by Section~\ref{sec:spectral}.
+The error is at most $\delta_{k-1}\le C e^{-c2^k}$ for $k\ge5$.
+Projection of the eigenvector equation as in the sphere comparison
+bounds the distance of the rank-one projectors by $C' e^{-c2^k}$
+for large $k$. This also bounds total variation after counting
+measurement. Indeed the two nonzero eigenvalues of the difference
+of distinct pure-state projectors are
+$\pm\sqrt{1-|\langle u,v\rangle|^2}$ for unit vectors $u,v$.
+Any event projection therefore tests at most the projector norm.
+
+Under the product law the fixed shared labels vanish. The parent
+average is the arithmetic mean of three independent child averages.
+They need not have identical laws, and adjacent faces inside one
+child may be arbitrarily dependent. At the sphere join use $F$
+independent disk averages and error $C_\Sigma e^{-c2^j}$.
+This comparison also proves the covariance assertion directly.
+The two expectations and their product moment change by at most
+twice the total variation distance each. An edge seen by both
+groups is deterministic under the comparison law.
+
+\emph{Accumulating the errors.}
+For a probability law $P$ on $[0,1]$ set
+$K_P(s)=\log\mathbb E_P e^{sX}-s\mathbb E_P X$.
+If $P,Q$ differ by at most $r$ in total variation, then
+\[
+ |K_P(s)-K_Q(s)|\le r(e^{|s|}-1+|s|).
+\]
+The moment error costs at most $r$ times the range of the exponential.
+Divide by its minimum to control the logarithm. The means differ
+by at most $r$. Choose $0<a<c$ valid for both comparisons.
+For $|s|\le a2^k$ at a disk join we obtain
+\[
+ K_{\rm parent}(s)\le
+ \sum_{\rm children}K_{\rm child}(s/3)+C|s|e^{-(c-a)2^k}.
+\]
+This use of a centered moment allows the true mean to change at
+each join. At the sphere use $s/F$ and $F$ terms.
+
+Stop at any sufficiently large fixed height $m$. At height $k$
+below the sphere the argument is $s/(F3^{j-k})$, still permitted
+since $2/3<1$. The absolute arguments on each level sum to $|s|$.
+At height $m$, $K(u)\le u^2/8$ because $K(0)=K'(0)=0$ and the
+second derivative is a tilted variance bounded by $1/4$. Thus
+\[
+ K_{\rm sphere}(s)\le\frac{s^2}{8F3^{j-m}}
+   +C_\Sigma |s|\left(e^{-(c-a)2^j}
+               +\sum_{k=m+1}^j e^{-(c-a)2^k}\right).
+\]
+Set $s=\pm a2^j$ and divide by $|s|$. The first term tends to zero
+at fixed $m$, and the remaining upper bound tends to zero as $m$
+increases. Exponential Markov on the two sides proves
+\eqref{eq:typical} with $b_\eta=a\eta/2$ for large $j$.
+
+\emph{Positivity.}
+Take $X=Z_M/f$. Theorem~\ref{th:occ} gives $\mathbb E_\psi X\ge2d$.
+Use just the lower tail at $\eta=d$ to get \eqref{eq:positive}.
+\end{proof}
+
+The exponent $2^j=(f/F)^{\log 2/\log 3}$ is sublinear in the face
+count. The result concerns the actual mean at each $j,N$. It
+does not assert convergence of these means to a particular density
+or a large-deviation rate proportional to $f$.
+
+\subsection{Which overlap is needed here?}\label{sec:zeroonly}
+When the spectral and growth hypotheses are combined, only the
+zero-connector case of H4 needs to be tested. To see this, set
+$H=m+1>1$ and fix an empty rim. With the three equal corner
+connectors $m$ all rim channels are unique, and every free output
+or channel occurs twice. The weighted bound at the first join
+therefore gives
+\[
+ \norm{K_m}\le\sqrt H\,F_1(H,H,H)
+ \le\begin{cases}
+ .175\sqrt H,&2\le H\le7,\\
+ .5054/\sqrt H,&H>7.
+ \end{cases}
+\]
+Here all height-zero empty norms are one. Table~\ref{tab:envelope}
+bounds the multiple class. Both extrema are strictly below one,
+whereas $K_0(0,0)=1$. Hence $m=0$ uniquely maximizes the norm.
+
+For this sector the triangle test gives $K_0(x,0)>0$ for all
+allowed $x$ in the nonnegative convention of \eqref{eq:kernel}.
+A nonnegative maximizing eigenvector $u$ exists by compactness
+and the absolute-value Rayleigh test, and its empty component is
+strictly positive. In the nine-face test of Section~\ref{sec:routing}
+the old center has doubled label $2$ and each newest center is forced
+to the corresponding $x_i$ by fusion against a scalar corner.
+If the paired orders there agree, the row $R$ is nonnegative in
+this same basis and $R(0,0,0)>0$. Consequently
+$R u^{\otimes3}\ge R(0,0,0)u(0)^3>0$.
+This reduces the physical phase check to one row. A nonzero vacuum
+entry alone would permit cancellation from the other columns.
+The growth-only Theorem~\ref{th:occ} does not assume (L) and
+retains H4 for general maximizing connectors.

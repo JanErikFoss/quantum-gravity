@@ -1,0 +1,131 @@
+\section{An analytical reduction of the local test to finite matrices}\label{sec:localtail}
+
+The local input (L) quantifies over infinitely many connectors and rim
+labels. Here we bound both tails directly from the single-vertex
+estimate in Section~\ref{sec:angular}. This gives a sufficient finite
+test at each real $\gamma$. For a result uniform in $\gamma$, the
+finite entries must be enclosed uniformly, for example by an
+integrable majorant after removing the magnetic phases. Finiteness
+does not guarantee a small test or the required inequality.
+
+Let $A\le B\le H$ be the three connector dimensions. In this appendix
+$u_i,v_i$ are rim \emph{dimensions}, and $M_i\le D_i$ are the two
+connector dimensions at site $i$. Let $K$ bound the normalized
+Frobenius estimate with exponent $.599$ before the quarter weights.
+For the nonnegative matrix $G_{uv}=\sum_\alpha|A(u,v,\alpha)|^2$
+of Section~\ref{sec:spectral}, squaring and restoring both quarter
+weights gives
+\begin{equation}\label{eq:localmajor}
+ G_{uv}\le K^2(ABH)^{-1.198}
+ \prod_{i=1}^3 (u_iv_i)^{-.698}\min(u_i,v_i,M_i)^{1/2}.
+\end{equation}
+This estimate applies on the fusion support. Off that support the matrix entry vanishes. Keep
+the output triangle constraint when indicated below.
+
+\begin{lemma}[Large connectors]\label{lem:tail}
+For $H\ge256$ all row and column sums of $G$ are at most
+$2\cdot32^3 K^2 H^{-2.07725}$. In particular $w=1$ works with
+$p=256 K H^{-1.038625}$.
+\end{lemma}
+\begin{proof}
+For one site with dimensions $M\le D$, fix $u$. Sum its factor in
+\eqref{eq:localmajor} over the output dimensions admitted by
+$\Inv(u,v,M,D)$, writing dimensions as shorthand for the
+corresponding representations. We claim
+\[
+ T\le32 D^{-.396}M^{.698}.
+\]
+Use $\sum_{v=1}^t v^{-.698}\le t^{.302}/.302$. If $u\ge D/4$,
+then $v\le u+2D\le9u$, so
+$T\le9^{.302}u^{-.396}M^{1/2}/.302$.
+If $u<D/4$ and $M\ge D/4$, use $v\le3D$ and
+$\min(u,v,M)^{1/2}\le u^{1/2}$ to get
+$T\le (3D)^{.302}/.302$. Both bounds suffice.
+Otherwise $v\ge D/2$ and there are at most $2(u+M)$ choices,
+by $|v-D|\le u+M$. Use the minimum bound $M^{1/2}$ on the
+$2u$ term and $u^{1/2}$ on the $2M$ term. This gives
+\[
+ T\le2(D/2)^{-.698}\big(u^{.302}M^{1/2}+M\big)
+ \le32D^{-.396}M^{.698},
+\]
+using $M^{.302}\le D^{.302}$.
+
+Apply the three bounds with $(M,D)=(A,H),(B,H),(A,B)$.
+Without yet imposing the output triangle this gives a row bound
+\[
+ 32^3 K^2 H^{-1.990}B^{-.896}A^{.198}
+ \le32^3 K^2 H^{-1.990}B^{-.698}.
+\]
+For $B\ge H^{1/8}$ this proves the claim. Otherwise write $v_3$
+for the output at $(A,B)$ and split at $\sqrt H$.
+
+If $v_3>\sqrt H$, then $u_3\ge v_3-2B\ge\sqrt H/2$.
+There are at most $4B+1$ choices of $v_3$ for fixed $u_3$.
+Thus the third site costs at most
+$10 B H^{-.698} A^{1/2}$, improving its previous bound by a
+factor at most $H^{-.698+1.396/8}$.
+
+If $v_3\le\sqrt H$, fix $v_2,v_3$ before summing the site $(A,H)$.
+Trivalent fusion permits at most $v_3$ choices of $v_1$. We claim
+a cost at most $32 H^{-.547} A^{.698}$, gaining $H^{-.151}$.
+For $u_1\ge H/4$ sum the decreasing power over at most $\sqrt H$
+values, at cost at most
+$(H/4)^{-.698}H^{.151}A^{1/2}/.302$.
+Otherwise $v_1\ge H/2$. The number of choices times $u_1^{-.698}$
+is at most $4H^{.151}$. Indeed for $u_1\le\sqrt H$ use
+$2(u_1+A)u_1^{-.698}\le2(H^{.151}+H^{1/8})$,
+and for $u_1>\sqrt H$ use $\sqrt H\,u_1^{-.698}$.
+This proves the improved cost. The other two site sums may now
+be bounded without further restrictions. In the small-$B$ case each range thus costs at most
+$32^3 K^2 H^{-1.990-.151}$, since the first range gains even more.
+In the other case $1.990+.698/8=2.07725$.
+Adding the two ranges where needed and exchanging input and output proves the lemma.
+\end{proof}
+
+\begin{lemma}[Large rims at fixed connectors]\label{lem:rimtail}
+Let $G_R$ be the principal restriction to rim dimensions at most
+$R\ge8H$, extended by zero. Then
+\[
+ \norm{G-G_R}\le
+ E(H,R):=K^2(4H+1)(R/2)^{-1.396}H^{1/2}(32H^{.698})^2 .
+\]
+\end{lemma}
+\begin{proof}
+On a nonzero discarded row, the largest input dimension exceeds
+$R-2H$, by $|u_i-v_i|\le2H$. Choose that site before summing any
+outputs. Both dimensions there exceed $R-4H\ge R/2$ and at most
+$4H+1$ outputs occur. Use the preceding one-site bounds at the
+other two sites and discard the connector decay. The same column
+bound and the Schur test prove the estimate.
+\end{proof}
+
+\paragraph{A finite sufficient test.}
+Choose $H_0\ge256$ with $256K H_0^{-.038625}\le.400$.
+The first lemma covers all active triples with $H\ge H_0$,
+including the stronger surplus power with a finite prefactor.
+For each remaining ordered triple choose $R\ge8H$ and test
+\[
+                   \norm{G_R}+E(H,R)\le p^2 ,
+\]
+where $p$ is its target in (L). In the scalar case remove the
+isolated unit vacuum entry first and use $p=.262$.
+Terminal exchange gives a symmetric nonnegative $G$. At each
+finite cutoff the same norm bound holds by compression. On every
+connected component a nonnegative symmetric matrix admits a
+strictly positive eigenvector for its largest eigenvalue, with
+unit weights on zero rows. These vectors together furnish the two
+Schur inequalities. The witnesses may depend on the cutoff since
+the proof uses them only in finite boxes. H3 passes the resulting
+operator bounds to the infinite box. A symmetric entrywise upper
+matrix may be used in this test by taking absolute values in the
+Rayleigh quotient.
+
+\paragraph{Status of the model-specific check.}
+This is a sufficient route to (L), independent of the sharper
+band estimates in the companion code. No numerical value for the
+angular constant $K$ or completed set of finite tests with this
+error allowance is asserted. A matrix saturating a target may need
+a sharper tail comparison. The archived bounds instead split the
+integrated comparison by dimension and exploit additional angular
+and fusion information. The spectral conclusions in this paper
+remain conditional on the stated local inequalities.

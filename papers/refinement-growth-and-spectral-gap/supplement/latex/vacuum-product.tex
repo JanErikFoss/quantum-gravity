@@ -61,19 +61,20 @@ are orthogonal blocks. This gives
 \[
  e_0=.262,\qquad e_{j+1}=e_j^2+\delta_j .
 \]
-Since $e_0+\sum\delta_j<.8$, the induction closes. The same ordered
-calculation gives $e_5\le.0004624537$. For $m=2^{j-5}$ and $j\ge5$,
+Lemma~\ref{lem:entry} gives $e_1<.379$, $e_2<.366$, $e_3<.234$
+and $e_4<.1$, closing the induction through height four. For
+$m=2^{j-4}$ and $j\ge4$,
 \[
- e_j\le\tfrac12\,10^{-3m},\qquad t_j\le10^{-6m},
+ e_j\le\tfrac12(.2)^m,\qquad t_j\le(1/40)^m ,
 \]
-using $4\cdot10^{-18m}\le\tfrac14\,10^{-6m}$ at the next step.
+using $4(1/40)^{3m}\le\tfrac14(.2)^{2m}$ at the next step.
 
 In units of the product of original disk $X_j$'s, the scalar old
 connector term sends the vacuum to the displayed unit product.
 On $\Pi_+$ the old seam must be nonempty. It touches at least two
 original faces, giving norm at most $e_j^2$ on the orthogonal sum
 of seam blocks. All other connector terms together cost at most
-$\varepsilon_j$ by the old-vertex estimate. Thus the vacuum norm
+$\varepsilon_j$ by Lemma~\ref{lem:split}. Thus the vacuum norm
 is at least $1-\varepsilon_j$ in these units and the first ratio in
 \eqref{eq:vacgram} is at most
 $(e_j^2+\varepsilon_j)/(1-\varepsilon_j)$. Normalizing the vacuum
@@ -91,7 +92,7 @@ Inserting $\Pi$ there deletes the positive operator
 $\Pi S^*(1-\Pi)S\Pi$. The result also does not bound the transfer on
 all refined inputs perpendicular to vacuum. For example, a rim carrying one nonzero edge fails the coarse
 triangle condition even if its interior admits a fine filling.
-The bound $.556$ on this rim in Section~\ref{sec:spectral} does
+The bound $.515$ on this rim in Section~\ref{sec:spectral} does
 not require its relative norm to tend to zero. A loop created inside a
 previously empty face violates the routing rule. Finally the product
 in \eqref{eq:vacvector} changes with $j$ and $N$. Factorization does

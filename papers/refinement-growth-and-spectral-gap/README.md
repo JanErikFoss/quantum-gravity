@@ -1,27 +1,25 @@
-# Regulator-independent growth and a uniform spectral gap in refined Lorentzian EPRL spin foams
+# Regulator-independent growth, spectral isolation and typical spin occupation in Lorentzian EPRL refinement
 
-[Research collection](../../README.md) · Jan Erik Sola Foss · 16 December 2026 · **[Read the PDF](regulator-independent-growth-and-a-uniform-spectral-gap-in-refined-lorentzian-eprl-spin-foams.pdf)**
+[Research collection](../../README.md) · Jan Erik Sola Foss · 19 December 2026 · **[Read the paper](regulator-independent-growth-spectral-isolation-and-typical-spin-occupation-in-lorentzian-eprl-refinement.pdf)** · [Previous alphaXiv version](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-spin-foam-growth)
 
-A spin sum can converge on every fixed sphere while leaving the effect of refinement undecided. This paper studies what happens when every triangle is subdivided into three and the spin cutoff is removed at the same time.
+Can a positive density of nonzero spins persist while bounded measurements in different regions become uncorrelated? For an ordered Lorentzian EPRL transfer, the paper gives sufficient conditions for both effects in the same leading state.
 
-Under the stated local and sewing hypotheses, the logarithm of the transfer norm per final triangle has a common limit along every joint path. A separate weighted comparison bounds the second singular value by less than 56% of the first for sufficiently refined spheres. The depth threshold is uniform in real γ and the common spin cutoff, including infinity.
-
-The leading direction and the vacuum column require different estimates. In vacuum units the normalized amplitude vector approaches a product over the original triangles. With additional overlap hypotheses microscopic occupation persists even as bounded correlations between regions disappear.
+Under the reflection and summability hypotheses the logarithmic growth rate per triangle has a common limit on every joint path of refinement and spin cutoff removal. Under explicit integrated vertex bounds the second singular value is less than 52% of the first at sufficiently large depth. With the additional overlap condition, the probability of seeing too few occupied faces across two generations falls at least as fast as exp(−b 2ʲ) after j rounds. The normalized vacuum column has a separate product estimate.
 
 | Reading path | Sections |
 | --- | --- |
-| Results, model, hypotheses and local estimates | 1–4 |
-| Adaptive reflection and joint growth limit | 5–7 |
-| Occupation, prescribed returns and regional information | 8–11 |
-| Activity and a separate large-parameter argument | 12–13 |
-| Weighted local bounds and the uniform relative gap | 14 |
-| Vacuum factorization, routed returns and interpretation | 15–16 |
+| Statements, model, conventions and local estimates | 1–4 |
+| Adaptive reflection and the joint growth limit | 5–7 |
+| Occupation without assuming spectral isolation | 8–9 |
+| Uniform relative gap, leading-state concentration and regional decorrelation | 10–11 |
+| Prescribed vacuum, product approximation and interpretation | 12–14 |
+| Scalar recurrence, regional information, activity, large parameter and analytical local tails | Appendices A–E |
 
-**For specialist review.** The [review guide](supplement/review.md) lists the questions where outside scrutiny would help most. The short recurrence is reproducible. Independent review of the integrated local bounds and sewing conventions is pending. The gap is a ratio of singular values in the specified counting space. No physical mass, continuum limit or unitary evolution is inferred.
+**Review status.** All analytical arguments are in the PDF. Appendix E reduces a sufficient test for the local bounds to finite matrices and explicit tail errors. Verification of the remaining integrated inequalities and paired phase conventions is still needed. These results alone establish neither a physical mass gap nor a continuum geometry.
 
 <details>
-<summary>Source, proof audit and computational checks</summary>
+<summary>Sources, tests and technical review</summary>
 
-[LaTeX source](supplement/latex/regulator-independent-growth-and-a-uniform-spectral-gap-in-refined-lorentzian-eprl-spin-foams.tex) · [Reproduction guide](supplement/README.md) · [Local estimates](supplement/estimates.md) · [Review notes](supplement/review.md)
+[LaTeX source](supplement/latex/regulator-independent-growth-spectral-isolation-and-typical-spin-occupation-in-lorentzian-eprl-refinement.tex) · [Reproduction guide](supplement/README.md) · [Integrated estimates](supplement/estimates.md) · [Review notes](supplement/review.md)
 
 </details>

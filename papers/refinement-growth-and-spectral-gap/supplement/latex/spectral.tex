@@ -5,16 +5,17 @@ multiplying the identity by an exponential in the face count realizes
 any prescribed growth coefficient with no preferred state. Here we
 isolate a single leading direction by controlling the nontrivial
 connectors at successive joins. We use the unshifted real tensor of
-Section~\ref{sec:large} throughout this section and the next.
+Appendix~\ref{sec:large} throughout the spectral and vacuum comparisons.
 
 \begin{theorem}[Spectral isolation]\label{th:gap}
-Assume real self-adjoint sewing in the specified counting basis,
-fixed-depth convergence H3 and the local bounds (L) below.
+Assume real self-adjoint sewing in the specified counting basis on the sphere and on scalar-corner empty-rim disks,
+the absolute H2 bound uniformly in real $\gamma$ and the local bounds
+(L) below. In place of uniform H2 one may use H3 and the strengthened tail in Section~\ref{sec:old}.
 For every fixed initial simplicial sphere, beyond a depth depending
 only on that sphere, the largest eigenvalue of $S_{j,N}$ is positive,
 simple and equal to its norm. In descending order of singular values,
 \[
- \frac{\sigma_2(S_{j,N})}{\sigma_1(S_{j,N})}<0.56
+ \frac{\sigma_2(S_{j,N})}{\sigma_1(S_{j,N})}<0.52
  \qquad(\gamma\in\mathbb R,\quad 4\le N\le\infty).
 \]
 The same ratio holds before scalar normalization.
@@ -59,9 +60,9 @@ coefficients for $H=2,\ldots,31$ are
 \]
 and $c_H=.400$ thereafter. For multiple triples use $.620$ from
 $H=8$ onward. Table~\ref{tab:multiple} supplies the small exceptions.
-We also require bounds with these same powers improved by $.03$,
-allowing an arbitrary common finite prefactor. The two estimates may
-use different Schur witnesses.
+For multiple entries with $H\le7$ it suffices to check the entries with $l=1$ individually and the uniform $y$ bound at each $H$ in the first pair of rows of Table~\ref{tab:envelope}.
+The ordinary powers above suffice with H2. Section~\ref{sec:old}
+gives an alternative using an extra power instead of H2.
 
 \begin{table}[ht]
 \centering\small
@@ -96,8 +97,8 @@ The comparisons use radial trace estimates, angular averaging and
 weighted sums over the fusion ranges. At nearly equal intermediate
 dimensions a large multiplicity is allowed only over a restricted
 range. Replacing its width by the full range before integration can
-lose the required decay. The tail comparison supplies the additional
-power by an $O(H^{-1.03})$ estimate.
+lose the required decay. The stronger tail comparison targets $O(H^{-1.03})$.
+Only the alternative route uses this extra power.
 We state (L) explicitly so the global theorem can be checked
 independently of the local enclosures. The recurrence verifies their
 sufficiency. It cannot certify the integrated inequalities themselves.
@@ -116,31 +117,12 @@ is against $182329/4000000$. Testing only $B_{uu}$ would miss the
 off-diagonal sum. The auxiliary vector never multiplies a physical
 seam amplitude.
 
-The following map identifies the comparisons in the supplement's
-\texttt{local-estimates.zip}. Names refer to the technical notes
-under \texttt{110-transfer-gap}. Historical alternatives in those
-notes are excluded by the dimension ranges shown here.
-\begin{center}
-\small
-\begin{tabular}{@{}ll@{}}
-\toprule
-Part of (L)& Supporting notes\\
-\midrule
-Scalar and surplus power & \texttt{MASS, SCALAR, TAIL}\\
-One active corner & \texttt{TRIANGLE, PATHS, SPECTATOR, SINGLE}\\
-Multiple, $2\le H\le7$ & \texttt{SCHUR, VACUUM, LAYERS, MAGNETIC}\\
-$8\le H\le15$ & \texttt{FAR, SHELL, TERMINAL}\\
-$16\le H\le80$ & \texttt{MODES, ENDPOINTS}\\
-$81\le H\le199$ & \texttt{SQUARED, MIXED}\\
-$200\le H\le999$ & \texttt{MIXED, INTERVALS}\\
-$1000\le H\le10^4$ & \texttt{FORCED, HEIGHT}\\
-$10^4<H<10^{26}$ & \texttt{ALLOCATION, FORCED, HEIGHT, MULTIPLICITY}\\
-$H\ge10^{26}$ & \texttt{PAIR, TAIL, SCHUR}\\
-\bottomrule
-\end{tabular}
-\end{center}
-A failure in one band would reopen the application of (L) to the
-physical vertex. The implication from (L) can be tested separately.
+Appendix~\ref{sec:localtail} derives an independent analytical
+reduction to finite rim matrices from the Frobenius estimate.
+In particular the large-connector power follows from the same
+angular estimate used for growth. The finite matrix inequalities
+are still substantive model-specific conditions. The data statement
+links the detailed comparisons by dimension range.
 
 \subsection{Why the weights can vary from leaf to leaf}
 Work first at finite cutoff. Expand the connector sum down to the
@@ -199,124 +181,162 @@ $A^{3/4}\sum_{s\ge2}s^{1/4}/\max(A,s)^2$ at $A$.
 For multiple parents the all-multiple terms cost at most $2t_j^3$
 since $\sum_s A/\max(A,s)^2\le2$. For precisely two active
 corners $A,B$ the exceptional scalar center adds at most
-$(AB)^{-3/4}t_j^3$. Hence once $t_j\le .001$,
+$(AB)^{-3/4}t_j^3$. Hence once $t_j\le 1/40$,
 \[
  t_{j+1}\le t_j^2,\qquad \delta_j\le4t_j^3
 \]
-by the integral bound on $\sum_{s\ge2}s^{-5/4}$.
+by the integral bound on $\sum_{s\ge2}s^{-5/4}$. The split
+for the single uses the sum estimate in Appendix~\ref{sec:env}
+with $n=1$ and no small active centers.
 
-\begin{lemma}[Finite entry calculation]\label{lem:entry}
-The bounds (L) give $\sum_{j\ge0}\delta_j<.538$ and $t_5<10^{-6}$.
+\begin{lemma}[Entry into quadratic decay]\label{lem:entry}
+Under the displayed leaf bounds,
+\[
+ (\delta_0,\delta_1,\delta_2,\delta_3)\le(.310,.222,.100,.008),
+ \qquad t_4\le1/40,\qquad \sum_{j\ge4}\delta_j<.000063.
+\]
 \end{lemma}
 \begin{proof}
-Keep every ordered triple through $n=40$. For larger maxima retain
-coefficients $a,b$ for singles and multiples, initially $.400,.620$.
-For a table parent, the omitted center tails in \eqref{eq:ordered}
-are bounded respectively by $(4/3)ab^2 n^{-3/4}$ and $b^3/n$.
-For \eqref{eq:charge} add $4a^3 n^{-1/4}$. These follow by integrating
-the decreasing powers above $n$. With the current table $F$ put
-\[
- y=\sum_{s=2}^n sF(1,1,s),\quad
- z=\max_{1\le i\le n,\ 2\le k\le n}\sum_{s=1+[i=1]}^n sF(i,k,s),
- \quad w=\max\{a n^{-3/4},\max_{2\le s\le n}F(1,1,s)\}.
-\]
-Here brackets denote indicators. The exterior update is
-\begin{align*}
- a'&=a^2 n^{-3/4}+b^2\left(32a/15+(y n^{-5/4}-4a/5)_+\right),\\
- b'&=2b^3+ab w n^{-3/4}+b^2(z/n-b)_+ .
-\end{align*}
-Indeed for a single parent $A>n$ the small positive centers contribute
-$b^2 y A^{-5/4}$. On $n<s\le A$ concavity bounds the sum of
-$s^{1/4}$ by
-$\tfrac45(A^{5/4}-n^{5/4})+\tfrac12(A^{1/4}-n^{1/4})$.
-Above $A$ the midpoint integral gives a rescaled contribution at most
-$4/3-1/(2A)+7/(32A^2)$ before the coefficients. The endpoint
-corrections together are nonpositive. Maximizing the remaining
-linear expression in $A^{-5/4}$ gives $a'$.
-For a multiple parent the two children containing $A$ cost at most
-$b/\max(A,s)$ at $s\ge2$. When the third child is in the table,
-use $z/A$ through $n$ and $b(2-n/A)$ beyond, after removing $b^2$.
-For an exterior third child the direct $2b$ bound suffices.
-Three active corners require including $s=1$ in $z$. Two require
-the separate scalar term $ab w n^{-3/4}$.
+Appendix~\ref{sec:env} proves the first four bounds and $t_4\le1/40$
+using two scalar sequences indexed by the largest corner. Since
+$t_{j+1}\le t_j^2$, the remaining sum is at most $4t_4^3/(1-t_4^3)$.
+\end{proof}
 
-The supplied \texttt{ordered\_check.jl} rounds upward on a $10^{-10}$
-grid and brackets fourth roots by integer powers. The table entries
-before each update are at most one, so $n^2(10^{10})^3<2^{127}$
-bounds the positive integer accumulators. Rounded ceilings are
+\subsection{A sharper perturbation bound from empty spokes}
+The correction from a nontrivial center vanishes between two
+empty-spoke states. Charging its full norm against the leading
+block at each join loses this information.
+
+\begin{lemma}[Block perturbation]\label{lem:block}
+Let a block diagonal operator have block norms bounded by $q,p$,
+respectively, with $q\ge p$. A perturbation $R$ of norm at most $d$
+has zero first diagonal block. Then the perturbed norm is at most
 \[
-\begin{array}{c|ccccc}
- j&1&2&3&4&5\\\hline
- t_j &.716&.292&.0422&.001067&.000000677\\
- \sum_{i<j}\delta_i&.308430&.507920&.537534&.537619&.537619
-\end{array}
+ B(q,p,d)=\tfrac12(q+p+\sqrt{(q-p)^2+4d^2}).
 \]
-The remaining sum is at most $4t_5^3/(1-t_5^3)$.
+\end{lemma}
+\begin{proof}
+Pass to the self-adjoint dilation
+$\left(\begin{smallmatrix}0&T\\T^*&0\end{smallmatrix}\right)$
+and group corresponding input and output blocks. For a unit test
+vector with component lengths $x,y$, the diagonal term costs at most
+$qx^2+py^2$. If $x\le y$ this plus $d$ is at most $(q+p)/2+d\le B$.
+If $x\ge y$, compress the perturbation to the two component directions.
+Its first diagonal entry vanishes. In testing its quadratic form we may
+therefore replace $x^2$ by $y^2$ in the test matrix. The resulting
+matrix has eigenvalues $y^2\pm xy$ and trace norm $2xy$.
+Thus the cost is at most $qx^2+py^2+2dxy\le B$. A zero component
+follows by continuity. Without the vanishing block a positive diagonal
+perturbation can give $q+d$.
 \end{proof}
 
 \subsection{Isolation of the leading disk mode}
-Write $x=\sum_{i<j}\delta_i$. At depth $j\ge1$ we claim in $L_j$
-units that a single excited rim edge and the secondary empty-rim
-singular value each cost at most $.018+x$. Rims with at least two
-excited edges cost at most $.069+x$.
+In empty-rim norm units let $q_j$ bound both the second empty-rim
+singular value and a rim with a single excited edge. Let $r_j\ge q_j$
+bound all nonempty rims. At depth zero a single excited edge is
+inadmissible. At the first scalar-center join with empty rim, a
+nonempty spoke forces all three spokes to be nonempty. With one
+excited rim edge the other two children require their spokes to be
+simultaneously empty or simultaneously excited. Empty spokes would
+forbid the remaining child. Both costs are thus at most $.262^3<.018$,
+after removing the unit vacuum entry for the secondary estimate.
+Two excited rim edges touch different children and cost at most
+$.262^2<.069$. Adding $\delta_0$ gives $q_1=.328$, $r_1=.379$.
 
-At depth zero a single excited edge is inadmissible. At the first
-scalar-center join an empty parent rim with any nonempty spoke forces
-all three spokes to be nonempty by fusion. With one excited rim edge
-the other two children require their spokes to be simultaneously
-empty or simultaneously excited. Empty spokes would forbid the
-remaining child. Thus both bounds use $.262^3<.018$, with one
-unit vacuum entry removed for the secondary estimate. Two excited
-edges touch different children and cost at most $.262^2<.069$.
-Add $\delta_0$ by singular-value perturbation.
+At each later scalar-center join, in child-product units the block
+with empty spokes is a tensor product. For an empty rim subtract its
+leading rank-one term. The residual block, or the entire empty-spoke
+block for a single excited rim edge, costs at most $q_j$. Nonempty
+spokes touch at least two children and cost at most $r_j^2$.
+If the spokes are empty on both slices, the channel at each spoke
+forces the new center to be scalar. Thus the whole correction of
+norm at most $\delta_j$ has zero compression there. By
+Lemma~\ref{lem:block} and rank-one approximation, it suffices to choose
+\[
+ q_{j+1}\ge B(q_j,r_j^2,\delta_j),\qquad
+ r_{j+1}\ge\max(q_{j+1},r_j^2+\delta_j).
+\]
+The second bound uses the two distinct children touched by multiple
+excited rim edges. For heights $2,3,4$ take $q_j=r_j$ equal to
+$.477,.513,.514$ respectively. To check each step, the proposed
+value $z$ exceeds $q_j\ge r_j^2$ at the preceding height and
+$(z-q_j)(z-r_j^2)\ge\delta_j^2$. Beyond height four add $\delta_j$
+at each step. Both bounds stay below $.515$.
 
-Thereafter the scalar-center term is a direct sum over the spokes.
-Nonempty spokes touch at least two children. Empty spokes propagate
-a single excited edge to the same class. The secondary singular
-value in the empty-spoke product is at most the largest child
-secondary ratio. Since $(.069+x)^2\le.018+x$ on $[0,.538]$
-by convexity and the endpoint values, adding $\delta_j$ proves the
-induction. In particular the parent scalar-center term has norm the
-product of the $L_j$'s. Consequently
+The product of child leaders gives Rayleigh quotient one in these
+units by compression. The second singular value is strictly less
+than one, so the top eigenvalue is simple and positive, starting
+with the unit empty entry. Renormalizing by the actual parent norm
+can only improve the bounds. In particular
 \begin{equation}\label{eq:pinbound}
  1\le L_{\rm parent}/\prod_{\rm children}L_j\le1+\delta_j .
 \end{equation}
-The disk secondary ratio is at most $.556$ and all nonempty rims
-cost at most $.607$. The compressed product of positive leading
-eigenvectors gives a positive Rayleigh quotient of at least the
-child-product norm. The secondary singular bound in child-product
-units is strictly smaller. Starting with the unit empty entry this
-fixes the leading sign by induction.
 
-\subsection{Closing the old vertices}
-Let $h_j^*=\sup_{(a,b,c)\ne(1,1,1)}abc F_j(a,b,c)$, now allowing
-the improved bounds in (L). A largest parent corner occurs in two
-active children whose maxima are at least as large. Applying the
-extra power in both doubles its exponent at each join with finite
-coefficients by the same convergent center sums. After seven joins
-$.03\cdot2^7>3$. Thereafter retain an extra power three in one such
-child and the ordinary bounds in the others. If $K_j$ is its
-coefficient, the preceding single and multiple sums give
-$K_{j+1}\le(t_j+3t_j^2)K_j$. Thus
-$h_j^*=O(\exp(-c2^j))$. This use of different estimates is legitimate
-term by term by the weighted sewing argument.
+\subsection{Closing the old vertices}\label{sec:old}
+\begin{lemma}[Summation over old connectors]\label{lem:split}
+Assume the ordinary bounds in (L) and the absolute H2 estimate
+uniformly in real $\gamma$. In units of the product of empty-rim
+disk norms the terms with at least one active original vertex
+have total norm at most $\varepsilon_j=C_\Sigma e^{-c2^j}$.
+The estimate also holds in the column units of
+Section~\ref{sec:vacuumproduct} on the routed domain, once the
+stopped-disk estimates there hold.
+\end{lemma}
+\begin{proof}
+Let $V$ be the number of original vertices and set
+$R_j=\exp((7/4)^j)$. For assignments with all original dimensions
+at most $R_j$, a nontrivial assignment activates at least one disk.
+The stopped estimate costs at most $t_j$ since the other factors
+cost at most one. Including all choices and dimension weights costs
+at most $R_j^{2V}t_j=O_\Sigma(e^{-c2^j})$.
+
+For the other assignments use the absolute upper estimate of
+Section~\ref{sec:diskrates} \emph{before} discarding corner powers.
+With $a_j=2+8\cdot2^{j-5}$ we have $A_j(a_j)\le\exp(C3^j)$.
+An original vertex of valence $k$ and dimension $M$ contributes at
+most $M^{1-k(a_j-1)}$ after row and column counting. For a marked
+vertex $M>R_j$ take out $R_j^{-a_j}$, still leaving a summable
+power since $k\ge3$ and $j\ge5$. Summing over the mark bounds the
+remainder by
+\[
+ C_\Sigma\exp(C_\Sigma 3^j-a_j(7/4)^j).
+\]
+The negative term grows as $(7/2)^j$. Division by either product
+of disk units costs nothing since each factor is at least one.
+This argument uses the full operator bound for the large dimensions
+even in the routed comparison. The constants in the absolute
+angular estimate are uniform because the real $\gamma$ phase has
+modulus one. The split is internal to an absolute sum and imposes
+no schedule on $N$.
+\end{proof}
+
+\paragraph{Alternative if only H3 is available.}
+The proof also works with H3 in place of H2 if the active prices in
+(L) admit an additional factor $H^{-.03}$ with an arbitrary uniform
+prefactor. Different Schur weights may witness this second estimate.
+A largest corner occurs in two active children with maxima at least
+as large. Using the extra power on both doubles the gain at every
+join, with finite constants by the same center sums. After seven joins
+$.03\cdot2^7>3$. Retain three extra powers in one such child and
+use the ordinary bounds in the others. The coefficient $K_j$ relative
+to the single and multiple powers then satisfies
+$K_{j+1}\le(t_j+3t_j^2)K_j$ by the same sums. Thus the active
+cost times $abc$ is at most $H_j^*=O(e^{-c2^j})$.
+Distribute this cost over at most three vertices per face.
+For $H_j^*\le1$ an active vertex of valence $k$ costs
+$\sum_{d\ge2}d^{1-k}(H_j^*)^{k/3}\le 2H_j^*/3$.
+All nontrivial assignments together cost at most
+$\exp(2VH_j^*/3)-1$. The main route avoids this surplus hypothesis.
 
 \begin{proof}[Proof of Theorem~\ref{th:gap}]
 Divide by the product of original disk norms. With all old connectors
 scalar, the empty old seam gives their normalized tensor product.
 A nonempty old edge touches two distinct disks, so all other blocks
-cost at most $.607^2$. The secondary singular value is at most $.556$.
-An active old vertex of dimension $d$ and valence $k$ contributes
-$d^{1-k}(h_j^*)^{k/3}$ once $h_j^*\le1$, since each face pays for
-at most three vertices. With $V$ original vertices and $k\ge3$,
-the norm of the remaining terms is at most
-\[
- \varepsilon_j=\exp(2Vh_j^*/3)-1
-\]
-by $\sum_{d\ge2}d^{-2}<2/3$. Choose depth so $\varepsilon_j<.002$.
-The leading positive Rayleigh quotient is at least $.998$ and the
-second singular value at most $.558$ in the same units. Their ratio
-is below $.56$. H3 passes the estimates to the infinite box.
+cost at most $.515^2$. The secondary singular value is at most $.515$.
+By Lemma~\ref{lem:split} choose depth with $\varepsilon_j<.002$.
+The leading positive Rayleigh quotient is at least $.998$ and
+the second singular value at most $.517$ in the same units.
+Their ratio is below $.52$. H3 passes the estimates to the infinite box.
 \end{proof}
 
 \paragraph{What the gap implies for powers.}
@@ -324,18 +344,18 @@ Let $P_{j,N}$ be the orthogonal projector onto the leading line.
 The spectral theorem gives, simultaneously for all integers $m\ge1$,
 \[
  \left\|\left(S_{j,N}/\norm{S_{j,N}}\right)^m-P_{j,N}\right\|
- \le .56^m .
+ \le .52^m .
 \]
 In fact this projector is close in norm to a product of disk
 projectors with empty old seams. In the units used above, let $u$
 be the leading unit vector on the sphere and $Q$ the leading
 projector of the scalar old connector term. Project the eigenvalue
-equation onto $1-Q$. The scalar term has norm at most $.556$ there,
+equation onto $1-Q$. The scalar term has norm at most $.515$ there,
 while the full leading eigenvalue is at least $1-\varepsilon_j$.
 Consequently
 \[
  \norm{P_{j,N}-Q}=\norm{(1-Q)u}
- \le \frac{\varepsilon_j}{1-\varepsilon_j-.556}.
+ \le \frac{\varepsilon_j}{1-\varepsilon_j-.515}.
 \]
 This compares directions in the same counting space. Applying the
 power estimate to an input with small leading overlap and then

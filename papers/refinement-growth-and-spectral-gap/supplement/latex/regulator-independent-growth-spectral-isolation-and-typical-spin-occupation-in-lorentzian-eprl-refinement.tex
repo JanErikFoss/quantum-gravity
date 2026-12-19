@@ -2,7 +2,7 @@
 \usepackage[letterpaper,margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs}
 \usepackage[hidelinks]{hyperref}
-\newcommand{\papername}{Regulator-independent growth and a uniform spectral gap in refined Lorentzian EPRL spin foams}
+\newcommand{\papername}{Regulator-independent growth, spectral isolation and typical spin occupation in Lorentzian EPRL refinement}
 \hypersetup{pdftitle={\papername},pdfauthor={Jan Erik Sola Foss}}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -12,31 +12,30 @@
 \newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
 \setlength{\emergencystretch}{1.6em}
 \raggedbottom
-\title{Regulator-independent growth and a uniform spectral gap\\in refined Lorentzian EPRL spin foams}
+\title{Regulator-independent growth, spectral isolation and\\typical spin occupation in Lorentzian EPRL refinement}
 \author{Jan Erik Sola Foss}
-\date{16 December 2026}
+\date{19 December 2026}
 \input{figures}
 \begin{document}
 \maketitle
 \begin{abstract}
-Removing the regulators of a four-dimensional spin-foam model is a central challenge in the construction of quantum gravity. Even when the spin sum converges on every fixed triangulation, its growth under refinement may depend on how the spin cutoff is removed.
+Can a refined spin foam retain a positive density of nonzero spins while losing correlations between regions? We give sufficient conditions for both effects in the same leading state of an ordered Lorentzian EPRL transfer. We subdivide every triangle of a simplicial two-sphere into three at each round, with vacuum exterior and self-adjoint sewing in the counting basis.
 
-We study an ordered Lorentzian EPRL transfer with vacuum exterior on a triangulated two-sphere. At each refinement step we subdivide every triangle into three. Under explicit local bounds and sewing identities, we prove that the logarithm of the operator norm per final triangle converges to the same limit for every initial simplicial sphere, in either order of limits and along every joint path. The proof adapts the reflection of a disk to the boundary channel being tested, even when the channel Gram matrix is singular.
+Under local reflection and summability hypotheses, the logarithm of the transfer norm per final triangle has the same limit for every initial sphere, in either order of limits and along every joint removal of the spin and refinement cutoffs. The proof adapts the reflection to the boundary channel being tested.
 
-We then give a local criterion for a uniform relative spectral gap. Under explicit bounds on the integrated vertex, the second singular value is less than $0.56$ times the first after sufficiently many subdivisions, uniformly in real Barbero--Immirzi parameter and spin cutoff, including infinite cutoff. The proof uses a weighted contraction on paired channels and a deterministic comparison over connector dimensions. The leading eigenvalue is positive and simple.
+Under additional explicit inequalities on the integrated vertex, the leading eigenvalue is positive and simple and the second singular value is less than $0.52$ times the first at sufficiently large depth, uniformly in real Barbero--Immirzi parameter and spin cutoff. We exploit a vanishing compression at each subdivision to control the leading vector. Averages of bounded face measurements concentrate about their actual means. With a noncancelling overlap, there are $b,d>0$ and a finite spin bound such that, after $j$ rounds, a fraction greater than $d$ of the faces carry nonzero spins from two generations within this bound, except with probability at most $\exp(-b\,2^j)$. At the same time, bounded measurements in distinct original regions become uncorrelated.
 
-A separate normalization by the vacuum column gives convergence of its normalized amplitude vector to a product over the original triangles. Under additional overlap conditions, earlier generations of spins contribute strictly to the growth rate and low occupation in the two-step vacuum return is exponentially unlikely. Thus persistent microscopic occupation is compatible with the loss of regional vacuum correlations. The gap concerns the counting transfer. Its relation to physical time and continuum gravity remains open.
+Separately, we show that the normalized vacuum amplitude vector approaches a product over the original faces. An analytical tail bound reduces verification of the spectral criterion to finite vertex inequalities, which remain explicit hypotheses. No physical mass gap or continuum geometry follows from this counting transfer alone.
 \end{abstract}
 
-\section{Growth, spectral isolation and occupation}
+\section{What survives refinement?}
 Each subdivision preserves the three edges of a triangle and introduces three spokes. Repeating the operation on every face triples the face count at each round. Can the growth per triangle depend on how quickly we admit larger spins as the triangulation grows? If that growth has a unique limit, how much of it comes from the newest spokes alone?
 
 We address these questions for a transfer built from the Lorentzian Engle--Pereira--Rovelli--Livine (EPRL) vertex \cite{eprl}. The first question concerns the removal of regulators in a particular refinement family \cite{refine}. To answer the second, we compare two operators on the same refined sphere. One retains every admissible seam configuration. The other sets the spins on all earlier edges to zero on both sides of the transfer. It still allows an independent spin of arbitrary admissible size at every newest vertex. A strict difference between their exponential growth rates therefore detects contributions that the newest generation alone cannot reproduce.
 
-The norm optimizes over boundary states separately at each depth and cutoff. To see what survives without this optimization, we also prepare the empty seam, apply the transfer twice and project back onto the empty seam. The probability of an intermediate configuration in this return depends on a single column of the transfer. This distinction leads to two different occupation bounds.
+A positive mean alone leaves open whether a typical measurement sees these spins. A signed transfer can even exchange two configurations of completely different occupation. We resolve this issue under a second set of local bounds. The leading state approaches a product across the original triangles, and the estimate repeats inside every triangle. Repetition controls fluctuations on the whole sphere even though correlations inside any one disk can remain strong.
 
-The second singular value addresses a different question. Does refinement leave several equally strong directions of transmission? We find a sufficient local criterion that isolates a positive leading direction uniformly in both the spin box and real $\gamma$. To see why this still leaves a question about vacuum, consider a diagonal transfer with entries $2$ and $1$ and take the second basis vector as input. The leading mode has no overlap with that input. We therefore compare the vacuum amplitude directly with a product of disk columns, retaining every intermediate label.
-
+The norm optimizes over boundary states. Preparing the empty seam $\Omega$ instead selects just one column. The diagonal matrix with entries $2$ and $1$ already illustrates the distinction if the second basis vector is prepared. Its leading mode has no overlap with the input. We analyze the normalized vacuum column independently and keep every intermediate label when computing the return.
 
 \subsection{Relation to convergence and refinement results}
 \paragraph{Which object converges?}
@@ -48,16 +47,19 @@ Thiemann and Zipfel \cite{projector} investigate the construction of a rigging m
 \paragraph{From fixed labels to a growing complex.}
 Kami\'nski \cite{kaminski} proves integrability of relativistic networks under a graph connectivity condition. Convergence of the frame integrals for any one set of representations gives no summable error bound as the labels vary. Mikovi\'c and Vojinovi\'c \cite{miko} obtain absolute convergence with additional inverse powers of spin dimensions in the vertex. Here we keep our specified weights and restrict the complexes. Power counting and self-energy analyses \cite{riello,dona} and direct numerical comparisons for two-vertex diagrams \cite{radiative} illustrate the dependence on face incidence, sectors and weights. No finiteness statement for those other graphs follows from our result.
 
-The companion manuscript \cite{companion} treats angular bounds and absolute summation at fixed size. Section~\ref{sec:angular} gives the local estimate needed here with explicit losses, so the main argument does not require that manuscript. Even after absolute summation, the constants for a sphere can be exponential in its face count. The missing comparison is with a lower bound of the \emph{same exponential rate} for the signed transfer.
+The companion manuscript \cite{companion} treats angular bounds and absolute summation at fixed size. Section~\ref{sec:angular} gives the local estimate needed here with explicit losses, so the main argument does not require that manuscript. Even after absolute summation, the constants for a sphere can be exponential in its face count. The missing comparison is with a lower bound of the \emph{same exponential rate} for the signed transfer. Don\`a and Frisoni \cite{monte} sample sums over bulk quantum numbers, including a vertex renormalization problem. Here the comparison has to hold simultaneously over the admitted spins and geometries of the subdivision even after taking the logarithm of the norm.
 
 \paragraph{Refinement and renormalization.}
-Cylindrical consistency relates amplitudes by maps between discretizations \cite{cylindrical,embedding,background}. We analyze a particular boundary isometry and separately optimize over the entire refined space. The limiting rate need not preserve any chosen coarse matrix element. Tensor network studies of quantum group spin nets and intertwiners \cite{spinnet,flow} follow the change of effective local data under coarse graining. Bahr and Steinhaus \cite{bahr} investigate a phase transition in a restricted four-dimensional setting. Here the disk interior is retained as an operator. The activity in Section~\ref{sec:factor} reweights an intermediate measurement with the original vertex held fixed, so its analytic interval does not locate a renormalization group fixed point.
+Cylindrical consistency relates amplitudes by maps between discretizations \cite{cylindrical,embedding,background}. We analyze a particular boundary isometry and separately optimize over the entire refined space. The limiting rate need not preserve any chosen coarse matrix element. Tensor network studies of quantum group spin nets and intertwiners \cite{spinnet,flow} follow the change of effective local data under coarse graining. Bahr and Steinhaus \cite{bahr} investigate a phase transition in a restricted four-dimensional setting. Here the disk interior is retained as an operator. The activity in Appendix~\ref{sec:factor} reweights an intermediate measurement with the original vertex held fixed, so its analytic interval does not locate a renormalization group fixed point.
 
 \paragraph{Scope of the limit.}
-Han \cite{han} couples semiclassical and continuum limits to study the Einstein equation. We hold the Immirzi parameter fixed and impose no large-spin scaling of boundary data. Bruno et al.\ \cite{bruno} analyze convergence of amplitudes over ordered families of triangulations and an obstruction under strong convergence assumptions. Our scalar limit along one subdivision rule gives neither an amplitude on a common boundary space nor a cylinder projector. It cannot answer their obstruction or establish continuum dynamics.
+Han \cite{han} couples semiclassical and continuum limits to study the Einstein equation. We hold the Immirzi parameter fixed and impose no large-spin scaling of boundary data. Bruno et al.\ \cite{bruno} analyze convergence of amplitudes over ordered families of triangulations and an obstruction under strong convergence assumptions. Our scalar limit along one subdivision rule gives neither an amplitude on a common boundary space nor a cylinder projector. It cannot answer their obstruction or establish continuum dynamics. Qu et al.\ \cite{quadratic} test a quadratic effective action around flat backgrounds, including a refined Pachner configuration. Our spin measurement uses no saddle expansion. The transfer gap does not determine that effective action.
+
+\paragraph{Concentration and the role of the gap.}
+Anshu \cite{anshu} proves concentration bounds for local energies under spatial decay of correlations on a spin lattice. Here the faces at different depths have no prescribed common metric. We use a product approximation at a sequence of nested cuts and track its error under tilting. A single spectral gap, even one with zero secondary singular value, cannot imply this conclusion.
 
 \paragraph{Contribution relative to these comparisons.}
-Reflection and copying arguments have a long history, including chessboard estimates for spin systems \cite{chess}. The specific step here is to choose the lower reflected test for a given evaluation vector while preserving positivity for every connector summed in that test. A determinant argument then controls entangled inputs without a dimension factor from the disk interior. This gives a uniform comparison of the largest open component with the empty rim and permits the use of hard projections in the rate gap. The other distinctive conclusion is a separation between occupation across generations and factorization of the prepared vector. We make no priority claim for reflection, tensor recursions or the information inequality in isolation.
+Reflection and copying arguments have a long history, including chessboard estimates for spin systems \cite{chess}. The specific step here is to choose the lower reflected test for a given evaluation vector while preserving positivity for every connector summed in that test. A determinant argument then controls entangled inputs without a dimension factor from the disk interior. This gives a uniform comparison of the largest open component with the empty rim and permits the use of hard projections in the rate gap. The second argument uses the empty-spoke compression of the transfer to isolate a direction, then uses the accuracy of the product comparison at every height to establish typical occupation. We make no priority claim for reflection, tensor recursions or the information inequality in isolation.
 
 \subsection{Main estimates and conventions}
 
@@ -97,20 +99,25 @@ For the unweighted transfer assume also H4 below. There are a finite $M$ and $d,
 The probability is the squared counting-basis amplitude. Either sign of the eigenvalue is allowed.
 \end{theorem}
 
-\paragraph{Why two occupation bounds appear.}
-For an extremal eigenstate we control a compression on \emph{both} slices. A signed transfer can exchange a low-occupation state and a high-occupation state at every step. The example in Section~\ref{sec:response} shows why this leaves room for half the probability at zero occupation. With a prescribed input we can instead estimate a low-occupation event on the output slice alone. Theorem~\ref{th:mid} gives an exponentially small probability for that event in the empty return. Its constants and probability law are specific to that experiment.
-
-\paragraph{Two uniform conclusions.}
-Under the self-adjoint sewing convention, H3 and the local inequalities (L) in Section~\ref{sec:spectral}, for sufficiently large depth, uniformly in real $\gamma$ and $N$,
+\paragraph{When occupation becomes typical.}
+The two-slice compression used in Theorem~\ref{th:occ} leaves room for half the mass at zero. Under the additional disk bounds of Theorem~\ref{th:gap}, the state is unique up to phase. Theorem~\ref{th:typical} then gives, at fixed $\gamma$,
 \[
- \sigma_2(S_{j,N})<.56\,\sigma_1(S_{j,N}),\qquad
+ \Pr_\psi(Z_M\le df)\le e^{-b2^j},\qquad
+ |\operatorname{Cov}_\psi(A,B)|\le C_\Sigma e^{-c2^j}.
+\]
+Here $A,B$ are arbitrary measured scores bounded by one in separate groups of original faces. Both estimates concern the same state. Theorem~\ref{th:mid} gives a separate low-occupation bound exponential in $f$ for the prepared empty return under its own overlap condition.
+
+\paragraph{Two normalizations.}
+With real self-adjoint counting sewing, uniform absolute H2 and the integrated leaf bounds (L) of Section~\ref{sec:spectral}, at sufficiently large depth uniformly in real $\gamma$ and $N$,
+\[
+ \sigma_2(S_{j,N})<.52\,\sigma_1(S_{j,N}),\qquad
  \left\|\widehat{S_{j,N}\Omega}-\bigotimes_{f_0}\xi_{j,f_0}\right\|_2
  \le C_\Sigma e^{-c2^j}.
 \]
-A hat denotes unit normalization and $\xi_{j,f_0}$ is the normalized empty-rim vacuum column of original face $f_0$. Theorems~\ref{th:gap} and~\ref{th:vacuumproduct} use the same weighted local bounds in different disk units. Neither assumes H4 or the prescribed-input overlap (P). The local enclosures are the main computer-assisted input. The growth theorem has an independent proof.
+A hat denotes unit normalization and $\xi_{j,f_0}$ is the normalized empty-rim vacuum column of original face $f_0$. Theorems~\ref{th:gap} and~\ref{th:vacuumproduct} use the same weighted local bounds in different disk units. Neither assumes H4 or the prescribed-input overlap (P). The analytical comparison takes the local bounds as hypotheses. The supporting integral enclosures require independent review. The growth theorem has an independent proof.
 
 \paragraph{From growth to correlations.}
-The growth theorem concerns the coefficient of $f$ in $\log\norm{S_{j,N}}$. Even an error tending to zero per face can accumulate into a large multiplicative error in the norm. Section~\ref{sec:sched} gives a separate sufficient schedule for relative operator error. The occupation theorems exploit a strict difference of rates, so their conclusions require no practical estimate of the convergence time. Finally, Theorem~\ref{th:cut} bounds information across a fixed partition of the original faces. Theorems~\ref{th:dilute} and \ref{th:large} give separate checks at dilute activity and large $|\gamma|$. Theorem~\ref{th:vacuumproduct} treats unit activity for every real $\gamma$ under (L).
+Sections~\ref{sec:diskrates}--\ref{sec:close} compare growth rates. A vanishing error per face can accumulate into a large relative error, so Section~\ref{sec:sched} gives a separate sufficient cutoff schedule. Sections~\ref{sec:freeze}--\ref{sec:typical} pass from the cost of freezing older spins to a probability bound in the leading state. Sections~\ref{sec:mid} and~\ref{sec:vacuumproduct} treat the prescribed vacuum. The appendices supply the scalar inequalities, the information bound across a cut, separate results for dilute activity and large $|\gamma|$, and a finite verification criterion for (L).
 
 \section{The transfer and the local hypotheses}\label{sec:local}
 A label $n$ denotes spin $n/2$ and has dimension $n+1$. Give each vertex of the triangulation a connector label. On each edge place an input and an output label $x,z$ and a shared orthonormal channel in $\Inv(x,z,c,b)$ for endpoint connectors $b,c$, using spin representations at half the displayed labels. Fix the intrinsic endpoint order on both copies. Each face has a unique trivalent singlet on each admissible end. An inadmissible assignment contributes zero.
@@ -162,10 +169,10 @@ where the primes denote seam dimensions and $M_i$ endpoint dimensions. On each r
 At each fixed positive depth the absolute sum of histories on the sphere has a square-summable matrix majorant on the two ends, including all connector weights. Use the same control for fixed-rim disks. Thus finite boxes, extended by zero, converge in Hilbert--Schmidt norm by dominated convergence. The all-zero transition with zero corner labels equals one. H3 imposes no uniform bound as depth increases.
 
 \paragraph{H4. An additional row for the occupation theorem.}
-With all rim seams zero, admissibility makes the connectors equal to $m$ and the channels unique. Put $D_{j,m}=\sqrt{m+1}\,B_j|_{\rm zero\ rim,\,m}$ and $K_m=D_{1,m}$. For each maximizing $m$ of $\norm{K_m}$, assume a unit maximizing right vector $u$ exists for which $D_{2,m}$ maps $u^{\otimes3}$, embedded with the first three spokes empty, to a vector with a nonzero component outside that subspace. Require this also at infinite cutoff. The proposed component is a loop on the six edges incident on the first center, of doubled label $m$ for $m>0$ and $2$ for $m=0$. Nonvanishing of a single history alone would not rule out cancellation in this row. Only Theorem~\ref{th:occ} uses this input.
+With all rim seams zero, admissibility makes the connectors equal to $m$ and the channels unique. Put $D_{j,m}=\sqrt{m+1}\,B_j|_{\rm zero\ rim,\,m}$ and $K_m=D_{1,m}$. For each maximizing $m$ of $\norm{K_m}$, assume a unit maximizing right vector $u$ exists for which $D_{2,m}$ maps $u^{\otimes3}$, embedded with the first three spokes empty, to a vector with a nonzero component outside that subspace. Require this also at infinite cutoff. The proposed component is a loop on the six edges incident on the first center, of doubled label $m$ for $m>0$ and $2$ for $m=0$. Nonvanishing of a single history alone would not rule out cancellation in this row. This hypothesis enters the positive-density conclusion through Theorem~\ref{th:occ}.
 
 \subsection{Which inputs does each conclusion use?}\label{sec:status}
-The statements are implications for a specified tensor. The distinction between an identity of that tensor and its identification with a physical implementation matters here. The argument uses the real all-outgoing convention, the unshifted lowest-type magnetic integral in Section~\ref{sec:large}, the invariant frame measure and complete identity sewing. We take these as model inputs. The magnetic formula fixes the radial dependence even at label zero. Replacing it by a different principal-series prescription would require checking the analytic estimates anew.
+The statements are implications for a specified tensor. The distinction between an identity of that tensor and its identification with a physical implementation matters here. The argument uses the real all-outgoing convention, the unshifted lowest-type magnetic integral in Appendix~\ref{sec:large}, the invariant frame measure and complete identity sewing. We take these as model inputs. The magnetic formula fixes the radial dependence even at label zero. Replacing it by a different principal-series prescription would require checking the analytic estimates anew.
 
 \begin{center}
 \small
@@ -175,18 +182,19 @@ Conclusion & Sufficient inputs and route through the proof\\
 \midrule
 Growth, Theorem~\ref{th:rate} & H1 and the absolute H2 estimate. H2 implies H3 at positive depth. Reflection and the disk comparison then close the gap.\\[3pt]
 Extremal states\newline Theorem~\ref{th:occ} & Growth with bounded weights and H4 for a maximizing direction. Self-adjointness is used on the original transfer.\\[3pt]
+Gap, Thm.~\ref{th:gap} & Real self-adjoint sewing, uniform absolute H2 and (L). Section~\ref{sec:old} gives the alternative with H3 and extra decay.\\
+Typical occupation\newline Theorem~\ref{th:typical} & The disk estimates in the gap proof give concentration. Theorem~\ref{th:occ} supplies the positive mean. Under (L) only the zero sector of H4 is needed.\\
 Empty return, Theorem~\ref{th:mid} & H1--H3 with the input pinned and condition (P) on the empty column. Regional estimates also use (B). H4 alone does not give (P).\\[3pt]
+Vacuum, Thm.~\ref{th:vacuumproduct} & The same local bounds with the vacuum column as unit. The restriction on routed inputs applies only to the extra operator estimate.\\
 Cut information\newline Theorem~\ref{th:cut} & Absolute disk estimates, unique vacuum edge channels and a lower bound on the empty amplitude. No strict overlap or adaptive test is needed.\\[3pt]
 Dilute interval, Theorem~\ref{th:dilute} & Absolute disk estimates and strict scalar attenuation. A nonzero triangle gives a positive cubic coefficient.\\[3pt]
 Large $|\gamma|$, Theorem~\ref{th:large} & The unshifted oscillatory wedge estimate, scalar measure and first subdivision bound give direct entry into the doubled recursion. This branch bypasses H4 and (P).\\
-Gap, Thm.~\ref{th:gap} & Real self-adjoint sewing, H3 and the weighted leaf inequalities (L). The ordered recursion controls the secondary disk mode.\\
-Vacuum, Thm.~\ref{th:vacuumproduct} & The same local bounds with the vacuum column as unit. The restriction on routed inputs applies only to the extra operator estimate.\\
 \bottomrule
 \end{tabular}
 \end{center}
 
 \paragraph{Status of the local claims.}
-Section~\ref{sec:found} derives the local Gram formula of H1 with fixed path orders. Applying it to a reflected pair also requires the two ordered copies to coincide in the actual sewing basis. Section~\ref{sec:angular} gives an analytic proof of the H2 input from the stated wedge and invariant measure. H3 is a summation consequence. The triangle and four-cycle arguments in Section~\ref{sec:routing} give (B) up to fixed phases. For H4 and (P) the passage from a nonzero component to a nonzero \emph{sum} is conditional on the paired identification detailed there. We retain these conditions in the theorem statements to expose exactly what would fail if the channel conventions changed. The numerical checks do not discharge any of them. In particular the numerical constant $.56$ uses a separate local input (L), stated and tabulated in Section~\ref{sec:spectral}. Theorem~\ref{th:rate} does not depend on that input.
+Section~\ref{sec:found} derives the local Gram formula of H1 with fixed path orders. Applying it to a reflected pair also requires the two ordered copies to coincide in the actual sewing basis. Section~\ref{sec:angular} gives an analytic proof of the H2 input from the stated wedge and invariant measure. H3 is a summation consequence. The triangle and four-cycle arguments in Section~\ref{sec:routing} give (B) up to fixed phases. For H4 and (P) the passage from a nonzero component to a nonzero \emph{sum} is conditional on the paired identification detailed there. We retain these conditions in the theorem statements to expose exactly what would fail if the channel conventions changed. The numerical checks do not discharge any of them. In particular the numerical constant $.52$ uses a separate local input (L), stated and tabulated in Section~\ref{sec:spectral}. Theorem~\ref{th:rate} does not depend on that input.
 
 \input{foundations}
 
@@ -365,7 +373,7 @@ This proves Theorem~\ref{th:occ}. Neither estimate requires simplicity of the ex
 \section{What occupation tells us about scale and fluctuations}\label{sec:response}
 The two occupied labels correspond to spins between $1/2$ and $M/2$. Of the final faces, at most a fraction $3^{1-k}$ can have an old edge already present $k$ rounds earlier. This follows by counting the $3F3^{j-k}/2$ edges then present, each incident on two final faces. For fixed $k$ with $3^{1-k}<d/2$, at least $df/2$ counted faces on the event of Theorem~\ref{th:occ} involve two recent generations. The argument supplies no fixed macroscopic distance.
 
-A stronger assertion about typical states would need additional control. Write $p(s,t)$ for the infinite-cutoff limiting rate of $e^{tZ/2}Se^{sZ/2}$. The one-sided insertion obeys
+Under the hypotheses so far a bound with probability tending to one would require additional control. Theorem~\ref{th:typical} supplies it by a disk comparison. It is useful to contrast this with a sufficient condition for the stronger, volume-exponential rate. Write $p(s,t)$ for the infinite-cutoff limiting rate of $e^{tZ/2}Se^{sZ/2}$. The one-sided insertion obeys
 \[
  \langle\psi,e^{tZ}\psi\rangle
  =\norm{e^{tZ/2}S\psi}^2/\norm S^2
@@ -381,12 +389,9 @@ The symmetric rate is $t/2$ and the one-sided rate is $\max(0,t/2)$. Each extrem
 
 Prescribing boundary data would change the question. For example, the normalized intermediate seam in a two-step return from a fixed vector $\chi$ has probabilities proportional to $|\langle x,S\chi\rangle|^2$. This distribution need not coincide with that of an extremal eigenstate. Trivalent occupation alone fixes neither a nondegenerate volume nor a physical area scale. The transfer eigenvalue equation has not been identified with the physical constraints.
 
-\input{midpoint}
-\input{information}
-
-\input{factorization}
-\input{large-gamma}
 \input{spectral}
+\input{occupation}
+\input{midpoint}
 \input{vacuum-product}
 
 \section{Discussion}\label{sec:discussion}
@@ -399,24 +404,30 @@ Within the chosen subdivision family the asymptotic statement is
 The initial sphere and the relative speeds of the two limits drop out of this coefficient. The binary loop test of Section~\ref{sec:routing} gives $p_\infty\ge(\log\kappa)/3>0$, so the transfer grows exponentially even after division by the empty vertex on every face. The normalization matters. Multiplying each vertex by a positive constant shifts the unnormalized coefficient by its logarithm. The gap between the full and compressed rates survives that change because they contain the same number of vertices. The comparison therefore has meaning even without an absolute choice of vertex normalization.
 
 \paragraph{Which spins persist?}
-In the prescribed empty return the probability of too few faces with bounded, occupied edges from two generations is exponentially small. The finite upper bound on their spins rules out an explanation based entirely on labels escaping to infinity. The age count in Section~\ref{sec:response} also qualifies the meaning of persistence. A positive fraction of qualifying faces can be found among recent generations. The argument does not follow any particular edge for an unbounded number of rounds, assign a nonzero three-volume to a trivalent seam, or identify a fixed physical separation.
+In the leading state under the combined hypotheses, a positive fraction of measured faces contain nonzero spins in a fixed finite range with probability tending to one. A separate test on the prescribed empty return gives a volume-exponential lower-tail bound under (P). Neither signal can be attributed entirely to labels escaping to infinity. The age count of Section~\ref{sec:response} shows that two recent generations suffice. The argument does not follow an individual edge indefinitely or give it a physical length.
 
 \paragraph{What is lost across a cut?}
-At unit activity, under (L), even collective bounded scores on opposite groups of original faces lose their vacuum correlation. If (P) and the other hypotheses of Theorem~\ref{th:mid} hold as well, low occupation is exponentially unlikely in that same experiment. The disk product permits correlations among descendants of a single face. Occupation can therefore persist within each region. Its interpretation as a physical length or volume would require further input.
+Even collective bounded measurements on disjoint groups of original faces lose their correlations in the leading state. The same conclusion for a prepared vacuum uses a different product of vectors. Descendants of one face can remain correlated. These statements permit persistent microscopic occupation in both experiments without assuming the vacuum prepares the leading state. Theorem~\ref{th:cut} gives a weaker information bound under fewer conditions.
 
 \paragraph{Which normalization is being tested?}
 The ratio in Theorem~\ref{th:gap} is unchanged by an overall positive scalar. Theorem~\ref{th:vacuumproduct} instead measures the return relative to the vacuum at the same depth. A scalar shift of the growth coefficient cannot alter either comparison. Neither proves that repeated transfers implement a common physical time step. A choice of physical pairing, a prescription for comparing histories of different lengths and a derivation of long-distance gravitational dynamics remain open.
 
+\appendix
+\input{envelopes}
+\input{information}
+\input{factorization}
+\input{large-gamma}
+\input{local-tail}
 
 \clearpage
 \section*{Data and code availability}
 \phantomsection
 \addcontentsline{toc}{section}{Data and code availability}
-The \href{https://github.com/JanErikFoss/quantum-gravity/tree/8e05126031260d0f4b67462d8d402dfffe92a2d0/papers/refinement-spectral-gap/supplement}{\underline{supplementary materials}} include the LaTeX source, reproduction commands and expected test counts. The \href{https://github.com/JanErikFoss/quantum-gravity/tree/765c294d98320c43ab4124ef572ba1983f13f4e6/papers/refinement-spectral-gap/supplement/julia}{\underline{Julia checks}} cover the ordered recurrence, its tail and the full intermediate sum. The \href{https://github.com/JanErikFoss/quantum-gravity/blob/765c294d98320c43ab4124ef572ba1983f13f4e6/papers/refinement-spectral-gap/supplement/estimates.md}{\underline{local estimate guide}} maps each dimension range to the \href{https://github.com/JanErikFoss/quantum-gravity/blob/765c294d98320c43ab4124ef572ba1983f13f4e6/papers/refinement-spectral-gap/supplement/local-estimates.zip}{\underline{supporting archive}} and identifies the bounds that still require independent review.
+The \href{https://github.com/JanErikFoss/quantum-gravity/blob/c798da0efd8c0bb15e23ddb399c803c8ad056aff/papers/refinement-growth-and-spectral-gap/supplement/estimates.md}{\underline{local estimate guide}} separates the integrated inequalities from their propagation and lists reproduction commands. The \href{https://github.com/JanErikFoss/quantum-gravity/blob/c798da0efd8c0bb15e23ddb399c803c8ad056aff/papers/refinement-growth-and-spectral-gap/supplement/julia/envelopes.jl}{\underline{independent arithmetic check}} brackets fourth roots with integers, verifies the scalar inequalities and tests counterexamples. The \href{https://github.com/JanErikFoss/quantum-gravity/tree/c798da0efd8c0bb15e23ddb399c803c8ad056aff/papers/refinement-growth-and-spectral-gap/supplement/julia}{\underline{Julia sources}} also preserve the earlier ordered comparison and the routed-return controls. The \href{https://github.com/JanErikFoss/quantum-gravity/blob/c798da0efd8c0bb15e23ddb399c803c8ad056aff/papers/refinement-growth-and-spectral-gap/supplement/local-estimates.zip}{\underline{archive of local estimates}} contains selected derivations and code. It does not provide an independent verification of all integrated inequalities.
 
 The exact code and archive used here are preserved at revision
 \begin{center}
-\href{https://github.com/JanErikFoss/quantum-gravity/tree/765c294d98320c43ab4124ef572ba1983f13f4e6/papers/refinement-spectral-gap/supplement}{\underline{\texttt{765c294d98320c43ab4124ef572ba1983f13f4e6}}}.
+\href{https://github.com/JanErikFoss/quantum-gravity/tree/c798da0efd8c0bb15e23ddb399c803c8ad056aff/papers/refinement-growth-and-spectral-gap/supplement}{\underline{\texttt{c798da0efd8c0bb15e23ddb399c803c8ad056aff}}}.
 \end{center}
 
 The independent finite controls reverse an odd-spin bivalent, compare a direct magnetic contraction with a summed Gram matrix and construct rows separating the two overlap conditions. The other Julia files test reflected contractions, the passage from product tests to operator bounds, the exponent margins, the hard projection and signed response examples. Separate checks cover the prescribed input, reflected pairs, truncation of the connector sums and conditional information. The activity checks use rational inequalities, synthetic recursions and numerical quadrature of individual physical wedge entries. They neither integrate the full physical Lorentzian vertex nor certify H1--H4, $\Delta$ or $M$.
@@ -425,6 +436,9 @@ The independent finite controls reverse an odd-spin bivalent, compare a direct m
 Jan Erik Sola Foss initiated the project. GPT-6.3 agents in OpenAI Codex developed the arguments and code, performed computational checks, reviewed literature and drafted this manuscript. Independent specialist review is pending.
 
 \begin{thebibliography}{99}
+\bibitem{anshu} A. Anshu, \emph{Concentration bounds for quantum states with finite correlation length on quantum spin lattice systems}, \arx{1508.07873}.
+\bibitem{monte} P. Don\`a and P. Frisoni, \emph{Summing bulk quantum numbers with Monte Carlo in spin foam theories}, \arx{2302.00072}.
+\bibitem{quadratic} D. Qu, S. Tobin, H. Liu and M. Han, \emph{Numerical Implementation and Tests of the Quadratic Effective Action for Lorentzian Spinfoam Amplitudes}, \arx{2611.25031}.
 \bibitem{operator} B. Bahr, F. Hellmann, W. Kami\'nski, M. Kisielowski and J. Lewandowski, \emph{Operator Spin Foam Models}, \arx{1010.4787}.
 \bibitem{holonomy} B. Dittrich, F. Hellmann and W. Kami\'nski, \emph{Holonomy Spin Foam Models: Boundary Hilbert spaces and Time Evolution Operators}, \arx{1209.4539}.
 \bibitem{projector} T. Thiemann and A. Zipfel, \emph{Linking covariant and canonical LQG II: Spin foam projector}, \arx{1307.5885}.

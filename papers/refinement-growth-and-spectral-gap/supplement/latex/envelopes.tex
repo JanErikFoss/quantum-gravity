@@ -1,0 +1,122 @@
+\section{A scalar estimate for the ordered recursion}\label{sec:env}
+We prove Lemma~\ref{lem:entry} here. All terminating decimals in
+inequalities denote rationals. Only the largest dimension of a triple
+is retained after the first single-corner estimate. The price for this
+simplification is a larger bound on the sum of the $\delta_j$. The
+compression in Lemma~\ref{lem:block} is what permits this loss.
+
+\subsection{Two bounds and their tails}
+At a fixed height bound a single active corner of dimension $i$ by
+$x_i$ and a multiple triple of maximum $i$ by $y_i$. Keep $y_i$
+nonincreasing. For $i>n$ take $x_i=a i^{-3/4}$ and $y_i=b/i$.
+Normally $n=7$. Set
+\[
+ U=\sum_{s=2}^n s x_s,\quad V=\sum_{s=2}^n s y_s,\quad
+ w=\max\{\max_{2\le i\le n}x_i,a n^{-3/4}\},\quad
+ g=\max\{y_2,b/n\}.
+\]
+For any sequence $z$ let $J_i(z)=\sum_{s=2}^n s z_s y_{\max(i,s)}^2$.
+We may take the following bounds at the next height for $2\le i\le n$,
+rounding each right side upwards.
+\begin{align}
+ x_i'&=x_i^2+J_i(x)+\tfrac43ab^2 n^{-3/4},\label{eq:smallx}\\
+ y_i'&=\max\{w x_i y_i,g y_i^2\}+J_i(y)+b^3/n,\label{eq:smally}\\
+ \delta_j&\le\sum_{s=2}^n s x_s^3+4a^3n^{-1/4}.\label{eq:smalld}
+\end{align}
+Indeed, when the center $s$ is active, the two children containing a
+largest corner are multiple triples of maximum $\max(i,s)$. The third
+child is single in the first line and bounded by $y_s$ in the second.
+For a scalar center the multiple parent has either two active corners
+or three, giving the two entries of the maximum. Integrating the
+decreasing powers beyond $n$ bounds the omitted sums.
+
+For the two exterior coefficients use $[v]_+=\max(v,0)$ and
+\begin{align}
+ a'&= a^2 n^{-3/4}
+    + b^2\left(\tfrac{32}{15}a+
+       [U n^{-5/4}-\tfrac45a]_+\right),\label{eq:outx}\\
+ b'&=2b^3+b^2[V/n-b]_+
+      +\max\{abw n^{-3/4},b^2g/n\}.\label{eq:outy}
+\end{align}
+For $i>n$, the active-center sum for a multiple parent, multiplied
+by $i$, costs at most
+$b^2[V/i+b(2-n/i)]$. Split at $n$ and $i$, using
+$\sum_{s>i}s^{-2}\le1/i$. The scalar center is separate.
+For a single parent the active sum in $i^{3/4}$ units, divided by
+$b^2$, costs at most
+\[
+ U i^{-5/4}+a i^{-5/4}\sum_{n<s\le i}s^{1/4}
+              +a i^{3/4}\sum_{s>i}s^{-7/4}.
+\]
+Concavity bounds the first sum by
+$\frac45(i^{5/4}-n^{5/4})+\frac12(i^{1/4}-n^{1/4})$.
+Convexity bounds the last by the integral from $i+1/2$, giving after
+rescaling at most $4/3-1/(2i)+7/(32i^2)$ before the factor $a$.
+The endpoint corrections together are nonpositive. Maximizing the
+result over $0\le i^{-5/4}\le n^{-5/4}$ proves \eqref{eq:outx}.
+
+\begin{table}[!t]
+\centering\small
+\begin{tabular}{@{}c r r rrrrrr@{}}
+\toprule
+$j$ & coefficient & class & 2 & 3 & 4 & 5 & 6 & 7\\
+\midrule
+0 &5750&$x$&2920&2680&1450&1200&980&880\\
+  &6200&$y$&2140&1700&1690&1630&1630&1450\\
+1 &3750&$x$&2380&1960&1400&1280&1180&1150\\
+  &5054&$y$&1750&1628&1563&1517&1516&1316\\
+2 &2452&$x$&1752&1550&1339&1284&1259&1084\\
+  &2875&$y$&1217&1179&1138&1111&1107&923\\
+3 &665&$x$&793&723&654&631&623&480\\
+  &611&$y$&421&413&402&394&392&301\\
+4 &20&$x$&89&78&68&65&64&39\\
+  &9&$y$&18&18&17&17&17&11\\
+\bottomrule
+\end{tabular}
+\caption{Upper bounds in units of $10^{-4}$. The coefficient is $a$
+for a single corner and $b$ for multiple corners. The six columns
+bound the actual prices, with the powers of dimension already
+included.}\label{tab:envelope}
+\end{table}
+
+\subsection{The first single-corner sum}
+In the first step only, keep the single coefficients above seven through
+$31$. Use the first row of Table~\ref{tab:envelope} through $7$ and
+$x_i=c_i i^{-3/4}$ from $8$ to $31$. For $i>31$ take $a=.400$.
+With $b=.620$ define
+\[
+ U_i=\sum_{s=2}^i s x_s,\qquad
+ T_i=\sum_{i<s\le31} x_s/s+\tfrac43(.400)31^{-3/4}.
+\]
+In particular $U_{31}<27.18$ and $T_7<.12154$.
+Equation~\eqref{eq:smalld} with $n=31$ gives $\delta_0<.310$.
+For $i\le7$ the exact multiple coefficient with one scalar corner gives
+\[
+ x_i'\ \le\ x_i^2+
+ \sum_{s=2}^7 s x_s
+ \left(\frac{c_{1,\min(i,s),\max(i,s)}}{\max(i,s)}\right)^2
+       +b^2 T_7 .
+\]
+For $8\le i\le31$ the corresponding bound is
+$x_i^2+b^2(U_i/i^2+T_i)$. Upper bounds after multiplication by
+$i^{3/4}$ on $8$--$13$, $14$--$19$, $20$--$25$ and $26$--$31$
+are $.366,.370,.374,.374$ respectively. They follow by adding
+$i x_i$ to $U_{i-1}$ and subtracting $x_i/i$ from $T_{i-1}$.
+For $i>31$ formula \eqref{eq:outx} with $n=31$ gives less than $.361$.
+Thus $.375$ is valid over the whole new exterior. The multiple
+estimate at the first step uses $n=7$ and $.575$ for the single tail.
+
+
+
+For the remaining rows insert the preceding pair of rows in
+\eqref{eq:smallx}--\eqref{eq:outy} with $n=7$. For example
+$J_7(x)=y_7^2 U$ and
+$J_{i-1}(x)-J_i(x)=(y_{i-1}^2-y_i^2)U_{i-1}$ with the current
+prefix sums. The same identity holds for $y$. These are just
+six-term sums. Fourth roots can be bounded above by $m/10^9$ by
+checking $(m-1)^4<10^{36}u\le m^4$ for radicand $u$.
+Each $y$ row decreases through its exterior. Substitution in
+\eqref{eq:smalld} gives the stated bounds for $\delta_1,\delta_2,\delta_3$.
+The last two rows give $t_4\le1/40$. This completes the entry
+calculation. The file \texttt{envelopes.jl} checks the arithmetic
+independently of the older three-dimensional iteration.
