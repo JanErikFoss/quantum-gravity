@@ -1,10 +1,10 @@
-# Regulator-independent growth, spectral isolation and typical spin occupation in Lorentzian EPRL refinement
+# A uniform relative spectral gap and persistent spin occupation in Lorentzian EPRL refinement
 
-[Research collection](../../README.md) · Jan Erik Sola Foss · 19 December 2026 · **[Read the paper](regulator-independent-growth-spectral-isolation-and-typical-spin-occupation-in-lorentzian-eprl-refinement.pdf)** · [Previous alphaXiv version](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-spin-foam-growth)
+[Research collection](../../README.md) · Jan Erik Sola Foss · 20 December 2026 · **[Read the paper](a-uniform-relative-spectral-gap-and-persistent-spin-occupation-in-lorentzian-eprl-refinement.pdf)** · [Previous alphaXiv version](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-spin-foam-growth)
 
-Can nonzero spins persist at positive density while measurements in distinct regions become uncorrelated? The paper gives sufficient conditions for both effects in the same leading state of an ordered Lorentzian EPRL transfer.
+Under explicit local bounds, the leading eigenvalue of an ordered Lorentzian EPRL transfer is positive and simple at large depth. The ratio of the second singular value to the first is below 0.52. The **relative spectral gap therefore exceeds 0.48**, uniformly in the spin cutoff and real Barbero–Immirzi parameter.
 
-**Start with Theorems 1–4 on pages 1–2.** The joint growth limit and a lower bound on occupation follow without a spectral gap. Under uniform summability and explicit local bounds, the second singular value is less than 52% of the first at large depth. With the occupation overlap, the probability of too few occupied faces is at most exp(−b 2ʲ) after j rounds.
+**Start with Theorems 1–4 on pages 1–2.** The leading vector approaches a product across the original faces. Under the additional occupation hypotheses, a positive fraction of final triangles still carry bounded nonzero spins on new and inherited edges. The positive growth rate and a weaker occupation bound follow without assuming a gap.
 
 | Question | Where to read |
 | --- | --- |
@@ -20,6 +20,6 @@ All proofs are in one PDF. Appendix C reduces a sufficient test of the local bou
 <details>
 <summary>Sources, tests and technical review</summary>
 
-[LaTeX source](supplement/latex/regulator-independent-growth-spectral-isolation-and-typical-spin-occupation-in-lorentzian-eprl-refinement.tex) · [Reproduction guide](supplement/README.md) · [Integrated estimates](supplement/estimates.md) · [Review notes](supplement/review.md)
+[LaTeX source](supplement/latex/a-uniform-relative-spectral-gap-and-persistent-spin-occupation-in-lorentzian-eprl-refinement.tex) · [Reproduction guide](supplement/README.md) · [Integrated estimates](supplement/estimates.md) · [Review notes](supplement/review.md)
 
 </details>

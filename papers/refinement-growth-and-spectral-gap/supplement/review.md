@@ -1,8 +1,8 @@
 # Guide for specialist review
 
-19 December 2026 · [Revised manuscript](../regulator-independent-growth-spectral-isolation-and-typical-spin-occupation-in-lorentzian-eprl-refinement.pdf) · [Replay instructions](README.md) · [Earlier alphaXiv version](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-spin-foam-growth)
+20 December 2026 · [Revised manuscript](../a-uniform-relative-spectral-gap-and-persistent-spin-occupation-in-lorentzian-eprl-refinement.pdf) · [Replay instructions](README.md) · [Earlier alphaXiv version](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-spin-foam-growth)
 
-The principal new question is whether the disk approximation is sufficiently accurate **at every join** to control fluctuations in the leading state. The estimates below are internal checks. Independent verification of the integrated vertex inputs is still needed.
+Theorem 3 bounds the singular-value ratio by 0.52, giving a relative gap greater than 0.48. Theorem 4 needs the product estimate **at every join**. Check the phase choice in passing from projections to unit vectors and distinguish the leading vector from the vacuum column in Theorem 6. The estimates below are internal checks. Independent verification of the integrated vertex inputs is still needed.
 
 ## Where a referee can make the most difference
 

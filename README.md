@@ -24,9 +24,9 @@ A curved vacuum solution can appear at the boundary with positive limiting proba
 
 ## Spin sums and refinement
 
-**[Regulator-independent growth, spectral isolation and typical spin occupation in Lorentzian EPRL refinement](papers/refinement-growth-and-spectral-gap/README.md)** · [PDF](papers/refinement-growth-and-spectral-gap/regulator-independent-growth-spectral-isolation-and-typical-spin-occupation-in-lorentzian-eprl-refinement.pdf) · Revised draft · [Earlier alphaXiv version](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-spin-foam-growth)
+**[A uniform relative spectral gap and persistent spin occupation in Lorentzian EPRL refinement](papers/refinement-growth-and-spectral-gap/README.md)** · [PDF](papers/refinement-growth-and-spectral-gap/a-uniform-relative-spectral-gap-and-persistent-spin-occupation-in-lorentzian-eprl-refinement.pdf) · Revised draft · [Earlier alphaXiv version](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-spin-foam-growth)
 
-How can typical microscopic occupation coexist with vanishing regional correlations in the same leading state?
+Under what conditions does a uniform relative spectral gap coexist with persistent spin occupation and vanishing regional correlations?
 
 **[Spin-uniform bounds and absolute summability for coupled Lorentzian EPRL complexes](papers/spin-uniform-bounds/README.md)** · [PDF](papers/spin-uniform-bounds/spin-uniform-bounds-and-absolute-summability-for-coupled-lorentzian-eprl-complexes.pdf)
 

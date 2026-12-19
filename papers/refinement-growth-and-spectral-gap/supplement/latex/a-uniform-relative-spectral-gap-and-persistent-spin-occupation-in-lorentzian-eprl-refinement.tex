@@ -2,7 +2,7 @@
 \usepackage[letterpaper,margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs}
 \usepackage[hidelinks]{hyperref}
-\newcommand{\papername}{Regulator-independent growth, spectral isolation and typical spin occupation in Lorentzian EPRL refinement}
+\newcommand{\papername}{A uniform relative spectral gap and persistent spin occupation in Lorentzian EPRL refinement}
 \hypersetup{pdftitle={\papername},pdfauthor={Jan Erik Sola Foss}}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
@@ -12,46 +12,46 @@
 \newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
 \setlength{\emergencystretch}{1.6em}
 \raggedbottom
-\title{Regulator-independent growth, spectral isolation and\\typical spin occupation in Lorentzian EPRL refinement}
+\title{A uniform relative spectral gap and\\persistent spin occupation in Lorentzian EPRL refinement}
 \author{Jan Erik Sola Foss}
-\date{19 December 2026}
+\date{20 December 2026}
 \input{figures}
 \begin{document}
 \maketitle
 \begin{abstract}
-A positive density of nonzero spins can coexist with vanishing correlations between regions in the same leading state of a Lorentzian EPRL transfer. We give sufficient conditions for this behavior when every triangle of a two-sphere is repeatedly subdivided into three.
+We give sufficient conditions for a uniform relative spectral gap in the Lorentzian EPRL transfer under repeated one-to-three subdivision of a triangulated two-sphere. At large depth the leading eigenvalue is positive and simple. The second singular value is less than $52\%$ of the first, uniformly in the spin cutoff and real Barbero--Immirzi parameter $\gamma$. The proof assumes local inequalities for the integrated vertex. We reduce a sufficient check to finite matrices with analytical tail bounds.
 
-Under reflection and absolute summability hypotheses, the logarithm of the transfer norm per final face has the same limit for every initial sphere and every joint removal of the spin and refinement cutoffs. Under uniform summability and explicit bounds on the integrated vertex, the leading eigenvalue is positive and simple and the second singular value is less than $0.52$ times the first at large depth, uniformly in real Barbero--Immirzi parameter and spin cutoff. The leading vector approaches a product across the original faces. With a noncancelling overlap, the chance that fewer than a fixed positive fraction of faces carry bounded, nonzero spins from two generations is at most $\exp(-b\,2^j)$ after $j$ rounds.
+The leading vector approaches a product across the original faces, so bounded counting observables in disjoint regions decorrelate. Under additional reflection and overlap hypotheses, a positive fraction of final triangles carry bounded nonzero spins on both new and inherited edges. At fixed $\gamma$, both the error in vector norm and the probability of falling below this fraction are $O(e^{-c2^j})$ after $j$ rounds.
 
-The spectral criterion reduces to finite vertex inequalities with analytical tail bounds. These inequalities remain hypotheses. The gap concerns the counting transfer and does not establish a physical mass gap.
+Even without a gap, reflection and summability give a positive limit for the logarithm of the normalized transfer norm per triangle. All initial triangulations and all joint paths of refinement and cutoff removal give the same limit. The relative gap in the counting norm does not establish a physical mass gap.
 \end{abstract}
 
 \section{What survives refinement?}
-A spin sum can converge on every fixed complex while its growth under refinement still depends on the cutoff. Even a unique growth rate would leave two questions. Does the transfer select one dominant state? If it does, can that state sustain microscopic occupation while correlations between regions disappear?
+Can the newest edges alone account for the growth of a spin foam? We compare the full transfer with the one obtained by freezing all earlier edges at spin zero. The loss in growth gives a test of spin occupation that does not require a spectral gap.
 
-Consider an ordered Lorentzian Engle--Pereira--Rovelli--Livine (EPRL) slab \cite{eprl} with vacuum exterior. Start with a simplicial two-sphere $\Sigma$ of $F$ triangles. Each round joins a new vertex to the three corners of every face, keeping the old edges. Write $f=F3^j$ after $j\ge1$ rounds. Let $N=4,5,\ldots,\infty$ be the common cutoff on doubled spins and fix real $\gamma$. We use the counting norm and divide the transfer $T_{j,N}$ by the all-zero vertex $C_0>0$ per face,
+Consider an ordered Lorentzian Engle--Pereira--Rovelli--Livine (EPRL) slab \cite{eprl} with vacuum exterior. Start with $F$ triangles on a simplicial two-sphere $\Sigma$. Each round joins a new vertex to the three corners of every face, giving $f=F3^j$ faces after $j\ge1$ rounds. Fix real $\gamma$ and a common cutoff $N=4,5,\ldots,\infty$ on doubled spins. With counting norm and all-zero vertex $C_0>0$, set
 \[
  S_{j,N}=C_0^{-f}T_{j,N},\qquad q_{j,N}=f^{-1}\log\norm{S_{j,N}}.
 \]
-Write $S=S_{j,N}$ for this unweighted operator. Section~\ref{sec:local} gives the local hypotheses.
+Write $S=S_{j,N}$ and $\sigma_1\ge\sigma_2\ge\cdots$ for its singular values. Section~\ref{sec:local} specifies the hypotheses.
 
 \begin{theorem}[Common growth rate]\label{th:rate}
-Under H1--H3 there are $p_N$ independent of $\Sigma$ with
+Under H1--H3 there are rates $p_N$ independent of $\Sigma$ with
 \[
  |q_{j,N}-p_N|\le C_\Sigma\rho^j,\qquad
  \rho=1-10^{-12}/6,\qquad p_N\longrightarrow p_\infty .
 \]
-Both iterated limits and every joint path give $p_\infty$. This holds also for the bounded face factors of Section~\ref{sec:mask}, uniformly at fixed upper bound.
+Both iterated limits and every joint path give $p_\infty>0$ for this vertex. Convergence holds also for the face factors of Section~\ref{sec:mask}, uniformly at fixed upper bound.
 \end{theorem}
 
 \splitfigure
 
-Order the vertices of each final triangle by birth, resolving initial ties by a fixed total order. The opposite labels $X_1,X_2$ lie on new spokes and $X_3$ on the inherited edge (Figure~\ref{fig:split}). Trivalent admissibility forces a nonzero spoke if $X_3>0$. Thus
+Order the vertices by birth with a fixed order for initial ties. The opposite edge labels $X_1,X_2$ belong to new spokes and $X_3$ to the inherited edge (Figure~\ref{fig:split}). If $X_3>0$, admissibility forces a nonzero spoke. Thus
 \[
  g_M(X)=\mathbf1\{X_3>0,\ \max_i X_i\le M\},\qquad
  Z_M=\sum_{\rm final\ faces}g_M(X)
 \]
-counts occupation across two generations in a fixed finite spin range. We measure unit vectors by their squared counting-basis amplitudes.
+counts faces occupied across two generations. Probabilities are squared counting-basis amplitudes.
 
 \begin{theorem}[Occupation without spectral isolation]\label{th:occ}
 Under H1--H4 there are finite $M$ and $d,c>0$ independent of $N$ such that for all large $j$ every unit $\psi$ with $S\psi=\lambda\psi$, $|\lambda|=\norm S$, satisfies
@@ -61,34 +61,37 @@ Under H1--H4 there are finite $M$ and $d,c>0$ independent of $N$ such that for a
 \]
 \end{theorem}
 
-\begin{theorem}[Uniform spectral isolation]\label{th:gap}
-Assume real self-adjoint counting sewing on spheres and scalar-corner empty-rim disks, uniform absolute H2 and the local bounds (L) of Section~\ref{sec:leaf}. Beyond a depth depending only on $\Sigma$, $S$ has a simple eigenvalue $+\norm S$ and
+\begin{theorem}[Uniform relative spectral gap]\label{th:gap}
+Assume real self-adjoint counting sewing on spheres and empty-rim disks with scalar corners, uniform absolute H2 and the local bounds (L) of Section~\ref{sec:leaf}. Beyond a depth depending only on $\Sigma$, $+\norm S$ is a simple eigenvalue and
 \[
- \sigma_2(S)/\sigma_1(S)<0.52
+ \sigma_2/\sigma_1<0.52,\qquad 1-\sigma_2/\sigma_1>0.48
  \qquad(\gamma\in\mathbb R,\ 4\le N\le\infty).
 \]
 H3 with the additional decay in Section~\ref{sec:old} can replace uniform H2.
 \end{theorem}
 
-\begin{theorem}[Typical occupation and regional decorrelation]\label{th:typical}
-Under the hypotheses of Theorem~\ref{th:gap} let $\psi$ be the leading unit eigenvector and $X$ the average of scores in $[0,1]$, one per final face, each depending only on that face's three labels. For every $\eta>0$ at large depth, uniformly in $\gamma,N$,
+\begin{theorem}[Factorization and typical occupation]\label{th:typical}
+Assume the hypotheses of Theorem~\ref{th:gap}. Let $\Phi_j$ be the product of unit leading disk vectors on the original faces with shared edges fixed to zero. For a suitable phase of the leading unit vector $\psi$ and each $\eta>0$, uniformly in $\gamma,N$ at large depth,
 \begin{equation}\label{eq:typical}
- \Pr_\psi(|X-\mathbb E_\psi X|\ge\eta)\le2e^{-b_\eta 2^j}.
+ \norm{\psi-\Phi_j}_2\le C_\Sigma e^{-c2^j},\qquad
+ \Pr_\psi(|X-\mathbb E_\psi X|\ge\eta)\le2e^{-b_\eta 2^j},
 \end{equation}
-For counting observables $|A|,|B|\le1$ on disjoint groups of original faces, $|\operatorname{Cov}_\psi(A,B)|\le C_\Sigma e^{-c2^j}$.
-If Theorem~\ref{th:occ} also applies, its $M,d$ satisfy
+where $X$ averages scores in $[0,1]$, one per final face and each a function of that face's three labels. Counting observables bounded by one on disjoint groups of original faces have covariance $O_\Sigma(e^{-c2^j})$. If Theorem~\ref{th:occ} also applies, its $M,d$ satisfy
 \begin{equation}\label{eq:positive}
  \Pr_\psi(Z_M\le df)\le e^{-b2^j}
 \end{equation}
 uniformly in $N$ at fixed $\gamma$.
 \end{theorem}
 
-The first two proofs compare an open disk with the same disk at empty rim. The last two exploit a correction that vanishes between empty spokes and a product comparison that improves at every join. A prescribed vacuum $\Omega$ need have no appreciable leading overlap. Section~\ref{sec:mid} treats the normalized amplitude vector $S\Omega/\norm{S\Omega}$ separately.
+An \emph{inherited} edge need only predate the last round. The probability of any nonzero spin on the \emph{original} edges is at most $\norm{\psi-\Phi_j}_2^2$, since $\Phi_j$ vanishes on that event. Thus \eqref{eq:positive} describes persistent occupation on recent generations even when all original edges have spin zero.
+
+\paragraph{How the proofs fit together.}
+Reflection compares a disk with unrestricted boundary labels to one with empty boundary. This gives the growth rate and the cost of freezing earlier edges without any spectral gap. For the gap, a correction vanishes between states with empty spokes. The gap alone cannot imply concentration (Section~\ref{sec:typical}). We use a product approximation at every subdivision. A prescribed vacuum $\Omega$ may have small overlap with the leading line, so Section~\ref{sec:mid} estimates $S\Omega/\norm{S\Omega}$ separately.
 
 \paragraph{Relation to earlier work.}
-Fixed-label integrability \cite{barrett,kaminski}, convergence after dimension rescaling \cite{miko} and graph-specific radiative estimates \cite{riello,dona,radiative} address different summations. Here the number of independent sums grows, with the original vertex weights specified below. The angular estimate from the companion analysis \cite{companion} is derived in Appendix~\ref{sec:found}. We need a lower bound of the same exponential rate for the signed transfer. Unlike a fixed reflection test \cite{chess}, our reflected disk is chosen for the channel vector being evaluated, even for a singular Gram matrix.
+Fixed-label integrability \cite{barrett,kaminski}, convergence after dimension rescaling \cite{miko} and graph-specific radiative estimates \cite{riello,dona,radiative} address different summations. Here the number of independent sums grows, with the original vertex weights specified below. The angular estimate from the companion analysis \cite{companion} is derived in Appendix~\ref{sec:found}. We need a lower bound of the same exponential rate for the signed transfer. We adapt the reflection test \cite{chess} to the channel vector being evaluated, even for a singular Gram matrix.
 
-Transfer and projector constructions depend on the pairing and the space of boundary data \cite{operator,holonomy,projector}. Our norm optimizes over a new counting space at each depth. Its rate along one family neither imposes cylindrical consistency \cite{cylindrical,embedding,background} nor locates a renormalization fixed point \cite{refine,spinnet,flow,bahr}. It defines no common boundary amplitude of the kind studied in \cite{bruno}. In contrast with concentration from a spatial correlation length \cite{anshu}, \eqref{eq:typical} uses nested cuts without a metric.
+Transfer and projector constructions depend on the pairing and the space of boundary data \cite{operator,holonomy,projector}. Our norm optimizes over a new counting space at each depth. Its rate along one family neither imposes cylindrical consistency \cite{cylindrical,embedding,background} nor locates a renormalization fixed point \cite{refine,spinnet,flow,bahr}. It defines no common boundary amplitude of the kind studied in \cite{bruno}. Spatial correlation length can imply concentration \cite{anshu}. Here \eqref{eq:typical} uses nested cuts without a metric.
 
 Numerical sums over bulk spins \cite{monte}, semiclassical continuum scaling \cite{han} and tests of a quadratic effective action near flat backgrounds \cite{quadratic} probe other regimes. Here individual occupied spins remain bounded in the test, with no saddle or large-spin assumption.
 
@@ -278,11 +281,11 @@ At fixed depth, $2L^{2f}$ times the absolute history sum dominates the differenc
 \input{schedule}
 
 \subsection{The cost of freezing earlier edges}\label{sec:freeze}
-Freeze all older edges to zero on both slices. Each newest star then has three equal spokes by trivalent admissibility. The compressed operator is exactly \eqref{eq:close} with $D_{j,m}$ replaced by $K_m$ and $F$ by $f/3$. Its limiting log norm per face is
+Set every edge present before the last round to spin zero on both slices. Each newest star then has three equal spokes by trivalent admissibility. The compressed operator is exactly \eqref{eq:close} with $D_{j,m}$ replaced by $K_m$ and $F$ by $f/3$. Its limiting log norm per face is
 \[
  h_N=\tfrac13\log\max_m\norm{K_m}.
 \]
-The product test gives the lower bound. The upper bound follows by taking out the maximum to the power $f/3-2$ and summing $\sum_m(m+1)^2\norm{K_m}^2$. This sum is finite since the depth-one corner estimate gives $\norm{K_m}\le C_*(m+1)^{1/2-3\cdot .79}$. The maximum is attained also at infinity.
+The product test gives the lower bound. The upper bound follows by taking out the maximum to the power $f/3-2$ and summing $\sum_m(m+1)^2\norm{K_m}^2$. This sum is finite since the depth-one corner estimate gives $\norm{K_m}\le C_*(m+1)^{1/2-3\cdot .79}$. The maximum is attained also at infinity. For the unweighted transfer, Appendix~\ref{sec:routing} gives $K_0(0,0)=1$ and $|K_0(2,0)|=3\tau_2^3>0$. Thus even the frozen rate satisfies $p_N\ge h_N\ge\tfrac16\log(1+9\tau_2^6)>0$, independently of H4.
 
 For a maximizing $m$, the component of $D_{2,m}u^{\otimes3}$ in the empty first-spoke subspace has norm $\norm{K_m}^3$. H4 gives a nonzero orthogonal component. Applying the zero-rim lower test to nine-face disks yields
 \[
@@ -325,9 +328,9 @@ by the eigenvalue equation, so exponential Markov at either sign of small $t$ su
 \input{vacuum-product}
 
 \section{Physical scope}\label{sec:discussion}
-In this subdivision family $\log\norm T=f(\log C_0+p_\infty)+o(f)$ along joint paths. The binary loop test of Appendix~\ref{sec:routing} gives $p_\infty>0$ even after removing the scalar vertex factor. A per-vertex rescaling shifts the absolute growth coefficient but cancels in the difference between the full and frozen rates.
+Along joint paths $\log\norm T=f(\log C_0+p_\infty)+o(f)$. Independent spin-one loops already give $p_\infty>0$ (Appendix~\ref{sec:routing}). Under H4, freezing earlier edges strictly reduces the growth rate. A per-vertex rescaling cancels in this difference.
 
-The leading state and the normalized vacuum column can both exhibit persistent occupation and regional decorrelation. Their product factors may still contain strong correlations inside a face. The measurement probes recent generations at bounded spin. It measures neither physical distance nor volume. Relating the spectral ratio to a mass or to continuum dynamics would require a physical pairing, a time scale and a comparison across refinements.
+The gap controls powers of one counting operator. The product for the leading vector in \eqref{eq:typical} may differ from that for the vacuum column in \eqref{eq:vacvector}. Each can retain correlations within an original face. Bounded spin occupation gives no lower bound on physical volume. A continuum interpretation requires a physical pairing, a time scale and a comparison across refinements.
 
 Appendix~\ref{sec:cut} bounds information across a cut under weaker assumptions. Appendix~\ref{sec:factor} gives independent vacuum estimates at dilute activity and, at the original activity, for $|\gamma|\ge10^4$.
 

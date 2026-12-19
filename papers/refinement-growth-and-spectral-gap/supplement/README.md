@@ -93,5 +93,5 @@ The paper uses one fixed vacuum routing map from R254. R255–R257 develop coher
 Run from this directory with Tectonic 0.15.0 and its TeX bundle.
 
 ~~~sh
-tectonic --outdir .. latex/regulator-independent-growth-spectral-isolation-and-typical-spin-occupation-in-lorentzian-eprl-refinement.tex
+tectonic --outdir .. latex/a-uniform-relative-spectral-gap-and-persistent-spin-occupation-in-lorentzian-eprl-refinement.tex
 ~~~

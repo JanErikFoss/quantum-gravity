@@ -26,24 +26,20 @@ disjoint groups of original faces vanish uniformly.
 \end{theorem}
 
 \begin{proof}
-Let $X_j$ be the norm of the scalar-corner disk column for empty input.
-Projection onto empty first spokes forces a scalar center and gives
-the product of child vacuum columns. Hence $X_0=1$ and
-$X_{\rm parent}\ge\prod X_{\rm child}$. With scalar corners the rim
-is diagonal. An empty input rim leaves only the vacuum on the routed
-domain, so the normalized operator there has norm one. For nonempty
-admissible rims let $e_j$ bound the routed operator into all outputs
-in that rim in $X_j$ units.
+Let $X_j$ be the vacuum column norm of the scalar-corner disk.
+Projecting onto empty first spokes forces a scalar center, so
+$X_0=1$ and $X_{\rm parent}\ge\prod X_{\rm child}$.
+The rim is diagonal. An empty rim forces vacuum input by routing,
+giving norm one in $X_j$ units. For nonempty rims let $e_j$ bound
+the routed operator in these units, retaining all outputs.
 
-Fix the expanded connectors and the diagonal rim labels at each stop.
-Inside each stopped disk keep its local routing constraints, relaxing
-any constraints between the disks. Restriction back to the actual
-input space is contractive. The independent stopped operators therefore
-cost at most the product of their $X_j$'s provided $e_j\le1$, even
-on coherent superpositions. Their norms telescope by the product
-lower bound. On the other seams the weighted estimate of
-Section~\ref{sec:spectral} applies unchanged. Thus $F_j$ and $\delta_j$
-remain valid and
+Fix the expanded connectors and stopped rim labels. Relax routing
+between stopped disks but retain it within each. Restriction back
+to the actual inputs is contractive. If $e_j\le1$ the tensor product
+therefore costs at most the product of the $X_j$'s, even on
+entangled inputs. These bounds telescope. The weighted estimate
+of Section~\ref{sec:spectral} on all remaining seams preserves
+$F_j,\delta_j$ and gives
 \[
  1\le X_{\rm parent}/\prod X_{\rm child}\le1+\delta_j .
 \]
@@ -61,22 +57,19 @@ $m=2^{j-4}$ and $j\ge4$,
 \]
 using $4(1/40)^{3m}\le\tfrac14(.2)^{2m}$ at the next step.
 
-In units of the product of original disk $X_j$'s, the scalar old
-connector term sends the vacuum to the displayed unit product.
-On $\Pi_+$ the old seam must be nonempty. It touches at least two
-original faces, giving norm at most $e_j^2$ on the orthogonal sum
-of seam blocks. All other connector terms together cost at most
+Divide by the product of the original disk column norms. With all
+original connectors scalar, the vacuum gives the unit product
+in \eqref{eq:vacvector}. On $\Pi_+$ some original edge is occupied
+and touches two faces, so the orthogonal sum of rim blocks costs
+at most $e_j^2$. All other assignments together cost at most
 $\varepsilon_j$ by Lemma~\ref{lem:split}. Thus the vacuum norm
-is at least $1-\varepsilon_j$ in these units and the first ratio in
-\eqref{eq:vacgram} is at most
-$(e_j^2+\varepsilon_j)/(1-\varepsilon_j)$. Normalizing the vacuum
-vector costs at most $2\varepsilon_j$ in distance from the product.
-Expanding the Gram form gives error at most twice the ratio plus its
-square. H3 and density of finite-support routed states extend the
-comparison to infinite cutoff. For unit vectors the total variation
-distance after counting measurement is at most the vector distance
-by Cauchy--Schwarz. The covariance error is at most six times the
-total variation distance.
+is at least $1-\varepsilon_j$, its normalized vector is within
+$2\varepsilon_j$ of the product, and the ratio in \eqref{eq:vacgram}
+is at most $r=(e_j^2+\varepsilon_j)/(1-\varepsilon_j)$.
+Expanding the Gram form costs at most $2r+r^2$. H3 and density
+of finite-support routed inputs give the infinite-cutoff result.
+By Cauchy--Schwarz total variation is bounded by the unit vector
+distance, and the covariance error by six times that distance.
 \end{proof}
 
-Inserting $\Pi$ into the intermediate sum would delete $\Pi S^*(1-\Pi)S\Pi$. The routed input excludes, for example, a loop created inside a previously empty face. The product in \eqref{eq:vacvector} varies with $j,N$. No common continuum space is presumed.
+Routing excludes a new loop inside a previously empty face. Imposing it also on the intermediate sum would incorrectly drop $\Pi S^*(1-\Pi)S\Pi$.
