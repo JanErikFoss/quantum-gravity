@@ -2,7 +2,13 @@
 
 20 December 2026 · [Revised manuscript](../a-uniform-relative-spectral-gap-and-persistent-spin-occupation-in-lorentzian-eprl-refinement.pdf) · [Replay instructions](README.md) · [Earlier alphaXiv version](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-spin-foam-growth)
 
-Theorem 3 bounds the singular-value ratio by 0.52, giving a relative gap greater than 0.48. Theorem 4 needs the product estimate **at every join**. Check the phase choice in passing from projections to unit vectors and distinguish the leading vector from the vacuum column in Theorem 6. The estimates below are internal checks. Independent verification of the integrated vertex inputs is still needed.
+Theorem 3 gives **σ₂/σ₁ < 0.52**, hence a relative gap above 0.48, subject to the integrated vertex bounds (L) and the sewing and summability hypotheses. Theorem 4 uses a product approximation at every join. Only the occupation conclusion needs the additional overlap test.
+
+| If this check remains open | What can still be assessed independently |
+| --- | --- |
+| Uniform integrated inequalities (L) | Theorem 1 gives growth under H1–H3. Theorem 2 adds H4 for occupation. Appendix C supplies a sufficient finite test. An enclosure at one value of γ cannot give uniformity over real γ. |
+| Noncancellation in H4 | Spectral isolation, vector factorization and concentration about the actual mean under Theorem 3. A positive lower bound on that mean needs its own argument. |
+| Vacuum preparation | The leading-state results concern an eigenvector. Theorems 5–6 treat the normalized vacuum column independently. |
 
 ## Where a referee can make the most difference
 
@@ -14,7 +20,7 @@ Theorem 3 bounds the singular-value ratio by 0.52, giving a relative gap greater
 | Probability | Section 4.5 | Under the comparison state the shared labels must be deterministic. Check the absolute error at each tilt, the reduction of its argument by three, and both orders of the auxiliary limits. |
 | Spin-foam refinement | Section 5 | Are the prescribed midpoint law and the routed return computed with the full intermediate space? |
 
-The strongest claims to challenge first are the uniformity in real γ and in the common cutoff, and the application of the explicit local criterion to the integrated model. A counterexample to an overlap premise would affect the corresponding occupation claim separately. A failed sufficient upper bound alone would leave the actual spectral ratio undecided.
+In Section 4.4, extend each finite matrix by zero at fixed depth. The singular values and the supremum of the Rayleigh quotient then converge by H3. Check that the lower bound survives division by the disk norms and that the projection estimate is uniform before sending the power to infinity. A failed sufficient test in Appendix C leaves the actual spectral ratio undecided.
 
 ## What would break each claim?
 
@@ -51,7 +57,7 @@ The recurrence counterexample in the code isolates the two inequalities alone. E
 The [local estimate guide](estimates.md) separates the analytical propagation from the integrated leaf inequalities. The upper bound 0.52 is sufficient. It gives neither the optimum ratio nor a particle mass.
 
 1. Reconstruct a weighted leaf in both directions with all channel copies. A positive witness for the squared matrix need not give the same unweighted row bound. Check the product of square roots before taking the global Schur estimate.
-2. At a stopped disk verify that fixing the rim yields orthogonal blocks. A freely open channel would invalidate the two-incidence Cauchy argument. At a multiple parent with three active corners include center dimension one in the table excess.
+2. At a stopped disk verify that fixing the rim yields orthogonal blocks. A freely open channel would invalidate the two-incidence Cauchy argument. For three active corners, retain the scalar center term in the multiple-corner bound in Appendix B.
 3. Compare the old-vertex bound with a valence-three vertex. On the small part check the cost of counting both assignments and weights. On the large part retain the growing corner exponent before taking a supremum. The negative exponential must dominate the absolute prefactor.
 4. For the vacuum return retain every intermediate label. A prematurely inserted coarse projection can falsely give rank one. Test the routing rule at every ancestor, including the case of a new loop inside an empty parent.
 5. The alternative growth argument in Section 4.4 requires identical ordered disk norms after relabeling. Section 3 provides the independent reflection route under H1–H3. A gap by itself supplies no uniform vacuum overlap.

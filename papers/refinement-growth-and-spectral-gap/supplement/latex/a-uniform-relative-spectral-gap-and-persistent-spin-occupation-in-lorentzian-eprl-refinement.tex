@@ -19,11 +19,11 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We give sufficient conditions for a uniform relative spectral gap in the Lorentzian EPRL transfer under repeated one-to-three subdivision of a triangulated two-sphere. At large depth the leading eigenvalue is positive and simple. The second singular value is less than $52\%$ of the first, uniformly in the spin cutoff and real Barbero--Immirzi parameter $\gamma$. The proof assumes local inequalities for the integrated vertex. We reduce a sufficient check to finite matrices with analytical tail bounds.
+We derive a uniform relative spectral gap from local bounds on the Lorentzian EPRL vertex under repeated one-to-three subdivision of a triangulated two-sphere. At sufficiently large depth the transfer has a simple positive leading eigenvalue and its second singular value is less than $52\%$ of the first. The depth threshold is uniform in the spin cutoff and real Barbero--Immirzi parameter $\gamma$. The local inequalities remain hypotheses. We give a sufficient test using finite matrices and analytical tail bounds.
 
-The leading vector approaches a product across the original faces, so bounded counting observables in disjoint regions decorrelate. Under additional reflection and overlap hypotheses, a positive fraction of final triangles carry bounded nonzero spins on both new and inherited edges. At fixed $\gamma$, both the error in vector norm and the probability of falling below this fraction are $O(e^{-c2^j})$ after $j$ rounds.
+The leading vector approaches a product across the original faces. Bounded counting observables on disjoint groups of these faces therefore decorrelate. Under additional reflection and overlap hypotheses, a positive fraction of final triangles carry bounded nonzero spins on both new and inherited edges. At fixed $\gamma$, both the error in vector norm and the probability of falling below this fraction are $O(e^{-c2^j})$ after $j$ rounds.
 
-Even without a gap, reflection and summability give a positive limit for the logarithm of the normalized transfer norm per triangle. All initial triangulations and all joint paths of refinement and cutoff removal give the same limit. The relative gap in the counting norm does not establish a physical mass gap.
+Reflection and summability give a separate result without assuming a gap. After removing the all-zero vertex factor, the logarithm of the transfer norm per final triangle has the same positive limit for every initial triangulation and every joint path of refinement and cutoff removal. The relative gap in the counting norm does not establish a physical mass gap.
 \end{abstract}
 
 \section{What survives refinement?}
@@ -96,9 +96,11 @@ Transfer and projector constructions depend on the pairing and the space of boun
 Numerical sums over bulk spins \cite{monte}, semiclassical continuum scaling \cite{han} and tests of a quadratic effective action near flat backgrounds \cite{quadratic} probe other regimes. Here individual occupied spins remain bounded in the test, with no saddle or large-spin assumption.
 
 \section{Transfer and hypotheses}\label{sec:local}
-A label $n$ means spin $n/2$ of dimension $n+1$. Every vertex has a connector label. Each edge with endpoint connectors $b,c$ carries input and output labels $x,z$ and a channel in an orthonormal basis of $\Inv(x,z,c,b)$. Use the same intrinsic leg order on both incidences and sew by the full bilinear identity. Each admissible face has a unique normalized trivalent singlet on each end. Inadmissible terms vanish.
+An integer label $0\le n\le N$ means spin $n/2$ of dimension $n+1$. A seam state assigns a label to each edge of the refined sphere. On each face the three labels satisfy the triangle inequalities and have even sum, giving a unique trivalent singlet up to phase. Use normalized singlets. The transfer acts on $\ell^2$ of these assignments with counting measure. Extend by zero on inadmissible assignments and beyond the cutoff.
 
-The elementary tensor (leaf) is the integrated four-simplex on the complete five-node graph. The two end nodes share a vacuum link. They connect to the other three nodes by the input and output triples. The remaining triangle carries the three connectors, each opposite its corresponding edge. Use the unshifted lowest-type wedges of Appendix~\ref{sec:wedge}, real all-outgoing singlets and unitary dualities. Pin one frame, give the compact fiber mass one and use $\sinh^2 r\,dr\,d\Omega/(4\pi)$ on the quotient. Divide each leaf by $C_0$, include $[(x+1)(z+1)]^{1/4}$ per incident edge and sum each connector once with its dimension.
+Sum a connector label at each vertex with the same cutoff. For an edge with input and output $x,z$ and endpoint connectors $b,c$, sew the two incident faces by the identity in a complete real orthonormal basis of $\Inv(x,z,c,b)$. Both copies use the same intrinsic leg order. No additional cutoff acts on this channel space.
+
+The elementary tensor (leaf) is the integrated four-simplex on the complete five-node graph. The two end nodes share a vacuum link. They connect to the other three nodes by the input and output triples. The remaining triangle carries the three connectors, each opposite its corresponding edge. Use the unshifted lowest-type wedges of Appendix~\ref{sec:wedge}, real all-outgoing singlets and unitary dualities. Pin one frame, give the compact fiber mass one and use $\sinh^2 r\,dr\,d\Omega/(4\pi)$ on the quotient. Divide each leaf by $C_0$ and include $[(x+1)(z+1)]^{1/4}$ per incident edge. Thus an edge contributes $[(x+1)(z+1)]^{1/2}$ after sewing. Each vertex contributes its connector dimension once.
 
 \paragraph{Open disks.}
 Keep all three rim channel indices, the six rim labels and the three corner connectors fixed. The remaining tensor $B_j$ acts between the two interior seam spaces. With corners $a,b,c$ and new center $s$ of dimension $U=s+1$, a block at fixed new spoke labels is
@@ -138,7 +140,7 @@ $D_{j,m}=\sqrt{m+1}\,B_j|_{\rm empty\ rim,\,m}$ and $K_m=D_{1,m}$.
 For each maximizer of $\norm{K_m}$, including at infinite cutoff, require a maximizing unit right vector $u$ such that $D_{2,m}u^{\otimes3}$ has a nonzero component outside the subspace with the first three spokes empty. The input is embedded with these spokes empty. Appendix~\ref{sec:routing} reduces the overlap to a paired row with explicit phase requirements.
 
 \paragraph{Status of the inputs.}\label{sec:status}
-The growth proof uses H1--H3. H4 adds a positive density. The spectral comparison uses the local bounds (L) of Section~\ref{sec:leaf} without H4. Appendix~\ref{sec:localtail} reduces a sufficient test for (L) to finite matrices. The outstanding model checks are the integrated inequalities and the identifications of ordered channels, particularly in H1 and H4. Neither is inferred from numerical sampling.
+The growth proof uses H1--H3. Adding H4 bounds the mean occupation without assuming a gap. The gap and vector estimates use self-adjoint sewing, uniform H2 and (L) from Section~\ref{sec:leaf}. They require no overlap. With (L), H4 reduces to the zero-connector test in Section~\ref{sec:zeroonly}. Applying all four theorems to the integrated model still requires the ordered phase identifications and the inequalities (L).
 
 \section{Growth and the cost of freezing earlier spins}\label{sec:diskrates}
 \subsection{Two bounds from one disk}
@@ -271,10 +273,10 @@ For finite boxes $N,N'$ the squeeze gives
 \[
  |p_N-p_{N'}|\le 2C_\Sigma\rho^j+|q_{j,N}-q_{j,N'}|.
 \]
-Choose $j$ first, then apply H3. The norms are at least one, so the rates are Cauchy. Passing to the limit at each fixed $j$ gives the same estimate at $N=\infty$.
+Fix large $j$ before applying H3. Since the norms are at least one, the rates are Cauchy. Taking $N\to\infty$ at each fixed $j$ preserves the estimate for the log norm per face.
 
 \paragraph{Repeated face factors.}\label{sec:mask}
-Multiply every leaf by the same $a(X)b(Y)$ on the two seam triples, with $0\le a,b\le L$ and both one on $(n,n,0)$. The reflected base is unchanged, the paired children still agree and the first five joins cost an additional factor bounded in terms of $L$. No later estimate charges the weights again. The lower test uses separate left and right vectors, allowing $a\ne b$.
+Multiply every leaf by $a(X)b(Y)$ on the two seam triples, with the same $0\le a,b\le L$ throughout and both one on $(n,n,0)$. This preserves the reflected base and equality of the paired children. Only the first five joins incur an $L$-dependent cost. Separate left and right tests allow $a\ne b$.
 
 At fixed depth, $2L^{2f}$ times the absolute history sum dominates the difference for pointwise convergent factors, uniformly over subboxes. H3 gives convergence in Hilbert--Schmidt norm. Approximate the rates at one large fixed depth to obtain continuity along these sequences uniformly in $N$. This proves Theorem~\ref{th:rate}.
 
@@ -291,14 +293,14 @@ For a maximizing $m$, the component of $D_{2,m}u^{\otimes3}$ in the empty first-
 \[
  p_N\ge\tfrac19\log\norm{D_{2,m}}>\tfrac13\log\norm{K_m}=h_N .
 \]
-The hard projection is an allowed repeated factor. By Theorem~\ref{th:rate} both rates converge to their infinite-cutoff values and the strict inequality holds there too. The remaining finite set of cutoffs has positive minimum gap. Hence $\Delta=\inf_N(p_N-h_N)>0$.
+The freezing projection is an allowed repeated factor. Both rates thus converge as $N\to\infty$, with $p_\infty>h_\infty$. The finitely many remaining gaps are positive, so $\Delta=\inf_N(p_N-h_N)>0$.
 
-For positive integers $n$, take $a=b=\exp(-ng_n/2)$. These converge pointwise to the hard projection on admissible triples. The uniform continuity statement of Section~\ref{sec:mask} along this sequence gives a fixed finite $M$ and $\tau>0$ such that at all sufficiently large depths
+As $n\to\infty$, $a=b=\exp(-ng_n/2)$ converge pointwise to the freezing projection. By Section~\ref{sec:mask} there are finite $M$ and $\tau>0$ such that at all large depths
 \begin{equation}\label{eq:tilt}
  \frac{\norm{e^{-\tau Z_M/2}S e^{-\tau Z_M/2}}}{\norm S}
  \le e^{-\Delta f/2}.
 \end{equation}
-Indeed choose $M=\tau=n$ with limiting rate error below $\Delta/4$, then bound the two depth errors by $\Delta/8$ each.
+Choose $M=\tau=n$ with rate error below $\Delta/4$, then take each depth error below $\Delta/8$.
 
 \paragraph{Probability and mean.}
 Set $d=\Delta/(4\tau)$ and $Q_0=\mathbf1\{Z_M\le df\}$. Undo the weights in \eqref{eq:tilt} on the range of $Q_0$ only. Then

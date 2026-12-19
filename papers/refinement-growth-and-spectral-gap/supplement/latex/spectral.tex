@@ -1,13 +1,12 @@
 \section{Spectral isolation and concentration}\label{sec:spectral}
 \subsection{Local bounds (L)}\label{sec:leaf}
-Here $a,b,c,s$ denote dimensions. A corner is active above dimension one. Write $l\le m\le H$ for the sorted corners. At scalar corners the leaf is diagonal with unique channels. Require unit empty entry and all other magnitudes at most $.262$. For active triples let $A(u,v,\alpha)$ be the integrated leaf including the quarter weights on input and output triples $u,v$ and all channel copies $\alpha$. Require, for some $w>0$,
+Write $l\le m\le H$ for the sorted corner dimensions $a,b,c$. A corner is active above dimension one. With none active, the leaf is diagonal with unique channels. Require unit empty entry and all other magnitudes at most $.262$. Otherwise let $A(u,v,\alpha)$ be the integrated leaf with quarter weights on seam triples $u,v$ and channels $\alpha$. Require, for some $w>0$,
 \begin{equation}\label{eq:schurleaf}
  \sum_{v,\alpha}|A(u,v,\alpha)|^2 w(v)\le F_0(a,b,c)^2 w(u)
 \end{equation}
-and the same bound with $u,v$ exchanged and the same weight.
-The witness may depend on the ordered corners and cutoff. The following bounds must hold uniformly in both orientations and real $\gamma$.
+and its reverse with the same $w$. The targets are uniform in both orientations, all finite cutoffs and real $\gamma$. The weight may vary with the ordered corners, cutoff and $\gamma$.
 
-For a single active corner take $F_0=c_H H^{-3/4}$. In thousandths the coefficients for $H=2,\ldots,31$ are
+For one active corner take $F_0=c_H H^{-3/4}$. For $H=2,\ldots,31$ the values of $1000c_H$ are
 \[
 \begin{array}{rrrrrrrrrrrrrrr}
 490&610&409&400&375&376&358&367&361&375&394&419&403&415&425\\
@@ -29,16 +28,16 @@ $H$ & $F_0$ for $l>1$ & $1000c_{1,m,H}$ in order $m=2,\ldots,H$\\
 \bottomrule
 \end{tabular}
 \end{center}
-Dividing the integers in the last column by $1000H$ gives bounds no larger than those in the second column. Appendix~\ref{sec:localtail} gives analytical tail bounds. The remaining finite inequalities concern the integrated vertex and are assumed here.
+After division by $1000H$ the last column also fits under the second. Appendix~\ref{sec:localtail} bounds the tails analytically. The finite vertex tests remain open.
 
 \subsection{Sewing and the ordered recursion}\label{sec:ordered}
-In a finite box expand each connector sum until reaching a disk with scalar corners or a leaf. A stopped disk is diagonal on its rim. Fix those labels, take the norm of the tensor product of independent interiors, then the supremum over orthogonal blocks.
+Expand in a finite box until reaching scalar-corner disks or leaves. Each stopped disk is diagonal on its rim. At fixed rim labels take the product norm of the interiors, then the supremum over orthogonal blocks.
 
 For the remaining absolute contraction $M$ use $W=\prod_f\sqrt{w_f(u_f)}$ over active leaves. At fixed input, each free output or channel index occurs in exactly two distinct tensors. Apply Cauchy--Schwarz in that index, replacing each tensor by its partial Euclidean norm. Iterating with the factored ratio of output to input weights gives $MW\le bW$, where $b$ is the product of the bounds in \eqref{eq:schurleaf}. Fixed labels only restrict the sums. Reversing gives $M^\top W\le bW$, whence
 \[
  \norm{Mx}^2\le b\sum_{i,j} W_i M_{ij}|x_j|^2/W_j\le b^2\norm x^2.
 \]
-This step would fail for an unpaired free channel. Sum the norms over connector assignments only after this comparison.
+An unpaired free channel would invalidate this step. Only now sum over connector assignments.
 
 Use $\Lambda_j=\norm{D_{j,0}}$ as the empty-rim disk unit, respecting each child's order. With scalar corners, compression to empty first spokes forces a scalar center and gives exactly the product of the child operators. Hence the parent norm dominates their product. Set $F_j(1,1,1)=1$. The active-triple bound and the active-center correction for scalar parents in child-product units are respectively
 \begin{align}
@@ -46,7 +45,7 @@ Use $\Lambda_j=\norm{D_{j,0}}$ as the empty-rim disk unit, respecting each child
  \label{eq:ordered}\\
  \delta_j&=\sum_{s\ge2}s F_j(1,1,s)^3 .\label{eq:charge}
 \end{align}
-The induction below keeps stopped blocks within their empty-rim norms. Extending the positive sums to infinity only increases the bounds.
+Here $s$ is the center dimension. Positivity permits extension to infinity. We verify the stopped bounds below.
 
 Write $t_j$ for the largest active bound after multiplication by
 $H^{3/4}$ on singles and $H$ otherwise. For a single parent of maximum
@@ -175,18 +174,12 @@ The large-dimension bound applies on the full space and uses the uniform angular
 Suppose instead that the active bounds in (L) also hold with a factor $CH^{-.03}$, possibly with different Schur witnesses. A largest corner occurs in two active children with maxima at least as large. Their gains double at each join by the same convergent sums. After seven joins $.03\cdot2^7>3$. Retain three extra powers in one such child. With ordinary bounds in the others, the new coefficient obeys $K_{j+1}\le(t_j+3t_j^2)K_j$. Thus $abc$ times the active cost is bounded by $H_j^*=O(e^{-c2^j})$. Share the latter factor over at most three vertices per face. For $H_j^*\le1$ a vertex of valence $k$ costs $\sum_{d\ge2}d^{1-k}(H_j^*)^{k/3}\le2H_j^*/3$. All nontrivial assignments together cost at most $\exp(2VH_j^*/3)-1$.
 
 \begin{proof}[Proof of Theorem~\ref{th:gap}]
-Divide by the product of original disk norms. With all old connectors
-scalar, the empty old seam gives their normalized tensor product.
-A nonempty old edge touches two distinct disks, so all other blocks
-cost at most $.515^2$. The secondary singular value is at most $.515$.
-By Lemma~\ref{lem:split} choose depth with $\varepsilon_j<.002$.
-The leading positive Rayleigh quotient is at least $.998$ and
-the second singular value at most $.517$ in the same units.
-Their ratio is below $.52$. H3 passes the estimates to the infinite box.
+Divide by the product of original disk norms. With all original connectors scalar, the empty seam gives the normalized tensor product. Every other block costs at most $.515^2$ since an occupied edge touches two disks. The second singular value is therefore at most $.515$. Choose $\varepsilon_j<.002$ by Lemma~\ref{lem:split} or its alternative. After perturbation the product of leaders has Rayleigh quotient at least $.998$, whereas $\sigma_2\le.517$ in these units. Hence the leading eigenvalue is positive and simple, with $\sigma_2/\sigma_1\le.517/.998<.52$.
+
+The disk norms are at least one. At fixed depth H3 gives operator norm convergence after zero extension. The two singular values and the supremum of the Rayleigh quotient are $1$-Lipschitz, so the lower bound and strict gap persist at $N=\infty$.
 \end{proof}
 
-For the leading projection $P$, the spectral theorem gives
-$\norm{(S/\norm S)^m-P}\le .52^m$ for $m\ge1$. The same disk comparison also controls the direction of $P$, as required next.
+The spectral theorem gives $\norm{(S/\norm S)^m-P}\le .52^m$ for the leading projection $P$. Taking $N\to\infty$ at fixed $m$, then $m\to\infty$, yields convergence of the projections as well.
 
 \paragraph{An independent check on growth.}
 If the scalar disks at each height are isometrically equivalent in every ordering, \eqref{eq:pinbound} bounds the increment of $3^{-j}\log\Lambda_j$ between zero and $3^{-j-1}\log(1+\delta_j)$. Uniform summability, H3 and the sphere comparison then give the joint limit independently of reflection.

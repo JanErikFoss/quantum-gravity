@@ -101,31 +101,19 @@ bound and the Schur test prove the estimate.
 
 \paragraph{A finite sufficient test.}
 Choose $H_0\ge256$ with $256K H_0^{-.038625}\le.400$.
-The first lemma covers all active triples with $H\ge H_0$,
-including the stronger surplus power with a finite prefactor.
+Lemma~\ref{lem:tail} then gives a bound no larger than $.400/H$ for $H\ge H_0$, sufficient for both active classes. The exponent $1.038625$ also allows the extra power $.03$ in Section~\ref{sec:old} with a finite prefactor.
 For each remaining ordered triple choose $R\ge8H$ and test
 \[
                    \norm{G_R}+E(H,R)\le p^2 ,
 \]
-where $p$ is its target in (L). In the scalar case remove the
-isolated unit vacuum entry first and use $p=.262$.
+where $p=F_0(a,b,c)$ in \eqref{eq:schurleaf}. For three scalar corners check the unit vacuum entry separately, remove its row and column and use $p=.262$. To obtain a uniform test one can exhibit a symmetric nonnegative matrix $B_R$ dominating $G_R(\gamma)$ entrywise for all real $\gamma$, and check $\norm{B_R}+E(H,R)\le p^2$ with the same $K$ for every $\gamma$. This follows by taking absolute values in the Rayleigh quotient.
 Terminal exchange gives a symmetric nonnegative $G$. At each
 finite cutoff the same norm bound holds by compression. On every
 connected component a nonnegative symmetric matrix admits a
 strictly positive eigenvector for its largest eigenvalue, with
 unit weights on zero rows. These vectors together furnish the two
 Schur inequalities. The witnesses may depend on the cutoff since
-the proof uses them only in finite boxes. H3 passes the resulting
-operator bounds to the infinite box. A symmetric entrywise upper
-matrix may be used in this test by taking absolute values in the
-Rayleigh quotient.
+the proof uses them only in finite boxes. H3 passes the resulting operator bounds to the infinite box.
 
 \paragraph{Status of the model-specific check.}
-This is a sufficient route to (L), independent of the sharper
-band estimates in the companion code. No numerical value for the
-angular constant $K$ or completed set of finite tests with this
-error allowance is asserted. A matrix saturating a target may need
-a sharper tail comparison. The archived bounds instead split the
-integrated comparison by dimension and exploit additional angular
-and fusion information. The spectral conclusions in this paper
-remain conditional on the stated local inequalities.
+No numerical value of $K$ or complete set of uniform finite bounds is asserted here. If the test fails, its tail allowance or entrywise majorant may be too large. The archived calculations use sharper estimates on separate dimension ranges. The spectral results remain conditional on (L).
