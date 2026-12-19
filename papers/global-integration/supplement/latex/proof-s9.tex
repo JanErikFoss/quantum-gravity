@@ -172,26 +172,48 @@ Reject an endpoint minimizer. For each link edge $j$, including the rim and the 
 
 \newpage
 \begin{aproposition}[Selecting by the measured squared lengths]\label{app:retain}
-Fix $b\ne0$ as in Theorem~\ref{avoid}. Then \eqref{retain} holds with one constant $c_{\mathcal I,b}>0$ for all $T\in\mathcal I$ and an error tending to zero at each fixed $T$. In particular
+Fix the preparation and $T>0$. Under Theorem~\ref{global} with $Z>0$, \eqref{least} holds and $L(a)>0$ for every $a>0$ exactly when $\rho_c/\rho>0$ almost everywhere for $\rho\,dX$. On the one-link patch of Theorem~\ref{avoid} with $b\ne0$, \eqref{retain} holds with one constant $c_{\mathcal I,b}>0$ for $T\in\mathcal I$ and an error tending to zero at each fixed $T$. In particular
 \[
  \inf_{T\in\mathcal I} p_{\rm curv}\ \ge\ \inf_{T\in\mathcal I} p_{\rm vac}>0 .
 \]
 \end{aproposition}
 \begin{proof}
-Write $E_\alpha=E_\alpha[1]$ and $\beta=\beta_{\mathcal I}$. In the limiting law let $\rho$ be the density in $X$ and $\rho_c$ the density restricted to passing the test, without renormalization. By Theorem~\ref{packet} and \eqref{curvprob},
+\emph{The two densities.}
+Write $E_\alpha=E_\alpha[1]$. Let $R=\sum_\alpha |E_\alpha|^2$ and let $R_c$ restrict that sum to the regular common branches with $\kappa_\alpha(X)>0$. Theorem~\ref{packet} and the test in \eqref{curvprob} give
 \[
- R=\sum_\alpha |E_\alpha|^2,\qquad
- \rho=2|b|^2 R/Z,\qquad \rho_c\ge 2|b|^2|E_{\rm vac}|^2/Z .
+ \rho=2|b|^2 R/Z,\qquad \rho_c=2|b|^2 R_c/Z,\qquad
+ h_c=\rho_c/\rho=R_c/R\quad(\rho>0).
 \]
-Here the distinguished regular branch has nonzero deficit throughout $U$. Theorem~\ref{app:tail} bounds $R\le M$ on $\supp b$ uniformly on $\mathcal I$ and gives continuity of $Z$. By Theorem~\ref{avoid}, $Z$ has a positive minimum there. Thus $\rho$ is uniformly bounded. The set $B_\eta$ in Theorem~\ref{avoid} has $\rho$-probability at most $D\eta^\beta$ with $D=\max\{1,A_{\mathcal I}\sup_{T\in\mathcal I}\|\rho\|_\infty\}$.
+Set $h_c=0$ where $\rho=0$. The factor $|b|^2$ cancels from the conditional probability. The packet window $w$ drops out by Plancherel. The distribution of $X$ still depends on $b$.
 
-For $0\le q(X)\le1$ let $a=\int q\rho$. If $a>0$ choose $\eta=(a/(2D))^{1/\beta}$. Outside $B_\eta$ the vacuum density alone is at least $(\eta^2/M)\rho$. Hence
+Let $\rho_J,\rho_{c,J}$ be the corresponding finite-$J$ densities, the second of total mass $\mathbb P_J(\mathcal C_J)$. Both converge in $L^1(dX)$. Indeed the common normalization divided by $D_J^2$ tends to $Z$ by \eqref{gram}. Multiplication by the moving test indicator cannot increase the $L^1$ error in Theorem~\ref{packet}. Against its limit the indicators converge almost everywhere by Proposition~\ref{app:observables} and the threshold comparison after \eqref{curvprob}. Dominated convergence, summation over the signed branches and integration in $v$ give the two assertions. No pointwise convergence of conditional probabilities is needed.
+
+\emph{Exact optimization.}
+For $0\le q(X)\le1$ with $\int q\rho=a$ and every $0\le t\le1$,
+\[
+ \int q\rho_c=ta-\int q(t\rho-\rho_c)\ \ge\ ta-\int(t\rho-\rho_c)_+ .
+\]
+Choose a quantile $t$ with $\mathbb P_\rho(h_c<t)\le a\le\mathbb P_\rho(h_c\le t)$, where $\mathbb P_\rho$ has density $\rho$. Such a value exists by right continuity of the distribution function, using $t=0,1$ at the two endpoints. Take $q=1$ below $t$, zero above and a constant fraction of the level set to reach $a$. This attains equality. The minimum is zero precisely when the zero set of $h_c$ has $\rho$-mass at least $a$.
+
+The same argument gives the finite-$J$ minimum with $\rho_J,\rho_{c,J}$. Since the positive part is 1-Lipschitz,
+\[
+ \sup_{0\le a\le1}|L_J(a)-L(a)|
+ \le \norm{\rho_J-\rho}_1+\norm{\rho_{c,J}-\rho_c}_1\longrightarrow0.
+\]
+This proves \eqref{least} even with atoms in the distribution of $h_c$. The absolute error need not be small relative to a vanishing share.
+
+\emph{A positive lower bound on the one-link patch.}
+Here $\rho_c\ge 2|b|^2|E_{\rm vac}|^2/Z$. Theorem~\ref{app:tail} bounds $R\le M$ on $\supp b$ uniformly on $\mathcal I$ and gives continuity of $Z$. By Theorem~\ref{avoid}, $Z$ has a positive minimum there. Thus $\rho$ is uniformly bounded. Write $\beta=\beta_{\mathcal I}$. The exceptional set $B_\eta$ in Theorem~\ref{avoid} has $\rho$-probability at most $D\eta^\beta$ with $D=\max\{1,A_{\mathcal I}\sup_{T\in\mathcal I}\|\rho\|_\infty\}$.
+
+For $a=\int q\rho>0$ choose $\eta=(a/(2D))^{1/\beta}$. Outside $B_\eta$ the vacuum density alone is at least $(\eta^2/M)\rho$. Hence
 \[
  \int q\rho_c\ \ge\ \int q\,\frac{2|b|^2|E_{\rm vac}|^2}{Z}
  \ \ge\ \frac{\eta^2}{M}\big(a-D\eta^\beta\big)
  =\frac{a^{1+2/\beta}}{2M(2D)^{2/\beta}} .
 \]
-The bound extends to $a=0$, and $q=1$ gives the claim for $p_{\rm vac}$.
-
-For fixed $T$ the finite-$J$ normalization tends to $Z$ by \eqref{gram} after division by $D_J^2$. Both normalized marginals (total and restricted, with the same denominator) converge in $L^1(dX)$. For the restricted one, first multiply the packet densities by the moving test indicator. The $L^1$ error in Theorem~\ref{packet} cannot increase. Against the limiting density the indicators converge by Proposition~\ref{app:observables} and the threshold comparison after \eqref{curvprob}. Dominated convergence and integration over $v$ give the assertion. Thus both integrals against $q_J$ change by $o(1)$ uniformly in the rule. The power of $a$ is Lipschitz on $[0,1]$, proving \eqref{retain}. The selection acts on outcomes of the same instrument. Varying the prepared window $b$ with $J$ would require control of the input error for that family.
+Taking $q=1$ gives the claim for $p_{\rm vac}$. Minimizing gives the same lower bound for $L(a)$, also at zero. Use \eqref{least} at $a=\mathbb E_J q_J$ to obtain \eqref{retain}.
 \end{proof}
+
+\begin{aremark}[Checking the normalization in \eqref{least}]
+As a probability example, let the conditional pass probability be $1/4$ on a set of $\rho$-mass $1/3$ and $3/4$ elsewhere. To keep half the outcomes with the fewest passes, take the first set and one quarter of the second. Then $L(1/2)=1/12+1/8=5/24$, so the fraction passing among those kept is $5/12$. These numbers illustrate the selection rule only.
+\end{aremark}

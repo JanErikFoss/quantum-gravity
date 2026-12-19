@@ -12,11 +12,13 @@ A boundary measurement can reveal curvature in the original complex even when ev
 
 | Result | Scope | Proof |
 | --- | --- | --- |
-| **Theorem 1 · Global asymptotics** | The unrestricted spin sum on each prepared finite chain gives a leading exterior amplitude on the ten lines through the parent edges. | Section 3 and S1–S6 |
+| **Theorem 1 · Global asymptotics** | The full spin sum gives an exterior amplitude on the ten extended edges. The paper constructs the required geometric patch for one link. Longer chains require the stated geometric inclusion. | Section 3 and S1–S6 |
 | **Theorem 2 · Noncancellation** | On an open one-link family the curved coefficient survives for almost every geometry simultaneously for all T > 0. A power bound controls near cancellation over compact positive intervals. | Section 4 and S7–S9 |
-| **Theorem 3 · Boundary measurement** | Several curved solutions can pass. On this one-link family, selecting by measured exterior lengths alone preserves positive curvature weight if it retains a positive share of outcomes. | Section 5, Eqs. (10)–(11) and Propositions S9.4–S9.5 |
+| **Theorem 3 · Boundary measurement** | The test reconstructs the old lengths without knowing the stationary branch. It rejects a flattened old cell and can still detect curvature when a new triangle collapses. | Section 5, Eqs. (10)–(12) and Propositions S9.4–S9.5 |
 
-**What the lower bound means.** Fix the prepared window. If the retained share tends to δ > 0, the fraction showing curvature among those retained has lower limit at least $c\delta^{2/\beta}$, where β is the exponent from Theorem 2. The rule may change with J. A rule using momenta could reject the curved outcomes directly.
+**Which outcomes could hide the curvature?** Fix the preparation and keep a share $a>0$ of outcomes using only the measured squared lengths. Equation (12) gives the smallest possible limiting fraction passing the test as $L(a)/a$. The least favorable rule keeps the readings with the lowest conditional chance of passing. On the one-link family this minimum is positive at every fixed positive share.
+
+**How much is guaranteed?** If the retained share tends to δ > 0, the fraction showing curvature among those retained has lower limit at least $c\delta^{2/\beta}$, where β is the exponent from Theorem 2. The rule may change with J. A rule using momenta could reject the curved outcomes directly.
 
 The result covers one subdivision. The regulator is removed at fixed J before taking J → ∞ with γ = T/√J at fixed T > 0. It gives no finite-spin rate for detection, physical inner product or continuum limit. Corollary 1 explains why detecting curvature cannot establish nondegenerate refinement.
 
@@ -25,7 +27,7 @@ The result covers one subdivision. The regulator is removed at fixed J before ta
 1. Check the angular estimates at ideal ends and the moving centers before the annulus sum in S4–S5.
 2. Follow the determinant branch through the cut and the sign of the measure in S6–S7.
 3. Check the real rank at fixed parent and feedback in S8. In Lemma S9.3 verify the covering estimate, the common choice of coefficient across T and both factors restored after normalization.
-4. Test the tied sign choices in Proposition S9.4 and the common denominator of the two measurement densities in Proposition S9.5.
+4. Test the tied sign choices in Proposition S9.4 and the common denominator of both densities in Proposition S9.5. Remark S9.6 illustrates how a tie affects the optimum.
 
 ## Versions
 

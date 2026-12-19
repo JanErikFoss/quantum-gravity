@@ -40,13 +40,15 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-A boundary measurement can detect a curved vacuum Regge solution with positive limiting probability even when every leading placement of the new vertex has a collapsed triangle. For a single $1\to5$ subdivision in Lorentzian EPRL spin foams, we sum all admissible internal spins on the original cycle. We remove the regulator before taking $J\to\infty$ with $\gamma=T/\sqrt J$ at fixed $T>0$. On the specified finite chains we derive the leading amplitude in exterior $L^2$. An angular crossing and a spin sum produce a $\log^2(J\gamma)$ enhancement on the ten lines through the parent edges. On an open one-link family the curved coefficient survives interference for almost every geometry simultaneously for all $T>0$. On compact positive $T$-intervals a power bound controls near cancellation. For a fixed nonzero exterior window, any selection by measured lengths alone that retains a positive fraction of outcomes preserves positive weight for curvature. The boundary test recovers the coarse lengths without imposing the vacuum equations. Curvature alone cannot certify nondegenerate refinement.
+A boundary measurement can detect a curved vacuum Regge solution with positive limiting probability even when every leading placement of a new vertex has a collapsed triangle. We prove this for a single $1\to5$ subdivision in Lorentzian EPRL spin foams. We sum all admissible internal spins on the original cycle and remove the regulator before taking $J\to\infty$ at fixed $T=\gamma\sqrt J>0$. On the specified finite chains we derive the leading amplitude in exterior $L^2$. An angular crossing and a spin sum give a $\log^2(J\gamma)$ enhancement on the ten lines through the parent edges. On an open one-link family the curved coefficient survives interference for almost every exterior geometry simultaneously for all $T>0$. A power bound controls near cancellation on compact positive intervals. The boundary test reconstructs the original lengths without imposing the vacuum equations. At fixed preparation we characterize the least probability of detecting curvature among outcomes retained by measured lengths alone. It stays positive at every fixed positive retained fraction on this family. Detecting curvature therefore cannot certify nondegenerate refinement.
 \end{abstract}
 
 \section{What can a boundary measurement establish?}
-Coning the five facets of a four-simplex to a new vertex creates ten triangles. The spin foam sums their spins without specifying the vertex position. What does the boundary reveal about the original geometry and the placement of the new vertex?
+Coning the five facets of a four-simplex to a new vertex creates ten triangles. The spin sum specifies no position for that vertex. If a boundary observer recovers a curved solution of the original length equations, what has the observer learned about the new triangles?
 
-Theorem~\ref{global} locates the leading amplitude on the extended edges. Those contributions add before squaring and could cancel. Theorem~\ref{avoid} controls that cancellation on a curved branch. Theorem~\ref{packet} converts its weight into a boundary probability. Equations \eqref{curvprob} and \eqref{retain} give the detection law and its stability under selection. Corollary~\ref{selection} shows which changes in the interior remain invisible. We assign probabilities only to exterior outcomes. The \hyperref[app:overview]{proof guide} on page~\pageref{app:overview} links each result to its estimates.
+In the original complex a stationary solution can have nonzero deficit angles. In the subdivided cell the leading amplitude samples positions on extended edges, where at least one of the ten area ratios vanishes. These positions interfere within each solution. Assigning probabilities to them separately would discard the cancellation at issue.
+
+Theorem~\ref{global} computes the amplitude. Theorem~\ref{avoid} bounds near cancellation on a curved branch. Theorem~\ref{packet} gives a boundary probability law. Equations~\eqref{curvprob}--\eqref{least} describe detection and selection. Corollary~\ref{selection} explains why even the selected state can be insensitive to changes in the interior. The \hyperref[app:overview]{proof guide} on page~\pageref{app:overview} links these claims to their proofs.
 
 \paragraph{Relation to previous work.}
 Barrett et al.~\cite{barrett} identify the two vertex orientations. Magliaro and Perini~\cite{mp} and Han~\cite{han} developed the small-$\gamma$ route to Regge dynamics. Han et al.~\cite{complex} study curved geometries through complex critical points, and Qu et al.~\cite{qu} test a quadratic effective action near flat data. Bruno, Donà and Sreeram~\cite{bruno} obtain length equations by imposing geometric closure. Here we ask how much weight a curved solution carries after the internal sum.
@@ -70,7 +72,7 @@ Each of $n\ge1$ links joins a core triangle to the three edges of a ring, formin
 \put(240,10){\makebox(0,0){$\bullet$}}\put(356,10){\makebox(0,0){$\bullet$}}\put(235,0){$p$}\put(352,0){$q$}
 \put(337,74){$j_{pq}/J\to0$}
 \end{picture}
-\caption{An interior placement and one on the line $o=p+\tau(q-p)$. Even beyond the segment ($\tau>1$), the triangle $opq$ has zero area. The four-simplex has ten such lines.}
+\caption{Schematic section. Moving $o$ onto the line through $pq$ collapses $opq$ even beyond the segment ($\tau>1$). The limit concerns the ratio $j_{pq}/J$. The spin itself need not vanish.}
 \label{fig:edge}
 \end{figure}
 
@@ -105,9 +107,9 @@ Remove the regulator at fixed $J$ by Theorem~\ref{app:moment}. Relative to the o
 \section{The full spin sum and its edge coefficient}\label{sec:inputs}
 Let $g$ be a finite row of smooth functions on the closed positive orthant, smoothly extended through its faces. On every fixed compact annulus require all fixed $C^k$ norms of $g(R\,\cdot)$ to be $O_k(R^s)$ for $R\geq1$ and some $0\leq s<1/2$. The principal example is $g=1$.
 
-Use the adapted reference of Appendix~\ref{proof:1} on a small generic box as in Construction~\ref{app:box}. Each core length has a compact interval with distinct endpoint cells collapsing off the rim. Throughout their product all tetrahedra stay spacelike, the central cells stay Lorentzian and the entire parent range must lie in the neighborhood of Proposition~\ref{app:common}.
+Use the adapted reference of Appendix~\ref{proof:1} on a small generic box as in Construction~\ref{app:box}. Each core length has a compact interval with distinct endpoint cells collapsing off the rim. Throughout their product all tetrahedra stay spacelike, the central cells stay Lorentzian and the whole parent range must lie in the good length neighborhood of Proposition~\ref{app:common}. The proposition constructs such patches for one link. For longer chains this inclusion is a hypothesis.
 
-Include mixed signs and both sides of each endpoint fold. Proposition~\ref{app:branch} gives a finite stationary list with separated exterior gradients. Write $S_\alpha$ for one action per reversal pair and $m_\alpha$ for its length Hessian signature.
+At a fold an old cell collapses at an interval endpoint. Include both sides and all cell signs. Proposition~\ref{app:branch} gives a finite stationary list with separated exterior gradients. Write $S_\alpha$ for one action per reversal pair and $m_\alpha$ for its Hessian signature in the signed length coordinates of that proposition.
 
 For each stationary parent and each pair of its vertices $p,q$, put $Y=p+\tau(q-p)$. Let $q_{pq}(\tau)$ be the signed squared height of $Y$ over the opposite triangle, and $a(Y)$ the ten undoubled areas of the triangles with apex $Y$. Define
 \begin{equation}\label{edge}
@@ -138,7 +140,7 @@ Estimates A--D are proved in Appendices~\ref{proof:3}--\ref{proof:6}. B uses D l
 Theorem~\ref{app:complete} integrates up to the parent cut, keeping ten spin ratios and twenty-five ray coordinates in the test function so the moving parent can be recovered before taking the exterior norm.
 
 \medskip\noindent\emph{B. Identify the coefficient on compact supports.}
-Theorem~\ref{app:logs} proves \eqref{compact} for compact $g$ even at coordinate faces. For signs continued from a subdivision, two angular alignment conditions intersect. Their logarithm enters the sum over the small doubled spin $Jm$. Lemma~\ref{app:logsum} recovers the leading integral
+Theorem~\ref{app:logs} proves \eqref{compact} for compact $g$ including coordinate faces. For continued signs two angular alignment conditions intersect. Their logarithm enters the sum over the small doubled spin $Jm=2j_{pq}$. Lemma~\ref{app:logsum} recovers the leading integral
 \[
  \int_{1/\lambda}^{m_0}\log(\lambda m)\,\frac{dm}{m}
       =\tfrac12\log^2(\lambda m_0)
@@ -189,7 +191,12 @@ For a scalar insertion set
 \begin{equation}\label{intensity}
  Z[g]=2\sum_\alpha\norm{bE_\alpha[g]}_2^2,\qquad Z=Z[1].
 \end{equation}
-If $Z[g]>0$, the exterior unit vector differs by $o_{L^2}(1)$ from the oscillatory sum in \eqref{compact}, including $b$ and divided by $\sqrt{Z[g]}$. The sum still depends on $J$. If $Z[g]=0$, this order gives no normalized law.
+Write $\Phi_J[g]$ for the oscillatory sum in \eqref{compact}, including $b$. For $Z[g]>0$, \eqref{gram} gives $\norm{bK_J[g]}_2/D_J\to\sqrt{Z[g]}$. Dividing \eqref{compact} yields
+\[
+ \left\|\frac{bK_J[g]}{\norm{bK_J[g]}_2}
+             -\frac{\Phi_J[g]}{\sqrt{Z[g]}}\right\|_2\longrightarrow0 .
+\]
+This controls the state before measurement. The approximating vector still oscillates with $J$. At $Z[g]=0$ the expansion gives no normalized law.
 
 \section{Why the curved branch survives}\label{sec:reach}
 Equation~\eqref{gram} separates signed actions. The ten lines within one coefficient still interfere.
@@ -203,7 +210,7 @@ For one link with parent $(1,2,3,5,6)$ there is an open patch $U$ of exterior ge
 Volume is in exterior squared lengths $dx$. Thus for almost every $x\in U$ the coefficient is nonzero simultaneously for every finite $T>0$. For a fixed nonzero bump $b$ supported in $U$, $Z[1]>0$.
 \end{theorem}
 \begin{proof}
-On the patch of Proposition~\ref{app:common}, divide by the nonzero unrefined coefficient. Proposition~\ref{app:cut} gives the quotient $F_C(Tz)$, with $z\in\C^5$ and
+On the patch of Proposition~\ref{app:common} take the ratio to the nonzero unrefined coefficient. By Proposition~\ref{app:cut} it is $F_C(Tz)$, where $z\in\C^5$ now denotes a source and
 \begin{equation}\label{hol}
  F_C(w)=\int\exp\left\{\tfrac12 w^t L(I+CL)^{-1}w
                -\tfrac12\tr\operatorname{Log}(I+CL)\right\}\,d\nu(L).
@@ -218,7 +225,7 @@ Theorem~\ref{app:rank} gives ten independent real source directions on the physi
 
 Let $\eta\downarrow0$ and take the countable union over $\mathcal I=[1/k,k]$, $k\ge1$. The exceptional set remains null. The vacuum term in \eqref{intensity} is therefore positive.
 \end{proof}
-The volume bound precedes multiplication by $b$. It gives no expansion at $T=0$ or for varying $T(J)$.
+The bound is for the coefficient before weighting by $b$. The expansion still fixes $T>0$.
 
 Why verify all ten real directions? In \eqref{hol} take $C=0$ and equal masses $1/2$ at $L=\pm i e_1e_1^t$. Then $F_0(Tz)=\cos(T^2z_1^2/2)$. On the real slice $z\in\R^5$ every source with $\sqrt\pi/2\le |z_1|\le\sqrt\pi$ hits a zero for some $T\in[1,2]$. This example concerns the transform alone. Positivity of its measure cannot replace the geometric rank argument.
 
@@ -229,7 +236,9 @@ For a unit $L^2$ window $w\in C_c^\infty(\R^h)$ define
  (\lambda/2\pi)^{h/2}\lambda^{h/4}
  \int w(\sqrt\lambda(x-X))e^{-i\lambda p\cdot(x-X)} F(x)\,dx .
 \]
-Plancherel in $p$ followed by integration in $X$ makes this an isometry. Take $F=bK_J[g]/D_J$. For a signed branch $a=(\alpha,\sigma)$ put $p_a=\sigma dS_\alpha$, $A_a=bE_\alpha[g]$. In a neighborhood of $\supp b$ assign each momentum to its nearest $p_a(X)$, breaking ties measurably, and set $v=\sqrt\lambda(p-p_a(X))$ on that copy.
+Plancherel in $p$ and integration in $X$ make this an isometry. For scalar $F=bK_J[g]/D_J\ne0$, the measured pair $(X,p)$ has density $|U_\lambda F|^2/\norm{F}_2^2$.
+
+For the proof take $F=bK_J[g]/D_J$ also for rows. For each signed branch $a=(\alpha,\sigma)$ put $p_a=\sigma dS_\alpha$, $A_a=bE_\alpha[g]$. Near $\supp b$ assign $p$ to its nearest $p_a(X)$, breaking ties measurably, and set $v=\sqrt\lambda(p-p_a(X))$ on that copy.
 
 \begin{theorem}[Boundary momentum law]\label{packet}
 Under Theorem~\ref{global}, the matrix density $(U_\lambda F)^*U_\lambda F$ in these coordinates, including the Jacobian and extended by zero on each unused region, converges in $L^1$ to
@@ -254,38 +263,51 @@ Finally $\int |W_a(X,v)|^2\,dv=1$ by Plancherel. Summing the two orientations an
 \end{proof}
 
 \paragraph{Detecting curvature without solving the vacuum equations.}
-Use only $(X,p)$ on the patch, with $g=1$, $Z>0$ and $\epsilon=\lambda^{-1/4}$. On each wing use the five diagonals $ij$ of Proposition~\ref{app:branch}. At trial squared length $z_e$ compare $p_{ij}$ with
+Take $g=1$, $Z>0$ and $\epsilon=\lambda^{-1/4}$. The test takes $(X,p)$ as input. It uses neither the branch label $a$ nor $p_a$. On each wing use the five diagonals $ij$ of Proposition~\ref{app:branch}. For a trial squared length $z_e$, the incident cells $c,d$ predict
 \[
  \mathcal P_{ij}(z_e)=\{\pm d_c\pm d_d\},\qquad
- d_c=\sum_{ij\subset f\subset c}\theta_{cf}\,\partial_{X_{ij}}A_f ,
+ d_c=\sum_{ij\subset f\subset c}\theta_{cf}\,\partial_{X_{ij}}A_f .
 \]
-where $c,d$ are the incident cells. Allow independent signs and continuous endpoint values. Reject a collapse match as specified in Proposition~\ref{app:observables}. Otherwise fit $\hat z_e$ by minimizing the largest of the five distances to $\mathcal P_{ij}(z_e)$. Require all link and rim momenta to agree within $\epsilon$ with \emph{one} common orientation at the fitted lengths. Finally require
-\[
- \widehat\kappa=\max_{f\ {\rm interior}}|\Delta_f(X,\hat z)|>\epsilon .
-\]
-For each regular common branch let $\kappa_\alpha$ be the same maximum at its true lengths. The limiting acceptance is
+Allow independent signs and continuous endpoint values.
+
+\smallskip\noindent\emph{1. Exclude folds.}
+At each endpoint omit the diagonal touching the collapsing cell, if any. Reject if all remaining readings are within $\epsilon$ of their prediction sets there.
+
+\smallskip\noindent\emph{2. Recover the lengths.}
+On each closed interval take the least minimizer $\hat z_e$ of the largest of the five distances to $\mathcal P_{ij}(z_e)$. Reject endpoint fits.
+
+\smallskip\noindent\emph{3. Test orientation and curvature.}
+Check all link and rim momenta against $\pm\partial_X S(X,\hat z)$ to tolerance $\epsilon$, with a single sign throughout. Require $\widehat\kappa=\max_{f\ {\rm interior}}|\Delta_f(X,\hat z)|>\epsilon$.
+
+\smallskip
+For each regular common branch let $\kappa_\alpha$ be this maximum at its true lengths. The limiting probability of passing is
 \begin{equation}\label{curvprob}
  p_{\rm curv}=\frac{2}{Z}\sum_{\alpha\ {\rm regular,\ common}}
       \int_{\kappa_\alpha(X)>0}|b(X)E_\alpha[1](X,T)|^2\,dX .
 \end{equation}
-On the patch of Theorem~\ref{avoid}, $p_{\rm curv}\ge p_{\rm vac}>0$. Several solutions can pass. Each limiting solution satisfies \eqref{regge} by stationarity.
+On the patch of Theorem~\ref{avoid}, $p_{\rm curv}\ge p_{\rm vac}>0$. Several solutions can pass. Each satisfies \eqref{regge} by stationarity.
 
-Indeed, Theorem~\ref{packet} allows moving tests by $L^1$ convergence. At fixed $(X,v)$ momentum errors are $O(\lambda^{-1/2})$. Proposition~\ref{app:observables} excludes folds and mixed signs and gives the same error for the recovered regular lengths. Smoothness gives $|\widehat\kappa-\kappa_\alpha|=O(\lambda^{-1/2})=o(\epsilon)$. The indicator tends to zero on flat data and to one at each curved regular common solution. Dominated convergence proves \eqref{curvprob}.
+Indeed the $L^1$ convergence permits moving tests. At fixed $(X,v)$ momentum errors are $O(\lambda^{-1/2})$. Proposition~\ref{app:observables} rejects folds and mixed signs and gives the same order of error in regular lengths. Hence $|\widehat\kappa-\kappa_\alpha|=O(\lambda^{-1/2})$ there. Dominated convergence gives \eqref{curvprob} for any $\epsilon\to0$ with $\sqrt\lambda\,\epsilon\to\infty$.
 
 \paragraph{Selecting by exterior lengths.}
-On the one-link patch of Theorem~\ref{avoid}, keep a packet outcome with probability $q_J(X)\in[0,1]$ using only its measured squared lengths. Let $\mathcal C_J$ denote passage of the curvature test and $\mathbb E_J$ expectation in the normalized $g=1$ packet law. For fixed $b\ne0$ and $T\in\mathcal I$, Proposition~\ref{app:retain} gives
+Keep an outcome with probability $q_J(X)\in[0,1]$ using only its measured squared lengths. Let $\mathcal C_J$ denote passage of the test and $\mathbb E_J$ expectation in the normalized $g=1$ packet law. On the one-link patch of Theorem~\ref{avoid}, for fixed $b\ne0$ and $T\in\mathcal I$, Proposition~\ref{app:retain} gives
 \begin{equation}\label{retain}
  \mathbb E_J[q_J\,\mathbf1_{\mathcal C_J}]
  \ \ge\ c_{\mathcal I,b}\,(\mathbb E_J q_J)^{1+2/\beta_{\mathcal I}}-o(1).
 \end{equation}
-The error is uniform over measurable rules at fixed $T$. If the retained fraction has lower limit $\delta>0$, the fraction passing the test among those retained has lower limit at least $c_{\mathcal I,b}\delta^{2/\beta_{\mathcal I}}>0$. A rule using $p$ could veto the test itself.
+The error is uniform in the rule at fixed $T$. If the retained share has lower limit $\delta>0$, the fraction passing among those kept has lower limit at least $c_{\mathcal I,b}\delta^{2/\beta_{\mathcal I}}$. A rule using $p$ could veto the test.
+
+\paragraph{The least signal at a given share.}
+Let $\rho$ and $\rho_c$ be the limiting densities of $X$ for all outcomes and for passing outcomes, both divided by the same total weight. Write $L_J(a)$ for the least joint probability of keeping and passing over rules with $\mathbb E_J q_J=a$. For any chain covered by Theorem~\ref{global} with $Z>0$, uniformly in $0\le a\le1$,
+\begin{equation}\label{least}
+ L_J(a)\longrightarrow L(a)=\max_{0\le t\le1}
+ \left\{ta-\int (t\rho-\rho_c)_+\,dX\right\}.
+\end{equation}
+Here $(u)_+=\max(u,0)$. The minimizing rule in the limit keeps the lowest conditional probabilities $\rho_c/\rho$, splitting ties as needed. Thus $L(a)/a$ is the least limiting fraction passing at share $a>0$. Proposition~\ref{app:retain} proves both formulas. The power in \eqref{retain} need not be optimal.
 
 \paragraph{What curvature cannot certify.}
-Every point $Y$ in the $pq$ integral of \eqref{edge} satisfies $a_{pq}(Y)=0$. An insertion $g$ vanishing on all those area lists obeys $\norm{bK_J[g]}_2=o(D_J)$ by Theorem~\ref{global}. For instance, consider the bounded probe
-\[
- g_*(u)=\frac{10^5\prod_{i=1}^{10}u_i}{(1+|u|^2)^5}.
-\]
-For the ten undoubled ratios $u$, the arithmetic--geometric mean inequality gives $0\le g_*\le1$. The probe is positive on the open orthant and has order $s=0$.
+Each line in \eqref{edge} has $a_{pq}(Y)=0$. For instance, the probe
+$g_*(u)=10^5\prod_{i=1}^{10}u_i/(1+|u|^2)^5$ of the ten undoubled ratios is positive in the open orthant and zero on every line. It has order $s=0$ and lies in $[0,1]$ by the arithmetic--geometric mean inequality.
 
 \begin{corollary}[Exterior selection of finite weight]\label{selection}
 Suppose $Z>0$ and let $g$ be any scalar probe of Theorem~\ref{global} vanishing on the area lists in \eqref{edge}. Put $F_J=bK_J[1]$ and $G_J=bK_J[g]$. For each $\delta>0$, uniformly over contractions $B_J$ from the exterior space to any Hilbert space satisfying $\norm{B_JF_J}^2\ge\delta\norm{F_J}^2$,
@@ -295,7 +317,7 @@ Suppose $Z>0$ and let $g$ be any scalar probe of Theorem~\ref{global} vanishing 
 The normalized vectors obtained from $B_J(F_J+cG_J)$ and $B_JF_J$ approach each other in norm for bounded complex $c$.
 \end{corollary}
 \begin{proof}
-The numerator is $o(D_J)$ uniformly, the denominator at least $\sqrt\delta\,D_J(\sqrt Z+o(1))$. By the reverse triangle inequality, the normalized $BF$ and $B(F+cG)$ have distance at most $2|c|\norm G/\norm{BF}$ when both are nonzero. Thus for $F=F_J$, $G=G_J$, $c=1$ separation by $\epsilon>0$ requires
+By \eqref{edge}--\eqref{gram}, $\norm{B_JG_J}\le\norm{G_J}_2=o(D_J)$ and $\norm{B_JF_J}\ge\sqrt\delta\,D_J(\sqrt Z+o(1))$. By the reverse triangle inequality, the normalized $BF$ and $B(F+cG)$ have distance at most $2|c|\norm G/\norm{BF}$ when both are nonzero. Thus for $F=F_J$, $G=G_J$, $c=1$ separation by $\epsilon>0$ requires
 \[
        \frac{\norm{BF}^2}{\norm F^2}\le
              \frac{4}{\epsilon^2}\frac{\norm G^2}{\norm F^2}.\qedhere

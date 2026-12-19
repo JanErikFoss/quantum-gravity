@@ -23,11 +23,17 @@ Appendix & Where to check each step\\
 \ref{proof:6}, p.~\pageref{proof:6} & \emph{D.} Theorem~\ref{app:tail} bounds the absolute integral after passage to the limit, including the ends of the extended edges.\\[6pt]
 \ref{proof:7}, p.~\pageref{proof:7} & Proposition~\ref{app:cut} fixes the determinant branch. Lemma~\ref{app:mass} gives a positive Gaussian average at fixed feedback.\\[6pt]
 \ref{proof:8}, p.~\pageref{proof:8} & Theorem~\ref{app:rank} supplies ten real directions on the stationary graph. The final rank count is on p.~\pageref{pr:qt}.\\[6pt]
-\ref{proof:9}, p.~\pageref{proof:9} & Proposition~\ref{app:common} constructs the common patch. Lemma~\ref{app:avoid} (p.~\pageref{app:avoid}) bounds near cancellation. Propositions~\ref{app:observables} and \ref{app:retain} justify the tests in \eqref{curvprob} and \eqref{retain}.\\[6pt]
+\ref{proof:9}, p.~\pageref{proof:9} & Proposition~\ref{app:common} constructs the common patch. Lemma~\ref{app:avoid} (p.~\pageref{app:avoid}) bounds near cancellation. Proposition~\ref{app:observables} verifies the test in \eqref{curvprob}. Proposition~\ref{app:retain} proves the bound \eqref{retain} and the exact minimum \eqref{least}.\\[6pt]
 \ref{proof:10}, p.~\pageref{proof:10} & Comparison with prior work and scope of the Julia checks.\\
 \bottomrule
 \end{tabular}
 \end{center}
+
+\paragraph{Two different degeneracies.}
+An old \emph{fold} is an endpoint of an interior length interval. An old four-cell flattens there. The boundary test rejects these branches. An \emph{edge contribution} in \eqref{edge} has a vanishing new area ratio inside the subdivided parent. It contributes even on the regular curved branch that passes the test.
+
+\paragraph{Reading the measurement formulas.}
+The preparation $b(x)$ weights the exterior state before measurement. The packet window $w$ in Section~\ref{sec:cost} resolves squared lengths $X$ and momenta $p$. The rule $q_J(X)$ acts on those outcomes. Equation~\eqref{least} varies only this last rule. Changing the preparation with $J$ would require new error estimates.
 
 \paragraph{Conventions.}
 The proofs often use doubled areas $N_f/J=2j_f/J$. Insertions take the undoubled ratios. The scale is $\lambda=T\sqrt J$. Constants may depend on the finite chain, the compact geometry and the fixed positive $T$ unless an interval is specified.
