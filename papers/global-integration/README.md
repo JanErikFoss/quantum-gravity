@@ -2,13 +2,13 @@
 
 [Collection](../../README.md) · Jan Erik Sola Foss · 19 December 2026
 
-[Revision 4 · review PDF with proofs](curved-regge-response-and-degenerate-refinement-in-lorentzian-eprl-spin-foams.pdf) · [alphaXiv v3](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-regge-responsev3) · [alphaXiv v2](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-regge-responsev2) · [Original version](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-regge-responsev1)
+[Revision 4 · PDF with proofs](curved-regge-response-and-degenerate-refinement-in-lorentzian-eprl-spin-foams.pdf) · [alphaXiv v4](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-regge-responsev4) · [v3](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-regge-responsev3) · [v2](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-regge-responsev2) · [Original version](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-regge-responsev1)
 
 *Can a boundary measurement recover curved vacuum Regge equations even when the leading refined geometries are degenerate?*
 
 An exterior observer can detect a curved vacuum solution of the old length equations even when every placement contributing at leading order has a collapsed triangle. The leading amplitude is a coherent integral over the ten lines through the parent edges. Contributions on those lines can interfere.
 
-**Revision 4 is a draft for independent mathematical review.** The public alphaXiv v3 states a conditional implication. This revision supplies analytical arguments for the model-specific steps in the same PDF. The main text states the results, the proof guide gives two reading paths, and the appendices contain the detailed derivations.
+**Revision 4 is available on alphaXiv’s AI Track.** It includes analytical proofs for the model-specific estimates left conditional in v3. Independent mathematical review is welcome. The main text states the results, the proof guide gives two reading paths, and the appendices contain the detailed derivations.
 
 ## What changed
 
