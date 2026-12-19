@@ -59,7 +59,7 @@ Write \([ik]\) for the antisymmetric contraction of the spinors on legs \(i\) an
  \label{eq:local}
 \end{equation}
 
-\section{The spin-\(1\) kernel}
+\section{The spin-\texorpdfstring{\(1\)}{1} kernel}
 \label{sec:kernel}
 
 Choose a unit vector \(t\) on the trivial line in \(W_2\). Write \(a=t^{\otimes5}\), \(T=\mathbb C a\), and \(B=\KK_2\cap E^{\otimes5}\). Every state in \(B\) occupies the local doublet \(E\) at each tetrahedron.
@@ -239,7 +239,7 @@ For \(j=1\), use the unitarily equivalent model of \(W_2\) with three orthonorma
  L^{(k)}_{xy,pq}=\sum_z v_p(x,z)v_q(y,z) .
  \label{eq:rankmatrix}
 \end{equation}
-Rational elimination on \((L^{(k)})^{\mathsf T}L^{(k)}\) gives Table~\ref{tab:ranks}. Complexification identifies the real rank on Hermitian operators with the complex rank on all operators. The \href{https://github.com/JanErikFoss/what-four-tetrahedra-cannot-see}{public GitHub supplement} contains the standalone verifier. Run \texttt{julia verify\_simplex.jl} to reproduce the ranks and check \(\Tr_i(|a\rangle\langle b|)=0\) at every site for a basis of \(B\). The verifier requires only Julia's standard library.
+Rational elimination on \((L^{(k)})^{\mathsf T}L^{(k)}\) gives Table~\ref{tab:ranks}. Complexification identifies the real rank on Hermitian operators with the complex rank on all operators. The \href{https://github.com/JanErikFoss/quantum-gravity/tree/8e05126031260d0f4b67462d8d402dfffe92a2d0/papers/what-four-tetrahedra-cannot-see/supplement/checks}{\underline{GitHub supplement at \texttt{8e05126}}} contains the standalone verifier. Run \texttt{julia verify\_simplex.jl} to reproduce the ranks and check \(\Tr_i(|a\rangle\langle b|)=0\) at every site for a basis of \(B\). The verifier requires only Julia's standard library.
 
 \begingroup
 \raggedright

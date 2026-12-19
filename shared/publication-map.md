@@ -2,6 +2,12 @@
 
 [Collection](../README.md) · [Study index](../studies/README.md) · [Checks](README.md)
 
+## Reproducible links
+
+Paper and study PDFs cite the commit containing their supporting files. The links use the full 40-character Git identifier even when the printed label is shorter. The [collection snapshot at `8e05126`](https://github.com/JanErikFoss/quantum-gravity/tree/8e05126031260d0f4b67462d8d402dfffe92a2d0) preserves the earlier PDFs and most of the cited supplements. Individual papers can cite different revisions for the code and the guide.
+
+For a new edition, commit the checked supplement first. Use its full commit ID in each GitHub link in the LaTeX source. Open the links in the built PDF and verify that the cited files exist at that revision. Keep cited commits reachable in the published history. Relative links within the Markdown guides follow the reader’s checkout.
+
 ## Scope of this edition
 
 The local tag `before-consolidation-2026-12-14` at `f053cc9` preserves the original two preprints and seventeen manuscripts. The integrated manuscripts were assembled in `12ce850` and `627723f`. The two leading manuscripts received additional sensitivity tests in `2fd5690`. The alphaXiv curvature preprint includes the coordinate reconstruction in 9634512. The recovery preprint at 654cc48 links to the reconstruction and wider radial check in 0b1d8ae. The research references below identify a separate experimental archive. Each paper carries its own data record and assumptions.

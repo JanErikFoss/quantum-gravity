@@ -13,7 +13,7 @@ Expect 23 assertions in the first run and 3,449 in the second. The ordered run p
 
 ## Exact revisions
 
-The [40-page PDF and LaTeX sources](https://github.com/JanErikFoss/quantum-gravity/tree/079887ffa3c261c43cc4985700a3cd0ccdb597f6/papers/refinement-spectral-gap) are pinned at `079887ffa3c261c43cc4985700a3cd0ccdb597f6`. Page 39 links to the [archived code and local estimates](https://github.com/JanErikFoss/quantum-gravity/tree/765c294d98320c43ab4124ef572ba1983f13f4e6/papers/refinement-spectral-gap/supplement) at `765c294d98320c43ab4124ef572ba1983f13f4e6`. The Julia files and local estimate archive are identical at both revisions.
+The [earlier 40-page PDF and LaTeX sources](https://github.com/JanErikFoss/quantum-gravity/tree/079887ffa3c261c43cc4985700a3cd0ccdb597f6/papers/refinement-spectral-gap) are pinned at `079887ffa3c261c43cc4985700a3cd0ccdb597f6`. Page 39 links to the [archived code and local estimates](https://github.com/JanErikFoss/quantum-gravity/tree/765c294d98320c43ab4124ef572ba1983f13f4e6/papers/refinement-spectral-gap/supplement) at `765c294d98320c43ab4124ef572ba1983f13f4e6`. The Julia files and local estimate archive are identical at both revisions. The current collection PDF also pins the [supplement guide](https://github.com/JanErikFoss/quantum-gravity/tree/8e05126031260d0f4b67462d8d402dfffe92a2d0/papers/refinement-spectral-gap/supplement) and links the three individual resources directly to the archived code revision.
 
 To export the paper with this guide from a checkout of the repository, run the following at the repository root.
 

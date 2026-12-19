@@ -1,8 +1,8 @@
 # Hidden coherence · Supporting calculations
 
-[Manuscript](../README.md) · [Julia verifier](checks/verify_simplex.jl) · [Original repository](https://github.com/JanErikFoss/what-four-tetrahedra-cannot-see)
+[Manuscript](../README.md) · [Julia verifier](checks/verify_simplex.jl) · [Original repository](https://github.com/JanErikFoss/what-four-tetrahedra-cannot-see/tree/8bdac0dd30d63b1e11d9ec66c7c61c98ea930276)
 
-Run the verifier from this supplement directory. The LaTeX file is the local manuscript source. The PDF is the original public preprint.
+Run the verifier from this supplement directory. The LaTeX file is the local manuscript source. The collection PDF links to the [archived verifier](https://github.com/JanErikFoss/quantum-gravity/tree/8e05126031260d0f4b67462d8d402dfffe92a2d0/papers/what-four-tetrahedra-cannot-see/supplement/checks). The [original preprint](https://github.com/JanErikFoss/quantum-gravity/tree/8e05126031260d0f4b67462d8d402dfffe92a2d0/papers/what-four-tetrahedra-cannot-see) remains available with its earlier link.
 
 `verify_simplex.jl` reproduces the exact marginal ranks in Table 3 and checks that the two basis coherences at spin 1 vanish when any one of the five tetrahedra is traced out. The script uses exact integer and rational arithmetic and requires only Julia’s standard library. It was verified with Julia 1.12.3.
 

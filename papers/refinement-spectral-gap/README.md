@@ -1,6 +1,6 @@
 # Regulator-independent growth and a uniform spectral gap in refined Lorentzian EPRL spin foams
 
-[Research collection](https://github.com/JanErikFoss/quantum-gravity) · Jan Erik Sola Foss · 16 December 2026 · **[Read the PDF](regulator-independent-growth-and-a-uniform-spectral-gap-in-refined-lorentzian-eprl-spin-foams.pdf)**
+[Research collection](../../README.md) · Jan Erik Sola Foss · 16 December 2026 · **[Read the PDF](regulator-independent-growth-and-a-uniform-spectral-gap-in-refined-lorentzian-eprl-spin-foams.pdf)**
 
 A spin sum can converge on every fixed sphere while leaving the effect of refinement undecided. This paper studies what happens when every triangle is subdivided into three and the spin cutoff is removed at the same time.
 

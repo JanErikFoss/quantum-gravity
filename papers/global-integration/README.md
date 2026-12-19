@@ -38,6 +38,6 @@ In the revision 5 draft, pages 1–7 give the argument, page 8 gives the credits
 
 [Julia instructions and verification guide](supplement/README.md) · [Article source](supplement/latex/curved-regge-response-from-degenerate-refinement-in-lorentzian-eprl-spin-foams.tex) · [Appendix sources](supplement/latex/proofs-and-dependencies.tex)
 
-The article identifies the Julia code revision `6b08260548d13d0f36e834588f0d3cdb84ca2640`. The archived notes are optional provenance. The argument can be assessed without the internal register.
+The article links to the [supplement at `2099ad7`](https://github.com/JanErikFoss/quantum-gravity/tree/2099ad731ab8f557d121d9aa429ca362a6d188dc/papers/global-integration/supplement) and the [tested Julia code at `6b08260`](https://github.com/JanErikFoss/quantum-gravity/tree/6b08260548d13d0f36e834588f0d3cdb84ca2640/papers/global-integration/supplement/julia). The archived notes are optional provenance. The argument can be assessed without the internal register.
 
 </details>
