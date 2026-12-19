@@ -1,177 +1,52 @@
-\section{A uniform relative spectral gap}\label{sec:spectral}
-
-Growth per triangle loses information about direction. For example,
-multiplying the identity by an exponential in the face count realizes
-any prescribed growth coefficient with no preferred state. Here we
-isolate a single leading direction by controlling the nontrivial
-connectors at successive joins. We use the unshifted real tensor of
-Appendix~\ref{sec:large} throughout the spectral and vacuum comparisons.
-
-\begin{theorem}[Spectral isolation]\label{th:gap}
-Assume real self-adjoint sewing in the specified counting basis on the sphere and on scalar-corner empty-rim disks,
-the absolute H2 bound uniformly in real $\gamma$ and the local bounds
-(L) below. In place of uniform H2 one may use H3 and the strengthened tail in Section~\ref{sec:old}.
-For every fixed initial simplicial sphere, beyond a depth depending
-only on that sphere, the largest eigenvalue of $S_{j,N}$ is positive,
-simple and equal to its norm. In descending order of singular values,
-\[
- \frac{\sigma_2(S_{j,N})}{\sigma_1(S_{j,N})}<0.52
- \qquad(\gamma\in\mathbb R,\quad 4\le N\le\infty).
-\]
-The same ratio holds before scalar normalization.
-\end{theorem}
-
-The estimate concerns the relative spectrum at each depth. Neither a
-physical time interval nor a Hamiltonian is specified. In particular
-this ratio does not measure a particle mass.
-
-\subsection{A local test with the channels retained}
-In this section $a,b,c,s$ denote \emph{dimensions}, so $1$ denotes
-spin zero. Put $H=\max(a,b,c)$. A triple is active if $H>1$ and
-single if exactly one dimension exceeds one. At fixed corners let
-$A(u,v,\alpha)$ be the normalized integrated leaf, with input triple
-$u$, output triple $v$, channel copies $\alpha$ and the seam quarter
-weights included. A sufficient local inequality with coefficient $p$ is
+\section{Spectral isolation and concentration}\label{sec:spectral}
+\subsection{Local bounds (L)}\label{sec:leaf}
+Here $a,b,c,s$ denote dimensions. A corner is active above dimension one. Write $l\le m\le H$ for the sorted corners. At scalar corners the leaf is diagonal with unique channels. Require unit empty entry and all other magnitudes at most $.262$. For active triples let $A(u,v,\alpha)$ be the integrated leaf including the quarter weights on input and output triples $u,v$ and all channel copies $\alpha$. Require, for some $w>0$,
 \begin{equation}\label{eq:schurleaf}
- \sum_{v,\alpha}|A(u,v,\alpha)|^2 w(v)\le p^2 w(u),\qquad w>0 ,
+ \sum_{v,\alpha}|A(u,v,\alpha)|^2 w(v)\le F_0(a,b,c)^2 w(u)
 \end{equation}
-also in the reverse direction with the same weight. The choice $w=1$
-is allowed. The weight can depend on the connectors and ordering.
-Test all admissible inputs and retain all invariant copies.
+and the same bound with $u,v$ exchanged and the same weight.
+The witness may depend on the ordered corners and cutoff. The following bounds must hold uniformly in both orientations and real $\gamma$.
 
-\paragraph{Local bounds (L).}
-At scalar corners the leaf is diagonal with unique channels, empty
-entry one and all other magnitudes at most $.262$. For active triples
-use the following upper bounds $F_0$ for $p$ in \eqref{eq:schurleaf}.
-\[
- F_0(a,b,c)=
- \begin{cases}
-  c_H H^{-3/4}&\text{single},\\
-  c_{l,m,H}/H&\text{multiple},\quad l\le m\le H
- \end{cases}
-\]
-where $l,m,H$ are the sorted dimensions. In thousandths the single
-coefficients for $H=2,\ldots,31$ are
+For a single active corner take $F_0=c_H H^{-3/4}$. In thousandths the coefficients for $H=2,\ldots,31$ are
 \[
 \begin{array}{rrrrrrrrrrrrrrr}
 490&610&409&400&375&376&358&367&361&375&394&419&403&415&425\\
 436&447&458&468&479&489&499&509&519&529&538&547&557&566&575
 \end{array}
 \]
-and $c_H=.400$ thereafter. For multiple triples use $.620$ from
-$H=8$ onward. Table~\ref{tab:multiple} supplies the small exceptions.
-For multiple entries with $H\le7$ it suffices to check the entries with $l=1$ individually and the uniform $y$ bound at each $H$ in the first pair of rows of Table~\ref{tab:envelope}.
-The ordinary powers above suffice with H2. Section~\ref{sec:old}
-gives an alternative using an extra power instead of H2.
-
-\begin{table}[ht]
-\centering\small
-\begin{tabular}{cl}
+and $c_H=.400$ thereafter. For multiple active corners take $.620/H$ for $H\ge8$. For $2\le H\le7$ use the second column below for $l>1$ and $c_{1,m,H}/H$ for $l=1$.
+\begin{center}
+\begin{tabular}{ccc}
 \toprule
-$H$ & $1000c_{l,m,H}$, grouped by $m=2,\ldots,H$ with $l=1,\ldots,m$\\
+$H$ & $F_0$ for $l>1$ & $1000c_{1,m,H}$ in order $m=2,\ldots,H$\\
 \midrule
-2&427 403\\
-3&510 477 \quad 444 472 464\\
-4&655 676 \quad 560 600 582 \quad 551 578 577 566\\
-5&763 673 \quad 686 708 728 \quad 661 682 700 689\\
- &639 660 686 684 673\\
-6&912 974 \quad 740 827 771 \quad 767 791 798 816\\
- &732 796 785 805 797 \quad 711 806 758 791 792 780\\
-7&1014 891 \quad 930 943 987 \quad 857 873 916 870\\
- &822 879 885 897 913 \quad 826 894 897 888 910 904\\
- &831 857 912 859 896 900 887\\
+2&.214&427\\
+3&.170&510\quad444\\
+4&.169&655\quad560\quad551\\
+5&.163&763\quad686\quad661\quad639\\
+6&.163&912\quad740\quad767\quad732\quad711\\
+7&.145&1014\quad930\quad857\quad822\quad826\quad831\\
 \bottomrule
 \end{tabular}
-\caption{Local bounds before division by $H$. A line break inside a
-row continues the list in the same order.}\label{tab:multiple}
-\end{table}
+\end{center}
+Dividing the integers in the last column by $1000H$ gives bounds no larger than those in the second column. Appendix~\ref{sec:localtail} gives analytical tail bounds. The remaining finite inequalities concern the integrated vertex and are assumed here.
 
-\paragraph{Evidence for (L).}
-This is the model-specific part of the result. The supplement collects
-the deterministic integral comparisons separately from the short
-propagation calculation. For the unshifted wedge the real $\gamma$
-dependence inside the magnetic integral is a phase of modulus one.
-Removing that phase in an upper bound leaves the scalar normalization
-unchanged. It cannot prove a lower bound by noncancellation.
-The comparisons use radial trace estimates, angular averaging and
-weighted sums over the fusion ranges. At nearly equal intermediate
-dimensions a large multiplicity is allowed only over a restricted
-range. Replacing its width by the full range before integration can
-lose the required decay. The stronger tail comparison targets $O(H^{-1.03})$.
-Only the alternative route uses this extra power.
-We state (L) explicitly so the global theorem can be checked
-independently of the local enclosures. The recurrence verifies their
-sufficiency. It cannot certify the integrated inequalities themselves.
-No confidence event from sampled frames enters this argument.
+\subsection{Sewing and the ordered recursion}\label{sec:ordered}
+In a finite box expand each connector sum until reaching a disk with scalar corners or a leaf. A stopped disk is diagonal on its rim. Fix those labels, take the norm of the tensor product of independent interiors, then the supremum over orthogonal blocks.
 
-\paragraph{How to check the local input.}
-Let $B_{uv}=\sum_\alpha |A(u,v,\alpha)|^2$. Terminal exchange
-gives $B=B^\top$ after summation over the complete channel basis,
-even if exchange mixes its individual vectors. A useful way to check
-a table entry is to construct a nonnegative majorant $C\ge B$ and
-a positive vector $w$ with $Cw\le p^2w$ and $C^\top w\le p^2w$.
-Deleting rows and columns outside a common cutoff preserves both
-inequalities on the retained coordinates. For example, at
-$(l,m,H)=(1,2,2)$ the target is $p=.427/2$, so the squared comparison
-is against $182329/4000000$. Testing only $B_{uu}$ would miss the
-off-diagonal sum. The auxiliary vector never multiplies a physical
-seam amplitude.
-
-Appendix~\ref{sec:localtail} derives an independent analytical
-reduction to finite rim matrices from the Frobenius estimate.
-In particular the large-connector power follows from the same
-angular estimate used for growth. The finite matrix inequalities
-are still substantive model-specific conditions. The data statement
-links the detailed comparisons by dimension range.
-
-\subsection{Why the weights can vary from leaf to leaf}
-Work first at finite cutoff. Expand the connector sum down to the
-first scalar-corner disks on each branch, stopping there. At fixed
-expanded connectors those disks are diagonal in their rim labels.
-Fix these common input and output labels and strip off the tensor
-product of the independent interior operators using their norms.
-Take the supremum over the orthogonal blocks for this term.
-
-On the remaining seams use the positive weight
-$\prod_f\sqrt{w_f(u_f)}$ over active leaves. The ratio of output to
-input weights factors over leaves. At fixed input, each free output
-or channel index occurs in exactly two distinct tensors. Apply
-Cauchy--Schwarz in that index, replacing each tensor by its partial
-Euclidean norm. Iteration gives the product of full Euclidean norms,
-each bounded by \eqref{eq:schurleaf} after including its weight ratio.
-Fixed labels only restrict the sums. The reversed estimate supplies
-the column bound. Weighted Schur comparison now bounds the counting
-operator norm by the product of the local coefficients. Sum the
-norms of the different connector terms only after this step.
-More explicitly, for the absolute matrix $M$ of the remaining
-contraction, the product weight $W$ gives $MW\le bW$ and
-$M^\top W\le bW$ with $b$ the product bound. Weighted Cauchy gives
+For the remaining absolute contraction $M$ use $W=\prod_f\sqrt{w_f(u_f)}$ over active leaves. At fixed input, each free output or channel index occurs in exactly two distinct tensors. Apply Cauchy--Schwarz in that index, replacing each tensor by its partial Euclidean norm. Iterating with the factored ratio of output to input weights gives $MW\le bW$, where $b$ is the product of the bounds in \eqref{eq:schurleaf}. Fixed labels only restrict the sums. Reversing gives $M^\top W\le bW$, whence
 \[
- \sum_i\left|\sum_j M_{ij}x_j\right|^2
- \le b\sum_{i,j} W_i M_{ij}|x_j|^2/W_j
- \le b^2\norm{x}^2 .
+ \norm{Mx}^2\le b\sum_{i,j} W_i M_{ij}|x_j|^2/W_j\le b^2\norm x^2.
 \]
-Thus no condition number of $W$ enters the estimate at finite cutoff.
-The calculation relies on paired indices or diagonal restrictions.
-It gives no such assertion for a free unpaired channel.
+This step would fail for an unpaired free channel. Sum the norms over connector assignments only after this comparison.
 
-\subsection{The ordered recursion}\label{sec:ordered}
-Let $D_j$ denote the scalar-corner, empty-rim disk operator and
-$L_j=\norm{D_j}$. Use each child's own norm when taking products.
-Compression to zero new spokes forces a scalar center and gives
-exactly the three-child product. Thus the parent norm dominates
-the product. In these units set $F_j(1,1,1)=1$ and on active triples
-use the majorant
+Use $\Lambda_j=\norm{D_{j,0}}$ as the empty-rim disk unit, respecting each child's order. With scalar corners, compression to empty first spokes forces a scalar center and gives exactly the product of the child operators. Hence the parent norm dominates their product. Set $F_j(1,1,1)=1$. The active-triple bound and the active-center correction for scalar parents in child-product units are respectively
 \begin{align}
  F_{j+1}(a,b,c)&=\sum_{s\ge1}s F_j(a,b,s)F_j(b,c,s)F_j(c,a,s),
  \label{eq:ordered}\\
  \delta_j&=\sum_{s\ge2}s F_j(1,1,s)^3 .\label{eq:charge}
 \end{align}
-The second quantity bounds the nontrivial centers of a scalar-corner
-parent in child-product units. The stopping argument is simultaneous
-with the rim induction below, which keeps every stopped block within
-its empty-rim norm. At any finite cutoff extending the positive
-majorant to infinity only increases it.
+The induction below keeps stopped blocks within their empty-rim norms. Extending the positive sums to infinity only increases the bounds.
 
 Write $t_j$ for the largest active bound after multiplication by
 $H^{3/4}$ on singles and $H$ otherwise. For a single parent of maximum
@@ -202,11 +77,8 @@ using two scalar sequences indexed by the largest corner. Since
 $t_{j+1}\le t_j^2$, the remaining sum is at most $4t_4^3/(1-t_4^3)$.
 \end{proof}
 
-\subsection{A sharper perturbation bound from empty spokes}
-The correction from a nontrivial center vanishes between two
-empty-spoke states. Charging its full norm against the leading
-block at each join loses this information.
-
+\subsection{Isolation of the disk leader}
+The active-center correction vanishes between two empty-spoke states. We use this zero block to improve the perturbation estimate.
 \begin{lemma}[Block perturbation]\label{lem:block}
 Let a block diagonal operator have block norms bounded by $q,p$,
 respectively, with $q\ge p$. A perturbation $R$ of norm at most $d$
@@ -230,7 +102,6 @@ follows by continuity. Without the vanishing block a positive diagonal
 perturbation can give $q+d$.
 \end{proof}
 
-\subsection{Isolation of the leading disk mode}
 In empty-rim norm units let $q_j$ bound both the second empty-rim
 singular value and a rim with a single excited edge. Let $r_j\ge q_j$
 bound all nonempty rims. At depth zero a single excited edge is
@@ -269,18 +140,12 @@ than one, so the top eigenvalue is simple and positive, starting
 with the unit empty entry. Renormalizing by the actual parent norm
 can only improve the bounds. In particular
 \begin{equation}\label{eq:pinbound}
- 1\le L_{\rm parent}/\prod_{\rm children}L_j\le1+\delta_j .
+ 1\le \Lambda_{\rm parent}/\prod_{\rm children}\Lambda_j\le1+\delta_j .
 \end{equation}
 
-\subsection{Closing the old vertices}\label{sec:old}
-\begin{lemma}[Summation over old connectors]\label{lem:split}
-Assume the ordinary bounds in (L) and the absolute H2 estimate
-uniformly in real $\gamma$. In units of the product of empty-rim
-disk norms the terms with at least one active original vertex
-have total norm at most $\varepsilon_j=C_\Sigma e^{-c2^j}$.
-The estimate also holds in the column units of
-Section~\ref{sec:vacuumproduct} on the routed domain, once the
-stopped-disk estimates there hold.
+\subsection{Closing the sphere}\label{sec:old}
+\begin{lemma}\label{lem:split}
+Under uniform absolute H2 and (L), the terms with any active original connector cost at most $\varepsilon_j=C_\Sigma e^{-c2^j}$ in product disk units. The same holds on the routed domain in the column units of Section~\ref{sec:vacuumproduct} once its stopped-disk estimate holds.
 \end{lemma}
 \begin{proof}
 Let $V$ be the number of original vertices and set
@@ -303,30 +168,11 @@ remainder by
 \]
 The negative term grows as $(7/2)^j$. Division by either product
 of disk units costs nothing since each factor is at least one.
-This argument uses the full operator bound for the large dimensions
-even in the routed comparison. The constants in the absolute
-angular estimate are uniform because the real $\gamma$ phase has
-modulus one. The split is internal to an absolute sum and imposes
-no schedule on $N$.
+The large-dimension bound applies on the full space and uses the uniform angular estimate. The split imposes no schedule on $N$.
 \end{proof}
 
-\paragraph{Alternative if only H3 is available.}
-The proof also works with H3 in place of H2 if the active prices in
-(L) admit an additional factor $H^{-.03}$ with an arbitrary uniform
-prefactor. Different Schur weights may witness this second estimate.
-A largest corner occurs in two active children with maxima at least
-as large. Using the extra power on both doubles the gain at every
-join, with finite constants by the same center sums. After seven joins
-$.03\cdot2^7>3$. Retain three extra powers in one such child and
-use the ordinary bounds in the others. The coefficient $K_j$ relative
-to the single and multiple powers then satisfies
-$K_{j+1}\le(t_j+3t_j^2)K_j$ by the same sums. Thus the active
-cost times $abc$ is at most $H_j^*=O(e^{-c2^j})$.
-Distribute this cost over at most three vertices per face.
-For $H_j^*\le1$ an active vertex of valence $k$ costs
-$\sum_{d\ge2}d^{1-k}(H_j^*)^{k/3}\le 2H_j^*/3$.
-All nontrivial assignments together cost at most
-$\exp(2VH_j^*/3)-1$. The main route avoids this surplus hypothesis.
+\paragraph{Alternative with H3.}
+Suppose instead that the active bounds in (L) also hold with a factor $CH^{-.03}$, possibly with different Schur witnesses. A largest corner occurs in two active children with maxima at least as large. Their gains double at each join by the same convergent sums. After seven joins $.03\cdot2^7>3$. Retain three extra powers in one such child. With ordinary bounds in the others, the new coefficient obeys $K_{j+1}\le(t_j+3t_j^2)K_j$. Thus $abc$ times the active cost is bounded by $H_j^*=O(e^{-c2^j})$. Share the latter factor over at most three vertices per face. For $H_j^*\le1$ a vertex of valence $k$ costs $\sum_{d\ge2}d^{1-k}(H_j^*)^{k/3}\le2H_j^*/3$. All nontrivial assignments together cost at most $\exp(2VH_j^*/3)-1$.
 
 \begin{proof}[Proof of Theorem~\ref{th:gap}]
 Divide by the product of original disk norms. With all old connectors
@@ -339,37 +185,8 @@ the second singular value at most $.517$ in the same units.
 Their ratio is below $.52$. H3 passes the estimates to the infinite box.
 \end{proof}
 
-\paragraph{What the gap implies for powers.}
-Let $P_{j,N}$ be the orthogonal projector onto the leading line.
-The spectral theorem gives, simultaneously for all integers $m\ge1$,
-\[
- \left\|\left(S_{j,N}/\norm{S_{j,N}}\right)^m-P_{j,N}\right\|
- \le .52^m .
-\]
-In fact this projector is close in norm to a product of disk
-projectors with empty old seams. In the units used above, let $u$
-be the leading unit vector on the sphere and $Q$ the leading
-projector of the scalar old connector term. Project the eigenvalue
-equation onto $1-Q$. The scalar term has norm at most $.515$ there,
-while the full leading eigenvalue is at least $1-\varepsilon_j$.
-Consequently
-\[
- \norm{P_{j,N}-Q}=\norm{(1-Q)u}
- \le \frac{\varepsilon_j}{1-\varepsilon_j-.515}.
-\]
-This compares directions in the same counting space. Applying the
-power estimate to an input with small leading overlap and then
-normalizing its image could amplify the error arbitrarily.
+For the leading projection $P$, the spectral theorem gives
+$\norm{(S/\norm S)^m-P}\le .52^m$ for $m\ge1$. The same disk comparison also controls the direction of $P$, as required next.
 
-\paragraph{A second route to growth.}
-Suppose the ordered scalar disks of each height agree up to isometric
-relabeling, including the three child copies. Then
-\eqref{eq:pinbound} gives, for $p_{j,N}^{D}=3^{-j}\log L_j$,
-\[
- 0\le p_{j+1,N}^{D}-p_{j,N}^{D}\le3^{-j-1}\log(1+\delta_j).
-\]
-The summable majorant is uniform in the box. Fixed-height convergence
-and the old-vertex comparison therefore give the same joint growth
-limit as the reflection argument whenever both sets of assumptions
-hold. The two comparisons have different local requirements. The
-reflection proof does not require the numerical coefficients in (L).
+\paragraph{An independent check on growth.}
+If the scalar disks at each height are isometrically equivalent in every ordering, \eqref{eq:pinbound} bounds the increment of $3^{-j}\log\Lambda_j$ between zero and $3^{-j-1}\log(1+\delta_j)$. Uniform summability, H3 and the sphere comparison then give the joint limit independently of reflection.

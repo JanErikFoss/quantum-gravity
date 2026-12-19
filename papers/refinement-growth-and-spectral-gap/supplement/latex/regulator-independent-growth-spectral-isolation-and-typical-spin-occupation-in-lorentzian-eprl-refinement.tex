@@ -5,7 +5,7 @@
 \newcommand{\papername}{Regulator-independent growth, spectral isolation and typical spin occupation in Lorentzian EPRL refinement}
 \hypersetup{pdftitle={\papername},pdfauthor={Jan Erik Sola Foss}}
 \newtheorem{theorem}{Theorem}
-\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{lemma}{Lemma}
 \newcommand{\norm}[1]{\lVert #1\rVert}
 \newcommand{\Tr}{\operatorname{tr}}
 \newcommand{\Inv}{\operatorname{Inv}}
@@ -19,110 +19,83 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Can a refined spin foam retain a positive density of nonzero spins while losing correlations between regions? We give sufficient conditions for both effects in the same leading state of an ordered Lorentzian EPRL transfer. We subdivide every triangle of a simplicial two-sphere into three at each round, with vacuum exterior and self-adjoint sewing in the counting basis.
+A positive density of nonzero spins can coexist with vanishing correlations between regions in the same leading state of a Lorentzian EPRL transfer. We give sufficient conditions for this behavior when every triangle of a two-sphere is repeatedly subdivided into three.
 
-Under local reflection and summability hypotheses, the logarithm of the transfer norm per final triangle has the same limit for every initial sphere, in either order of limits and along every joint removal of the spin and refinement cutoffs. The proof adapts the reflection to the boundary channel being tested.
+Under reflection and absolute summability hypotheses, the logarithm of the transfer norm per final face has the same limit for every initial sphere and every joint removal of the spin and refinement cutoffs. Under uniform summability and explicit bounds on the integrated vertex, the leading eigenvalue is positive and simple and the second singular value is less than $0.52$ times the first at large depth, uniformly in real Barbero--Immirzi parameter and spin cutoff. The leading vector approaches a product across the original faces. With a noncancelling overlap, the chance that fewer than a fixed positive fraction of faces carry bounded, nonzero spins from two generations is at most $\exp(-b\,2^j)$ after $j$ rounds.
 
-Under additional explicit inequalities on the integrated vertex, the leading eigenvalue is positive and simple and the second singular value is less than $0.52$ times the first at sufficiently large depth, uniformly in real Barbero--Immirzi parameter and spin cutoff. We exploit a vanishing compression at each subdivision to control the leading vector. Averages of bounded face measurements concentrate about their actual means. With a noncancelling overlap, there are $b,d>0$ and a finite spin bound such that, after $j$ rounds, a fraction greater than $d$ of the faces carry nonzero spins from two generations within this bound, except with probability at most $\exp(-b\,2^j)$. At the same time, bounded measurements in distinct original regions become uncorrelated.
-
-Separately, we show that the normalized vacuum amplitude vector approaches a product over the original faces. An analytical tail bound reduces verification of the spectral criterion to finite vertex inequalities, which remain explicit hypotheses. No physical mass gap or continuum geometry follows from this counting transfer alone.
+The spectral criterion reduces to finite vertex inequalities with analytical tail bounds. These inequalities remain hypotheses. The gap concerns the counting transfer and does not establish a physical mass gap.
 \end{abstract}
 
 \section{What survives refinement?}
-Each subdivision preserves the three edges of a triangle and introduces three spokes. Repeating the operation on every face triples the face count at each round. Can the growth per triangle depend on how quickly we admit larger spins as the triangulation grows? If that growth has a unique limit, how much of it comes from the newest spokes alone?
+A spin sum can converge on every fixed complex while its growth under refinement still depends on the cutoff. Even a unique growth rate would leave two questions. Does the transfer select one dominant state? If it does, can that state sustain microscopic occupation while correlations between regions disappear?
 
-We address these questions for a transfer built from the Lorentzian Engle--Pereira--Rovelli--Livine (EPRL) vertex \cite{eprl}. The first question concerns the removal of regulators in a particular refinement family \cite{refine}. To answer the second, we compare two operators on the same refined sphere. One retains every admissible seam configuration. The other sets the spins on all earlier edges to zero on both sides of the transfer. It still allows an independent spin of arbitrary admissible size at every newest vertex. A strict difference between their exponential growth rates therefore detects contributions that the newest generation alone cannot reproduce.
-
-A positive mean alone leaves open whether a typical measurement sees these spins. A signed transfer can even exchange two configurations of completely different occupation. We resolve this issue under a second set of local bounds. The leading state approaches a product across the original triangles, and the estimate repeats inside every triangle. Repetition controls fluctuations on the whole sphere even though correlations inside any one disk can remain strong.
-
-The norm optimizes over boundary states. Preparing the empty seam $\Omega$ instead selects just one column. The diagonal matrix with entries $2$ and $1$ already illustrates the distinction if the second basis vector is prepared. Its leading mode has no overlap with the input. We analyze the normalized vacuum column independently and keep every intermediate label when computing the return.
-
-\subsection{Relation to convergence and refinement results}
-\paragraph{Which object converges?}
-The Lorentzian graphical calculus of Barrett et al.\ \cite{barrett} describes the four-simplex with prescribed representations. The operator formulation of Bahr et al.\ \cite{operator} makes the role of face weights and subdivision identities explicit. Transfer operators and the choice of boundary Hilbert spaces are studied in the holonomy formulation by Dittrich, Hellmann and Kami\'nski \cite{holonomy}. We specify the order of the simplex legs, the split dimension weights and a bilinear channel pairing. Our subdivision changes the number of independent sums. We do not identify it with a face splitting that preserves each amplitude exactly.
-
-\paragraph{Which spectrum is being compared?}
-Thiemann and Zipfel \cite{projector} investigate the construction of a rigging map from an elementary spin-foam transfer matrix and the obstruction to interpreting the resulting sum as a projector. Our spectral question fixes one ordered slab and increases its spatial resolution. We compare its first two singular values on the same counting space at each resolution. Projecting onto the leading line by taking high powers of a norm-normalized operator is a different operation from constructing a physical inner product by summing foams.
-
-\paragraph{From fixed labels to a growing complex.}
-Kami\'nski \cite{kaminski} proves integrability of relativistic networks under a graph connectivity condition. Convergence of the frame integrals for any one set of representations gives no summable error bound as the labels vary. Mikovi\'c and Vojinovi\'c \cite{miko} obtain absolute convergence with additional inverse powers of spin dimensions in the vertex. Here we keep our specified weights and restrict the complexes. Power counting and self-energy analyses \cite{riello,dona} and direct numerical comparisons for two-vertex diagrams \cite{radiative} illustrate the dependence on face incidence, sectors and weights. No finiteness statement for those other graphs follows from our result.
-
-The companion manuscript \cite{companion} treats angular bounds and absolute summation at fixed size. Section~\ref{sec:angular} gives the local estimate needed here with explicit losses, so the main argument does not require that manuscript. Even after absolute summation, the constants for a sphere can be exponential in its face count. The missing comparison is with a lower bound of the \emph{same exponential rate} for the signed transfer. Don\`a and Frisoni \cite{monte} sample sums over bulk quantum numbers, including a vertex renormalization problem. Here the comparison has to hold simultaneously over the admitted spins and geometries of the subdivision even after taking the logarithm of the norm.
-
-\paragraph{Refinement and renormalization.}
-Cylindrical consistency relates amplitudes by maps between discretizations \cite{cylindrical,embedding,background}. We analyze a particular boundary isometry and separately optimize over the entire refined space. The limiting rate need not preserve any chosen coarse matrix element. Tensor network studies of quantum group spin nets and intertwiners \cite{spinnet,flow} follow the change of effective local data under coarse graining. Bahr and Steinhaus \cite{bahr} investigate a phase transition in a restricted four-dimensional setting. Here the disk interior is retained as an operator. The activity in Appendix~\ref{sec:factor} reweights an intermediate measurement with the original vertex held fixed, so its analytic interval does not locate a renormalization group fixed point.
-
-\paragraph{Scope of the limit.}
-Han \cite{han} couples semiclassical and continuum limits to study the Einstein equation. We hold the Immirzi parameter fixed and impose no large-spin scaling of boundary data. Bruno et al.\ \cite{bruno} analyze convergence of amplitudes over ordered families of triangulations and an obstruction under strong convergence assumptions. Our scalar limit along one subdivision rule gives neither an amplitude on a common boundary space nor a cylinder projector. It cannot answer their obstruction or establish continuum dynamics. Qu et al.\ \cite{quadratic} test a quadratic effective action around flat backgrounds, including a refined Pachner configuration. Our spin measurement uses no saddle expansion. The transfer gap does not determine that effective action.
-
-\paragraph{Concentration and the role of the gap.}
-Anshu \cite{anshu} proves concentration bounds for local energies under spatial decay of correlations on a spin lattice. Here the faces at different depths have no prescribed common metric. We use a product approximation at a sequence of nested cuts and track its error under tilting. A single spectral gap, even one with zero secondary singular value, cannot imply this conclusion.
-
-\paragraph{Contribution relative to these comparisons.}
-Reflection and copying arguments have a long history, including chessboard estimates for spin systems \cite{chess}. The specific step here is to choose the lower reflected test for a given evaluation vector while preserving positivity for every connector summed in that test. A determinant argument then controls entangled inputs without a dimension factor from the disk interior. This gives a uniform comparison of the largest open component with the empty rim and permits the use of hard projections in the rate gap. The second argument uses the empty-spoke compression of the transfer to isolate a direction, then uses the accuracy of the product comparison at every height to establish typical occupation. We make no priority claim for reflection, tensor recursions or the information inequality in isolation.
-
-\subsection{Main estimates and conventions}
-
-Let $\Sigma$ be a fixed simplicial two-sphere with $F$ faces. Write $f=F3^j$ after $j$ rounds, $N$ for the common cutoff on doubled spins and $C_0>0$ for the integrated all-zero vertex. For the transfer $T_{j,N}$ defined below put
+Consider an ordered Lorentzian Engle--Pereira--Rovelli--Livine (EPRL) slab \cite{eprl} with vacuum exterior. Start with a simplicial two-sphere $\Sigma$ of $F$ triangles. Each round joins a new vertex to the three corners of every face, keeping the old edges. Write $f=F3^j$ after $j\ge1$ rounds. Let $N=4,5,\ldots,\infty$ be the common cutoff on doubled spins and fix real $\gamma$. We use the counting norm and divide the transfer $T_{j,N}$ by the all-zero vertex $C_0>0$ per face,
 \[
- S_{j,N}=C_0^{-f}T_{j,N},\qquad
- q_{j,N}=f^{-1}\log\norm{S_{j,N}} .
+ S_{j,N}=C_0^{-f}T_{j,N},\qquad q_{j,N}=f^{-1}\log\norm{S_{j,N}}.
 \]
-All operator norms use the counting basis. We use $N\in\{4,5,\ldots\}\cup\{\infty\}$ and fix real $\gamma$ throughout. The closed-sphere estimates start at $j=1$. This permits an arbitrary initial simplicial sphere without requiring a summability estimate for its unsubdivided transfer.
-
-A single triangular disk will supply both bounds. Leaving its rim free gives the upper rate. Forcing every rim spin to zero gives the lower rate. The issue is whether the price of that restriction remains extensive.
+Write $S=S_{j,N}$ for this unweighted operator. Section~\ref{sec:local} gives the local hypotheses.
 
 \begin{theorem}[Common growth rate]\label{th:rate}
-Under hypotheses H1--H3 below there are numbers $p_N$ independent of $\Sigma$ such that
+Under H1--H3 there are $p_N$ independent of $\Sigma$ with
 \[
  |q_{j,N}-p_N|\le C_\Sigma\rho^j,\qquad
- \rho=1-10^{-12}/6,\qquad \lim_{N\to\infty}p_N=p_\infty .
+ \rho=1-10^{-12}/6,\qquad p_N\longrightarrow p_\infty .
 \]
-Both iterated limits and every joint path with $j,N\to\infty$ give $p_\infty$. The same conclusions hold for the repeated bounded face factors of Section~\ref{sec:mask}, uniformly for a common upper bound.
+Both iterated limits and every joint path give $p_\infty$. This holds also for the bounded face factors of Section~\ref{sec:mask}, uniformly at fixed upper bound.
 \end{theorem}
-
-Figure~\ref{fig:split} illustrates which labels distinguish two generations. Order each final face by vertex birth, breaking initial ties by a fixed total order. In the triple $X$ of seam labels opposite these vertices, $X_3$ is the old edge. Define the diagonal count
-\[
- g_M(X)=\mathbf 1\{X_3>0,\ \max(X_1,X_2)>0,\ \max_i X_i\le M\},
- \qquad Z_M=\sum_{\text{final faces}}g_M(X).
-\]
-For an admissible triangle, $X_3>0$ already implies the second condition. Removing the upper bound gives twice the number of occupied old edges, since each belongs to two faces.
 
 \splitfigure
 
-\begin{theorem}[Occupation across generations]\label{th:occ}
-For the unweighted transfer assume also H4 below. There are a finite $M$ and $d,c>0$ independent of $N$ such that at all sufficiently large $j$, every unit eigenvector $S_{j,N}\psi=\lambda\psi$ with $|\lambda|=\norm{S_{j,N}}$ obeys
+Order the vertices of each final triangle by birth, resolving initial ties by a fixed total order. The opposite labels $X_1,X_2$ lie on new spokes and $X_3$ on the inherited edge (Figure~\ref{fig:split}). Trivalent admissibility forces a nonzero spoke if $X_3>0$. Thus
+\[
+ g_M(X)=\mathbf1\{X_3>0,\ \max_i X_i\le M\},\qquad
+ Z_M=\sum_{\rm final\ faces}g_M(X)
+\]
+counts occupation across two generations in a fixed finite spin range. We measure unit vectors by their squared counting-basis amplitudes.
+
+\begin{theorem}[Occupation without spectral isolation]\label{th:occ}
+Under H1--H4 there are finite $M$ and $d,c>0$ independent of $N$ such that for all large $j$ every unit $\psi$ with $S\psi=\lambda\psi$, $|\lambda|=\norm S$, satisfies
 \[
  \Pr_\psi(Z_M>df)\ge\tfrac12-O(e^{-cf}),\qquad
- f^{-1}\langle\psi,Z_M\psi\rangle\ge 2d .
+ f^{-1}\langle\psi,Z_M\psi\rangle\ge2d .
 \]
-The probability is the squared counting-basis amplitude. Either sign of the eigenvalue is allowed.
 \end{theorem}
 
-\paragraph{When occupation becomes typical.}
-The two-slice compression used in Theorem~\ref{th:occ} leaves room for half the mass at zero. Under the additional disk bounds of Theorem~\ref{th:gap}, the state is unique up to phase. Theorem~\ref{th:typical} then gives, at fixed $\gamma$,
+\begin{theorem}[Uniform spectral isolation]\label{th:gap}
+Assume real self-adjoint counting sewing on spheres and scalar-corner empty-rim disks, uniform absolute H2 and the local bounds (L) of Section~\ref{sec:leaf}. Beyond a depth depending only on $\Sigma$, $S$ has a simple eigenvalue $+\norm S$ and
 \[
- \Pr_\psi(Z_M\le df)\le e^{-b2^j},\qquad
- |\operatorname{Cov}_\psi(A,B)|\le C_\Sigma e^{-c2^j}.
+ \sigma_2(S)/\sigma_1(S)<0.52
+ \qquad(\gamma\in\mathbb R,\ 4\le N\le\infty).
 \]
-Here $A,B$ are arbitrary measured scores bounded by one in separate groups of original faces. Both estimates concern the same state. Theorem~\ref{th:mid} gives a separate low-occupation bound exponential in $f$ for the prepared empty return under its own overlap condition.
+H3 with the additional decay in Section~\ref{sec:old} can replace uniform H2.
+\end{theorem}
 
-\paragraph{Two normalizations.}
-With real self-adjoint counting sewing, uniform absolute H2 and the integrated leaf bounds (L) of Section~\ref{sec:spectral}, at sufficiently large depth uniformly in real $\gamma$ and $N$,
-\[
- \sigma_2(S_{j,N})<.52\,\sigma_1(S_{j,N}),\qquad
- \left\|\widehat{S_{j,N}\Omega}-\bigotimes_{f_0}\xi_{j,f_0}\right\|_2
- \le C_\Sigma e^{-c2^j}.
-\]
-A hat denotes unit normalization and $\xi_{j,f_0}$ is the normalized empty-rim vacuum column of original face $f_0$. Theorems~\ref{th:gap} and~\ref{th:vacuumproduct} use the same weighted local bounds in different disk units. Neither assumes H4 or the prescribed-input overlap (P). The analytical comparison takes the local bounds as hypotheses. The supporting integral enclosures require independent review. The growth theorem has an independent proof.
+\begin{theorem}[Typical occupation and regional decorrelation]\label{th:typical}
+Under the hypotheses of Theorem~\ref{th:gap} let $\psi$ be the leading unit eigenvector and $X$ the average of scores in $[0,1]$, one per final face, each depending only on that face's three labels. For every $\eta>0$ at large depth, uniformly in $\gamma,N$,
+\begin{equation}\label{eq:typical}
+ \Pr_\psi(|X-\mathbb E_\psi X|\ge\eta)\le2e^{-b_\eta 2^j}.
+\end{equation}
+For counting observables $|A|,|B|\le1$ on disjoint groups of original faces, $|\operatorname{Cov}_\psi(A,B)|\le C_\Sigma e^{-c2^j}$.
+If Theorem~\ref{th:occ} also applies, its $M,d$ satisfy
+\begin{equation}\label{eq:positive}
+ \Pr_\psi(Z_M\le df)\le e^{-b2^j}
+\end{equation}
+uniformly in $N$ at fixed $\gamma$.
+\end{theorem}
 
-\paragraph{From growth to correlations.}
-Sections~\ref{sec:diskrates}--\ref{sec:close} compare growth rates. A vanishing error per face can accumulate into a large relative error, so Section~\ref{sec:sched} gives a separate sufficient cutoff schedule. Sections~\ref{sec:freeze}--\ref{sec:typical} pass from the cost of freezing older spins to a probability bound in the leading state. Sections~\ref{sec:mid} and~\ref{sec:vacuumproduct} treat the prescribed vacuum. The appendices supply the scalar inequalities, the information bound across a cut, separate results for dilute activity and large $|\gamma|$, and a finite verification criterion for (L).
+The first two proofs compare an open disk with the same disk at empty rim. The last two exploit a correction that vanishes between empty spokes and a product comparison that improves at every join. A prescribed vacuum $\Omega$ need have no appreciable leading overlap. Section~\ref{sec:mid} treats the normalized amplitude vector $S\Omega/\norm{S\Omega}$ separately.
 
-\section{The transfer and the local hypotheses}\label{sec:local}
-A label $n$ denotes spin $n/2$ and has dimension $n+1$. Give each vertex of the triangulation a connector label. On each edge place an input and an output label $x,z$ and a shared orthonormal channel in $\Inv(x,z,c,b)$ for endpoint connectors $b,c$, using spin representations at half the displayed labels. Fix the intrinsic endpoint order on both copies. Each face has a unique trivalent singlet on each admissible end. An inadmissible assignment contributes zero.
+\paragraph{Relation to earlier work.}
+Fixed-label integrability \cite{barrett,kaminski}, convergence after dimension rescaling \cite{miko} and graph-specific radiative estimates \cite{riello,dona,radiative} address different summations. Here the number of independent sums grows, with the original vertex weights specified below. The angular estimate from the companion analysis \cite{companion} is derived in Appendix~\ref{sec:found}. We need a lower bound of the same exponential rate for the signed transfer. Unlike a fixed reflection test \cite{chess}, our reflected disk is chosen for the channel vector being evaluated, even for a singular Gram matrix.
 
-The leaf is the gauge-fixed integrated Lorentzian four-simplex on the complete graph of five nodes. Two end nodes are linked by the vacuum label. Their links to the other three nodes carry the input and output triples. The remaining triangle carries the connector labels, each opposite the corresponding edge of the face. Use lowest compact type EPRL wedges, unitary duality maps and orthonormal invariant tensors. Pin one frame and normalize the compact fiber to mass one with radial quotient measure $\sinh^2 r\,dr\,d\Omega/(4\pi)$. Divide by $C_0$ and multiply by $[(x+1)(z+1)]^{1/4}$ for each edge. The two adjacent quarter powers implement the split weights. Sum each vertex connector once with its dimension and contract shared channels bilinearly with the identity.
+Transfer and projector constructions depend on the pairing and the space of boundary data \cite{operator,holonomy,projector}. Our norm optimizes over a new counting space at each depth. Its rate along one family neither imposes cylindrical consistency \cite{cylindrical,embedding,background} nor locates a renormalization fixed point \cite{refine,spinnet,flow,bahr}. It defines no common boundary amplitude of the kind studied in \cite{bruno}. In contrast with concentration from a spatial correlation length \cite{anshu}, \eqref{eq:typical} uses nested cuts without a metric.
+
+Numerical sums over bulk spins \cite{monte}, semiclassical continuum scaling \cite{han} and tests of a quadratic effective action near flat backgrounds \cite{quadratic} probe other regimes. Here individual occupied spins remain bounded in the test, with no saddle or large-spin assumption.
+
+\section{Transfer and hypotheses}\label{sec:local}
+A label $n$ means spin $n/2$ of dimension $n+1$. Every vertex has a connector label. Each edge with endpoint connectors $b,c$ carries input and output labels $x,z$ and a channel in an orthonormal basis of $\Inv(x,z,c,b)$. Use the same intrinsic leg order on both incidences and sew by the full bilinear identity. Each admissible face has a unique normalized trivalent singlet on each end. Inadmissible terms vanish.
+
+The elementary tensor (leaf) is the integrated four-simplex on the complete five-node graph. The two end nodes share a vacuum link. They connect to the other three nodes by the input and output triples. The remaining triangle carries the three connectors, each opposite its corresponding edge. Use the unshifted lowest-type wedges of Appendix~\ref{sec:wedge}, real all-outgoing singlets and unitary dualities. Pin one frame, give the compact fiber mass one and use $\sinh^2 r\,dr\,d\Omega/(4\pi)$ on the quotient. Divide each leaf by $C_0$, include $[(x+1)(z+1)]^{1/4}$ per incident edge and sum each connector once with its dimension.
 
 \paragraph{Open disks.}
 Keep all three rim channel indices, the six rim labels and the three corner connectors fixed. The remaining tensor $B_j$ acts between the two interior seam spaces. With corners $a,b,c$ and new center $s$ of dimension $U=s+1$, a block at fixed new spoke labels is
@@ -131,75 +104,42 @@ Keep all three rim channel indices, the six rim labels and the three corner conn
  B_j^{bcs}[u,v,i]\otimes B_j^{acs}[u,w,i']
  \otimes B_j^{abs}[v,w,i''] .
 \end{equation}
-Here $u,v,w$ refer to $cs,bs,as$. Superscripts specify the child with the inherited order. New seam labels index rows and columns, whereas $s$ is summed. No corner weights have yet been paid. Closing the $F$ disks with the original vertex weights gives $S_{j,N}$.
+Here $u,v,w$ refer to $cs,bs,as$. Superscripts specify the child. Relabeling in birth order identifies each child with the same ordered disk, preserving the counting norm. New seam labels index rows and columns, whereas $s$ is summed. No corner weights have yet been paid. Closing the $F$ disks with the original vertex weights gives $S_{j,N}$.
 
-We state the local inputs explicitly. Section~\ref{sec:status} separates the analytic reductions from the conventions required to apply them. The subsequent implications can also be read independently of those derivations. Independent verification for the integrated physical tensor, in particular the phases in H1 and H4, remains necessary.
-
-\paragraph{H1. Real exchange and reflection.}
-Use real integrated components and phases for which exchanging the ends transposes the closed transfer. The two reflected children in the construction below have identical ordered entries, including their common channel orders. On the leaf with corners $(b,b,c)$, zero base seams and equal radial pairs $(x,z)$, multiplication by $\sqrt{b+1}$ gives a positive Gram matrix $V(c)$ on the two radial channels. In the normalization of the leaf, the map $G$ obtained by contracting the tested node into its three incident wedges to frames $p,l,o$, leaving the fourth leg free, satisfies
+\paragraph{H1. Exchange and reflection.}
+The integrated entries are real, end exchange transposes the transfer, and the two reflected children coincide in the sewing basis, including the radial channel orders. With corners $(b,b,c)$, zero base seams and equal radial pairs $(x,z)$, multiply the leaf by $\sqrt{b+1}$ to get the radial channel matrix $V(c)$. Require
 \[
  C_0 h^\top V(c)h=\int\norm{G(p,l,o)h}^2\,d\mu,\qquad
  d\mu=\phi_{pl}\phi_{po}\phi_{lo}\,dp\,dl .
 \]
-More explicitly, up to fixed unitary dualities the map is
+Here $o$ is pinned, $\phi(r)=r/\sinh r$, $Y_n(u)$ is the transported lowest-type inclusion and $D_n(p,u)=Y_n(p)^\dagger Y_n(u)$. Up to fixed dualities,
 \[
- G(p,l,o)h=\int [D_x(p,u)\otimes D_z(l,u)\otimes Y_c(u)\otimes D_b(o,u)]h\,du ,
+ G(p,l,o)h=\int [D_x(p,u)\otimes D_z(l,u)\otimes Y_c(u)\otimes D_b(o,u)]h\,du .
 \]
-where $Y_c(u)$ is the lowest-type inclusion transported to frame $u$ and $D_x(p,u)=Y_x(p)^\dagger Y_x(u)$, with the same convention on the other legs. Here $o$ is pinned and $\phi_{pl}=r_{pl}/\sinh r_{pl}$ at hyperbolic distance $r_{pl}$. The remaining projection has norm at most one. Each remaining wedge divided by its scalar $\phi$ has operator norm at most one.
+Opening the tested node of a general leaf must give this same map followed by projection $Y_c(q)^\dagger$ on the free leg. Gram positivity alone cannot control a functional nonzero on its kernel. Appendix~\ref{sec:found} derives the identity for the stated path orders.
 
-The identification needed in a general leaf is part of H1. On opening the tested channel one must recover the \emph{same} map $G$, up to fixed dualities on the neighbor indices, followed by projection of its free leg. A positive matrix with the same channel dimensions alone does not suffice. For instance, $V=\operatorname{diag}(1,0)$ and the functional $h\mapsto h_2$ violate the leaf comparison on $(0,1)$. For the specified wedges reorient each incident link toward the tested frame using the transpose identity in Section~\ref{sec:found}. Moving the dualities through the singlet leaves a common rotation on that tensor and fixed unitary changes on the other ends. On the direct link use $D_c(q,u)=Y_c(q)^\dagger Y_c(u)$ and pull $Y_c(q)^\dagger$ outside the $u$ integral. Its norm is one. This factorization is required before applying Cauchy--Schwarz to the remaining frames.
-
-\paragraph{H2. A local summability estimate.}
-At fixed $s$ before weighting by $U$, suppose the three-leaf contraction in \eqref{eq:disk}, in the Euclidean norm over open channels, is bounded by a constant times
+\paragraph{H2. Absolute summability at one subdivision.}
+At fixed center $s$ of dimension $U$, contract the three arrays of absolute leaf entries in \eqref{eq:disk} before including $U$. Require their contraction in Euclidean norm over open channels to be bounded by a constant times
 \begin{equation}\label{eq:star}
  U^{-2.007}(ABC)^{-.808}
  \prod_{\rm new} d^{-.503}\prod_{\rm rim} d^{-.259}.
 \end{equation}
-Here $A,B,C$ are corner dimensions and each product covers six individual seam dimensions $d$. We require the estimate for the absolute majorant obtained by contracting the arrays of leaf norms. This is the physical decay input. The margins above $2$ and $1/2$ will be used separately.
+Here $A,B,C$ are corner dimensions. Each product ranges over six seam dimensions $d$. Appendix~\ref{sec:angular} derives this estimate uniformly in real $\gamma$.
 
-For clarity, a sufficient single-vertex input is a Frobenius bound before quarter weights of the form
-\[
- C_*\prod_{\text{nine links}} d^{-.599}
- \prod_{\text{three edge nodes}} L^{1/4},
- \qquad L=\min(x',z',M_1,M_2),
-\]
-where the primes denote seam dimensions and $M_i$ endpoint dimensions. On each rim edge allocate the power $1/4$ to its four dimensions in shares $.09,.09,.035,.035$. On each new edge the two minima give power $1/2$. Allocate $.125,.125,.25$ to the two seam dimensions and the old endpoint $M$, respectively. Fusion implies $U\le3x'z'M$, so insert $(3x'z'M/U)^{.07}\ge1$ on each new edge. With quarter weights restored, rim decay is $.599-.25-.09=.259$ and new seam decay is $2\cdot .599-.5-.125-.07=.503$. Each old corner retains $2\cdot .599-2\cdot .035-.25-.07=.808$ and the center retains $3(.599+.07)=2.007$. This gives \eqref{eq:star} without the center weight.
+\paragraph{H3. Fixed depth.}
+At every positive depth the absolute history sum, including all connector weights, is square summable over both ends of the sphere and likewise for fixed-rim disks. H2 implies H3 by Section~\ref{sec:diskrates}. Hence finite boxes extended by zero converge in Hilbert--Schmidt norm at fixed depth.
 
-\paragraph{H3. Fixed-depth control.}
-At each fixed positive depth the absolute sum of histories on the sphere has a square-summable matrix majorant on the two ends, including all connector weights. Use the same control for fixed-rim disks. Thus finite boxes, extended by zero, converge in Hilbert--Schmidt norm by dominated convergence. The all-zero transition with zero corner labels equals one. H3 imposes no uniform bound as depth increases.
+\paragraph{H4. Occupation overlap.}
+On an empty rim, fusion forces equal corner labels $m$ and unique channels. Set
+$D_{j,m}=\sqrt{m+1}\,B_j|_{\rm empty\ rim,\,m}$ and $K_m=D_{1,m}$.
+For each maximizer of $\norm{K_m}$, including at infinite cutoff, require a maximizing unit right vector $u$ such that $D_{2,m}u^{\otimes3}$ has a nonzero component outside the subspace with the first three spokes empty. The input is embedded with these spokes empty. Appendix~\ref{sec:routing} reduces the overlap to a paired row with explicit phase requirements.
 
-\paragraph{H4. An additional row for the occupation theorem.}
-With all rim seams zero, admissibility makes the connectors equal to $m$ and the channels unique. Put $D_{j,m}=\sqrt{m+1}\,B_j|_{\rm zero\ rim,\,m}$ and $K_m=D_{1,m}$. For each maximizing $m$ of $\norm{K_m}$, assume a unit maximizing right vector $u$ exists for which $D_{2,m}$ maps $u^{\otimes3}$, embedded with the first three spokes empty, to a vector with a nonzero component outside that subspace. Require this also at infinite cutoff. The proposed component is a loop on the six edges incident on the first center, of doubled label $m$ for $m>0$ and $2$ for $m=0$. Nonvanishing of a single history alone would not rule out cancellation in this row. This hypothesis enters the positive-density conclusion through Theorem~\ref{th:occ}.
+\paragraph{Status of the inputs.}\label{sec:status}
+The growth proof uses H1--H3. H4 adds a positive density. The spectral comparison uses the local bounds (L) of Section~\ref{sec:leaf} without H4. Appendix~\ref{sec:localtail} reduces a sufficient test for (L) to finite matrices. The outstanding model checks are the integrated inequalities and the identifications of ordered channels, particularly in H1 and H4. Neither is inferred from numerical sampling.
 
-\subsection{Which inputs does each conclusion use?}\label{sec:status}
-The statements are implications for a specified tensor. The distinction between an identity of that tensor and its identification with a physical implementation matters here. The argument uses the real all-outgoing convention, the unshifted lowest-type magnetic integral in Appendix~\ref{sec:large}, the invariant frame measure and complete identity sewing. We take these as model inputs. The magnetic formula fixes the radial dependence even at label zero. Replacing it by a different principal-series prescription would require checking the analytic estimates anew.
-
-\begin{center}
-\small
-\begin{tabular}{@{}p{.26\linewidth}p{.68\linewidth}@{}}
-\toprule
-Conclusion & Sufficient inputs and route through the proof\\
-\midrule
-Growth, Theorem~\ref{th:rate} & H1 and the absolute H2 estimate. H2 implies H3 at positive depth. Reflection and the disk comparison then close the gap.\\[3pt]
-Extremal states\newline Theorem~\ref{th:occ} & Growth with bounded weights and H4 for a maximizing direction. Self-adjointness is used on the original transfer.\\[3pt]
-Gap, Thm.~\ref{th:gap} & Real self-adjoint sewing, uniform absolute H2 and (L). Section~\ref{sec:old} gives the alternative with H3 and extra decay.\\
-Typical occupation\newline Theorem~\ref{th:typical} & The disk estimates in the gap proof give concentration. Theorem~\ref{th:occ} supplies the positive mean. Under (L) only the zero sector of H4 is needed.\\
-Empty return, Theorem~\ref{th:mid} & H1--H3 with the input pinned and condition (P) on the empty column. Regional estimates also use (B). H4 alone does not give (P).\\[3pt]
-Vacuum, Thm.~\ref{th:vacuumproduct} & The same local bounds with the vacuum column as unit. The restriction on routed inputs applies only to the extra operator estimate.\\
-Cut information\newline Theorem~\ref{th:cut} & Absolute disk estimates, unique vacuum edge channels and a lower bound on the empty amplitude. No strict overlap or adaptive test is needed.\\[3pt]
-Dilute interval, Theorem~\ref{th:dilute} & Absolute disk estimates and strict scalar attenuation. A nonzero triangle gives a positive cubic coefficient.\\[3pt]
-Large $|\gamma|$, Theorem~\ref{th:large} & The unshifted oscillatory wedge estimate, scalar measure and first subdivision bound give direct entry into the doubled recursion. This branch bypasses H4 and (P).\\
-\bottomrule
-\end{tabular}
-\end{center}
-
-\paragraph{Status of the local claims.}
-Section~\ref{sec:found} derives the local Gram formula of H1 with fixed path orders. Applying it to a reflected pair also requires the two ordered copies to coincide in the actual sewing basis. Section~\ref{sec:angular} gives an analytic proof of the H2 input from the stated wedge and invariant measure. H3 is a summation consequence. The triangle and four-cycle arguments in Section~\ref{sec:routing} give (B) up to fixed phases. For H4 and (P) the passage from a nonzero component to a nonzero \emph{sum} is conditional on the paired identification detailed there. We retain these conditions in the theorem statements to expose exactly what would fail if the channel conventions changed. The numerical checks do not discharge any of them. In particular the numerical constant $.52$ uses a separate local input (L), stated and tabulated in Section~\ref{sec:spectral}. Theorem~\ref{th:rate} does not depend on that input.
-
-\input{foundations}
-
-\section{Upper and lower rates from the same disk}\label{sec:diskrates}
-An open disk can use its rim to select an unusually large matrix element. A closed sphere cannot make those choices independently on adjacent faces. We therefore compare two quantities that err in opposite directions. For the upper estimate we let every disk choose its own rim. For the lower estimate we set every rim spin to zero, so the same disk test can be repeated on all faces. This section constructs the two bounds. Sections~\ref{sec:adaptive} and \ref{sec:close} show that their difference per triangle tends to zero.
+\section{Growth and the cost of freezing earlier spins}\label{sec:diskrates}
+\subsection{Two bounds from one disk}
+Opening the rim lets each disk optimize independently. Forcing all rims empty gives a test that can be repeated on the sphere. We show that the difference of their log norms per face vanishes.
 Suppress $N$ and work first in finite boxes. With rim labels and connectors fixed let $b_j$ be the square root of the sum over channel triples of squared component operator norms. Set $P=ABC$ and define
 \[
  A_j(a)=\sup P^a b_j,\qquad L_j=\sup_{i,i',i'',\,\rm rim}\norm{B_j[i,i',i'']},
@@ -207,12 +147,12 @@ Suppress $N$ and work first in finite boxes. With rim labels and connectors fixe
 \]
 The rim supremum includes the connectors. The empty transition gives $L_j,H_j\ge1$.
 
-\paragraph{Upper estimate.}
-By H2, summing $U$ absolutely with its weight and square summing the six new seam dimensions gives
+\paragraph{Absolute estimates and H3.}
+In H2 the center sum costs $\sum_U U^{-1.007}$ after weighting, and each new seam dimension costs $\sum_d d^{-1.006}$ in the squared sum. Thus even the absolute disk majorant in Hilbert--Schmidt norm obeys
 \[
  b_1\le C_*P^{-.79}\prod_{\rm rim}d^{-.258}.
 \]
-The square sum bounds the operator norm by applying Cauchy--Schwarz to the matrix of block norms. In subsequent joins contract the three arrays of norms by the Frobenius inequality. Each new seam dimension occurs twice and the center occurs three times. Thus the sums cost at most $\zeta(4\cdot .258)^3\zeta(3\cdot .79-1)$ per join if we keep only the initial exponents for these sums. Each surviving corner exponent doubles. In particular $A_5(10)$ is uniformly bounded since $.79\cdot2^4>10$.
+At further joins, contract channel arrays by Cauchy--Schwarz. Each shared seam occurs twice and each new center three times, so the sums cost at most $\zeta(4\cdot.258)^3\zeta(3\cdot.79-1)$ per join. Each surviving corner exponent doubles, giving $A_5(10)<\infty$ uniformly in the box. Closing the sphere costs $\sum_M M^{1-.79v}$ at an original vertex of valence $v\ge3$, and $\sum_d d^{-4(.258)}$ on each original seam dimension. This proves H3.
 
 We can now discard the seam weights. On a spoke with endpoint dimensions $A,U$, fusion permits at most $A+U-1\le AU$ outputs for any input and conversely. Indeed the difference of the labels is bounded by $A+U-2$ and parity is fixed. The multiplicity is at most $\min(A,U)$. At fixed $U$ there are at most $PU^3$ blocks per row and column. For each fixed external channel triple the block norm is at most $A_j(a)^3P^{-2a}U^{-3a}$. Apply the Schur bound first, then take the square sum over external channels, costing at most $P$. Including the center weight gives
 \begin{equation}\label{eq:upper}
@@ -242,8 +182,8 @@ Indeed there are $F/2+2$ original vertices by Euler's formula, and the disk norm
 \end{equation}
 Also $H_j\le A_j$ for $j\ge5$ by the corner weights. It remains to compare the unrestricted $L_j$ with $H_j$.
 
-\section{Reflection chosen for the tested channel}\label{sec:adaptive}
-The comparison has to work even if the rim label that maximizes a disk norm grows with depth. A bound involving the inverse of the smallest positive Gram eigenvalue at each rim would give no uniform control. Instead we reflect the particular channel vector on which a disk is tested. One inequality carries the reflected matrix element to the next depth. A second inequality closes three reflected copies inside a disk with empty rim. The resulting estimate depends on the size of the tested matrix element itself.
+\subsection{Reflection chosen for the tested channel}\label{sec:adaptive}
+A maximizing rim label may grow with depth. To avoid dividing by a small Gram eigenvalue we choose the reflected test for the channel vector itself.
 Distinguish the edge $bc$ of the ordered disk $(b,a,c)$. Fix its seam pair $(x,z)$, test its channel on a real vector $h$ and hold the other rim indices fixed. Denote the resulting interior operator norm by $E_j(h)$. The comparison disk has corners $(b,b,c)$, zero base seams and pair $(x,z)$ on both radial edges. Test the interior between real unit vectors, multiplying the remaining matrix by $\sqrt B$. We use a family of such matrices $W_j(c)$ that are positive simultaneously for all $c$. Define
 \[
  w_j(h)=\sup_W h^\top W_j(c)h .
@@ -254,7 +194,7 @@ The two constructions in Figure~\ref{fig:reflection} are used in opposite direct
 \[
  W_{j+1}(c)=\sum_s U\sum_k T_k^\top W_j(s)T_k .
 \]
-The base normalization cancels that of the lower test. H1 ensures the transpose has exactly the required leg order. For a particular $s,k$ choose the lower test approaching the supremum at $T_kh$. All other terms remain nonnegative. More explicitly, one fixes the two copied sets of spoke labels and the real interior test vectors first, then fixes a single lower test for the target term. A different lower test at each summand would amount to moving a supremum through a sum and is not allowed. A forbidden summand is extended by zero. In the opposite direction sew three copies of the same test around a zero-rim disk. The entry is $\sum_c (C/B)\Tr(W_j(c)^3)$. Since the eigenvalues are nonnegative, for unit $h$ these constructions give
+The $\sqrt B$ normalization cancels that of the lower test. For a target $s,k$ choose a lower test approaching the supremum at $T_kh$ and keep it fixed for the entire sum. H1 makes every other summand positive semidefinite, with forbidden terms zero. Conversely sewing three copies of the same test around an empty-rim disk gives $\sum_c(C/B)\Tr(W_j(c)^3)$. Thus for unit $h$
 \begin{equation}\label{eq:reflect}
  U w_j(T_kh)\le w_{j+1}(h),\qquad
  w_j(h)\le B^{1/3}H_{j+1}^{1/3}.
@@ -271,7 +211,7 @@ With the frames of H1 write $H(p,l)=\int\phi_{pq}\phi_{lq}\phi_{oq}\,dq$. Strip 
 The squared norm has the nine edges of the complete graph on five vertices with the edge between the two copies of $q$ deleted. With probability $2/3$ take a uniform spanning tree on the core triangle $p,l,o$ and attach each copy independently by a uniform edge. Otherwise choose a uniform spanning tree of the complete bipartite graph between the two copies and the core. Core edges have inclusion probability $(2/3)^2$. Cross edges have probability $(2/3)(1/3)+(1/3)(2/3)$. Both equal $4/9$. Express the integrand as the weighted geometric mean of tree products with edge factors $\phi^{9/4}$. H\"older reduces the integral to these trees. Integrating leaves in turn is finite since $\int_0^\infty \sinh^2r\,(r/\sinh r)^{9/4}\,dr<\infty$.
 \end{proof}
 
-\subsection{From product vectors to the operator norm}
+\paragraph{Entangled inputs.}
 Suppose that at depth $j$, for $0<\eta\le1$,
 \begin{equation}\label{eq:compare}
  E_j(v)\le \mathcal C_j \norm v^{1-\eta} w_j(v)^{\eta/2}.
@@ -288,7 +228,7 @@ The bound for an arbitrary entangled input costs at most $r\le B$. Each basis ve
 \end{equation}
 We discarded $U^{-\eta/2}\le1$. At depth zero retain $\Pi_R^2$.
 
-\subsection{Starting and continuing the estimate}
+\paragraph{Propagation.}
 Let $Z$ be the product of every distinct dimension variable of the split, including $U$. At the first join \eqref{eq:block} costs at most $C_*Z^{20}\sqrt{w_1(h)}$. Indeed stripping all ten wedges bounds each leaf by $C_*\Pi^2$ with the scalar all-zero integral, and the square root of the channel count costs at most $\Pi$. Interpolate this crude bound with \eqref{eq:star} using weight $10^{-4}$ on the crude bound. The new seam decay is at least $.503(1-10^{-4})-.002>1/2$, and the center decay exceeds $2$. The outside powers remain positive. Square sum the new labels and sum $U$ absolutely with weight $U$. This proves \eqref{eq:compare} at depth one with $\eta=10^{-4}$.
 
 For each of the next four joins the ordinary product bound gives decay $.516$ on new seam dimensions, $2.37$ on $U$ and $1.58$ on old corners. In \eqref{eq:block} use bounded $b_T,b_Y$ at these fixed depths. Weight this second bound by $.01$ in the interpolation. The new seam and center exponents remain above $1/2$ and $2$, and $1.58\cdot .99-.01>0$. The supremum defining $w$ removes dependence on the new labels. At depth five we obtain $\eta=\delta=10^{-12}$.
@@ -297,13 +237,13 @@ Thereafter use the Schur count $PU^3$ in \eqref{eq:block} and the corner weights
 \[
  P^2 U^4 (ACU)^{-10}(BCU)^{-10(1-\delta)} .
 \]
-Its sum over $U$ leaves at least $B^{-1}$. Keep this gain at the parent and discard it when applying \eqref{eq:compare} at the next join. With $\alpha=\delta/2$, the gain absorbs $B^{\alpha/3}$ in \eqref{eq:reflect}. Thus
+Summing over $U$ gives $O(B^{-1})$. Keep this gain at the parent and discard it when applying \eqref{eq:compare} at the next join. With $\alpha=\delta/2$, the gain absorbs $B^{\alpha/3}$ in \eqref{eq:reflect}. Thus
 \begin{equation}\label{eq:iteration}
  \mathcal C_{j+1}\le C_*\mathcal C_j A_j^{2-\delta}\quad(j\ge5),\qquad
  L_j\le \mathcal C_j H_{j+1}^{\alpha/3}\quad(j\ge6).
 \end{equation}
 
-\section{Matching the upper and lower growth rates}\label{sec:close}
+\subsection{Matching the rates}\label{sec:close}
 Put $z_j=3^{-j}\log \mathcal C_j$, $e_j=p_j^+-\ell_j$ and $v_j=z_j-(1-\alpha)\ell_j$. Taking logs in \eqref{eq:iteration} and using the comparison with $L_j$ gives
 \[
  p_j^+\le z_j+\alpha\ell_{j+1}+O(2^{-j}),\qquad
@@ -314,7 +254,7 @@ Since $p_j^+$ decreases and $\ell_j$ increases,
  e_{j+1}\le v_j+O(2^{-j}),\qquad
  v_{j+1}\le [v_j+(2-\delta)e_j]/3+O(3^{-j}).
 \]
-Our target is the nonnegative gap $e_j$. The auxiliary sequence $v_j$ need not be positive. The first inequality controls $e_{j+1}$ from above and gives only a lower bound on $v_j$. Shift it back one step and substitute for $e_j$ in the second. For $j\ge7$ and a uniform $B_*>0$,
+The first inequality bounds $v_j$ only from below. Substitute its \emph{preceding} instance into the second to obtain
 \begin{equation}\label{eq:v}
  v_{j+1}\le [v_j+(2-\delta)v_{j-1}]/3+B_*2^{-j}.
 \end{equation}
@@ -322,23 +262,23 @@ For $\rho=1-\delta/6$ the slack is $D=3\rho^2-\rho-(2-\delta)=\delta/6+\delta^2/
 \[
  v_{j+1}\le C\rho^{j+1}-(CD/3)\rho^{j-1}+B_*2^{-j}\le C\rho^{j+1}
 \]
-because $2\rho>1$. Only upper bounds on $v_j$ enter. Hence $0\le e_{j+1}\le C\rho^j+O(2^{-j})$. The two monotone sequences have a common limit $p_N$, independent of the sphere. Equation~\eqref{eq:sandwich} proves the rate estimate for finite $N$.
+since $2\rho>1$. Thus $0\le e_{j+1}\le C\rho^j+O(2^{-j})$ and both monotone bounds converge to the same $p_N$, independent of the sphere.
 
-For arbitrary finite cutoffs $N,N'$ we have
+For finite boxes $N,N'$ the squeeze gives
 \[
  |p_N-p_{N'}|\le 2C_\Sigma\rho^j+|q_{j,N}-q_{j,N'}|.
 \]
-Choose $j$ first and apply H3 at that depth. Norms are at least one, so the logarithm is continuous there. The rates are Cauchy, and passing to the limit at fixed $j$ gives the same bound at infinity. This proves the joint limit.
+Choose $j$ first, then apply H3. The norms are at least one, so the rates are Cauchy. Passing to the limit at each fixed $j$ gives the same estimate at $N=\infty$.
 
-\subsection{Repeated factors on the two slices}\label{sec:mask}
-Multiply each leaf by $a(X)b(Y)$ for input $X$ and output $Y$, with the same two functions at every leaf, valued in $[0,L]$ and equal to one on $(n,n,0)$. The reflected base cell is unchanged. For the other leaf take out the bounded scalar before applying the leaf comparison. At a paired split each copy uses identical input data and identical output data, so the transpose construction persists even if $a\ne b$. Fixed-depth constants through depth five grow by at most a finite factor depending on $L$. Subsequent joins pay no further leaf factors. The all-zero lower test survives and \eqref{eq:close} already uses distinct left and right vectors. Thus all bounds in \eqref{eq:v} are uniform for fixed $L$.
+\paragraph{Repeated face factors.}\label{sec:mask}
+Multiply every leaf by the same $a(X)b(Y)$ on the two seam triples, with $0\le a,b\le L$ and both one on $(n,n,0)$. The reflected base is unchanged, the paired children still agree and the first five joins cost an additional factor bounded in terms of $L$. No later estimate charges the weights again. The lower test uses separate left and right vectors, allowing $a\ne b$.
 
-For pointwise convergence of such factors, H3 gives convergence at fixed depth uniformly in $N$. Indeed each subbox difference is bounded entrywise by the full absolute history sum weighted by the absolute difference of the two products of factors. This tends to zero by domination, also in the square sum over ends. Approximate the limiting rates first at one large depth. Their convergence under pointwise changes of the factors is therefore uniform in cutoff. This completes Theorem~\ref{th:rate}.
+At fixed depth, $2L^{2f}$ times the absolute history sum dominates the difference for pointwise convergent factors, uniformly over subboxes. H3 gives convergence in Hilbert--Schmidt norm. Approximate the rates at one large fixed depth to obtain continuity along these sequences uniformly in $N$. This proves Theorem~\ref{th:rate}.
 
 \input{schedule}
 
-\section{The cost of freezing earlier edges}\label{sec:freeze}
-Suppress the depth and write $S=S_{j,N}$. Freeze all older edges to zero on both slices. Each newest star then has three equal spokes by trivalent admissibility. The compressed operator is exactly \eqref{eq:close} with $D_{j,m}$ replaced by $K_m$ and $F$ by $f/3$. Its limiting log norm per face is
+\subsection{The cost of freezing earlier edges}\label{sec:freeze}
+Freeze all older edges to zero on both slices. Each newest star then has three equal spokes by trivalent admissibility. The compressed operator is exactly \eqref{eq:close} with $D_{j,m}$ replaced by $K_m$ and $F$ by $f/3$. Its limiting log norm per face is
 \[
  h_N=\tfrac13\log\max_m\norm{K_m}.
 \]
@@ -355,9 +295,9 @@ For positive integers $n$, take $a=b=\exp(-ng_n/2)$. These converge pointwise to
  \frac{\norm{e^{-\tau Z_M/2}S e^{-\tau Z_M/2}}}{\norm S}
  \le e^{-\Delta f/2}.
 \end{equation}
-For example choose $M=\tau=n$ with limiting rate error below $\Delta/4$ and then bound both finite-depth errors by $\Delta/8$ each. The fixed $M$ excludes a signal carried entirely by spins escaping to infinity.
+Indeed choose $M=\tau=n$ with limiting rate error below $\Delta/4$, then bound the two depth errors by $\Delta/8$ each.
 
-\subsection{Probability and mean}
+\paragraph{Probability and mean.}
 Set $d=\Delta/(4\tau)$ and $Q_0=\mathbf1\{Z_M\le df\}$. Undo the weights in \eqref{eq:tilt} on the range of $Q_0$ only. Then
 \[
  r=\norm{Q_0 S Q_0}/\norm S\le e^{\tau df-\Delta f/2}=e^{-\Delta f/4}.
@@ -368,69 +308,46 @@ For a sharper mean bound put $Z=Z_M$ and $u(t)=f^{-1}\log\norm{e^{tZ/2}S e^{tZ/2
 \[
  \langle Z\rangle_\psi/f\ge [u(0)-u(-\tau)]/\tau\ge\Delta/(2\tau)=2d .
 \]
-This proves Theorem~\ref{th:occ}. Neither estimate requires simplicity of the extremal eigenvalue. Both extend to classical mixtures by linearity.
+This proves Theorem~\ref{th:occ} for either sign and, by linearity, for mixtures.
 
-\section{What occupation tells us about scale and fluctuations}\label{sec:response}
-The two occupied labels correspond to spins between $1/2$ and $M/2$. Of the final faces, at most a fraction $3^{1-k}$ can have an old edge already present $k$ rounds earlier. This follows by counting the $3F3^{j-k}/2$ edges then present, each incident on two final faces. For fixed $k$ with $3^{1-k}<d/2$, at least $df/2$ counted faces on the event of Theorem~\ref{th:occ} involve two recent generations. The argument supplies no fixed macroscopic distance.
+\paragraph{Scale and sharpness.}\label{sec:response}
+At most $3^{1-k}f$ faces use an edge already present $k$ rounds earlier, since there were then $3F3^{j-k}/2$ edges, each bordering two final faces. Taking $3^{1-k}<d/2$ leaves at least $df/2$ counted faces involving two recent generations on the high-count event.
 
-Under the hypotheses so far a bound with probability tending to one would require additional control. Theorem~\ref{th:typical} supplies it by a disk comparison. It is useful to contrast this with a sufficient condition for the stronger, volume-exponential rate. Write $p(s,t)$ for the infinite-cutoff limiting rate of $e^{tZ/2}Se^{sZ/2}$. The one-sided insertion obeys
-\[
- \langle\psi,e^{tZ}\psi\rangle
- =\norm{e^{tZ/2}S\psi}^2/\norm S^2
- \le \norm{e^{tZ/2}S}^2/\norm S^2 .
-\]
-If $t\mapsto p(0,t)$ is differentiable at zero, applying the exponential Markov inequality at small positive and negative $t$ gives exponential concentration about $2\partial_t p(0,0)$ along every joint path. For example the upper-tail exponent per face at threshold $a$ is bounded above in the limit by $2[p(0,t)-p(0,0)]-ta$, negative for some $t>0$ whenever $a>2\partial_t p(0,0)$.
-
-Differentiability of the symmetric rate alone cannot suffice. Take
-\[
- S=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad Z=\operatorname{diag}(0,f).
-\]
-The symmetric rate is $t/2$ and the one-sided rate is $\max(0,t/2)$. Each extremal eigenstate assigns equal probability to densities zero and one. This example also attains the half-mass bound for $r=0$.
-
-Prescribing boundary data would change the question. For example, the normalized intermediate seam in a two-step return from a fixed vector $\chi$ has probabilities proportional to $|\langle x,S\chi\rangle|^2$. This distribution need not coincide with that of an extremal eigenstate. Trivalent occupation alone fixes neither a nondegenerate volume nor a physical area scale. The transfer eigenvalue equation has not been identified with the physical constraints.
+The swap matrix on states of counts $0,f$ attains the half-mass bound. Its symmetric rate $u(t)=t/2$ is smooth, while the one-sided rate
+$p(0,t)=\lim_{j,N\to\infty}f^{-1}\log\norm{e^{tZ_M/2}S}$
+is $\max(0,t/2)$. In general, differentiability of this last rate at zero would give exponential concentration about $2\partial_t p(0,0)$ along joint paths. Indeed
+$\langle e^{tZ_M}\rangle_\psi\le\norm{e^{tZ_M/2}S}^2/\norm S^2$
+by the eigenvalue equation, so exponential Markov at either sign of small $t$ suffices. Theorem~\ref{th:typical} uses no differentiability.
 
 \input{spectral}
 \input{occupation}
 \input{midpoint}
 \input{vacuum-product}
 
-\section{Discussion}\label{sec:discussion}
-\paragraph{What is independent of the regulators?}
-Within the chosen subdivision family the asymptotic statement is
-\[
- \log\norm{T_{j,N}}=f\big(\log C_0+p_\infty\big)+o(f)
- \qquad (j,N\longrightarrow\infty).
-\]
-The initial sphere and the relative speeds of the two limits drop out of this coefficient. The binary loop test of Section~\ref{sec:routing} gives $p_\infty\ge(\log\kappa)/3>0$, so the transfer grows exponentially even after division by the empty vertex on every face. The normalization matters. Multiplying each vertex by a positive constant shifts the unnormalized coefficient by its logarithm. The gap between the full and compressed rates survives that change because they contain the same number of vertices. The comparison therefore has meaning even without an absolute choice of vertex normalization.
+\section{Physical scope}\label{sec:discussion}
+In this subdivision family $\log\norm T=f(\log C_0+p_\infty)+o(f)$ along joint paths. The binary loop test of Appendix~\ref{sec:routing} gives $p_\infty>0$ even after removing the scalar vertex factor. A per-vertex rescaling shifts the absolute growth coefficient but cancels in the difference between the full and frozen rates.
 
-\paragraph{Which spins persist?}
-In the leading state under the combined hypotheses, a positive fraction of measured faces contain nonzero spins in a fixed finite range with probability tending to one. A separate test on the prescribed empty return gives a volume-exponential lower-tail bound under (P). Neither signal can be attributed entirely to labels escaping to infinity. The age count of Section~\ref{sec:response} shows that two recent generations suffice. The argument does not follow an individual edge indefinitely or give it a physical length.
+The leading state and the normalized vacuum column can both exhibit persistent occupation and regional decorrelation. Their product factors may still contain strong correlations inside a face. The measurement probes recent generations at bounded spin. It measures neither physical distance nor volume. Relating the spectral ratio to a mass or to continuum dynamics would require a physical pairing, a time scale and a comparison across refinements.
 
-\paragraph{What is lost across a cut?}
-Even collective bounded measurements on disjoint groups of original faces lose their correlations in the leading state. The same conclusion for a prepared vacuum uses a different product of vectors. Descendants of one face can remain correlated. These statements permit persistent microscopic occupation in both experiments without assuming the vacuum prepares the leading state. Theorem~\ref{th:cut} gives a weaker information bound under fewer conditions.
+Appendix~\ref{sec:cut} bounds information across a cut under weaker assumptions. Appendix~\ref{sec:factor} gives independent vacuum estimates at dilute activity and, at the original activity, for $|\gamma|\ge10^4$.
 
-\paragraph{Which normalization is being tested?}
-The ratio in Theorem~\ref{th:gap} is unchanged by an overall positive scalar. Theorem~\ref{th:vacuumproduct} instead measures the return relative to the vacuum at the same depth. A scalar shift of the growth coefficient cannot alter either comparison. Neither proves that repeated transfers implement a common physical time step. A choice of physical pairing, a prescription for comparing histories of different lengths and a derivation of long-distance gravitational dynamics remain open.
-
+\clearpage
 \appendix
+\input{foundations}
 \input{envelopes}
+\input{local-tail}
 \input{information}
 \input{factorization}
 \input{large-gamma}
-\input{local-tail}
 
-\clearpage
 \section*{Data and code availability}
 \phantomsection
 \addcontentsline{toc}{section}{Data and code availability}
-The \href{https://github.com/JanErikFoss/quantum-gravity/blob/c798da0efd8c0bb15e23ddb399c803c8ad056aff/papers/refinement-growth-and-spectral-gap/supplement/estimates.md}{\underline{local estimate guide}} separates the integrated inequalities from their propagation and lists reproduction commands. The \href{https://github.com/JanErikFoss/quantum-gravity/blob/c798da0efd8c0bb15e23ddb399c803c8ad056aff/papers/refinement-growth-and-spectral-gap/supplement/julia/envelopes.jl}{\underline{independent arithmetic check}} brackets fourth roots with integers, verifies the scalar inequalities and tests counterexamples. The \href{https://github.com/JanErikFoss/quantum-gravity/tree/c798da0efd8c0bb15e23ddb399c803c8ad056aff/papers/refinement-growth-and-spectral-gap/supplement/julia}{\underline{Julia sources}} also preserve the earlier ordered comparison and the routed-return controls. The \href{https://github.com/JanErikFoss/quantum-gravity/blob/c798da0efd8c0bb15e23ddb399c803c8ad056aff/papers/refinement-growth-and-spectral-gap/supplement/local-estimates.zip}{\underline{archive of local estimates}} contains selected derivations and code. It does not provide an independent verification of all integrated inequalities.
-
+The \href{https://github.com/JanErikFoss/quantum-gravity/blob/a49090e0f10cc63e0fe019fc9ed23e99ebb6312d/papers/refinement-growth-and-spectral-gap/supplement/estimates.md}{\underline{local estimate guide}} gives reproduction commands. The \href{https://github.com/JanErikFoss/quantum-gravity/blob/a49090e0f10cc63e0fe019fc9ed23e99ebb6312d/papers/refinement-growth-and-spectral-gap/supplement/julia/envelopes.jl}{\underline{independent arithmetic check}} verifies the scalar bounds. The \href{https://github.com/JanErikFoss/quantum-gravity/tree/a49090e0f10cc63e0fe019fc9ed23e99ebb6312d/papers/refinement-growth-and-spectral-gap/supplement/julia}{\underline{Julia sources}} also preserve the earlier ordered comparison and the routed-return controls. The \href{https://github.com/JanErikFoss/quantum-gravity/blob/a49090e0f10cc63e0fe019fc9ed23e99ebb6312d/papers/refinement-growth-and-spectral-gap/supplement/local-estimates.zip}{\underline{archive of local estimates}} contains selected derivations and code. These checks do not certify (L) or the overlap conditions.
 The exact code and archive used here are preserved at revision
 \begin{center}
-\href{https://github.com/JanErikFoss/quantum-gravity/tree/c798da0efd8c0bb15e23ddb399c803c8ad056aff/papers/refinement-growth-and-spectral-gap/supplement}{\underline{\texttt{c798da0efd8c0bb15e23ddb399c803c8ad056aff}}}.
+\href{https://github.com/JanErikFoss/quantum-gravity/tree/a49090e0f10cc63e0fe019fc9ed23e99ebb6312d/papers/refinement-growth-and-spectral-gap/supplement}{\underline{\texttt{a49090e0f10cc63e0fe019fc9ed23e99ebb6312d}}}.
 \end{center}
-
-The independent finite controls reverse an odd-spin bivalent, compare a direct magnetic contraction with a summed Gram matrix and construct rows separating the two overlap conditions. The other Julia files test reflected contractions, the passage from product tests to operator bounds, the exponent margins, the hard projection and signed response examples. Separate checks cover the prescribed input, reflected pairs, truncation of the connector sums and conditional information. The activity checks use rational inequalities, synthetic recursions and numerical quadrature of individual physical wedge entries. They neither integrate the full physical Lorentzian vertex nor certify H1--H4, $\Delta$ or $M$.
 
 \paragraph{Research and authorship.}
 Jan Erik Sola Foss initiated the project. GPT-6.3 agents in OpenAI Codex developed the arguments and code, performed computational checks, reviewed literature and drafted this manuscript. Independent specialist review is pending.

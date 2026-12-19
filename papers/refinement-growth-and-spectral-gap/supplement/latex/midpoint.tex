@@ -1,21 +1,18 @@
-\section{A return with prescribed boundary data}\label{sec:mid}
-Fix the initial and final states to the empty seam $\Omega$. Inserting the counting-basis projector $|x\rangle\langle x|$ between two transfers produces $\langle\Omega|S|x\rangle\langle x|S|\Omega\rangle=|\langle x|S|\Omega\rangle|^2$ by self-adjointness. After summing over the possible intermediate states we obtain
+\section{What a vacuum preparation measures}\label{sec:mid}
+A gap controls powers in operator norm. It gives no lower bound on the overlap of a given input with the leading line. With empty input and final state $\Omega$, self-adjointness gives the intermediate measurement law
 \begin{equation}\label{eq:return}
  \mu(x)=\frac{|(S\Omega)_x|^2}{\norm{S\Omega}^2},\qquad
  \langle\Omega,S^2\Omega\rangle=\norm{S\Omega}^2.
 \end{equation}
-Each amplitude in this expression sums the histories coherently. Squaring each history separately changes the experiment. The denominator is at least one by the even-power empty test in \eqref{eq:close}. This is a normalized insertion for a specified return. We make no general identification of this pairing with a physical inner product.
+The coherent sum precedes the square. The empty test in \eqref{eq:close} gives denominator at least one.
 
-\paragraph{Two local tests.}
-Put $v_m=K_m\Omega$ on the one-step disk. We will use the following conditions in addition to H1--H3.
+\subsection{Occupation in a prescribed column}
+Set $v_m=K_m\Omega$. The following two tests refer to the ordered cells of Appendix~\ref{sec:routing}.
 \begin{itemize}
 \item[(P)] For a maximizing $m$ of $\norm{v_m}$, the empty column of $D_{2,m}$ has a nonzero entry outside the subspace with the first three spokes empty. Require this in each box, including infinity.
 \item[(B)] For every allowed $n>0$ the empty-input leaf on $(b,b,c)$ with zero base output and both radial outputs $n$ is nonzero for $(b,c)=(0,n),(n,0)$ in the inherited orders used below. Include the empty-output triangle at three equal connectors $n$ in this condition.
 \end{itemize}
-The candidate row in (P) is the six-spoke loop described in H4. The maximizing connector for a column can differ from the one maximizing the operator norm. Even at the same connector a row can annihilate one vector and couple to another. We therefore keep (P) distinct from H4. Condition (B) concerns two fixed-label entries, a triangle and a four-cycle. No lower bound uniform in $n$ is required.
-
-\paragraph{A check on the logic of the overlap tests.}
-Take a two-state kernel with all entries one. Its tensor cube has a unique maximizing direction proportional to $(1,\ldots,1)$. In the eight-dimensional input space append the row $(1,-1,0,\ldots,0)$ to the cube. Its empty entry is nonzero, yet it kills the maximizing direction and its norm $\sqrt2$ is below the original singular value $8$. The operator norm is unchanged. Conversely the row $(0,1,0,\ldots,0)$ increases the norm while leaving the empty column unchanged. These are algebraic counterexamples to deriving either row test from the other. For the ordered physical disk it is the additional sign and positivity argument in Section~\ref{sec:routing} that connects them.
+The maximizers of $\norm{v_m}$ and $\norm{K_m}$ may differ. Even for one connector, appending the row $(1,-1,0,\ldots,0)$ to the tensor cube of the two-by-two all-ones matrix gives a nonzero empty entry but kills the maximizing direction. The row $(0,1,0,\ldots,0)$ does the reverse. Thus (P) and H4 require separate checks.
 
 \begin{theorem}[Intermediate seam]\label{th:mid}
 Assume H1--H3 and (P). For some fixed finite $M$ and positive $d,c$, uniformly in the common cutoff and for sufficiently large depth,
@@ -25,43 +22,27 @@ Assume H1--H3 and (P). For some fixed finite $M$ and positive $d,c$, uniformly i
 For every $\epsilon>0$ there is a fixed $B$ such that the probability that at least $\epsilon f$ final faces carry any label above $B$ decays exponentially in $f$. With (B), both conclusions extend to any fixed positive fraction of faces formed by unions of descendant disks as specified below.
 \end{theorem}
 
-\subsection{The growth rate of one column}
+\begin{proof}
 Use $W(X)$ on every output face with $0\le W\le L$ and $W(n,n,0)\ge1$. Denote the resulting output vector by $s(W)$ and the similarly weighted empty column of $D_{j,b}$ by $D^\Omega_{j,b}(W)$. Define
 \[
  d_{j,b}(W)=3^{-j}\log\norm{D^\Omega_{j,b}(W)},\qquad
  q_N(W)=\sup_{j,b}d_{j,b}(W)
 \]
-with $\log 0=-\infty$. This $q_N(W)$ concerns the prescribed input, in contrast to $q_{j,N}$ for the unrestricted operator.
-
-Pinning every input to zero cannot be obtained by a factor equal to one on every $(n,n,0)$. Instead restrict the input spaces in the disk recursion before reflection. All tested edges now have $x=0$. The reflected leaf has Gram matrix $W(z,z,0)V$, which dominates $V$. On the other leaf the scalar costs at most $L$. The paired split still has two identical children and the three-copy test still has empty input. The determinant argument allows a one-dimensional input. The absolute estimates of the first five joins retain their powers, and the later Schur counts can only decrease. The empty entry at connector zero survives. These observations preserve both inequalities in \eqref{eq:reflect} and the uniform constants in \eqref{eq:v}. The lower test on the sphere copies only the output vectors. Compression makes each $d_{j,b}$ nondecreasing with depth. Thus
+with $\log 0=-\infty$. Restrict inputs to zero \emph{before} applying the proof of Theorem~\ref{th:rate}. The tested edges have $x=0$, and the reflected Gram matrix becomes $W(z,z,0)V\ge V$. The other leaf costs at most $L$ extra. The paired children still agree, the determinant argument permits a one-dimensional input, and the lower test copies only outputs. The absolute estimates are unchanged up to constants. Each $d_{j,b}$ increases by compression, so
 \begin{equation}\label{eq:column}
  f^{-1}\log\norm{s(W)}=q_N(W)+O_{\Sigma,L}(\rho^j).
 \end{equation}
-The fixed-depth domination argument of Section~\ref{sec:mask} also gives convergence of $q_N(W)$ at infinite cutoff and uniformity in $N$ along bounded pointwise convergent sequences of weights.
+As in Section~\ref{sec:mask}, this extends to infinite cutoff and gives continuity along bounded pointwise convergent weights, uniformly in $N$.
 
-\subsection{The probability estimate}
-For $W_*=\mathbf1\{X_3=0\}$ the projected column is
-$\sum_m(m+1)^2 v_m^{\otimes f/3}$. The exponent $f/3$ is even. Testing against the maximizing column direction and applying the summable upper bound from Section~\ref{sec:freeze} gives
+For $W_*=\mathbf1\{X_3=0\}$ the column is $\sum_m(m+1)^2v_m^{\otimes f/3}$. The even-power test and summable norm tail of Section~\ref{sec:freeze} give $q_N(W_*)=\tfrac13\log\max_m\norm{v_m}$. By (P), $\norm{D^\Omega_{2,m}(1)}>\norm{v_m}^3$ at a maximizer. Thus $\Delta_\Omega=\inf_N(q_N(1)-q_N(W_*))>0$ by continuity at infinity. As in \eqref{eq:tilt} choose $M,\tau$ with
+$q_N(e^{-\tau g_M/2})-q_N(1)\le-\Delta_\Omega/2$.
+Since $\mathbb E_\mu e^{t\sum g}=\norm{s(e^{tg/2})}^2/\norm{s(1)}^2$ for allowed weights, exponential Markov gives
 \[
- q_N(W_*)=\tfrac13\log\max_m\norm{v_m}.
+ \mu\{Z_M\le df\}\le e^{-f\Delta_\Omega/2+o(f)},\qquad d=\Delta_\Omega/(2\tau).
 \]
-For a maximizer in (P), the orthogonal extra row gives
-$\norm{D^\Omega_{2,m}(1)}^2>\norm{v_m}^6$.
-Consequently $q_N(1)>q_N(W_*)$, including at infinity. By convergence at infinity the difference has a positive infimum $\Delta_\Omega$ over the cutoffs. As in \eqref{eq:tilt}, the bounded sequence $\exp(-n g_n/2)$ tends pointwise to $W_*$. Choose fixed $M,\tau$ with
-\[
- q_N(e^{-\tau g_M/2})-q_N(1)\le-\Delta_\Omega/2 .
-\]
-For any bounded real face function $g$ and $t$ for which the weight is allowed,
-\[
- \mathbb E_\mu e^{t\sum g}=\norm{s(e^{tg/2})}^2/\norm{s(1)}^2 .
-\]
-This equality uses just one tilted column. Set $d=\Delta_\Omega/(2\tau)$. Equation~\eqref{eq:column} and the exponential Markov bound give
-$\mu\{Z_M\le df\}\le\exp[-f\Delta_\Omega/2+o(f)]$ uniformly. The stronger probability conclusion here concerns a different distribution from Theorem~\ref{th:occ}.
+For $h_B=\mathbf1\{\max_i X_i>B\}$ take $B$ so large that $2[q_N(e^{h_B/2})-q_N(1)]\le\epsilon/2$ uniformly. This gives $\mu\{\sum h_B\ge\epsilon f\}\le e^{-\epsilon f/2+o(f)}$. Rare large spins may still affect mean areas.
 
-For the upper tail let $h_B(X)=\mathbf1\{\max_i X_i>B\}$. The weights $\exp(h_B/2)$ converge pointwise to one and are bounded by $\sqrt e$. Choose $B$ so that $2[q_N(\exp(h_B/2))-q_N(1)]\le\epsilon/2$ uniformly. The same identity bounds the probability of $\sum h_B\ge\epsilon f$ by $\exp[-\epsilon f/2+o(f)]$. A uniformly sampled face therefore has a tight label distribution along the joint limit. This leaves rare large labels and their contribution to the mean area uncontrolled.
-
-\subsection{Why a single connector suffices for regions}
-The global estimate alone allows most of the activity to accumulate in one region. To exclude that possibility we must compare differently weighted disks. A product of regional lower tests has to agree on connectors at the interfaces. Optimizing each region separately need not respect this constraint. For a fixed weight with $W\ge w>0$ and $W(0,0,0)=1$ we prove
+\emph{Regional comparison.} Adjacent disks must agree on interface connectors. For fixed $W\ge w>0$, $W(0,0,0)=1$, we show that the zero connector suffices,
 \begin{equation}\label{eq:bridge}
  \lim_{j\to\infty}d_{j,0}(W)=q_N(W)
  \quad\text{uniformly in }N .
@@ -81,11 +62,11 @@ In $D^\Omega_{j+2,0}$ put $n$ on the first three spokes, forcing center $n$. In 
 \]
 After division of the log by $3^{j+2}$ all fixed leaf costs disappear. We get $d_0\ge(d_0+2d_n)/3$ and hence $d_0=\sup_n d_n$. For uniformity, regard the integer cutoffs and infinity as the compact set of their reciprocals together with zero. The finite-depth functions at connector zero are continuous there by fixed-depth domination and the empty entry. Their increasing limit is continuous by \eqref{eq:column}. Dini's theorem gives \eqref{eq:bridge}.
 
-\subsection{Regional tests}
 Subdivide first $h$ times, obtaining $L_0=F3^h$ triangles, then $k$ more times. Let both $h,k$ grow. Assign to each intermediate triangle one weight from a fixed finite list satisfying the hypotheses of \eqref{eq:bridge}, used throughout its descendants. Write $L_W$ for the number assigned $W$. Then the weighted column satisfies
 \[
  f^{-1}\log\norm{s(\{W\})}=\sum_W(L_W/L_0)q_N(W)+o(1)
 \]
 uniformly in the assignments and cutoff. Indeed the weighted $A_k(10)$ estimate used in \eqref{eq:column} bounds each open disk. Closing costs at most $\prod_v\zeta(9\operatorname{val}(v)-1)$, whose log is $O(L_0)$, since all valences are at least three. For the lower test fix the intermediate skeleton to zero. All its connectors then coincide. Keep an even number of disks of each weight, freezing at most one per weight to empty output. Copy real maximizing vectors for connector zero on each retained class. Its contribution for any other connector is an even power. The total number of frozen disks is even and their empty entries agree because $W(0,0,0)=1$. Thus the zero connector term alone gives a lower bound. Use \eqref{eq:bridge} on the retained disks. The discarded fraction tends to zero.
 
-For a union occupying fraction $a$ bounded away from zero, choose the tilted weight there and one elsewhere. Both probability estimates now have $af$ in place of $f$ with a uniform $o(f)$ remainder. This includes fixed coarse regions by subdividing their interiors further. If a fraction at least $\epsilon$ of the intermediate disks individually violates the lower density bound, their union also violates it. The union bound costs at most $2^{L_0}=\exp(o(f))$. This proves Theorem~\ref{th:mid} and allows exceptional shrinking disks.
+Use a tilted weight on any union occupying fraction $a$ bounded away from zero and weight one elsewhere. The estimates above hold with $af$ replacing $f$ and a uniform $o(f)$ error. This covers fixed coarse regions. If at least an $\epsilon$ fraction of intermediate disks violate the lower density bound, so does their union. The union bound costs only $2^{L_0}=\exp(o(f))$.
+\end{proof}

@@ -1,15 +1,8 @@
-\subsection{A sufficient schedule for operator errors}\label{sec:sched}
-The log rate does not by itself make operators close. We give a more restrictive schedule where a relative estimate follows. Extend all missing labels and channels by zero and compare to the infinite-cutoff operator at the same depth. For a disk difference use the weighted norm $A_j(10)$ of its component array. The map in \eqref{eq:disk} is the same trilinear map in both boxes because a forbidden new connector or spoke is already absent on a child rim. The proof of \eqref{eq:upper} bounds this map for three distinct arguments by $Q$ times the product of their norms.
-
-Let $A_i$ now refer to the infinite box and $e_i^*$ be the disk difference norm divided by $A_i$. Put $D_i^*=\log(Q A_i^3/A_{i+1})\ge0$. Whenever $e_i^*\le1$, multilinearity gives
+\paragraph{A sufficient cutoff schedule.}\label{sec:sched}
+At depth five the weighted disk norm of the cutoff error is $O((N+1)^{-\sigma})$, $\sigma=1/2000$. Mark a dimension above $N+1$ and insert its $\sigma$ power in the absolute estimate. At depth one the spare powers on center, new seam, rim and corner are respectively $.007,.003,.001,.018$ before squaring seam weights. Each exceeds $\sigma$. There are finitely many marks. Extend missing labels by zero and divide the error norm at depth $i$ by $A_i(10)$ for $N=\infty$, calling the result $r_i$. The same trilinear map acts in both boxes since forbidden new labels are missing on a child rim. By \eqref{eq:upper}, for $r_i\le1$,
 \[
- e_{i+1}^*\le e^{D_i^*}[(1+e_i^*)^3-1]\le7e^{D_i^*}e_i^* .
+ r_{i+1}\le 7r_i Q A_i^3/A_{i+1},\qquad
+ \log(Q A_i^3/A_{i+1})=3^{i+1}(p_i^+-p_{i+1}^+)=O((3\rho)^i).
 \]
-By Section~\ref{sec:found}, $e_5^*\le C(N+1)^{-\sigma}$. The uniform squeeze gives
-$D_i^*=3^{i+1}(p_i^+-p_{i+1}^+)\le C(3\rho)^i$,
-since $p_{i+1}^+\ge\ell_i$. Thus the total logarithmic loss through depth $j$ is at most $C'(3\rho)^j$. The $F$-linear closing bound applied to the difference costs at most $C_\Sigma A_j^F e_j^*$ for small error. Divide by the lower bound $H_j^F$ from \eqref{eq:close}. The logarithm of $(A_j/H_j)^F$ is again at most $C_\Sigma(3\rho)^j$ by the gap estimate. Hence for suitable constants,
-\[
- \frac{\norm{S_{j,N}-S_{j,\infty}}}{\norm{S_{j,\infty}}}
- \le C_\Sigma (N+1)^{-\sigma}\exp(C'_\Sigma(3\rho)^j)
-\]
-whenever the right side is sufficiently small, which also ensures all the intermediate inequalities. In particular $\log(N_j+1)/(3\rho)^j\to\infty$ suffices. This permits $\log(N_j+1)=o(3^j)$ but is an extremely expensive schedule. If $T$ denotes either operator divided by its own norm, normalization costs at most twice the relative error and telescoping $T^t$ costs a further factor $t$. The same bound times $2t$ must tend to zero for that comparison. This concerns two regulators at equal depth, without any identification of the Hilbert spaces at different depths.
+Here $(1+r)^3-1\le7r$ and the last estimate uses $p_{i+1}^+\ge\ell_i$.
+Closing the difference and dividing by the sphere norm costs at most $C_\Sigma(A_j/H_j)^F r_j$. The squeeze therefore bounds relative error by $C_\Sigma(N+1)^{-\sigma}\exp(C'_\Sigma(3\rho)^j)$ when this is small, ensuring all intermediate bounds. Thus $\log(N+1)/(3\rho)^j\to\infty$ suffices. For powers of the separately norm-normalized operators multiply the error by twice the number of steps by telescoping.

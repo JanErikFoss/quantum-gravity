@@ -1,11 +1,5 @@
-\section{When occupation and factorization coexist}\label{sec:factor}
-Write $H$ for the number of final triangles incident to a positive intermediate edge. Give a seam configuration weight $y^H$ in the probability numerator of \eqref{eq:return} and normalize by
-\[
- \mathcal R_{j,N}(y)=\sum_x y^{H(x)}|(S\Omega)_x|^2 .
-\]
-The activity $y=1$ is the original experiment. Suppressing activity changes the measure. This perturbation provides a controlled way to separate two questions. The derivatives of the log return measure how much of the seam is occupied. The distance to a product distribution measures how much an observation in one original triangle can reveal about another. We first analyze small $y$ and then give a regime in which the argument reaches $y=1$.
-
-For real $y\ge0$ define the prepared amplitude vector $a_y(x)=y^{H(x)/2}(S\Omega)_x$ with $0^0=1$. Let $b_y$ be the term in this vector with all original connectors fixed to zero. Fusion then forces every original edge to zero. On the resulting subspace the interior counting bases form a tensor product, and $b_y$ is exactly the product of the unnormalized, all-zero-corner disk columns. Write $\widehat v=v/\norm v$ for a nonzero vector. Both vectors have a nonzero empty entry. Keep the real phases fixed throughout this comparison.
+\section{Two vacuum estimates independent of (L)}\label{sec:factor}
+Let $H$ count final faces incident to a positive intermediate edge. Weight the measurement in \eqref{eq:return} by $y^H$, with normalizer $\mathcal R_{j,N}(y)=\sum_x y^{H(x)}|(S\Omega)_x|^2$. For real $y\ge0$ set $a_y(x)=y^{H(x)/2}(S\Omega)_x$ with $0^0=1$. Its term $b_y$ at zero original connectors is a product of empty-rim disk columns. Both vectors have nonzero empty entry. Write $\widehat v=v/\norm v$. The original experiment has $y=1$.
 
 \begin{theorem}[A dilute interval]\label{th:dilute}
 Assume the absolute disk bound, the empty-column sewing conventions and the strict scalar comparison below. For some $y_0>0$ uniform in $N$ and $0\le y<y_0$, the signed amplitudes satisfy
@@ -16,7 +10,7 @@ The measurement law approaches the product of the corresponding disk laws in tot
 \begin{equation}\label{eq:cubic}
  \pi_N(y)=b_Ny^3+O(y^4),\qquad b_N=\tfrac13\sum_{n=1}^N(n+1)^2 \tau_n^6 ,
 \end{equation}
-where $\tau_n$ is the normalized triangular cycle amplitude of Section~\ref{sec:routing}. If the $n=2$ entry is nonzero then both the mean and variance of $H$ per face have positive limits for sufficiently small fixed $y>0$.
+where $\tau_n$ is the normalized triangular cycle amplitude of Appendix~\ref{sec:routing}. If the $n=2$ entry is nonzero then both the mean and variance of $H$ per face have positive limits for sufficiently small fixed $y>0$.
 \end{theorem}
 
 \subsection{A criterion involving a single depth}
@@ -33,28 +27,11 @@ The zero-spoke output forces a zero center at $o$, giving $X_{j+1}(o)\ge X_j(o)^
 \]
 using $\sum_{U\ge2}U^{-4}<1/10$ and $\sum_{U\ge2}U^{-2}<2/3$. Starting with all three entries at most $9/4$, four iterations give maximum below $1/16$ (the supplied rational comparison replaces $(BC)^{3/2}$ by $\max(B,C)^3$). Once $h_j\le1/2$ these inequalities give $h_{j+1}\le h_j^2$. A uniform test at one depth therefore suffices.
 
-On the original skeleton the term with all connectors zero is a product of independent disk columns with empty rim, of norm $X_j(o)^F$. For every other term restrict paired rim labels to agree as above. A vertex of valence $v$ contributes dimension power $1-v$. A disk with $k>0$ nonzero corners costs at most $h_j^{k/3}$ when $h_j\le1$. Relative to the product norm the sum of the remainder norms is at most
-\[
- \prod_v\left(1+h_j^{v/3}\sum_{d\ge2}d^{1-v}\right)-1
- \le \exp(2Vh_j/3)-1
-\]
-where $V$ counts original vertices. Denote this last upper bound by $\epsilon_j$. We bounded the sum of norms of signed amplitude vectors before squaring any entry. In particular $\norm{a_y-b_y}\le\epsilon_j\norm{b_y}$, even if several original connector assignments interfere in the same output. The reverse triangle inequality gives
-\[
- \norm{\widehat a_y-\widehat b_y}
- \le\left|1-\frac{\norm{a_y}}{\norm{b_y}}\right|
-     +\frac{\norm{a_y-b_y}}{\norm{b_y}}\le2\epsilon_j .
-\]
-For any common operator $O$ of norm at most one on this seam space, expanding a difference of two quadratic forms bounds the difference of expectations by $2\norm{\widehat a_y-\widehat b_y}$. For counting probabilities, Cauchy--Schwarz gives the sharper
-\[
- \tfrac12\sum_x\big||\widehat a_y(x)|^2-|\widehat b_y(x)|^2\big|
- \le\tfrac12\norm{\widehat a_y-\widehat b_y}_2
-              \norm{|\widehat a_y|+|\widehat b_y|}_2
- \le\norm{\widehat a_y-\widehat b_y}_2 .
-\]
-Thus bounded scores on disjoint groups of original disks have vanishing connected correlation. The converse implication from probabilities to amplitudes would fail. The matrix $\tfrac12\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)$ has product counting probabilities but rank two. Equation~\eqref{eq:vector} controls one prepared vector and gives no operator norm approximation for arbitrary inputs.
+For $h_j\le1$, the old-vertex summation of Section~\ref{sec:old} gives
+$\norm{a_y-b_y}\le(\exp(2Vh_j/3)-1)\norm{b_y}$, where $V$ counts original vertices. Normalization costs at most twice the relative error by the reverse triangle inequality. This controls the signed vector itself and hence the counting law by Cauchy--Schwarz.
 
 \subsection{Entering the region at small activity}
-Let $C_n$ be the unweighted integrated vertex with a single triangular cycle of label $n$ and all other labels zero. Put $\tau_n=\sqrt{n+1}|C_n|/C_0$. The strict comparison needed here is $\sup_{n>0}\tau_n<1$. A sufficient local input is that each nontrivial wedge after dividing out $\phi$ has norm at most $u(r)=\tanh(r/2)/(r/2)$. Contracting the three bivalent tensors gives a trace divided by $(n+1)^{3/2}$. Bound this trace by dimension times the product of operator norms. Integrating against the all-scalar probability measure gives $\tau_n\le\mathbb E u(r)<1$, since coincidence has measure zero. This argument needs no numerical value for the strict bound.
+Let $C_n$ be the unweighted integrated vertex with a single triangular cycle of label $n$ and all other labels zero. Put $\tau_n=\sqrt{n+1}|C_n|/C_0$. The strict comparison needed here is $\sup_{n>0}\tau_n<1$. By Appendix~\ref{sec:wedge} every nontrivial wedge divided by $\phi$ has norm at most $\chi(r)$. Contracting the three bivalent tensors gives a trace divided by $(n+1)^{3/2}$. Bound this trace by dimension times the product of operator norms. Integrating against the all-scalar probability measure gives $\tau_n\le\mathbb E\chi(r)<1$, since coincidence has measure zero. This argument needs no numerical value for the strict bound.
 
 At $y=0$ all seam edges vanish and fusion forces every connector to equal a common $m$. Counting the $(3^j-1)/2$ internal vertices gives
 \[

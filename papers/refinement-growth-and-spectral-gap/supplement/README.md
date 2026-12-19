@@ -2,7 +2,7 @@
 
 [Proof audit and counterexamples](review.md) · [Paper overview](../README.md)
 
-Extract the whole package and open a terminal in the supplement directory. No Git checkout is needed. Start with the analytical comparison in Appendix A and its independent Julia replay below. The next two commands check the older ordered comparison and the routed return. Julia 1.12.3 with its standard libraries suffices. See [local estimates](estimates.md) for the separate integral checks.
+Extract the whole package and open a terminal in the supplement directory. No Git checkout is needed. Start with the analytical comparison in Appendix B and its independent Julia replay below. The next two commands check the older ordered comparison and the routed return. Julia 1.12.3 with its standard libraries suffices. See [local estimates](estimates.md) for the separate integral checks.
 
 ~~~sh
 julia --startup-file=no --compiled-modules=existing --check-bounds=yes -t1 -O1 julia/envelopes.jl
@@ -14,7 +14,7 @@ Expect 113, 23 and 3,449 assertions respectively. The first suite brackets fourt
 
 ## Exact revisions
 
-The [earlier paper and source](https://github.com/JanErikFoss/quantum-gravity/tree/079887ffa3c261c43cc4985700a3cd0ccdb597f6/papers/refinement-spectral-gap) use the original 0.56 comparison. The old [code and local archive](https://github.com/JanErikFoss/quantum-gravity/tree/765c294d98320c43ab4124ef572ba1983f13f4e6/papers/refinement-spectral-gap/supplement) are preserved. This revision adds a short analytical proof, a 0.52 bound and leading-state concentration. The revised PDF pins the [Julia checks and archive](https://github.com/JanErikFoss/quantum-gravity/tree/c798da0efd8c0bb15e23ddb399c803c8ad056aff/papers/refinement-growth-and-spectral-gap/supplement) at `c798da0efd8c0bb15e23ddb399c803c8ad056aff`. For a matching manuscript export the tree containing the revised PDF as described below.
+The [earlier paper and source](https://github.com/JanErikFoss/quantum-gravity/tree/079887ffa3c261c43cc4985700a3cd0ccdb597f6/papers/refinement-spectral-gap) use the original 0.56 comparison. The old [code and local archive](https://github.com/JanErikFoss/quantum-gravity/tree/765c294d98320c43ab4124ef572ba1983f13f4e6/papers/refinement-spectral-gap/supplement) are preserved. This revision adds a short analytical proof, a 0.52 bound and leading-state concentration. The revised PDF pins the [Julia checks, local estimates guide and archive](https://github.com/JanErikFoss/quantum-gravity/tree/a49090e0f10cc63e0fe019fc9ed23e99ebb6312d/papers/refinement-growth-and-spectral-gap/supplement) at `a49090e0f10cc63e0fe019fc9ed23e99ebb6312d`. For a matching manuscript export the tree containing the revised PDF as described below.
 
 To export the paper with this guide from a checkout of the repository, run the following at the repository root.
 
@@ -60,11 +60,11 @@ julia --startup-file=no --compiled-modules=existing --check-bounds=yes -t1 -O1 j
 | [Previous gap comparison](julia/ordered_check.jl) | 23 | Independent three-dimensional recursion through dimension 40 |
 | [Routed returns](julia/return_check.jl) | 3,449 | Full intermediate sum, fusion constraints and admissible children |
 
-The tests share [disk contractions](julia/r262_disk.jl). The [reflected examples](julia/r265_caps.jl) and [source functions](julia/r267_response.jl) load through the entry points. Floating comparisons in the nested reflection test use absolute and relative tolerances of 1e-12. The finite grid illustrates the determinant argument. The proof in Section 6 uses the full compact set of unit vector pairs.
+The tests share [disk contractions](julia/r262_disk.jl). The [reflected examples](julia/r265_caps.jl) and [source functions](julia/r267_response.jl) load through the entry points. Floating comparisons in the nested reflection test use absolute and relative tolerances of 1e-12. The finite grid illustrates the determinant argument. The proof in Section 3.2 uses the full compact set of unit vector pairs.
 
 ## Evidence and remaining checks
 
-The base proof follows the separate research archive at revision `c7411d7200e717c2f19676e84d05d711936dff72`, including the corrected induction on the auxiliary sequence in Section 7. The archive identifiers below locate the derivations for review. No archive checkout is required for the Julia checks.
+The base proof follows the separate research archive at revision `c7411d7200e717c2f19676e84d05d711936dff72`, including the corrected induction on the auxiliary sequence in Section 3.3. The archive identifiers below locate the derivations for review. No archive checkout is required for the Julia checks.
 
 | Input | Research notes | What needs independent review |
 | --- | --- | --- |
@@ -80,7 +80,7 @@ The extension uses R268–R270 as recorded at research revision `096c166c4681b15
 
 The [dilute interval](latex/factorization.tex) and [large-parameter estimate](latex/large-gamma.tex) follow R271–R272. The twelve test suites include 50,028 passing assertions, counting 186 repeated controls twice. The large-parameter suite embeds only the Fourier quadrature from R066 to avoid dependencies on the booster project. It omits the independent booster comparisons and other inherited R066 tests. Its first two inequalities check the corrected estimate 2 + 2√(7π) < 12 directly. Review the angular reanchoring, radial measure, sparse cycle factors and doubled complex normalization independently.
 
-The [spectral argument](latex/spectral.tex) uses [scalar upper bounds](latex/envelopes.tex) and the same compression at each scale. [Leading-state concentration](latex/occupation.tex) and [vacuum-column factorization](latex/vacuum-product.tex) use different normalizations. Inspect the full chain in Sections 10–13 and Appendices A and E. The [analytical local reduction](latex/local-tail.tex) provides a sufficient test for (L) using the single-vertex Frobenius bound. The archived calculations use different, sharper estimates. [The guide to (L)](estimates.md) describes the remaining local verification.
+The [spectral argument](latex/spectral.tex) uses [scalar upper bounds](latex/envelopes.tex) and the same compression at each scale. [Leading-state concentration](latex/occupation.tex) and [vacuum-column factorization](latex/vacuum-product.tex) use different normalizations. Inspect the full chain in Sections 4–5 and Appendices A–C. The [analytical local reduction](latex/local-tail.tex) provides a sufficient test for (L) using the single-vertex Frobenius bound. The archived calculations use different, sharper estimates. [The guide to (L)](estimates.md) describes the remaining local verification.
 
 ## Scope of the reconstruction
 

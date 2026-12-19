@@ -1,15 +1,7 @@
-\section{Factorization in vacuum units}\label{sec:vacuumproduct}
-
-A spectral gap controls competition with the leading singular direction.
-It gives no lower bound on the overlap of a particular input with that
-direction. To study the two-step vacuum return, the appropriate disk
-unit is the norm of one column. We repeat the stopping argument in
-these units, using the same local comparisons.
-
+\subsection{Factorization before measurement}\label{sec:vacuumproduct}
 Call an input \emph{routed} if its restriction to each earlier sphere
 is admissible and a face with three empty edges at any level has only
-empty descendants. Allow every admissible interior under a nonempty
-face subject to this rule. Let $\Pi$ project onto their counting span,
+empty descendants. Let $\Pi$ project onto their counting span,
 $\Omega$ denote the vacuum and $\Pi_+=\Pi-|\Omega\rangle\langle\Omega|$.
 There is no routing restriction on the intermediate output of $S=S_{j,N}$.
 
@@ -28,7 +20,7 @@ cutoff such that for all sufficiently large $j$,
 \end{align}
 Here $\xi_{j,f_0}$ is the normalized vacuum column of the pinned disk
 in each original face $f_0$, with empty old seams inserted. Consequently
-the unit-activity measurement law approaches the product of these disk
+the counting law approaches the product of these disk
 laws in total variation. Covariances of scores bounded by one on
 disjoint groups of original faces vanish uniformly.
 \end{theorem}
@@ -87,14 +79,4 @@ by Cauchy--Schwarz. The covariance error is at most six times the
 total variation distance.
 \end{proof}
 
-The full intermediate sum in \eqref{eq:vacgram} matters.
-Inserting $\Pi$ there deletes the positive operator
-$\Pi S^*(1-\Pi)S\Pi$. The result also does not bound the transfer on
-all refined inputs perpendicular to vacuum. For example, a rim carrying one nonzero edge fails the coarse
-triangle condition even if its interior admits a fine filling.
-The bound $.515$ on this rim in Section~\ref{sec:spectral} does
-not require its relative norm to tend to zero. A loop created inside a
-previously empty face violates the routing rule. Finally the product
-in \eqref{eq:vacvector} changes with $j$ and $N$. Factorization does
-not require convergence of the individual disk vectors in a common
-continuum space.
+Inserting $\Pi$ into the intermediate sum would delete $\Pi S^*(1-\Pi)S\Pi$. The routed input excludes, for example, a loop created inside a previously empty face. The product in \eqref{eq:vacvector} varies with $j,N$. No common continuum space is presumed.

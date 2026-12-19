@@ -2,20 +2,20 @@
 
 [Research collection](../../README.md) · Jan Erik Sola Foss · 19 December 2026 · **[Read the paper](regulator-independent-growth-spectral-isolation-and-typical-spin-occupation-in-lorentzian-eprl-refinement.pdf)** · [Previous alphaXiv version](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-spin-foam-growth)
 
-Can a positive density of nonzero spins persist while bounded measurements in different regions become uncorrelated? For an ordered Lorentzian EPRL transfer, the paper gives sufficient conditions for both effects in the same leading state.
+Can nonzero spins persist at positive density while measurements in distinct regions become uncorrelated? The paper gives sufficient conditions for both effects in the same leading state of an ordered Lorentzian EPRL transfer.
 
-Under the reflection and summability hypotheses the logarithmic growth rate per triangle has a common limit on every joint path of refinement and spin cutoff removal. Under explicit integrated vertex bounds the second singular value is less than 52% of the first at sufficiently large depth. With the additional overlap condition, the probability of seeing too few occupied faces across two generations falls at least as fast as exp(−b 2ʲ) after j rounds. The normalized vacuum column has a separate product estimate.
+**Start with Theorems 1–4 on pages 1–2.** The joint growth limit and a lower bound on occupation follow without a spectral gap. Under uniform summability and explicit local bounds, the second singular value is less than 52% of the first at large depth. With the occupation overlap, the probability of too few occupied faces is at most exp(−b 2ʲ) after j rounds.
 
-| Reading path | Sections |
+| Question | Where to read |
 | --- | --- |
-| Statements, model, conventions and local estimates | 1–4 |
-| Adaptive reflection and the joint growth limit | 5–7 |
-| Occupation without assuming spectral isolation | 8–9 |
-| Uniform relative gap, leading-state concentration and regional decorrelation | 10–11 |
-| Prescribed vacuum, product approximation and interpretation | 12–14 |
-| Scalar recurrence, regional information, activity, large parameter and analytical local tails | Appendices A–E |
+| Which conclusions need which hypotheses? | Sections 1–2 |
+| Why does freezing older edges reduce growth? | Section 3 |
+| Why does the leading state concentrate? | Section 4 |
+| What changes for a prescribed vacuum? | Sections 5–6 |
+| How are the vertex, scalar recursion and tail bounds derived? | Appendices A–C |
+| What follows about cut information, dilute activity and large \|γ\|? | Appendices D–E |
 
-**Review status.** All analytical arguments are in the PDF. Appendix E reduces a sufficient test for the local bounds to finite matrices and explicit tail errors. Verification of the remaining integrated inequalities and paired phase conventions is still needed. These results alone establish neither a physical mass gap nor a continuum geometry.
+All proofs are in one PDF. Appendix C reduces a sufficient test of the local bounds to finite matrices with explicit tail allowances. The integrated inequalities and the ordered phase and overlap conditions still need independent verification. The spectral comparison alone implies neither a physical mass gap nor a continuum geometry.
 
 <details>
 <summary>Sources, tests and technical review</summary>

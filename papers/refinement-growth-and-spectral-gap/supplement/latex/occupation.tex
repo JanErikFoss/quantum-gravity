@@ -1,59 +1,13 @@
-\section{Typical spin occupation in the leading state}\label{sec:typical}
+\subsection{Concentration in the leading state}\label{sec:typical}
+A rank-one projection onto $(|0\cdots0\rangle+|1\cdots1\rangle)/\sqrt2$ has a perfect spectral gap yet a bimodal occupation law. The extra input here is product approximation at \emph{every} height.
 
-An isolated eigenvalue by itself says little about a measurement
-of its eigenvector. The rank-one projection onto
-$(|0\cdots0\rangle+|1\cdots1\rangle)/\sqrt2$ has zero secondary
-singular value. A measurement still gives either zero or unit density
-with equal probability. Here the additional information is the
-accuracy of the product comparison \emph{at every join}.
+\begin{proof}[Proof of Theorem~\ref{th:typical}]
+At a disk join of height $k$ the scalar-center term fixes a product of child leaders with empty spokes. Its norm off this line is at most $.515$ and the perturbation has norm $r\le\delta_{k-1}\le C e^{-c2^k}$ for large $k$. At the sphere join use the $F$ disk leaders and $r\le\varepsilon_j$. For either join let $Q$ project onto the product and $P$ onto the true leader $u$. Projecting the eigenvalue equation onto $1-Q$ gives
+\[
+ \norm{P-Q}=\norm{(1-Q)u}\le r/(1-r-.515).
+\]
+This controls total variation of the counting laws since the nonzero eigenvalues of $P-Q$ are $\pm\norm{P-Q}$ when the lines differ. Under the product law shared labels vanish and child averages are independent, though their laws can differ. On the sphere, each marginal expectation and the product moment change by at most twice the total variation distance, proving the covariance claim.
 
-\begin{theorem}[Fluctuations and regional correlations]\label{th:typical}
-Assume the hypotheses of Theorem~\ref{th:gap}. Measure its unit leading
-eigenvector $\psi$ in the counting basis. Let $X$ be the average over
-the $f=F3^j$ final faces of arbitrary scores in $[0,1]$, each a
-function of its own three seam labels. For every fixed $\eta>0$,
-uniformly in $N$ and real $\gamma$ for all sufficiently large $j$,
-\begin{equation}\label{eq:typical}
- \Pr_\psi(|X-\mathbb E_\psi X|\ge\eta)\le2e^{-b_\eta 2^j}.
-\end{equation}
-For two disjoint groups of original faces, the covariance of any
-two measured scores bounded by one in absolute value, each using
-only labels in its own group, is $O_\Sigma(e^{-c2^j})$.
-
-Assume also the hypotheses of Theorem~\ref{th:occ} at fixed $\gamma$.
-With the same finite $M$ and $d>0$ as there, for some $b>0$
-independent of $N$,
-\begin{equation}\label{eq:positive}
- \Pr_\psi(Z_M\le df)\le e^{-b2^j}.
-\end{equation}
-Neither a vacuum overlap nor a differentiability hypothesis is required.
-\end{theorem}
-
-\begin{proof}
-\emph{The comparison at one height.}
-For a height-$k$ empty-rim disk, use child-product units. The
-scalar-center term has a product leader with empty spokes. The norm
-off that line is at most $.515$ by Section~\ref{sec:spectral}.
-The error is at most $\delta_{k-1}\le C e^{-c2^k}$ for $k\ge5$.
-Projection of the eigenvector equation as in the sphere comparison
-bounds the distance of the rank-one projectors by $C' e^{-c2^k}$
-for large $k$. This also bounds total variation after counting
-measurement. Indeed the two nonzero eigenvalues of the difference
-of distinct pure-state projectors are
-$\pm\sqrt{1-|\langle u,v\rangle|^2}$ for unit vectors $u,v$.
-Any event projection therefore tests at most the projector norm.
-
-Under the product law the fixed shared labels vanish. The parent
-average is the arithmetic mean of three independent child averages.
-They need not have identical laws, and adjacent faces inside one
-child may be arbitrarily dependent. At the sphere join use $F$
-independent disk averages and error $C_\Sigma e^{-c2^j}$.
-This comparison also proves the covariance assertion directly.
-The two expectations and their product moment change by at most
-twice the total variation distance each. An edge seen by both
-groups is deterministic under the comparison law.
-
-\emph{Accumulating the errors.}
 For a probability law $P$ on $[0,1]$ set
 $K_P(s)=\log\mathbb E_P e^{sX}-s\mathbb E_P X$.
 If $P,Q$ differ by at most $r$ in total variation, then
@@ -86,15 +40,10 @@ at fixed $m$, and the remaining upper bound tends to zero as $m$
 increases. Exponential Markov on the two sides proves
 \eqref{eq:typical} with $b_\eta=a\eta/2$ for large $j$.
 
-\emph{Positivity.}
-Take $X=Z_M/f$. Theorem~\ref{th:occ} gives $\mathbb E_\psi X\ge2d$.
-Use just the lower tail at $\eta=d$ to get \eqref{eq:positive}.
+For $X=Z_M/f$ the mean is at least $2d$ by Theorem~\ref{th:occ}. The lower tail at $\eta=d$ gives \eqref{eq:positive}.
 \end{proof}
 
-The exponent $2^j=(f/F)^{\log 2/\log 3}$ is sublinear in the face
-count. The result concerns the actual mean at each $j,N$. It
-does not assert convergence of these means to a particular density
-or a large-deviation rate proportional to $f$.
+The exponent $2^j=(f/F)^{\log 2/\log 3}$ is sublinear in $f$. Concentration about the actual mean at $j,N$ does not require a limiting density.
 
 \subsection{Which overlap is needed here?}\label{sec:zeroonly}
 When the spectral and growth hypotheses are combined, only the
@@ -118,7 +67,7 @@ For this sector the triangle test gives $K_0(x,0)>0$ for all
 allowed $x$ in the nonnegative convention of \eqref{eq:kernel}.
 A nonnegative maximizing eigenvector $u$ exists by compactness
 and the absolute-value Rayleigh test, and its empty component is
-strictly positive. In the nine-face test of Section~\ref{sec:routing}
+strictly positive. In the nine-face test of Appendix~\ref{sec:routing}
 the old center has doubled label $2$ and each newest center is forced
 to the corresponding $x_i$ by fusion against a scalar corner.
 If the paired orders there agree, the row $R$ is nonnegative in
