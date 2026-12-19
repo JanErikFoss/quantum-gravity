@@ -8,7 +8,7 @@
 \setlength{\emergencystretch}{2em}
 \pdfbookmark[1]{Proof guide}{proofguide}
 \section*{Proof guide}\label{app:overview}
-Theorem~\ref{global} controls the full exterior amplitude. Theorem~\ref{avoid} prevents cancellation on the curved one-link family. Theorem~\ref{packet} turns these results into a boundary probability. The common geometric domain is constructed in Proposition~\ref{app:common}.
+Theorem~\ref{global} controls the full exterior amplitude. Theorem~\ref{avoid} proves noncancellation for almost every geometry on the curved one-link family. Theorem~\ref{packet} gives the boundary law. Proposition~\ref{app:common} constructs the common geometric domain.
 \begin{center}
 \begin{tabular}{@{}p{.21\linewidth}p{.71\linewidth}@{}}
 \toprule
@@ -33,6 +33,9 @@ For the compact law start at Theorem~\ref{app:logs} on page~\pageref{app:logs}. 
 
 \paragraph{Where to check noncancellation.}
 Read Lemma~\ref{app:mass} on page~\pageref{app:mass} and Lemma~\ref{app:avoid} on page~\pageref{app:avoid} first. These show why Theorem~\ref{app:rank} needs ten \emph{real} directions at fixed feedback. Section~\ref{pr:qt} on page~\pageref{pr:qt} assembles that rank argument.
+
+\paragraph{Where to check the curvature test.}
+Equation~\eqref{curvprob} on page~\pageref{curvprob} counts all accepted curved branches. Proposition~\ref{app:observables} on page~\pageref{app:observables} reconstructs the lengths using the diagonal separation in Proposition~\ref{app:branch}. The test uses neither a branch label nor a solution of the vacuum equations as input.
 
 \clearpage
 \makeatletter
@@ -71,13 +74,13 @@ Use metric $(+,+,+,-)$, future unit hyperboloid $H^3$ and one frame per tetrahed
  \frac{d\varphi}{2\pi}\,dt,\qquad
  z=(\sqrt t,\sqrt{1-t}\,e^{i\varphi}),\quad y=M^{-1}z .
 \end{equation}
-Use increasing omitted-vertex order for the two ports of a wedge. Insert the invariant dual on the first leg, in matrix notation $\epsilon_N D_N(M)$ with $\epsilon_N$ the transpose of the $N$th symmetric power of $\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$. A consistent change of the overall dual convention requires changing the character as well. Equation~\eqref{app:wedge} includes its dimension, since $D_N(I)=I$ by the beta integral. A reversed incidence must use the inverse and the corresponding transpose. This convention fixes the sign of the log boost in what follows.
+Use increasing omitted-vertex order for the two ports of a wedge. Insert the invariant dual on the first leg, in matrix notation $\epsilon_N D_N(M)$ with $\epsilon_N$ the transpose of the $N$th symmetric power of $\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$. A consistent change of the overall dual convention requires changing the character as well. Equation~\eqref{app:wedge} includes its dimension, since $D_N(I)=I$ by the beta integral. A reversed incidence must use the inverse and the corresponding transpose. In this ordering the boost in the cell action is $\theta_{cf}=-2\log\norm y$ on the aligned line of the chosen orientation. Indeed for $N=2JA_f$ the coupling factor in \eqref{app:wedge} is $\exp(i\lambda A_f\theta_{cf})$. This fixes the sign and the factor of two independently of the zero-coupling character.
 
 At every node contract the four leg indices against a real orthonormal singlet basis, with a common sorted face order across a join. For example couple the first two and last two legs, then contract equal intermediate spins to a unit singlet. Sew an internal tetrahedron by summing the same index once. For a boundary node use the components of the product of its four normalized coherent spinors on this basis, with the incoming duals fixed as above. The spinors point along outward face normals of the Euclidean tetrahedron realized by $x$ in its rest frame. Use any smooth local lifts, for example the unit positive eigenspinor of $\hat n\cdot\sigma$ with first nonzero coordinate real positive in a fixed chart. Do not divide by the projected norm. A coherent resolution on an internal leg, if inserted, is $d\int |v_N\rangle\langle v_N|\,d\Omega/(4\pi)=I$. It gives no additional weight after contraction.
 
 Multiply by $d_f$ once per internal face and $\sqrt{d_f}$ once per boundary face. Sum all internal $N_f\ge0$ with all allowed singlets. An empty invariant space contributes zero. Use the actual external half-spins $l$ in the coherent powers. With $A_f$ the ordinary positive triangle area and $x$ exterior squared lengths, the external factor is
 \[
- b(x)\psi(l/J,x)\exp[-J|l/J-A_b(x)|^2/2]\,C(l,x)^{-1}.
+ b(x)\psi(l/J,x)\exp[-J|l/J-A_b(x)|^2/2]\,C_{\rm ext}(l,x)^{-1}.
 \]
 Sum over the exterior half-grid as well. Denote the resulting function by $bK_J[g]$, where $g$ is the spin insertion. Here $b$ and $\psi$ are fixed smooth compact windows, the second equal to one in a smaller positive tube. They are input parameters. For a concrete smooth plateau use $\eta(2-s)/(\eta(2-s)+\eta(s-1))$, $\eta(t)=e^{-1/t}$ for $t>0$ and zero otherwise, at scaled squared distance $s$. Radii must lie inside the geometric domain specified below. The test function on the ten new spins has arguments $N_f/(2J)$. The exterior norm is with respect to Lebesgue $dx$, without a boundary dimension density beyond the factors above.
 \end{recipe}
@@ -99,7 +102,7 @@ To evaluate the character, choose a regular common-orientation filling near the 
 
 In a face basis the normal boost gives a positive eigenvalue. At $\gamma=0$ the aligned unit phase comes from the two compact bases, the duals and the lifts. Intermediate basis phases cancel because the same oriented tangent frame is used on both occurrences. At a flat development the relative lifts telescope. Reversing a wedge or a bridge supplies $(-1)^N$ by $\epsilon_N^t=(-1)^N\epsilon_N$ and invariance of the dual. A change of lift changes all four legs together and is invisible by parity. Closed-face phases per unit doubled spin are therefore signs, locally constant under a regular deformation. On open faces the uncanceled frames are the two exterior ones. Their continuous phases depend only on $x$ and the discrete signs stay fixed on this component. An inverse adjoint changes $UDV^*$ to $UD^{-1}V^*$ and preserves the two singular frames.
 
-Write $c_f$ for these unit phases and take $C=\prod c_f^{N_f}$ for any extension with the prescribed exterior spins and even sums on tetrahedra. Two extensions differ modulo two by a relative two-cocycle. Since $H^2(B^4,\partial B^4;\mathbb F_2)=0$, test just coboundaries of interior edges. The link of one such edge is an oriented triangulated sphere with $t$ triangles. Orient the dual face paths consistently. Each of its $3t/2$ dual edges contributes one reversed bridge. At a dual vertex the three wedge traversals have one or two reversals according to the orientation of the ordered link triangle. The two types occur equally often because the integer cochain taking one on each increasing edge has coboundary one on each increasing triangle and evaluates to zero on the closed cycle. Thus wedge parity is $t/2$ and total parity is zero. This proves independence. For absent parity extensions the corresponding term is zero. This calculation does not classify other critical paths.
+Write $c_f$ for these unit phases and take $C_{\rm ext}=\prod c_f^{N_f}$ for any extension with the prescribed exterior spins and even sums on tetrahedra. Two extensions differ modulo two by a relative two-cocycle. Since $H^2(B^4,\partial B^4;\mathbb F_2)=0$, test just coboundaries of interior edges. The link of one such edge is an oriented triangulated sphere with $t$ triangles. Orient the dual face paths consistently. Each of its $3t/2$ dual edges contributes one reversed bridge. At a dual vertex the three wedge traversals have one or two reversals according to the orientation of the ordered link triangle. The two types occur equally often because the integer cochain taking one on each increasing edge has coboundary one on each increasing triangle and evaluates to zero on the closed cycle. Thus wedge parity is $t/2$ and total parity is zero. This proves independence. For absent parity extensions the corresponding term is zero. This calculation does not classify other critical paths.
 \end{proof}
 
 \paragraph{Limit protocol.}

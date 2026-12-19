@@ -13,17 +13,18 @@ Revision 5 keeps the article and all ten proof appendices in one PDF. The public
 | Where does the leading order come from? | S4 extracts the angular crossing and then sums the remaining integer. Check the sign under reversal, the vertex estimate and uniformity as one ratio tends to zero. |
 | Can a shell escaping with the scale change the answer? | S5 recovers the actual moving metric and estimates the integral before taking the limit. S6 integrates the absolute residue after taking the limit. These are different estimates. |
 | Can the curved branch cancel? | S7 determines the square root and averages the transform at fixed feedback. S8 proves real rank on the physical section. S9 constructs a common geometric patch and excludes zeros simultaneously for all positive dilations. |
+| How can the observer tell flat and curved solutions apart? | Section 5, Eq. (10) gives the probability of passing the curvature test. Proposition S9.4 controls recovery of the lengths before computing the deficits. The test can accept more than one curved branch. |
 | Which historical tests still matter? | S10 records the controls, separates earlier sampling assumptions and explains the relationship to prior work. Neither a fifteen-column diagnostic nor a successful sample is used to prove the ten-real-direction theorem. |
 
 ## Versions
 
-The exact [Julia tree](julia/) in the paper is fixed at papers commit `351acea5383057eb9e7684b094addcba1bfd99c9`. The same paths are included in this revision. From the repository root, `git diff 351acea5383057eb9e7684b094addcba1bfd99c9 -- papers/global-integration/supplement/julia` should produce no output on an unchanged checkout of revision 5.
+The exact [Julia tree](julia/) in the paper is fixed at papers commit `6b08260548d13d0f36e834588f0d3cdb84ca2640`. The same paths are included in this revision. From the repository root, `git diff 6b08260548d13d0f36e834588f0d3cdb84ca2640 -- papers/global-integration/supplement/julia` should produce no output on an unchanged checkout of revision 5.
 
-The [published PDF and sources for revision 4](https://github.com/JanErikFoss/quantum-gravity/tree/7fb935de51dcdce7e771525876ff85c0529053ad/papers/global-integration) are fixed at papers commit `7fb935de51dcdce7e771525876ff85c0529053ad`. Revision 5 reorganizes the main text around Theorems 1–3 and Corollary 1 and updates the proof guide. The SHA-256 digest of the published v4 PDF is `08c3dfd19e66ccd1fd425904473122b1e5e554e4924aa069fee3677d529e0fff`.
+The [published PDF and sources for revision 4](https://github.com/JanErikFoss/quantum-gravity/tree/7fb935de51dcdce7e771525876ff85c0529053ad/papers/global-integration) are fixed at papers commit `7fb935de51dcdce7e771525876ff85c0529053ad`. Revision 5 separates the three main theorems, derives the curvature test in Eq. (10) and adds a signed cell momentum check. The v4 Julia tree remains available at `351acea5383057eb9e7684b094addcba1bfd99c9`. The SHA-256 digest of the published v4 PDF is `08c3dfd19e66ccd1fd425904473122b1e5e554e4924aa069fee3677d529e0fff`.
 
 The published v3 source is papers commit `630ce594c6381f8baf0a0fdd3192548378502e51`. The analytical synthesis is R1993 at research commit `586d826860e49bc209c85d580201ece0efdd73cb`, with underlying derivations at `7fd3abe6d50d35a7e896c73dbf6b3c647d0d543b`. These last two hashes refer to the separate research repository and document provenance only.
 
-The first thirteen controls and the optional historical notes derive from research commit `011d7cd5f4c33bdea5a53adc5ee72401ff0ccf99`. The paper adds the normalization regression in `unrestricted_trace_check.jl` and the rational split certificate in `geometry_reach_check.jl`. The latter checks 99 Gram polynomials in Lemma S9.1. The ten further controls cover the angular and scale estimates. The shared vertex tests run inside the weak-spoke check. The projective-pole control compares the connection forms by exact arithmetic.
+The first thirteen controls and the optional historical notes derive from research commit `011d7cd5f4c33bdea5a53adc5ee72401ff0ccf99`. The rational split certificate in `geometry_reach_check.jl` checks 99 Gram polynomials in Lemma S9.1. The normalization regression in `unrestricted_trace_check.jl` now runs alongside the signed momenta control, adapted from `exterior_test_check.jl` at research commit `76b5fda9e9930f34a985484803cc74557723cddc`. The ten further controls cover the angular and scale estimates. The shared vertex tests run inside the weak-spoke check. The projective-pole control compares the connection forms by exact arithmetic.
 
 ## What the checks cover
 
@@ -59,7 +60,7 @@ julia --startup-file=no --threads=1 -O1 --check-bounds=yes projective_pole_check
 
 | Check | Expected passes | Diagnostic |
 | --- | ---: | --- |
-| [Exterior trace](julia/unrestricted_trace_check.jl) | 62 | Orientation pairing, normalization by symbol and a packet model |
+| [Exterior trace](julia/unrestricted_trace_check.jl) | 62 + 43 | Orientation pairing, normalization by symbol, a packet model and signed cell momenta |
 | [Null threshold](julia/null_threshold_check.jl) | 579 + 38 | Endpoint separation and a cancellation example |
 | [Geometry](julia/geometry_reach_check.jl) | 69 + 5 | Both gauges give 186259 + 915211 i. Exact signs for the local split in S9.1 |
 | [Boost](julia/boost_reach_check.jl) | 4,072 | Both gauges give 228228 + 541173 i |
@@ -83,7 +84,9 @@ julia --startup-file=no --threads=1 -O1 --check-bounds=yes projective_pole_check
 | [edge displacement](julia/edge_displacement_check.jl) | 588 | Response to an edge displacement |
 | [projective pole](julia/projective_pole_check.jl) | 324 | Exact projective connection at a pole |
 
-The 23 local invocations produced 74,801 passing assertions in total. Many are parameter sweeps of the same identity.
+The 23 local invocations produced 74,844 passing assertions in total. Many are parameter sweeps of the same identity.
+
+The 43 additional tests use 384-bit `BigFloat` arithmetic. At three signed openings near a cell collapse, they compare all ten predicted momentum components with centered differences of the action, check reversal and mixed derivatives, and test the cubic scaling of the action along the chosen path. These controls do not establish global length recovery or the probability in Eq. (10).
 
 These are local identities, examples and algebraic rank tests. They neither evaluate the full spin sum numerically nor validate uniform asymptotic bounds. No precomputed run files are required.
 

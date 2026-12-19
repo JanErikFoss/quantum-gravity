@@ -20,7 +20,7 @@ The two displayed lines form one command. The guide in \texttt{supplement/README
 \toprule
 Stem & Passes & Scope of comparison\\
 \midrule
-\texttt{unrestricted\_trace}&62&Packets, signs and normalization by insertion\\
+\texttt{unrestricted\_trace}&105&Packets, normalization and signed cell momenta\\
 \texttt{null\_threshold}&617&Moving walls and a cancellation control\\
 \texttt{geometry\_reach}&74&Fifteen complex columns and a rational split\\
 \texttt{boost\_reach}&4072&Stacked derivative and gauge comparison\\
@@ -46,7 +46,7 @@ Stem & Passes & Scope of comparison\\
 \bottomrule
 \end{tabular}
 \end{center}
-These counts report assertions across 23 invocations. Many test the same identity. They give no statistical estimate of proof reliability. The fifteen-column and null-threshold controls are comparisons with earlier sufficient tests. Neither establishes the real rank on the physical graph, for which we use Theorem~\ref{app:rank}. The floating-point and quadrature examples are diagnostics. No check integrates the full growing complex.
+These counts report assertions across 23 invocations. Many test the same identity. They give no statistical estimate of proof reliability. The fifteen-column and null-threshold controls are comparisons with earlier sufficient tests. Neither establishes the real rank on the physical graph, for which we use Theorem~\ref{app:rank}. The first row includes 43 checks at 384-bit precision of single-cell momenta and collapse behavior. They do not test the full reconstruction. The floating-point and quadrature examples are diagnostics. No check integrates the full growing complex.
 
 \paragraph{Code revision.}
-The controls in \texttt{papers/global-integration/supplement/julia} are available at Git commit \texttt{351acea5383057eb9e7684b094addcba1bfd99c9}. The guide lists the source revisions and expected results.
+The controls in \texttt{papers/global-integration/supplement/julia} are available at Git commit \texttt{6b08260548d13d0f36e834588f0d3cdb84ca2640}. The guide lists the source revisions and expected results.

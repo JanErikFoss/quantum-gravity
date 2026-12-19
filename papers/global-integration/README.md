@@ -6,7 +6,7 @@
 
 [Revision 5 draft with proofs](curved-regge-response-from-degenerate-refinement-in-lorentzian-eprl-spin-foams.pdf) · [alphaXiv v4](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-regge-responsev4) · [v3](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-regge-responsev3) · [v2](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-regge-responsev2) · [Original version](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-regge-responsev1)
 
-A boundary observer can detect a curved vacuum solution of the coarse Regge equations with positive limiting probability. Yet every placement in the leading amplitude has a collapsed triangle. The same calculation establishes both facts.
+A boundary observer can detect a curved vacuum solution of the coarse Regge equations with positive limiting probability, even though every placement contributing at leading order has a collapsed triangle. The test reconstructs lengths from measured momenta without imposing the vacuum equations.
 
 ## Three results in one argument
 
@@ -14,9 +14,9 @@ A boundary observer can detect a curved vacuum solution of the coarse Regge equa
 | --- | --- | --- |
 | **Theorem 1 · Global asymptotics** | For any fixed finite chain on the specified geometric boxes, the unrestricted spin sum has a leading expansion in the full exterior norm. Its coefficient is a coherent integral over the ten lines through the parent edges. | Section 3 and S1–S6 |
 | **Theorem 2 · Noncancellation** | On an open one-link family the curved coefficient is nonzero for almost every geometry, simultaneously for every finite T > 0. | Section 4 and S7–S9 |
-| **Theorem 3 · Boundary measurement** | The expansion gives the limiting momentum distribution. Noncancellation gives the curved branch positive weight in that family. | Section 5 and Proposition S9.4 |
+| **Theorem 3 · Boundary measurement** | The limiting momentum distribution gives a curvature test with positive acceptance on the one-link family. It may detect several curved solutions. | Section 5, Eq. (10) and Proposition S9.4 |
 
-Corollary 1 explains why selecting outcomes of probability bounded away from zero cannot restore a leading response to an admissible probe that vanishes on the edge placements. A placement labels a contribution to an amplitude. Only exterior outcomes receive probabilities here.
+The test rejects collapsed cells in the **coarse** solution, inconsistent orientations and flat solutions. It can still detect curvature when the **refined** placements are degenerate. Corollary 1 explains why selecting these outcomes cannot restore a leading response to admissible probes vanishing on the edge placements.
 
 The calculation replaces one four-simplex. The regulator is removed at fixed J before the limit J → ∞ with γ = T/√J at fixed T > 0. Survival at T = 0, fixed nonzero γ, repeated refinement, a physical inner product and a continuum limit remain outside the result.
 
@@ -25,6 +25,7 @@ The calculation replaces one four-simplex. The regulator is removed at fixed J b
 1. Check the angular estimates at ideal ends and the moving-center derivatives before the annulus sum in S4–S5.
 2. Follow the determinant normalization through the cut and the sign of the measure in S6–S7.
 3. Check that the real rank on the physical stationary section in S8 holds with the parent and feedback fixed. Then check the common domain and the exceptional-set argument in S9.
+4. Trace the error from the five diagonal readings in Proposition S9.4 through the shrinking curvature threshold in Eq. (10). The single-cell Julia check tests the momentum formula only.
 
 ## Versions
 
@@ -35,6 +36,6 @@ In the revision 5 draft, pages 1–8 give the argument, page 9 lists references 
 
 [Julia instructions and verification guide](supplement/README.md) · [Article source](supplement/latex/curved-regge-response-from-degenerate-refinement-in-lorentzian-eprl-spin-foams.tex) · [Appendix sources](supplement/latex/proofs-and-dependencies.tex)
 
-The article identifies the Julia code revision `351acea5383057eb9e7684b094addcba1bfd99c9`. The archived notes are optional provenance. The argument can be assessed without the internal register.
+The article identifies the Julia code revision `6b08260548d13d0f36e834588f0d3cdb84ca2640`. The archived notes are optional provenance. The argument can be assessed without the internal register.
 
 </details>
