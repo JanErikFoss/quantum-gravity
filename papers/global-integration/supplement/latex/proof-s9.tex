@@ -163,9 +163,11 @@ Integrating the spherical means down to radius zero, first to one and then dyadi
 The first $N$ terms cost $O(MN)$. The tail exceeds $M$ on volume at most $c2^{-N}$ by its integral. Hence the left side exceeds $K(1+N)$ on volume at most $c2^{-N}$ for fixed $K$ independent of $\delta$. These strict exceedance sets increase as $\delta\downarrow0$. Taking $N=\lfloor\log(1/\eta)/(2K)\rfloor$ for $\log(1/\eta)>2K$ proves \eqref{pr:qt:e6} with $\beta=(\log 2)/(2K)$. Increase $A$ for the remaining $\eta$.
 
 \emph{Return to the physical coefficient.}
-Use constant-rank coordinates for $(H,C)$ as in Proposition~\ref{app:common}, with $H$ the 249 fixed squared lengths of Appendix~\ref{proof:8}. These fix the oriented parent. By Theorem~\ref{app:rank} we can use the ten real components of $z$ as coordinates along the fibers and complete them to a chart. Shrink to a product box with compact closure in this chart. The Jacobian into exterior data, source radius and chart volumes are bounded and $\norm C\le r<1$. The fixed transform on each fiber is measurable in the base by compact exhaustion. Compute its minimum modulus using a countable dense subset of $\mathcal I$ and continuity.
+Use constant-rank coordinates for $(H,C)$ as in Proposition~\ref{app:common}, with $H$ the 249 fixed squared lengths of Appendix~\ref{proof:8}. These fix the oriented parent. By Theorem~\ref{app:rank} we can use the ten real components of $z$ as coordinates along the fibers and complete them to a chart. Shrink to a product box with compact closure in this chart. The Jacobian into exterior data, source radius and chart volumes are bounded and $\norm C\le r<1$. On each fiber the transform is fixed. Its dependence on the base is measurable by compact exhaustion of \eqref{pr:qs:e5}.
 
-By Proposition~\ref{app:cut}, $E_{\rm vac}[1](x,T)=a_{\rm old}(x,T)\,m\, f(Tz)$. The bare factor is continuous and nonzero on the closed regular patch times ${\mathcal I}$. For the mass choose a closed rectangle of positive area strictly inside the allowed region of \eqref{pr:qs:e5}, away from both pins. Its positive continuous density has a common positive lower bound after shrinking the patch once, independently of ${\mathcal I}$. Thus $|a_{\rm old}|m\ge c_{\mathcal I}>0$. Apply \eqref{pr:qt:e6} with threshold $\eta/c_{\mathcal I}$ and integrate over the remaining coordinates, using the whole box for large thresholds. This proves the asserted exterior volume bound.
+Use the integral representative of Theorem~\ref{app:tail}. Proposition~\ref{app:cut} gives $E_{\rm vac}[1](x,T)=a_{\rm old}(x,T)\,m\, f(Tz)$. Even if this equality is taken only almost everywhere for each $T$, intersect the full-measure sets for a countable dense subset of $\mathcal I$. Continuity in $T$ on both sides gives the identity throughout $\mathcal I$ there, and the minimum modulus is the measurable infimum on that subset. Arbitrary $T$-dependent changes on null sets need not preserve the minimum.
+
+The bare factor is continuous and nonzero on the closed regular patch times ${\mathcal I}$. For the mass choose a closed rectangle of positive area strictly inside the allowed region of \eqref{pr:qs:e5}, away from both pins. Its positive continuous density has a common positive lower bound after shrinking the patch once, independently of ${\mathcal I}$. Thus $|a_{\rm old}|m\ge c_{\mathcal I}>0$. Apply \eqref{pr:qt:e6} with threshold $\eta/c_{\mathcal I}$ and integrate over the remaining coordinates, using the whole box for large thresholds. This proves the asserted exterior volume bound.
 \end{proof}
 
 \begin{aproposition}[Recovering the old lengths]\label{app:observables}
@@ -174,10 +176,40 @@ On the patch of Proposition~\ref{app:branch}, fix $X$ and perturb a signed branc
 \begin{proof}
 At either endpoint of each pole interval omit the diagonal incident to the collapsing cell if present. Reject if at any endpoint every remaining distance to $\mathcal P_{ij}$ is below $\epsilon$. At a true fold these distances are at most $\rho$. Indeed varying a retained diagonal leaves the endpoint fixed and differentiates just its two incident cells. A false endpoint would need at least three independent matches at distinct lengths, impossible by Proposition~\ref{app:branch} on the generic patch.
 
-For a regular branch choose the least minimizer on the closed interval. After rescaling to $[0,1]$ it is at most $q$ exactly when the minima on $[0,q]$ and $[0,1]$ coincide. Both minima depend continuously on the data, giving measurability. The true pole gives residual at most $\rho$. No distinct trial length fits the exact readings by the same three-block argument. Compactness separates lengths outside a neighborhood of the true pole. A diagonal has nonzero slope at the true pole by Proposition~\ref{app:branch}. A tied sign choice costs one more equation by the disjoint-edge derivative in the changed cell, reserving a spare block for the true pole equation. Excluding the finitely many ties leaves a local Lipschitz inverse. The fitted reading changes by at most $2\rho$, proving the rate.
+For a regular branch choose the least minimizer on the closed interval. After rescaling to $[0,1]$ it is at most $q$ exactly when the minima on $[0,q]$ and $[0,1]$ coincide. Both minima depend continuously on the data, giving measurability. The true pole gives residual at most $\rho$. No distinct trial length fits the exact readings by the same three-block argument. Compactness separates lengths outside a neighborhood of the true pole.
+
+A tie between sign choices causes no difficulty. For any of the four predictions on a diagonal, its slope in $z_e$ is $\partial_{X_{ij}}E_e$ by mixed symmetry, where $E_e$ is the pole derivative of the action with those cell signs. If two blocks each admitted a zero slope at the same pole, their signs could be chosen simultaneously because the pairs are disjoint. The two independent equations in the proof of Proposition~\ref{app:branch} exclude this generically, before imposing stationarity. Hence some diagonal has nonzero slope for \emph{every} sign choice at the true pole.
+
+Predictions on this diagonal that miss the exact reading at the true pole remain separated from it locally. Each remaining prediction, including any tied one, has slope bounded away from zero on a common neighborhood. At the fitted pole one of these predictions differs from the exact reading by at most $2\rho$. The mean value theorem gives the claimed $O(\rho)$ error.
 
 Reject an endpoint minimizer. For each link edge $j$, including the rim and the diagonals already used, compare $p_j$ to $\eta\,\partial_{X_j}S(X,\hat z)$ at fixed $\hat z$. Require maximum error below $\epsilon$ for the same $\eta\in\{1,-1\}$ throughout. At a regular common solution stationarity cancels all length derivatives in the chain rule, so the error is $O(\rho)$. A mixed sign leaves a positive gap on a nonrim edge of a changed wing or, if all wings agree, on a rim edge of a changed central cell. This is the equal-length separation argument of Proposition~\ref{app:branch} with only the true length equations imposed.
 \end{proof}
 
-\paragraph{A sufficient criterion for the stronger rate.}
+\newpage
+\begin{aproposition}[Selecting by the measured squared lengths]\label{app:retain}
+Fix $b\ne0$ as in Theorem~\ref{avoid}. Then \eqref{retain} holds with one constant $c_{\mathcal I,b}>0$ for all $T\in\mathcal I$ and an error tending to zero at each fixed $T$. In particular
+\[
+ \inf_{T\in\mathcal I} p_{\rm curv}\ \ge\ \inf_{T\in\mathcal I} p_{\rm vac}>0 .
+\]
+\end{aproposition}
+\begin{proof}
+Write $E_\alpha=E_\alpha[1]$ and $\beta=\beta_{\mathcal I}$. In the limiting law let $\rho$ be the density in $X$ and $\rho_c$ the density restricted to passing the test, without renormalization. By Theorem~\ref{packet} and \eqref{curvprob},
+\[
+ R=\sum_\alpha |E_\alpha|^2,\qquad
+ \rho=2|b|^2 R/Z,\qquad \rho_c\ge 2|b|^2|E_{\rm vac}|^2/Z .
+\]
+Here the distinguished regular branch has nonzero deficit throughout $U$. Theorem~\ref{app:tail} bounds $R\le M$ on $\supp b$ uniformly on $\mathcal I$ and gives continuity of $Z$. By Theorem~\ref{avoid}, $Z$ has a positive minimum there. Thus $\rho$ is uniformly bounded. The set $B_\eta$ in Theorem~\ref{avoid} has $\rho$-probability at most $D\eta^\beta$ with $D=\max\{1,A_{\mathcal I}\sup_{T\in\mathcal I}\|\rho\|_\infty\}$.
+
+For $0\le q(X)\le1$ let $a=\int q\rho$. If $a>0$ choose $\eta=(a/(2D))^{1/\beta}$. Outside $B_\eta$ the vacuum density alone is at least $(\eta^2/M)\rho$. Hence
+\[
+ \int q\rho_c\ \ge\ \int q\,\frac{2|b|^2|E_{\rm vac}|^2}{Z}
+ \ \ge\ \frac{\eta^2}{M}\big(a-D\eta^\beta\big)
+ =\frac{a^{1+2/\beta}}{2M(2D)^{2/\beta}} .
+\]
+The bound extends to $a=0$, and $q=1$ gives the claim for $p_{\rm vac}$.
+
+For fixed $T$ the finite-$J$ normalization tends to $Z$ by \eqref{gram} after division by $D_J^2$. Both normalized marginals (total and restricted, with the same denominator) converge in $L^1(dX)$. For the restricted one, first multiply the packet densities by the moving test indicator. The $L^1$ error in Theorem~\ref{packet} cannot increase. Against the limiting density the indicators converge by Proposition~\ref{app:observables} and the threshold comparison after \eqref{curvprob}. Dominated convergence and integration over $v$ give the assertion. Thus both integrals against $q_J$ change by $o(1)$ uniformly in the rule. The power of $a$ is Lipschitz on $[0,1]$, proving \eqref{retain}. The selection acts on outcomes of the same instrument. Varying the prepared window $b$ with $J$ would require control of the input error for that family.
+\end{proof}
+
+\paragraph{When would the probe cost improve to $O(\log^{-4}\lambda)$?}
 For a smooth probe compactly supported in the open orthant suppose $bK_J[g]/P_J$ is a sum of terms $\sqrt\lambda\int e^{i\lambda\phi(x,t,z)}a(x,t,z)\,dt\,d\nu(z)$ plus a bounded $L^2$ remainder. On each chart assume a real phase with $|\phi_{tt}|\ge c>0$ on an interval. Let $H(x,z)$ bound the supremum and total variation of $a$ in $t$. The derivative estimate in the proof of Lemma~\ref{app:angular} and Minkowski give an $O(P_J)$ bound on the response if $\sum_{\rm charts} c^{-1/2}\int\norm{H(\cdot,z)}_2\,d|\nu|(z)$ is bounded uniformly in $J$. This reduction and bound remain unproved.

@@ -40,7 +40,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-A boundary measurement can detect a curved vacuum Regge solution with positive limiting probability even when every placement in the leading amplitude has a collapsed triangle. We prove this for a single $1\to5$ subdivision in Lorentzian EPRL spin foams. We remove the regulator before taking $J\to\infty$ with $\gamma=T/\sqrt J$ at fixed $T>0$. For each fixed finite chain satisfying our geometric hypotheses, we sum all admissible internal spins on the original integration cycle and derive the leading amplitude in the full exterior $L^2$ norm. An angular crossing and a spin sum produce a $\log^2(J\gamma)$ enhancement supported on the ten lines through the parent edges. For an open one-link family the curved coefficient survives interference for almost every geometry simultaneously for all $T>0$. On each compact positive $T$-interval the volume of geometries where its modulus ever falls below $\eta$ is $O(\eta^\beta)$ for some $\beta>0$. The limiting detection probability stays bounded away from zero there for each fixed nonzero exterior window. Our boundary test distinguishes curvature from flatness without imposing the vacuum equations. Even after detection, admissible probes vanishing on the edge placements have no leading response. Thus a curved boundary signal alone cannot certify nondegenerate refinement.
+A boundary measurement can detect a curved vacuum Regge solution with positive limiting probability even when every leading placement of the new vertex has a collapsed triangle. We prove this for a single $1\to5$ subdivision in Lorentzian EPRL spin foams. After regulator removal we take $J\to\infty$ with $\gamma=T/\sqrt J$ at fixed $T>0$. For each fixed finite chain satisfying our geometric hypotheses, we sum all admissible internal spins on the original cycle and derive the leading amplitude in the full exterior $L^2$ norm. An angular crossing and a spin sum produce a $\log^2(J\gamma)$ enhancement on the ten lines through the parent edges. On an open one-link family the curved coefficient survives interference for almost every geometry simultaneously for all $T>0$. On each compact positive $T$-interval the volume where its modulus ever falls below $\eta$ is $O(\eta^\beta)$ for some $\beta>0$. The boundary test reconstructs coarse lengths from momenta without imposing the vacuum equations. For a fixed nonzero exterior window, curvature retains positive weight under any selection by measured exterior lengths that keeps a positive fraction of outcomes. Admissible probes vanishing on the edge placements remain suppressed. A curved signal alone cannot certify nondegenerate refinement.
 \end{abstract}
 
 \section{What can a boundary measurement establish?}
@@ -49,7 +49,7 @@ Insert a vertex in a four-simplex and join it to the five boundary tetrahedra. I
 Two different geometries enter the answer. On regular branches the measured momenta recover the lengths of the original complex, where the Regge equations admit curved solutions. The coefficient of that signal comes from degenerate placements of the new vertex in the refined complex.
 
 \paragraph{Three results.}
-Theorem~\ref{global} determines the leading exterior \emph{vector}. Its ten edge contributions add before taking the squared norm and could cancel. Theorem~\ref{avoid} bounds the volume of geometries where the curved coefficient is small. Theorem~\ref{packet} gives the limiting measurement law. The curvature test in \eqref{curvprob} retains a positive fraction of outcomes, yet remains insensitive at leading order to probes supported away from the extended edges (Corollary~\ref{selection}).
+Theorem~\ref{global} determines the leading exterior \emph{vector}. Its ten edge contributions add before taking the squared norm and could cancel. Theorem~\ref{avoid} bounds the volume of geometries where the curved coefficient is small. Theorem~\ref{packet} gives the limiting measurement law. Equations \eqref{curvprob} and \eqref{retain} give the curvature probability and its lower bound after selection. Corollary~\ref{selection} limits what even those outcomes can tell us about the refinement.
 
 A placement labels a contribution to the amplitude. We assign probabilities only to exterior outcomes. The \hyperref[app:overview]{proof guide} on page~\pageref{app:overview} gives a reading path for each result.
 
@@ -205,7 +205,7 @@ If $Z[g]>0$, the exterior unit vector differs by $o_{L^2}(1)$ from the oscillato
 The Gram limit separates distinct signed actions. Within one coefficient the edge contributions add \emph{before} squaring. Even a large contribution on one interval could be canceled by the others.
 
 \begin{theorem}[Quantitative noncancellation]\label{avoid}
-For one link with parent $(1,2,3,5,6)$ there is an open patch $U$ of exterior geometries with a regular vacuum branch of nonzero interior deficit. For each compact interval ${\mathcal I}\subset(0,\infty)$ there are $A_{\mathcal I},\beta_{\mathcal I}>0$ such that for $0<\eta<1$,
+For one link with parent $(1,2,3,5,6)$ there is an open patch $U$ of exterior geometries with a regular vacuum branch of nonzero interior deficit. Use the integral \eqref{edge} for all $T$. For each compact interval ${\mathcal I}\subset(0,\infty)$ there are $A_{\mathcal I},\beta_{\mathcal I}>0$ such that for $0<\eta<1$,
 \[
  \left|\left\{x\in U:\min_{T\in {\mathcal I}}|E_{\rm vac}[1](x,T)|\le\eta\right\}\right|
  \le A_{\mathcal I}\eta^{\beta_{\mathcal I}}.
@@ -282,7 +282,15 @@ On the patch of Theorem~\ref{avoid}, $p_{\rm curv}\ge p_{\rm vac}>0$. Several so
 
 Indeed, Theorem~\ref{packet} allows moving tests by $L^1$ convergence. At fixed $(X,v)$ momentum errors are $O(\lambda^{-1/2})$. Proposition~\ref{app:observables} excludes folds and mixed signs and gives the same error for the recovered regular lengths. Smoothness gives $|\widehat\kappa-\kappa_\alpha|=O(\lambda^{-1/2})=o(\epsilon)$. The indicator tends to zero on flat data and to one at each curved regular common solution. Dominated convergence proves \eqref{curvprob}.
 
-\paragraph{What the same measurement cannot establish.}
+\paragraph{Selecting by exterior lengths.}
+On the one-link patch of Theorem~\ref{avoid}, keep a packet outcome with probability $q_J(X)\in[0,1]$ using only its measured squared lengths. Let $\mathcal C_J$ denote passage of the curvature test and $\mathbb E_J$ expectation in the normalized $g=1$ packet law. For fixed $b\ne0$ and $T\in\mathcal I$, Proposition~\ref{app:retain} gives
+\begin{equation}\label{retain}
+ \mathbb E_J[q_J\,\mathbf1_{\mathcal C_J}]
+ \ \ge\ c_{\mathcal I,b}\,(\mathbb E_J q_J)^{1+2/\beta_{\mathcal I}}-o(1).
+\end{equation}
+The error is uniform over measurable rules at fixed $T$. If the retained fraction has lower limit $\delta>0$, the fraction passing the test among those retained has lower limit at least $c_{\mathcal I,b}\delta^{2/\beta_{\mathcal I}}>0$. A rule using $p$ could veto the test itself.
+
+\paragraph{What curvature cannot certify.}
 Every point $Y$ in the $pq$ integral of \eqref{edge} satisfies $a_{pq}(Y)=0$. An insertion $g$ vanishing on all those area lists obeys $\norm{bK_J[g]}_2=o(D_J)$ by Theorem~\ref{global}. For instance, consider the bounded probe
 \[
  g_*(u)=\frac{10^5\prod_{i=1}^{10}u_i}{(1+|u|^2)^5}.
@@ -297,20 +305,22 @@ Suppose $Z>0$ and let $g$ be any scalar probe of Theorem~\ref{global} vanishing 
 The normalized vectors obtained from $B_J(F_J+cG_J)$ and $B_JF_J$ approach each other in norm for bounded complex $c$.
 \end{corollary}
 \begin{proof}
-The numerator is $o(D_J)$ uniformly, the denominator at least $\sqrt\delta\,D_J(\sqrt Z+o(1))$. By the reverse triangle inequality, normalizing $BF$ and $B(F+cG)$ gives distance at most $2|c|\norm G/\norm{BF}$ when both are nonzero. Thus for $F=F_J$, $G=G_J$, $c=1$ separation by $\epsilon>0$ requires
+The numerator is $o(D_J)$ uniformly, the denominator at least $\sqrt\delta\,D_J(\sqrt Z+o(1))$. By the reverse triangle inequality, the normalized $BF$ and $B(F+cG)$ have distance at most $2|c|\norm G/\norm{BF}$ when both are nonzero. Thus for $F=F_J$, $G=G_J$, $c=1$ separation by $\epsilon>0$ requires
 \[
        \frac{\norm{BF}^2}{\norm F^2}\le
-             \frac{4}{\epsilon^2}\frac{\norm G^2}{\norm F^2}.
+             \frac{4}{\epsilon^2}\frac{\norm G^2}{\norm F^2}.\qedhere
 \]
 \end{proof}
-\phantomsection\label{sec:probbound}Restrict the packet transform to the curvature test. Its acceptance tends to $p_{\rm curv}\ge p_{\rm vac}$. In Theorem~\ref{avoid} both limits are bounded away from zero on each compact interval $\mathcal I\subset(0,\infty)$. Indeed choose a set $V$ of positive volume on which $|b|\ge b_0>0$ and take $A_{\mathcal I}\eta^{\beta_{\mathcal I}}<|V|/2$. Then $2\norm{bE_{\rm vac}[1]}_2^2\ge b_0^2\eta^2|V|$ throughout ${\mathcal I}$. Theorem~\ref{app:tail} bounds $Z$ there by the unit bound on the forcing exponential in Lemma~\ref{app:quotient}. This gives no finite-$J$ rate.
+In particular take $B_J$ to be the packet transform followed by multiplication by $\sqrt{q_J}\,\mathbf1_{\mathcal C_J}$. By \eqref{retain} this contraction retains positive weight whenever $\liminf_J\mathbb E_J q_J>0$. Even the selected curved outcomes have no leading response to $g_*$.
 
 For a smooth probe compactly supported in the open orthant, Theorem~\ref{app:positive} gives $\norm G=O(P_J(1+\log\lambda))$, so fixed separation requires acceptance $O(\log^{-2}\lambda)$. A stronger $O(\log^{-4}\lambda)$ bound would follow from $\norm G=O(P_J)$, an additional condition discussed in Appendix~\ref{proof:9}. Neither rate is asserted for $g_*$.
 
 \paragraph{Scope.}
 The test concerns curvature of the coarse solution. The probe $g_*$ does not measure four-volume. A flattened cell can have all triangle areas positive. The argument leaves open the unrestricted subleading regular term, noncancellation on longer chains, a pairing derived from gluing, repeated refinement and the continuum limit. Fixed nonzero $\gamma$ lies outside the scaling studied here.
 
-\paragraph{Reproducibility and authorship.}
+\clearpage
+\pdfbookmark[1]{Reproducibility and authorship}{authorinfo}
+\section*{Reproducibility and authorship}
 The \hyperref[app:overview]{proof guide} starts on page~\pageref{app:overview}. Appendix~\ref{proof:10} describes the \notes{} and the scope of the checks. No statistical confidence bound enters the proof.
 \par\smallskip\noindent{\small
 Research\quad\texttt{586d826860e49bc209c85d580201ece0efdd73cb}\\
@@ -318,7 +328,6 @@ Julia code\quad\texttt{6b08260548d13d0f36e834588f0d3cdb84ca2640}}\smallskip
 
 Jan Erik Sola Foss used OpenAI GPT-6.3 through Codex for research, derivations, implementation, analysis and manuscript preparation. Earlier stages of the research program used GPT-6.2. The author is responsible for the claims.
 
-\clearpage
 \pdfbookmark[1]{References}{mainrefs}
 \begin{thebibliography}{99}
 \bibitem{barrett} J.~W. Barrett, R.~J. Dowdall, W.~J. Fairbairn, F. Hellmann and R. Pereira,

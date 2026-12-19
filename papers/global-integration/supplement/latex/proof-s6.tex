@@ -8,7 +8,7 @@ The first statements follow from symmetry, $Qv=0$ on tangents and the determinan
 \end{proof}
 
 \begin{atheorem}[Absolute residue on each signed section]\label{app:tail}
-The density $r_{\alpha,pq,i}$ is absolutely integrable in the split and boost parameters, locally uniformly in the old data. For symbols of order $s$ the part above private ratio size $M$ costs $O_{T,g}(M^{s-21/2})$ in exterior norm.
+The absolute integral of $r_{\alpha,pq,i}$ in split and boost is locally bounded in the old data, uniformly on compact positive $T$-intervals. For symbols of order $s$ the tail above private ratio size $M$ costs $O_{T,g}(M^{s-21/2})$ in exterior norm. The integral \eqref{edge} gives a measurable representative continuous in $T$ off a single exterior null set.
 \end{atheorem}
 \begin{proof}
 Here no supremum over local tests is available. We take the first Gaussian on the original fixed exterior section and estimate its quotient determinant. First consider infinity.
@@ -936,7 +936,15 @@ In the local density of \S\ref{sec:normaledge},
 $T$ enters through the real Gaussian force $Tu$.
 Lemma~\ref{app:quotient} bounds the modulus of its
 exponential by one before any Schur elimination.
-This gives the upper bound for $Z$ used on
-page~\pageref{sec:probbound}.
 
+Exhaust the domain by compact sets with bounded $|\tau|,|H|$
+away from vertices, null thresholds and angular zeros.
+The exclusions depend on the geometry alone. Set the
+density to zero on the singular sets. The truncated
+integrands are jointly measurable and continuous in $T$.
+The absolute majorants with forcing factor replaced by one
+give dominated convergence at fixed admissible $x$.
+Taking $1/k\le T\le k$ for integer $k\ge1$ gives a single
+version of \eqref{edge}. The local bound then gives
+continuity of $bE_\alpha[g]$ in $L^2(dx)$.
 \end{proof}
