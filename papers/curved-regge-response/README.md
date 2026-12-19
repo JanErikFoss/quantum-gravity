@@ -4,7 +4,7 @@
 
 [Collection](../../README.md) · Jan Erik Sola Foss · 19 December 2026
 
-[Revision 5 draft with proofs](curved-regge-response-from-degenerate-refinement-in-lorentzian-eprl-spin-foams.pdf) · [alphaXiv v4](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-regge-responsev4) · [v3](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-regge-responsev3) · [v2](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-regge-responsev2) · [Original version](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-regge-responsev1)
+[Revision 5 with proofs](curved-regge-response-from-degenerate-refinement-in-lorentzian-eprl-spin-foams.pdf) · [alphaXiv v5](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-regge-responsev5) · [v4](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-regge-responsev4) · [v3](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-regge-responsev3) · [v2](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-regge-responsev2) · [Original version](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-regge-responsev1)
 
 A boundary measurement can reveal curvature in the original complex even when every leading placement of the new vertex has a collapsed triangle. The test reconstructs lengths from momenta without imposing the vacuum equations.
 
@@ -31,7 +31,7 @@ The result covers one subdivision. The regulator is removed at fixed J before ta
 
 ## Versions
 
-In the revision 5 draft, pages 1–7 give the argument, page 8 gives the credits and references, and [the guide on page 9](curved-regge-response-from-degenerate-refinement-in-lorentzian-eprl-spin-foams.pdf#page=9) links to the detailed proofs. The public alphaXiv version is v4, titled with “and” in place of “from”. It introduced the analytical arguments for estimates left conditional in v3. Both versions invite independent mathematical review.
+In revision 5, pages 1–7 give the argument, page 8 gives the credits and references, and [the guide on page 9](curved-regge-response-from-degenerate-refinement-in-lorentzian-eprl-spin-foams.pdf#page=9) links to the detailed proofs. Revision 5 adds the quantitative noncancellation bound, the boundary curvature test and the minimum detection probability under selection by measured lengths. Revision 4 used “and” in the title and supplied analytical arguments for estimates left conditional in v3. Independent mathematical review is welcome.
 
 <details>
 <summary>Reproducibility and source</summary>

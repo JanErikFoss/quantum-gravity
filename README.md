@@ -18,7 +18,7 @@ Which two amplitudes let an observer distinguish preparations that look identica
 
 ## Global integration
 
-**[Curved Regge response from degenerate refinement in Lorentzian EPRL spin foams](papers/curved-regge-response/README.md)** · [Revision 5 draft with proofs](papers/curved-regge-response/curved-regge-response-from-degenerate-refinement-in-lorentzian-eprl-spin-foams.pdf) · [alphaXiv v4](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-regge-responsev4)
+**[Curved Regge response from degenerate refinement in Lorentzian EPRL spin foams](papers/curved-regge-response/README.md)** · [Revision 5 with proofs](papers/curved-regge-response/curved-regge-response-from-degenerate-refinement-in-lorentzian-eprl-spin-foams.pdf) · [alphaXiv v5](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-regge-responsev5)
 
 A curved vacuum solution can appear at the boundary with positive limiting probability even when every leading placement has a collapsed triangle. The paper derives the global spin sum and proves that the curved signal survives interference on a one-link family.
 

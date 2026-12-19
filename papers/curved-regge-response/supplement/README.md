@@ -2,7 +2,7 @@
 
 [Article with proof appendices](../curved-regge-response-from-degenerate-refinement-in-lorentzian-eprl-spin-foams.pdf) · [Appendix sources](latex/proofs-and-dependencies.tex)
 
-Revision 5 keeps the seven-page article and all ten proof appendices in one PDF. The guide on page 9 and the PDF bookmarks link to the estimates. The public preprint is [alphaXiv v4](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-regge-responsev4). The reader needs no private data, notebook, research register or saved run. The computational checks test specific identities, counterexamples and normalization conventions. They cannot establish uniformity in the spin scale.
+Revision 5 keeps the seven-page article and all ten proof appendices in one PDF. The guide on page 9 and the PDF bookmarks link to the estimates. The public preprint is [alphaXiv v5](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-regge-responsev5). The reader needs no private data, notebook, research register or saved run. The computational checks test specific identities, counterexamples and normalization conventions. They cannot establish uniformity in the spin scale.
 
 ## How to review the proof
 
@@ -18,6 +18,8 @@ Revision 5 keeps the seven-page article and all ten proof appendices in one PDF.
 | Which historical tests still matter? | S10 records the controls, separates earlier sampling assumptions and explains the relationship to prior work. Neither a fifteen-column diagnostic nor a successful sample is used to prove the ten-real-direction theorem. |
 
 ## Versions
+
+The [published PDF and sources for revision 5](https://github.com/JanErikFoss/quantum-gravity/tree/d04bcb1a6b3939215642c79401c16329474ba012/papers/curved-regge-response) are fixed at papers commit `d04bcb1a6b3939215642c79401c16329474ba012`. The alphaXiv and GitHub PDF downloads have SHA-256 `51616a3ab2c7b7390a016517523f86113c4b17ad9abfdd5a7857cefa277e7cde`. The [supplement linked on page 8](https://github.com/JanErikFoss/quantum-gravity/tree/2099ad731ab8f557d121d9aa429ca362a6d188dc/papers/global-integration/supplement) uses the folder name at the time of that commit.
 
 The exact [Julia tree](julia/) in the paper is fixed at papers commit `6b08260548d13d0f36e834588f0d3cdb84ca2640`. To compare it to the committed sources after the folder rename, run the following from the repository root. An unchanged tree produces no output.
 
