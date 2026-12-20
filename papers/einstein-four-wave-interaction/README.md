@@ -1,39 +1,33 @@
 # Recovering the Einstein Four-Wave Interaction in Lorentzian EPRL Spin Foams
 
-*A conditional theorem on boundary stability and detector calibration*
+*Boundary stability and a calibrated fourth cumulant on one prepared refinement*
 
 Jan Erik Sola Foss · 20 December 2026 · Draft for mathematical review
 
 **[Read the paper](recovering-the-einstein-four-wave-interaction-in-lorentzian-eprl-spin-foams.pdf)** · [LaTeX source](supplement/latex/recovering-the-einstein-four-wave-interaction-in-lorentzian-eprl-spin-foams.tex) · [Reproduce the checks](supplement/README.md) · [Proof guide](supplement/review.md)
 
-Can a curvature detector recover the Einstein four-wave interaction without fitting four-point data? The paper derives the quadratic, cubic and quartic Einstein vertices on a matched geometric branch. Under explicit propagation and boundary estimates it recovers the regular interaction. A detector calibrated once per mesh with second and third moments gives the corresponding fourth cumulant under additional uniform bounds.
+For one prepared family of Lorentzian EPRL spin foams, the paper derives the Einstein four-wave interaction in the regular part of a boundary return. A detector calibrated once per mesh with second and third cumulants recovers the same interaction in its scaled connected fourth cumulant. The calibration precedes the choice of the four separated packets. The original detector retains an unresolved contribution from displacements of the shared boundary.
 
-**Page 1 states all three theorems and links to their proofs.** Pages 2–16 develop the argument. The guide on page 16 maps the proofs and remaining assumptions. Appendices A–E on pages 17–43 derive sufficient estimates for the five inputs. Page 44 lists the computational checks and references.
+**Start on page 1.** The three theorems state what follows from five sets of estimates. The guide on page 17 locates the verification of those estimates on one family. Corollary 29 on page 81 collects the conclusion. The derivation, proofs and references are in a single 82-page PDF.
 
-On page 2 the right-angle Einstein kernel equals **9/4** before packet integration. The contact and three exchange terms cancel for a pure gauge variation. This example fixes the continuum target independently of the detector.
+## Reading the argument
 
-## Reading the results
-
-| Question | Result | Scope |
+| Question | Where to look | What to check |
 | --- | --- | --- |
-| Where does the Einstein interaction enter? | Propositions 15–16, pp. 28 and 31 | The matched spin gradient fixes the metric vertices. Inverting on the non-null regular section gives the exchange sign and normalization. |
-| Can this periodic calculation be used in a finite region? | Proposition 18, p. 37 | Requires linear transmission, at most polynomial growth of the finite inverse, and estimates for forces and responses outside the main frequency band. |
-| Does the regular interaction retain the Einstein contact and all three exchanges? | Theorem 1, proof on p. 9 | Conditional on interior transfer, graph estimates and geometric reconstruction through the shared surface. |
-| Does the original nonlinear detector see that answer? | Theorem 2 and Corollary 8, pp. 11–12 | Agreement with Einstein at two distinct strengths is equivalent to decay of both corrections. Equation (7.9) separates them if the third moments meet the accuracy bound following (7.7). |
-| Can a calibrated detector retain the interaction? | Proposition 9, Section 8.1 | An exact finite identity removes the entire common exchange using second and third moments. It preserves the rest of the tree. |
-| Can the detector be set up before the packets are chosen? | Theorem 3, proof on p. 15 | For fixed early and late settings the readings agree exactly on overlapping lists. Convergence for every fixed separated quartet requires additional uniform control as the calibration space grows. |
+| What would count as an interaction? | Section 2, p. 2 | The continuum kernel is 9/4 in a right-angle example before packet integration. A pure gauge substitution cancels the contact against the three exchanges. |
+| Where do the Einstein vertices come from? | Propositions 15–16, pp. 29 and 32 | Differentiate the matched spin gradient, then invert at non-null exchange momentum. The prescribed two-point phase fixes incoming normalization. |
+| How does the finite region enter? | Appendices F–H, pp. 44–62 | The construction fixes a spin norm, real counting return, incident profile and joint scaling at d = 14. The finite inverse controls linear transmission and errors after differentiation. |
+| Can the final boundary spoil the regular interaction? | Theorem 1, p. 9 and Appendices I–K, pp. 63–77 | Keep both histories and the full open equations. The ordered estimate is used on two distinct pairs and on a pair against itself before tightening the loss bound. |
+| What does the original reading measure? | Theorem 2 and Corollary 8, pp. 11–12 and Appendix L | Agreement with Einstein at two distinct strengths requires both the pole and the finite correction to decay. Neither decay is asserted. |
+| Which data set the detector? | Proposition 9 and Theorem 3, pp. 13–15 and Section L.4 | The two signs of the response and signed lower cumulants fix the correction. Each reading acts on one history. No four-point target enters the fit. |
 
-Corollary 19 on page 40 gives a further conditional result. A particular seminorm of the corrected exterior response tends to zero. It does not measure shared displacements, so the conclusion leaves the original detector test open.
+The argument uses fixed spin apertures, a prescribed state, a specific positive spin metric and a single return. It leaves open the physical selection of these data, stability under extension to another region, an unrestricted continuum limit and unitarity. Section 9 gives separate tests for repeated packets and for changing the region. The proof of the separated result uses neither extension.
 
-Section 9 explains why repeating one packet at two times can change the conclusion. A specific timing response, if present, forces the scaled fourth cumulant to diverge for that reflected list. For separated packets it gives a second test for transmission across an extra region, conditional on both expansions. Two regions can agree and still share a bias. The Gaussian example for a moving output is in the review guide.
+## Reproduction
 
-The initial state is calibrated using a continuum two-point response. No four-point value is supplied to the detector. The calculation leaves the selection of a physical state and observable open.
+The PDF pins the [companion archive](supplement/controls.zip), guides and proof sources to papers commit `e9a252a6c2c7e308506ed31c8d4ea93d2317bd05`. The reader copy changes the revision identifier in the LaTeX source to point to that snapshot. The archive contains the Julia dependencies for twenty entry points. The [review guide](supplement/review.md) includes 88 further exact checks. These are finite controls. Independent mathematical review of the estimates is pending.
 
-## Version and review
-
-The [review guide](supplement/review.md) identifies the dependencies that need independent checks in one microscopic family. The exact [companion archive](supplement/controls.zip) and its instructions are in papers commit `aaf6c19ecc74b28748b8e2e381c23955f9c194ef`. The ten programs have 1,486 primary assertions, including tests of the metric expansion and the refinement exponents. The guide adds 60 exact checks of the two-strength test, reflection and calibration. The tests use Julia 1.12.3.
-
-To rebuild the PDF, keep all six files in [the LaTeX directory](supplement/latex) together. From that directory run
+To rebuild the PDF keep the thirteen files in [the LaTeX directory](supplement/latex) together. From that directory run
 
 ~~~sh
 tectonic recovering-the-einstein-four-wave-interaction-in-lorentzian-eprl-spin-foams.tex
@@ -41,4 +35,4 @@ tectonic recovering-the-einstein-four-wave-interaction-in-lorentzian-eprl-spin-f
 
 The review build used Tectonic 0.15.0. The command writes the rebuilt PDF beside the source. The reader copy is at the top of this paper folder.
 
-Jan Erik Sola Foss directed the project with extensive assistance from GPT-6.3 through OpenAI Codex. Independent specialist review is pending.
+Jan Erik Sola Foss directed the research with extensive assistance from GPT-6.3 through OpenAI Codex.
