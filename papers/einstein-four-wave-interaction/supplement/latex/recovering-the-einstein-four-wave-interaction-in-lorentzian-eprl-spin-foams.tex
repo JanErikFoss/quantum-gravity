@@ -708,8 +708,8 @@ Calibration & Uniform estimates on both frequency signs & \ref{sec:actualfit}, p
 \clearpage
 \pdfbookmark[1]{Reproducibility}{replay}
 \section*{Reproducibility}
-The \href{https://github.com/JanErikFoss/quantum-gravity/tree/e9a252a6c2c7e308506ed31c8d4ea93d2317bd05/papers/einstein-four-wave-interaction/supplement}{\textbf{companion files and review guide}} are in \texttt{JanErikFoss/quantum-gravity}, directory \texttt{papers/einstein-four-wave-interaction/supplement/}, at commit
-\begin{center}\small\texttt{e9a252a6c2c7e308506ed31c8d4ea93d2317bd05}.\end{center}
+The \href{https://github.com/JanErikFoss/quantum-gravity/tree/fb738d517d8c72885ff0cc90bbff5c030f67a2ba/papers/einstein-four-wave-interaction/supplement}{\textbf{companion files and review guide}} are in \texttt{JanErikFoss/quantum-gravity}, directory \texttt{papers/einstein-four-wave-interaction/supplement/}, at commit
+\begin{center}\small\texttt{fb738d517d8c72885ff0cc90bbff5c030f67a2ba}.\end{center}
 Extract \texttt{controls.zip}. In the extracted \texttt{113-bulk-tensors} directory run the twenty programs listed in \texttt{README.md} with Julia 1.12.3. Check the metric expansion and refinement powers separately from the right-angle and gauge calculations in Section~\ref{sec:setup}.
 \begin{center}\small\texttt{julia --startup-file=no -t1 -O1 --check-bounds=yes four\_waves\_check.jl}\end{center}
 The stellar subdivision test pairs five clamped columns with fifteen geometric tests. It detects failure of \eqref{eq:open} if open rows are deleted. Other checks cover Section~\ref{sec:finite} and \eqref{eq:cal}. The file \texttt{review.md} gives 88 additional exact checks covering \eqref{eq:twoest}, the pair correction, a repeated-packet example, the unperturbed parent geometries and the free boundary inequality. These tests verify signs, coefficients and finite products. They do not establish uniformity in $L$.
