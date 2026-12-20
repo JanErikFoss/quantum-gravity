@@ -151,3 +151,20 @@ The original mathematical source snapshot is `f3d5608bbb78ca3c62ffb961151ede628c
 **Related two-slab tests.** R2185 in research commit `6be8eecb6c7bf5c869658ea32d49c04e23954e6b` finds a loss of transmission for a reflected difference of two time windows under its joint hypotheses. R2186 in `a8b1b88bb43b5ca172b99bb12d0a70d7af7feeb2` constructs a different reading using an equation of motion and the contact with the earlier readings, with one change per history at a known strength. Both concern a different experiment. Neither evaluates (7.6) for the original four separated packets.
 
 Independent review should test the uniform estimates on the same refining family. The older calculation with h = L⁻⁴ has its own exterior problem. Theorem 3 concerns packet lists at fixed apparatus settings. The unmodified common exchange, physical choice of the apparatus and its behavior through an additional dynamical region remain separate problems.
+
+### Changing all four time windows
+
+Theorem 3 fixes one early and one late window. The following test concerns a separate extension with a fixed finite choice of time windows, at one **known** positive strength per mesh. It is useful because preservation under a window change and propagation through a new region are different tests.
+
+For a check at tree order, write $S$ for the action in local coordinates centered at a nondegenerate stationary point, $X_i$ for reference readings and $v_j$ for constant directions. Suppose that $D_{v_j}X_i$ and $D_{v_j}D_{v_k}S$ are constant through degree two in the coordinates. For $N_j=-D_{v_j}S$, take the stationary value $G(t,u)$ of $S+\sum_i t_i X_i+\sum_j u_jN_j$. Stationarity in direction $v_j$ gives, at the sourced point,
+
+$
+\partial_{u_j}G
+=\sum_i t_i D_{v_j}X_i-\sum_k u_k D_{v_j}D_{v_k}S .
+$
+
+The sourced displacement starts at first order. Thus the right side is linear up to terms of degree at least four. Every connected tree of order three or four containing a change $N_j$ vanishes, including repeated changes on the same side. Multilinearity preserves the fourth tree on replacing any subset of readings $X_i$ by $X_i+N_j$. The condition on the paired action derivatives controls the contacts between changes. A condition on the readings alone misses them.
+
+R2187 in research commit `9b6ce2b070d6ba10a038b22e807f8108d368cbf9` gives a proposed realization. Check joint rank of the local reading and Hessian rows, uniform control of the right inverse for a fixed number of separated windows, locality and signed remainders. The construction permits a profile adjustment of order $h^2T$ up to slack. The operators can depend on the choice of windows. Under these extra hypotheses, the scaled fourth for the changed readings follows that of the reference apparatus up to $o(1)$ on each region separately. It inherits the calibrated value on the original region if Theorem 3 applies. This comparison alone cannot establish transmission of that value to the enlarged region or settle the unmodified detector test.
+
+For this extension only, use the research revision above in `experiments/113-bulk-tensors/`. Run `julia --check-bounds=yes window_equation_check.jl` and `julia --check-bounds=yes window_products_check.jl` for 449 and 52 checks respectively. These fixtures test the finite algebra and powers. They are separate from the paper's companion and are unnecessary for Theorems 1–3.
