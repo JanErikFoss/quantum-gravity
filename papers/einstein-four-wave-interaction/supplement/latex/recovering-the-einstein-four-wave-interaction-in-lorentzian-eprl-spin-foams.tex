@@ -2,7 +2,7 @@
 \usepackage[letterpaper,margin=1in,headheight=14pt]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Recovering the Einstein Four-Wave Interaction in Lorentzian EPRL Spin Foams: A conditional theorem on boundary stability and detector calibration},pdfauthor={Jan Erik Sola Foss},pdfsubject={Boundary stability and the connected four-wave response under refinement}}
+\hypersetup{pdftitle={Recovering the Einstein Four-Wave Interaction in Lorentzian EPRL Spin Foams: Boundary stability and a calibrated fourth cumulant on one prepared refinement},pdfauthor={Jan Erik Sola Foss},pdfsubject={Boundary stability and the connected four-wave response under refinement}}
 \newtheoremstyle{principal}{8pt}{8pt}{\normalfont}{}{\bfseries}{.}{.55em}%
   {\thmname{#1}\thmnumber{ #2}\thmnote{. #3}}
 \theoremstyle{principal}
@@ -37,18 +37,20 @@
 {\LARGE\bfseries Recovering the Einstein Four-Wave Interaction\\[3pt]
 in Lorentzian EPRL Spin Foams\par}
 \vspace{6pt}
-{\large A conditional theorem on boundary stability and detector calibration\par}
+{\large Boundary stability and a calibrated fourth cumulant on one prepared refinement\par}
 \vspace{9pt}
 {\large Jan Erik Sola Foss\par}
 \vspace{2pt}
 20 December 2026
 \end{center}
 \begin{abstract}
-We derive the quadratic, cubic and quartic Einstein vertices from the Lorentzian EPRL spin phase on a matched geometric branch. For separated waves the regular interior response gives the Einstein contact and all three exchanges under explicit propagation and transmission bounds. We show how this interaction survives a shared final boundary and can be recovered without fitting four-point data. Under additional reconstruction and signed error bounds, a detector calibrated once per mesh with second and third moments has a scaled fourth cumulant converging to the Einstein tree. The target is nonzero near right-angle scattering. For the original detector the remaining discrepancy reduces to one displacement exchange. Sufficiently accurate third moments at two positive weights separate its pole and finite part.
+We construct a refining family of Lorentzian EPRL spin foams for which a calibrated connected fourth cumulant converges, after scaling, to the Einstein four-wave tree. For each fixed real nonzero Barbero--Immirzi parameter the limit contains the quartic contact and all three exchanges and is nonzero near right-angle scattering. We derive the vertices from the spin phase, follow the waves through a finite region with a shared final boundary and control the signed counting integral. The detector is calibrated once per mesh from second and third cumulants before selecting the four separated wave packets. For the original reading we isolate a displacement exchange whose pole and finite part remain to be tested. The result uses a prescribed incident two-point phase, a fixed spin metric and one return in a joint refinement and large-spin limit.
 \end{abstract}
 
 \section{Main results}\label{sec:question}
 Fix real $\gamma\ne0$ and four separated packets as in Section~\ref{sec:setup}. Write $\E$ for the Einstein tree \eqref{eq:target}. Take the limit \eqref{eq:scales} with mesh spacing $h$, diameter $D$, spin scale $J$ and weight $b=c b_0$, where $c$ ranges over a fixed compact interval in $(0,\infty)$.
+
+\noindent\textbf{Result for one experiment.} All three conclusions below hold on the family of Appendix~\ref{app:family} at $d=14$ (Corollary~\ref{cor:family}, p.~\pageref{cor:family}). We state the inputs separately to identify what must be checked for a different preparation.
 
 \begin{theorem}[Boundary stability]\label{th:reg}
 Assume the reduction in Section~\ref{sec:split} and Inputs~\ref{in:transfer}--\ref{in:match} on transfer, traces and matched geometry. For the phase term \eqref{eq:reg} with displacement exchange excluded and the final surface integral \eqref{eq:future},
@@ -76,7 +78,7 @@ Fix one early and one late window. Under the hypotheses of Theorem~\ref{th:read}
 The calibration uses both histories. Each reading acts on one. \hfill\textit{Proof, p.~\pageref{proof:family}.}
 \end{theorem}
 
-\noindent\textbf{What remains open.} Does the original detector recover $\E$? At two distinct fixed strengths this holds exactly when both corrections in \eqref{eq:reduction} decay. Testing them via \eqref{eq:twoest} requires the accuracy stated after \eqref{eq:third}. The inputs still need verification on one microscopic family (p.~\pageref{sec:guide}).
+\noindent\textbf{What remains open.} Does the original detector recover $\E$? At two distinct fixed strengths this holds exactly when both corrections in \eqref{eq:reduction} decay. Testing them via \eqref{eq:twoest} requires the accuracy stated after \eqref{eq:third}. See the proof guide on p.~\pageref{sec:guide}.
 
 \paragraph{Why four waves?}
 The quartic vertex and propagation between two cubic vertices both enter the fourth cumulant. For the Engle--Pereira--Rovelli--Livine vertex \cite{eprl,barrett,hk}, compare the Lorentzian two-point \cite{bd} and Euclidean three-point \cite{rz} calculations, refinement and linearized dynamics \cite{han,hhz,dk}, and Han's quadratic action on a fixed triangulation \cite{heff}, tested by Qu et al.\ \cite{qeff}.
@@ -134,7 +136,7 @@ Consider triangulated Lorentzian four-balls near a flat development, with a peri
  \frac{\sum_\lambda B_\lambda[F_+]\,\overline{B_\lambda[F_-]}}
  {\sum_\lambda |B_\lambda[1]|^2}.
 \end{equation}
-Form products inside each amplitude. Assume a nonzero denominator and take logarithmic source derivatives at zero for connected moments. Keep real group and spinor integrals in local apertures fixed along the sequence, admissible half-integer spins with parity constraints, every allowed shared label and a rounded rim. Expand at the unrounded reference.
+Form products inside each amplitude. For nonzero denominator take logarithmic source derivatives at zero for connected moments. In Appendix~\ref{app:family} use the real group and spinor integrals, fixed apertures on the spin ratios, the specified parity classes, every allowed shared label and a rounded rim. Nonvanishing for large meshes follows in Appendix~\ref{app:fit}. Expand at the unrounded reference.
 
 For a local reading, recover each squared edge length once from a designated incident simplex using its regular ten-area inverse. Reuse it on all incident hinges. Take the oriented angle deficit on the branch vanishing at the flat reference and form the electric components of the hinge curvature with fixed reference tensors and areas. Center a hinge with barycenter $c_f$ by distributing it to nearby period sites with weights $\lambda_{fm}$ obeying $\sum_m\lambda_{fm}=1$ and $\sum_m\lambda_{fm} x_m=c_f$. Let $\mathcal D_n$ denote the resulting electric tensor at site $n$ divided by the period volume $V_0$. With $s(n)=j_f(n)/J$ for a fixed triangle type and $s_0>0$ its reference ratio, read
 \begin{equation}\label{eq:read}
@@ -686,20 +688,48 @@ Keep the four separated readings in the first region. Suppose the original and e
 A common bias can survive both tests. The second expansion needs a new argument because the former output now carries internal motions.
 
 \paragraph{Scope.}
-The state and detector are prescribed. Their dynamical selection, transmission of the full response, refinement independence and unitarity remain open.
+The two-point phase, spin metric and detector are prescribed. The proof treats one return with fixed apertures and a specific joint scaling. It leaves open dynamical selection of the state and reading, stability under changes of spin metric or extension to a second region, regulator removal and unitarity.
 
+\paragraph{What the comparison determines.}
+For the packets near the right-angle example, omitting the quartic contact or any exchange changes the limiting kernel. The two-point preparation fixes the normalization of the incoming waves. The third and fourth derivatives of the spin phase enter separately through the local calculation of Appendix~\ref{app:transfer}. The calibration is a choice of nonlinear observable. Even agreement on the linear response and on lower moments alone would leave freedom to change a fourth cumulant. The specific prescription \eqref{eq:cal} is essential to the conclusion.
+
+\clearpage
 \pdfbookmark[1]{Guide to the proofs}{guideproof}
 \section*{Guide to the proofs}\label{sec:guide}
-Check all five inputs on one family, with the same preparation, signs and section.
+Theorems~\ref{th:reg}--\ref{th:family} separate the implications from their verification. Corollary~\ref{cor:family} (p.~\pageref{cor:family}) puts the five inputs together for one experiment.
 
-\paragraph{Boundary stability (Theorem~\ref{th:reg}, p.~\pageref{proof:reg}).}
-Start with Appendix~\ref{app:transfer} (p.~\pageref{app:transfer}). Propositions~\ref{prop:vertices} and \ref{prop:quotient} derive the vertices and exchange. For Proposition~\ref{prop:interior} check linear transmission, the finite inverse and residual bounds. For the exterior check \eqref{eq:transporttest} and consistency on shrinking boxes. Appendix~\ref{app:hinge} (p.~\pageref{app:hinge}) needs a joint fit across the graph and the open load \eqref{eq:loadsmall}. Appendix~\ref{app:local} (p.~\pageref{app:local}) uses the unmasked frequencies to prove \eqref{eq:end}. For Corollary~\ref{cor:loss} (p.~\pageref{cor:loss}) use \eqref{eq:orderedvolume} before summing labels or improving the budget. Check \eqref{eq:lossid} and \eqref{eq:pastcost} with the last field conjugated.
+The table locates the checks for this preparation. The page numbers give the start of each argument.
 
-\paragraph{Original reading (Theorem~\ref{th:read}, p.~\pageref{proof:read}).}
-For Input~\ref{in:det} check signed localization and marked products in Appendix~\ref{app:signed} (p.~\pageref{app:signed}), then local cancellation, sampling and \eqref{eq:pivot} in Appendix~\ref{app:detector} (p.~\pageref{app:detector}). Test \eqref{eq:twoest} at the accuracy following \eqref{eq:third}.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}p{.27\linewidth}p{.44\linewidth}p{.21\linewidth}@{}}
+\toprule
+Quantity & Key comparison & Verification \\
+\midrule
+Region and measure & Positive area chart, allowed parity classes, character on the real cycle & \ref{sec:examplemesh}--\ref{sec:cycleproof}, p.~\pageref{sec:examplemesh}\\[4pt]
+Linear response & The clamped and common motions are removed before taking the regular inverse & \ref{sec:regularfinite}--\ref{sec:exit}, p.~\pageref{sec:regularfinite}\\[4pt]
+Interior interaction & A wave error is tested after differentiation, including the hard spin columns & Appendix~\ref{app:bands}, p.~\pageref{app:bands}\\[4pt]
+Exterior fields & The sum is free at the exit, the difference is clamped & Appendix~\ref{app:reps}, p.~\pageref{app:reps}\\[4pt]
+Fourth derivative & Projection of the acceleration enters the moving contact & \ref{sec:transportpoly}, p.~\pageref{sec:transportpoly}\\[4pt]
+Return to the wave & One ordered test controls a complex pairing, the other a positive square & Appendix~\ref{app:back}, p.~\pageref{app:back}\\[4pt]
+Original reading & Both marked Hessians enter the clamped force & \ref{sec:orderedmarks}--\ref{sec:clampedforce}, p.~\pageref{sec:orderedmarks}\\[4pt]
+Calibration & Both signs must be tested uniformly on unit combinations of profiles & \ref{sec:actualfit}, p.~\pageref{sec:actualfit}\\
+\bottomrule
+\end{tabular}
+\end{center}
 
-\paragraph{Calibration (Theorem~\ref{th:family}, p.~\pageref{proof:family}).}
-Proposition~\ref{prop:cal} is finite algebra. Check Input~\ref{in:family}, especially \eqref{eq:orient}, for arbitrary unit combinations as the rank grows.
+\paragraph{Construction and normalization.}
+Start with the mesh, state and real cycle in Appendix~\ref{app:family} (p.~\pageref{app:family}). Lemma~\ref{lem:select} excludes competing charts. Section~\ref{sec:coercivity} controls the raw inverse. Use these in the signed comparison of Appendix~\ref{app:signed} as detailed in Appendix~\ref{app:fit}.
+
+\paragraph{Propagation and interaction.}
+Propositions~\ref{prop:vertices} and \ref{prop:quotient} derive the metric vertices and the inverse at non-null momentum. Appendices~\ref{app:linear} and \ref{app:bands} derive the incident waves, their frequency bounds and the nonlinear source tests. For a source with one exterior end use Section~\ref{sec:mixends}. These steps justify Proposition~\ref{prop:interior} for the actual inverse.
+
+\paragraph{Return through the boundary.}
+Appendices~\ref{app:hinge} and \ref{app:reps} reconstruct the two histories with different outgoing constraints. Proposition~\ref{prop:motion} accounts for their motions in the fourth derivative. Appendix~\ref{app:back} verifies the comparison with the continuum cubic and the frequencies required by Appendix~\ref{app:local}. Apply the ordered estimate \eqref{eq:orderedvolume} twice in \eqref{eq:twotests}, before bounding the driven norm. Corollary~\ref{cor:checkedreturn} closes the proof of boundary stability.
+
+\paragraph{Readings.}
+Appendices~\ref{app:detector} and \ref{app:fit} give the combined marked force, the estimates on the two signs and the calibration at growing rank. Proposition~\ref{prop:cal} explains why the correction uses lower moments. The original reading retains the separate test \eqref{eq:criterion}.
 
 \clearpage
 \appendix
@@ -713,13 +743,27 @@ Proposition~\ref{prop:cal} is finite algebra. Check Input~\ref{in:family}, espec
 
 \input{measurement-tests.tex}
 
+\input{prepared-return.tex}
+
+\input{linear-comparison.tex}
+
+\input{response-bounds.tex}
+
+\input{exterior-fields.tex}
+
+\input{exterior-exchange.tex}
+
+\input{returning-tests.tex}
+
+\input{fitted-reading.tex}
+
 \clearpage
 \section*{Reproducibility}
 The \href{https://github.com/JanErikFoss/quantum-gravity/tree/aaf6c19ecc74b28748b8e2e381c23955f9c194ef/papers/einstein-four-wave-interaction/supplement}{\textbf{companion files and review guide}} are in \texttt{JanErikFoss/quantum-gravity}, directory \texttt{papers/einstein-four-wave-interaction/supplement/}, at commit
 \begin{center}\small\texttt{aaf6c19ecc74b28748b8e2e381c23955f9c194ef}.\end{center}
-Extract \texttt{controls.zip}. In the extracted \texttt{113-bulk-tensors} directory run the ten programs listed in \texttt{README.md} with Julia 1.12.3. Test the local metric expansion and refinement powers separately from the right-angle and gauge checks in Section~\ref{sec:setup}.
+Extract \texttt{controls.zip}. In the extracted \texttt{113-bulk-tensors} directory run the twenty programs listed in \texttt{README.md} with Julia 1.12.3. Check the metric expansion and refinement powers separately from the right-angle and gauge calculations in Section~\ref{sec:setup}.
 \begin{center}\small\texttt{julia --startup-file=no -t1 -O1 --check-bounds=yes four\_waves\_check.jl}\end{center}
-The stellar subdivision test pairs five clamped columns with fifteen geometric tests. It detects failure of \eqref{eq:open} if open rows are deleted. Other checks cover Section~\ref{sec:finite} and \eqref{eq:cal}. The file \texttt{review.md} gives 60 additional exact checks of \eqref{eq:twoest}, the pair correction and the reflected example. These tests verify signs, coefficients and finite products. They do not establish uniformity in $L$.
+The stellar subdivision test pairs five clamped columns with fifteen geometric tests. It detects failure of \eqref{eq:open} if open rows are deleted. Other checks cover Section~\ref{sec:finite} and \eqref{eq:cal}. The file \texttt{review.md} gives 88 additional exact checks covering \eqref{eq:twoest}, the pair correction, the reflected example, the unperturbed parent geometries and the free boundary inequality. These tests verify signs, coefficients and finite products. They do not establish uniformity in $L$.
 
 \paragraph{Authorship and use of AI.}
 Jan Erik Sola Foss directed the research. GPT-6.3 through \mbox{OpenAI Codex} assisted extensively with the mathematics, literature review, code and manuscript. Independent specialist review is pending.
