@@ -31,7 +31,7 @@ The initial state is calibrated using a continuum two-point response. No four-po
 
 ## Version and review
 
-The [review guide](supplement/review.md) identifies the dependencies that need independent checks in one microscopic family. The exact [companion archive](supplement/controls.zip) and its instructions are in papers commit `48af45a274ffbf8d431b4e5db95b9fbb2e479001`. The ten programs have 1,486 primary assertions, including tests of the metric expansion and the refinement exponents. The guide adds 60 exact checks of the two-strength test, reflection and calibration. The tests use Julia 1.12.3.
+The [review guide](supplement/review.md) identifies the dependencies that need independent checks in one microscopic family. The exact [companion archive](supplement/controls.zip) and its instructions are in papers commit `aaf6c19ecc74b28748b8e2e381c23955f9c194ef`. The ten programs have 1,486 primary assertions, including tests of the metric expansion and the refinement exponents. The guide adds 60 exact checks of the two-strength test, reflection and calibration. The tests use Julia 1.12.3.
 
 To rebuild the PDF, keep all six files in [the LaTeX directory](supplement/latex) together. From that directory run
 
