@@ -40,12 +40,12 @@ from Lorentzian EPRL Spin Foams\par}
 20 December 2026
 \end{center}
 \begin{abstract}
-Do four gravitational wave packets interact as in Einstein gravity when a Lorentzian EPRL amplitude and its conjugate share a final geometry? For a prepared family at fixed real $\gamma\ne0$, we prove a conditional transfer theorem. Given the interior Einstein interaction and explicit localization and reconstruction bounds, the regular phase contribution retains the contact term and all three exchanges under refinement. A common variation of the two histories controls the normal derivative at the final surface. For nonlinear curvature readings, further estimates isolate a possible discrepancy in one displacement exchange. Agreement with Einstein gravity at two weak weights requires both its pole and its finite part to vanish. We construct a detector calibrated with second and third moments before the packets are chosen. Under uniform bounds it recovers the Einstein value for every fixed separated quartet. The unmodified detector remains an open test.
+Can a shared final geometry change the interaction of four gravitational wave packets? We study a Lorentzian EPRL amplitude paired with its conjugate at fixed real $\gamma\ne0$. Assuming the interior Einstein tree and explicit transfer and reconstruction bounds, we prove that its contact term and all three exchanges survive refinement in the regular phase contribution. A common variation of both histories controls the boundary term even when their normal derivatives differ. For nonlinear curvature readings, further estimates isolate a possible discrepancy in one shared displacement exchange. We show how third moments at two positive spin weights separate its pole from its finite part. A detector calibrated with second and third moments recovers the Einstein value for every fixed separated quartet under uniform bounds. Verifying the microscopic hypotheses and deciding whether the original detector agrees remain open.
 \end{abstract}
 
 \section{The boundary problem}\label{sec:question}
 
-The Einstein four-wave interaction combines a local contact with three pair exchanges. An internal line can leave the region where all four packets meet. In a spin foam the amplitude and its conjugate share the final geometry, so their fields can agree there while their normal derivatives differ. Can that difference change the interaction measured in the interior?
+In a four-wave collision the Einstein interaction contains a contact term and three exchanges. An exchanged wave can leave the region where the packets meet. Pairing a spin-foam amplitude with its conjugate identifies their final geometry. The fields may agree there while their normal derivatives differ, leaving a potential surface contribution.
 
 Let $\K_L(c)=Jh^{-2}\kappa_4(X_1,X_2,X_3,X_4)$ be the connected response of two early and two late curvature readings. At spin scale $J$, mesh spacing $h$ and weak spin weight $b=c b_0$, we obtain two conditional comparisons
 \begin{align}
@@ -53,12 +53,12 @@ Let $\K_L(c)=Jh^{-2}\kappa_4(X_1,X_2,X_3,X_4)$ be the connected response of two 
  \K_L(c)&=\E+\frac{S_L(0)}{c b_0 h^2}+\frac{S'_L(0)}{h^2}+o(1).
  \label{eq:reading}
 \end{align}
-Here $\E$ is the Einstein tree, $\Reg$ uses linear readings and a regular internal line, and $S_L$ pairs forces on shared displacements. The prime differentiates in $b$ at fixed geometry.
+Here $\E$ is the Einstein tree. The regular term $\Reg$ uses linear readings and excludes displacement exchange on the internal line. The function $S_L$ pairs forces on the shared displacements. Its derivative is taken at fixed mesh in the regular response. The physical spin sum always has $b>0$.
 
-Theorem~\ref{th:reg} proves \eqref{eq:lead} from Inputs~\ref{in:transfer}--\ref{in:match}. The key is to vary the final geometry on both histories while keeping the open hinges. Input~\ref{in:det} adds the measurement estimates for Theorem~\ref{th:read} and \eqref{eq:reading}. Theorem~\ref{th:family} uses Input~\ref{in:family} for a different, calibrated reading. The proof guide on page~\pageref{sec:guide} lists the microscopic estimates that remain open.
+Theorem~\ref{th:reg} proves \eqref{eq:lead} from Inputs~\ref{in:transfer}--\ref{in:match} by retaining open hinges in a common variation. Theorem~\ref{th:read} adds Input~\ref{in:det} for \eqref{eq:reading}. A comparison between weights can miss the finite term. Equation~\eqref{eq:twoest} tests it independently. Theorem~\ref{th:family} uses Input~\ref{in:family} for a calibrated reading fixed before packet selection. Page~\pageref{sec:guide} lists the outstanding microscopic tests.
 
 \paragraph{Relation to earlier work.}
-The EPRL vertex, Lorentzian asymptotics and geometric critical data \cite{eprl,barrett,hk} motivate the Regge comparison. Earlier correlator calculations include a Lorentzian two-point function at small $\gamma$ \cite{bd} and a Euclidean three-point function \cite{rz}. Work on semiclassical refinement \cite{han}, linearized propagation \cite{hhz} and area degrees of freedom \cite{dk} motivates our question about the nonlinear response at fixed $\gamma$. We take the interior comparison as input and study its survival at a shared output.
+For the Engle--Pereira--Rovelli--Livine vertex \cite{eprl,barrett,hk}, earlier correlators include the Lorentzian two-point function at small $\gamma$ \cite{bd} and a Euclidean three-point function \cite{rz}. Refinement and linearized dynamics are studied in \cite{han,hhz,dk}. Han derives a quadratic effective action on a fixed triangulation \cite{heff}, tested numerically by Qu et al.\ \cite{qeff}. The four-wave comparison needs cubic and quartic vertices as well as control of the internal inverse as the region grows.
 
 \section{The observable and the continuum target}\label{sec:setup}
 
@@ -646,7 +646,7 @@ For an example, let $X_{\rm e},X_{\rm l}$ read one ket profile with zero area po
 \]
 This is an additional dynamical hypothesis. For $X=(X_{\rm e}+\ii X_{\rm l})/(1+\ii)$, conjugating the coefficients on the bra makes the off-diagonal terms add to $r_{\rm t}(\mu_{\rm l}-\mu_{\rm e})\Lambda+o(r_{\rm t})$. Real coefficients would cancel this signal.
 
-Assume \eqref{eq:tree} for this list with unscaled contacts, pair forces and complementary inverse bounded respectively by $P^{32},P^{19},P^{20}$ up to slack. These estimates require a separate check for repeated packets. All terms outside \eqref{eq:reflect} together cost $\lesssim P^{10+38+20}$ after scaling. Reflection makes the fourth real, so for some $c_0>0$ and large $L$,
+Assume \eqref{eq:tree} for this list, with the contacts inside the braces, pair forces and inverse on the complement of the common motions bounded respectively by $P^{32},P^{19},P^{20}$ up to slack. These estimates require a separate check for repeated packets. All terms outside \eqref{eq:reflect} together cost $\lesssim P^{10+38+20}$ after scaling. Reflection makes the fourth real, so for some $c_0>0$ and large $L$,
 \[
  \frac{J}{h^2}\kappa_4(X,X,X^\circ,X^\circ)
  \ge c_0\frac{r_{\rm t}^2}{b h^2}\asymp P^{100-5/(d+1)} .
@@ -680,13 +680,16 @@ Begin with Theorem~\ref{th:reg} on page~\pageref{th:reg}. Its proof needs a weak
 \end{itemize}
 
 \paragraph{A further consequence.}
-Corollary~\ref{cor:loss} (p.~\pageref{cor:loss}) reuses the boundary estimates on a conjugated last field. It bounds the dissipative seminorm of a corrected exterior response. The proof works before imposing the improved upper budget and before summing over four labels. It requires the small errors in \eqref{eq:lossid} and \eqref{eq:pastcost} on that test. A bound on the full four-label sum alone would be insufficient.
+Corollary~\ref{cor:loss} (p.~\pageref{cor:loss}) applies \eqref{eq:orderedvolume} to a conjugated last field. It bounds the dissipative seminorm of a corrected exterior response. The proof works before imposing the improved upper budget and before summing over four labels. It requires the small errors in \eqref{eq:lossid} and \eqref{eq:pastcost} on that test. A bound on the full four-label sum alone would be insufficient.
 
 \paragraph{From the phase to a reading.}
 Theorem~\ref{th:read} needs Input~\ref{in:det}. Appendix~\ref{app:signed} (p.~\pageref{app:signed}) derives the signed stationary errors under conditions~\ref{raw:loc}--\ref{raw:germ}. Check localization on the original cycle, the quadratic inverse and the analytic bounds for marked products. Appendix~\ref{app:detector} (p.~\pageref{app:detector}) treats the combined force and the finite-region inverse. The local cancellations, sample maps and projection of \eqref{eq:pivot} remain tests on the actual detector.
 
 \paragraph{Calibration.}
 Proposition~\ref{prop:cal} is finite algebra. To pass to Theorem~\ref{th:family}, check Input~\ref{in:family} on arbitrary unit combinations, especially the transmission and ordered response blocks of \eqref{eq:orient}. Appendices~\ref{app:signed} and \ref{app:detector} explain how the errors and rank enter. No fourth-order fit is used.
+
+\paragraph{Scope checks.}
+Equation~\eqref{eq:twoest} tests the two coefficients using common spin insertions at two positive weights. It needs the full row accuracy following \eqref{eq:third}. Section~\ref{sec:limits} considers two changes to the experiment. The repeated-packet calculation requires its own projected response and tree bounds. The rotation example is Gaussian. Neither is a premise of the separated-packet results.
 
 \clearpage
 \appendix
@@ -702,18 +705,21 @@ Proposition~\ref{prop:cal} is finite algebra. To pass to Theorem~\ref{th:family}
 
 \clearpage
 \section*{Reproducibility}
-The seven Julia programs and replay instructions are in the papers repository at commit
+In \texttt{JanErikFoss/quantum-gravity}, use the directory\\
+\texttt{papers/einstein-four-wave-interaction/}. The seven Julia programs and replay instructions are pinned at commit
 \begin{center}\small\texttt{1826002420240ba3452ba1363eae9b374c2e62ec}.\end{center}
 Extract \texttt{supplement/controls.zip}. In the extracted \texttt{113-bulk-tensors} directory run the programs in the companion guide with Julia 1.12.3. For example,
 \begin{center}\small\texttt{julia --startup-file=no -t1 -O1 --check-bounds=yes common\_test\_check.jl}\end{center}
-The stellar subdivision test pairs five clamped columns with fifteen geometric tests. It detects failure of \eqref{eq:open} if open rows are deleted. Other controls check the finite shift in Section~\ref{sec:finite}, the polynomial correction \eqref{eq:cal} and the rotation calculation in Section~\ref{sec:limits}. The proof guide on page~\pageref{sec:guide} lists the outstanding estimates. These finite identities cannot establish uniformity in $L$.
+The stellar subdivision test pairs five clamped columns with fifteen geometric tests. It detects failure of \eqref{eq:open} if open rows are deleted. Other controls check the finite shift in Section~\ref{sec:finite}, the polynomial correction \eqref{eq:cal} and the rotation calculation in Section~\ref{sec:limits}. The additional 60 exact checks of \eqref{eq:twoest}, the pair correction and the reflected example are in \texttt{supplement/review.md} at commit
+\begin{center}\small\texttt{80e3dbc566347b1e9e55178c1d310a8fb78340a5}.\end{center}
+They test signs, coefficients and finite products. None of these checks establishes uniformity in $L$.
 
 \paragraph{Authorship and use of AI.}
-Jan Erik Sola Foss directed the research. GPT-6.3 through OpenAI Codex assisted extensively with the mathematics, literature review, code and manuscript. Independent specialist review is pending.
+Jan Erik Sola Foss directed the research. GPT-6.3 through \mbox{OpenAI Codex} assisted extensively with the mathematics, literature review, code and manuscript. Independent specialist review is pending.
 
 \begingroup
 \small
-\begin{thebibliography}{9}
+\begin{thebibliography}{10}
 \raggedright
 \setlength{\itemsep}{2pt}
 \bibitem{eprl} J. Engle, E. Livine, R. Pereira and C. Rovelli,
@@ -727,6 +733,9 @@ Jan Erik Sola Foss directed the research. GPT-6.3 through OpenAI Codex assisted 
 \bibitem{han} M. Han, \emph{Einstein equation from covariant loop quantum gravity in semiclassical continuum limit}, \arx{1705.09030}.
 \bibitem{hhz} M. Han, Z. Huang and A. Zipfel, \emph{Emergent 4-dimensional linearized gravity from spin foam model}, \arx{1812.02110}.
 \bibitem{dk} B. Dittrich and A. Kogios, \emph{From spin foams to area metric dynamics to gravitons}, \arx{2203.02409}.
+\bibitem{heff} M. Han, \emph{Pure integral formula of spinfoam amplitude and curvature corrections in effective theory}, \arx{2611.25033}.
+\bibitem{qeff} D. Qu, S. Tobin, H. Liu and M. Han,
+\emph{Numerical implementation and tests of the quadratic effective action for Lorentzian spinfoam amplitudes}, \arx{2611.25031}.
 \end{thebibliography}
 \endgroup
 \end{document}
