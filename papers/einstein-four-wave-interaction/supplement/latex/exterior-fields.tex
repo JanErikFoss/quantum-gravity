@@ -1,0 +1,156 @@
+\section{Representatives on the finite region}\label{app:reps}
+
+This section derives estimates used when at least one end of a pairing is outside the laboratory. All bounds allow the small slack of Section~\ref{sec:resid}. Set $R_*=\sqrt M$, $\delta=hR_*$, $K=R_*p$, $e_0=h p=h^2K/\delta$, $q_*=\sqrt h D^{-3/10}$. Use the following three rows:
+\[
+\begin{array}{l|cc}
+ \text{field}&p&d_0\\\hline
+ \text{incident error}&h\sqrt D&0\\
+ \text{response in Proposition~\ref{prop:finiteends}}&L^{-6/5}&h\\
+ \text{response to a charge}&\|P_0^{1/2}Z\|+D^{1/5}&q_*
+\end{array}
+\]
+The incident error subtracts the unsheared prediction with its exit development removed (Section~\ref{sec:exit}). The last row applies to a regular stationary lift with polynomial bounds, zero private nonspin equations and remaining uncharged equations of counting norm $\lesssim q_*$, including the shared output but excluding the incoming profile equations. We verify the charge separately below. In all cases $R_*d_0\lesssim p$. The first zero refers to cancellation on the test.
+
+\subsection{Two length scales}\label{sec:twolengths}
+
+Remove the advanced reset profiles with their actual coefficient changes of norm $\lesssim p$ by Sections~\ref{sec:reset} and \ref{sec:sheet}. Work first in mesh coordinates. Section~\ref{sec:regularfinite} gives compatible metrics, comparison error and angles of norm $\lesssim p$ for the half sum free at the future and the half difference clamped on both graphs. The latter includes the rim angles. A charge in an open spin row adds at most $O(q_*)$ in the last case. We can now use \eqref{eq:loadsmall}. Indeed keep the collar separate in the proof of Lemma~\ref{lem:finiteinv}. Cut off the matched test within a fixed mesh distance of both graphs, so its incoming profile vanishes. The incident pairing uses \eqref{eq:trialdefect} after shearing by clamped motions. For the responses this test uses only equations bounded by $d_0$. The reset remainder per unit coefficient by \eqref{eq:resetweak} costs at most
+\[
+ C\big(\eta Q^{3/2}+h\sqrt{Q/T}+\sqrt{R_p/T}\big)
+ (\|\nabla\varphi\|_2+\|1_{\mathcal U}\varphi\|_2),
+\]
+up to rapid tails. The three exponents are $-12/5,-211/20,-1/20$. This proves the test with no factor for the profile dimension.
+
+Apply Lemma~\ref{lem:reconstruction}. For its laboratory representative $B^0$ (divide the mesh metric by $h$) we obtain
+\begin{equation}\label{eq:repgrad}
+ \|\nabla B^0\|_2+D^{-1}\|B^0\|_2+\|B^0\|_4\lesssim K,\qquad
+ \|\nabla^2 B^0\|_2\lesssim K/\delta .
+\end{equation}
+Use the four-dimensional Sobolev inequality on the extended lists on a larger box. For $h\le s\le1$ define
+\[
+ m(s)=\min(s^{-1},\delta^{-1}),\qquad
+ c(s)=\min\{\delta^{-1},1+\sqrt h\,s^{-3/2}+(Ds)^{-1/2}\}.
+\]
+Here is a local improvement. In mesh coordinates the divergence contribution to $U$ in Lemma~\ref{lem:reconstruction} has spatial slice norm $O(\sqrt M p)$ by wave energy with the derivative on the inverse. The remainder has slice gradient norm $O(\sqrt M(p/M+d_0)+p)=O(p)$ by the clipped flux estimate there. Spatial Sobolev for the latter and integration on a laboratory ball of radius $s$ give
+\[
+ \|U\|_{2,\mathrm{ball}}\lesssim K(\sqrt{hs}+s^{3/2}/\sqrt D)
+\]
+after conversion. This holds on translates. In $B_R$ use $\Rm'(a_1)=\Rm'(U)$ and put the two derivatives on the averaging kernel for $t\ge1/R_*$. The shorter part costs $hp$ by the smoothed curvature bound. Hence the local two-norm of $B^0$ is bounded by $Ks^2$ times the second entry in $c(s)$. Only past translates are needed below the free future.
+
+\subsection{Clamping and nodal realization}\label{sec:clamping}
+
+We detail the correction of the difference since imposing a trace after smoothing can lose one derivative. In mesh units the displacement $w$ has strain $-B^0-e$ outside the domain, with $\|e\|_2\lesssim p$. Use a stopped Whitney cover of the interior by cubes of size $t$ comparable with one plus distance to the boundary, with partition functions $\theta_i$ of derivative costs $O_j(t^{-j})$. Assign exterior balls of comparable size and depth. Neighbors admit chains of a bounded number of comparable overlapping exterior balls with comparable balls in the overlaps. Indeed for the convex template go outward at a supporting plane and connect on a common dilation by $1+Ct/M$ about an interior point. The radial parametrization is uniformly Lipschitz after scaling by the inner and outer radii. Extend the small Lipschitz perturbation componentwise to the whole space. Its bi-Lipschitz distortion preserves the chains, and packing at each depth gives bounded overlap. Unit patches have uniform Lipschitz charts, including at the rim.
+
+Project $B^0$ onto affine metrics $P_i$ on the exterior balls. Choose a quadratic velocity $a_i$ of strain $-P_i$ with rigid part chosen by Korn and Poincar\'e so that
+\[
+ \|\nabla(w-a_i)\|_2+t^{-1}\|w-a_i\|_2
+ \lesssim\|B^0-P_i\|_2+\|e\|_2
+\]
+there. The affine error is bounded separately by $Ct^2\|\nabla^2B^0\|_2$, $Ct\|\nabla B^0\|_2$ and $C\|B^0\|_2$. Polynomial norm equivalence on overlaps bounds the $j$th derivative two-norm of neighboring differences by $Ct^{1-j}$ times the errors along the chain. Set $V_0'=\sum_i\theta_i a_i$. Subtract it from $w$ and add $\Str V_0'$ to $B^0$. For partition derivatives subtract one common polynomial. The three estimates respectively give the second derivative, gradient and mass bounds of \eqref{eq:repgrad} for the corrected metric, using $t\gtrsim1$ on the error. In a unit collar compare the exterior fits with one affine metric on a larger ball meeting both sides. Their differences in $H^1$ cost the local second derivative norm by polynomial equivalence. Thus the corrected metric and gradient have aggregate mesh cost $O(p)$ there. Cut the metric to zero within the collar, extend by zero and charge the change to $e$. Korn on the short exterior chain and the trace inequality give boundary trace of the corrected velocity of norm $O(p)$. This argument takes no derivative of $e$.
+
+The local ball estimate persists. For cubes smaller than the ball use bounded overlap in an enlarged ball. For larger cubes the pointwise strain bound is $Ct^{-2}$ times the local two-norm of $B^0,e$ on the exterior chain, by the polynomial estimates. Use monotonicity of the uncapped bound, and Sobolev at radii above one in laboratory units. The free sum uses no correction, with zero past data by causality of the recombined lists.
+
+Call the resulting laboratory metric $B$. Write $B_s$ for causal smoothing at $s$, cutting to zero on $O(s)$ past strips and, for the difference, also on the future strip. Use smooth cutoffs by convolution of eroded domains. In the relevant layers vertical integration from the zero side gives $\|B\|_2\lesssim Ks^2m(s)$ and $\|\nabla B\|_2\lesssim Ksm(s)$ by either derivative bound. In the free case these past estimates apply below the future, using past translates there. Consequently
+\begin{equation}\label{eq:repbands}
+\begin{split}
+ \|B_s\|_\infty&\lesssim K c(s),\qquad
+ \|\nabla^2B_s\|_2\lesssim K m(s),\\
+ \|\nabla^j(B_s-B_{s/2})\|_2&\lesssim K s^{2-j}m(s)\qquad(j=0,1,\ s\ge2h).
+\end{split}
+\end{equation}
+Use the ball bound or Fourier Cauchy--Schwarz with inverse gradient weight below one and inverse second derivative above one (a logarithmic cost). Subtract constants or affine fields for the differences, using zero first moments. Kernel derivative estimates and bounded overlap give the same bounds for local star suprema, charging $s^{-1}$ per extra derivative.
+
+To realize the strain on vertices fit $w$ on each unit simplex by a quadratic of strain equal to the cell metric minus an affine approximation to the corrected metric. Korn and Poincar\'e give aggregate $H^1$ error $O(p)$. Trace and polynomial equivalence bound discrepancies at shared vertices. Use one owner, setting clamped values to zero by the trace estimate. The integrated strain of a quadratic is exactly its endpoint formula. Replacing the affine field on each edge by the unit smoothing costs $O(p)$ by the local two-norm approximation and zero moments. This avoids taking an edge trace of an arbitrary $H^2$ metric. Use the area derivatives and the future center, tuple and phase comparison of Section~\ref{sec:coercivity}. Thus after removing the nodal motion and profiles, the integrated $B_h$ lift has laboratory error $\lesssim e_0$, also on the expanded output slots.
+
+The actual reset profile $P_{\rm in}$ satisfies, by the dyadic slice estimates in Section~\ref{sec:reset},
+\[
+ \|\nabla P_{\rm in}\|_2\lesssim p\sqrt{DQ},\quad
+ \|\nabla^2 P_{\rm in}\|_2\lesssim p\sqrt D Q^{3/2},\quad
+ \|P_{\rm in}\|_\infty\lesssim p Q,\quad
+ \|P_{\rm in}\|_{2,\mathrm{past}(s)}\lesssim p\sqrt{sR_p}.
+\]
+Use spatial Bernstein for the third and parallel tilted slices for the fourth, including expanded entrance slots at $s=h$. The first two fit \eqref{eq:repgrad}. The last two are $\lesssim K L^{-1/10}$ and $\lesssim s K L^{-3/10}$ for $s\ge h$. The profile is rapid near the future. Unit smoothing costs $\lesssim e_0$ before any cutoff. We keep its nonzero past trace separate.
+
+\subsection{Restricting the motion to the exterior}\label{sec:cutmotion}
+
+A comparison with an interior end requires the motion to vanish on a smaller laboratory box. For the velocity $V'$ just constructed, in laboratory units,
+\[
+ \|\nabla V'\|_2+D^{-1}\|V'\|_2\lesssim D K .
+\]
+Indeed the spin of the development is controlled by the representative by orthogonality, using also the $L^{-5}$ global corrected incident error in Section~\ref{sec:exit}. Apply \eqref{eq:kornfinite}. Multiply at vertices by a macroscopic cutoff one outside a larger box. Only a transition annulus in the periodic buffer matters where the exterior is tested. On the inner side we can insert a further cutoff with margin, by private locality.
+
+Here we prove that the motion added back on this annulus can be included in $B$ with \eqref{eq:repgrad}--\eqref{eq:repbands} and the same terminal error. Use the combined smoothed metric, including the profile. Truncate to a small chart of radius $c/h$ before sampling. Its discarded part has derivative norms of orders $j\le3$ bounded by $C h^{2-j}K/\delta$ by smoothing. Scaled Sobolev on edge neighborhoods gives error $O(e_0)$, also allowing $h^2\sqrt D$ on the incident line. At frequency $\xi$, $r=|\xi|$, write the normalized spin of a velocity as
+\[
+ U_0 b_0/h+S(h\xi)D_\xi u,\qquad
+ D_\xi u=\ii(\xi u^\top+u\xi^\top).
+\]
+Here $U_0$ gives internal motions and $u$ translations sampled at the actual vertices. For $r\ge r_0$ scale translations by $r$. Inverting the Gram of this frame against an input metric $H'$ using the local clamped equation and first-jet identity gives
+\[
+ b_0/h=O((hr)^2)H',\qquad
+ u=-(D_\xi^*D_\xi)^{-1}D_\xi^*H'+O((hr)^2/r)H'.
+\]
+Indeed the leading blocks are orthogonal with Frobenius metric on the ten columns. For the fixed trial the leading translation vanishes by transversality, differentiating before spatial cutoff. The errors in normalized spin cost $e_0$ and in nodal norm $e_0/r_0$. Use nested buffers as in Proposition~\ref{prop:bands} and the bounded motion pivot outside the chart.
+
+Through $r_0$ keep the actual translation, extended with norm $\lesssim D^2K$, derivative costs $r_0^j$ and additional supremum factor $r_0^2$. Solve only for the internal coefficient. Its coupling to all ten columns is second order, so the omitted spin costs
+\[
+ e_0+(hr_0)^2(r_0D^2K+DK+\sqrt D)\lesssim e_0
+\]
+with the last term inside the parentheses needed only for the incident field. Thus a smooth velocity suffices to error $e_0$ in spin and $D e_0$ on vertices. The cutoff oscillation $O(h/D)$ preserves the spin estimate. The remaining spin is exactly the integrated strain of the cut smooth velocity. Its derivative bounds follow by the order $-1$ multiplier and the low estimates. Above one the strain supremum on a band costs $K c(1/r)$ by the local ball or global second derivative estimate and kernel tails. Below one the higher translation bands cost $rK$ by Bernstein. Smoothing at $s$ suppresses frequencies above $1/s$ by integration by parts, giving \eqref{eq:repbands}. Smoothing the added strain at $h$ on the edges costs $e_0$ as before.
+
+\subsection{Velocities at a free graph}\label{sec:velocities}
+
+\begin{lemma}\label{lem:velsup}
+The subtracted velocities above have supremum $\lesssim K M^{1-\beta_*}$ with $\beta_*=2721/4000$. For the incident error this is $O_{\rm sl}(L^{-963/800})$. The exit development of the fixed wave is separate.
+\end{lemma}
+\begin{proof}
+We prove the boundary inequality used in the argument. Write $e(u)=\Str u/2$ in Euclidean coordinates $(y,s)\in\mathbb R^3\times\mathbb R_+$, $r=|(y,s)|$, $n=(y,s)/r$. For compactly supported $H^1$ vectors with arbitrary trace put $E=\|\nabla u\|^2$, $B=\|e(u)\|^2$. We claim, with $\lambda_*=3107/1000$,
+\[
+ E\le4B,\quad\|\partial_s u\|^2\le3B,\quad
+ \|u/r\|^2\le\lambda_*B,\quad\|n\cdot u/r\|^2\le B,\quad
+ \|n_s u/r\|^2\le2B .
+\]
+Fourier transform tangentially, rescale $s$ by frequency length and write the longitudinal and normal components as $\ii d a,b$ with $d$ the unit tangential frequency. Transverse components have $B=E/2$. On the pair, suppressing a common weight,
+\[
+ B_p=\int(|a|^2+|b'|^2+|a'+b|^2/2),\quad
+ B_p-E_p/2=\tfrac12\int|a-b'|^2-\operatorname{Re}(\overline{a(0)}b(0)).
+\]
+This has at most one negative direction by imposing $a(0)+b(0)=0$. The pair $((1-s)e^{-s},(1+s)e^{-s})$ has generalized eigenvalue $1/4$ for $B_p$ relative to $E_p$: substitute in $3a-a''-2b'=b-3b''+2a'=0$, $a'(0)+2b(0)=b'(0)=0$. Its four gradient energies for $a,a',b,b'$ are $(1,5,5,1)/4$. With $N$ its fiberwise projection in gradient norm, $B\ge\langle u,(I/2-N/4)u\rangle_E$. The inverse lower form is $2I+2N$ and $\|\partial_s N\|^2\le1/2$, giving the first two assertions.
+
+Let $P$ project onto the componentwise radial mean in gradient norm. Then $\|NP\|^2\le1/2$. For radial input the transformed components are independent of $d$. In the projection the horizontal and normal cross term integrates to zero over directions. Cauchy--Schwarz on each block gains its half of the line energy. Radial Hardy and the angular Poincar\'e inequality on the hemisphere (even extension to the sphere, first nonconstant eigenvalue three) give $4\|u/r\|^2\le\langle u,(I+3P)u\rangle_E$. For $A=(2\lambda_*-1)I-\lambda_* N$,
+\[
+ 3\|PA^{-1}P\|\le\tfrac32((\lambda_*-1)^{-1}+(2\lambda_*-1)^{-1})<1 .
+\]
+Thus $3P\le A$, giving the third assertion. Apply radial Hardy to $n\cdot u$, whose radial derivative is $n^\top e(u)n$. For the last inequality write $U_0,U_1$ for squared inverse-radius norms of mean and fluctuation. Then $E\ge U_0+4U_1$ and $\|n_s u/r\|\le\sqrt{U_0}/2+\sqrt{U_1}$ by the hemisphere average.
+
+Flatten a free graph of slope $\ell=1/100$ or less by vertical shear, using fixed vector components and subscript $x$ for physical Euclidean coordinates. Thus
+\[
+ \|e_x(u)\|\ge(1-\ell\sqrt3)\sqrt B,\qquad
+ \|\operatorname{sym}(u\otimes\nabla_x\log r)\|^2\le C_\ell B,\qquad
+ C_\ell=\tfrac12((1+\ell+\ell^2)\lambda_*+(1+\ell\sqrt2)^2).
+\]
+Indeed $r\nabla_x\log r=n-n_s(\nabla f,0)$ for graph $f$. For $\alpha_*=1361/2000>\beta_*$ direct squaring gives $(1-\ell\sqrt3)^2-\alpha_*^2 C_\ell>1/1250$.
+
+Consequently the homogeneous weak strain equation on the graph side has only the zero solution with $\|v\|_{2,B_a}\lesssim a^{1+\beta_*}$ for $a\ge1$, allowing a second, clamped graph across which $v$ extends by zero. Center at the free graph. Use $(\theta_a w)^2v$ as test with $w=(1+r^2)^{-\alpha_*/2}$ and $\theta_a$ a radial cutoff from $a$ to $2a$. For $u=\theta_a w v$ the product rule gives
+$\|e_x(u)\|^2=\|\operatorname{sym}(v\otimes\nabla_x(\theta_a w))\|^2$.
+The weight term costs $\alpha_*\sqrt{C_\ell B}$ in norm and the cutoff term $O(a^{\beta_*-\alpha_*})$. Absorb and let $a$ grow. Without a free graph use full-space Hardy and $B\ge E/2$ on the zero extension, since $\alpha_*^2<1/2$.
+
+Return to mesh coordinates. If $d_s$ is the actual spin form on velocities, it suffices to show for $H_*=K M^{1-\beta_*}$ that
+\begin{equation}\label{eq:localvelocity}
+ \|V'\|_2\lesssim H_* M^{1+\beta_*},\qquad
+ |d_s(V',t)|\lesssim H_* a^{\beta_*}\|\nabla t\|_2
+\end{equation}
+on admissible tests in balls of radii $1\lesssim a\le cM$. Here is the compactness proof of sufficiency, with constants fixed before allowing slack in $H_*$. By \eqref{eq:kornfinite}, testing with $\theta_a^2 V'$ at vertices gives
+\[
+ \|\nabla V'\|_{2,B_a}\lesssim a^{-1}\|V'\|_{2,B_{3a}}+H_*(3a)^{\beta_*}.
+\]
+Symmetry leaves only squared cutoff differences in subtracting the two cutoff forms, controlled by fixed range. If $|V'(x)|/H_*$ diverges choose a lower radius tending to infinity sufficiently slowly that the supremum of $\|V'\|_{2,B_a(x)}/(H_*a^{1+\beta_*})$ up to $cM$ still diverges by the local affine point bound. Choose $a$ attaining half that supremum or more, with ratio $A'$. Then $a/M\to0$. Divide lengths by $a$ and normalize the unit ball two-norm to one. On fixed balls of radius $b'\ge1$ the new mass norm is at most $2(b')^{1+\beta_*}$ and gradients are locally bounded. Against rescaled tests the right side costs $O_{b'}(1/A')$ times the gradient norm by four-dimensional scaling.
+
+Take locally converging graphs, allowing escape to infinity. Continue the upper graph between fixed mesh offsets from the shallow reference extension, and continue the lower one at least as high outside the footprint, using equality at the rim. The limiting upper slope is at most $1/100$. Identical blocks separate sum and difference. Extend the difference by zero. Extend the sum by zero below the past within the upper subgraph and reflect vertically across the future. These extensions have uniform local $H^1$ bounds since the past trace vanishes. Local strong two-norm compactness and almost everywhere convergence of the domain indicators retain unit mass, even at the rim.
+
+Test by interpolating smooth functions away from clamped graphs. The simplex form is proportional to the strain pairing by the metric construction. The direct boundary replacement and compression interface meet layers of thickness $O(1/a)$, where the smooth test energy tends to zero. Move the symmetric correction onto the test elsewhere. Its fixed period differences cost $O(1/a)$ on smooth gradients. This gives the homogeneous limiting equation. Compact multiples of the limit are allowed tests by first cutting off within distance $\epsilon$ vertically from each clamp. The cutoff error tends to zero by integration from zero trace, even on shorter intervals. At a free graph reflect and smooth at fixed $\epsilon$ before taking the limit. The preceding weighted argument contradicts unit mass.
+
+Finally the mass in \eqref{eq:localvelocity} follows from Section~\ref{sec:cutmotion}. The reconstructed remainder has counting four-norm $\lesssim K$ by \eqref{eq:repgrad}, the profile bounds and the counting error $p$. Motion orthogonality thus charges at most $aK$ per unit test gradient. For the incident field we must add the trial minus its exit development. This costs at most
+\[
+ C\big(h^2 a^2+(h/D)a^{3/2}\big).
+\]
+Indeed interpolation and period differences give $O(h^2)$ per site. The interface and direct cap blocks meet $O(a^3)$ sites with stress $O(h/D)$ by the ray bounds. In the continuum the divergence and reference future traction vanish up to rapid errors by Section~\ref{sec:exit}. Reflect the test vertically across the actual active future and subtract the integral on the reference region. The signed slab has laboratory volume $O(h^4a^3)$ and stress $O(D^{-1})$, with conversion $h^{-2}$ and laboratory test gradient norm $O(h)$. The past trace is zero. This proves the estimate for either sign of the height error. Since $h^2M\le C K$ and $(h/D)\sqrt M\le C K$ on this row, \eqref{eq:localvelocity} follows.
+\end{proof}
