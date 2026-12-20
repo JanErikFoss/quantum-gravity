@@ -270,7 +270,7 @@ For clarity we give the remaining finite-region tests explicitly.
  \Delta j^\top R_0^{\rm r}\Delta j-4r_c^\top R_0^{\rm r}g_c\right)\right]=o(1).
 \end{equation}
 Here $\operatorname{Pol} Q_{\rm out}=Q[1-w]$ at zero weak cost. This test states precisely the cancellation required of the motion and acceleration terms. It cannot be inferred from $H_0p=0$. Expanding the square leaves $3\operatorname{Pol}[g_c^\top R_0^{\rm r}(g_c+4r_c)]$.
-\item Assume the preliminary $E_g\lesssim\sqrt D$ and $|r_c^\top R_0^{\rm r}g_c|\lesssim D^{-1047/2000}(p_B+1)$. For any testing pair of distinct labels require that removing the motion from the last slot cost $\lesssim D^{-1047/2000}p_B$, and that the two-prediction and two-error terms after their acceleration subtractions cost respectively rapid error and $\lesssim D^{-3/2}p_B$. Use these tests also on the conjugated last slot of the same pair. In particular the latter requires no separation between the testing and driving pairs.
+\item Require polynomial growth of $E_g$ and $|r_c^\top R_0^{\rm r}g_c|\lesssim D^{-1047/2000}(p_B+1)$. For any testing pair of distinct labels require that removing the motion from the last slot cost $\lesssim D^{-1047/2000}p_B$, and that the two-prediction and two-error terms after their acceleration subtractions cost respectively rapid error and $\lesssim D^{-3/2}p_B$. Use these tests also on the conjugated last slot of the same pair. In particular the latter requires no separation between the testing and driving pairs.
 \end{enumerate}
 For $z'=z$ or $\bar z$ define the remaining mixed term
 \[
@@ -294,9 +294,9 @@ Put $a=D^{-2}$, $c_a=\sqrt{a L^{2/5}/M}$, $e_0=h^2/\delta$. In $u,Nz'/h$ separat
 Use \eqref{eq:accel} on a single nonsmooth slot. Require that the smooth matched lifts have vanishing shared equations, and the two smooth incident slots have precisely the acceleration in $k_{\rm mix}$. Only the single difference on the last slot carries a shared equation. Since $N$ changes distant spins only, its acceleration contribution cancels the explicit subtraction once. Require the remaining two-input gradient against a free slot to have weighted norm $\lesssim K_F/(D\delta)$, and the unsubtracted local cubic with $v$ fixed to be bounded by $O(h^{-2}/D)$ times the product of two sample norms. Require private tails beyond $O(h\log^2 L)$ to be rapid. Except for the two-profile contact, one and two nonsmooth slots now cost at most
 \[
  \frac{K_AK_B}{D}\left(\frac{c_a+e_0+h}{\delta}
-       +\frac{e_0(c_a+e_0+h)}{h^2}\right)\lesssim D^{-4/5}.
+       +\frac{e_0(c_a+e_0+h)}{h^2}\right)\lesssim D^{-13/10}p_B.
 \]
-Indeed $K_AK_B\lesssim D^2$ at the preliminary bound and $D c_a/\delta\asymp D^{-4/5}$. The larger mask error does not meet $p_a$. This computation keeps the shared row before using local estimates.
+Indeed $K_AK_B\asymp D^{3/2}p_B$ and $D^{1/2} c_a/\delta\asymp D^{-13/10}$. The larger mask error does not meet $p_a$. This computation keeps the shared row before using local estimates.
 
 \paragraph{Comparison on shrinking boxes.}
 Use smooth increments at dyadic lengths $h\le s\le1$ with a base at one. For the smooth lift of each field assume the following local bounds. Measure an increment by suprema of its derivatives through a fixed sufficiently high order on enlarged $s$ boxes, multiplying each order $j$ by $s^j$. Require the weighted two-norm of this list, with box weights $s^4$, to be at most $s\mu(s)K_F$, where $\mu(s)=\min(1,s/\delta)$. For the base allow $D K_F$. These bounds follow for interior differences of first-moment preserving mollifiers from \eqref{eq:bulk} by subtracting a constant or affine function on each enlarged box, scaled Poincaré and bounded overlap. Require the same estimates for the matching collar cutoffs, agreement between histories through a collar of width at least $C s$ at the future, and zero increments in the corresponding past collar. Require terminal smoothing errors $\lesssim e_0 K_F$ in mass and $\lesssim (h/\delta)K_F$ in gradient.
@@ -310,9 +310,9 @@ Independently require a weak consistency estimate on an interior box of side $s$
 \]
 Take the lesser of the two estimates. Since
 $\mu(s)\min(s/t,ht/s^2)\le\mu(s)\sqrt{h/s}\le\sqrt{h/\delta}$,
-the total cost is $\lesssim K_AK_B(\sqrt{h/\delta}+hD)$, including the two bases by consistency alone. Removing terminal smoothing costs $\lesssim (h/\delta)K_AK_B$. The largest power from these terms is at most $D^{(7-d)/4}$. Thus
+the total cost is $\lesssim K_AK_B(\sqrt{h/\delta}+hD)$, including the two bases by consistency alone. Removing terminal smoothing costs $\lesssim (h/\delta)K_AK_B$. These terms cost at most $O_{\rm sl}(D^{(5-d)/4}p_B)$. Thus
 \begin{equation}\label{eq:volume}
- B_{\rm mix}(z')=2\cC(V,A_*,n B_*')+2C_h(v,p_a,r_a)+O_{\rm sl}(D^{-4/5}),
+ B_{\rm mix}(z')=2\cC(V,A_*,n B_*')+2C_h(v,p_a,r_a)+O_{\rm sl}(D^{-13/10}p_B),
 \end{equation}
 where primes specify the choice of last argument and $n=1-w$ acts inside the cubic.
 
@@ -327,14 +327,14 @@ On a plane $t=t_0+\xi\cdot x$ with $|\xi|\le 1-\epsilon_0$ for fixed $\epsilon_0
 \]
 Here $rD\gg1$. Apply this on parallel planes and to derivatives through order three with the extra $r^j$ per derivative. Scaled Sobolev embedding on spacetime balls of radius $h$, bounded overlap and $hQ\ll1$ transfer the bound to sample suprema in the enlarged thin layer. The actual graph must be within $O(h)$ of the reference plane there. The weighted sample norms cost $\lesssim\sqrt h\,p_F$. Split the wave weight between them in the local cubic bound. This proves
 \begin{equation}\label{eq:pastcost}
- |C_h(v,p_a,r_a)|\lesssim D^{-4/5}+h^{-1}D^{-1}p_Ap_B
- =D^{-4/5}+D^{-1/2}p_B .
+ |C_h(v,p_a,r_a)|\lesssim D^{-13/10}p_B+h^{-1}D^{-1}p_Ap_B
+ =D^{-13/10}p_B+D^{-1/2}p_B .
 \end{equation}
 
 \subsection{A stronger consequence of the same-pair test}
 
 \begin{corollary}[Loss of the corrected drive]\label{cor:loss}
-Use the tests for \eqref{eq:lossid}--\eqref{eq:pastcost}, the bounds of Appendix~\ref{app:local} and the strip and weak estimates of Sections~\ref{sec:transfer}--\ref{sec:weak} for both last arguments. Allow initially $D^{1/5}\le p_B\lesssim\sqrt D$ in place of the upper bound in \eqref{eq:budgets}, retaining the actual $p_B$ in each estimate. For $\rho=D^{1/100}$,
+Use the tests for \eqref{eq:lossid}--\eqref{eq:pastcost}, the bounds of Appendix~\ref{app:local} and the strip and weak estimates of Sections~\ref{sec:transfer}--\ref{sec:weak} for both last arguments. Allow initially any polynomially bounded $p_B\ge D^{1/5}$ in place of the upper bound in \eqref{eq:budgets}, retaining the actual $p_B$ in each estimate. For $\rho=D^{1/100}$,
 \[
  E_g\lesssim D^{-27/200},\qquad
  |g_{c,\rm test}^\top Z_g|\lesssim D^{-27/100}.
