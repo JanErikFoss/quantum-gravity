@@ -1,0 +1,173 @@
+\section{The paired inverse and linear transmission}\label{app:linear}
+
+This appendix proves the block and incident estimates without prescribing a Green function for the finite spin inverse. Norms on spin and other discrete slots are counting norms. The normalization of a spin field is division by $h$ and measure $V_0h^4$ per period. Thus its laboratory two-norm is a fixed multiple of $h$ times its counting norm. Set $\eta=h\sqrt D$, $R_p=L^{2/5}$, $Q=L^{37/5}$.
+
+\subsection{Matched rows and coercivity}\label{sec:coercivity}
+
+The development lift of an edge variation consists of its spin differential, simplex frames, transported lines, intrinsic tuples, matched centers and compensating open phases. At alignment the endpoint derivative of a normalized overlap in a unit spinor $z$ is $\pm z^\dagger\dd z$ times the doubled spin, by differentiating with the other endpoint fixed. Opposite endpoint terms cancel internally. In a developed open fan the product transports from the first endpoint frame to the last by successive ratios. The spin gradient is the unit argument times $\ii$, with any section connection at the endpoints included. At the common output the two tuple and phase derivatives cancel on matching data, since the center mismatch vanishes and the imaginary derivatives are opposite. At a fixed past the endpoint data are unchanged by positions of interior vertices. Thus all paired flat displacements are in $\ker H_0$, including the profile rows. For two matched deformations identical through the future stars and zero near the past, the same calculation on nearby squared lengths gives zero mismatches, opposite explicit endpoint derivatives and the internal spin gradient of Proposition~\ref{prop:vertices}. This proves the matched identity \eqref{eq:accel} by differentiation, including its shared acceleration. For arbitrary linear variations at the output the common phase row enforces equality of the two raw spin changes and the center row sets the mean. The phase pairs with the half difference with coefficient $\pm2\ii$, so errors in these three equations cost only a fixed factor in local elimination. This explains why no extra independent phase is allowed on the second history.
+
+Let $B$ send past-fixed nodal velocities with common future to spins, $\widehat B$ to full lifts. Then
+\begin{equation}\label{eq:kornfinite}
+ M^{-1}\|v\|_2+\|\nabla v\|_2\lesssim\|Bv\|_2,\qquad
+ \|\widehat Bv\|_2\lesssim\|Bv\|_2 .
+\end{equation}
+Use lowered affine interpolation. For four independent nearly vertical past directions $n$ every line from inside meets the past first by the two strict slope bounds. Integrate $\partial_n(n\cdot v)=n^\top(\operatorname{sym}\nabla v)n$ using zero past trace. Cauchy--Schwarz on lengths $O(M)$ gives the mass term by the spin Gram. Korn's inequality with this lower-order term gives the gradient. Its constant is uniform by scaling to the fixed polytope, pulling back by the small Lipschitz perturbation and absorbing its gradient error. Bounded local derivatives of all geometric slots and the area inverses give the second estimate. Hence, writing $G=\widehat B^\top D_s\widehat B$,
+\[
+ G\ge cM^{-2}I,\qquad
+ \Pi_0=I-\widehat B G^{-1}\widehat B^\top D_s
+\]
+is bounded by spin orthogonality. Use the same argument on the clamped subspace. The orthogonal complement of this subspace in the paired motions gives $E$ after spin normalization.
+
+For either the full negative Hessian $H$ at positive $b$ or its raw block at fixed profile let $p^2=\operatorname{Re}(x^*Hx)$. Denote the two spins by $s$, remaining cell and tuple variables by $z$, common centers and phases by $a,\theta$, and profile variables by $r$ (absent in the raw block). The modulus gives
+\[
+ \|\text{linear misalignment}\|+\sqrt b\|s\|+
+ \sum_\pm\|a-s_\pm^{\rm out}\|+\|r\|\lesssim p .
+\]
+In a cell apply the reconstruction argument of Proposition~\ref{prop:vertices} to the private frame and projective rows $I$. With prescribed spin changes and incident sample map of norm $\kappa$ it gives
+$\|z\|\lesssim p+\|(Hx)_I\|+\|s\|+\kappa\|r\|$.
+To separate real and imaginary parts on these rows use $\|(\operatorname{Re}H\,x)_I\|\le\|(\operatorname{Re}H)_{II}\|^{1/2}p$ with bounded principal block. The open spin rows contain the corresponding phase with unit modulus coefficient and otherwise bounded local derivatives on sampled inputs. Hence
+\[
+ \|x\|\lesssim (b^{-1/2}+1+\kappa)p+\|Hx\|,\qquad
+ \|H^{-1}\|\lesssim b^{-1}+1+\kappa^2
+\]
+by absorption. This proves the raw inverse bound of Appendix~\ref{app:signed}. The same local estimate at zero spins with output and profiles fixed gives the private nonspin inverse and exponential locality as in Proposition~\ref{prop:vertices} on the finite mesh too.
+
+\subsection{The incoming lift and the weak test}\label{sec:reset}
+
+For unit incident coefficients let $v_r$ be the matched advanced trial of Section~\ref{sec:realvariables} and $\sigma_r$ its past sample. Private rows in the following estimates include the separate spin rows on both histories including nonrim boundary faces, frames, projective lines and private tuples. Exclude the two profile equations and shared output equations. Let $P_0=\operatorname{Re}H_0$. Then
+\begin{equation}\label{eq:resetbounds}
+ \|\sigma_r\|\lesssim h^{-1/2}\sqrt{R_p},\quad
+ \|v_r\|\lesssim h^{-1}\sqrt{D R_p},\quad
+ \|(H_0v_r)_{\rm priv}\|\lesssim\eta Q^{3/2},\quad
+ \|P_0^{1/2}v_r\|\lesssim1.
+\end{equation}
+Indeed the synthesis is a contraction by Parseval. On an annulus of radius $s\in[1/R_p,Q]$ the amplitude has ordinary two-norm $O(\sqrt s)$. From the sine kernel, $sT\gg1$ and \eqref{eq:label},
+\[
+ \|\partial^j f_s\|_2\lesssim s^{j-3/2}/\sqrt T,\qquad
+ \|j_{f_s}\|_{L^1_t L^2_x}\lesssim\sqrt s,\qquad
+ \sup_t\|\partial^j\ell_A(f_s)(t)\|_2\lesssim s^{j-1/2}.
+\]
+Use the wave equation for higher time derivatives. Beyond the spatial crop during emission the phase gradient in rescaled momentum for each translate is at least $c s(D+|x|)$. Integration by parts absorbs the polynomial translate count and all fixed sampling losses. On a tilted plane of slope $a$ in the homogeneous region change spatial momentum to $q\pm |q|a$. The Jacobian lies between $1-|a|$ and $1+|a|$. The active caps have the required gaps. The same bounds cover local star suprema by Sobolev with three extra derivatives on boxes of side $1/s$ and packing, since $hs\ll1$. On a cap integrate parallel planes through thickness $1/s$ in these boxes, canceling the extra power of $s$ in the volume supremum estimate.
+
+The only unmatched private rows are internal deficits, of size $O(h^3\sup_{\rm star}|\partial^2\ell|)$ since affine strains are developments. This proves \eqref{eq:resetbounds}. The squared loss is just the profile precision. The first three powers in $L$ are $36/5,147/10,-12/5$. Thus $\kappa\lesssim P^{12/5}$ and the lift costs less than $P^5$. In Appendix~\ref{app:signed} the raw, mixed and profile blocks therefore have bounded, $O(P^4)$ and $O(P^{12})$ norms respectively. For $\Phi$ use the squared trial bound and the retarded pairing on comparable spatial bands by the preceding slice bounds. The fixed profiles have real precision $I/4$. All local logarithms have uniform analytic radii at the finite reference types, including normalized Haar and projective densities, dimension powers at positive ratios, and the nonzero rotation-section Jacobian. The charges compose bounded linear maps with bounded local analytic derivatives. Summing over $O(P^{20})$ slots gives the germ bounds there. The aligned linear terms vanish by the phases and character already specified, with the constant first rim term canceled between the copies.
+
+For a test edge variation $e$ write $K_e$ for its piecewise metric and $\omega_e$ for its angle array including the open rows at any clamp. On a completion clamped where the trial meets the boundary, mixed area-angle reciprocity and Lemma~\ref{lem:fan} give
+\begin{equation}\label{eq:flux}
+ -\gamma h\,\Delta(\ell)^\top A_e e
+ =h^{-1}\int j_f:K_e\,\dd^4X+
+ O\big(h\|\partial^2\ell\|_{2,\rm stars}\|\omega_e\|_2\big).
+\end{equation}
+Here $\Delta(\ell)$ uses integrated edges of $\ell$ without $h$ and the pairing on the left uses internal rows. In detail move the angles onto $e$ by Schl\"afli. For affine $\ell$ take its quadratic generating displacement with Hessian the raised linear connection $\Gamma$. The difference of the affine chord and this displacement averaged on an edge of physical vector $a$ is $\Gamma[a,a]/12$. The area discrepancy is the flux of this difference across the three edges. On each full edge the conormals weighted by $\omega_e$ sum to zero, by the vanishing divergence of the distributional Einstein tensor of the clamped extension. This includes the open hinges. Taylor expansion at the edge midpoint thus leaves $O(h^4\sup|\partial^2\ell|)$ per physical face. Divide by $h^2$ for mesh areas and multiply by $h$ for the lift. Moving $G'$ onto $\ell$ uses $G'(\ell)=2j_f/\gamma$ and the negative tangential trace in Lemma~\ref{lem:fan}. This proves \eqref{eq:flux}. The analogous replacement of the electric integral by the centered stencil costs $O(h\|\partial^2 f\|_{2,\rm stars}\|\omega_e\|_2)$ because the first two moments of the face quadrature agree. In particular for a fixed marked wave $\|m_f\|\lesssim h/\sqrt T$ by the centered linear symbol or the angle norm bound by the edge norm.
+
+Use mesh coordinates $Y$ and the unit causal smoothing $\psi$ of Appendix~\ref{app:hinge}. For a symmetric $\varphi$ with $\|\nabla\varphi\|_2^2+M^{-2}\|\varphi\|_2^2\le1$, take a matched test $t$ on one history from edge integrals of $\Phi_0=\chi(\check\psi*\varphi)$, $\check\psi(Y)=\psi(-Y)$. Cut to zero on a fixed mesh collar wider than all stencils, one farther inside with bounded derivatives. Then $\|t\|\lesssim M$, $\|\omega_t\|_2\lesssim\sqrt M$. Indeed the collar mass of the smoothed test and any fixed derivatives is $O(\sqrt M)$ by the vertical trace estimate of Appendix~\ref{app:hinge}. Away from the transition derivative norms cost $O(1)$ by convolution. More precisely, keeping the collar norm separate, each derivative cost is bounded by $C(\|\nabla\varphi\|_2+\|1_{\mathcal U}\varphi\|_2)$ on enlarged collars. In the source region $\|K_t-\Phi_0\|_{2,\rm lab}\lesssim h^2$ by constant subtraction and $\|\nabla_X\Phi_0\|_{2,\rm lab}\lesssim h$. Replace $K_t$ in \eqref{eq:flux} by $\Phi_0$ and place one of the two electric derivatives on each smooth factor. This proves
+\begin{equation}\label{eq:resetweak}
+ |t^\top H_0 v_r|\lesssim h\sqrt{Q/T}+\sqrt{R_p/T}
+                    +\eta Q^{3/2}\|\omega_t\|_2\lesssim\sqrt M .
+\end{equation}
+The first two terms multiply the input gradient norm before imposing its upper bound. No derivative acts on a discontinuous test.
+
+\subsection{Removing the motions}\label{sec:regularfinite}
+
+\begin{lemma}[Finite section estimate]\label{lem:finiteinv}
+For $a=\|P_0^{1/2}u\|+\|(H_0u)_{\rm priv}\|$ and $\mathcal N(u)=\sup_t |t^\top H_0u|$ over the preceding tests,
+\[
+ \|\Pi_0 u\|\lesssim M^{3/2}a+M\mathcal N(u).
+\]
+In particular $\|R_b\|\lesssim M^3$ and $\|R_bP_0^{1/2}\|\lesssim M^{3/2}$ down to $b=0$.
+\end{lemma}
+\begin{proof}
+Subtract the advanced lifts of the two actual profile components, of norm at most twice the loss. The remaining vector has zero profiles, loss and private rows $O(a)$ by \eqref{eq:resetbounds}, and weak cost $\lesssim\mathcal N(u)+\sqrt M a$ by \eqref{eq:resetweak}. On each cell the kernel of the alignment residuals and frame and projective rows, allowing spin variations, is the matched lift by Proposition~\ref{prop:vertices}. Invert on its finite complement, separating real and imaginary parts as in Section~\ref{sec:coercivity}. Lengths agree up to these errors through a shared tetrahedron, by the smooth inverse from three independent area vectors. Use one owner per edge and bounded star chains. The aggregate error in geometric variables is $O(a)$.
+
+Clamp both past traces using the centers and tuples, and make the two output traces equal. These changes cost $O(a)$ on all local rows at zero profiles. Internal and past nonrim angles are controlled by the spin equations since $\gamma\ne0$. The two open phase derivatives at the future agree with the same phase coordinate up to the same errors after reversing the conjugate sign. Intrinsic endpoint terms cancel in their difference. Thus the half sum has angle bound $O(a)$ below the future, the half difference on both caps. For its missing rim angles use the linear edge identity of \eqref{eq:flux} at each rim edge. The two incident rim conormals are independent by Lemma~\ref{lem:examplemesh}, hence left invertible with fixed constants.
+
+Let $\mathcal F$ denote the respective hinge lists. Against $\varphi$ as above the omitted collar costs $O(\sqrt M a)$. Replace the smoothed tangential half traces by area differentials using agreement on constants and the first derivative estimate. Move the angle onto $t$ by reciprocity. Replacing the reconstructed spins by the reset spins costs $O(a\|\omega_t\|_2)$. The matched gradient of $t$ has no other nonzero rows. Thus the dual norm of $\psi*\mathcal F$ is $\lesssim\sqrt M a+\mathcal N(u)$.
+
+For clarity, the norm version of the causal reconstruction needed here uses just the first smoothing in Appendix~\ref{app:hinge}. After removing the strain and the curvature remainder of size $O(a)$, the wave term is twice the retarded solution on the trace-reversed smoothed list modulo another strain. In fact, with $g=\bar g^{-1}$, the symbol on a metric $A$ is
+\[
+ (k^\top g k)\widehat A=2\widehat{\overline{G'(A)}}+k v^\top+v k^\top,
+ \qquad v=\widehat A g k-k\,\tr(g\widehat A)/2 .
+\]
+Use zero prior data and causality below the free graph. Truncating elapsed time at $CM$ suffices on the ball and an enclosing collar. The multiplier $\int_0^{CM}e^{-\ii k_t s}\sin(|q|s)/|q|\,\dd s$ is bounded by $C'M/(|k|+M^{-1})$ by the elapsed-time estimate, direct absolute bound and one integration by parts. Plancherel gives the claimed cost for the nonstrain part.
+
+For the difference, on the exterior collar the strain is therefore small. Subtract a rigid field by Korn and extend the residual velocity inward at the same gradient cost by reflection in a homothetic collar and a scaled cutoff. Uniformity follows by pulling back to the fixed collar as in \eqref{eq:kornfinite}, projecting off the pulled-back rigid fields, a small perturbation of the fixed rigid subspace. Subtract this extension to get zero trace. The free sum already has zero past trace by causality. On each cell subtract an affine field with the required constant strain and apply Korn and Poincar\'e. The affine fits differ on shared facet vertices by at most their local $H^1$ errors by the trace theorem and affine norm equivalence. Choosing one owner or zero on a clamp gives nodal displacements with the same error by bounded incidence. Combine the two lifts. The remaining phase coordinates are controlled by the open spin rows. Restoring the profiles costs $O(Ma)$. Bounded projection proves the first estimate.
+
+For a section solution at zero weight the full right side is $\Pi_0^\top f$ by symmetry. Thus $\|u\|\lesssim M^{3/2}\|P_0^{1/2}u\|+M^2\|f\|$ and $\|P_0^{1/2}u\|^2\le\|u\|\|f\|$. Absorb, use transpose symmetry for the reverse estimate and continue by Neumann inversion since $bM^3=O(P^{-95})$. The clamped inverse on the complement of $E$ costs $O(M^2/\tau)$ by \eqref{eq:kornfinite}. In the constrained system of Section~\ref{sec:quotient} the multiplier is $G^{-1}\widehat B^\top f$ at homogeneous constraint. Subtract $\widehat B G^{-1}$ applied to any inhomogeneous constraint first. This and private elimination give all the stated polynomial bounds.
+\end{proof}
+
+For later use, project a unit exterior spin load onto all motions or just the clamped ones. In the periodic buffer the corresponding velocity $v$ solves $K v=0$ for the stiffness $K=B^\top D_s B$ on interior variations, with $\|v\|\lesssim M$. This works for adjoint projections too by locality of $D_s$. For a scalar cutoff $\chi$ varying at scale $M$,
+\[
+ (\chi v)^*K(\chi v)=-\tfrac12\sum_{ij}(\chi_i-\chi_j)^2v_i^* K_{ij} v_j
+ \lesssim M^{-2}\|v\|^2_{\rm enlarged}.
+\]
+Use symmetry and take real parts. The left side controls the gradient by zero extension. Each period difference costs a fixed edge path and is harmonic again on a smaller box. Iterating gives $O(M^{-j})$ on $j$ differences of the projected spins after localization. This proves the exterior projection test in Section~\ref{sec:return}.
+
+\subsection{The selected sheet}\label{sec:sheet}
+
+\begin{proposition}[Transmission]\label{prop:incident}
+For a forward positive mark $z=f(A)$ of \eqref{eq:label}, the matched trial $v$ for $\ii Y$ has metrics
+\[
+ h\big(\ell_R(z),\,\ell_R(z)-\ell_A(z)\big) .
+\]
+For the conjugate backward mark interchange histories and take minus the conjugate. With $P_H=\operatorname{Re}H$,
+\[
+ \|\ii Y-\Pi_0v\|\lesssim M^{3/2}\eta,\qquad
+ \|Y\|\lesssim h^{-1}\sqrt D,\qquad \|P_0^{1/2}Y\|\lesssim1.
+\]
+The alignment errors themselves cost $\lesssim\eta$.
+\end{proposition}
+\begin{proof}
+First add a clamped motion to each trial to kill the strong cost, leaving the unweighted equations and marks invariant. This shear is bounded by \eqref{eq:kornfinite} and disappears under $\Pi_0$. Put
+\[
+ a_H(t)=\|P_H^{1/2}t\|+\|(Ht)_{\rm priv}\| .
+\]
+Use a common retarded lift with intended right side $\ii(m_f^+-m_f^-)$ and a forward advanced lift for $f=\overline z$ with right side $\ii m_f^+$. The superscripts indicate the copy only. We claim for each residual $r_v$ (applied Hessian minus intended right side)
+\begin{equation}\label{eq:trialdefect}
+ \|(r_v)_{\rm priv}\|\lesssim\eta,\qquad
+ |r_v^\top t|\lesssim\eta a_H(t)+\text{rapid}
+\end{equation}
+on polynomial tests. The private estimate is \eqref{eq:resetbounds} on fixed annuli, using the center stencil and $\sqrt b h^{-1}\sqrt D\ll\eta$. On the common retarded trial use the reconstructed edge difference of the test, clamped at the future. It can be completed by zero near the past with a gap to the trial. For the advanced one use first a test with zero forward profile and complete beyond the source toward the future. In either case the reconstruction in Lemma~\ref{lem:finiteinv} applies on the contributing stars, since the extra spin gradients of the test are bounded by a constant times its loss and there are no incident entries there. Its spin error and angle norm cost $O(a_H(t))$. Apply \eqref{eq:flux} with the indicated signs, then the centered replacement. The common explicit rows vanish by Section~\ref{sec:coercivity}. This proves the claim except on forward profile variations for the advanced lift.
+
+Let $c=F^* A$ in the free inner product $N$. On fixed annuli $FF^*A=A+\text{rapid}$ by Fourier truncation at translation $c_1D$ with the window one. Use the complex extension $q=(\overline c,-\ii\overline c)$ of the two real lists. Its synthesized source is the conjugate packet of profile $FF^*A$ with the preparation switch. It gives the same past data as $f=\overline z$ to rapid precision even if the switches differ, by integrating the sine formula on shell. The opposite sheet contains the switch transform at $2T|q_{\rm spatial}|$ and is rapid. Use this $q$ in the actual advanced trial with potential $\ell_A(f)$.
+
+For synthesized lifts $v_d,v_e$ the definition of $\Phi$ gives, up to the negligible weak weight,
+\[
+ v_e^\top H v_d=e^\top d/4+
+ \ii\{R(f_e,f_d)+R(f_d,f_e)\}/2,\qquad R(g,f)=\int j_g:\ell_R(f).
+\]
+Indeed all real losses except profile precision vanish at first order in the alignment residuals. The weak error per unit input pair costs $O(b h^{-2}D R_p)$. Extend bilinearly. To replace $v_q$ by the true lift, their difference is a geometric change clamped at both ends up to rapid tails. In \eqref{eq:flux} apply the equation of $v_d$ to this difference. Its angle norm is $O(\eta)$ and the flux error is $O(\eta^2 Q^{3/2})$ per unit $d$.
+
+Here and below the piecewise metric $I_h\ell$ of integrated edges satisfies
+\begin{equation}\label{eq:interpgauge}
+ I_h\ell-\ell=\Str w+e,\qquad \|e\|_2\lesssim h^2\|\partial^2\ell\|_{2,\rm stars}.
+\end{equation}
+Use $w(X)=\tfrac12\sum_a\lambda_a(X)\Gamma(\ell)(X)[x_a-X,x_a-X]$ with lowered connection and barycentric coordinates on the simplex. It agrees across faces. Freeze the connection at $X$. For an affine metric this is the interpolation error of its quadratic displacement. Differentiating the connection and the remaining Taylor error costs the stated two powers. Against a compact conserved current the strain drops out. Thus the last replacement costs a further $O(h^2\sqrt{Q/T}\sqrt D)$. The resulting smooth pairing is $\ii R(f-f_q,f_d)$, symmetric in its arguments up to rapid tails since the difference has zero on-shell data to that accuracy. Similarly $(m_f^+)^\top v_d=R(f_d,f)+O_{\rm sl}(h^2\sqrt D Q^{3/2}/\sqrt T)$ by centering, \eqref{eq:interpgauge} and advanced reciprocity. Here $O_{\rm sl}$ allows the same small power losses as $\lesssim$. All errors fit $\eta$.
+
+Set $\Omega(f,g)=R(g,f)-R(f,g)$. The advanced residual on $v_d$ is therefore
+\[
+ q^\top d/4-\ii\Omega(f,f_d)/2+O_{\rm sl}(\eta\|d\|).
+\]
+The selected sine coefficient on the conjugate sheet after multiplication by $4/\gamma$ is $-2\ii/(|\gamma||q_{\rm spatial}|)$. Each electric source cancels its inverse-square frequency factor on shell. Taking the real component of the second data gives
+$\Omega(\overline z,f_d)=-\ii N(A,F(d_x-\ii d_y))/2=-\ii q^\top d/2$
+up to rapid errors. Thus the two leading terms cancel. Subtract the one synthesized lift of the actual forward coordinate of any test. Its norm in coefficients is at most twice the loss and its contribution to $a_H$ is bounded by \eqref{eq:resetbounds}. This proves \eqref{eq:trialdefect} without summing errors over a basis.
+
+Conjugate and swap the advanced comparison, then subtract that trial from the common retarded one. This gives the asserted $v$. For $u=\ii Y-v$ and $p=\|P_H^{1/2}u\|$, the identity $H\bar u=2P_H\bar u-\overline{Hu}$ gives $\|(H\bar u)_{\rm priv}\|\lesssim p+\eta$ by the bounded private loss block. Test \eqref{eq:trialdefect} on $\bar u$ to get $p^2\lesssim\eta(p+\eta)+\text{rapid}$. Thus $p\lesssim\eta$. For the weak tests of Lemma~\ref{lem:finiteinv} apply the clamped shear first. They have norm $O(M)$, loss $O(\sqrt b M)$ and private equations $O(\sqrt M+bM)$. Their pairing with the weak penalty on $u$ costs $O(\sqrt b M\eta)$. Hence $\mathcal N(u)\lesssim\sqrt M\eta$. The lemma and $\Pi_0Y=Y$ give the conclusion. All geometric trials have zero alignment defect.
+\end{proof}
+
+\subsection{The exit displacement}\label{sec:exit}
+
+On the two histories write $\ell_\pm$ for the preceding fields before multiplication by $h$. They are spatial TT up to rapid tails, with common restriction at the exit. Their Euclidean divergence vanishes. On the reference exit plane with outward Euclidean normal $n$ the traction $t=\ell_\pm n$ has bounded two-norm and fixed tangential annulus by the tilted plane estimate. Let $e=-n$, $s$ Euclidean inward depth here, $q>0$ tangential modulus and $d$ its unit direction. Solve $\operatorname{div}\Str W=0$, $(\Str W)n=t$ by
+\[
+ c=\ii d-e,\qquad
+ \widehat W=q^{-1}e^{-qs}(A+qs B),\qquad B=c(c^\top A)/3 .
+\]
+Indeed $c^\top c=0$ and substitution gives traction matrix $\tfrac13\left(\begin{smallmatrix}4&-2\ii\\2\ii&4\end{smallmatrix}\right)$ on $d,e$, identity on their complement. The two eigenvalues are $2,2/3$. Thus all fixed derivatives have bounded two-norm, and size $O(D^{-1})$ on the hits by the angular argument in Appendix~\ref{app:local}. Extend through the $O(h)$ graph error. Cut off in depth outside the laboratory and tangentially within the facet, with transitions in rapid tails by the exponential and nonstationary phase off the ray hits. This is a strain, so $G'(\Str W)=0$. In a Lorentz frame on the plane the tangential support remains annular since the tangential change is fixed invertible.
+
+Let $p(W)$ be the common nodal motion of $W$ raised with the Lorentz metric, without an additional $h$. For a spin-normalized paired motion with lowered velocity $\xi$ set $U(X)=h^{-1}\xi(X/h)$. Then $\|\nabla U\|_2+D^{-1}\|U\|_2\lesssim1$ by \eqref{eq:kornfinite}, also on a scaled extension. In the uncorrected cell Gram, $h$ times the pairing with $v-p(W)$ is the sum of
+\[
+ V_0^{-1}\int\overline{\Str U}:(\ell_\pm-\Str W)\,\dd^4X
+\]
+on the reference region up to $O_{\rm sl}(h\sqrt D+\sqrt h)$. The test metric is $h^2\Str U$, so the two lifts and the outside $h$ give the volume conversion. Interpolation costs $O(h\sqrt D)$, and moving the boundary or using direct boundary rows costs $O(\sqrt h)$ by the tilted collar bound. The first-jet correction costs $O(h\sqrt D)$ by period differences except at its compression interface. There the collar volume is $O(hD^3)$ and the fields are $O(1/D)$ away from the center by angular stationary phase, costing $O(\sqrt{hD})$. Integrate by parts. The divergence and inactive tractions vanish up to rapid errors and the future traction cancels on each copy. The past trace of $U$ costs $O(\sqrt h)$ by integration across the graph error from the zero actual trace. Taking the supremum over the tests gives
+\[
+ h\|(I-\Pi_0)v-p(W)\|\lesssim\sqrt{hD}.
+\]
+Here $v$ is unsheared. Hence the laboratory error before projection in the central box is $\lesssim h M^{3/2}\eta+\sqrt{hD}\lesssim L^{-5}$. In exterior predictions include $-\Str W$ with the same factor $1/\ii$ as the other fields when returning from $\ii Y$ to $Y$.
