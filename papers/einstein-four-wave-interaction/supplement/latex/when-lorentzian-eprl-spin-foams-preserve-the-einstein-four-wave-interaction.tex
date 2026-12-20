@@ -44,7 +44,7 @@ the Einstein Four-Wave Interaction\par}
 20 December 2026
 \end{center}
 \begin{abstract}
-Pairing a Lorentzian EPRL amplitude with its conjugate identifies the final geometries of two histories. Their normal derivatives can still differ. Assuming the interior Einstein interaction and explicit transfer and reconstruction bounds, we use a joint variation to prove that the surface term decays under refinement. The regular phase contribution thus retains the contact term and all three exchange channels. For nonlinear curvature readings, additional estimates reduce the discrepancy in the scaled fourth cumulant to a single displacement exchange. Sufficiently accurate third moments at two positive weights separate its pole and finite part. Under uniform bounds, one detector calibrated with second and third moments recovers the Einstein value for every fixed separated quartet without fitting four-point data.
+When two Lorentzian EPRL histories share a final geometry, their normal derivatives can still differ. Under explicit transfer and reconstruction bounds, we use a common variation to prove that the surface term decays under refinement. Given the interior Einstein interaction, the regular phase contribution retains the contact term and all three exchange channels. We exhibit smooth, separated packets with a nonzero Einstein target. For nonlinear curvature readings, further bounds reduce the discrepancy in the scaled fourth cumulant to one displacement exchange. Sufficiently accurate third moments at two positive weights separate its pole and finite part. Under uniform bounds, a detector calibrated with second and third moments recovers the Einstein value for every fixed separated quartet without fitting four-point data.
 \end{abstract}
 
 \section{Main results}\label{sec:question}
@@ -55,11 +55,11 @@ Assume the reduction in Section~\ref{sec:split} and Inputs~\ref{in:transfer}--\r
 \begin{equation}\label{eq:lead}
  \Reg=\E+o(1),\qquad |J_{\rm fut}|\lesssim D^{-7/100}.
 \end{equation}
-Only the surface integral has the stated rate, up to arbitrarily small power losses. \hfill\textit{Proof, p.~\pageref{proof:reg}.}
+The rate applies only to the surface term, up to arbitrarily small power losses. \hfill\textit{Proof, p.~\pageref{proof:reg}.}
 \end{theorem}
 
 \begin{theorem}[The original detector]\label{th:read}
-Under the same hypotheses and Input~\ref{in:det} on the signed expansion and detector forces, the fourth cumulant of two early and two late readings satisfies
+Under the same hypotheses and Input~\ref{in:det} on signed errors and detector forces, the fourth cumulant of two early and two late readings satisfies
 \begin{equation}\label{eq:reduction}
  \K_L(c):=Jh^{-2}\kappa_4(X_1,X_2,X_3,X_4)
  =\E+\frac{S_L(0)}{c b_0 h^2}+\frac{S'_L(0)}{h^2}+o(1).
@@ -79,12 +79,12 @@ The calibration uses both histories. Each reading acts on one. \hfill\textit{Pro
 \noindent\textbf{What remains open.} Does the original detector recover $\E$? At two distinct fixed strengths this holds exactly when both corrections in \eqref{eq:reduction} decay. Testing them via \eqref{eq:twoest} requires the accuracy stated after \eqref{eq:third}. The inputs still need verification on one microscopic family (p.~\pageref{sec:guide}).
 
 \paragraph{Why four waves?}
-A fourth cumulant probes the quartic vertex and the inverse linking two cubic vertices. The latter samples the whole region. Earlier work on the Engle--Pereira--Rovelli--Livine vertex \cite{eprl,barrett,hk} includes the Lorentzian two-point function at small $\gamma$ \cite{bd}, a Euclidean three-point function \cite{rz}, refinement and linearized dynamics \cite{han,hhz,dk}. Han's quadratic action on a fixed triangulation \cite{heff} was tested numerically by Qu et al.\ \cite{qeff}.
+The quartic vertex and propagation between two cubic vertices both enter the fourth cumulant. For the Engle--Pereira--Rovelli--Livine vertex \cite{eprl,barrett,hk}, compare the Lorentzian two-point \cite{bd} and Euclidean three-point \cite{rz} calculations, refinement and linearized dynamics \cite{han,hhz,dk}, and Han's quadratic action on a fixed triangulation \cite{heff}, tested by Qu et al.\ \cite{qeff}.
 
 \section{The observable and the continuum target}\label{sec:setup}
 
 \subsection{Packets and incident normalization}
-Use the flat metric $\bar g=\operatorname{diag}(1,1,1,-1)$ in coordinates $(x,t)$. A packet has a smooth symmetric spatial amplitude $A(q)$ supported on a compact annulus away from zero, with $q^a A_{ab}=0$ and $\delta^{ab}A_{ab}=0$. For $\epsilon=\operatorname{sign}\gamma$ set
+In signature $\bar g=\operatorname{diag}(1,1,1,-1)$ take smooth symmetric spatial amplitudes $A(q)$ of compact annular support with $q^a A_{ab}=0$, $\delta^{ab}A_{ab}=0$. For $\epsilon=\operatorname{sign}\gamma$ use
 \begin{equation}\label{eq:label}
  f(x,t)=\frac{\chi(t/T)}{T}
  \int \frac{2 A(q)}{|q|^2}
@@ -99,7 +99,7 @@ Each real smooth envelope has integral one and compact support away from zero, a
  \overline{A_i(-q)}&i=3,4.
  \end{cases}
 \]
-Set time components to zero. Require separated angular supports, clearance of the packet tubes at the detectors, and $|(k_i+k_j)^2|\ge\delta_{\rm ang}>0$ on each pair of supports. This excludes forward and collinear singularities. All amplitude contractions are bilinear in the displayed labels.
+Set $a_{i,\mu t}=0$. Require separated angular supports, packet tube clearance at the detectors and $|(k_i+k_j)^2|\ge\delta_{\rm ang}>0$ on each pair of supports. Contract labels bilinearly.
 
 Let $I_n$ be the $n$th variation at $\bar g$ of $\frac12\int\sqrt{|\det g|}\operatorname{Scal}(g)\,\dd^4X$, in Fourier space with the momentum delta removed. Use the multilinear derivative without a factorial. Write $I_{3,ij}$ for the covector with legs $a_i,a_j$, and $I_2^-$ for the inverse on the quotient by linearized displacements at the exchanged momentum. With $\pair=\{12|34,13|24,14|23\}$ define
 \begin{align}
@@ -109,7 +109,23 @@ Let $I_n$ be the $n$th variation at $\bar g$ of $\frac12\int\sqrt{|\det g|}\oper
        \mathcal A\prod_{i=1}^4\frac{2\,\dd^3 q_i}{(2\pi)^3|\gamma|\,|q_i|}.
        \label{eq:target}
 \end{align}
-The covectors in \eqref{eq:amp} annihilate a displacement on the exchanged slot. Differentiate diffeomorphism invariance twice and use the two external linearized equations. Non-null exchange momenta make the quotient inverse regular. The weights in \eqref{eq:target} correspond to the free norm $\int 2\|A(q)\|^2\,\dd^3q/((2\pi)^3|\gamma|\,|q|)$. They do not specify a measured value of Newton's constant.
+Differentiating diffeomorphism invariance twice on free waves gives conserved $I_{3,ij}$. The quotient inverse is regular off the null cone. The free norm $\int 2\|A(q)\|^2\,\dd^3q/((2\pi)^3|\gamma|\,|q|)$ in \eqref{eq:target} leaves Newton's constant undetermined.
+
+\paragraph{A nonzero target.}
+Let $x,y,z,t$ denote unit covectors, with $y^2=y\otimes y$. At a right angle take
+\[
+ k=(x-\epsilon t,-x-\epsilon t,y+\epsilon t,-y+\epsilon t),\qquad
+ a=(y^2-z^2,y^2-z^2,x^2-z^2,x^2-z^2).
+\]
+In harmonic gauge $I_2$ gives $-p^2/4$ times trace reversal. Thus the exchange is $4(J_{ij}:J_{kl}-\tr J_{ij}\tr J_{kl}/2)/p^2$ for $J_{ij}=I_{3,ij}$, $p=k_i+k_j$, contracting with $\bar g$. Polarizing the density of Section~\ref{sec:transfer} gives
+\[
+ \begin{array}{lrrrrr}
+ \text{First polarization} & I_4 & 12|34 & 13|24 & 14|23 & \mathcal A\\
+ y^2-z^2&-3/2&9/4&3/4&3/4&\mathbf{9/4}\\
+ k_1\otimes x+x\otimes k_1&1/2&-3/2&1/2&1/2&\mathbf{0}
+ \end{array}
+\]
+The second row checks gauge cancellation. Project the physical tensors onto the spatial transverse traceless subspaces nearby and apply nonnegative smooth bumps positive at the centers. The total momentum map has rank four there since the group velocities differ. On small supports the kernel keeps its sign and the delta measure has positive mass, giving $\E\ne0$.
 
 \subsection{Two histories with a common output}
 Consider triangulated Lorentzian four-balls near a flat development, with a periodic measuring region. Pair the prepared EPRL amplitude $B_\lambda[F]$ with its conjugate at the same full final label $\lambda$. For insertions $F_\pm$ use
@@ -128,7 +144,7 @@ For a local reading, recover each squared edge length once from a designated inc
 The bounded powers $\alpha_i$ may vanish. If the estimates hold uniformly, $\log(s/s_0)$ in the exponent may be replaced by a sum of period translates with bounded total absolute weight and range $o(T)$. Each reading vanishes on nearby flat developments, so its derivative kills their tangents.
 
 \subsection{What is prepared}
-The limit is simultaneous. For fixed $13\le d\le14$, large fixed $k$, and $c$ in a compact subinterval of $(0,\infty)$, put
+Let $L\to\infty$ at fixed $13\le d\le14$ and large fixed $k$. Vary only the weak cost through $c$ on each mesh. Keep the preparation, chart and readings fixed. Set
 \begin{equation}\label{eq:scales}
 \begin{gathered}
  h=L^{-d},\quad M\asymp L^{d+1},\quad D=hM\asymp L,\quad T=\sqrt L,\\
@@ -233,7 +249,7 @@ We discard the total divergence before varying. The density is
  \big(\Gamma^\lambda_{\mu\sigma}\Gamma^\sigma_{\nu\lambda}
        -\Gamma^\lambda_{\mu\nu}\Gamma^\sigma_{\lambda\sigma}\big).
 \]
-Proposition~\ref{prop:local} gives sufficient conditions for \eqref{eq:end}. Replacing $D^2$ by $D\rho$ in its denominator would allow growth.
+For the table in Section~\ref{sec:setup}, insert $g=\bar g+\sum s_i a_i$ with commuting $s_i^2=0$ and $\partial_\mu g=\ii\sum s_i k_{i,\mu}a_i$. Extract the square-free coefficient. For $J_{ij}$ use a third test tensor at $-k_i-k_j$ and halve off-diagonal symmetric tests. Proposition~\ref{prop:local} gives sufficient conditions for \eqref{eq:end}.
 
 \begin{hyp}[Reconstruction and graph estimates]\label{in:trace}
 For $F=A_*,B_*$ use respectively
@@ -260,17 +276,17 @@ with Euclidean adjoints and smooth cutoff zero near zero and one above a suffici
 \subsection{What remains after the trace estimate}
 We first estimate a single ordered cubic. At the budgets \eqref{eq:budgets}, $K_AK_B=Mh\sqrt D\,p_B\lesssim D^{19/10}$, so the error in \eqref{eq:end} vanishes. Each cubic term differentiates two distinct factors. Differentiating both errors costs $\lesssim L_A L_B/D$. If one derivative hits $V$, the stronger mass bound on the other undifferentiated field suffices on the past strip, at cost $\lesssim\rho L_A L_B/D$.
 
-At the future, put $F^\pm=(F_1\pm F_2)/2$. In $a_1b_1-a_2b_2=2(a^+b^-+a^-b^+)$ the same bound applies whenever the difference is undifferentiated. This leaves
+At the future, put $F^\pm=(F_1\pm F_2)/2$. In $a_1b_1-a_2b_2=2(a^+b^-+a^-b^+)$ the same bound holds for an undifferentiated difference. This leaves
 \begin{equation}\label{eq:future}
  \Reg=\E+6\operatorname{Pol} J_{\rm fut}+o(1),\qquad
  J_{\rm fut}=2\sum_{(C,T^\sharp)}\int(1-\zeta)\,
        \mathcal B(\partial V,C,\partial T^\sharp)\,\dd^4X .
 \end{equation}
-Sum over $C=(A_*^\sharp)^+$, $T^\sharp=(B_*^\sharp)^-$ and the reversed assignment. $\mathcal B$ retains every contraction with $C$ undifferentiated, including its one-copy coefficient. The discarded strip terms cost $\lesssim D^{-1/10}\rho^2$. For the remaining integral the direct bound $\sqrt{\rho D}\,K_C L_F/D\lesssim D^{9/10}\rho$ allows growth. We need information on the derivative of the difference.
+Use $(C,T^\sharp)=((A_*^\sharp)^+,(B_*^\sharp)^-)$ and interchange $A_*,B_*$. Use the parent bounds $K_F,L_F$ in \eqref{eq:budgets} for each field. The form $\mathcal B$ includes each term with $C$ undifferentiated and its one-copy coefficient. Discarded terms cost $\lesssim D^{-1/10}\rho^2$. The direct estimate $\sqrt{\rho D}\,K_C L_F/D\lesssim D^{9/10}\rho$ permits growth. We need control of the differentiated difference.
 
 \section{One geometric test on both histories}\label{sec:weak}
 
-The difference vanishes on the cap. The test must be free to move it. Write $T=F^-$ before the sharp correction and extend it by zero. Set $p=p_F$ and take $\ell=0$ for the incident error, $\ell\lesssim D$ for the driven error. Work on a future patch away from the rim.
+The difference vanishes on the cap. The common test may vary the cap geometry. Write $T=F^-$ before the sharp correction and extend it by zero. Set $p=p_F$ and take $\ell=0$ for the incident error, $\ell\lesssim D$ for the driven error. Work on a future patch away from the rim.
 
 \begin{hyp}[Discrete geometry and matched equations]\label{in:match}
 In unit mesh coordinates let $e$ be the reconstructed change of squared edges in the half difference. It vanishes on boundary edges. Let $\Delta$ map edge changes to oriented angle changes, including open hinges, and let $A_e$ be the linear area map. Assume the following local comparisons.
@@ -519,12 +535,12 @@ This subtraction requires spin insertions on both histories, possibly in the int
  \frac{c_1D_1-c_2D_2}{c_1-c_2}
    =\frac{S'_L(0)}{h^2}+O_{\rm sl}(P^{-38}).
 \end{equation}
-Here $O_{\rm sl}$ allows the slack of Section~\ref{sec:transfer}. Indeed $D_i$ is affine in $1/c_i$ to this accuracy since $b_0 P^{72}=O(P^{-38})$. Thus both quantities in \eqref{eq:criterion} can be tested with third moments at positive strengths. The error is absolute. Subtracting large estimates with fixed relative accuracy need not resolve the finite part.
+Here $O_{\rm sl}$ allows the slack of Section~\ref{sec:transfer}. Indeed $D_i$ is affine in $1/c_i$ to this accuracy since $b_0 P^{72}=O(P^{-38})$. Resolving the finite part requires absolute control of the subtraction.
 
 
 \section{A detector calibrated with lower moments}\label{sec:cal}
 
-Can one remove the common exchange within each reading, before forming the fourth cumulant? We first give an exact identity for tree coefficients. We then construct a single apparatus for all fixed packet lists. The calibration uses both histories. Each corrected reading acts on just one.
+The subtraction in \eqref{eq:stat} acts on the final statistic. Here we change each reading on its own history. Both histories enter the calibration.
 
 \subsection{Removing the exchange at one strength}
 
@@ -545,9 +561,9 @@ Both $U_\sigma,V_\sigma$ are orthogonal to the targets under $C_2$. Subtracting 
 \[
  d_{ij}+d_{ji}=-W_{ij}(b_*).
 \]
-The canonical choice in Theorem~\ref{th:family} is $d_{ij}=-W_{ij}(b_*)/2$. The finite identity permits any skew addition, provided the same choice enters both orders of the correction.
+Theorem~\ref{th:family} uses $d_{ij}=-W_{ij}(b_*)/2$. A skew addition is allowed if used in both correction terms.
 
-\begin{proposition}[Exact removal of the common exchange]\label{prop:cal}
+\begin{proposition}[Exact cancellation at tree order]\label{prop:cal}
 Let $\sigma_i$ be the history of target $i$. For $0\le t\le1$ define
 \begin{align}
  B_{\sigma,kl}(t)&= B_{\sigma,kl}
@@ -557,7 +573,7 @@ Let $\sigma_i$ be the history of target $i$. For $0\le t\le1$ define
    \sum_{k,l}B_{\sigma,kl}(t/2)\,G_k^\sigma G_l^\sigma\right],
    \quad \sigma=\sigma_i .\label{eq:cal}
 \end{align}
-Sum over ordered $k,l$. The corrected targets retain their gradients and their $C_2,C_3$. For any four slots, with $S_L$ formed on those slots,
+Sum over ordered $k,l$. Gradients and the $C_2,C_3$ of targets alone are unchanged. For any four slots, with $S_L$ formed on those slots,
 \begin{equation}\label{eq:calfour}
  C_4(X_1(t),\ldots,X_4(t))-C_4(X_1,\ldots,X_4)
        =\big((1-t)^2-1\big)\frac{S_L(b_*)}{b_*}.
@@ -566,7 +582,7 @@ Sum over ordered $k,l$. The corrected targets retain their gradients and their $
 \begin{proof}
 In a connected tree, cutting a quadratic product $\epsilon_J AD$ partitions the other slots between $A,D$ in both orders. Thus it contributes products of two covariances to a third coefficient, and a covariance times a third coefficient to a fourth. A cubic product $\epsilon_J^2 ADF$ contributes the six assignments to three covariances. These are the product rules at the common zero.
 
-The quadratic change contains $U_\sigma$, so its contribution to three targets vanishes. With a record in one slot, the same rules give
+Orthogonality of $U_\sigma$ kills the change for three targets. With one record the rules give
 \[
  C_3(V_\sigma,X_k(t),X_l(t))=B_{\sigma,kl}(t),\qquad
  b_* C_3(Q_c,X_k(t),X_l(t))=(1-t)W_{kl}(b_*).
@@ -574,11 +590,11 @@ The quadratic change contains $U_\sigma$, so its contribution to three targets v
 Differentiate \eqref{eq:cal}. Since $B_{\sigma,kl}(t)$ is affine, the derivative of $t B_{\sigma,kl}(t/2)$ is $B_{\sigma,kl}(t)$. For slot $i$ paired with $j$, the quadratic term gives $d_{ij}^\top C_3(U_\sigma,X_k(t),X_l(t))$. The cubic term removes $d_{ij}^\top B_{\sigma,kl}(t)$, the two assignments of $k,l$ canceling the factor $1/2$. What remains is $d_{ij}^\top C_3(Q_c,X_k(t),X_l(t))$. Summing over the two orientations gives $d_{ij}+d_{ji}=-W_{ij}$. Either pair of the split can be differentiated, so the derivative is $-2(1-t)S_L(b_*)/b_*$. Integration proves \eqref{eq:calfour}.
 \end{proof}
 
-At $t=1$ the entire exchange disappears, including its finite part. Lower moments alone do not select this correction. Adding $\epsilon_J^2\lambda(G_j^\sigma)^3/6$ to one reading preserves its two lower orders and shifts its fourth coefficient with three copies of target $j$ by $\lambda$.
+At $t=1$ the entire common exchange disappears. The choice is not unique. For $i\ne j$, adding $\epsilon_J^2\lambda(G_j^{\sigma_i})^3/6$ to reading $i$ leaves $C_2,C_3$ unchanged and shifts $C_4$ on $(i,j,j,j)$ by $\lambda$.
 
 \subsection{One apparatus for all fixed packet lists}\label{sec:family}
 
-Deleting a target and refitting the inverse can change the other readings. Instead fix one early and one late envelope and the area convention on each side. Calibrate once per mesh on a space chosen independently of the packets.
+Refitting after deleting a target can change other readings. Fix one window and area convention per side and calibrate once per mesh, before choosing the packets.
 
 \paragraph{Profile space.}
 In unweighted coordinates $\sqrt{2/(|\gamma|\,|q|)}\,A$ put $R=\log L$, $\alpha=1/32$. Synthesize orthonormal tensor Fourier modes on $(-2R,2R)^3$ with maximum wave number $L^\alpha$. Apply the transverse traceless projector $\Pi(q)$ and a smooth cutoff $0\le\lambda\le1$ supported in $1/R<|q|<R$, equal to one on $2/R\le|q|\le R/2$, with derivative costs polynomial in $R$. Extend by zero. For this synthesis $S$ and Fourier truncation $P_N$ set
@@ -587,7 +603,7 @@ In unweighted coordinates $\sqrt{2/(|\gamma|\,|q|)}\,A$ put $R=\log L$, $\alpha=
  \Pi_L={\bf1}_{[1/2,1]}(SS^*),\qquad
  n=\operatorname{rank}\Pi_L\lesssim(RL^\alpha)^3\lesssim P^r,\quad r=1/25 .
 \]
-Here $*$ is a Hermitian adjoint and $15\alpha/(d+1)<r$. Transport $\Pi_L$ back by the unitary weight change. Every fixed smooth annular packet satisfies
+Here $*$ is the Hermitian adjoint and $15\alpha/(d+1)<r$. Transport $\Pi_L$ back by the unitary weight change. Every fixed smooth annular packet satisfies
 \begin{equation}\label{eq:rapid}
  (1-\Pi_L)A=O(L^{-m})\quad\text{for every fixed }m
 \end{equation}
@@ -609,7 +625,7 @@ with bounded $F_\pm$. For unit profile combinations and the full Euclidean recor
 \end{enumerate}
 \end{hyp}
 
-The half factors in \eqref{eq:orient} correspond to $\int_{u<v}\chi(u)\chi(v)\,\dd u\,\dd v=1/2$. Convergence of individual entries would not imply the required operator bounds.
+The half factors come from $\int_{u<v}\chi(u)\chi(v)\,\dd u\,\dd v=1/2$. Entrywise convergence alone is insufficient.
 
 Use $d_{ij}=-W_{ij}(b_*)/2$ in \eqref{eq:cal}. Set $\widetilde X=X(1)$ using tree data or signed cumulants at $c_*$, computing $W$ by \eqref{eq:Qc}. Let $a$ be the coefficients of $\Pi_L A$ in the early slots or their conjugates in the late slots, zero elsewhere. Define
 \begin{equation}\label{eq:apparatus}
@@ -633,10 +649,9 @@ For measured data the inverse perturbation identity bounds the error of $(C^\sig
 Finally $\mathbb X(A)-a^\top\widetilde X=X_{\rm bare}((1-\Pi_L)A)$. Its derivatives are rapid by \eqref{eq:rapid}, even after all polynomial losses. Undo the projections also on the bare tree with the common term removed. Only then apply \eqref{eq:positive} at $c_*$ to the original profiles. Projected packets may have overlapping angular tails.
 \end{proof}
 
-\section{Why separation and the choice of output matter}\label{sec:limits}
-
+\section{Two changes to the experiment}\label{sec:limits}
 \paragraph{Repeating a packet.}
-Take $X,X,X^\circ,X^\circ$, with $\circ$ reflection from ket to conjugate bra. Assume a real common frame fixed by reflection in which the rows \eqref{eq:force} conjugate under reflection. Then $W_{X^\circ X^\circ}=\overline{W_{XX}}$ and $W_{X X^\circ}$ is real by symmetry. The three bilinear splits at $b>0$ give
+Take $X,X,X^\circ,X^\circ$, where $\circ$ reflects the ket onto the conjugate bra. Assume a reflection-invariant real common frame in which the rows \eqref{eq:force} conjugate under reflection. Then $W_{X^\circ X^\circ}=\overline{W_{XX}}$ and $W_{X X^\circ}$ is real by symmetry. The three bilinear splits at $b>0$ give
 \begin{equation}\label{eq:reflect}
  S_L(b)=\|W_{XX}(b)\|^2+2\|W_{X X^\circ}(b)\|^2 .
 \end{equation}
@@ -646,7 +661,7 @@ For an example, let $X_{\rm e},X_{\rm l}$ read one ket profile with zero area po
     =-\ii r_{\rm t}(\mu_a-\mu_j)\Lambda+o(r_{\rm t}),
     \qquad a,j\in\{\mathrm e,\mathrm l\}.
 \]
-This is an additional dynamical hypothesis. For $X=(X_{\rm e}+\ii X_{\rm l})/(1+\ii)$, conjugating the coefficients on the bra makes the off-diagonal terms add to $r_{\rm t}(\mu_{\rm l}-\mu_{\rm e})\Lambda+o(r_{\rm t})$. Real coefficients would cancel this signal.
+This extra assumption concerns the dynamics. For $X=(X_{\rm e}+\ii X_{\rm l})/(1+\ii)$, conjugating the bra coefficients gives $r_{\rm t}(\mu_{\rm l}-\mu_{\rm e})\Lambda+o(r_{\rm t})$. Real coefficients would cancel this signal.
 
 Assume \eqref{eq:tree} for this list, with the contacts inside the braces, pair forces and inverse on the complement of the common motions bounded respectively by $P^{32},P^{19},P^{20}$ up to slack. These estimates require a separate check for repeated packets. All terms outside \eqref{eq:reflect} together cost $\lesssim P^{10+38+20}$ after scaling. Reflection makes the fourth real, so for some $c_0>0$ and large $L$,
 \[
@@ -655,16 +670,16 @@ Assume \eqref{eq:tree} for this list, with the contacts inside the braces, pair 
 \]
 This conditional divergence leaves the separated test \eqref{eq:criterion} open.
 
-\paragraph{Moving the output.}
-In a Gaussian example take $Z,\bar Z$ on the two histories, with $Z$ a centered circular four-vector of unit covariance. Rotate both pairs $(1,3),(2,4)$ by $thR_\pm/\sqrt J$ in the same sense. The real pair $(R_+,R_-)$ is centered Gaussian with bounded variances, independent of $Z$. For the scaled fourth $K(t)$ in slots $1^+,2^+,3^-,4^-$, only $13|24$ contributes conditionally. Both covariances are the sine of the relative angle. Subtracting disconnected products gives
+\paragraph{Extending the region.}
+Keep the four separated readings in the first region. Suppose the original and extended experiments each admit \eqref{eq:reduction} with the same $\E,h,b_0$ and their own force pairings $S_{1,L},S_{2,L}$. Subtract the expansions and apply Corollary~\ref{cor:two} to the difference. The scaled fourth cumulant is unchanged up to $o(1)$ at two distinct fixed strengths exactly when
 \[
- \frac{K(1)+K(-1)-2K(0)}{2}
- =\frac{J}{h^2}\operatorname{Var}\!\left(\sin\frac{h(R_+-R_-)}{\sqrt J}\right)
- =\operatorname{Var}(R_+-R_-)+o(1).
+ (S_{2,L}-S_{1,L})(0)=o(b_0h^2),\qquad
+ (S_{2,L}'-S_{1,L}')(0)=o(h^2).
 \]
-At a shared output the records coincide. At an internal cut take $R_\pm=k^\top x_\pm$ with cost $\tfrac c2\sum_\pm x_\pm^\top H x_\pm$, $H>0$, plus terms depending only on $x_++x_-$ and the new output. Then $(x_+-x_-)/\sqrt2$ has covariance $(cH)^{-1}$, giving $2k^\top H^{-1}k/c+o(1)$. A joined foam requires the free covariances and absolute errors at all three settings. This test alone cannot determine $K(0)$.
+A common bias can survive both tests. The second expansion needs a new argument because the former output now carries internal motions.
 
-The preparation and detector remain prescribed. Their dynamical selection, forward scattering, refinement independence and unitarity are open.
+\paragraph{Scope.}
+The state and detector are prescribed. Their dynamical selection, transmission of the full response, refinement independence and unitarity remain open.
 
 \pdfbookmark[1]{Guide to the proofs}{guideproof}
 \section*{Guide to the proofs}\label{sec:guide}
@@ -699,14 +714,11 @@ Proposition~\ref{prop:cal} is finite algebra. Check Input~\ref{in:family} for ar
 
 \clearpage
 \section*{Reproducibility}
-In \texttt{JanErikFoss/quantum-gravity}, use the directory\\
-\texttt{papers/einstein-four-wave-interaction/}. The seven Julia programs and replay instructions are pinned at commit
-\begin{center}\small\texttt{1826002420240ba3452ba1363eae9b374c2e62ec}.\end{center}
-Extract \texttt{supplement/controls.zip}. In the extracted \texttt{113-bulk-tensors} directory run the programs in the companion guide with Julia 1.12.3. For example,
-\begin{center}\small\texttt{julia --startup-file=no -t1 -O1 --check-bounds=yes common\_test\_check.jl}\end{center}
-The stellar subdivision test pairs five clamped columns with fifteen geometric tests. It detects failure of \eqref{eq:open} if open rows are deleted. Other controls check the finite shift in Section~\ref{sec:finite}, the polynomial correction \eqref{eq:cal} and the rotation calculation in Section~\ref{sec:limits}. The additional 60 exact checks of \eqref{eq:twoest}, the pair correction and the reflected example are in \texttt{supplement/review.md} at commit
-\begin{center}\small\texttt{2677ba8dadf4a45871c08fc53ac9aa4d36073f51}.\end{center}
-They test signs, coefficients and finite products. None of these checks establishes uniformity in $L$.
+The \href{https://github.com/JanErikFoss/quantum-gravity/tree/1825529e553ad15fd33d7c4ab05c1919f41f08b9/papers/einstein-four-wave-interaction/supplement}{\textbf{companion files and review guide}} are in \texttt{JanErikFoss/quantum-gravity}, directory \texttt{papers/einstein-four-wave-interaction/supplement/}, at commit
+\begin{center}\small\texttt{1825529e553ad15fd33d7c4ab05c1919f41f08b9}.\end{center}
+Extract \texttt{controls.zip}. In the extracted \texttt{113-bulk-tensors} directory run the eight programs listed in \texttt{README.md} with Julia 1.12.3. Start with the right-angle and gauge checks in Section~\ref{sec:setup}.
+\begin{center}\small\texttt{julia --startup-file=no -t1 -O1 --check-bounds=yes four\_waves\_check.jl}\end{center}
+The stellar subdivision test pairs five clamped columns with fifteen geometric tests. It detects failure of \eqref{eq:open} if open rows are deleted. Other checks cover Section~\ref{sec:finite} and \eqref{eq:cal}. The file \texttt{review.md} gives 60 additional exact checks of \eqref{eq:twoest}, the pair correction and the reflected example. These tests verify signs, coefficients and finite products. They do not establish uniformity in $L$.
 
 \paragraph{Authorship and use of AI.}
 Jan Erik Sola Foss directed the research. GPT-6.3 through \mbox{OpenAI Codex} assisted extensively with the mathematics, literature review, code and manuscript. Independent specialist review is pending.
