@@ -1,10 +1,24 @@
 \section{Returning waves and the loss identity}\label{app:back}
 
-We complete the verification of Input~\ref{in:transfer}. There are two distinct tests of the corrected charge. The first measures a complex exchange between different pairs. The second tests the charge against its own response and bounds a positive square. A bound only on the real part of the first would not suffice. We keep the dependence on $p_B=E_g+D^{1/5}$ until the square has been estimated.
+We need two tests of the corrected drive. The first gives a complex exchange between different pairs. The second pairs the drive with its own response to bound a positive square. We keep $p_B=E_g+D^{1/5}$ until the second test closes.
 
 \subsection{Comparison with the volume}\label{sec:actualvolume}
 
-Use the fields of Appendix~\ref{app:reps} before terminal smoothing for $A_*,B_*$. Include the smooth annular motion correction of Section~\ref{sec:cutmotion}, omit the incoming profiles and apply $n=1-w$ inside the cubic. The correction is a strain and does not change the interior linearized Einstein equation. At the caps it is absent. Choose all interior continuations with their changes of cutoff inside the inactive mask. The actual arrays, prior to expanding samples, enter \eqref{eq:lossid} by Sections~\ref{sec:charge} and \ref{sec:transportpoly}. They satisfy the two-error, motion and two-prediction estimates there also on the conjugated test. We verify the remaining steps to \eqref{eq:volume} and \eqref{eq:pastcost}.
+For $z'=z$ or $\bar z$ define the remaining mixed term
+\[
+ B_{\rm mix}(z')=h^{-1}\big(2T_3[hv,hu,Nz']-k_{\rm mix}^{\top}H_{\rm r}z'\big),
+\]
+where $k_{\rm mix}$ includes the factor two. Sections~\ref{sec:charge} and \ref{sec:transportpoly} give the motion, two-prediction and two-error estimates for both last slots. Thus
+\begin{align}
+ g_{c,\rm test}^{\top} Z_g &= B_{\rm mix}(z)+O_{\rm sl}(e),\nonumber\\
+ E_g^2&=\operatorname{Re} B_{\rm mix}(\bar z)+O_{\rm sl}(e),\qquad
+ e=D^{-563/800}p_B+D^{-1/2}.\label{eq:lossid}
+\end{align}
+Forces are extended by zero on eliminated slots. Expand the two incident slots in \eqref{eq:corrected} for the first line. For the second use $E_g^2=\operatorname{Re}(Z_g^*H_0 Z_g)$ and the projected full equation. The projection drops against the section. Apply the same expansion on the last retained array. The correction is $H_{\rm r}\bar z$, even if $\overline{H_{\rm r}z}$ differs. In particular one may not impose a new homogeneous shared equation on this test.
+
+Use the fields of Appendix~\ref{app:reps} before terminal smoothing for $A_*,B_*$. Include the smooth annular motion correction of Section~\ref{sec:cutmotion}, omit the incoming profiles and apply $n=1-w$ inside the cubic. The correction is a strain and does not change the interior linearized Einstein equation. At the caps it is absent. Choose all interior continuations with their changes of cutoff inside the inactive mask. Keep the sample normalization $C_h$ of Section~\ref{sec:star} also on the caps. The geometric sample maps are real at the reference. For the second test conjugate only the retained samples in the last slot and the driven reset field $B_*$.
+
+\paragraph{Terminal comparison.}
 
 On the active past patch split each restored profile at $a=D^{-2}$ by a smooth function $\theta$ one near the past and zero beyond $2a$. For $p_a$ keep the actual incoming coefficients and samples, the spin image of $\theta P_{\rm in}$ and zero shared data. Use the analogous $r_a$ for the driven profile. Retain $(1-\theta)P_{\rm in}$ in the smooth metric temporarily. In units of the corresponding $K_F$ its gradient plus scaled mass and its second derivative norm cost respectively
 \[
@@ -15,13 +29,43 @@ On the active past patch split each restored profile at $a=D^{-2}$ by a smooth f
 \]
 by the slice bounds in Section~\ref{sec:clamping}. Outside the active patches the prediction is rapid. The first-derivative continuum cubic changes by at most $K_AK_B D^{-33/10}$, using $1/D$ on the prediction against the possible mass factor $D$.
 
-At scale $h$ the near arrays cost $c_a K_F$ in laboratory norm by the same estimates. In the notation of the terminal comparison in Appendix~\ref{app:transfer}, now $e_0=h^2/\delta$ per unit $K_F$. The errors cost $e_0 K_A,(e_0+h)K_B$ by nodal realization and the mask commutator. The larger error is distant from the past. Use a logarithmically enlarged terminal past collar and a narrower prediction cutoff inside it. In a product with at least one other smooth lift that cutoff has no effect by private locality. When both other slots are nonsmooth retain the actual prediction samples. The single shared equation is carried by the last difference, and its acceleration cancels exactly once by \eqref{eq:row}. The remaining two-input gradient costs $K_F/(D\delta)$ by the derivative bounds, including the term with two derivatives on the prediction since $\delta^{-1}\ge D$. Two defects use \eqref{eq:rawlocal}. This proves the terminal tests before taking real parts.
+At scale $h$ the near arrays cost $c_a K_F$ in laboratory norm by the same estimates. Here $c_a=\sqrt{a R_p/M}$ and $e_0=h^2/\delta$. The errors cost $e_0 K_A,(e_0+h)K_B$ by nodal realization and the mask commutator. The larger error is distant from the past. Use a logarithmically enlarged terminal past collar and a narrower prediction cutoff inside it. In a product with at least one other smooth lift that cutoff has no effect by private locality. When both other slots are nonsmooth retain the actual prediction samples. The single shared equation is carried by the last difference, and its acceleration cancels exactly once by \eqref{eq:row}. The remaining two-input gradient costs $K_F/(D\delta)$ by the derivative bounds, including the term with two derivatives on the prediction since $\delta^{-1}\ge D$. Two defects use \eqref{eq:rawlocal}. Except for the two-profile contact their total cost is at most
+\[
+ \frac{K_AK_B}{D}\left(\frac{c_a+e_0+h}{\delta}
+       +\frac{e_0(c_a+e_0+h)}{h^2}\right)\lesssim D^{-13/10}p_B.
+\]
+Indeed $K_AK_B\asymp D^{3/2}p_B$ and $D^{1/2} c_a/\delta\asymp D^{-13/10}$. The larger mask error does not meet $p_a$.
 
-For the dyadic comparison of Appendix~\ref{app:transfer}, \eqref{eq:repbands} gives precisely the weighted local bounds $s\min(1,s/\delta)K_F$, including any fixed number of rescaled derivatives by kernel differentiation. The retained profile has gap $a$ at the past and the second derivative bound above. The terminal mass and gradient changes cost $e_0 K_F$ and $(h/\delta)K_F$ by zero moments and first-order subtraction respectively. On the mesh use \eqref{eq:row} with the finer increment free. The coarser second derivative costs at most $D K_G/t$ so the prediction factor gives the required $K_G/t$ row bound. The common collars have zero shared equation. To cut both fields away from the future within the common collar, compare on the two matched surfaces before and after cutting. Changed complete gradients are identical with opposite signs, open rows cancel and the acceleration sees zero shared equation. This applies with the conjugated real geometric lift as well.
+\paragraph{From mesh to volume.}
+Pair dyadic lengths $h\le s\le t\le1$, with a base at one. On enlarged boxes of side $s$ measure a field by local suprema of its derivatives through a fixed high order, weighting order $j$ by $s^j$. For an increment of that scale, \eqref{eq:repbands} gives precisely the two-norm bounds with box weights $s^4$, namely $s\min(1,s/\delta)K_F$, including any fixed number of rescaled derivatives by kernel differentiation. The retained profile has gap $a$ at the past and the second derivative bound above. The terminal mass and gradient changes cost $e_0 K_F$ and $(h/\delta)K_F$ by zero moments and first-order subtraction respectively. On the mesh use \eqref{eq:row} with the finer increment free. The coarser second derivative costs at most $D K_G/t$ so the prediction factor gives the required $K_G/t$ row bound. The common collars have zero shared equation. To cut both fields away from the future within the common collar, compare on the two matched surfaces before and after cutting. Changed complete gradients are identical with opposite signs, open rows cancel and the acceleration sees zero shared equation. This applies with the conjugated real geometric lift as well. Put $\mu(s)=\min(1,s/\delta)$. The base costs $D K_F$. Transferring the coarser estimate to finer boxes by summing weights costs at most $D t K_G$. In the volume move both derivatives off the finer increment. The past trace vanishes and the common future fluxes cancel. Thus both the mesh and volume pairings cost $\lesssim K_F K_G\mu(s)s/t$ when the finer factor is an increment.
 
-For clarity, the consistency argument on each enlarged box of size $s$ uses only the complete internal fans in Section~\ref{sec:vertices}. Rescale the coordinates by $s$ and the three fields by their local rescaled derivative bounds. In these units the interpolation argument of Proposition~\ref{prop:vertices} gives weak error $O(h/s)$: the linear interpolant pairs its distributional curvature with the smooth test, the normal-coordinate quadratic term gives the curvature at the center and the angle remainder costs $O((h/s)^3)$ per hinge. The finite shapes give uniform bounds under the fixed number of parameter derivatives. Replacing geodesic by integrated straight squared lengths costs $O((h/s)^2)$ in mesh units against an angle of the same order by Schl\"afli. A bounded number of stars suffices when $h/s$ is bounded below. In using a local partition place the test on the free variation with its derivatives measured at scale $s$, summing the partition back before integrating by parts. Restoring the area factor $s^2$ and $D^{-1}$ on the prediction gives the stated consistency bound without requiring periodicity here. Thus the dyadic comparison yields \eqref{eq:volume}.
+The consistency argument on each enlarged box of size $s$ uses only the complete internal fans in Section~\ref{sec:vertices}. Rescale the coordinates by $s$ and the three fields by their local rescaled derivative bounds. In these units the interpolation argument of Proposition~\ref{prop:vertices} gives weak error $O(h/s)$. The linear interpolant pairs its distributional curvature with the smooth test, the normal-coordinate quadratic term gives the curvature at the center and the angle remainder costs $O((h/s)^3)$ per hinge. The finite shapes give uniform bounds under the fixed number of parameter derivatives. Replacing geodesic by integrated straight squared lengths costs $O((h/s)^2)$ in mesh units against an angle of the same order by Schl\"afli. A bounded number of stars suffices when $h/s$ is bounded below. In using a local partition place the test on the free variation with its derivatives measured at scale $s$, summing the partition back before integrating by parts. Restoring the area factor $s^2$ and $D^{-1}$ on the prediction gives the consistency error per box as $O(s^2(h/s)D^{-1})$ times the two local suprema. Summing gives
+\[
+ \frac{h s}{D}s^{-4}(s\mu(s) K_F)(D t K_G)
+     = K_FK_G\mu(s)h t/s^2.
+\]
+Take the lesser of the two estimates. Since
+$\mu(s)\min(s/t,ht/s^2)\le\mu(s)\sqrt{h/s}\le\sqrt{h/\delta}$,
+the total cost is $\lesssim K_AK_B(\sqrt{h/\delta}+hD)$, including the two bases by consistency alone. Removing terminal smoothing costs $\lesssim (h/\delta)K_AK_B$. These terms cost at most $O_{\rm sl}(D^{(5-d)/4}p_B)$. Thus
+\begin{equation}\label{eq:volume}
+ B_{\rm mix}(z')=2\cC(V,A_*,n B_*')+2C_h(v,p_a,r_a)+O_{\rm sl}(D^{-13/10}p_B),
+\end{equation}
+where primes specify the choice of last argument and $n=1-w$ acts inside the cubic.
 
-Finally narrow only $p_a$ to depth $C h\log^2 L$, preserving the actual incoming coordinates. Its difference is free in \eqref{eq:row}. On its support replace the other profile by the cut integrated metric and the prediction by its geometric lift with cutoffs closer to the past. Thus the narrowing costs $K_AK_B c_a/(D\delta)$ without differentiating the narrow cutoff. The actual graphs differ from the planes by $O(h)$ and the profiles are homogeneous here by construction. Section~\ref{sec:reset} and the bounded local sample maps therefore allow the weighted trace proof of \eqref{eq:pastcost}. The resulting bound for both versions of the comparison is
+\paragraph{The incoming trace.}
+Finally narrow only $p_a$ to depth $C h\log^2 L$, preserving the actual incoming coordinates. Its difference is free in \eqref{eq:row}. On its support replace the other profile by the cut integrated metric and the prediction by its geometric lift with cutoffs closer to the past. Thus the narrowing costs $K_AK_B c_a/(D\delta)$ without differentiating the narrow cutoff. The actual graphs differ from the planes by $O(h)$ and the profiles are homogeneous here by construction. Use $|v|\lesssim\Omega/D$ with the wave weight of Section~\ref{sec:mixends}.
+On a plane $t=t_0+\xi\cdot x$ with $|\xi|\le 1-\epsilon_0$ for fixed $\epsilon_0>0$, a homogeneous shell $r$ of profile norm $p$ has spatial two-norm $\lesssim p/\sqrt r$ and gradient norm $\lesssim\sqrt r\,p$. Indeed $q\mapsto q\pm|q|\xi$ has Jacobian bounded away from zero and the transmitted wave carries the inverse frequency. On $|x|=l\asymp D$ the integral of $\Omega$ in $l$ is bounded by the slope margin. For the plane field $F$ with a smooth radial cutoff the fundamental theorem applied to $|l F(l\theta)|^2$ gives
+\[
+ \int\Omega |F|^2\,\dd^3x
+ \lesssim\int\sup_l |l F(l\theta)|^2\,\dd\theta
+ \lesssim\|F\|_2(\|\nabla_{\rm plane}F\|_2+D^{-1}\|F\|_2)\lesssim p^2 .
+\]
+Here $rD\gg1$. Apply this on parallel planes and to derivatives through order three with the extra $r^j$ per derivative. Scaled Sobolev embedding on spacetime balls of radius $h$, bounded overlap and $hQ\ll1$ transfer the bound to sample suprema in the enlarged thin layer. The weighted sample norms cost $\lesssim\sqrt h\,p_F$. Split the wave weight between them in the local cubic bound. This proves
+\begin{equation}\label{eq:pastcost}
+ |C_h(v,p_a,r_a)|\lesssim D^{-13/10}p_B+h^{-1}D^{-1}p_Ap_B
+ =D^{-13/10}p_B+D^{-1/2}p_B .
+\end{equation}
+Substituting into \eqref{eq:lossid} yields
 \begin{align}
  g_{c,\rm test}^\top Z_g&=2\cC(V,A_*,n B_*)+O_{\rm sl}(D^{-1/2}p_B),\nonumber\\
  E_g^2&=\operatorname{Re}\big(2\cC(V,A_*,n\overline{B_*})\big)
@@ -36,9 +80,9 @@ The dual motion projection of $g_c$ has norm $\lesssim hD$. To see this, test wi
 
 Use the interior proof of \eqref{eq:loadsmall} on tests a fixed laboratory distance from the ends. Keep the original tests away from the thin layer throughout the unit mesh convolution. There we may replace $q_*$ by $hD$. Modulo a strain the smoothed hinge metric differs from the representative by $O(p_F)$ in mesh two-norm by Lemma~\ref{lem:reconstruction} and Section~\ref{sec:clamping}. Scaling a test as $\varphi(hY)$ and multiplying the mesh pairing by $h$ gives \eqref{eq:weakin}, with $D^{-1}\|\varphi\|_2$ sufficient for the lower order part in the parentheses. The second derivative error costs $h p_F\|\nabla^2\varphi\|_2$.
 
-For the half difference through the future take the same geometric variation on both copies including the common open variables. By Section~\ref{sec:coercivity} its only nonzero uncharged rows are the opposite internal angle derivatives. By symmetry against the actual solution, the incident mark is absent and the common prediction drops out, while the driven pairing costs $\lesssim hD\|t_y\|_2$ by the preceding projection estimate. The reset profiles are rapid here. The difference has zero boundary edge increments by reconstruction, with the spin and angle errors of Section~\ref{sec:twolengths}. Apply Lemma~\ref{lem:fan} on the zero extension. The unit extension of the quadratic fits in Section~\ref{sec:clamping} through the graph, tapered outside as in Appendix~\ref{app:hinge}, gives a single $H^1$ displacement across the cap. These are the three assertions of Input~\ref{in:match}. In particular the open angle derivatives on the difference side of reciprocity are included. Lemma~\ref{lem:weak} applies with $\ell_A=0$ and $\ell_B\lesssim D$.
+For the half difference through the future take the same geometric variation on both copies including the common open variables. By Section~\ref{sec:coercivity} its only nonzero uncharged rows are the opposite internal angle derivatives. By symmetry against the actual solution, the incident mark is absent and the common prediction drops out, while the driven pairing costs $\lesssim hD\|t_y\|_2$ by the preceding projection estimate. The reset profiles are rapid here. The difference has zero boundary edge increments by reconstruction, with the spin and angle errors of Section~\ref{sec:twolengths}. Apply Lemma~\ref{lem:fan} on the zero extension. The unit extension of the quadratic fits in Section~\ref{sec:clamping} through the graph, tapered outside as in Appendix~\ref{app:hinge}, gives a single $H^1$ displacement across the cap. These are the three assertions of Estimate~\ref{in:match}. In particular the open angle derivatives on the difference side of reciprocity are included. Lemma~\ref{lem:weak} applies with $\ell_A=0$ and $\ell_B\lesssim D$.
 
-Use \eqref{eq:loadsmall} with the original larger $q_*$ globally, for which $\sqrt M q_*\asymp D^{1/5}\le p_B$. Lemma~\ref{lem:work} and its clamped correction give all strip bounds of Input~\ref{in:trace} with the actual $p_B$. The active patches are planar to $O(h)$ by Section~\ref{sec:examplemesh}. The free prediction has \eqref{eq:ray} off the strips, with the exit displacement rapid there. The exit construction has fixed nonzero tangential bands, is common and is a strain in its patch. Hence the wave, its derivatives and the sharp cutoffs have the required strip properties. We have yet to bound $p_B$ from above.
+Use \eqref{eq:loadsmall} with the original larger $q_*$ globally, for which $\sqrt M q_*\asymp D^{1/5}\le p_B$. Lemma~\ref{lem:work} and its clamped correction give all strip bounds of Estimate~\ref{in:trace} with the actual $p_B$. The active patches are planar to $O(h)$ by Section~\ref{sec:examplemesh}. The free prediction has \eqref{eq:ray} off the strips, with the exit displacement rapid there. The exit construction has fixed nonzero tangential bands, is common and is a strain in its patch. Hence the wave, its derivatives and the sharp cutoffs have the required strip properties. We have yet to bound $p_B$ from above.
 
 \subsection{Returning fixed frequencies}\label{sec:reflected}
 
@@ -65,9 +109,23 @@ Finite propagation preserves the future gap by strict slope. Cut time from zero 
 
 At the transition of $n$ we also need the potential, which is sensitive to the section. As in Appendix~\ref{app:local} its annular adjoint on a unit test is a strain. The compactly cut nodal displacement pairs to zero with the actual spin section. The removed exterior motion is absent here. The integrated edge interpolant costs $O(hK_B)$ on the restored metric by local constant subtraction and terminal comparison, $O(h)$ on the smooth test. The former has mass at most $D K_B$. The simplex spin metric gives the Frobenius pairing and moving the first-jet period difference onto the smooth test costs $O(h D K_B)$. Removing the profile now gives the required $hD K_B+p_B\sqrt{D R_p}\lesssim D^{-4}K_B$.
 
-\begin{corollary}\label{cor:checkedreturn}
-On the prepared family the regular phase expression tends to $\E$.
+\subsection{Closing the estimate}
+
+\begin{corollary}[Loss and complex exchange]\label{cor:checkedreturn}
+For the prepared family,
+\[
+ E_g\lesssim D^{-27/200},\qquad
+ |g_{c,\rm test}^\top Z_g|\lesssim D^{-27/100}.
+\]
+Consequently Estimates~\ref{in:transfer}--\ref{in:match} hold.
 \end{corollary}
 \begin{proof}
-All estimates just obtained are homogeneous in the driven budget or use only its lower bound and polynomial growth. Apply Proposition~\ref{prop:local} and the ordered estimate \eqref{eq:orderedvolume} on each of the two tests in \eqref{eq:twotests}, retaining $K_B$. Thus Corollary~\ref{cor:loss} first gives the bound on $E_g$, then \eqref{eq:budgets} and item 2 of Input~\ref{in:transfer} by Proposition~\ref{prop:motion}. This order avoids assuming small loss to prove it. Together with Sections~\ref{sec:mixends} and \ref{sec:reflected} these verify Inputs~\ref{in:transfer}--\ref{in:match}. Apply Theorem~\ref{th:reg}.
+All the preceding estimates use only polynomial growth of $p_B$ and its lower bound $D^{1/5}$. Use the ordered volume estimate \eqref{eq:orderedvolume} before inserting the upper bound on $K_B$. The weak estimate for the conjugate difference follows by testing the original weak equation against the conjugate test, since the linearized Einstein operator is real. The reflected frequency changes sign on both the momentum and the sheet, preserving the group velocity. Use the union of the tangential bands and their reflections. The potential has real kernel. The two copies of $V$ still agree, and the displacement identity is multilinear. Hence the same argument applies to each ordered term, even for the conjugated driven slot. This proof needs the ordered estimates before extraction of four distinct labels.
+
+Apply Proposition~\ref{prop:local} and \eqref{eq:orderedvolume} to each line of \eqref{eq:twotests}. Since $K_AK_B=D^{3/2}p_B$, each volume and its error cost $\lesssim a_1p_B$ with $a_1=D^{-1/2}\rho^3$. Thus
+\[
+ E_g^2\lesssim a_1(E_g+D^{1/5}),\qquad
+ E_g\lesssim a_1+\sqrt{a_1D^{1/5}} .
+\]
+The second inequality follows by absorbing the linear term, allowing arbitrarily small power losses. It gives $p_B\lesssim D^{1/5}$, so the first line of \eqref{eq:twotests} gives the asserted complex pairing bound. In particular \eqref{eq:budgets} holds. In the exterior square the $r_c$ term now tends to zero by Proposition~\ref{prop:motion}. Each of the three remaining pairings equals twice its ordered volume up to $o(1)$ by \eqref{eq:volume} and \eqref{eq:pastcost}. This gives the factor six with the stated polarization. This proves item 2 of Estimate~\ref{in:transfer}. Proposition~\ref{prop:interior} and Proposition~\ref{prop:local} supply items 1 and 3. The strip and weak tests above now apply with the asserted upper bound on $p_B$. This completes the proof of Theorem~\ref{th:reg}.
 \end{proof}

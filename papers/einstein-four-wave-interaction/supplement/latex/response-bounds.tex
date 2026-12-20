@@ -1,6 +1,6 @@
-\section{Frequency bounds for the actual finite solutions}\label{app:bands}
+\section{From the incident waves to the interior tree}\label{app:bands}
 
-We verify the incident, reciprocal and forced-response tests of Sections~\ref{sec:collision}--\ref{sec:return}. There is no periodic boundary condition on the finite inverse. Write $r_0=L^{-1+\nu}$, $\lambda=L^{-1+\nu}$ with arbitrarily small fixed $\nu>0$. We use finitely many nested boxes between the source and a small fixed fraction of $c_1D$. Enlarge each annulus by fixed factors before using a bound, shortening the plateau accordingly.
+Use nested spin masks $w,W$, with $W=1$ on a macroscopic neighborhood of $\operatorname{supp}w$. On buffered periodic extensions divide incident spins by $h$ and use laboratory norms with site volume $V_0h^4$. The inverse still acts on the finite region. Write $r_0=\lambda=L^{-1+\nu}$ with arbitrarily small fixed $\nu>0$. Use finitely many nested boxes between the source and a small fixed fraction of $c_1D$. Enlarge annuli by fixed factors before applying estimates, shortening the plateau accordingly.
 
 \begin{proposition}[Finite frequency tests]\label{prop:bands}
 Let $e$ be the error of $\ii Y$ against its prediction and $t=R_b P_0^{1/2}u$, $\|u\|\le1$. The following are laboratory two-norm bounds on the localized spins or their metric coefficients. Allow also an $O(h)$ particular term on $t$.
@@ -68,10 +68,55 @@ $(\rho')^2 rD\asymp L^{-27}r^3\gtrsim L^{\nu/4}$.
 This proves the high-frequency cutoff for the unforced incident field. No such cutoff on a forced reciprocal field has been used.
 \end{proof}
 
-\subsection{Testing a nonlinear source}
+\subsection{From individual waves to a collision}\label{sec:collision}
 
-\begin{proposition}\label{prop:finiteends}
-Both columns of \eqref{eq:shells} and the response tests of Sections~\ref{sec:resid}--\ref{sec:return} through the comparison of two interior sources hold on the prepared family.
+By Proposition~\ref{prop:incident}, in the central source-free interval the two predictions for a ket leg $Y$ are
+\[
+ \frac{-4\ii}{\gamma}\big(G_{\rm ret}j,\ (G_{\rm ret}-G_{\rm adv})j\big),
+ \qquad j=-\tfrac12\partial_t^2 f .
+\]
+Here $G$ acts by the scalar wave Green function on transverse traceless components. Conjugate and interchange histories for a bra mark. The current is the adjoint electric reading on transverse traceless fields. Indeed $I_2=-p^2/4$ on these components, so the inverse of $-\ii\gamma I_2$ has numerator $-4\ii/\gamma$.
+
+The retarded kernel of $\partial_t^2-\Delta_x$ at frequency $\omega=|q|$ is $\mathbf{1}_{t>0}\sin(\omega t)/\omega$ and the causal difference uses the same sine on the whole line. On the selected frequency its coefficient is $\ii\epsilon/(2\omega)$. Integrating twice by parts against \eqref{eq:label} gives the on-shell current $A(q)$ since $\int\chi=1$. The opposite frequency is rapidly small by integration by parts at $2\omega T$. Thus an early mark supplies the same wave on both histories. A late ket would vanish on the forward history there. After conjugating and swapping the late marks, the forward history carries all four amplitudes $2a_i/(|\gamma||q_i|)$ with measure $\dd^3q_i/(2\pi)^3$, while the other has no late waves. These factors follow from the linear prescription alone.
+
+Use the prediction and differentiated product bounds proved just below. In particular, the contact divided by $V_0 h^2$ and the cubic row divided by $h^2$ have kernel sums $O(\max(1,r_i)^2)$ on the input bands. For the contact leave its masked slot free. On the other columns the same affine cancellation applies by Proposition~\ref{prop:vertices}. Each restored hard correction already pays the two powers of mesh frequency.
+
+On bounded bands $\|e_r\|_4\lesssim r\|e_r\|_2$ by the four-dimensional frequency volume, with $r=r_0$ at the bottom. Thus replacing the errors costs $o(1)$ by H\"older on four $L^4$ fields for the contact and on two for the $L^2$ current. Above a sufficiently large constant,
+\[
+ r\|e_r\|_2\lesssim L^{1-d}\sqrt Q+\sqrt D/Q
+ \lesssim L^{1/10-d/2},\qquad
+ \|e_r\|_\infty\lesssim r^2\|e_r\|_2\lesssim\sqrt D .
+\]
+In a contact or a current filtered to fixed output frequencies the two largest high bands must be comparable by momentum addition, up to rapid mask tails. Put them in $L^2$, charging one derivative to each, and the others in supremum. Even with two supremum factors this tends to zero. For the current use the bounded $L^1$ to $L^2$ norm of the fixed smooth output filter. Band sums cost at most logarithms.
+
+Hence the masked scaled contact changes by $o(1)$. For $f_{ij}$ the two incident factors $h$, the cubic factor $h^2$ and the definition $h^{-1}L_r^\top t_{ij}$ give $h^3$ per site. Thus on the smooth non-null band enclosing the predicted pair sums the counting norm is $O(h)$ and replacement costs $o(h)$, with a power margin. The inverse there costs $O(h^{-2})$. A single replacement in the exchange therefore costs $o(1)$. For the remaining predictions localize the products to the collision box and apply Proposition~\ref{prop:quotient}. Both terms have normalization
+\[
+ h^{-2}\,h^4\,(V_0h^2)\,(V_0h^4)^{-1}=1.
+\]
+
+For clarity, the window limit here is a distributional limit. The differential of $(q_i,q_j)\mapsto k_i+k_j$ has rank four. A left null vector would have spatial part equal to its time component times both signed unit directions, impossible by the pair margin. Compactness gives a finite set of submersion charts. In each, pushing smooth data to the sum variables gives a smooth density by integration in the other variables. The Fourier transform of a dilated smooth spatial and temporal cutoff equal to one near the origin converges on such densities to $(2\pi)^4\delta^{(4)}$. This follows by rescaling the transform and dominated convergence. For two windows use two such convolutions and the smooth inverse between them. At shifted momenta the Ward cancellation need only hold in the limit. The divided metric rows and the rescaled inverse are uniformly smooth on these patches by the Taylor bounds of Section~\ref{sec:quotient}, so vanishing shifts recover the conserved contraction. The pair margin keeps every sufficiently small shift non-null. The remaining shifts, including nonzero reciprocal lattice images in period summation, cost rapid tails by smoothness and polynomial bounds. This argument uses neither pointwise convergence of a delta sequence nor inversion on the null cone.
+
+\subsection{Testing the residual through the whole region}\label{sec:resid}
+
+Form the main source on each history from the two predictions with its mask and a smooth frequency cutoff equal to one near their pair sum and supported on the enlarged non-null band. Truncate in the larger buffer at rapid cost. Write $F$ for the actual masked force minus this source, or for a detector residual as in \eqref{eq:pivot} below. Set $Z=R_b F$ with the full stationary lift and $P_0=\operatorname{Re}H_0\ge0$ in real coordinates. A reduced spin force is extended by zero on eliminated slots. Measure a force by $\delta_r=\|F_r\|_2/h$ and a response by $h\|Z_r\|_2$ in laboratory bands $r$ of a smooth partition with bounded overlap. Use enlarged bands for testing. These conventions give the original counting pairing. Put
+\[
+ r_0=L^{-1+\nu},\qquad q=d/2+2/5,\qquad m=3/4-d/2,
+\]
+with arbitrarily small fixed $\nu>0$ and $Q=L^q$. Use the upper estimate as soon as the preparation margin is lost.
+
+\begin{proposition}[Residual forces]\label{prop:finiteends}
+For either mask the normalized forces $\delta_r$ satisfy
+\begin{equation}\label{eq:shells}
+\begin{array}{c|cc}
+ &\text{phase residual}&\text{detector residual}\\ \hline
+ \text{low, including zero}& L^{2-d}\max(r,r_0)^2 & L^{-d}\\
+ \text{fixed annuli}& L^{3/2-d/2}&L^m\\
+ 1\ll r\lesssim Q &
+ L^{1-d}r^{3/2}+\min(1,r^2L^{1/5-d}) & L^{-d}r^{3/2}\\
+ r\gtrsim Q & 1 &L^{-1/2}
+\end{array}
+\end{equation}
+with slack. Use a bottom ball of radius $O(r_0)$ and dyadic annuli above it.
 \end{proposition}
 \begin{proof}
 \emph{Differentiation.} Use the straight coordinates of Section~\ref{sec:vertices}. On compatible data they are linear in the squared edge increments. In every nearby constant background the spin gradient vanishes on the background and its derivative kills the edge integrals of an affine metric. The latter are the endpoint variations of a quadratic displacement, raising its index in that background. The same assertions hold for the centered angle tensor. Differentiate in constant backgrounds. This kills the zero and first Taylor coefficients in all the input momenta with one spin slot free. At maximum input frequency $s$ the resulting symbol is $O((hs)^2)$, also for fixed orders of differentiation in rescaled variables, using $r_0$ at the bottom. A restored hard correction on any leg already has this factor, including the particular forcing on a fixed band. This proof does not drop accelerations in a nonlinear displacement parametrization.
@@ -82,7 +127,15 @@ After extracting these factors the kernels have bounded absolute sums in the ind
 
 \emph{Low and fixed outputs.} Comparable soft errors at scale $s$ have $\delta_1'\lesssim s^2(L^{-6}/s)^2$, including the bottom with slack. Filtering at radius $r$ gives the additional $\max(r,r_0)^2$ in two-norm by Fourier volume. For separated scales the larger determines the output. Sum the smaller suprema by four-dimensional Bernstein to obtain $L^{-6}s$ and hence the same two-norm bound directly. A comparable error against a prediction costs $\sqrt D L^{-13}$ in one-norm. On fixed outputs the full soft error supremum $\lesssim L^{-6}$ costs $L^{-11/2}$ against the prediction. These estimates use Proposition~\ref{prop:bands}.
 
-\emph{Large outputs.} With $x=\log_L s$ and the two choices of $(y,z)$ in Section~\ref{sec:resid}, direct substitution through $x=9+O(\nu)$ gives, to $O(\nu)$,
+\emph{Large outputs.} For $x=\log_L s$, write $L^y,L^z$ for the bounds on the incident error and the near-cone reciprocal field in Proposition~\ref{prop:bands}. Thus
+\[
+ (y,z)=
+ \begin{cases}
+ (1-d-x/2,(1-x)/2)&\text{prepared},\\
+ (1/2-2x,d-2x)&\text{upper}.
+ \end{cases}
+\]
+Direct substitution through $x=9+O(\nu)$ gives, to $O(\nu)$,
 \[
  2x+y\le1/2,\qquad y+(3x-1)/2\le-3,\qquad
  2x+2y\le-69/5 .
@@ -93,13 +146,35 @@ Use the upper pair as soon as a fixed enlargement reaches the transition. The se
 \]
 Indeed use strip volume on the near part and $(r^3\sigma)^{1/2}hr/\sigma$ on the others, throughout the relevant frequency range. The exponent is at most $49/5$ with slack. A separate $O(h)$ term can always be paired in two-norm. This verifies all the phase tests including those needed for the angular estimate in Lemma~\ref{lem:loss}.
 
-\emph{Ordered detector.} Use the ten-column frame through zero in Proposition~\ref{prop:bands}, augmented by the internal motions. Its smooth hard pivot gives \eqref{eq:pivot}. The complement is orthogonal to all local motions since translation strains are integrated columns. Test against globally spin-normalized motions cut off beyond the tube. Their velocity cost $O(M)$ and the polynomial finite inverse preserve rapid tails, proving the required projection and lifting assertions.
-
-For zero area power the hard row of the residual is rapid. Its integrated rows gain $O(h^2(s^2+r^2))$ by the two-input angle cancellation and the $O((hr)^2)$ hard coupling. On an internal motion $p$ at one vertex the pivot contributes zero. Fit the incident metric on all stars meeting the stencil by \emph{one} affine metric there. Extend its quadratic displacement $q$ with translation removed through this finite neighborhood, then cut it off. Its local size is bounded by the field envelope and the Taylor and restored column errors cost $O((hs)^2)$, retaining the fixed particular term separately. For the centered curvature $D_n$, flatness gives
-\[
- D_n''[p,q]=-D_n' k(p,q)
-\]
-with $k$ the spin acceleration of the two developments, supported locally. Sum over all anchors against the label. The transpose stencil gains $h^2$ by the moment proof in Proposition~\ref{prop:bands}. The common fit makes the acceleration independent of the anchor. Taylor's integral formula gives the same rescaled symbol bounds for the error. For nonzero area powers the extra terms retain a linear curvature on the incident or output leg. On the output even a hard spin gains $(hr)^2$ by the moment identity, and on the incident leg use $(hs)^2$. This proves the residual product test of Appendix~\ref{app:detector}, with the undifferentiated bound there for $v$. Its product estimates now give the detector column. For a third mark derivative each surviving term retains a curvature derivative since the reference reading is zero. The same Taylor argument applies, with two derivatives on the maximum band, bounded in two-norm by $\sqrt D$. The other two four-norms are bounded by the prediction estimate and Bernstein on the errors. The label costs $L^{-1}$ in supremum.
-
-\emph{Forced solution.} Apply Lemma~\ref{lem:loss}. The projection calculation of Section~\ref{sec:regularfinite} gives \eqref{eq:extload}, with zero right side on the nonspin rows. Lemma~\ref{lem:finiteinv} gives the global bound $h(M^{3/2}L^{-6/5}+M^2h)$. Repeat the conserved dual test above on $Z$. Its loss and private defects cost $a_0=L^{-6/5}+h$. In the reversed pairing the spin right side costs $O(h)$ and the sampled probe costs $O(h^{-1}D/r)$ by the slice bound and bounded shear. Include the small spatial fraction by off-cone inversion. Restoring columns with the $O(h^2)$ laboratory particular term gives $\sqrt{D/r}\,a_0+D/r+r^{-2}$ on fixed through prepared radii. The double curl estimate gives $h^{-1}r^{-2}a_0$ above them. These are the forced bounds of Section~\ref{sec:return}. The finite local inverse argument of Section~\ref{sec:quotient} applies to each predicted end by exponential private locality and Lemma~\ref{lem:finiteinv}. Thus two interior ends include the response of the finite inverse, with its actual motion constraint.
+\input{measurement-tests.tex}
 \end{proof}
+
+\begin{lemma}[Residual loss]\label{lem:loss}
+$\|F\|_2\lesssim h$ and $\|P_0^{1/2} Z\|_2\lesssim L^{-6/5}$. For a detector the second bound improves to $L^{-13/10}$.
+\end{lemma}
+\begin{proof}
+The force estimate follows from \eqref{eq:shells}. Use transpose symmetry against $t$ for the second. On the phase bottom, low annuli and fixed bands the exponents are at most $3/2-d/2+2\nu$, $2-d+(d+1)/2$ and $2-d/2$, respectively. The detector bottom and low ball together cost $L^{3/2-d/2}$ by the global estimate. Its other three exponents are bounded by
+\[
+ m+1/2,\qquad -d+1/2+q,\qquad -1/2+d-2q=-13/10 .
+\]
+For the large phase bands the nonprediction term costs at most $L^{-2}$ by the reciprocal norm. The much smaller output test gains more than $L^{-6/5}$ by addition of the stated powers.
+
+For a large error paired with a prediction take dyadic prediction widths $a$ from $\lambda$ to one and reciprocal distances $\sigma\ge\lambda$, using $\sigma=\lambda$ for the innermost strip. In this convolution, fix either the large input or the large output. Squaring the cone relation shows that the two signed directions have squared angular separation $O(B)$, $B=\max(a,\sigma,\lambda)$, since the small momentum has size comparable with one and the cross term has size $r$ times the squared separation. Thus the angular area costs $O(B)$. The two time intervals intersect in lengths at most $O(\min(a,\sigma))$ or $O(\min(a,\lambda))$, respectively. Both row integrals of the absolute kernel are $\lesssim\sigma$ since $B\min(a,\sigma)/a\le\sigma$ for $\sigma\ge\lambda$. Cauchy--Schwarz with this kernel gives the same operator bound. Use $\sigma=\lambda$ on the near strip. The exponents, up to $O(\nu)$, are
+\[
+ 2x+y+z-1\le\max(1/2-d+q,d-1/2-2q),\qquad
+ 3x+y-d\le\max(1-2d+5q/2,1/2-d+(2d-1)/3).
+\]
+Both are at most $-13/10$. Logarithmic sums and the arbitrarily small strip slack give the claim.
+\end{proof}
+
+\subsection{Returning to an interior or exterior source}\label{sec:return}
+
+For the forced solution $Z$, Section~\ref{sec:regularfinite} gives bounded motion projections. Tested from beyond a macroscopic gap, the cutoff projections have $j$th period differences $O_j(M^{-j})$ per unit exterior load. Lemma~\ref{lem:finiteinv} makes $bD_s Z$ negligible on the $h^2$ scale. Thus
+\begin{equation}\label{eq:extload}
+ \|H_0 Z\|_2\lesssim h,\qquad \|H_0 Z\|_{2,\mathrm{ext}}\lesssim h^2 .
+\end{equation}
+Indeed $H_0 Z=F-D_s(EE^\top+UA^{-1}U^\top)F-bD_s Z$ by \eqref{eq:blocks}. Outside a macroscopic gap test the two projections by transpose. Above the bottom ball the Fourier norm of the cutoff projection gains $(Mr_0 h)^{-j}$ by the difference bound. In the ball its pairing costs at most $hL^{2-d}r_0^2$ for the phase and $hL^{-d}$ for the detector. This proves \eqref{eq:extload} with arbitrarily small slack. A zero exterior right side would be an unjustified simplification.
+
+Lemma~\ref{lem:finiteinv} gives the global bound $h(M^{3/2}L^{-6/5}+M^2h)$. Repeat the conserved dual test above on $Z$. Its loss and private defects cost $a_0=L^{-6/5}+h$. In the reversed pairing the spin right side costs $O(h)$ and the sampled probe costs $O(h^{-1}D/r)$ by the slice bound and bounded shear. Include the small spatial fraction by off-cone inversion. Restoring columns with the $O(h^2)$ laboratory particular term gives $\sqrt{D/r}\,a_0+D/r+r^{-2}$ on fixed through prepared radii. The double curl estimate gives $h^{-1}r^{-2}a_0$ above them.
+
+Consequently $F'{}^\top Z=o(1)$ for either residual. For the low part, the larger column of \eqref{eq:shells} times the global bound costs at most $L^{2-d}(L^{(d+3)/2-6/5}+L^2)$. Fixed annuli cost at most $L^{5/2-d/2}$. In the large prepared range the first term of the phase bound is $\lesssim L^{8/5-d/4}$, sufficient even against $O(D)$. For the minimum use $L^{4+1/5-d}$ through $r=L^2$ and decay of the response above it. The upper response is $\lesssim L^{-2}$. A non-null main end uses transpose and its fixed-band inverse at cost $\lesssim h\,h^{-2}h L^{3/2-d/2}$. These arguments control the complex product, including its imaginary part.

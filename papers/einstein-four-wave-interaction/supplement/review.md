@@ -2,64 +2,63 @@
 
 [Paper overview](../README.md) · [Computational controls](README.md)
 
-Corollary 29 is the main claim to audit. It applies the three general theorems to a single prepared family at $d=14$. The manuscript gives the argument in full, including a real counting integral with fixed spin apertures, a prescribed incident phase and a specified spin norm. This is a candidate proof pending independent review. Historical register numbers below give provenance only.
+The claim to audit is Theorems 1–3 for the **same** prepared family at $d=14$. The state, spin norm, real counting integral and spin apertures are specified. Independent review of the proof is pending. The research register numbers at the end give provenance.
 
-Start with Theorems 1–3 on page 1 and the proof guide on page 17 of the [single manuscript](../recovering-the-einstein-four-wave-interaction-in-lorentzian-eprl-spin-foams.pdf). The first five appendices separate the needed comparisons. The remaining seven verify them for the same experiment. To test possible circularity, read the second equation of (K.1) first. Its right side may use polynomial growth of the driven field and the lower bound on its budget. The improved upper bound must come afterwards.
+Start with page 1 and the proof guide on page 16 of the [manuscript](../recovering-the-einstein-four-wave-interaction-in-lorentzian-eprl-spin-foams.pdf). To check for circular reasoning, read the second line of (J.4) first. Its right side may use polynomial growth of the driven field and the lower bound on its budget. The improved upper bound must come afterwards.
 
 | Appendix | Derivation | First check to reproduce |
 | --- | --- | --- |
-| [A](latex/signed-expansion.tex) | Proposition 10 gives scaled errors for three connected orders. | Check conditions 1–3 on the real chart, including the discarded regions relative to the signed empty amplitude. |
-| [B](latex/hinges-and-strips.tex) | Lemmas 11–13 give the hinge current, reconstruction and graph gain. | Check the common open gradient and the load bound (B.2) for the same fitted metric and spin error. |
-| [C](latex/cubic-localization.tex) | Proposition 14 controls both contractions on one field and the derivative of the mask. | Check the two frequency tests on the unmasked fields and the weak forcing bound (C.2). |
-| [D](latex/regular-transfer.tex) | Propositions 15–16 derive the periodic vertices and exchange. Lemma 17 controls residual loss. Proposition 18 gives the interior comparison. Corollary 19 improves the corrected drive bound. | Check the shell and inverse bounds, the transport cancellation (D.4), the two-scale consistency test and both versions of (D.5). |
-| [E](latex/measurement-tests.tex) | The private force and detector estimates follow from local stencils, frequency bounds and propagation tests. | Check (E.1) on the combined force, the finite section in (E.2) and uniform transmission in both frequency signs. |
-| [F](latex/prepared-return.tex) | Lemmas 20–21 specify the mesh and select the signed chart. | Check spacelike conormals, the common palette, relative parity and the sweep past the last unknown link. Verify that the discarded portions are small relative to the signed normalization. |
-| [G](latex/linear-comparison.tex) | Lemma 22 and Proposition 23 compare the constrained finite inverse to retarded and advanced waves. | Check both copies, the two real quadratures, the sign of the retarded pairing and the common output traction. |
-| [H](latex/response-bounds.tex) | Propositions 24–25 give the finite frequency and source estimates. | Try a nearly null large output paired with a switched fixed-band input. Bound both integrals of the Fourier kernel. |
-| [I](latex/exterior-fields.tex) | Lemma 26 controls the motion even at the rim. | Check the free graph estimate without imposing a vanishing average at the output. The relative correction needs a common displacement through the graph. |
-| [J](latex/exterior-exchange.tex) | Proposition 27 tracks the moving stationary solution. | Keep the acceleration projection, the private exchanges and the full shared output equations. Test the mixed displacement before taking absolute values. |
-| [K](latex/returning-tests.tex) | Corollary 28 closes the regular comparison. | Use both ordered tests in (K.1), with the actual driven budget. The conjugated field need not solve the original shared equation. |
-| [L](latex/fitted-reading.tex) | Corollary 29 treats both readings in the same signed experiment. | Check the marked Hessians together and the two signs of the calibration on arbitrary combinations. Delay separation of the four target packets until the final comparison. |
+| [A](latex/prepared-return.tex) | Lemmas 10–11 specify the mesh and select the chart. | Test spacelike conormals, the common palette, parity and the last unknown link. |
+| [B](latex/signed-expansion.tex) | Proposition 12 controls three connected orders. | Check conditions 1–3 against A, D and K.1, including errors relative to the signed empty integral. |
+| [C](latex/regular-transfer.tex) | Propositions 13–14 give the spin derivatives and regular inverse. | Verify the unrestricted spin row, the six-dimensional quotient and the buffer estimate. |
+| [D](latex/linear-comparison.tex) | Lemma 15 and Proposition 16 give the finite inverse and propagation. | Check both quadratures, both copies, the sign of the retarded response and the exit traction. |
+| [E](latex/response-bounds.tex) | Propositions 17–18 and Lemma 19 bound incident and residual fields. | Check both angular integrals near the cone and the [local detector calculation](latex/measurement-tests.tex) in the proof of Proposition 18. |
+| [F](latex/hinges-and-strips.tex) | Lemmas 20–22 give the hinge current, reconstruction and strip gain. | Verify the common open gradient and the load bound (F.2) for the same fitted metric. |
+| [G](latex/exterior-fields.tex) | Lemma 23 controls the motion even at the rim. | Check the free graph estimate without setting the average to zero at the output. |
+| [H](latex/exterior-exchange.tex) | Proposition 24 identifies the interior tree. Proposition 25 tracks the moving solution. | Retain the acceleration projection, private exchanges and shared equations. |
+| [I](latex/cubic-localization.tex) | Proposition 26 bounds the interior cubic. | Check both frequency tests on the unmasked fields and the derivative of the mask. |
+| [J](latex/returning-tests.tex) | Corollary 27 bounds the loss and complex exchange. | Use (J.4) twice with the actual driven budget. The conjugate need not solve the original shared equation. |
+| [K](latex/fitted-reading.tex) | Sections K.1–K.4 finish the two detector proofs. | Keep both marked Hessians. Test the two frequency signs on arbitrary unit combinations. |
 
 ## Which claims depend on which estimates?
 
 | Claim | What the paper derives | What needs an independent check in the EPRL family |
 | --- | --- | --- |
 | Lemmas 5–7 | A common test gives a weak equation through the future. Tangential curvature and two normal primitives recover a strain with a small error. | Match the geometric tests on both copies, check the signed open angles and justify a single displacement extension across the graph. |
-| Theorem 1 | Reinstating the full Einstein cubic controls the boundary pairing at absolute precision. | Inputs 1–3, especially the linear waves and finite response at the finer scales, the spin mask, simultaneous angular gains and the graph work estimate. |
-| Theorem 2 and Corollary 8 | The private exchange decays and the common product leaves a pole and a finite term. | Input 4, including absolute errors after empty normalization, the projected detector residual through the exterior and the private force with both detector Hessians present. |
+| Theorem 1 | Reinstating the full Einstein cubic controls the boundary pairing at absolute precision. | Estimates 1–3, especially the linear waves and finite response at the finer scales, the spin mask, simultaneous angular gains and the graph work estimate. |
+| Theorem 2 and Corollary 8 | The private exchange decays and the common product leaves a pole and a finite term. | Estimate 4, including absolute errors after empty normalization, the projected detector residual through the exterior and the private force with both detector Hessians present. |
 | Third-moment statistic | The common product can be reconstructed using a spin insertion on the two histories. | A uniform bound in the common row norm is needed before amplification. The statistic uses a subtraction. |
 | Proposition 9 | At tree order a quadratic and cubic change of each reading cancels the common product and preserves the complementary interaction. | Check the full two-sign covariance matrix for overlapping windows. Each dual uses both signs locally. The coefficients are calibrated with both histories. |
-| Theorem 3 | A single detector on each mesh accepts any fixed smooth packet list. A spectral projection is used only on the correction. | Input 5, especially the operator norm of each oriented response block, the record norm and stability of the signed calibration at growing rank. |
-| Section 9, repeated packet | For a reflected list the three splits give a sum of squares. A projected timing response would force a divergent scaled fourth. | Prove that response at positive strength and check the separate bounds for repeated directions. Angular separation excludes this test from Theorem 1. |
+| Theorem 3 | A single detector on each mesh accepts any fixed smooth packet list. A spectral projection is used only on the correction. | Estimate 5, especially the operator norm of each oriented response block, the record norm and stability of the signed calibration at growing rank. |
+| Repeated packet (below) | For a reflected list the three splits give a sum of squares. A projected timing response would force a divergent scaled fourth. | Prove that response at positive strength and check the separate bounds for repeated directions. Angular separation excludes this test from Theorem 1. |
 | Moving the output (below) | In the Gaussian example the even difference measures the variance of the relative record. | Applying it to a spin foam needs the paired free covariances, negligible wave–record contractions, the connected remainder and the actual cut metric. |
 
 ## Where the Einstein interaction enters
 
-The first part of Input 1 specifies geometric and propagation tests. Proposition 18 derives the four-wave comparison from them. A reviewer can check the argument in stages.
+Proposition 24 proves item 1 of Estimate 1. Four steps connect the spin derivatives to the finite-region calculation.
 
-1. **Local spin phase, D.1.** Start with the normalized wedge on the oriented geometric branch. Check the boost sign against the boundary fan in Lemma 11. Vary matching lengths while allowing nonzero spin gradients. In straight coordinates the edge sample is linear, so differentiating the matched action gives the metric vertices without additional derivatives of the sample. Verify the unrestricted spin row separately by differentiating the gradient.
-2. **Regular exchange, D.2.** Check the zero-frequency kernel and the order of the two cubic currents on the displacement directions. Inverting on six metric directions requires a non-null pair sum. In transferring the inverse to a finite region, test the multiplier as well as the field at the buffer. A small residual there is insufficient without a bound on the finite inverse.
-3. **Linear waves, D.3.** The causal sine response fixes the packet factors once the two linear predictions are supplied. Test those predictions and the incident error bounds on the actual prepared solves. A weak pairing with smooth metric tests alone cannot justify replacing the waves in the contact.
-4. **Remainders, D.4–D.5.** Check the phase column of (D.1), the reciprocal response, the narrow frequency strips and the exterior drive for both masks. The proof needs these estimates for the same family. A non-null principal pair does not preclude a nearly null remainder.
+1. **Local spin phase, C.1.** Start with the normalized wedge on the oriented geometric branch. Check the boost sign against the boundary fan in Lemma 20. Vary matching lengths while allowing nonzero spin gradients. In straight coordinates the edge sample is linear, so differentiating the matched action gives the metric vertices without additional derivatives of the sample. Verify the unrestricted spin row separately by differentiating the gradient.
+2. **Regular exchange, C.2.** Check the zero-frequency kernel and the order of the two cubic currents on the displacement directions. Inverting on six metric directions requires a non-null pair sum. In transferring the inverse to a finite region, test the multiplier as well as the field at the buffer. A small residual there is insufficient without a bound on the finite inverse.
+3. **Linear waves, D.4–D.5 and E.1.** The causal sine response fixes the packet factors once the two linear predictions are supplied. Test those predictions and the incident error bounds on the actual prepared solves. A weak pairing with smooth metric tests alone cannot justify replacing the waves in the contact.
+4. **Remainders, E.2–E.3 and H.2.** Check the phase column of (E.2), the reciprocal response, the narrow frequency strips and the exterior drive for both masks. The proof needs these estimates for the same family. A non-null principal pair does not preclude a nearly null remainder.
 
-The exterior comparison in item 2 of Input 1 has its own sufficient tests in the rest of Appendix D. The local phase calculation cannot select the state, prove a cycle coefficient or justify the signed normalization in Input 4.
+For items 2 and 3 follow the corrected drive from H.4 through J.4. The state and the signed normalization require separate arguments in A, B and K.1.
 
-## Quantitative checks on the inputs
+## Quantitative checks
 
 The following checks isolate steps at which the verification for this family could fail.
 
 ### Exterior loss and strip bounds
 
-For the corrected exterior drive $g$ of (D.3), suppose $P_0=\operatorname{Re}H_0\ge 0$ in real coordinates. Take $E_g=\|P_0^{1/2} R_0g\|_2$ and $p_B=E_g+D^{1/5}$. If the driven real-part identity and directional estimate yield
+For the corrected exterior drive $g$ of (H.5), suppose $P_0=\operatorname{Re}H_0\ge 0$ in real coordinates. Take $E_g=\|P_0^{1/2} R_0g\|_2$ and $p_B=E_g+D^{1/5}$. If the driven real-part identity and directional estimate yield
 
 $
 E_g^2\lesssim 1+D^{2/5}(E_g+D^{1/5}),
 $
 
-then the quadratic inequality gives $E_g\lesssim D^{2/5}$. With $K_A=\sqrt h\,D$ one gets $K_AK_B\lesssim D^{19/10}$. A bound $D^{-11/10}K_AK_B$ still allows growth as $D^{4/5}$. Check both angular gains in the interior, including two derivatives contracting a single tensor and derivatives of the mask. The strip gain $\sqrt{\rho/D}$ in Input 2 requires control at a graph. Bounds on horizontal slices alone do not imply it.
+then the quadratic inequality gives $E_g\lesssim D^{2/5}$. With $K_A=\sqrt h\,D$ one gets $K_AK_B\lesssim D^{19/10}$. A bound $D^{-11/10}K_AK_B$ still allows growth as $D^{4/5}$. Check both angular gains in the interior, including two derivatives contracting a single tensor and derivatives of the mask. The strip gain $\sqrt{\rho/D}$ in Estimate 2 requires control at a graph. Bounds on horizontal slices alone do not imply it.
 
-**Stronger test in Appendix D.** Use the corrected drive of (D.3), with the nonspin stationary lift in the full loss norm. Keep $p_B=E_g+D^{1/5}$ through the boundary proof. With $\rho=D^{1/100}$ the signed volume is bounded by $D^{-1/2}\rho^3 p_B$ up to slack. On the same pair, conjugate only the last retained slot. Keep $H_{\rm r}\bar z$ in the acceleration term. The small errors in (D.5)–(D.7) give
+**Bound used in Appendix J.** Use the corrected drive of (H.5), with the nonspin stationary lift in the full loss norm. Keep $p_B=E_g+D^{1/5}$ through the boundary proof. With $\rho=D^{1/100}$ the signed volume is bounded by $D^{-1/2}\rho^3 p_B$ up to slack. On the same pair, conjugate only the last retained slot. Keep $H_{\rm r}\bar z$ in the acceleration term. The small errors in (J.1)–(J.3) give
 
 $
 E_g^2\lesssim D^{-47/100}(E_g+D^{1/5}).
@@ -69,11 +68,11 @@ Absorption yields $E_g\lesssim D^{-27/200}$, then a complex cross pairing of siz
 
 ### Extension across the final cap
 
-Use mesh coordinates and the strain $\mathcal S$ of Section 4. Suppose $C_e=\mathcal S w+B^0+E'$ on a patch through the future, with $\|E'\|_2\lesssim p$. Suppose $hT(hY)$ differs inside from $B^0+\mathcal S V_c$ by $O(p)$ up to slack. If $w-V_c$ continues across the graph with $H^1$ norm $\lesssim p$ in a unit exterior collar, taper it to zero there. The tapered strain has exterior norm $\lesssim p$ since the taper derivative is bounded. Subtract it from $C_e$, which vanishes outside. The result differs from the zero extension of $hT(hY)$ by $\lesssim p$. If $C_e-\psi*C_e$ also equals a global strain plus an error of this size, Input 3, item 3, follows. This requires a compatible displacement over the patch. Independent facetwise rigid motions do not supply one.
+Use mesh coordinates and the strain $\mathcal S$ of Section 4. Suppose $C_e=\mathcal S w+B^0+E'$ on a patch through the future, with $\|E'\|_2\lesssim p$. Suppose $hT(hY)$ differs inside from $B^0+\mathcal S V_c$ by $O(p)$ up to slack. If $w-V_c$ continues across the graph with $H^1$ norm $\lesssim p$ in a unit exterior collar, taper it to zero there. The tapered strain has exterior norm $\lesssim p$ since the taper derivative is bounded. Subtract it from $C_e$, which vanishes outside. The result differs from the zero extension of $hT(hY)$ by $\lesssim p$. If $C_e-\psi*C_e$ also equals a global strain plus an error of this size, Estimate 3, item 3, follows. This requires a compatible displacement over the patch. Independent facetwise rigid motions do not supply one.
 
 ### Local detector force and frequency estimates
 
-For Input 4, item 3, consider the periodic spin Schur Hessian $L_s$ with weak cost. Let $G$ span the internal motions and ten integrated metric columns on a smooth low-momentum chart. Choose a complementary frame $B$ orthogonal to $G$ in the spin metric. For a smooth cutoff $\lambda$ supported on this chart and equal to one near zero, test
+For Estimate 4, item 3, consider the periodic spin Schur Hessian $L_s$ with weak cost. Let $G$ span the internal motions and ten integrated metric columns on a smooth low-momentum chart. Choose a complementary frame $B$ orthogonal to $G$ in the spin metric. For a smooth cutoff $\lambda$ supported on this chart and equal to one near zero, test
 
 $
 v=B(B^*L_sB)^{-1}B^*\lambda a^0,\qquad g=a-L_s v .
@@ -92,7 +91,7 @@ The table assumes the estimates in the two middle columns for laboratory shells 
 
 The last two exponents at $x=q$ are $9/10-d/2$ and $-13/10$. Their slopes bound the respective sides up to constant enlargements of the transition. Dyadic summation permits a loss norm $\lesssim L^{-13/10}$. A transfer argument also needs $\|H_0 R_b g\|_2\lesssim h$ globally and an $O(h^2)$ bound beyond a macroscopic gap, allowing slack. The table alone gives neither that projection estimate nor the mixed transfer.
 
-## The continuum target and a separate Gaussian control
+## The continuum target and separate controls
 
 ### Nonzero continuum target
 
@@ -104,15 +103,49 @@ $
 
 These degrees suffice because the two connections each carry a differentiated field. Read the $s_1s_2s_3s_4$ coefficient for the contact. For $J_{ij}$ keep legs $i,j$ and add one symmetric test tensor at momentum $-k_i-k_j$. Extract the cubic coefficient for each component, halving the result for off-diagonal symmetric tests. The three squared exchange momenta are $-4,2,2$ in table order. Trace reversal gives the three signed entries. Setting the first leg to a pure displacement tests cancellation in the full sum. The value $9/4$ precedes the packet integral and the factor $\mathrm i\gamma$ in (2.3).
 
+### A repeated packet under reflection
+
+This conditional test lies outside the separated-packet theorem. Consider $X,X,X^\circ,X^\circ$, where $\circ$ reflects the ket onto the conjugate bra. Suppose reflection conjugates the rows in (7.1) in a real common frame. Then $W_{X^\circ X^\circ}=\overline{W_{XX}}$ and $W_{X X^\circ}$ is real by symmetry. The three bilinear splits at $b>0$ give
+
+$$
+S_L(b)=\|W_{XX}(b)\|^2+2\|W_{X X^\circ}(b)\|^2 .
+$$
+
+Let $X_{\rm e},X_{\rm l}$ read one ket profile with zero area powers using two real unit-integral windows with different first moments $\mu_a=\int u\chi_a(u)\,du$. Set $r_{\rm t}=hT/(MD)$. Suppose a real unit common direction $e_L$ and fixed real $\Lambda\ne0$ satisfy the additional dynamical condition
+
+$$
+e_L^\top W_{X_a X_j^\circ}(b)
+=-\mathrm i r_{\rm t}(\mu_a-\mu_j)\Lambda+o(r_{\rm t}),
+\qquad a,j\in\{\mathrm e,\mathrm l\}.
+$$
+
+For $X=(X_{\rm e}+\mathrm i X_{\rm l})/(1+\mathrm i)$, conjugating the bra coefficients gives $r_{\rm t}(\mu_{\rm l}-\mu_{\rm e})\Lambda+o(r_{\rm t})$. Real coefficients cancel the signal. Assume (7.5) for this list, with contacts inside the braces, pair forces and inverse on the complement bounded respectively by $P^{32},P^{19},P^{20}$ up to slack. These bounds need a separate proof for repeated directions. The terms outside the common exchange then cost at most $P^{10+38+20}$ up to slack after scaling. Reflection makes the fourth real, so for some $c_0>0$ and large $L$,
+
+$$
+\frac{J}{h^2}\kappa_4(X,X,X^\circ,X^\circ)
+\ge c_0\frac{r_{\rm t}^2}{b h^2}\asymp P^{100-5/(d+1)} .
+$$
+
+Neither the timing condition nor this conditional divergence settles (7.6).
+
 ### What would prove transmission through an extra region?
 
-The comparison in Section 9 assumes two expansions of the form (1.2). For a candidate second experiment, R2188 §§1–4 in research commit `7f2c9e91f8347ac5b4de0ac1ec1e70acf0921e73` treats the original four separated readings inside the first region. It uses the same preparation and incident normalization, both layer clamps, equal bulk strain coefficients and independent layer costs. The interface spin is summed once on each history. Both costs count it. The joint geometry, clearance, collar estimates, chart compatibility and signed errors for both experiments require independent verification.
+Keep four separated readings in the first region. Suppose the original and extended experiments both admit (1.2) with the same $\mathcal E,h,b_0$ and respective pairings $S_{1,L},S_{2,L}$. Subtract the expansions and apply the two-strength argument of Corollary 8 to the difference. The scaled fourth is unchanged up to $o(1)$ at two distinct fixed strengths exactly when
+
+$$
+(S_{2,L}-S_{1,L})(0)=o(b_0h^2),\qquad
+(S_{2,L}'-S_{1,L}')(0)=o(h^2).
+$$
+
+A common bias can persist. The second expansion needs a new argument because the former output now carries internal motions.
+
+For a candidate second experiment, R2188 §§1–4 in research commit `7f2c9e91f8347ac5b4de0ac1ec1e70acf0921e73` treats the original four separated readings inside the first region. It uses the same preparation and incident normalization, both layer clamps, equal bulk strain coefficients and independent layer costs. The interface spin is summed once on each history. Both costs count it. The joint geometry, clearance, collar estimates, chart compatibility and signed errors for both experiments require independent verification.
 
 In the joined problem let $V_s,V_a$ be orthonormal in the combined spin metric $\mathcal W$ and span the joint and relative motions of the cut and output. Write $V=(V_s,V_a)$. Use (7.7) with $M_e=b\sqrt J(\mathcal W V e)^\top u$ in the joined spin coordinates $u$. With the two blocks of measured rows, test the numerator $\sum_{ij|kl}\sum_{\alpha=s,a}\widehat W_{\alpha,ij}^\top\widehat W_{\alpha,kl}$. Each region uses its own signed empty normalization. Apply (7.9) to the difference of the two quotients.
 
 A crucial distinction is that the earlier layer costs need not stay quadratic in the joint coordinates. For weak cost $Jb\Phi$ in the negative exponent, replace $T_3$ in the joined pair force by $T_3-b\Phi^{(3)}$. Differentiating the rows at zero includes the explicit derivative $-\Phi^{(3)}$ as well as the derivatives of both legs. Dropping that term can change the finite part after division by $b$. Retain the strong fourth contact when eliminating the private displacements. Tests at positive strength avoid extrapolating a signed integral to zero.
 
-The separate research check `julia --check-bounds=yes joined_radiation_check.jl` under `experiments/113-bulk-tensors/` at that commit exercises these signs, motion frames and scale powers in 90 assertions. It supplies no estimate of the actual discrepancy. The paper uses only the subtraction identity conditional on both expansions, so none of its theorems requires this additional geometry or the research checkout.
+The separate research check `julia --check-bounds=yes joined_radiation_check.jl` under `experiments/113-bulk-tensors/` at that commit exercises these signs, motion frames and scale powers in 90 assertions. It supplies no estimate of the actual discrepancy. Theorems 1–3 require only the original region.
 
 ### Moving the output in a Gaussian model
 
@@ -129,13 +162,13 @@ At a shared output the two records coincide. At an internal cut take $R_\pm=k^\t
 
 **A fixed list.** The algebra in Proposition 9 works for any invertible finite witness matrix with the stated dual identities. For independent profiles let $N$ be the positive definite free Gram. If the ordered block is $H_{ij}=N_{ij}\int_{u<v}\chi_i(v)\chi_j(u)\,du\,dv$ with real windows of integral one, then $H+H^*=N$ by exchanging the time variables. Thus its least singular value is at least $\lambda_{\min}(N)/2$. An asymptotically triangular response with this block, a transposed Gram on the other diagonal and a bounded off-diagonal block has bounded inverse. The fixed-list strength comparison uses the proof of Theorem 3 at rank exponent zero. Its three error exponents are −20, −20 and −15. Recomputing the inverse after removing a packet may change the resulting detector.
 
-**Measured cumulants.** Input 5 bounds errors of signed second and scaled third cumulants in the full record norm. The reference estimates in R2174 §5 give candidate primitive remainders of orders $P^{440-2600}$ and $P^{660-3900+2000}$. Converting three indices to Euclidean norms and applying three record maps can cost $P^{3(10+15)}$. The larger exponent then becomes −1165 before the small rank losses. These starting estimates require independent verification on the same prepared family. The manuscript propagates the assumed errors through the detector fit and the fourth cumulant. No bound on a Monte Carlo sample size follows.
+**Measured cumulants.** Estimate 5 bounds errors of signed second and scaled third cumulants in the full record norm. The reference estimates in R2174 §5 give candidate primitive remainders of orders $P^{440-2600}$ and $P^{660-3900+2000}$. Converting three indices to Euclidean norms and applying three record maps can cost $P^{3(10+15)}$. The larger exponent then becomes −1165 before the small rank losses. These starting estimates require independent verification on the same prepared family. The manuscript propagates the assumed errors through the detector fit and the fourth cumulant. No bound on a Monte Carlo sample size follows.
 
 ## How to audit the normalization
 
-In Section 3 check that the section constraint sees spins alone. Inserting the stationary lift in all external slots and the private inverse on the internal line accounts for all three private exchanges in the reduced fourth vertex. When testing the detector, a spin end annihilates the private inclusion. In Section 4 the operation $\operatorname{Pol}$ averages the four placements of the mask in the contact. For a pair product each split appears eight times in 24 permutations. The second factor in $6=3\cdot 2$ comes from the mixed prediction and error term. The same polarization appears in (D.4).
+In Section 3 check that the section constraint sees spins alone. Inserting the stationary lift in all external slots and the private inverse on the internal line accounts for all three private exchanges in the reduced fourth vertex. When testing the detector, a spin end annihilates the private inclusion. In Section 4 the operation $\operatorname{Pol}$ averages the four placements of the mask in the contact. For a pair product each split appears eight times in 24 permutations. The second factor in $6=3\cdot 2$ comes from the mixed prediction and error term. The same polarization appears in (H.7).
 
-Keep the four distinct label assignments separate up to equation (6.7). Its bound still contains $K_AK_B$. This allows Corollary 19 to use the boundary argument with the actual driven budget before deriving its upper bound.
+Keep the four distinct label assignments separate up to equation (6.7). Its bound still contains $K_AK_B$. This allows Corollary 27 to use the boundary argument with the actual driven budget before deriving its upper bound.
 
 ## Tests that distinguish the claims
 
@@ -150,7 +183,7 @@ In test 3 the angle-shift program integrates the example with a product rule exa
 
 ## Additional exact checks
 
-The following block supplements the twenty archived programs. Paste it into Julia 1.12.3, or save it in a temporary file and run it with `julia --startup-file=no --check-bounds=yes`. The expected counts are 42, 18, 20 and 8. The first two test sets isolate the signs in (7.9) and (9.1), timing, pair splitting and the midpoint identity in Proposition 9. The next two check the parent wall margins and the rational bounds used at the free graph. They do not test genericity of a perturbed palette or the asymptotic size of the original common displacement.
+The following block supplements the twenty archived programs. Paste it into Julia 1.12.3, or save it in a temporary file and run it with `julia --startup-file=no --check-bounds=yes`. The expected counts are 42, 18, 20 and 8. The first two test sets isolate the signs in (7.9) and the reflection identity above, timing, pair splitting and the midpoint identity in Proposition 9. The next two check the parent wall margins and the rational bounds used at the free graph. They do not test genericity of a perturbed palette or the asymptotic size of the original common displacement.
 
 ~~~julia
 using Test, LinearAlgebra
@@ -226,15 +259,15 @@ The one-return verification corresponds to research revision `b50ee97137b91809f6
 The original mathematical source snapshot is `f3d5608bbb78ca3c62ffb961151ede628caee559` of the separate research repository under `experiments/113-bulk-tensors/`. The source identifiers through R2177 refer to that snapshot. The public papers repository has its own Git history.
 
 - **Normalization and experiment.** R1889 §4 and R1892 §5 give the pointwise example and its passage to smooth packets. R1889 (2), R1892 (2) and R2056 (2) specify the Einstein kernel and packet factors. R2065 (1)–(2) prescribes the two-quadrature phase. R2077 (1) fixes the nonlinear deficit reading. R2153 §1 specifies the area histories. R2161 §§1–2 sets the fine scales and prepared band.
-- **From the geometric phase to the exchange.** R840 §1 and R879 fix the pole and seam conventions. R881 supplies the infinitesimal reconstruction and R982 §3 the angle identity. R1866 §§1–3 treat the nonlinear Regge action and R1881 the private elimination and straight coordinates. R1041 and R1889 §§2–3 give the periodic kernel and quotient calculation. R1132 and R2057 supply the moving-star and corrected-leg cancellations. R2056 §§3–4 and R2101 §§4–5 motivate the transmitted factors and replacement bounds. D.3 keeps the required linear comparison explicit.
+- **From the geometric phase to the exchange.** R840 §1 and R879 fix the pole and seam conventions. R881 supplies the infinitesimal reconstruction and R982 §3 the angle identity. R1866 §§1–3 treat the nonlinear Regge action and R1881 the private elimination and straight coordinates. R1041 and R1889 §§2–3 give the periodic kernel and quotient calculation. R1132 and R2057 supply the moving-star and corrected-leg cancellations. R2056 §§3–4 and R2101 §§4–5 motivate the transmitted factors and replacement bounds. D.4 keeps the required linear comparison explicit.
 - **Interior and exterior.** R2105 supplies the interior comparison in the earlier scaling. R2161 (2)–(3) rechecks the powers for the fine family. R2162–66 treat the displacement terms and the driven source. R2167 (2) fixes the signed first-derivative density. R2168–71 concern the cap strips, flux and interior localization. R2171 (11) gives the last integral.
 - **Future surface.** R982 §3 gives the area-angle reciprocity argument. R2143 §4 and R2144 §3 concern the matched lift and clamp. R2172 (2)–(15) are the basis for Sections 5–6. The article uses ρ for the strip width to distinguish it from the weak weight b.
 - **Measurement.** R2155 §6 supplies the finite model. R2173 (1)–(10) treats the nonlinear detector at the fine scales. R2174 (3a), (6)–(8) supplies the dual construction and the finite transport proof. R2175 (2)–(6) gives the growing space and oriented calibration in Theorem 3. The paper uses one fixed window per side.
 - **Changing the final surface.** R2177 (2)–(6) motivates the Gaussian control in this guide. Its cut record is $R=\sqrt{b_0/J}(j_f-Js_{0,f})$. The difference sector of the doubled minimum cost has precision $c(A+D)$ in the notation of that study. The example uses $H=A+D$ and $k$ equal to the spin-ratio derivative. For a shared output the two records are identical. At an internal cut they are separately summed. The full claim requires simultaneous geometry of the two slabs and absolute estimates at all three rotation settings. Only the Gaussian calculation is used here. R2176 changes the preparation using information from the whole stack and does not settle this test with the earlier factors held fixed.
 
-**Later source checks.** Research commit `18a4521024408aa2c51c120e95649f9c1a746b47` records the proof of Corollary 19 as R2180 in `CORRECTED_DRIVE_LOSS.md`. Research commit `6a6c5811089d8d798fde4c22996a7842f9402d44` includes the later-layer analysis through R2181. R2178 separates two exchanges in the joined problem. R2179 concerns two choices of area standard on a repeated direction. R2181 tests the intrinsic response of one repeated packet to smooth relative displacements on the cut. These experiments are outside the separated-quartet comparison in Theorems 1–3. Their conclusions cannot be substituted into the two conditions of Corollary 8.
+**Later source checks.** Research commit `18a4521024408aa2c51c120e95649f9c1a746b47` records the earlier loss argument used in Corollary 27 as R2180 in `CORRECTED_DRIVE_LOSS.md`. Research commit `6a6c5811089d8d798fde4c22996a7842f9402d44` includes the later-layer analysis through R2181. R2178 separates two exchanges in the joined problem. R2179 concerns two choices of area standard on a repeated direction. R2181 tests the intrinsic response of one repeated packet to smooth relative displacements on the cut. These experiments are outside the separated-quartet comparison in Theorems 1–3. Their conclusions cannot be substituted into the two conditions of Corollary 8.
 
-**Skew freedom and timing.** In research commit `176dd359e3e692567cbd5bc5e47feb369951fe52`, R2182 §2 gives the freedom to split a symmetric force between the slots of a pair. Proposition 9 retains this algebraic freedom. Theorem 3 fixes the symmetric split and does not rely on a choice of a moving laboratory. R2183 §§3–4 motivates the conditional timing example in Section 9. Its prediction involves an actual displacement gradient. The paper assumes the projected row directly at the physical strength, so it needs no continuation of a measured amplitude to zero weight. The estimate of the remaining terms follows by multiplying the explicitly assumed powers. No conclusion for four separated directions follows from this example.
+**Skew freedom and timing.** In research commit `176dd359e3e692567cbd5bc5e47feb369951fe52`, R2182 §2 gives the freedom to split a symmetric force between the slots of a pair. Proposition 9 retains this algebraic freedom. Theorem 3 fixes the symmetric split and does not rely on a choice of a moving laboratory. R2183 §§3–4 motivates the conditional timing example above. Its prediction involves an actual displacement gradient. The example assumes the projected row directly at the physical strength, so it needs no continuation of a measured amplitude to zero weight. The estimate of the remaining terms follows by multiplying the explicitly assumed powers. No conclusion for four separated directions follows from this example.
 
 **Related two-slab tests.** R2185 in research commit `6be8eecb6c7bf5c869658ea32d49c04e23954e6b` finds a loss of transmission for a reflected difference of two time windows under its joint hypotheses. R2186 in `a8b1b88bb43b5ca172b99bb12d0a70d7af7feeb2` constructs a different reading using an equation of motion and the contact with the earlier readings, with one change per history at a known strength. Both concern a different experiment. Neither evaluates (7.6) for the original four separated packets.
 

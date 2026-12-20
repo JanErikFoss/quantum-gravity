@@ -1,6 +1,6 @@
 # Four-wave interaction · Reproduction guide
 
-The [manuscript](../recovering-the-einstein-four-wave-interaction-in-lorentzian-eprl-spin-foams.pdf) gives the analytical argument for a single family in Appendices F–L. The controls test finite identities, examples, signs and scale arithmetic used throughout the paper. They do not evaluate a growing spin sum or prove the uniform estimates. See the [review guide](review.md) for the mathematical dependencies and a second set of exact checks.
+The [manuscript](../recovering-the-einstein-four-wave-interaction-in-lorentzian-eprl-spin-foams.pdf) gives the analytical argument for a single family in Appendices A–K. The controls test finite identities, examples, signs and scale arithmetic used throughout the paper. They do not evaluate a growing spin sum or prove the uniform estimates. See the [review guide](review.md) for the mathematical dependencies and a second set of exact checks.
 
 ## Replay
 
@@ -41,12 +41,12 @@ end
 | `detector_transport_check.jl` | 219 | Checks the calibrated detector on one history, a coupled Gaussian example, two strengths with the apparatus fixed and overlapping time windows. |
 | `packet_family_check.jl` | 88 | Tests the oriented response matrices, complex changes of basis, consistency on overlapping lists, rank costs and a finite spectral projection. |
 | `cut_rotation_check.jl` | 188 | Tests the change from one shared spin record to two interior records by direct matrix inversion and a separate expansion of the connected Wick moment. |
-| `slab_mesh_check.jl` | 122 | Tests the unperturbed walls and cuts, parity signs and multiplicity. The exact parent checks in the review guide use the particular bases of Appendix F. |
-| `free_strain_check.jl` | 250 | Tests the half-space longitudinal mode, angular mean and shear constants used in Lemma 26. |
+| `slab_mesh_check.jl` | 122 | Tests the unperturbed walls and cuts, parity signs and multiplicity. The exact parent checks in the review guide use the particular bases of Appendix A. |
+| `free_strain_check.jl` | 250 | Tests the half-space longitudinal mode, angular mean and shear constants used in Lemma 23. |
 | `exit_traction_check.jl` | 194 | Checks the common traction on a tilted end and the sign of the displacement. |
-| `metric_dispersion_check.jl` | 62 | Tests all ten metric polarizations and the frequency margin used in Appendix H. |
+| `metric_dispersion_check.jl` | 62 | Tests all ten metric polarizations and the frequency margin used in Appendix E. |
 | `exterior_contact_check.jl` | 204 | Tests a moving output and projection terms in a finite fourth derivative. |
-| `mixed_continuum_check.jl` | 1,015 | Compares dyadic bounds and the powers of the incoming remainder in Appendix K. |
+| `mixed_continuum_check.jl` | 1,015 | Compares dyadic bounds and the powers of the incoming remainder in Appendix J. |
 | `counting_grid_check.jl` | 577 | Checks extensions with fixed rim, the phase grid within a parity class and the localization exponents. |
 | `spin_selection_check.jl` | 452 | Tests both endpoints of the translated grids, closure and the number of summation differences. |
 | `strain_metric_check.jl` | 124 | Compares the spin Gram matrix and direct displacement strain. Checks the Hardy and first derivative estimates. |

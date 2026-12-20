@@ -36,7 +36,7 @@ Here $q$ measures the full unweighted internal equations in the relevant stars, 
 
 \subsection{An interior source tested on the exterior}\label{sec:mixends}
 
-Take $W$ one with a macroscopic margin around the smaller mask and detector tubes, and $N=1-W$ on spins, identity otherwise. Use Appendix~\ref{app:reps} on the incident waves and the lift of a residual in Proposition~\ref{prop:finiteends}. Write $K_i=\sqrt M\eta$, $p_z=L^{-6/5}$, $K_z=\sqrt M p_z$. After subtracting the motions write the incident fields as $h(v+u)$ on the exterior. Here $v$ includes the exit term and the conversion from $\ii Y$ to $Y$. Denote the shifted response by $hz$. The motions vanish around $\operatorname{supp} W$ and the smooth approximants need only be constructed on an enlargement of $\operatorname{supp}N$.
+Take $W$ one with a macroscopic margin around the smaller mask and detector tubes, and $N=1-W$ on spins, identity otherwise. Use Appendix~\ref{app:reps} on the incident waves and the lift of a residual from Lemma~\ref{lem:loss}. Write $K_i=\sqrt M\eta$, $p_z=L^{-6/5}$, $K_z=\sqrt M p_z$. After subtracting the motions write the incident fields as $h(v+u)$ on the exterior. Here $v$ includes the exit term and the conversion from $\ii Y$ to $Y$. Denote the shifted response by $hz$. The motions vanish around $\operatorname{supp} W$ and the smooth approximants need only be constructed on an enlargement of $\operatorname{supp}N$.
 
 Two predictions have rapid product there by ray separation. The prediction and its derivatives cost $C\Omega/D$ with $\Omega=(1+||x|-|t||)^{-4}$ or a stronger fixed power. This follows by angular stationary phase, integration by parts off the rays and, for the exit, tangential annular localization with exponential depth decay. Switching is rapid this far outside. For a representative $B$ of budget $K$, $\|\Omega B\|_2\lesssim\sqrt D K$ by the one-dimensional trace inequality on time lines and integration over cone offsets. This also works on bounded smoothings and star suprema.
 
@@ -59,11 +59,45 @@ Restore the shifts $P_k,P_l,P_z$ by the three terms
 \[
  h^{-1}\big(T_3[P_k,Y_l,Z-P_z]+T_3[Y_k-P_k,P_l,Z-P_z]+T_3[Y_k,Y_l,P_z]\big).
 \]
-The mask drops by separation. In \eqref{eq:starforce} use $\epsilon_i\lesssim\eta$, $\epsilon_z\lesssim p_z$, $q_z\lesssim h^2$, $q_i\lesssim b h^{-1}\sqrt D$ up to rapid tails. The incident local norms are $O(h^{-1}\sqrt D)$ also after subtraction by Section~\ref{sec:cutmotion} and the profile bound. The driven local norm is less than $L^{72}$ by Lemma~\ref{lem:finiteinv} and the sample estimate. Lemma~\ref{lem:velsup} gives the three costs of Section~\ref{sec:return}, even using $D^{-1}$ for the incident velocity. All tend to zero. Proposition~\ref{prop:interior} therefore applies, including the change from $1-W$ to $1-w$. For a detector residual add its interior pairing from Proposition~\ref{prop:finiteends}. This proves the separated comparisons in item 1 of Input~\ref{in:transfer} and the propagated detector comparison.
+The mask drops by separation. In \eqref{eq:starforce} use $\epsilon_i\lesssim\eta$, $\epsilon_z\lesssim p_z$, $q_z\lesssim h^2$, $q_i\lesssim b h^{-1}\sqrt D$ up to rapid tails. The incident local norms are $O(h^{-1}\sqrt D)$ also after subtraction by Section~\ref{sec:cutmotion} and the profile bound. The driven local norm is less than $L^{72}$ by Lemma~\ref{lem:finiteinv} and the sample estimate. Lemma~\ref{lem:velsup} bounds the three restoration terms together by a constant times
+\[
+ h^{-1}\left(D^{-1}\eta L^{-6/5}
+  +K_z M^{1-2721/4000}\eta^2
+  +D^{-1}h^2h^{-1}\sqrt D\right),\qquad \eta=h\sqrt D .
+\]
+The last term uses \eqref{eq:extload}. The powers of $L$ are $-17/10$, $(d+1)(3/2-2721/4000)-6/5+1-d$ and $-1/2$. All are negative at $d=14$. The one-prediction estimate above is $O_{\rm sl}(L^{-1/5})$ and $K_i^2K_z L^{11/4}=o(1)$. For a detector residual combine this exterior bound with Section~\ref{sec:return} on the interior. This proves item 3 of Estimate~\ref{in:det}.
 
-\subsection{The size of the corrected charge}\label{sec:charge}
+\begin{proposition}[Interior comparison]\label{prop:interior}
+For the prepared family,
+\[
+ Q[w]+\sum_{\pair}f_{ij}^\top R f_{kl}=\E+o(1),\qquad
+ f_{ij}^\top R g_{kl}=o(1)
+\]
+for each disjoint assignment in the second assertion.
+\end{proposition}
+\begin{proof}
+Split each interior end into the predicted non-null source of Section~\ref{sec:collision} and its residual. The contact and two predicted ends give the stated sum, with the individual exchange limits valid for either mask. The fixed-band estimate treats a single residual by transpose. Lemma~\ref{lem:loss} and Section~\ref{sec:return} control two residuals. For a mixed product with exterior mask $1-W$, the predicted response is rapid there by Section~\ref{sec:quotient}, and the preceding separated estimates control the residual. Finally subtract the two interior pairings with masks $(w,w)$ and $(w,W)$, which have the same individual limit. This replaces $1-W$ by $1-w$.
+\end{proof}
 
-Return to zero weak cost on the regular section by the resolvent estimate of Appendix~\ref{app:detector}, justified by Lemma~\ref{lem:finiteinv} and Proposition~\ref{prop:incident}. The leg change is $O(P^{-90})$ before sample expansion, so use the same motions. Write $Y=x+p$ as in \eqref{eq:corrected}, now with $N=1-w$ on spins. The uncharged exterior equations of $x$ are zero. Take the shared acceleration $k$ from the terminal mixed metric approximants agreeing through future stars, zero in a thin past layer (width $C h\log^2 L$) and cut on the inside with clearance from $\operatorname{supp}N$. For a distinct pair,
+\subsection{Continuation on the regular section}\label{sec:regularjets}
+Lemma~\ref{lem:finiteinv} and Proposition~\ref{prop:incident} give $\|R_0\|\lesssim P^{15}$ and $\|R_0m_i\|\lesssim P^5$. The sample map costs $P^3$, spin-normalized developments have bounded sample norm and local jets are bounded on unit sampled arguments (Appendix~\ref{app:fit}). On the regular section
+\[
+ R_b=(1+bR_0D_s)^{-1}R_0,\qquad
+ \partial_b^jY_i=(-1)^j j!(R_bD_s)^jY_i .
+\]
+Indeed $b\|R_0D_s\|\lesssim P^{-95}$. Apply the sample map only at the outer end. A pair of legs costs $P^{16}$ there, with an extra $P^{15}$ per derivative. The two marked terms use one leg each. Contraction against a unit common lift therefore gives item 4 of Estimate~\ref{in:det}. Changing the regular phase expression from $b$ to zero costs $o(1)$. An undivided pair force costs at most $P^{19}$ including the adjoint sample map. With one resolvent, one extra insertion and the outer $h^{-2}$, the change costs $\lesssim bP^{10+38+30}$. Each unsampled leg changes by $O_{\rm sl}(P^{-90})$, so use the same motions.
+
+\subsection{The corrected drive}\label{sec:charge}
+On retained variables write the formal sum $y=R_0^{\rm r}m=x+p$, where $R_0^{\rm r}$ is the retained regular inverse at zero weak cost, $p$ a paired development supported outside the collision and $x=h(v+u)$ on the exterior. Include the exit displacement in $v$. Take $N=1-w$ on spins and the identity elsewhere. Define
+\begin{equation}\label{eq:corrected}
+ g_c=\frac{N T_3[x,x,\cdot]-H_{\rm r}k}{h},\qquad
+ r_c=\frac{T_3[p,x,\cdot]-H_{\rm r}t}{h}.
+\end{equation}
+Here $k$ is the shared acceleration of the matched incident approximants and $t$ transports the mixed displacement. The subscript distinguishes $g_c$ from the raw exterior row of Section~\ref{sec:transfer}. Write $Z_g$ for the full stationary lift of $R_0^{\rm r}g_c$, $z$ for its retained representative after removing an exterior paired motion, and put
+\[
+ E_g=\|P_0^{1/2}Z_g\|_2,\qquad p_B=E_g+D^{1/5},\qquad K_B=\sqrt M p_B .
+\]
+The uncharged exterior equations of $x$ vanish. Take the shared acceleration $k$ from the terminal mixed metric approximants agreeing through future stars, zero in a thin past layer (width $C h\log^2 L$) and cut on the inside with clearance from $\operatorname{supp}N$. For a distinct pair,
 \begin{equation}\label{eq:gcharge}
  \|(g_c)_{\rm loc}\|_2\lesssim q_*,\qquad
  \|(g_c)_{\rm in}\|_2\lesssim D^{-1/10}.
@@ -81,8 +115,12 @@ by \eqref{eq:starforce} on $x,x$ and $H$ killing the motion. The estimate also h
 \subsection{Moving the stationary solution}\label{sec:transportpoly}
 
 \begin{proposition}\label{prop:motion}
-Equation \eqref{eq:transporttest} holds, with
-$|r_{c,\rm test}^\top R_0^{\rm r} g_c|\lesssim D^{-563/800}(E_g+q_*)$.
+Let $j_{\rm out}$ be the raw divided exterior row at zero weak cost, $\Delta j=j_{\rm out}-g_c$ and $Q_{\rm out}=h^{-2}Q_4[Ny,y,y,y]$ including private exchanges. Then
+\begin{equation}\label{eq:transporttest}
+ \operatorname{Pol}\left[Q_{\rm out}+3\left(2g_c^\top R_0^{\rm r}\Delta j+
+ \Delta j^\top R_0^{\rm r}\Delta j-4r_c^\top R_0^{\rm r}g_c\right)\right]=o(1).
+\end{equation}
+Moreover $|r_{c,\rm test}^\top R_0^{\rm r} g_c|\lesssim D^{-563/800}(E_g+q_*)$.
 \end{proposition}
 \begin{proof}
 Write $R=R_0^{\rm r}$, $\Pi=RH$, $P_m=I-\Pi$, $HR=\Pi^\top$ and put
@@ -172,5 +210,8 @@ Finally use $\Pi k=k$ (zero spins), and expand
  J'{}^\top R J'&=h^2 g_c^\top Rg_c+k^\top(2J'-H k),\\
  J'{}^\top R B'&=k^\top B'+h g_c^\top t-h g_c^\top P_m t+h^2g_c^\top Rr_c .
 \end{align*}
-Combining the constant and linear terms with \eqref{eq:movedquad} proves the proposition.
+Combining the constant and linear terms with \eqref{eq:movedquad} proves \eqref{eq:transporttest}. Since $\operatorname{Pol} Q_{\rm out}=Q[1-w]$ at zero weak cost, the full exterior contribution reduces to
+\[
+ 3\operatorname{Pol}\!\left[g_c^\top R_0^{\rm r}(g_c+4r_c)\right]+o(1).
+\]
 \end{proof}

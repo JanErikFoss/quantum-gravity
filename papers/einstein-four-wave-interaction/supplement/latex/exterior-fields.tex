@@ -1,11 +1,11 @@
 \section{Representatives on the finite region}\label{app:reps}
 
-This section derives estimates used when at least one end of a pairing is outside the laboratory. All bounds allow the small slack of Section~\ref{sec:resid}. Set $R_*=\sqrt M$, $\delta=hR_*$, $K=R_*p$, $e_0=h p=h^2K/\delta$, $q_*=\sqrt h D^{-3/10}$. Use the following three rows:
+This section derives estimates used when at least one end of a pairing is outside the laboratory. All bounds allow the small power losses of Section~\ref{sec:transfer}. Set $R_*=\sqrt M$, $\delta=hR_*$, $K=R_*p$, $e_0=h p=h^2K/\delta$, $q_*=\sqrt h D^{-3/10}$. The three cases are
 \[
 \begin{array}{l|cc}
  \text{field}&p&d_0\\\hline
  \text{incident error}&h\sqrt D&0\\
- \mbox{response in Proposition~\ref{prop:finiteends}}&L^{-6/5}&h\\
+ \mbox{residual response (Lemma~\ref{lem:loss})}&L^{-6/5}&h\\
  \text{response to a charge}&\|P_0^{1/2}Z\|+D^{1/5}&q_*
 \end{array}
 \]
@@ -38,14 +38,9 @@ after conversion. This holds on translates. In $B_R$ use $\Rm'(a_1)=\Rm'(U)$ and
 
 \subsection{Clamping and nodal realization}\label{sec:clamping}
 
-We detail the correction of the difference since imposing a trace after smoothing can lose one derivative. In mesh units the displacement $w$ has strain $-B^0-e$ outside the domain, with $\|e\|_2\lesssim p$. Use a stopped Whitney cover of the interior by cubes of size $t$ comparable with one plus distance to the boundary, with partition functions $\theta_i$ of derivative costs $O_j(t^{-j})$. Assign exterior balls of comparable size and depth. Neighbors admit chains of a bounded number of comparable overlapping exterior balls with comparable balls in the overlaps. Indeed for the convex template go outward at a supporting plane and connect on a common dilation by $1+Ct/M$ about an interior point. The radial parametrization is uniformly Lipschitz after scaling by the inner and outer radii. Extend the small Lipschitz perturbation componentwise to the whole space. Its bi-Lipschitz distortion preserves the chains, and packing at each depth gives bounded overlap. Unit patches have uniform Lipschitz charts, including at the rim.
+We verify the covering used for the clamped difference in Appendix~\ref{app:hinge}. In mesh units the displacement $w$ has strain $-B^0-e$ outside the domain, with $\|e\|_2\lesssim p$. Use a stopped Whitney cover of the interior by cubes of size $t$ comparable with one plus distance to the boundary, with partition functions $\theta_i$ of derivative costs $O_j(t^{-j})$. Assign exterior balls of comparable size and depth. Neighbors admit chains of a bounded number of comparable overlapping exterior balls with comparable balls in the overlaps. Indeed for the convex template go outward at a supporting plane and connect on a common dilation by $1+Ct/M$ about an interior point. The radial parametrization is uniformly Lipschitz after scaling by the inner and outer radii. Extend the small Lipschitz perturbation componentwise to the whole space. Its bi-Lipschitz distortion preserves the chains, and packing at each depth gives bounded overlap. Unit patches have uniform Lipschitz charts, including at the rim.
 
-Project $B^0$ onto affine metrics $P_i$ on the exterior balls. Choose a quadratic velocity $a_i$ of strain $-P_i$ with rigid part chosen by Korn and Poincar\'e so that
-\[
- \|\nabla(w-a_i)\|_2+t^{-1}\|w-a_i\|_2
- \lesssim\|B^0-P_i\|_2+\|e\|_2
-\]
-there. The affine error is bounded separately by $Ct^2\|\nabla^2B^0\|_2$, $Ct\|\nabla B^0\|_2$ and $C\|B^0\|_2$. Polynomial norm equivalence on overlaps bounds the $j$th derivative two-norm of neighboring differences by $Ct^{1-j}$ times the errors along the chain. Set $V_0'=\sum_i\theta_i a_i$. Subtract it from $w$ and add $\Str V_0'$ to $B^0$. For partition derivatives subtract one common polynomial. The three estimates respectively give the second derivative, gradient and mass bounds of \eqref{eq:repgrad} for the corrected metric, using $t\gtrsim1$ on the error. In a unit collar compare the exterior fits with one affine metric on a larger ball meeting both sides. Their differences in $H^1$ cost the local second derivative norm by polynomial equivalence. Thus the corrected metric and gradient have aggregate mesh cost $O(p)$ there. Cut the metric to zero within the collar, extend by zero and charge the change to $e$. Korn on the short exterior chain and the trace inequality give boundary trace of the corrected velocity of norm $O(p)$. This argument takes no derivative of $e$.
+Apply the quadratic fit of Appendix~\ref{app:hinge}. Its three bounds for the affine error give the second derivative, gradient and mass bounds of \eqref{eq:repgrad} for the corrected metric, using $t\gtrsim1$ on the error. The unit collar estimate and the trace inequality give boundary trace of the corrected velocity of norm $O(p)$. This construction takes no derivative of $e$.
 
 The local ball estimate persists. For cubes smaller than the ball use bounded overlap in an enlarged ball. For larger cubes the pointwise strain bound is $Ct^{-2}$ times the local two-norm of $B^0,e$ on the exterior chain, by the polynomial estimates. Use monotonicity of the uncapped bound, and Sobolev at radii above one in laboratory units. The free sum uses no correction, with zero past data by causality of the recombined lists.
 

@@ -1,6 +1,6 @@
 \section{The signed stationary expansion}\label{app:signed}
 
-We give sufficient conditions for the stationary part of Input~\ref{in:det} and for the moment errors in Input~\ref{in:family}. They concern the original real integration cycle. The important distinction is between an error small compared with the mass of an integrand and one small compared with its \emph{signed} empty integral. The latter can cost an exponentially large factor in the number of incident modes.
+The error in the real counting integral must be small relative to the \emph{signed} empty integral. Replacing it by the integral of the absolute value can lose an exponential factor in the number of incident modes. We derive the required relative estimate here and apply it to Appendix~\ref{app:family} in Appendix~\ref{app:fit}.
 
 \subsection{The counting pairing and the local chart}
 
@@ -87,7 +87,7 @@ In the logarithm only connected Wick diagrams remain, by grouping every pairing 
 
 \subsection{Application to the calibration}\label{app:calerror}
 
-The rank of the apparatus need not be fixed. A tensor with three indices among $O(P^{20})$ coordinates loses at most $P^{30}$ up to constants in passing from entrywise bounds to its Hilbert--Schmidt norm. Three record maps of norm $P^{15}$ lose at most $P^{45}$ more. Thus even starting with separate spin coordinates the third-moment error exponent is at most $-1240+30+45=-1165$. This supplies the $-1100$ accuracy in Input~\ref{in:family} and the weaker row accuracy in \eqref{eq:third}, under the local conditions above.
+The rank of the apparatus need not be fixed. A tensor with three indices among $O(P^{20})$ coordinates loses at most $P^{30}$ up to constants in passing from entrywise bounds to its Hilbert--Schmidt norm. Three record maps of norm $P^{15}$ lose at most $P^{45}$ more. Thus even starting with separate spin coordinates the third-moment error exponent is at most $-1240+30+45=-1165$. This supplies the $-1100$ accuracy in Estimate~\ref{in:family} and the weaker row accuracy in \eqref{eq:third}, under the local conditions above.
 
 For the size bounds assume the common lift has bounded norm, the complementary inverse costs $P^{15}$, and the sample map costs $P^3$. Suppose primitive gradients and higher derivatives in the sampled variables cost at most $P^{15}$, with gradients in the original counting variables also bounded by $P^{15}$. Assume the local phase cubic is bounded on unit sampled arguments. By \eqref{eq:blocks} the full inverse costs $P^{110}$. A covariance costs at most $P^{15+110+15}$. Each sampled leg costs at most $P^{128}$. A third coefficient has one cubic or a marked Hessian, so costs at most $O(P^{384}+P^{271})$, within $P^{400}$. These are operator estimates, provided the primitive derivative bounds hold on unit combinations.
 
