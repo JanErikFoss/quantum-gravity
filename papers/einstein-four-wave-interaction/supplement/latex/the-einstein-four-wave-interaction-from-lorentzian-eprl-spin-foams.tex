@@ -502,7 +502,14 @@ Since $H^{-1}bD_s E=E$, the tree coefficient is $e^\top W_{ij}(b)$, including bo
  \K_L(c)-\frac{1}{bh^2}\sum_{ij|kl\in\pair}
            \widehat W_{ij}^\top\widehat W_{kl}\longrightarrow \E .
 \end{equation}
-This subtraction requires spin insertions on both histories, possibly in the interior. Only \eqref{eq:criterion} tests the unmodified fourth cumulant.
+This subtraction requires spin insertions on both histories, possibly in the interior. It changes the statistic. To test the original reading, denote the subtracted term by $D_i$ at $b=c_i b_0$. The row error above and the Taylor bound in Theorem~\ref{th:read} give, for fixed $c_1\ne c_2$,
+\begin{equation}\label{eq:twoest}
+ \frac{D_1-D_2}{c_1^{-1}-c_2^{-1}}
+   =\frac{S_L(0)}{b_0h^2}+O_{\rm sl}(P^{-38}),\qquad
+ \frac{c_1D_1-c_2D_2}{c_1-c_2}
+   =\frac{S'_L(0)}{h^2}+O_{\rm sl}(P^{-38}).
+\end{equation}
+Here $O_{\rm sl}$ allows the slack of Section~\ref{sec:transfer}. Indeed $D_i$ is affine in $1/c_i$ to this accuracy since $b_0 P^{72}=O(P^{-38})$. Thus both quantities in \eqref{eq:criterion} can be tested with third moments at positive strengths. The error is absolute. Subtracting large estimates with fixed relative accuracy need not resolve the finite part.
 
 
 \section{A detector calibrated with lower moments}\label{sec:cal}
@@ -522,9 +529,13 @@ Choose a record $r_\sigma$ on that history with derivative equal to the identity
 \begin{align*}
  U_\sigma&=r_\sigma-\sum_j C_2(r_\sigma,X_j)G_j^\sigma,\qquad V_\sigma=U_\sigma-Q_c,\\
  B_{\sigma,kl}&=C_3(V_\sigma,X_k,X_l),\qquad
- M_{\sigma\nu}=C_2(V_\sigma,V_\nu),\qquad d_{ij}=-W_{ij}(b_*)/2 .
+ M_{\sigma\nu}=C_2(V_\sigma,V_\nu).
 \end{align*}
-Both $U_\sigma,V_\sigma$ are orthogonal to the targets under $C_2$. Subtracting $Q_c$ also gives $C_2(V_\sigma,Q_c)=0$.
+Both $U_\sigma,V_\sigma$ are orthogonal to the targets under $C_2$. Subtracting $Q_c$ also gives $C_2(V_\sigma,Q_c)=0$. Choose common vectors $d_{ij}$ satisfying
+\[
+ d_{ij}+d_{ji}=-W_{ij}(b_*).
+\]
+The canonical choice in Theorem~\ref{th:family} is $d_{ij}=-W_{ij}(b_*)/2$. The finite identity permits any skew addition, provided the same choice enters both orders of the correction.
 
 \begin{proposition}[Exact removal of the common exchange]\label{prop:cal}
 Let $\sigma_i$ be the history of target $i$. For $0\le t\le1$ define
@@ -550,7 +561,7 @@ The quadratic change contains $U_\sigma$, so its contribution to three targets v
  C_3(V_\sigma,X_k(t),X_l(t))=B_{\sigma,kl}(t),\qquad
  b_* C_3(Q_c,X_k(t),X_l(t))=(1-t)W_{kl}(b_*).
 \]
-Differentiate \eqref{eq:cal}. Since $B_{\sigma,kl}(t)$ is affine, the derivative of $t B_{\sigma,kl}(t/2)$ is $B_{\sigma,kl}(t)$. For slot $i$ paired with $j$, the quadratic term gives $d_{ij}^\top C_3(U_\sigma,X_k(t),X_l(t))$. The cubic term removes $d_{ij}^\top B_{\sigma,kl}(t)$, the two assignments of $k,l$ canceling the factor $1/2$. What remains is $d_{ij}^\top C_3(Q_c,X_k(t),X_l(t))$. Each unordered split occurs four times, giving a derivative $-2(1-t)S_L(b_*)/b_*$. Integration proves \eqref{eq:calfour}.
+Differentiate \eqref{eq:cal}. Since $B_{\sigma,kl}(t)$ is affine, the derivative of $t B_{\sigma,kl}(t/2)$ is $B_{\sigma,kl}(t)$. For slot $i$ paired with $j$, the quadratic term gives $d_{ij}^\top C_3(U_\sigma,X_k(t),X_l(t))$. The cubic term removes $d_{ij}^\top B_{\sigma,kl}(t)$, the two assignments of $k,l$ canceling the factor $1/2$. What remains is $d_{ij}^\top C_3(Q_c,X_k(t),X_l(t))$. Summing over the two orientations gives $d_{ij}+d_{ji}=-W_{ij}$. Either pair of the split can be differentiated, so the derivative is $-2(1-t)S_L(b_*)/b_*$. Integration proves \eqref{eq:calfour}.
 \end{proof}
 
 At $t=1$ the entire exchange disappears, including its finite part. Lower moments alone do not select this correction. Adding $\epsilon_J^2\lambda(G_j^\sigma)^3/6$ to one reading preserves its two lower orders and shifts its fourth coefficient with three copies of target $j$ by $\lambda$.
@@ -582,7 +593,7 @@ At $c_*$ assume
 \end{equation}
 with bounded $F_\pm$. For unit profile combinations and the full Euclidean record index, use these bounds uniformly in $c$ unless specified.
 \begin{enumerate}
-\item In powers of $P$ the inverse complementary to $E$ including private motions costs $15$, external legs $5$ before sampling and $8$ after, the bare pair force $19$ and its common row zero. Unscaled target and witness derivatives through order three cost zero, record derivatives $15$. The phase contact is bounded on unit sampled legs. The same estimates with one complementary resolvent insertion cost an extra $15$.
+\item In powers of $P$ the inverse complementary to $E$ including private motions costs $15$, external legs $5$ before sampling and $8$ after, the bare pair force $19$ and its common row $0$ (bounded up to slack). Unscaled target and witness derivatives through order three cost zero, record derivatives $15$. The phase contact is bounded on unit sampled legs. The same estimates with one complementary resolvent insertion cost an extra $15$.
 \item At $c_*$ assume operator norm bounds $P^{140},P^{400}$ for primitive $C_2,C_3$ on targets, witnesses and records. For calibration with signed cumulants require absolute errors $\lesssim P^{-1100}$ in these same norms.
 \item Require the absolute scaled stationary error of Input~\ref{in:det}, item 1, for the corrected products below. Bare derivatives depend on fixed smooth profile seminorms with polynomial losses on the growing band.
 \end{enumerate}
@@ -591,7 +602,7 @@ with bounded $F_\pm$. For unit profile combinations and the full Euclidean recor
 The half factors in \eqref{eq:orient} correspond to $\int_{u<v}\chi(u)\chi(v)\,\dd u\,\dd v=1/2$. Convergence of individual entries would not imply the required operator bounds.
 
 \begin{theorem}[Calibration before packet selection]\label{th:family}
-Assume the hypotheses of Theorem~\ref{th:read} on the original separated profiles and Input~\ref{in:family} on the apparatus. Put $\widetilde X=X(1)$ using tree data or their signed cumulants at $c_*$, computing $W$ by \eqref{eq:Qc}. For a profile $A$, let $a$ be the coefficients of $\Pi_L A$ in the early slots or their conjugates in the late slots, zero elsewhere. Use
+Assume the hypotheses of Theorem~\ref{th:read} on the original separated profiles and Input~\ref{in:family} on the apparatus. Use the symmetric choice of $d$. Put $\widetilde X=X(1)$ using tree data or their signed cumulants at $c_*$, computing $W$ by \eqref{eq:Qc}. For a profile $A$, let $a$ be the coefficients of $\Pi_L A$ in the early slots or their conjugates in the late slots, zero elsewhere. Use
 \begin{equation}\label{eq:apparatus}
  \mathbb X(A)=X_{\rm bare}(A)+a^\top(\widetilde X-X).
 \end{equation}
@@ -620,23 +631,39 @@ Finally $\mathbb X(A)-a^\top\widetilde X=X_{\rm bare}((1-\Pi_L)A)$. Its derivati
 
 \section{What the comparison tests}\label{sec:limits}
 
-The regular contribution survives the shared boundary under Inputs~\ref{in:transfer}--\ref{in:match}. For the original detector the decisive test is \eqref{eq:criterion}. The calibrated detector removes that exchange by construction. Its limit is pointwise in each fixed separated quartet.
+Theorem~\ref{th:family} concerns each fixed separated quartet. Two changes to the experiment illustrate why both the angular restriction and the choice of output matter.
 
-\paragraph{Why the choice of final surface matters.}
-Consider four orthonormal channels with early and late vectors $Z,\bar Z$, where $Z$ is centered circular Gaussian with unit covariance. Let $R_+,R_-$ be centered jointly Gaussian real spin records independent of the waves, with bounded variances. On each history rotate the pairs $(1,3)$ and $(2,4)$ through $thR_\pm/\sqrt J$ with the same orientation. Write $K(t)$ for the scaled fourth cumulant in slots $1^+,2^+,3^-,4^-$ after rotation.
+\paragraph{Repeating a packet.}
+Take $X,X,X^\circ,X^\circ$, with $\circ$ reflection from ket to conjugate bra. Assume a real common frame fixed by reflection in which the rows \eqref{eq:force} conjugate under reflection. Then $W_{X^\circ X^\circ}=\overline{W_{XX}}$ and $W_{X X^\circ}$ is real by symmetry. The three bilinear splits at $b>0$ give
+\begin{equation}\label{eq:reflect}
+ S_L(b)=\|W_{XX}(b)\|^2+2\|W_{X X^\circ}(b)\|^2 .
+\end{equation}
+For an example, let $X_{\rm e},X_{\rm l}$ read one ket profile with zero area powers and real early and late windows of unit integral and distinct first moments $\mu_a=\int u\chi_a(u)\,\dd u$. Put $r_{\rm t}=hT/(MD)$. Suppose a real unit common direction $e_L$ and a fixed real $\Lambda\ne0$ satisfy
+\[
+ e_L^\top W_{X_a X_j^\circ}(b)
+    =-\ii r_{\rm t}(\mu_a-\mu_j)\Lambda+o(r_{\rm t}),
+    \qquad a,j\in\{\mathrm e,\mathrm l\}.
+\]
+This is an additional dynamical hypothesis. For $X=(X_{\rm e}+\ii X_{\rm l})/(1+\ii)$, conjugating the coefficients on the bra makes the off-diagonal terms add to $r_{\rm t}(\mu_{\rm l}-\mu_{\rm e})\Lambda+o(r_{\rm t})$. Real coefficients would cancel this signal.
 
-Conditioned on the records, the cross covariance is the relative rotation. Only the split $13|24$ contributes, with both entries equal to $\sin[t h(R_+-R_-)/\sqrt J]$. Subtracting the disconnected products therefore gives
+Assume \eqref{eq:tree} for this list with unscaled contacts, pair forces and complementary inverse bounded respectively by $P^{32},P^{19},P^{20}$ up to slack. These estimates require a separate check for repeated packets. All terms outside \eqref{eq:reflect} together cost $\lesssim P^{10+38+20}$ after scaling. Reflection makes the fourth real, so for some $c_0>0$ and large $L$,
+\[
+ \frac{J}{h^2}\kappa_4(X,X,X^\circ,X^\circ)
+ \ge c_0\frac{r_{\rm t}^2}{b h^2}\asymp P^{100-5/(d+1)} .
+\]
+This conditional divergence leaves the separated test \eqref{eq:criterion} open.
+
+\paragraph{Moving the output.}
+Take four channels with early and late vectors $Z,\bar Z$ for a centered circular Gaussian $Z$ of unit covariance. On each history rotate pairs $(1,3),(2,4)$ by $thR_\pm/\sqrt J$ with the same orientation. The real records $R_\pm$ are jointly centered Gaussian with bounded variances, independent of $Z$. Write $K(t)$ for the scaled fourth in slots $1^+,2^+,3^-,4^-$. Conditional on the records only the split $13|24$ contributes, with both covariances equal to the sine of the relative angle. Subtracting disconnected products gives
 \[
  \frac{K(1)+K(-1)-2K(0)}{2}
  =\frac{J}{h^2}\operatorname{Var}\!\left(\sin\frac{h(R_+-R_-)}{\sqrt J}\right)
  =\operatorname{Var}(R_+-R_-)+o(1).
 \]
-At a shared output the records coincide. If the surface becomes internal they can differ. For instance, let $R_\pm=k^\top x_\pm$. Suppose the Gaussian cost is $\tfrac c2\sum_\pm x_\pm^\top H x_\pm$, $H>0$, plus terms involving only their sum and the new output. Then $(x_+-x_-)/\sqrt 2$ has covariance $(cH)^{-1}$. The even difference is $2k^\top H^{-1}k/c+o(1)$.
-
-This calculation tests the detector. In a joined spin foam the identification requires control of the free covariances and the absolute connected error at each setting. Even a positive difference cannot determine whether the unrotated interaction changes.
+At a shared output the records coincide. Inside a larger region they can differ. For $R_\pm=k^\top x_\pm$ and Gaussian cost $\tfrac c2\sum_\pm x_\pm^\top H x_\pm$, $H>0$, plus terms depending only on their sum and a new output, $(x_+-x_-)/\sqrt2$ has covariance $(cH)^{-1}$. The test then gives $2k^\top H^{-1}k/c+o(1)$. Its application to a joined foam requires the free covariances and absolute errors at all three settings. It leaves the unrotated interaction undetermined.
 
 \paragraph{Physical scope.}
-All microscopic estimates must hold on the same refining family. The state and detector are prescribed. No result here establishes their dynamical selection, forward scattering, independence of the refinement path or unitary evolution.
+The state and detector are prescribed. The comparison leaves their dynamical selection, forward scattering, refinement independence and unitarity open.
 
 \clearpage
 \pdfbookmark[1]{Guide to the proofs}{guideproof}
