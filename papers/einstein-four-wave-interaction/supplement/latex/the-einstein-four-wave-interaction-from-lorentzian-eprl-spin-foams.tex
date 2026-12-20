@@ -55,7 +55,7 @@ Let $\K_L(c)=Jh^{-2}\kappa_4(X_1,X_2,X_3,X_4)$ be the connected response of two 
 \end{align}
 Here $\E$ is the Einstein tree, $\Reg$ uses linear readings and a regular internal line, and $S_L$ pairs forces on shared displacements. The prime differentiates in $b$ at fixed geometry.
 
-Theorem~\ref{th:reg} proves \eqref{eq:lead} from Inputs~\ref{in:transfer}--\ref{in:match}. The key is to vary the final geometry on both histories while keeping the open hinges. Input~\ref{in:det} adds the measurement estimates for Theorem~\ref{th:read} and \eqref{eq:reading}. Theorem~\ref{th:family} uses Input~\ref{in:family} for a different, calibrated reading. Establishing the inputs uniformly for the microscopic sum remains open.
+Theorem~\ref{th:reg} proves \eqref{eq:lead} from Inputs~\ref{in:transfer}--\ref{in:match}. The key is to vary the final geometry on both histories while keeping the open hinges. Input~\ref{in:det} adds the measurement estimates for Theorem~\ref{th:read} and \eqref{eq:reading}. Theorem~\ref{th:family} uses Input~\ref{in:family} for a different, calibrated reading. The proof guide on page~\pageref{sec:guide} lists the microscopic estimates that remain open.
 
 \paragraph{Relation to earlier work.}
 The EPRL vertex, Lorentzian asymptotics and geometric critical data \cite{eprl,barrett,hk} motivate the Regge comparison. Earlier correlator calculations include a Lorentzian two-point function at small $\gamma$ \cite{bd} and a Euclidean three-point function \cite{rz}. Work on semiclassical refinement \cite{han}, linearized propagation \cite{hhz} and area degrees of freedom \cite{dk} motivates our question about the nonlinear response at fixed $\gamma$. We take the interior comparison as input and study its survival at a shared output.
@@ -192,7 +192,7 @@ We discard the total divergence before varying. The density is
  \big(\Gamma^\lambda_{\mu\sigma}\Gamma^\sigma_{\nu\lambda}
        -\Gamma^\lambda_{\mu\nu}\Gamma^\sigma_{\lambda\sigma}\big).
 \]
-Localization \eqref{eq:end} is an input. Replacing $D^2$ by $D\rho$ in its denominator would allow growth.
+Proposition~\ref{prop:local} gives sufficient conditions for \eqref{eq:end}. Replacing $D^2$ by $D\rho$ in its denominator would allow growth.
 
 \begin{hyp}[Reconstruction and graph estimates]\label{in:trace}
 For $F=A_*,B_*$ use respectively
@@ -615,6 +615,29 @@ This calculation tests the detector. In a joined spin foam the identification re
 All microscopic estimates must hold on the same refining family. The state and detector are prescribed. No result here establishes their dynamical selection, forward scattering, independence of the refinement path or unitary evolution.
 
 \clearpage
+\pdfbookmark[1]{Guide to the proofs}{guideproof}
+\section*{Guide to the proofs}\label{sec:guide}
+
+Sections~\ref{sec:question}--\ref{sec:limits} prove the three comparisons from five numbered inputs. The appendices give sufficient conditions for those inputs and derive the corresponding estimates. They use the same preparation, scales, history signs and stationary section throughout. The list below separates deductions from tests that still have to be met by an actual sequence of triangulations.
+
+\paragraph{Regular phase contribution.}
+Begin with Theorem~\ref{th:reg} on page~\pageref{th:reg}. Its proof needs a weak equation through the cap, a strip bound and a reduction to the signed cubic.
+\begin{itemize}
+\item \textbf{Geometry and traces.} Appendix~\ref{app:hinge} (p.~\pageref{app:hinge}) derives the hinge identity, the strip gain and one displacement through the clamp for Inputs~\ref{in:trace} and \ref{in:match}. Check the open gradient of the actual phase, the joint angle and spin fit and the bulk load in \eqref{eq:loadsmall}. These tests involve the same representatives on both sides of the graph.
+\item \textbf{Localization.} Appendix~\ref{app:local} (p.~\pageref{app:local}) proves \eqref{eq:end}, including the case of two null directions contracting a single tensor. The frequency bounds on the returning fields and on the displacement in the mask transition need model-specific verification.
+\item \textbf{Transfer.} Appendix~\ref{app:transfer} (p.~\pageref{app:transfer}) treats the first two items of Input~\ref{in:transfer}. Check the transmitted amplitudes and vertices, the lattice shell and forced-response estimates, the motion cancellation \eqref{eq:transporttest} and the matched consistency estimates on shrinking boxes. A failure in the last row of a shared star can change this comparison.
+\end{itemize}
+
+\paragraph{A further consequence.}
+Corollary~\ref{cor:loss} (p.~\pageref{cor:loss}) reuses the boundary estimates on a conjugated last field. It bounds the dissipative seminorm of a corrected exterior response. The proof works before imposing the improved upper budget and before summing over four labels. It requires the small errors in \eqref{eq:lossid} and \eqref{eq:pastcost} on that test. A bound on the full four-label sum alone would be insufficient.
+
+\paragraph{From the phase to a reading.}
+Theorem~\ref{th:read} needs Input~\ref{in:det}. Appendix~\ref{app:signed} (p.~\pageref{app:signed}) derives the signed stationary errors under conditions~\ref{raw:loc}--\ref{raw:germ}. Check localization on the original cycle, the quadratic inverse and the analytic bounds for marked products. Appendix~\ref{app:detector} (p.~\pageref{app:detector}) treats the combined force and the finite-region inverse. The local cancellations, sample maps and projection of \eqref{eq:pivot} remain tests on the actual detector.
+
+\paragraph{Calibration.}
+Proposition~\ref{prop:cal} is finite algebra. To pass to Theorem~\ref{th:family}, check Input~\ref{in:family} on arbitrary unit combinations, especially the transmission and ordered response blocks of \eqref{eq:orient}. Appendices~\ref{app:signed} and \ref{app:detector} explain how the errors and rank enter. No fourth-order fit is used.
+
+\clearpage
 \appendix
 \input{signed-expansion.tex}
 
@@ -632,7 +655,7 @@ The seven Julia programs and replay instructions are in the papers repository at
 \begin{center}\small\texttt{1826002420240ba3452ba1363eae9b374c2e62ec}.\end{center}
 Extract \texttt{supplement/controls.zip}. In the extracted \texttt{113-bulk-tensors} directory run the programs in the companion guide with Julia 1.12.3. For example,
 \begin{center}\small\texttt{julia --startup-file=no -t1 -O1 --check-bounds=yes common\_test\_check.jl}\end{center}
-The stellar subdivision test pairs five clamped columns with fifteen geometric tests. It detects failure of \eqref{eq:open} if open rows are deleted. Other controls check the finite shift in Section~\ref{sec:finite}, the polynomial correction \eqref{eq:cal} and the rotation calculation in Section~\ref{sec:limits}. The companion review guide lists the estimates still needed for the microscopic family. These finite identities cannot establish uniformity in $L$.
+The stellar subdivision test pairs five clamped columns with fifteen geometric tests. It detects failure of \eqref{eq:open} if open rows are deleted. Other controls check the finite shift in Section~\ref{sec:finite}, the polynomial correction \eqref{eq:cal} and the rotation calculation in Section~\ref{sec:limits}. The proof guide on page~\pageref{sec:guide} lists the outstanding estimates. These finite identities cannot establish uniformity in $L$.
 
 \paragraph{Authorship and use of AI.}
 Jan Erik Sola Foss directed the research. GPT-6.3 through OpenAI Codex assisted extensively with the mathematics, literature review, code and manuscript. Independent specialist review is pending.

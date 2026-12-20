@@ -4,6 +4,16 @@
 
 The numbered inputs in the paper define the scope of its conditional claims. The references below identify the provenance of those inputs for further checking. The article states the hypotheses directly, so evaluating the implications does not require access to the research register.
 
+Start with the proof guide on page 16 of the [single manuscript](../the-einstein-four-wave-interaction-from-lorentzian-eprl-spin-foams.pdf). The appendices reduce the five inputs to more local conditions. No proof yet establishes all those conditions on a single microscopic family.
+
+| Appendix | Derivation | First check to reproduce |
+| --- | --- | --- |
+| [A](latex/signed-expansion.tex) | Proposition 10 gives scaled errors for three connected orders. | Check conditions 1–3 on the real chart, including the discarded regions relative to the signed empty amplitude. |
+| [B](latex/hinges-and-strips.tex) | Lemmas 11–13 give the hinge current, reconstruction and graph gain. | Check the common open gradient and the load bound (B.2) for the same fitted metric and spin error. |
+| [C](latex/cubic-localization.tex) | Proposition 14 controls both contractions on one field and the derivative of the mask. | Check the two frequency tests on the unmasked fields and the weak forcing bound (C.2). |
+| [D](latex/regular-transfer.tex) | Lemma 15 derives the loss estimate for residual sources. Corollary 16 gives a stronger conclusion for the corrected drive. | Check the shell and inverse bounds, the transport cancellation (D.4), the two-scale consistency test and both versions of (D.5). |
+| [E](latex/measurement-tests.tex) | The private force and detector estimates follow from local stencils, frequency bounds and propagation tests. | Check (E.1) on the combined force, the finite section in (E.2) and uniform transmission in both frequency signs. |
+
 ## Which claims depend on which estimates?
 
 | Claim | What the paper derives | What needs an independent check in the EPRL family |
@@ -18,17 +28,25 @@ The numbered inputs in the paper define the scope of its conditional claims. The
 
 ## Quantitative checks on the inputs
 
-These are sufficient intermediate targets and proposed tests. The proofs in the PDF use the numbered inputs directly.
+The main text uses the numbered inputs directly. The following checks help isolate where a proposed verification of the appendices might fail.
 
 ### Exterior loss and strip bounds
 
-For a normalized exterior drive $g$ after incident subtraction, suppose $P_0=\operatorname{Re}H_0\ge 0$ in real coordinates. Take $E_g=\|P_0^{1/2} R_0g\|_2$ and $p_B=E_g+D^{1/5}$. If the driven real-part identity and directional estimate yield
+For the corrected exterior drive $g$ of (D.3), suppose $P_0=\operatorname{Re}H_0\ge 0$ in real coordinates. Take $E_g=\|P_0^{1/2} R_0g\|_2$ and $p_B=E_g+D^{1/5}$. If the driven real-part identity and directional estimate yield
 
 $
 E_g^2\lesssim 1+D^{2/5}(E_g+D^{1/5}),
 $
 
 then the quadratic inequality gives $E_g\lesssim D^{2/5}$. With $K_A=\sqrt h\,D$ one gets $K_AK_B\lesssim D^{19/10}$. A bound $D^{-11/10}K_AK_B$ still allows growth as $D^{4/5}$. Check both angular gains in the interior, including two derivatives contracting a single tensor and derivatives of the mask. The strip gain $\sqrt{\rho/D}$ in Input 2 requires control at a graph. Bounds on horizontal slices alone do not imply it.
+
+**Stronger test in Appendix D.** Use the corrected drive of (D.3), with the nonspin stationary lift in the full loss norm. Keep $p_B=E_g+D^{1/5}$ through the boundary proof. With $\rho=D^{1/100}$ the signed volume is bounded by $D^{-1/2}\rho^3 p_B$ up to slack. On the same pair, conjugate only the last retained slot. Keep $H_{\rm r}\bar z$ in the acceleration term. The small errors in (D.5)–(D.7) give
+
+$
+E_g^2\lesssim D^{-47/100}(E_g+D^{1/5}).
+$
+
+Absorption yields $E_g\lesssim D^{-27/200}$, then a complex cross pairing of size $\lesssim D^{-27/100}$. An order-one replacement of the incoming remainder would prevent this deduction. A counterexample to the ordered conjugate estimate would also invalidate it. None of the seven Julia entry points proves this uniform bound.
 
 ### Extension across the final cap
 
@@ -74,12 +92,14 @@ In test 3 the angle-shift program integrates the example with a product rule exa
 
 ## Research provenance
 
-The mathematical source snapshot is `f3d5608bbb78ca3c62ffb961151ede628caee559` of the separate research repository under `experiments/113-bulk-tensors/`. The following identifiers refer to that snapshot. The public papers repository has its own Git history.
+The original mathematical source snapshot is `f3d5608bbb78ca3c62ffb961151ede628caee559` of the separate research repository under `experiments/113-bulk-tensors/`. The source identifiers through R2177 refer to that snapshot. The public papers repository has its own Git history.
 
 - **Normalization and experiment.** R1889 (2), R1892 (2) and R2056 (2) specify the Einstein kernel and packet factors. R2065 (1)–(2) prescribes the two-quadrature phase. R2077 (1) fixes the nonlinear deficit reading. R2153 §1 specifies the area histories. R2161 §§1–2 sets the fine scales and prepared band.
 - **Interior and exterior.** R2105 supplies the interior comparison in the earlier scaling. R2161 (2)–(3) rechecks the powers for the fine family. R2162–66 treat the displacement terms and the driven source. R2167 (2) fixes the signed first-derivative density. R2168–71 concern the cap strips, flux and interior localization. R2171 (11) gives the last integral.
 - **Future surface.** R982 §3 gives the area-angle reciprocity argument. R2143 §4 and R2144 §3 concern the matched lift and clamp. R2172 (2)–(15) are the basis for Sections 5–6. The article uses ρ for the strip width to distinguish it from the weak weight b.
 - **Measurement.** R2155 §6 supplies the finite model. R2173 (1)–(10) treats the nonlinear detector at the fine scales. R2174 (3a), (6)–(8) supplies the dual construction and the finite transport proof. R2175 (2)–(6) gives the growing space and oriented calibration in Theorem 9. The paper uses one fixed window per side.
 - **Changing the final surface.** R2177 (2)–(6) motivates Section 9. Its cut record is $R=\sqrt{b_0/J}(j_f-Js_{0,f})$. The difference sector of the doubled minimum cost has precision $c(A+D)$ in the notation of that study. The example uses $H=A+D$ and $k$ equal to the spin-ratio derivative. For a shared output the two records are identical. At an internal cut they are separately summed. The full claim requires simultaneous geometry of the two slabs and absolute estimates at all three rotation settings. The paper proves the Gaussian calculation only. R2176 changes the preparation using information from the whole stack and does not settle this test with the earlier factors held fixed.
+
+**Later source checks.** Research commit `18a4521024408aa2c51c120e95649f9c1a746b47` records the proof of Corollary 16 as R2180 in `CORRECTED_DRIVE_LOSS.md`. Research commit `6a6c5811089d8d798fde4c22996a7842f9402d44` includes the later-layer analysis through R2181. R2178 separates two exchanges in the joined problem. R2179 concerns two choices of area standard on a repeated direction. R2181 tests the intrinsic response of one repeated packet to smooth relative displacements on the cut. These experiments are outside the separated-quartet comparison in Theorems 5–9. Their conclusions cannot be substituted into the two conditions of Corollary 7.
 
 Independent review should test the uniform estimates on the same refining family. The older calculation with h = L⁻⁴ has its own exterior problem. Theorem 9 concerns packet lists at fixed apparatus settings. The unmodified common exchange, physical choice of the apparatus and its behavior through an additional dynamical region remain separate problems.
