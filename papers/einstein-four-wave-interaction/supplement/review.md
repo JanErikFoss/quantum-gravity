@@ -4,7 +4,7 @@
 
 The numbered inputs in the paper define the scope of its conditional claims. The references below identify the provenance of those inputs for further checking. The article states the hypotheses directly, so evaluating the implications does not require access to the research register.
 
-Start with Theorems 1–3 on page 1 and the proof guide on page 16 of the [single manuscript](../when-lorentzian-eprl-spin-foams-preserve-the-einstein-four-wave-interaction.pdf). The appendices reduce the five inputs to more local conditions. No proof yet establishes all those conditions on a single microscopic family.
+Start with Theorems 1–3 on page 1 and the proof guide on page 16 of the [single manuscript](../recovering-the-einstein-four-wave-interaction-in-lorentzian-eprl-spin-foams.pdf). The appendices reduce the five inputs to more local conditions. No proof yet establishes all those conditions on a single microscopic family.
 
 | Appendix | Derivation | First check to reproduce |
 | --- | --- | --- |

@@ -1,12 +1,12 @@
-# When Lorentzian EPRL Spin Foams Preserve the Einstein Four-Wave Interaction
+# Recovering the Einstein Four-Wave Interaction in Lorentzian EPRL Spin Foams
 
-*A conditional boundary theorem and a test for nonlinear detectors*
+*A conditional theorem on boundary stability and detector calibration*
 
 Jan Erik Sola Foss · 20 December 2026 · Draft for mathematical review
 
-**[Read the paper](when-lorentzian-eprl-spin-foams-preserve-the-einstein-four-wave-interaction.pdf)** · [LaTeX source](supplement/latex/when-lorentzian-eprl-spin-foams-preserve-the-einstein-four-wave-interaction.tex) · [Reproduce the checks](supplement/README.md) · [Proof guide](supplement/review.md)
+**[Read the paper](recovering-the-einstein-four-wave-interaction-in-lorentzian-eprl-spin-foams.pdf)** · [LaTeX source](supplement/latex/recovering-the-einstein-four-wave-interaction-in-lorentzian-eprl-spin-foams.tex) · [Reproduce the checks](supplement/README.md) · [Proof guide](supplement/review.md)
 
-A wave can have zero value at a boundary and still have a nonzero normal derivative. When an amplitude and its conjugate share a final geometry, this distinction matters even for measurements in the interior. The paper tests both histories with a common geometric variation to control the remaining boundary term.
+Can a curvature detector recover the Einstein four-wave interaction without fitting four-point data? The paper gives a conditional construction. It assumes the interior Einstein interaction, controls the shared final boundary and calibrates one detector per mesh using second and third moments before the packets are chosen.
 
 **Page 1 states all three theorems and links to their proofs.** Pages 2–16 develop the argument. The guide on page 16 maps the proofs and remaining assumptions. Appendices A–E on pages 17–37 derive sufficient estimates for the five inputs. Page 38 lists the computational checks and references.
 
@@ -34,7 +34,7 @@ The [review guide](supplement/review.md) identifies the dependencies that need i
 To rebuild the PDF, keep all six files in [the LaTeX directory](supplement/latex) together. From that directory run
 
 ~~~sh
-tectonic when-lorentzian-eprl-spin-foams-preserve-the-einstein-four-wave-interaction.tex
+tectonic recovering-the-einstein-four-wave-interaction-in-lorentzian-eprl-spin-foams.tex
 ~~~
 
 The review build used Tectonic 0.15.0. The command writes the rebuilt PDF beside the source. The reader copy is at the top of this paper folder.
