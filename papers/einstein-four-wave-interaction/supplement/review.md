@@ -25,7 +25,7 @@ Start with Theorems 1–3 on page 1 and the proof guide on page 16 of the [singl
 | Proposition 9 | At tree order a quadratic and cubic change of each reading cancels the common product and preserves the complementary interaction. | Check the full two-sign covariance matrix for overlapping windows. Each dual uses both signs locally. The coefficients are calibrated with both histories. |
 | Theorem 3 | A single detector on each mesh accepts any fixed smooth packet list. A spectral projection is used only on the correction. | Input 5, especially the operator norm of each oriented response block, the record norm and stability of the signed calibration at growing rank. |
 | Section 9, repeated packet | For a reflected list the three splits give a sum of squares. A projected timing response would force a divergent scaled fourth. | Prove that response at positive strength and check the separate bounds for repeated directions. Angular separation excludes this test from Theorem 1. |
-| Section 9, moving the output | In the Gaussian example the even difference measures the variance of the relative record. | Applying it to a spin foam needs the paired free covariances, negligible wave–record contractions, the connected remainder and the actual cut metric. |
+| Moving the output (below) | In the Gaussian example the even difference measures the variance of the relative record. | Applying it to a spin foam needs the paired free covariances, negligible wave–record contractions, the connected remainder and the actual cut metric. |
 
 ## Quantitative checks on the inputs
 
@@ -47,7 +47,7 @@ $
 E_g^2\lesssim D^{-47/100}(E_g+D^{1/5}).
 $
 
-Absorption yields $E_g\lesssim D^{-27/200}$, then a complex cross pairing of size $\lesssim D^{-27/100}$. An order-one replacement of the incoming remainder would prevent this deduction. A counterexample to the ordered conjugate estimate would also invalidate it. None of the seven Julia entry points proves this uniform bound.
+Absorption yields $E_g\lesssim D^{-27/200}$, then a complex cross pairing of size $\lesssim D^{-27/100}$. An order-one replacement of the incoming remainder would prevent this deduction. A counterexample to the ordered conjugate estimate would also invalidate it. None of the eight Julia entry points proves this uniform bound.
 
 ### Extension across the final cap
 
@@ -74,6 +74,39 @@ The table assumes the estimates in the two middle columns for laboratory shells 
 
 The last two exponents at $x=q$ are $9/10-d/2$ and $-13/10$. Their slopes bound the respective sides up to constant enlargements of the transition. Dyadic summation permits a loss norm $\lesssim L^{-13/10}$. A transfer argument also needs $\|H_0 R_b g\|_2\lesssim h$ globally and an $O(h^2)$ bound beyond a macroscopic gap, allowing slack. The table alone gives neither that projection estimate nor the mixed transfer.
 
+## The continuum target and a separate Gaussian control
+
+### Nonzero continuum target
+
+For the right-angle table in Section 2, the two factors of $\mathrm i$ from Fourier differentiation give a minus sign. To reproduce both rows by hand, insert $g=\bar g+\sum_j s_j a_j$ in the density in Section 4. Work with commuting variables satisfying $s_j^2=0$, setting $\partial_\mu g=\mathrm i\sum_j s_j k_{j,\mu} a_j$. With $B=\bar g^{-1}(g-\bar g)$ expand the inverse as $(1-B+B^2)\bar g^{-1}$ and the volume as
+
+$
+1+\tfrac12\operatorname{tr}B+\tfrac18(\operatorname{tr}B)^2-\tfrac14\operatorname{tr}(B^2).
+$
+
+These degrees suffice because the two connections each carry a differentiated field. Read the $s_1s_2s_3s_4$ coefficient for the contact. For $J_{ij}$ keep legs $i,j$ and add one symmetric test tensor at momentum $-k_i-k_j$. Extract the cubic coefficient for each component, halving the result for off-diagonal symmetric tests. The three squared exchange momenta are $-4,2,2$ in table order. Trace reversal gives the three signed entries. Setting the first leg to a pure displacement tests cancellation in the full sum. The value $9/4$ precedes the packet integral and the factor $\mathrm i\gamma$ in (2.3).
+
+### What would prove transmission through an extra region?
+
+The comparison in Section 9 assumes two expansions of the form (1.2). For a candidate second experiment, R2188 §§1–4 in research commit `7f2c9e91f8347ac5b4de0ac1ec1e70acf0921e73` treats the original four separated readings inside the first region. It uses the same preparation and incident normalization, both layer clamps, equal bulk strain coefficients and independent layer costs. The interface spin is summed once on each history. Both costs count it. The joint geometry, clearance, collar estimates, chart compatibility and signed errors for both experiments require independent verification.
+
+In the joined problem let $V_s,V_a$ be orthonormal in the combined spin metric $\mathcal W$ and span the joint and relative motions of the cut and output. Write $V=(V_s,V_a)$. Use (7.7) with $M_e=b\sqrt J(\mathcal W V e)^\top u$ in the joined spin coordinates $u$. With the two blocks of measured rows, test the numerator $\sum_{ij|kl}\sum_{\alpha=s,a}\widehat W_{\alpha,ij}^\top\widehat W_{\alpha,kl}$. Each region uses its own signed empty normalization. Apply (7.9) to the difference of the two quotients.
+
+A crucial distinction is that the earlier layer costs need not stay quadratic in the joint coordinates. For weak cost $Jb\Phi$ in the negative exponent, replace $T_3$ in the joined pair force by $T_3-b\Phi^{(3)}$. Differentiating the rows at zero includes the explicit derivative $-\Phi^{(3)}$ as well as the derivatives of both legs. Dropping that term can change the finite part after division by $b$. Retain the strong fourth contact when eliminating the private displacements. Tests at positive strength avoid extrapolating a signed integral to zero.
+
+The separate research check `julia --check-bounds=yes joined_radiation_check.jl` under `experiments/113-bulk-tensors/` at that commit exercises these signs, motion frames and scale powers in 90 assertions. It supplies no estimate of the actual discrepancy. The paper uses only the subtraction identity conditional on both expansions, so none of its theorems requires this additional geometry or the research checkout.
+
+### Moving the output in a Gaussian model
+
+This separate control explains why a shared final label matters. On two histories use $Z,\bar Z$ for a centered circular Gaussian four-vector of unit covariance. Let $(R_+,R_-)$ be a centered real Gaussian pair of bounded variances, independent of $Z$. Rotate the component pairs $(1,3),(2,4)$ by $thR_\pm/\sqrt J$ with the same orientation. Let $K(t)$ be the fourth cumulant in slots $1^+,2^+,3^-,4^-$ times $J/h^2$. Conditional on the records, only the split $13|24$ contributes. Both covariances are the sine of the relative angle, up to a common sign. Subtract the disconnected products and use the bounded Gaussian moments to get
+
+$
+\frac{K(1)+K(-1)-2K(0)}2=\frac J{h^2}\operatorname{Var}\!\left(\sin\frac{h(R_+-R_-)}{\sqrt J}\right)
+=\operatorname{Var}(R_+-R_-)+o(1).
+$
+
+At a shared output the two records coincide. At an internal cut take $R_\pm=k^\top x_\pm$ with cost $\tfrac c2\sum_\pm x_\pm^\top Hx_\pm$, $H>0$, plus terms depending only on the sum $x_++x_-$ and the new output. Then $(x_+-x_-)/\sqrt2$ has covariance $(cH)^{-1}$, so the test gives $2k^\top H^{-1}k/c+o(1)$. This identity alone cannot determine the unrotated interaction on a joined foam.
+
 ## Two checks on the calibration
 
 **A fixed list.** The algebra in Proposition 9 works for any invertible finite witness matrix with the stated dual identities. For independent profiles let $N$ be the positive definite free Gram. If the ordered block is $H_{ij}=N_{ij}\int_{u<v}\chi_i(v)\chi_j(u)\,du\,dv$ with real windows of integral one, then $H+H^*=N$ by exchanging the time variables. Thus its least singular value is at least $\lambda_{\min}(N)/2$. An asymptotically triangular response with this block, a transposed Gram on the other diagonal and a bounded off-diagonal block has bounded inverse. The fixed-list strength comparison uses the proof of Theorem 3 at rank exponent zero. Its three error exponents are −20, −20 and −15. Recomputing the inverse after removing a packet may change the resulting detector.
@@ -99,7 +132,7 @@ In test 3 the angle-shift program integrates the example with a product rule exa
 
 ## Additional exact checks
 
-The short checks below supplement the seven archived programs without changing that archive. Paste the block into Julia 1.12.3, or save it in a temporary file and run it with `julia --startup-file=no --check-bounds=yes`. The expected counts are 42 and 18. These tests isolate the signs in (7.9) and (9.1), the timing example and the pair splitting and midpoint identity in Proposition 9. They do not evaluate the microscopic timing response or the full transport.
+The short checks below supplement the eight archived programs. Paste the block into Julia 1.12.3, or save it in a temporary file and run it with `julia --startup-file=no --check-bounds=yes`. The expected counts are 42 and 18. These tests isolate the signs in (7.9) and (9.1), the timing example and the pair splitting and midpoint identity in Proposition 9. They do not evaluate the microscopic timing response or the full transport.
 
 ~~~julia
 using Test, LinearAlgebra
@@ -138,11 +171,11 @@ end
 
 The original mathematical source snapshot is `f3d5608bbb78ca3c62ffb961151ede628caee559` of the separate research repository under `experiments/113-bulk-tensors/`. The source identifiers through R2177 refer to that snapshot. The public papers repository has its own Git history.
 
-- **Normalization and experiment.** R1889 (2), R1892 (2) and R2056 (2) specify the Einstein kernel and packet factors. R2065 (1)–(2) prescribes the two-quadrature phase. R2077 (1) fixes the nonlinear deficit reading. R2153 §1 specifies the area histories. R2161 §§1–2 sets the fine scales and prepared band.
+- **Normalization and experiment.** R1889 §4 and R1892 §5 give the pointwise example and its passage to smooth packets. R1889 (2), R1892 (2) and R2056 (2) specify the Einstein kernel and packet factors. R2065 (1)–(2) prescribes the two-quadrature phase. R2077 (1) fixes the nonlinear deficit reading. R2153 §1 specifies the area histories. R2161 §§1–2 sets the fine scales and prepared band.
 - **Interior and exterior.** R2105 supplies the interior comparison in the earlier scaling. R2161 (2)–(3) rechecks the powers for the fine family. R2162–66 treat the displacement terms and the driven source. R2167 (2) fixes the signed first-derivative density. R2168–71 concern the cap strips, flux and interior localization. R2171 (11) gives the last integral.
 - **Future surface.** R982 §3 gives the area-angle reciprocity argument. R2143 §4 and R2144 §3 concern the matched lift and clamp. R2172 (2)–(15) are the basis for Sections 5–6. The article uses ρ for the strip width to distinguish it from the weak weight b.
 - **Measurement.** R2155 §6 supplies the finite model. R2173 (1)–(10) treats the nonlinear detector at the fine scales. R2174 (3a), (6)–(8) supplies the dual construction and the finite transport proof. R2175 (2)–(6) gives the growing space and oriented calibration in Theorem 3. The paper uses one fixed window per side.
-- **Changing the final surface.** R2177 (2)–(6) motivates Section 9. Its cut record is $R=\sqrt{b_0/J}(j_f-Js_{0,f})$. The difference sector of the doubled minimum cost has precision $c(A+D)$ in the notation of that study. The example uses $H=A+D$ and $k$ equal to the spin-ratio derivative. For a shared output the two records are identical. At an internal cut they are separately summed. The full claim requires simultaneous geometry of the two slabs and absolute estimates at all three rotation settings. For this rotation the paper proves only the Gaussian calculation. R2176 changes the preparation using information from the whole stack and does not settle this test with the earlier factors held fixed.
+- **Changing the final surface.** R2177 (2)–(6) motivates the Gaussian control in this guide. Its cut record is $R=\sqrt{b_0/J}(j_f-Js_{0,f})$. The difference sector of the doubled minimum cost has precision $c(A+D)$ in the notation of that study. The example uses $H=A+D$ and $k$ equal to the spin-ratio derivative. For a shared output the two records are identical. At an internal cut they are separately summed. The full claim requires simultaneous geometry of the two slabs and absolute estimates at all three rotation settings. Only the Gaussian calculation is used here. R2176 changes the preparation using information from the whole stack and does not settle this test with the earlier factors held fixed.
 
 **Later source checks.** Research commit `18a4521024408aa2c51c120e95649f9c1a746b47` records the proof of Corollary 16 as R2180 in `CORRECTED_DRIVE_LOSS.md`. Research commit `6a6c5811089d8d798fde4c22996a7842f9402d44` includes the later-layer analysis through R2181. R2178 separates two exchanges in the joined problem. R2179 concerns two choices of area standard on a repeated direction. R2181 tests the intrinsic response of one repeated packet to smooth relative displacements on the cut. These experiments are outside the separated-quartet comparison in Theorems 1–3. Their conclusions cannot be substituted into the two conditions of Corollary 8.
 
