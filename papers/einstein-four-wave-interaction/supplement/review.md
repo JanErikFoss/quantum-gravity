@@ -2,9 +2,9 @@
 
 [Paper overview](../README.md) · [Computational controls](README.md)
 
-The numbered inputs in the paper define the scope of its conditional claims. The references below identify the provenance of those inputs for further checking. The article states the hypotheses directly, so evaluating the implications does not require access to the research register.
+Corollary 29 is the main claim to audit. It applies the three general theorems to a single prepared family at $d=14$. The manuscript gives the argument in full, including a real counting integral with fixed spin apertures, a prescribed incident phase and a specified spin norm. This is a candidate proof pending independent review. Historical register numbers below give provenance only.
 
-Start with Theorems 1–3 on page 1 and the proof guide on page 16 of the [single manuscript](../recovering-the-einstein-four-wave-interaction-in-lorentzian-eprl-spin-foams.pdf). The appendices reduce the five inputs to more local conditions. No proof yet establishes all those conditions on a single microscopic family.
+Start with Theorems 1–3 on page 1 and the proof guide on page 17 of the [single manuscript](../recovering-the-einstein-four-wave-interaction-in-lorentzian-eprl-spin-foams.pdf). The first five appendices separate the needed comparisons. The remaining seven verify them for the same experiment. To test possible circularity, read the second equation of (K.1) first. Its right side may use polynomial growth of the driven field and the lower bound on its budget. The improved upper bound must come afterwards.
 
 | Appendix | Derivation | First check to reproduce |
 | --- | --- | --- |
@@ -13,6 +13,13 @@ Start with Theorems 1–3 on page 1 and the proof guide on page 16 of the [singl
 | [C](latex/cubic-localization.tex) | Proposition 14 controls both contractions on one field and the derivative of the mask. | Check the two frequency tests on the unmasked fields and the weak forcing bound (C.2). |
 | [D](latex/regular-transfer.tex) | Propositions 15–16 derive the periodic vertices and exchange. Lemma 17 controls residual loss. Proposition 18 gives the interior comparison. Corollary 19 improves the corrected drive bound. | Check the shell and inverse bounds, the transport cancellation (D.4), the two-scale consistency test and both versions of (D.5). |
 | [E](latex/measurement-tests.tex) | The private force and detector estimates follow from local stencils, frequency bounds and propagation tests. | Check (E.1) on the combined force, the finite section in (E.2) and uniform transmission in both frequency signs. |
+| [F](latex/prepared-return.tex) | Lemmas 20–21 specify the mesh and select the signed chart. | Check spacelike conormals, the common palette, relative parity and the sweep past the last unknown link. Verify that the discarded portions are small relative to the signed normalization. |
+| [G](latex/linear-comparison.tex) | Lemma 22 and Proposition 23 compare the constrained finite inverse to retarded and advanced waves. | Check both copies, the two real quadratures, the sign of the retarded pairing and the common output traction. |
+| [H](latex/response-bounds.tex) | Propositions 24–25 give the finite frequency and source estimates. | Try a nearly null large output paired with a switched fixed-band input. Bound both integrals of the Fourier kernel. |
+| [I](latex/exterior-fields.tex) | Lemma 26 controls the motion even at the rim. | Check the free graph estimate without imposing a vanishing average at the output. The relative correction needs a common displacement through the graph. |
+| [J](latex/exterior-exchange.tex) | Proposition 27 tracks the moving stationary solution. | Keep the acceleration projection, the private exchanges and the full shared output equations. Test the mixed displacement before taking absolute values. |
+| [K](latex/returning-tests.tex) | Corollary 28 closes the regular comparison. | Use both ordered tests in (K.1), with the actual driven budget. The conjugated field need not solve the original shared equation. |
+| [L](latex/fitted-reading.tex) | Corollary 29 treats both readings in the same signed experiment. | Check the marked Hessians together and the two signs of the calibration on arbitrary combinations. Delay separation of the four target packets until the final comparison. |
 
 ## Which claims depend on which estimates?
 
@@ -40,7 +47,7 @@ The exterior comparison in item 2 of Input 1 has its own sufficient tests in the
 
 ## Quantitative checks on the inputs
 
-The main text uses the numbered inputs directly. The following checks help isolate where a proposed verification of the appendices might fail.
+The following checks isolate steps at which the verification for this family could fail.
 
 ### Exterior loss and strip bounds
 
@@ -58,7 +65,7 @@ $
 E_g^2\lesssim D^{-47/100}(E_g+D^{1/5}).
 $
 
-Absorption yields $E_g\lesssim D^{-27/200}$, then a complex cross pairing of size $\lesssim D^{-27/100}$. An order-one replacement of the incoming remainder would prevent this deduction. A counterexample to the ordered conjugate estimate would also invalidate it. None of the ten Julia entry points proves this uniform bound.
+Absorption yields $E_g\lesssim D^{-27/200}$, then a complex cross pairing of size $\lesssim D^{-27/100}$. An order-one replacement of the incoming remainder would prevent this deduction. A counterexample to the ordered conjugate estimate would also invalidate it. The uniform estimate rests on the analytical argument in the manuscript.
 
 ### Extension across the final cap
 
@@ -128,7 +135,7 @@ At a shared output the two records coincide. At an internal cut take $R_\pm=k^\t
 
 In Section 3 check that the section constraint sees spins alone. Inserting the stationary lift in all external slots and the private inverse on the internal line accounts for all three private exchanges in the reduced fourth vertex. When testing the detector, a spin end annihilates the private inclusion. In Section 4 the operation $\operatorname{Pol}$ averages the four placements of the mask in the contact. For a pair product each split appears eight times in 24 permutations. The second factor in $6=3\cdot 2$ comes from the mixed prediction and error term. The same polarization appears in (D.4).
 
-Keep the four distinct label assignments separate up to equation (6.7). Its bound still contains $K_AK_B$. This allows Corollary 19 to use the boundary argument with the preliminary driven budget before claiming a sharper one.
+Keep the four distinct label assignments separate up to equation (6.7). Its bound still contains $K_AK_B$. This allows Corollary 19 to use the boundary argument with the actual driven budget before deriving its upper bound.
 
 ## Tests that distinguish the claims
 
@@ -143,7 +150,7 @@ In test 3 the angle-shift program integrates the example with a product rule exa
 
 ## Additional exact checks
 
-The short checks below supplement the ten archived programs. Paste the block into Julia 1.12.3, or save it in a temporary file and run it with `julia --startup-file=no --check-bounds=yes`. The expected counts are 42 and 18. These tests isolate the signs in (7.9) and (9.1), the timing example and the pair splitting and midpoint identity in Proposition 9. They do not evaluate the microscopic timing response or the full transport.
+The following block supplements the twenty archived programs. Paste it into Julia 1.12.3, or save it in a temporary file and run it with `julia --startup-file=no --check-bounds=yes`. The expected counts are 42, 18, 20 and 8. The first two test sets isolate the signs in (7.9) and (9.1), timing, pair splitting and the midpoint identity in Proposition 9. The next two check the parent wall margins and the rational bounds used at the free graph. They do not test genericity of a perturbed palette or the asymptotic size of the original common displacement.
 
 ~~~julia
 using Test, LinearAlgebra
@@ -176,9 +183,45 @@ end
         @test (H(t+step)-H(t-step))/(2*step) == B(t)
     end
 end
+
+@testset "The two unperturbed parents" begin
+    for (base, volume, lower) in (([0 1 2; 1 2 0; 2 0 1], 9, [15,114,297]),
+                                  ([2 2 1; 0 0 2; 1 -1 0], 8, [15,7,124]))
+        basis = Rational{BigInt}.(base)
+        @test abs(det(basis)) == volume
+        normals = volume .* transpose(inv(basis))
+        for m in 1:7
+            a = normals * [Int((m >> i) & 1) for i in 0:2]
+            margin = minimum(36*dot(a,collect(v))^2 - dot(a,a)
+                for v in Iterators.product((-1,1),(-1,1),(-1,1)))
+            @test margin >= lower[count_ones(m)]
+        end
+        # Bound (1 + 6 sqrt(3)) sqrt(3) by 20.
+        @test 400*sum(abs2,normals) < (64*volume)^2
+    end
+    @test 100^2 < 3*58^2
+    @test 5*100^2 < 238^2
+end
+
+@testset "Free cap and loss margins" begin
+    ell, lambda = big(1)//100, big(3107)//1000
+    alpha, beta = 1361//2000, 2721//4000
+    @test 3//2*(inv(lambda-1)+inv(2lambda-1)) < 1
+    @test (1733//1000)^2 > 3 && (1415//1000)^2 > 2
+    C = ((1+ell+ell^2)*lambda+(1+ell*(1415//1000))^2)/2
+    @test (1-ell*(1733//1000))^2 - alpha^2*C > 1//1250
+    @test 17//25 < beta < alpha
+    @test -6 + 15*(1-beta) == -963//800
+    @test -6 + 15*(1-beta) + 1//2 == -563//800
+    power = -1//2 + 3//100
+    @test (power + 1//5)/2 == -27//200
+    @test power + 1//5 == -27//100
+end
 ~~~
 
 ## Research provenance
+
+The one-return verification corresponds to research revision `b50ee97137b91809f60ff88b2a107e5f1237dcf0`. Its analytical notes cover the mesh (R2196), inverse and transmission (R2197–98), frequency and interior comparison (R2200–01), exterior fields and transport (R2203–04, R2206), volume and decay (R2207, R2209), signed localization (R2211), measurements and uniform calibration (R2212, R2214). All are included as mathematical arguments in the manuscript. The research checkout is unnecessary for reviewing that chain. The extra-region and time-window notes below concern other experiments.
 
 The original mathematical source snapshot is `f3d5608bbb78ca3c62ffb961151ede628caee559` of the separate research repository under `experiments/113-bulk-tensors/`. The source identifiers through R2177 refer to that snapshot. The public papers repository has its own Git history.
 

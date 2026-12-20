@@ -1,25 +1,35 @@
 # Four-wave interaction · Reproduction guide
 
-The article separates the regular phase comparison from the extra conditions needed for the nonlinear fourth cumulant. These tests concern finite identities, scale arithmetic and counterexamples. They do not verify the continuum estimates or evaluate the growing EPRL integrals.
+The [manuscript](../recovering-the-einstein-four-wave-interaction-in-lorentzian-eprl-spin-foams.pdf) gives the analytical argument for a single family in Appendices F–L. The controls test finite identities, examples, signs and scale arithmetic used throughout the paper. They do not evaluate a growing spin sum or prove the uniform estimates. See the [review guide](review.md) for the mathematical dependencies and a second set of exact checks.
 
 ## Replay
 
-Extract [controls.zip](controls.zip) into an empty directory. Enter the extracted `113-bulk-tensors` directory. Leave the two sibling directories in place. Run the commands separately with Julia 1.12.3 and its standard libraries.
+Extract [controls.zip](controls.zip) into an empty directory. Enter the extracted `113-bulk-tensors` directory. Keep its two sibling directories in place. All twenty entry points use Julia 1.12.3 with standard libraries. The reference run uses one Julia thread and one OpenBLAS thread. Set `OPENBLAS_NUM_THREADS=1` in the environment. For a single check, run
 
 ~~~sh
-julia --startup-file=no --history-file=no --compiled-modules=existing --check-bounds=yes -t1 -O1 nonlinear_regge_check.jl
-julia --startup-file=no --history-file=no --compiled-modules=existing --check-bounds=yes -t1 -O1 fine_return_check.jl
 julia --startup-file=no --history-file=no --compiled-modules=existing --check-bounds=yes -t1 -O1 four_waves_check.jl
-julia --startup-file=no --history-file=no --compiled-modules=existing --check-bounds=yes -t1 -O1 common_test_check.jl
-julia --startup-file=no --history-file=no --compiled-modules=existing --check-bounds=yes -t1 -O1 common_star_check.jl
-julia --startup-file=no --history-file=no --compiled-modules=existing --check-bounds=yes -t1 -O1 fine_detector_check.jl
-julia --startup-file=no --history-file=no --compiled-modules=existing --check-bounds=yes -t1 -O1 angle_shift_check.jl
-julia --startup-file=no --history-file=no --compiled-modules=existing --check-bounds=yes -t1 -O1 detector_transport_check.jl
-julia --startup-file=no --history-file=no --compiled-modules=existing --check-bounds=yes -t1 -O1 packet_family_check.jl
-julia --startup-file=no --history-file=no --compiled-modules=existing --check-bounds=yes -t1 -O1 cut_rotation_check.jl
 ~~~
 
-| Entry point | Primary assertions | Interpretation |
+For a full replay, paste this block into a fresh Julia session in that directory. Each program gets a separate process. This prevents reuse of definitions from previous tests.
+
+~~~julia
+ENV["OPENBLAS_NUM_THREADS"] = "1"
+programs = [
+    "nonlinear_regge", "fine_return", "four_waves", "common_test",
+    "common_star", "fine_detector", "angle_shift", "detector_transport",
+    "packet_family", "cut_rotation", "slab_mesh", "free_strain",
+    "exit_traction", "metric_dispersion", "exterior_contact", "mixed_continuum",
+    "counting_grid", "spin_selection", "strain_metric", "common_pole",
+]
+for program in programs
+    file = program * "_check.jl"
+    run(`$(Base.julia_cmd()) --startup-file=no --history-file=no --compiled-modules=existing --check-bounds=yes -t1 -O1 $file`)
+end
+~~~
+
+## Expected results
+
+| Entry point | Assertions counted | Interpretation |
 | --- | ---: | --- |
 | `nonlinear_regge_check.jl` | 63 | Tests the face counts, flat variations, quadratic metric polynomials and constant-curvature normalization on one periodic template. |
 | `fine_return_check.jl` | 183 | Checks rational exponents for the incident and returning waves at d = 13, 13.5 and 14. |
@@ -31,13 +41,23 @@ julia --startup-file=no --history-file=no --compiled-modules=existing --check-bo
 | `detector_transport_check.jl` | 219 | Checks the calibrated detector on one history, a coupled Gaussian example, two strengths with the apparatus fixed and overlapping time windows. |
 | `packet_family_check.jl` | 88 | Tests the oriented response matrices, complex changes of basis, consistency on overlapping lists, rank costs and a finite spectral projection. |
 | `cut_rotation_check.jl` | 188 | Tests the change from one shared spin record to two interior records by direct matrix inversion and a separate expansion of the connected Wick moment. |
+| `slab_mesh_check.jl` | 122 | Tests the unperturbed walls and cuts, parity signs and multiplicity. The exact parent checks in the review guide use the particular bases of Appendix F. |
+| `free_strain_check.jl` | 250 | Tests the half-space longitudinal mode, angular mean and shear constants used in Lemma 26. |
+| `exit_traction_check.jl` | 194 | Checks the common traction on a tilted end and the sign of the displacement. |
+| `metric_dispersion_check.jl` | 62 | Tests all ten metric polarizations and the frequency margin used in Appendix H. |
+| `exterior_contact_check.jl` | 204 | Tests a moving output and projection terms in a finite fourth derivative. |
+| `mixed_continuum_check.jl` | 1,015 | Compares dyadic bounds and the powers of the incoming remainder in Appendix K. |
+| `counting_grid_check.jl` | 577 | Checks extensions with fixed rim, the phase grid within a parity class and the localization exponents. |
+| `spin_selection_check.jl` | 452 | Tests both endpoints of the translated grids, closure and the number of summation differences. |
+| `strain_metric_check.jl` | 124 | Compares the spin Gram matrix and direct displacement strain. Checks the Hardy and first derivative estimates. |
+| `common_pole_check.jl` | 146 | Checks the inverse and separate Laurent coefficients on a finite moving section. |
 
-The stellar subdivision script also runs earlier tests that define its geometry. The 90 count covers its final test set only. All ten entries passed with 1,486 primary assertions from a fresh extraction on 20 December 2026. Use one OpenBLAS thread for the reference replay.
+The 20 processes passed on 20 December 2026 from a fresh extraction. They reported **6,156 assertions including inherited tests**. The table counts 4,632 after omitting the 1,506 setup assertions run before the final 90 in `common_star_check.jl` and the nine assertions of `lattice_signs_check.jl` repeated inside each of `slab_mesh_check.jl` and `counting_grid_check.jl`. The counts carry no statistical confidence interpretation. Some finite matrix, projection, geometry and rotation controls use floating point. The [additional checks](review.md#additional-exact-checks) use exact arithmetic and give 88 passes separately.
 
 ## Provenance
 
-The 40 Julia files are copied without modification from the research snapshot `f3d5608bbb78ca3c62ffb961151ede628caee559`, under `Quantum gravity research/experiments/`. The archive retains relative includes. No access to that checkout is required.
+The 64 Julia files are copies of the Git blobs in research commit `b50ee97137b91809f60ff88b2a107e5f1237dcf0` under `Quantum gravity research/experiments/`. The archive includes the relative dependencies of every listed entry point. No research checkout or network connection is needed for replay.
 
-SHA-256 of the ZIP file is `b0c196e07603fd44f99cbfc24291ba2fdc6613151278800f0b5e229769949d73`.
+SHA-256 of the archive is `c067a97258b666926435588b9a2c0a4c6231069e92e30d2a2cd29a3d3de17cfd`.
 
-The source assertions correspond to the metric expansion (R1866), refinement estimates (R2161), the continuum kernel (R1889), the common geometric test (R2172), the nonlinear detector reduction (R2173), the finite correction example (R2155), calibration on a fixed list (R2174), the apparatus defined before the choice of packets (R2175) and the cut rotation (R2177) in the [review guide](review.md). The last two rotation checks, the seven projection checks and some inherited geometric checks use floating point. Assertions about individual symbols cannot certify the uniform estimates over a refining family.
+The [paper overview](../README.md) gives the LaTeX build command. The commit printed in the paper pins the archive and this guide in the papers repository. Its identifier differs from the research commit above.
