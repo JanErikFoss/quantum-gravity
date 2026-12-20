@@ -26,7 +26,7 @@ Jan Erik Sola Foss initiated the project. GPT-6.2 was used through OpenAI Codex 
 
 ## Related papers
 
-[Coherent recovery](../../papers/coherent-recovery/README.md) · [Parity correlations](../../studies/parity-correlations/README.md) · [Higher-shell reconstruction](../../studies/higher-shell-reconstruction/README.md)
+[Coherent recovery](../coherent-recovery/README.md) · [Parity correlations](../../studies/parity-correlations/README.md) · [Higher-shell reconstruction](../../studies/higher-shell-reconstruction/README.md)
 
 <details>
 <summary>Research notes, data and Julia code</summary>

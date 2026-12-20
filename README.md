@@ -1,10 +1,20 @@
 # Lorentzian EPRL spin foams under refinement
 
-**Jan Erik Sola Foss** · Six main papers · [Technical studies](studies/README.md) · [Verification guide](shared/README.md)
+**Jan Erik Sola Foss** · Four main papers · [21 technical studies](studies/README.md) · [Verification guide](shared/README.md)
 
-What survives refinement in the Lorentzian Engle–Pereira–Rovelli–Livine model? Three papers study correlations under repeated refinement, curvature after a single subdivision, and convergence of the underlying spin sums. Three further papers examine what the boundary records.
+What survives refinement in the Lorentzian Engle–Pereira–Rovelli–Livine model? The first three papers examine a curvature signal after one subdivision, correlations under repeated refinement and absolute convergence of the spin sums. The fourth asks how much of a quantum four-simplex can be reconstructed from its parts.
 
-## [A uniform relative spectral gap and persistent spin occupation in Lorentzian EPRL refinement](papers/refinement-growth-and-spectral-gap/README.md)
+## Main results
+
+### [Curved Regge response from degenerate refinement in Lorentzian EPRL spin foams](papers/curved-regge-response/README.md)
+
+**[Revision 5 with proofs](papers/curved-regge-response/curved-regge-response-from-degenerate-refinement-in-lorentzian-eprl-spin-foams.pdf)** · 19 December 2026 · [Supplement](papers/curved-regge-response/supplement/README.md) · [alphaXiv v5](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-regge-responsev5)
+
+**A boundary measurement can detect a curved vacuum Regge solution even when every leading placement of the new vertex has a collapsed triangle.** For a single 1 → 5 move, the paper sums all admissible internal spins and removes the regulator before taking the large-spin limit at fixed $T=\gamma\sqrt{J}>0$. For almost every geometry in an open one-link family, the curved signal survives interference and the limiting probability of detection is positive.
+
+The first seven pages give the argument. Page 9 provides a guide to the ten proof appendices in the same PDF.
+
+### [A uniform relative spectral gap and persistent spin occupation in Lorentzian EPRL refinement](papers/refinement-growth-and-spectral-gap/README.md)
 
 **[PDF](papers/refinement-growth-and-spectral-gap/a-uniform-relative-spectral-gap-and-persistent-spin-occupation-in-lorentzian-eprl-refinement.pdf)** · 20 December 2026 · [Supplement](papers/refinement-growth-and-spectral-gap/supplement/README.md) · [alphaXiv v2](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-spin-foam-growthv2)
 
@@ -14,15 +24,7 @@ Under the stated bounds, the transfer operator’s **relative spectral gap excee
 
 Start with Theorems 1–4 on pages 1–2. The relative gap alone establishes neither a physical mass gap nor a continuum limit.
 
-## [Curved Regge response from degenerate refinement in Lorentzian EPRL spin foams](papers/curved-regge-response/README.md)
-
-**[Revision 5 with proofs](papers/curved-regge-response/curved-regge-response-from-degenerate-refinement-in-lorentzian-eprl-spin-foams.pdf)** · 19 December 2026 · [Supplement](papers/curved-regge-response/supplement/README.md) · [alphaXiv v5](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-regge-responsev5)
-
-**A boundary measurement can detect a curved vacuum Regge solution even when every leading placement of the new vertex has a collapsed triangle.** For a single 1 → 5 move, the paper sums all admissible internal spins and removes the regulator before taking the large-spin limit at fixed $T=\gamma\sqrt{J}>0$. For almost every geometry in an open one-link family, the curved signal survives interference and the limiting probability of detection is positive.
-
-The first seven pages give the argument. Page 9 provides a guide to the ten proof appendices in the same PDF.
-
-## [Absolute convergence of Lorentzian EPRL spin foams under subdivision and gluing](papers/absolute-spin-summability/README.md)
+### [Absolute convergence of Lorentzian EPRL spin foams under subdivision and gluing](papers/absolute-spin-summability/README.md)
 
 **[PDF](papers/absolute-spin-summability/absolute-convergence-of-lorentzian-eprl-spin-foams-under-subdivision-and-gluing.pdf)** · 20 December 2026 · [Supplement](papers/absolute-spin-summability/supplement/README.md) · [alphaXiv v5](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-spin-summabilityv5)
 
@@ -30,17 +32,17 @@ The first seven pages give the argument. Page 9 provides a guide to the ten proo
 
 Theorem 1 extends the shell estimate in the Regge paper to product weights. Sections 5–8 treat coupled internal edges and transfers across triangulated spheres. The latter bounds take a square sum over the two open ends.
 
-## Boundary information and response
+## Quantum information and geometry
 
-| Paper | Result and scope |
-| --- | --- |
-| [Coherent recovery across two overlapping Pachner moves](papers/coherent-recovery/README.md)<br>[PDF](papers/coherent-recovery/coherent-recovery-across-two-overlapping-pachner-moves.pdf) · [alphaXiv v1](https://www.alphaxiv.org/abs/2612.coherent-recovery-pachner-movesv1) | In a finite-cutoff calculation at spin ½, two preparations give identical coarse outputs and orthogonal refined states. Retaining two additional complex amplitudes allows recovery on the tested seven-dimensional family. |
-| [What Four Tetrahedra Cannot See: Hidden Coherence in a Quantum Four-Simplex](papers/what-four-tetrahedra-cannot-see/README.md)<br>[PDF](papers/what-four-tetrahedra-cannot-see/what-four-tetrahedra-cannot-see-hidden-coherence-in-a-quantum-four-simplex.pdf) · [alphaXiv v3](https://www.alphaxiv.org/abs/2612.quantum-four-simplex-hidden-coherencev3) | In the permutation-invariant sector at spin ½, any three-tetrahedron marginal determines the state. At spin 1, all four-tetrahedron marginals together miss two complex coherences. |
-| [Directional curvature response from independent internal areas](papers/directional-curvature-response/README.md)<br>[PDF](papers/directional-curvature-response/directional-curvature-response-from-independent-internal-areas.pdf) · [alphaXiv v2](https://www.alphaxiv.org/abs/2612.directional-curvature-independent-internal-areasv2) | In a numerical comparison on a selected stationary branch, changing the direction of the boundary perturbation reverses which filling damps more strongly. |
+### [What Four Tetrahedra Cannot See: Hidden Coherence in a Quantum Four-Simplex](papers/what-four-tetrahedra-cannot-see/README.md)
 
-## Research materials
+**[PDF](papers/what-four-tetrahedra-cannot-see/what-four-tetrahedra-cannot-see-hidden-coherence-in-a-quantum-four-simplex.pdf)** · 7 December 2026 · [Supplement](papers/what-four-tetrahedra-cannot-see/supplement/README.md) · [alphaXiv v3](https://www.alphaxiv.org/abs/2612.quantum-four-simplex-hidden-coherencev3)
 
-The [study index](studies/README.md) groups 19 technical studies by topic. The [publication map](shared/publication-map.md) links to superseded editions and their original supplements. Each paper title above links to its reading guide. For the code and data used by a particular edition, follow the commit links in its PDF.
+**At spin 1, knowing every four-tetrahedron marginal still leaves two complex coherences undetermined.** For states invariant under relabeling the five tetrahedra, the paper gives the full set of states compatible with those marginals. At spin ½, any three-tetrahedron marginal determines the state in the same symmetry sector.
+
+## Technical studies
+
+The [study index](studies/README.md) groups 21 studies by topic. The [publication map](shared/publication-map.md) links to earlier editions and their original supplements. Each PDF links to the Git revision containing its supporting material.
 
 <details>
 <summary>Reproduce the calculations with Julia</summary>

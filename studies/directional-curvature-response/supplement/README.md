@@ -71,8 +71,8 @@ The [shared project notes](../../../shared/README.md) describe the modified solv
 
 ## Appendix calculations
 
-- [Appendix A, affine dependence and the rank-one correction](../../../studies/overlapping-pachner-moves/supplement/README.md)
-- [Appendix B, the moving-normal lift and the enlarged Hessian](../../../studies/moving-boundary-normals/supplement/README.md)
+- [Appendix A, affine dependence and the rank-one correction](../../overlapping-pachner-moves/supplement/README.md)
+- [Appendix B, the moving-normal lift and the enlarged Hessian](../../moving-boundary-normals/supplement/README.md)
 
 ## Sensitivity check
 

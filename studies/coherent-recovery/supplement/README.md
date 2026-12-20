@@ -17,7 +17,7 @@ git -C ../recovery-run/vendor/Effective-Spinfoam checkout --detach ddfd832b8c2dc
 julia --startup-file=no --project=../recovery-run/vendor/Effective-Spinfoam -e "using Pkg; Pkg.instantiate()"
 julia --startup-file=no -t1 -O1 --project=../recovery-run/vendor/Effective-Spinfoam ../recovery-run/export_reference.jl ../recovery-run ../reference-maps
 julia --startup-file=no -t1 -O1 --project=../recovery-run/vendor/Effective-Spinfoam ../recovery-run/export_reference.jl ../recovery-run ../wide-maps --wide
-julia --startup-file=no papers/coherent-recovery/supplement/julia/verify_maps.jl ../reference-maps ../wide-maps
+julia --startup-file=no studies/coherent-recovery/supplement/julia/verify_maps.jl ../reference-maps ../wide-maps
 ~~~
 
 The [exporter](julia/export_reference.jl) uses the rational embedding and the local vertex implementation. The environment uses the unmodified upstream project and its tracked manifest. The review used a clean export of that revision with cached Julia packages. A first installation needs network access. No saved run or serialized input is required. The [verifier](julia/verify_maps.jl) can also run with just the first output directory.

@@ -2,7 +2,7 @@
 
 [Collection](../README.md) · [Publication map](publication-map.md) · [Notebook inventory](inventory.md)
 
-The collection includes [six main papers](../README.md) and [19 technical studies](../studies/README.md). Each paper links to the calculations behind its results. Each supplement distinguishes checks of archived outputs from fresh computations. The geometric Regge tests require only Julia, while the microscopic calculations use a separate project.
+The collection includes [four main papers](../README.md) and [21 technical studies](../studies/README.md). Each paper links to the calculations behind its results. Each supplement distinguishes checks of archived outputs from fresh computations. The geometric Regge tests require only Julia, while the microscopic calculations use a separate project.
 
 ## Check the collection
 
@@ -34,9 +34,9 @@ The links below lead to each paper’s instructions. A matrix or record check st
 | [What four tetrahedra cannot see](../papers/what-four-tetrahedra-cannot-see/supplement/README.md) | Marginal ranks and vanishing partial traces |
 | [Overlapping Pachner moves](../studies/overlapping-pachner-moves/supplement/README.md) | Affine identities and high-precision geometry |
 | [Moving boundary normals](../studies/moving-boundary-normals/supplement/README.md) | Block comparisons and response reconstruction |
-| [Directional curvature](../papers/directional-curvature-response/supplement/README.md) | Recorded sign comparisons, prediction and transfer errors |
+| [Directional curvature](../studies/directional-curvature-response/supplement/README.md) | Recorded sign comparisons, prediction and transfer errors |
 | [Gaussian curvature reversal](../studies/gaussian-curvature-reversal/supplement/README.md) | Curvature fits from exported source samples |
-| [Coherent recovery](../papers/coherent-recovery/supplement/README.md) | Ranks and recovery on supplied maps |
+| [Coherent recovery](../studies/coherent-recovery/supplement/README.md) | Ranks and recovery on supplied maps |
 | [Parity correlations](../studies/parity-correlations/supplement/README.md) | Exact finite enumeration and grouped weights |
 | [Higher-shell reconstruction](../studies/higher-shell-reconstruction/supplement/README.md) | Transfer and whitened Gram errors from full matrices |
 | [Spectator memory](../studies/spectator-memory/supplement/README.md) | Vacuum propagation and all delayed returns from nine matrices |

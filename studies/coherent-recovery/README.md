@@ -1,6 +1,6 @@
 # Coherent recovery across two overlapping Pachner moves
 
-[Research collection](../../README.md) · Jan Erik Sola Foss · 14 December 2026 · **[Download PDF](coherent-recovery-across-two-overlapping-pachner-moves.pdf)** · [alphaXiv v1](https://www.alphaxiv.org/abs/2612.coherent-recovery-pachner-movesv1)
+[Technical studies](../README.md) · Jan Erik Sola Foss · 14 December 2026 · **[Download PDF](coherent-recovery-across-two-overlapping-pachner-moves.pdf)** · [alphaXiv v1](https://www.alphaxiv.org/abs/2612.coherent-recovery-pachner-movesv1)
 
 *Which information must survive a coarse description to predict the refined boundary state?*
 
@@ -25,7 +25,7 @@ Jan Erik Sola Foss initiated the project. GPT-6.2 was used through OpenAI Codex 
 
 ## Related papers
 
-[Parity correlations](../../studies/parity-correlations/README.md) · [Higher-shell reconstruction](../../studies/higher-shell-reconstruction/README.md) · [Spectator memory](../../studies/spectator-memory/README.md)
+[Parity correlations](../parity-correlations/README.md) · [Higher-shell reconstruction](../higher-shell-reconstruction/README.md) · [Spectator memory](../spectator-memory/README.md)
 
 <details>
 <summary>Research notes, data and Julia code</summary>

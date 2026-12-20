@@ -11,7 +11,7 @@ julia --startup-file=no julia/check_blocks.jl
 julia --startup-file=no julia/verify_normals.jl
 ~~~
 
-The [matrix replay](julia/check_blocks.jl) performs 94 checks on eight freshly computed boundary responses. Change the tangent in the replay to explore different perturbations. The [geometric controls](julia/verify_normals.jl) perform 144 algebraic tests on twelve constructed examples and 28 checks against [archived error rows](../../../papers/directional-curvature-response/supplement/data/MOVING_NORMALS.txt) and the reported scaling law.
+The [matrix replay](julia/check_blocks.jl) performs 94 checks on eight freshly computed boundary responses. Change the tangent in the replay to explore different perturbations. The [geometric controls](julia/verify_normals.jl) perform 144 algebraic tests on twelve constructed examples and 28 checks against [archived error rows](../../directional-curvature-response/supplement/data/MOVING_NORMALS.txt) and the reported scaling law.
 
 ## Matrix format
 

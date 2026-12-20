@@ -1,6 +1,23 @@
 # Technical studies
 
-[Six main papers](../README.md) · [Verification guide](../shared/README.md)
+[Four main papers](../README.md) · [Verification guide](../shared/README.md)
+
+## Boundary information and curvature response
+
+### [Coherent recovery across two overlapping Pachner moves](coherent-recovery/README.md)
+
+[PDF](coherent-recovery/coherent-recovery-across-two-overlapping-pachner-moves.pdf) · [alphaXiv v1](https://www.alphaxiv.org/abs/2612.coherent-recovery-pachner-movesv1) · [Supplement](coherent-recovery/supplement/README.md)
+
+At a finite cutoff and spin ½, two preparations yield identical coarse outputs and orthogonal refined states. On the seven-dimensional family tested, two additional complex amplitudes suffice for linear recovery to numerical precision.
+
+### [Directional curvature response from independent internal areas](directional-curvature-response/README.md)
+
+[PDF](directional-curvature-response/directional-curvature-response-from-independent-internal-areas.pdf) · [alphaXiv v2](https://www.alphaxiv.org/abs/2612.directional-curvature-independent-internal-areasv2) · [Supplement](directional-curvature-response/supplement/README.md)
+
+On a selected stationary branch, changing the direction of a boundary perturbation reverses which filling damps more strongly. Two component studies give the geometric controls.
+
+- [A rank-one boundary correction from overlapping local moves](overlapping-pachner-moves/README.md) · [Calculations](overlapping-pachner-moves/supplement/README.md)
+- [Moving boundary normals and the Regge Hessian difference](moving-boundary-normals/README.md) · [Calculations](moving-boundary-normals/supplement/README.md)
 
 ## Measurement and spin phases
 
@@ -9,14 +26,7 @@
 - [Complementary spin resonances in a Lorentzian three-to-three move](complementary-spin-resonances/README.md) · [PDF](complementary-spin-resonances/complementary-spin-resonances-in-a-lorentzian-three-to-three-move.pdf)
   The two fillings have different phase matches for the specified boundary. The full amplitude comparison is conditional.
 
-## Component studies and methods
-
-The three methods papers below bring together nine component studies. Two further studies support the directional curvature paper. Three independent notes close the list.
-
-### [Directional curvature response from independent internal areas](../papers/directional-curvature-response/README.md)
-
-- [A rank-one boundary correction from overlapping local moves](overlapping-pachner-moves/README.md) · [Calculations](overlapping-pachner-moves/supplement/README.md)
-- [Moving boundary normals and the Regge Hessian difference](moving-boundary-normals/README.md) · [Calculations](moving-boundary-normals/supplement/README.md)
+## Methods and component studies
 
 ### [What Local Saddles Can Predict in Lorentzian Spin Foams](local-saddles-in-spin-foams/README.md)
 
@@ -42,7 +52,7 @@ The three methods papers below bring together nine component studies. Two furthe
 - [When two boundary displacement planes admit no common Gaussian vacuum](gaussian-boundary-states/README.md) · [Calculations](gaussian-boundary-states/supplement/README.md)
 - [Recursive compression of spectator return amplitudes](spectator-memory/README.md) · [Calculations](spectator-memory/supplement/README.md)
 
-### Independent technical notes
+## Independent technical notes
 
 - [An exact three-face obstruction in parity coarse graining](parity-correlations/README.md) · [Calculations](parity-correlations/supplement/README.md)
 - [Local vertex corrections for a six-cell higher-shell pairing](higher-shell-reconstruction/README.md) · [Calculations](higher-shell-reconstruction/supplement/README.md)

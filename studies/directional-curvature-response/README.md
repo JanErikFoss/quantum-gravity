@@ -1,6 +1,6 @@
 # Directional curvature response from independent internal areas
 
-[Research collection](../../README.md) · Jan Erik Sola Foss · 14 December 2026 · **[Download PDF](directional-curvature-response-from-independent-internal-areas.pdf)** · [alphaXiv v2](https://www.alphaxiv.org/abs/2612.directional-curvature-independent-internal-areasv2)
+[Technical studies](../README.md) · Jan Erik Sola Foss · 14 December 2026 · **[Download PDF](directional-curvature-response-from-independent-internal-areas.pdf)** · [alphaXiv v2](https://www.alphaxiv.org/abs/2612.directional-curvature-independent-internal-areasv2)
 
 *Can a single complex multiplier predict the change in curvature response under a local replacement of simplices?*
 
@@ -39,7 +39,7 @@ Jan Erik Sola Foss initiated the project. GPT-6.2 was used through OpenAI Codex 
 
 ## Related papers
 
-[Overlapping Pachner moves](../../studies/overlapping-pachner-moves/README.md) · [Moving boundary normals](../../studies/moving-boundary-normals/README.md) · [Gaussian curvature reversal](../../studies/gaussian-curvature-reversal/README.md)
+[Overlapping Pachner moves](../overlapping-pachner-moves/README.md) · [Moving boundary normals](../moving-boundary-normals/README.md) · [Gaussian curvature reversal](../gaussian-curvature-reversal/README.md)
 
 <details>
 <summary>Research notes, data and Julia code</summary>

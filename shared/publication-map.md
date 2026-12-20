@@ -4,7 +4,7 @@
 
 ## Reading list · 20 December 2026
 
-The [main collection](../README.md) leads with the spectral and Regge papers, followed by the [consolidated convergence manuscript](../papers/absolute-spin-summability/README.md) and three studies of boundary information and response. The [technical index](../studies/README.md) groups the other 19 studies by topic.
+The [four main papers](../README.md) cover curved Regge response, the relative spectral gap, absolute convergence and hidden coherence. The [technical index](../studies/README.md) groups 21 studies by topic. [Coherent recovery](../studies/coherent-recovery/README.md) concerns a regulated transfer. [Directional curvature response](../studies/directional-curvature-response/README.md) concerns a selected stationary branch. Both studies link to their published alphaXiv versions and computational supplements.
 
 The [convergence PDF and source](https://github.com/JanErikFoss/quantum-gravity/tree/7ac39ddfa65d0996137c895220c2bd6b1441e8d5/papers/absolute-spin-summability) extend the earlier cut and chain papers. The [checks](https://github.com/JanErikFoss/quantum-gravity/tree/e1d45cde5ffdc264f544543cdf725df71f68e38b/papers/absolute-spin-summability/supplement) document the distinction between the unrestricted subdivision proof, the product weights and the two different bridge estimates. The consolidated paper supersedes the cut analysis on the same alphaXiv record. Compare [v5](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-spin-summabilityv5) with [the earlier cut analysis in v4](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-spin-summabilityv4).
 
@@ -29,8 +29,8 @@ The local tag `before-consolidation-2026-12-14` at `f053cc9` preserves the origi
 
 | Manuscript | What belongs together | When to revise |
 | --- | --- | --- |
-| [Directional curvature](../papers/directional-curvature-response/README.md) | Independent areas with the affine and moving-normal controls in appendices A and B | A changed orientation, boundary pullback or branch invalidates the comparison until the paired action checks are repeated. A full spin sum requires its own argument. |
-| [Coherent recovery](../papers/coherent-recovery/README.md) | Factorization through a boundary record, a witness and a restricted decoder | Recheck after changes to the cutoff, input family, normalizations or access to the intermediate map. |
+| [Directional curvature](../studies/directional-curvature-response/README.md) | Independent areas with the affine and moving-normal controls in appendices A and B | A changed orientation, boundary pullback or branch invalidates the comparison until the paired action checks are repeated. A full spin sum requires its own argument. |
+| [Coherent recovery](../studies/coherent-recovery/README.md) | Factorization through a boundary record, a witness and a restricted decoder | Recheck after changes to the cutoff, input family, normalizations or access to the intermediate map. |
 | [Angular measurement noise](../studies/coherent-angle-measurement-noise/README.md) | The product measurement and its state-independent lower bound | Reopen for a different measurement, a correlated detector or a sharpened saturation argument. |
 | [Complex saddles](../studies/local-saddles-in-spin-foams/README.md) | Conditional contacts, within-branch curvature, interference and compact integration | Combine numerical coefficients only when the geometry, contour, sources, weights and regulator agree. |
 | [Tensor poles and interactions](../studies/tensor-poles-and-boundary-forcing/README.md) | Pole locations, consistent forcing, residue normalization and the local cut | A microscopic loop claim needs all ingredients computed on the same regulated complex. |
