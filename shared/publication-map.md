@@ -2,6 +2,12 @@
 
 [Collection](../README.md) · [Study index](../studies/README.md) · [Checks](README.md)
 
+## Reading list · 20 December 2026
+
+The [main collection](../README.md) leads with the spectral and Regge papers, followed by the [consolidated convergence manuscript](../papers/absolute-spin-summability/README.md) and three studies of boundary information and response. The [technical index](../studies/README.md) preserves the other manuscripts and their component studies. This organization leaves all previous editions accessible.
+
+The [convergence PDF and source](https://github.com/JanErikFoss/quantum-gravity/tree/7ac39ddfa65d0996137c895220c2bd6b1441e8d5/papers/absolute-spin-summability) extend the earlier cut and chain papers. The [checks](https://github.com/JanErikFoss/quantum-gravity/tree/e1d45cde5ffdc264f544543cdf725df71f68e38b/papers/absolute-spin-summability/supplement) document the distinction between the unrestricted subdivision proof, the product weights and the two different bridge estimates. The earlier alphaXiv cut preprint remains a separate edition.
+
 ## Reproducible links
 
 Paper and study PDFs cite the commit containing their supporting files. The links use the full 40-character Git identifier even when the printed label is shorter. The [collection snapshot at `8e05126`](https://github.com/JanErikFoss/quantum-gravity/tree/8e05126031260d0f4b67462d8d402dfffe92a2d0) preserves the earlier PDFs and most of the cited supplements. Individual papers can cite different revisions for the code and the guide.
@@ -10,7 +16,7 @@ For a new edition, commit the checked supplement first. Use its full commit ID i
 
 The [snapshot before the folder renames](https://github.com/JanErikFoss/quantum-gravity/tree/bbc114a2252f135a1c770cce6a711e5078fba86e/papers) preserves the PDF editions with pinned links. Older directory names in those GitHub links refer to the cited revision.
 
-## Scope of this edition
+## Earlier consolidations
 
 The local tag `before-consolidation-2026-12-14` at `f053cc9` preserves the original two preprints and seventeen manuscripts. The integrated manuscripts were assembled in `12ce850` and `627723f`. The two leading manuscripts received additional sensitivity tests in `2fd5690`. The alphaXiv curvature preprint includes the coordinate reconstruction in 9634512. The recovery preprint at 654cc48 links to the reconstruction and wider radial check in 0b1d8ae. The research references below identify a separate experimental archive. Each paper carries its own data record and assumptions.
 
@@ -25,7 +31,7 @@ The local tag `before-consolidation-2026-12-14` at `f053cc9` preserves the origi
 
 ## Other results
 
-The published [summability preprint](../papers/absolute-spin-summability/README.md) stays intact as the fixed-patch reference for a possible extension to larger complexes. [Hidden coherence](../papers/what-four-tetrahedra-cannot-see/README.md) concerns partial traces on a fixed state. Its observable differs from reconstructing a changed transfer, so the paper on coherent recovery cites it separately.
+The [earlier summability preprint](../papers/absolute-spin-summability/absolute-spin-summability-near-the-cuts-of-a-lorentzian-eprl-subdivision.pdf) proves convergence in growing neighborhoods of the cuts. [Hidden coherence](../papers/what-four-tetrahedra-cannot-see/README.md) concerns partial traces on a fixed state. Its observable differs from reconstructing a changed transfer, so the paper on coherent recovery cites it separately.
 
 Three independent notes remain available. [Parity](../studies/parity-correlations/README.md) concerns a binary reduction. [Charge spacing](../studies/spin-lattice-cumulants/README.md) concerns a translation-closed ring. Neither model establishes a resonance obstruction for the Lorentzian spin sum. [Higher shells](../studies/higher-shell-reconstruction/README.md) compares measured vertex corrections with forecasts. Its matrix reconstruction is distinct from recovery of unknown preparations.
 
@@ -39,11 +45,11 @@ The earlier scientific review was frozen at `7e83388` through R127. Follow-ups a
 | P21, spin-uniform bounds | R053–057, R063–065, R081–082 | See the superseding angular estimate and its direct applications below. |
 | P22, persistent volume | R083–085, R118–130 | Keep the reflected measure fixed. Under the R130 sampling assumptions, one omitted diagonal exceeds the R129 tolerance for the whole operator. Bound coupling between low and high spins separately before claiming stability under cutoff removal. |
 
-## Review of the two new manuscripts
+## Earlier review of spin bounds and resonances
 
-The frozen research revision for this review is 3320fd94a0cd5013bd9195ae88bd0ede3cc0fc75. Later work on the reflected disk is outside the manuscripts.
+The frozen research revision for this review is 3320fd94a0cd5013bd9195ae88bd0ede3cc0fc75. This historical snapshot predates the spectral, Regge and consolidated convergence papers.
 
-- **P21 and P23, R005, R053–054 and R138–139.** [Spin-uniform bounds](../papers/spin-uniform-bounds/README.md) uses the angular estimate from research revision 2f59c39 as its sole vertex proof. The earlier manuscript remains at c1a9a23. The full edge bound gives the fixed bridge result without the R081 localization argument. Its reduction by admissibility improves the chain exponent to 24/5 up to logarithms. Fixed exterior spins and finite size are essential. The fixed-root and paired-seam audit at 1e3d43d gives bridge exponent 5/2 and includes quadratic insertions. Hold release during the active follow-up on the angular exponents. Rebuild if the next committed proof changes the rate or hypotheses, then check it against the physical kernel. Numerical constants alone need not delay a qualitative theorem. No visibility or refinement conclusion follows.
+- **P21 and P23, R005, R053–054 and R138–139.** [Spin-uniform bounds](../papers/spin-uniform-bounds/README.md) uses the angular estimate from research revision 2f59c39 as its sole vertex proof. The earlier manuscript remains at c1a9a23. The full edge bound gives the fixed bridge result without the R081 localization argument. Its reduction by admissibility improves the chain exponent to 24/5 up to logarithms. Fixed exterior spins and finite size are essential. The fixed-root and paired-seam audit at 1e3d43d gives bridge exponent 5/2 and includes quadratic insertions. The consolidated manuscript now gives power 5 for those fixed spheres and a separate estimate for simultaneous subdivisions. These results alone do not give a continuum limit.
 - **P19, R038–041.** [Complementary resonances](../papers/complementary-spin-resonances/README.md) proves the specified phase separation. Hold the full-amplitude claim until the original-cycle hypotheses in section 4 are established. A seam sign, extra critical family or failed uniform estimate changes the result. The parity obstruction P05 concerns a positive binary model. Spin-ring cumulants test a translation-invariant ensemble. Keep both studies separate. A reduction preserving the actual face weights, lattice and phases would justify revisiting this choice.
 
 ## Revision policy

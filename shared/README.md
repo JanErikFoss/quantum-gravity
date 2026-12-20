@@ -2,7 +2,7 @@
 
 [Collection](../README.md) · [Publication map](publication-map.md) · [Notebook inventory](inventory.md)
 
-The collection covers twelve papers and fourteen related studies. Each paper links to the calculations behind its results. Each supplement distinguishes checks of archived outputs from fresh computations. The geometric Regge tests require only Julia, while the microscopic calculations use a separate project.
+The [six main papers](../README.md) are supported by [methods papers, earlier editions and fourteen component studies](../studies/README.md). Each paper links to the calculations behind its results. Each supplement distinguishes checks of archived outputs from fresh computations. The geometric Regge tests require only Julia, while the microscopic calculations use a separate project.
 
 ## Check the collection
 
@@ -19,6 +19,8 @@ The second command also runs standalone tests in separate processes. It flags an
 
 ## What the checks establish
 
+On 20 December 2026 the source check covered 670 Julia files and 739 local includes. The [convergence draft](../papers/absolute-spin-summability/supplement/README.md) passed 73,108 assertions in its three programs. The original cut tests run separately from these counts.
+
 The 19 December 2026 run checked 668 Julia source files and 739 local include references. All 27 standalone programs passed across 21 calculation sets. Two manuscripts have separate checks. The 23 local Curved Regge response commands passed 74,844 assertions. For the refinement paper, the ordered transfer and return checks passed 23 and 3,449 assertions respectively. These counts include parameter sweeps. They measure the checks performed and give no confidence level for the mathematical proofs.
 
 The links below lead to each paper’s instructions. A matrix or record check starts from the supplied numerical inputs. A fresh microscopic solve may require the separate environment described below.
@@ -27,9 +29,9 @@ The links below lead to each paper’s instructions. A matrix or record check st
 | --- | --- |
 | [Curved Regge response](../papers/curved-regge-response/supplement/README.md) | Source checks. The supplement lists 23 separate checks for the global asymptotics and boundary measurement. |
 | [Refinement growth and spectral gap](../papers/refinement-growth-and-spectral-gap/supplement/README.md) | Source checks and archive integrity. Use the supplement for the propagation and return calculations. |
-| [Spin-uniform bounds](../papers/spin-uniform-bounds/supplement/README.md) | Magnetic normalization, angular averages, reanchoring, chain cuts and bridge masks |
+| [Convergence · earlier vertex and chain tests](../papers/spin-uniform-bounds/supplement/README.md) | Magnetic normalization, angular averages, reanchoring, chain cuts and bridge masks |
 | [Complementary resonances](../papers/complementary-spin-resonances/supplement/README.md) | Rational Gram data, orientation masks, step multipliers and two-probe conditioning |
-| [Absolute spin summability](../papers/absolute-spin-summability/supplement/README.md) | Overlap cases, order patterns and shell certificates |
+| [Convergence · subdivision and gluing](../papers/absolute-spin-summability/supplement/README.md) | Edge metric, magnetic bounds, six occurrences per face, conditional bridge counts and the earlier cut checks |
 | [What four tetrahedra cannot see](../papers/what-four-tetrahedra-cannot-see/supplement/README.md) | Marginal ranks and vanishing partial traces |
 | [Overlapping Pachner moves](../studies/overlapping-pachner-moves/supplement/README.md) | Affine identities and high-precision geometry |
 | [Moving boundary normals](../studies/moving-boundary-normals/supplement/README.md) | Block comparisons and response reconstruction |
