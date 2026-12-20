@@ -29,7 +29,7 @@ In straight spin coordinates with linear spin entries and private variables elim
 
 Put $\mathcal F=G'(a)$ and suppose $\|\omega\|_{\ell^2}\lesssim p$. For free data extend the list of hinge sources to an enclosing box, using the equation only below the future. Choose a smooth probability bump $\zeta_0$ supported strictly inside the future timelike cone away from zero. Let $\psi_R$ be twice the bump dilated to radius $R$ minus its dilation to $2R$, with both masses normalized, and put $\psi=\psi_1$. This kernel has integral one and vanishing first moments. Its convolution samples the past.
 
-For a finite union $\mathcal U$ of fixed-width graph collars impose the following test on the smoothed load, for every smooth compact tensor $q$:
+For a finite union $\mathcal U$ of fixed-width graph collars impose the following test on the smoothed load, for every smooth compact tensor $q$. Use the bounds
 \begin{equation}\label{eq:loadsmall}
  |\langle\psi*\mathcal F,q\rangle|
  \lesssim p\big(\|\nabla q\|_2+M^{-1}\|q\|_2+\|1_{\mathcal U}q\|_2\big)
@@ -67,7 +67,7 @@ The retarded inverse commutes with derivatives on sources with finite starting t
 \end{align*}
 The smoothed curvature and two derivatives cost $O(p)$ by Lemma~\ref{lem:fan}. Move one derivative onto the $v$ kernel at cost $C/(Rt)$ to get $\|\nabla B_R\|_2\lesssim Rp$. For two derivatives use the unit-smoothed bound up to $1/R$, then integrate by parts twice. This costs $O((1+\log R)p)$.
 
-Extend the bounded functional on $(\nabla q,q/M,1_{\mathcal U}q,d_0q/p)$ to the Hilbert direct sum. For $p>0$, \eqref{eq:loadsmall} gives
+Take a spacetime cutoff equal to one on the entire truncated past of the test box with gradient $O(1/M)$, supported in an enlarged box of comparable diameter. Apply the functional to cutoff tests. The product rule preserves \eqref{eq:loadsmall} and the sources can now be supported on that enlargement. Extend the bounded functional on $(\nabla q,q/M,1_{\mathcal U}q,d_0q/p)$ to the Hilbert direct sum. For $p>0$, \eqref{eq:loadsmall} gives
 \[
  2\psi*\overline{\mathcal F}=\operatorname{div}F_1+F_0+F_c,\quad
  \|F_1\|_2+\|F_c\|_2\lesssim p,\quad
@@ -124,4 +124,4 @@ Consequently the corrected difference, if used for $hT(hY)$ up to mesh $L^2$ err
 \]
 Time integration from a zero trace gives the mass bound $\rho L_F$ for clamped fields. For the average use the vertical trace bound
 $\sup_g\|B^0|_g\|_2^2\le2\|B^0\|_2\|\partial_t B^0\|_2$,
-from integration below each graph. After rescaling and integrating over offsets this gives $\sqrt{\rho D}\,K_F$. Reflection in a Lipschitz graph preserves the bounds by the chain rule. The sharp correction has the same gradient bound where $\beta$ varies: its multiplier away from zero acts on first derivatives with bounded order, and the omitted input beyond a wider strip has rapid kernel tails as shown in Appendix~\ref{app:local}. Near the cap $\beta=0$. These deductions require the same reconstructed fields in the cubic comparison. Neither a compatible reconstruction of arbitrary spin data nor the angle budget follows just from a choice of smoothing.
+from integration below each graph. After rescaling and integrating over offsets this gives $\sqrt{\rho D}\,K_F$. Reflection in a Lipschitz graph preserves the bounds by the chain rule. The sharp correction has the same gradient bound where $\beta$ varies. Its multiplier away from zero acts on first derivatives with bounded order, and the omitted input beyond a wider strip has rapid kernel tails as shown in Appendix~\ref{app:local}. Near the cap $\beta=0$. These deductions require the same reconstructed fields in the cubic comparison. Neither a compatible reconstruction of arbitrary spin data nor the angle budget follows just from a choice of smoothing.

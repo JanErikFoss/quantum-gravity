@@ -1,0 +1,200 @@
+\section{From a periodic collision to the exterior cubic}\label{app:transfer}
+
+There are two distinct issues in Input~\ref{in:transfer}. A compact non-null exchange can be inverted locally. The part left over can couple to a nearly null solution anywhere in the region. This appendix gives sufficient estimates for both passages. Corollary~\ref{cor:loss} uses the resulting boundary argument to improve the response estimate for one pair. The symbol, forcing and geometric comparison bounds stated as tests below are hypotheses on the preparation. In particular the continuum vertex alone supplies no estimate for a boundary drive.
+
+\subsection{The non-null calculation}
+
+Use nested masks $w,W$, with $W=1$ on a macroscopic neighborhood of $\operatorname{supp} w$. In the following comparisons allow either mask on each interior end. Use complete periodic stars and remove the private variables by stationary reduction. Require the following local tests.
+\begin{enumerate}
+\item At the collision the four metric legs divided by $h$ have transmitted plane-wave amplitudes $2a_i/(|\gamma||q_i|)$ with measure $\dd^3q_i/(2\pi)^3$, on the contributing orientation with coefficient $+\ii\gamma$. Equivalently require this after summing the actual oriented products, with the same transmission factors in the exchanges. Remaining orientations must have negligible integrated contribution. This fixes the normalization independently of the source envelope.
+\item Use the metric symbols of Section~\ref{sec:split} with the indicated Taylor remainders uniform on the compact supports. Require the two-metric cubic with a free complementary slot to be $O(h^2)$, and the corresponding bound for a free slot in the contact on three metric columns. Hard corrections on a prepared leg cost $O(h^2)$ relative to its metric size. Assume uniformly bounded hard jets and a bounded complementary inverse. Take the regular quotient inverse on a slightly enlarged non-null band. Require that cutoff inversion on this band agrees with inversion on the section up to rapid errors in the separated buffers, including the response outside the larger box.
+\item Require that replacing the incident legs by these profiles in the masked contact and the non-null part of the interior sources costs respectively $o(1)$ after scaling and $o(h)$ in counting norm. The main sources have norm $\lesssim h$ and their non-null inverse costs $O(h^{-2})$. Here and below a little-oh paired with a slack bound must have a strict power margin. Require that localization to a smooth collision box of radius $L^{1/5}$ costs a rapid error for the products of distinct predictions. These tests include the switching terms.
+\end{enumerate}
+
+Under these tests the contact and the three main pairings converge to \eqref{eq:target}. Indeed, elimination of the hard block changes the metric Hessian by $O(h^4)$. On the quotient its inverse is $-(\ii\gamma V_0 h^2)^{-1}I_2^-+O(h^{-1})$. The hard exchange between two $O(h^2)$ rows is $O(h^4)$. The same order bounds terms with a single hard leg by the free-slot tests and with two by boundedness. In either leading interaction four external factors $h$ and the vertex factor $V_0 h^2$ combine with $h^{-2}$ and the period density $(V_0h^4)^{-1}$ to give one. Thus the exchange has the relative minus sign of \eqref{eq:amp}. For the error from replacing one main end use $o(h)O(h^{-2})O(h)$ with the stated margin.
+
+For clarity, the window limit here is a distributional limit. The differential of $(q_i,q_j)\mapsto k_i+k_j$ has rank four. A left null vector would have spatial part equal to its time component times both signed unit directions, impossible by the pair margin. Compactness gives a finite set of submersion charts. In each, pushing smooth data to the sum variables gives a smooth density by integration in the other variables. The Fourier transform of a dilated smooth spatial and temporal cutoff equal to one near the origin converges on such densities to $(2\pi)^4\delta^{(4)}$. This follows by rescaling the transform and dominated convergence. For two windows use two such convolutions and the smooth inverse between them. The pair margin keeps every sufficiently small shift non-null. The remaining shifts, including nonzero reciprocal lattice images in period summation, cost rapid tails by smoothness and polynomial bounds. This argument uses neither pointwise convergence of a delta sequence nor inversion on the null cone.
+
+\subsection{Testing the residual through the whole region}
+
+Write $F$ for a residual after subtracting the non-null main source, or for a detector residual from Appendix~\ref{app:detector}. Set $Z=R_b F$ with the full stationary lift and $P_0=\operatorname{Re}H_0\ge0$ in real coordinates. A reduced spin force is extended by zero on eliminated slots. Measure a force by $\delta_r=\|F_r\|_2/h$ and a response by $h\|Z_r\|_2$ in laboratory bands $r$ of a smooth partition with bounded overlap. Use enlarged bands for testing. These conventions give the original counting pairing. Put
+\[
+ r_0=L^{-1+\nu},\qquad q=d/2+2/5,\qquad m=3/4-d/2,
+\]
+with arbitrarily small fixed $\nu>0$. In this appendix $Q=L^q$ in frequency bounds. Use the upper estimate as soon as the margins of the prepared band are lost. Here are sufficient source bounds.
+\begin{equation}\label{eq:shells}
+\begin{array}{c|cc}
+ &\text{phase residual}&\text{detector residual}\\ \hline
+ \text{low, including zero}& L^{2-d}\max(r,r_0)^2 & L^{-d}\\
+ \text{fixed annuli}& L^{3/2-d/2}&L^m\\
+ 1\ll r\lesssim Q &
+ L^{1-d}r^{3/2}+\min(1,r^2L^{1/5-d}) & L^{-d}r^{3/2}\\
+ r\gtrsim Q & 1 &L^{-1/2}
+\end{array}
+\end{equation}
+All entries are upper bounds with slack. Use a bottom ball of radius $O(r_0)$ and dyadic annuli above it. Require rapid tails beyond a polynomial range. For $t=R_bP_0^{1/2}u$ with $\|u\|_2=1$ use the following response tests in the same laboratory norm.
+\begin{itemize}
+\item Globally $hM^{3/2}$, on low annuli $L^{(d+1)/2}/r$, on fixed through prepared bands $\sqrt{D/r}$, and on the upper bands $h^{-1}r^{-2}$. An additional forcing term of size $O(h)$ is harmless.
+\item For the coarse upper bound $1$ in the phase column a refinement is needed. On large outputs write the residual as products of a large incident error and a partner. Require normalized force cost $\lesssim L^{-5/2}$ for comparable output with a nonprediction partner. For the prediction partner use the sheet bounds below. On outputs much smaller than both inputs require laboratory $L^1$ force cost $\lesssim L^{1/5-d}$ and reciprocal supremum $\lesssim L^{\max(q,d-q/2-1/2,(2d-1)/3)}$ on the large bands.
+\end{itemize}
+For the sheet test put $x=\log_L r$. Require strip localization for the large input to width $\lambda=L^{-1+\nu}$ about the massless cone. Apart from terms already costing $\lesssim L^{-13/10}$ in the pairing, use exponents
+\[
+ (y,z)=
+ \begin{cases}
+ (1-d-x/2,(1-x)/2)&\text{prepared},\\
+ (1/2-2x,d-2x)&\text{upper}.
+ \end{cases}
+\]
+These bound the large input and near-cone reciprocal field in laboratory two-norm by $L^y,L^z$. On output at distance $\sigma\ge\lambda$ require reciprocal cost $hr/\sigma$ off the near strip. Use a vertex bound $O(r^2)$ on the product. For the prediction assume Fourier density $O(1/a)$ on fixed annular sheets of width $a$ dyadic from $\lambda$ to one, with bounded shifts of order $\lambda$ allowed. Require these estimates through $r=L^{(2d-1)/3+O(\nu)}$ and negligible paired tails above. This last truncation is a hypothesis on the lattice dispersion.
+
+\begin{lemma}[Residual loss]\label{lem:loss}
+With these tests $\|F\|_2\lesssim h$ and $\|P_0^{1/2} Z\|_2\lesssim L^{-6/5}$. For a detector the second bound improves to $L^{-13/10}$.
+\end{lemma}
+\begin{proof}
+The force estimate follows from \eqref{eq:shells}. Use transpose symmetry against $t$ for the second. On the phase bottom, low annuli and fixed bands the exponents are at most $3/2-d/2+2\nu$, $2-d+(d+1)/2$ and $2-d/2$, respectively. The detector bottom and low ball together cost $L^{3/2-d/2}$ by the global estimate. Its other three exponents are bounded by
+\[
+ m+1/2,\qquad -d+1/2+q,\qquad -1/2+d-2q=-13/10 .
+\]
+For the large phase bands the nonprediction term costs at most $L^{-2}$ by the reciprocal norm. The much smaller output test gains more than $L^{-6/5}$ by addition of the stated powers.
+
+For the remaining convolution, fix either the large input or the large output. Squaring the cone relation shows that the two signed directions have squared angular separation $O(B)$, $B=\max(a,\sigma,\lambda)$, since the small momentum has size comparable with one and the cross term has size $r$ times the squared separation. Thus the angular area costs $O(B)$. The two time intervals intersect in lengths at most $O(\min(a,\sigma))$ or $O(\min(a,\lambda))$, respectively. Both row integrals of the absolute kernel are $\lesssim\sigma$ since $B\min(a,\sigma)/a\le\sigma$ for $\sigma\ge\lambda$. Cauchy--Schwarz with this kernel gives the same operator bound. Use $\sigma=\lambda$ on the near strip. The exponents, up to $O(\nu)$, are
+\[
+ 2x+y+z-1\le\max(1/2-d+q,d-1/2-2q),\qquad
+ 3x+y-d\le\max(1-2d+5q/2,1/2-d+(2d-1)/3).
+\]
+Both are at most $-13/10$. Logarithmic sums and the arbitrarily small strip slack give the claim.
+\end{proof}
+
+\subsection{Returning to an interior or exterior source}
+
+Here are further sufficient tests for the finite inverse. For a unit exterior spin load require that its motion projection, cut off on a buffered neighborhood of the source, have bounded counting norm and $j$th period differences of size $O_j(M^{-j})$ for all fixed $j$. Require bounded projection norms and polynomial inverse bounds making $bD_s Z$ negligible on the $h^2$ scale, for instance the regular bounds in Input~\ref{in:det}. Then
+\begin{equation}\label{eq:extload}
+ \|H_0 Z\|_2\lesssim h,\qquad \|H_0 Z\|_{2,\mathrm{ext}}\lesssim h^2 .
+\end{equation}
+Indeed $H_0 Z=F-D_s(EE^\top+UA^{-1}U^\top)F-bD_s Z$ by \eqref{eq:blocks}. Outside a macroscopic gap test the two projections by transpose. Above the bottom ball the Fourier norm of the cutoff projection gains $(Mr_0 h)^{-j}$ by the difference bound. In the ball its pairing costs at most $hL^{2-d}r_0^2$ for the phase and $hL^{-d}$ for the detector. This proves \eqref{eq:extload} with arbitrarily small slack. A zero exterior right side would be an unjustified simplification.
+
+For drives with \eqref{eq:extload} and the loss of Lemma~\ref{lem:loss}, impose the following forced-response bounds on $h\|Z_r\|_2$, with $a_0=L^{-6/5}+h$,
+\[
+ \begin{cases}
+ h(M^{3/2}L^{-6/5}+M^2h)&\text{globally},\\
+ \sqrt{D/r}\,a_0+D/r+r^{-2}&\text{fixed through prepared},\\
+ h^{-1}r^{-2}a_0&\text{upper}.
+ \end{cases}
+\]
+Then $F'{}^\top Z=o(1)$ for either residual. For the low part, the larger column of \eqref{eq:shells} times the global bound costs at most $L^{2-d}(L^{(d+3)/2-6/5}+L^2)$. Fixed annuli cost at most $L^{5/2-d/2}$. In the large prepared range the first term of the phase bound is $\lesssim L^{8/5-d/4}$, sufficient even against $O(D)$. For the minimum use $L^{4+1/5-d}$ through $r=L^2$ and decay of the response above it. The upper response is $\lesssim L^{-2}$. A non-null main end uses transpose and its fixed-band inverse at cost $\lesssim h\,h^{-2}h L^{3/2-d/2}$. These arguments control the complex product, including its imaginary part.
+
+For a separated exterior test on $(1-W)j_{kl}$ require the following geometric bounds after subtracting paired displacements supported away from the smaller mask. Put $K_i=\sqrt M h\sqrt D$, $K_z=\sqrt M L^{-6/5}$. Terms with two distinct predictions must be rapid. For one or zero predictions, respectively, require the normalized local trilinear estimates
+\[
+ D^{-1/2}K_iK_z,\qquad
+ K_i^2 K_z\left(1+\sqrt h\,\delta^{-3/2}+(D\delta)^{-1/2}\right).
+\]
+Require the motion restoration errors to be bounded by the sum
+\[
+ h^{-1}\left(D^{-1}\eta L^{-6/5}
+  +K_z M^{1-2721/4000}\eta^2
+  +D^{-1}h^2h^{-1}\sqrt D\right),\qquad \eta=h\sqrt D .
+\]
+The last term uses the actual exterior load in \eqref{eq:extload}. These are additional tests on the matched lift, its displacement and the local jets. The first trilinear bound is $O(L^{-1/5})$. In the second the bracket costs at most $O(L^{(d-3)/4})$ and $K_iK_z\asymp L^{3/10}$. The three restoration powers are $-17/10$, $(d+1)(3/2-2721/4000)-6/5+1-d$ and $-1/2$, all negative. Thus the mixed pairing vanishes for separated masks. Subtract the two interior pairings with masks $(w,w)$ and $(w,W)$, already shown to have the same limit. This replaces $1-W$ by $1-w$ and proves item 1 of Input~\ref{in:transfer} under the stated tests.
+
+\subsection{The corrected drive and the charged terminal row}
+
+The remaining comparison is sensitive to a change of variables in a cubic. To state its exact algebra use the privately reduced uncharged Hessian $H_{\rm r}$ and the retained regular inverse $R_0^{\rm r}$ at zero weak cost. Write a formal sum $y=R_0m=x+p$ on retained variables, with $p$ a paired development supported outside the collision, and $x=h(v+u)$ on the exterior. Include the exit displacement in the prediction $v$. Use $N=1-w$ on spins, the identity elsewhere. With the same symmetric polarization as in Input~\ref{in:transfer}, let
+\begin{equation}\label{eq:corrected}
+ g_c=\frac{N T_3[x,x,\cdot]-H_{\rm r}k}{h},\qquad
+ r_c=\frac{T_3[p,x,\cdot]-H_{\rm r}t}{h}.
+\end{equation}
+Here $k$ is the shared acceleration of the matched incident approximants and $t$ transports the mixed displacement. In this subsection $T_3$ is privately reduced. The subscript distinguishes $g_c$ from the raw exterior row of Section~\ref{sec:transfer}. Write $Z_g$ for the full stationary lift of $R_0^{\rm r}g_c$, $z$ for its retained representative after removing an exterior paired motion, and put
+\[
+ E_g=\|P_0^{1/2}Z_g\|_2,\qquad p_B=E_g+D^{1/5},\qquad K_B=\sqrt M p_B .
+\]
+For clarity we give the remaining finite-region tests explicitly.
+\begin{enumerate}
+\item The change to zero weak cost in the regular expression must cost $o(1)$. Write $j_{\rm out}$ for the raw divided exterior row there, $\Delta j=j_{\rm out}-g_c$ and $Q_{\rm out}$ for the exterior contact including private exchanges. Require the transport identity to absolute $o(1)$,
+\begin{equation}\label{eq:transporttest}
+ Q_{\rm out}+3\left(2g_c^\top R_0^{\rm r}\Delta j+
+ \Delta j^\top R_0^{\rm r}\Delta j-4r_c^\top R_0^{\rm r}g_c\right)=o(1).
+\end{equation}
+Use the coefficient of the four labels divided by $4!$ for all quartic polynomials here, including the contact. This test states precisely the cancellation required of the motion and acceleration terms. It cannot be inferred from $H_0p=0$. Expanding the square leaves $3g_c^\top R_0^{\rm r}(g_c+4r_c)$.
+\item Assume the preliminary $E_g\lesssim\sqrt D$ and $|r_c^\top R_0^{\rm r}g_c|\lesssim D^{-1047/2000}(p_B+1)$. For any testing pair of distinct labels require that removing the motion from the last slot cost $\lesssim D^{-1047/2000}p_B$, and that the two-prediction and two-error terms after their acceleration subtractions cost respectively rapid error and $\lesssim D^{-3/2}p_B$. Use these tests also on the conjugated last slot of the same pair. In particular the latter requires no separation between the testing and driving pairs.
+\end{enumerate}
+For $z'=z$ or $\bar z$ define the remaining mixed term
+\[
+ B_{\rm mix}(z')=h^{-1}\big(2T_3[hv,hu,Nz']-k_{\rm mix}^{\top}H_{\rm r}z'\big),
+\]
+where $k_{\rm mix}$ includes the factor two. Then
+\begin{align}
+ g_{c,\rm test}^{\top} Z_g &= B_{\rm mix}(z)+O_{\rm sl}(e),\nonumber\\
+ E_g^2&=\operatorname{Re} B_{\rm mix}(\bar z)+O_{\rm sl}(e),\qquad
+ e=D^{-1047/2000}p_B+D^{-1/2}.\label{eq:lossid}
+\end{align}
+Here $O_{\rm sl}$ allows the same slack as $\lesssim$, and forces are extended by zero. Expand the two incident slots in \eqref{eq:corrected} for the first line. For the second use $E_g^2=\operatorname{Re}(Z_g^*H_0 Z_g)$ and the projected full equation. The projection drops against the section. Apply the same expansion on the last retained array. The correction is $H_{\rm r}\bar z$, even if $\overline{H_{\rm r}z}$ differs. In particular one may not impose a new homogeneous shared equation on this test.
+
+\subsection{The two mesh scales and the incoming contact}
+
+Write $C_h(a,b,c)=h^{-1}T_3[ha,hb,hc]$, with normalized sample arrays and weights $h^4$ in their squared norms even on a cap. The following sufficient local tests give the mixed comparison. Require them in both versions of \eqref{eq:lossid}. In the conjugated version conjugate the retained samples and the driven reset field $B_*$ only. All geometric sample maps here must be real at the reference.
+
+\paragraph{Terminal comparison.}
+Put $a=D^{-2}$, $c_a=\sqrt{a L^{2/5}/M}$, $e_0=h^2/\delta$. In $u,Nz'/h$ separate matched smooth metric lifts, the actual incoming profiles $p_a,r_a$ cut in depth at $a$, and errors. Keep all incoming coordinates in the profile pieces. Require their norms to be bounded by $c_aK_F$ on the active region, with errors bounded by $e_0 K_A,(e_0+h)K_B$, respectively. The additional $hK_B$ error must be confined to the mask away from the past. The smooth fields include the remaining profile potential beyond the cut. Require this addition to cost $\lesssim D^{-61/20}K_F$ in $\|\nabla\cdot\|_2+D^{-1}\|\cdot\|_2$. For example a profile of mass $\lesssim\sqrt{s L^{2/5}/M}K_F$ on depth $s\ge h$ and gradient $\lesssim\sqrt{D Q/M}K_F$ has this property by the product rule at $a$. Removing this addition from the continuum volume then costs $\lesssim K_AK_B D^{-61/20}$.
+
+Use \eqref{eq:accel} on a single nonsmooth slot. Require that the smooth matched lifts have vanishing shared equations, and the two smooth incident slots have precisely the acceleration in $k_{\rm mix}$. Only the single difference on the last slot carries a shared equation. Since $N$ changes distant spins only, its acceleration contribution cancels the explicit subtraction once. Require the remaining two-input gradient against a free slot to have weighted norm $\lesssim K_F/(D\delta)$, and the unsubtracted local cubic with $v$ fixed to be bounded by $O(h^{-2}/D)$ times the product of two sample norms. Require private tails beyond $O(h\log^2 L)$ to be rapid. Except for the two-profile contact, one and two nonsmooth slots now cost at most
+\[
+ \frac{K_AK_B}{D}\left(\frac{c_a+e_0+h}{\delta}
+       +\frac{e_0(c_a+e_0+h)}{h^2}\right)\lesssim D^{-4/5}.
+\]
+Indeed $K_AK_B\lesssim D^2$ at the preliminary bound and $D c_a/\delta\asymp D^{-4/5}$. The larger mask error does not meet $p_a$. This computation keeps the shared row before using local estimates.
+
+\paragraph{Comparison on shrinking boxes.}
+Use smooth increments at dyadic lengths $h\le s\le1$ with a base at one. For the smooth lift of each field assume the following local bounds. Measure an increment by suprema of its derivatives through a fixed sufficiently high order on enlarged $s$ boxes, multiplying each order $j$ by $s^j$. Require the weighted two-norm of this list, with box weights $s^4$, to be at most $s\mu(s)K_F$, where $\mu(s)=\min(1,s/\delta)$. For the base allow $D K_F$. These bounds follow for interior differences of first-moment preserving mollifiers from \eqref{eq:bulk} by subtracting a constant or affine function on each enlarged box, scaled Poincaré and bounded overlap. Require the same estimates for the matching collar cutoffs, agreement between histories through a collar of width at least $C s$ at the future, and zero increments in the corresponding past collar. Require terminal smoothing errors $\lesssim e_0 K_F$ in mass and $\lesssim (h/\delta)K_F$ in gradient.
+
+Pair lengths $s\le t$. On the finer boxes the coarse bound $D t K_G$ remains valid by summing weights inside a coarse box. Leave the finer increment free in the gradient identity. Require the mesh gradient on $V$ and the coarser field to obey the two-derivative bound $\lesssim K_G/t$, using $D^{-1}$ on the wave. This bound holds in the continuum by moving derivatives off the fine increment. The past boundary term vanishes and the future fluxes cancel between identical collars with opposite signs. Thus the error costs at most $K_FK_G\mu(s)s/t$ up to slack.
+
+Independently require a weak consistency estimate on an interior box of side $s$, of size $C s^2(h/s)D^{-1}m_Fm_G$ with $m_F,m_G$ the local suprema just defined. To use this test at the future one must be able to cut both arguments off inside the common collar without changing the signed sum. This follows if all changed complete stars have identical metric gradients with opposite signs and the shared rows cancel. A cutoff at scale $s$ preserves the rescaled bounds. Summation over boxes gives
+\[
+ \frac{h s}{D}s^{-4}(s\mu(s) K_F)(D t K_G)
+     = K_FK_G\mu(s)h t/s^2.
+\]
+Take the lesser of the two estimates. Since
+$\mu(s)\min(s/t,ht/s^2)\le\mu(s)\sqrt{h/s}\le\sqrt{h/\delta}$,
+the total cost is $\lesssim K_AK_B(\sqrt{h/\delta}+hD)$, including the two bases by consistency alone. Removing terminal smoothing costs $\lesssim (h/\delta)K_AK_B$. The largest power from these terms is at most $D^{(7-d)/4}$. Thus
+\begin{equation}\label{eq:volume}
+ B_{\rm mix}(z')=2\cC(V,A_*,n B_*')+2C_h(v,p_a,r_a)+O_{\rm sl}(D^{-4/5}),
+\end{equation}
+where primes specify the choice of last argument and $n=1-w$ acts inside the cubic.
+
+\paragraph{One narrow trace.}
+Narrow only $p_a$ to depth $a'=C h\log^2 L$, using cutoffs one near the cap. Its difference has no incoming coordinates. Assume the same free-slot estimate on the remaining smooth fields on the difference support. This costs $\lesssim K_AK_B c_a/(D\delta)$, without differentiating the narrow cutoff. Across the thin layer assume bounded sample maps, $|v|\lesssim\Omega/D$ with the weight of Appendix~\ref{app:local}, and homogeneous profile synthesis of free norm $\lesssim p_F$.
+
+On a plane $t=t_0+\xi\cdot x$ with $|\xi|\le 1-\epsilon_0$ for fixed $\epsilon_0>0$, a homogeneous shell $r$ of profile norm $p$ has spatial two-norm $\lesssim p/\sqrt r$ and gradient norm $\lesssim\sqrt r\,p$. Indeed $q\mapsto q\pm|q|\xi$ has Jacobian bounded away from zero and the transmitted wave carries the inverse frequency. On $|x|=l\asymp D$ the integral of $\Omega$ in $l$ is bounded by the slope margin. For the plane field $F$ with a smooth radial cutoff the fundamental theorem applied to $|l F(l\theta)|^2$ gives
+\[
+ \int\Omega |F|^2\,\dd^3x
+ \lesssim\int\sup_l |l F(l\theta)|^2\,\dd\theta
+ \lesssim\|F\|_2(\|\nabla_{\rm plane}F\|_2+D^{-1}\|F\|_2)\lesssim p^2 .
+\]
+Here $rD\gg1$. Apply this on parallel planes and to derivatives through order three with the extra $r^j$ per derivative. Scaled Sobolev embedding on spacetime balls of radius $h$, bounded overlap and $hQ\ll1$ transfer the bound to sample suprema in the enlarged thin layer. The actual graph must be within $O(h)$ of the reference plane there. The weighted sample norms cost $\lesssim\sqrt h\,p_F$. Split the wave weight between them in the local cubic bound. This proves
+\begin{equation}\label{eq:pastcost}
+ |C_h(v,p_a,r_a)|\lesssim D^{-4/5}+h^{-1}D^{-1}p_Ap_B
+ =D^{-4/5}+D^{-1/2}p_B .
+\end{equation}
+
+\subsection{A stronger consequence of the same-pair test}
+
+\begin{corollary}[Loss of the corrected drive]\label{cor:loss}
+Use the tests for \eqref{eq:lossid}--\eqref{eq:pastcost}, the bounds of Appendix~\ref{app:local} and the strip and weak estimates of Sections~\ref{sec:transfer}--\ref{sec:weak} for both last arguments. Allow initially $D^{1/5}\le p_B\lesssim\sqrt D$ in place of the upper bound in \eqref{eq:budgets}, retaining the actual $p_B$ in each estimate. For $\rho=D^{1/100}$,
+\[
+ E_g\lesssim D^{-27/200},\qquad
+ |g_{c,\rm test}^\top Z_g|\lesssim D^{-27/100}.
+\]
+Together with \eqref{eq:transporttest} and the stated transport bounds these estimates imply item 2 of Input~\ref{in:transfer}.
+\end{corollary}
+\begin{proof}
+Repeat the estimates for the volume in the proof of Theorem~\ref{th:reg} before inserting the upper bound on $K_B$. The weak estimate for the conjugate difference follows by testing the original weak equation against the conjugate test, since the linearized Einstein operator is real. The reflected frequency changes sign on both the momentum and the sheet, preserving the group velocity. Use the union of the tangential bands and their reflections. The potential has real kernel. The two copies of $V$ still agree, and the displacement identity is multilinear. Hence the same argument applies to each ordered term, even for the conjugated driven slot. This proof needs the ordered estimates before extraction of four distinct labels.
+
+Proposition~\ref{prop:local} costs $K_AK_B/D^2$, discarded strip terms cost $\rho^2 K_AK_B/D^2$ and \eqref{eq:error} and \eqref{eq:restored} cost at most $K_AK_B(D^{-6}\rho^4+D^{-2}\rho^3)$ up to slack. Since $K_AK_B=D^{3/2}p_B$, each volume is $\lesssim a_1 p_B$ with $a_1=D^{-1/2}\rho^3$. This step uses no estimate of the total fourth. The errors in \eqref{eq:lossid}, \eqref{eq:volume} and \eqref{eq:pastcost} also fit $a_1 p_B$. Thus
+\[
+ E_g^2\lesssim a_1(E_g+D^{1/5}),\qquad
+ E_g\lesssim a_1+\sqrt{a_1D^{1/5}} .
+\]
+The second inequality follows by absorbing the linear term, allowing arbitrarily small power losses. It gives $p_B\lesssim D^{1/5}$, so the first line of \eqref{eq:lossid} gives the asserted complex pairing bound. In particular \eqref{eq:budgets} holds. In the exterior square the $r_c$ term now tends to zero. Each of the three remaining pairings equals twice its ordered volume up to $o(1)$ by \eqref{eq:volume} and \eqref{eq:pastcost}. This gives the factor six with the stated polarization.
+\end{proof}
+
+If all buffer estimates hold for each sufficiently small fixed $\alpha>0$ with $\rho=D^\alpha$, choosing $\alpha$ before allocating the slack gives exponents $-3/20$ and $-3/10$ up to slack. This gain depends on keeping the small incoming remainder in \eqref{eq:pastcost}. An $O(1)$ error in the real-part identity would lose it. The seminorm gives no control on the kernel of $P_0$, including the common displacement. Other terms in the fourth have independent errors.
