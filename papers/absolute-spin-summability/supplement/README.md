@@ -1,26 +1,26 @@
 # Absolute convergence under subdivision and gluing
 
-[Paper overview](../README.md) · [Earlier edition with its original supplement](https://github.com/JanErikFoss/quantum-gravity/tree/ae88cd0529db6968e24af0cf004d825185324802/papers/absolute-spin-summability)
+[Paper overview](../README.md) · [Paper on alphaXiv](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-spin-summabilityv5)
 
 The analytical proofs are in the manuscript. The checks below exercise normalization, the use of the same spin in several factors, and the finite counting steps. They do not bound an omitted numerical tail or certify the continuous estimates.
 
 ## Reproduce the checks
 
-Use Julia 1.12.3 with the standard library. Run these commands from the **repository root** at the code revision linked in the PDF. A download of that revision also works. No external data, package installation or solver is required.
+Use Julia 1.12.3 with the standard library. Run these commands from the **repository root** of the current checkout. For the exact layout cited in the PDF, follow the [instructions at `e1d45cd`](https://github.com/JanErikFoss/quantum-gravity/tree/e1d45cde5ffdc264f544543cdf725df71f68e38b/papers/absolute-spin-summability/supplement). No external data, package installation or solver is required.
 
 ~~~sh
 julia --startup-file=no --check-bounds=yes -t1 -O1 papers/absolute-spin-summability/supplement/julia/verify_convergence.jl
-julia --startup-file=no --check-bounds=yes -t1 -O1 papers/spin-uniform-bounds/supplement/julia/verify_vertex_bound.jl
-julia --startup-file=no --check-bounds=yes -t1 -O1 papers/spin-uniform-bounds/supplement/julia/verify_spin_chains.jl
+julia --startup-file=no --check-bounds=yes -t1 -O1 papers/absolute-spin-summability/supplement/julia/verify_vertex_bound.jl
+julia --startup-file=no --check-bounds=yes -t1 -O1 papers/absolute-spin-summability/supplement/julia/verify_spin_chains.jl
 ~~~
 
 | Program | Expected assertions | What is tested |
 | --- | ---: | --- |
 | [Convergence](julia/verify_convergence.jl) | 25,253 | Coupling basis against an independent total Casimir, edge metric, magnetic envelope, two-axis identity, partial trace counts, six incidences, shared-label inequality, bridge budgets and valence bounds |
-| [Vertex](../../spin-uniform-bounds/supplement/julia/verify_vertex_bound.jl) | 26,902 | Magnetic quadrature, dimension and phase, changing the integration origin, invariant spaces, orthogonality and tensor contraction |
-| [Chains](../../spin-uniform-bounds/supplement/julia/verify_spin_chains.jl) | 20,953 | Incidence through eight centers, scale counting, earlier bridge margins, conditional pair counts and an icosahedral example |
+| [Vertex](julia/verify_vertex_bound.jl) | 26,902 | Magnetic quadrature, dimension and phase, changing the integration origin, invariant spaces, orthogonality and tensor contraction |
+| [Chains](julia/verify_spin_chains.jl) | 20,953 | Incidence through eight centers, scale counting, earlier bridge margins, conditional pair counts and an icosahedral example |
 
-The last two programs are retained at their [original location](../../spin-uniform-bounds/supplement/README.md). Their bridge table checks the earlier estimate. The new program checks the stronger table using the larger of the two local savings. Passing the old table alone would miss this step.
+All three programs are unchanged from the cited revision. The chain program checks the earlier bridge estimate. The convergence program checks the stronger table using the larger of the two local savings. Passing the earlier check alone would miss this step.
 
 ## Review the argument
 
@@ -31,4 +31,4 @@ The last two programs are retained at their [original location](../../spin-unifo
 
 ## Earlier cut analysis
 
-The [cut calculations](checks/README.md), [Lean files](lean/README.md), [sector notes](sector-notes/README.md) and [original source](latex/spin_summability.tex) accompany the earlier preprint. They remain available for comparison. The new unrestricted proof uses a different estimate. The Lean coverage is confined to the earlier material.
+The [original supplement](https://github.com/JanErikFoss/quantum-gravity/tree/ae88cd0529db6968e24af0cf004d825185324802/papers/absolute-spin-summability/supplement) preserves the sector notes, cut calculations and Lean proofs. Those proofs cover the earlier cut argument only. The unrestricted proof uses a different estimate.

@@ -1,6 +1,6 @@
 # Source-sensitive cubic errors and a cutoff exchange
 
-[Part of the consolidated paper](../../papers/tensor-poles-and-boundary-forcing/README.md) · Jan Erik Sola Foss · 14 December 2026 · **[Study PDF](source-sensitive-cubic-errors-and-a-cutoff-exchange.pdf)**
+[Part of the consolidated paper](../tensor-poles-and-boundary-forcing/README.md) · Jan Erik Sola Foss · 14 December 2026 · **[Study PDF](source-sensitive-cubic-errors-and-a-cutoff-exchange.pdf)**
 
 *Why can replacing a slab operator or its boundary force in isolation make the cubic response much worse?*
 

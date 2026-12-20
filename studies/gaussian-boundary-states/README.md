@@ -1,6 +1,6 @@
 # When two boundary displacement planes admit no common Gaussian vacuum
 
-[Part of the consolidated paper](../../papers/gaussian-spin-foam-transfer/README.md) · Jan Erik Sola Foss · 14 December 2026 · **[Study PDF](when-two-boundary-displacement-planes-admit-no-common-gaussian-vacuum.pdf)**
+[Part of the consolidated paper](../gaussian-spin-foam-transfer/README.md) · Jan Erik Sola Foss · 14 December 2026 · **[Study PDF](when-two-boundary-displacement-planes-admit-no-common-gaussian-vacuum.pdf)**
 
 *Can one pure Gaussian close the coherent frame at two different propagation durations?*
 

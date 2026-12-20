@@ -1,6 +1,6 @@
 # A uniform relative spectral gap and persistent spin occupation in Lorentzian EPRL refinement
 
-[Research collection](../../README.md) · Jan Erik Sola Foss · 20 December 2026 · **[Read the paper](a-uniform-relative-spectral-gap-and-persistent-spin-occupation-in-lorentzian-eprl-refinement.pdf)** · [Previous alphaXiv version](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-spin-foam-growth)
+[Research collection](../../README.md) · Jan Erik Sola Foss · 20 December 2026 · **[Read the paper](a-uniform-relative-spectral-gap-and-persistent-spin-occupation-in-lorentzian-eprl-refinement.pdf)** · [alphaXiv v2](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-spin-foam-growthv2)
 
 Under explicit local bounds, the leading eigenvalue of an ordered Lorentzian EPRL transfer is positive and simple at large depth. The ratio of the second singular value to the first is below 0.52. The **relative spectral gap therefore exceeds 0.48**, uniformly in the spin cutoff and real Barbero–Immirzi parameter.
 

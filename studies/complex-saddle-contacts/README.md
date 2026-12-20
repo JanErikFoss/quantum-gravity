@@ -1,6 +1,6 @@
 # A fold and two signed contacts in a Lorentzian saddle continuation
 
-[Part of the consolidated paper](../../papers/local-saddles-in-spin-foams/README.md) · Jan Erik Sola Foss · 14 December 2026 · **[Study PDF](a-fold-and-two-signed-contacts-in-a-lorentzian-saddle-continuation.pdf)**
+[Part of the consolidated paper](../local-saddles-in-spin-foams/README.md) · Jan Erik Sola Foss · 14 December 2026 · **[Study PDF](a-fold-and-two-signed-contacts-in-a-lorentzian-saddle-continuation.pdf)**
 
 *What does a local fold reveal about which saddles contribute?*
 

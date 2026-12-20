@@ -27,7 +27,7 @@ Jan Erik Sola Foss initiated the project. GPT-6.2 was used through OpenAI Codex 
 
 ## Related papers
 
-[Angular measurement noise](../../papers/coherent-angle-measurement-noise/README.md)
+[Angular measurement noise](../coherent-angle-measurement-noise/README.md)
 
 <details>
 <summary>Research notes, data and Julia code</summary>

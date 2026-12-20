@@ -2,7 +2,7 @@
 
 [Research collection](../../README.md) · Jan Erik Sola Foss · Preprint · 7 December 2026
 
-**[Read the full paper (PDF)](what-four-tetrahedra-cannot-see-hidden-coherence-in-a-quantum-four-simplex.pdf)** · [alphaXiv](https://www.alphaxiv.org/abs/2612.quantum-four-simplex-hidden-coherence)
+**[Read the full paper (PDF)](what-four-tetrahedra-cannot-see-hidden-coherence-in-a-quantum-four-simplex.pdf)** · [alphaXiv v3](https://www.alphaxiv.org/abs/2612.quantum-four-simplex-hidden-coherencev3)
 
 *If an observer can measure any four of the five boundary tetrahedra, can they reconstruct the quantum state of the whole four-simplex?*
 

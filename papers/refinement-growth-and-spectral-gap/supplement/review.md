@@ -1,6 +1,6 @@
 # Guide for specialist review
 
-20 December 2026 · [Revised manuscript](../a-uniform-relative-spectral-gap-and-persistent-spin-occupation-in-lorentzian-eprl-refinement.pdf) · [Replay instructions](README.md) · [Earlier alphaXiv version](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-spin-foam-growth)
+20 December 2026 · [Revised manuscript](../a-uniform-relative-spectral-gap-and-persistent-spin-occupation-in-lorentzian-eprl-refinement.pdf) · [Replay instructions](README.md) · [Earlier edition on alphaXiv (v1)](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-spin-foam-growthv1)
 
 Theorem 3 gives **σ₂/σ₁ < 0.52**, hence a relative gap above 0.48, subject to the integrated vertex bounds (L) and the sewing and summability hypotheses. Theorem 4 uses a product approximation at every join. Only the occupation conclusion needs the additional overlap test.
 

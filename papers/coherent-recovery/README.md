@@ -1,6 +1,6 @@
 # Coherent recovery across two overlapping Pachner moves
 
-[Research collection](../../README.md) · Jan Erik Sola Foss · 14 December 2026 · **[Download PDF](coherent-recovery-across-two-overlapping-pachner-moves.pdf)** · [alphaXiv](https://www.alphaxiv.org/abs/2612.coherent-recovery-pachner-moves)
+[Research collection](../../README.md) · Jan Erik Sola Foss · 14 December 2026 · **[Download PDF](coherent-recovery-across-two-overlapping-pachner-moves.pdf)** · [alphaXiv v1](https://www.alphaxiv.org/abs/2612.coherent-recovery-pachner-movesv1)
 
 *Which information must survive a coarse description to predict the refined boundary state?*
 

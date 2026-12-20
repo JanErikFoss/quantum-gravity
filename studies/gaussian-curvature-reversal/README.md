@@ -1,6 +1,6 @@
 # Gaussian curvature reversal in a partially summed EPRL saddle
 
-[Part of the consolidated paper](../../papers/local-saddles-in-spin-foams/README.md) · Jan Erik Sola Foss · 14 December 2026 · **[Study PDF](gaussian-curvature-reversal-in-a-partially-summed-eprl-saddle.pdf)**
+[Part of the consolidated paper](../local-saddles-in-spin-foams/README.md) · Jan Erik Sola Foss · 14 December 2026 · **[Study PDF](gaussian-curvature-reversal-in-a-partially-summed-eprl-saddle.pdf)**
 
 *Can the Gaussian contribution reverse the sign of a source curvature?*
 

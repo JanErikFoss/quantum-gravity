@@ -1,12 +1,12 @@
 # Lorentzian EPRL spin foams under refinement
 
-**Jan Erik Sola Foss** · Six main papers · [Technical studies and earlier editions](studies/README.md) · [Verification guide](shared/README.md)
+**Jan Erik Sola Foss** · Six main papers · [Technical studies](studies/README.md) · [Verification guide](shared/README.md)
 
 What survives refinement in the Lorentzian Engle–Pereira–Rovelli–Livine model? Three papers study correlations under repeated refinement, curvature after a single subdivision, and convergence of the underlying spin sums. Three further papers examine what the boundary records.
 
 ## [A uniform relative spectral gap and persistent spin occupation in Lorentzian EPRL refinement](papers/refinement-growth-and-spectral-gap/README.md)
 
-**[Revised PDF](papers/refinement-growth-and-spectral-gap/a-uniform-relative-spectral-gap-and-persistent-spin-occupation-in-lorentzian-eprl-refinement.pdf)** · 20 December 2026 · [Supplement](papers/refinement-growth-and-spectral-gap/supplement/README.md) · [Earlier version on alphaXiv](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-spin-foam-growth)
+**[PDF](papers/refinement-growth-and-spectral-gap/a-uniform-relative-spectral-gap-and-persistent-spin-occupation-in-lorentzian-eprl-refinement.pdf)** · 20 December 2026 · [Supplement](papers/refinement-growth-and-spectral-gap/supplement/README.md) · [alphaXiv v2](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-spin-foam-growthv2)
 
 **Nonzero spins can persist even as regional correlations vanish.** Under the stated sewing, summability and local vertex assumptions, the leading vector approaches a product across the original faces. With additional reflection and overlap conditions, a positive fraction of final triangles still carry bounded nonzero spins on new and inherited edges.
 
@@ -24,7 +24,7 @@ The first seven pages give the argument. Page 9 provides a guide to the ten proo
 
 ## [Absolute convergence of Lorentzian EPRL spin foams under subdivision and gluing](papers/absolute-spin-summability/README.md)
 
-**[Consolidated draft](papers/absolute-spin-summability/absolute-convergence-of-lorentzian-eprl-spin-foams-under-subdivision-and-gluing.pdf)** · 20 December 2026 · [Supplement](papers/absolute-spin-summability/supplement/README.md) · [Earlier cut preprint on alphaXiv](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-spin-summability)
+**[PDF](papers/absolute-spin-summability/absolute-convergence-of-lorentzian-eprl-spin-foams-under-subdivision-and-gluing.pdf)** · 20 December 2026 · [Supplement](papers/absolute-spin-summability/supplement/README.md) · [alphaXiv v5](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-spin-summabilityv5)
 
 **All ten internal spins of a single 1 → 5 subdivision can be summed absolutely at fixed boundary spins.** The proof uses the direct vertex and orthonormal identity gluing. It covers face weights $(2j+1)^\mu$ for $\mu<7/6$, uniformly in real $\gamma$.
 
@@ -34,13 +34,13 @@ Theorem 1 extends the shell estimate in the Regge paper to product weights. Sect
 
 | Paper | Result and scope |
 | --- | --- |
-| [Coherent recovery across two overlapping Pachner moves](papers/coherent-recovery/README.md)<br>[PDF](papers/coherent-recovery/coherent-recovery-across-two-overlapping-pachner-moves.pdf) · [alphaXiv](https://www.alphaxiv.org/abs/2612.coherent-recovery-pachner-moves) | In a finite-cutoff calculation at spin ½, two preparations give identical coarse outputs and orthogonal refined states. Retaining two additional complex amplitudes allows recovery on the tested seven-dimensional family. |
-| [What Four Tetrahedra Cannot See: Hidden Coherence in a Quantum Four-Simplex](papers/what-four-tetrahedra-cannot-see/README.md)<br>[PDF](papers/what-four-tetrahedra-cannot-see/what-four-tetrahedra-cannot-see-hidden-coherence-in-a-quantum-four-simplex.pdf) · [alphaXiv](https://www.alphaxiv.org/abs/2612.quantum-four-simplex-hidden-coherence) | In the permutation-invariant sector at spin ½, any three-tetrahedron marginal determines the state. At spin 1, all four-tetrahedron marginals together miss two complex coherences. |
-| [Directional curvature response from independent internal areas](papers/directional-curvature-response/README.md)<br>[PDF](papers/directional-curvature-response/directional-curvature-response-from-independent-internal-areas.pdf) · [alphaXiv](https://www.alphaxiv.org/abs/2612.directional-curvature-independent-internal-areas) | In a numerical comparison on a selected stationary branch, changing the direction of the boundary perturbation reverses which filling damps more strongly. |
+| [Coherent recovery across two overlapping Pachner moves](papers/coherent-recovery/README.md)<br>[PDF](papers/coherent-recovery/coherent-recovery-across-two-overlapping-pachner-moves.pdf) · [alphaXiv v1](https://www.alphaxiv.org/abs/2612.coherent-recovery-pachner-movesv1) | In a finite-cutoff calculation at spin ½, two preparations give identical coarse outputs and orthogonal refined states. Retaining two additional complex amplitudes allows recovery on the tested seven-dimensional family. |
+| [What Four Tetrahedra Cannot See: Hidden Coherence in a Quantum Four-Simplex](papers/what-four-tetrahedra-cannot-see/README.md)<br>[PDF](papers/what-four-tetrahedra-cannot-see/what-four-tetrahedra-cannot-see-hidden-coherence-in-a-quantum-four-simplex.pdf) · [alphaXiv v3](https://www.alphaxiv.org/abs/2612.quantum-four-simplex-hidden-coherencev3) | In the permutation-invariant sector at spin ½, any three-tetrahedron marginal determines the state. At spin 1, all four-tetrahedron marginals together miss two complex coherences. |
+| [Directional curvature response from independent internal areas](papers/directional-curvature-response/README.md)<br>[PDF](papers/directional-curvature-response/directional-curvature-response-from-independent-internal-areas.pdf) · [alphaXiv v2](https://www.alphaxiv.org/abs/2612.directional-curvature-independent-internal-areasv2) | In a numerical comparison on a selected stationary branch, changing the direction of the boundary perturbation reverses which filling damps more strongly. |
 
 ## Research materials
 
-The [study index](studies/README.md) collects the measurement and resonance notes, methods papers, component studies and earlier editions. Each paper title above links to its reading guide. For the code and data used by a particular edition, follow the commit links in its PDF.
+The [study index](studies/README.md) groups 19 technical studies by topic. The [publication map](shared/publication-map.md) links to superseded editions and their original supplements. Each paper title above links to its reading guide. For the code and data used by a particular edition, follow the commit links in its PDF.
 
 <details>
 <summary>Reproduce the calculations with Julia</summary>

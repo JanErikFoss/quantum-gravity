@@ -1,6 +1,6 @@
 # Tensor poles on a periodic Lorentzian saddle
 
-[Part of the consolidated paper](../../papers/tensor-poles-and-boundary-forcing/README.md) · Jan Erik Sola Foss · 14 December 2026 · **[Study PDF](tensor-poles-on-a-periodic-lorentzian-saddle.pdf)**
+[Part of the consolidated paper](../tensor-poles-and-boundary-forcing/README.md) · Jan Erik Sola Foss · 14 December 2026 · **[Study PDF](tensor-poles-on-a-periodic-lorentzian-saddle.pdf)**
 
 *How closely do the tensor poles of a periodic Gaussian saddle follow the light cone?*
 

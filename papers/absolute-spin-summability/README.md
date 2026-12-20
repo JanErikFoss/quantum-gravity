@@ -2,7 +2,7 @@
 
 [Collection](../../README.md) · Jan Erik Sola Foss · 20 December 2026
 
-**[Read the consolidated draft](absolute-convergence-of-lorentzian-eprl-spin-foams-under-subdivision-and-gluing.pdf)** · [LaTeX source](supplement/latex/absolute-convergence-of-lorentzian-eprl-spin-foams-under-subdivision-and-gluing.tex) · [Reproduction guide](supplement/README.md)
+**[Read the paper](absolute-convergence-of-lorentzian-eprl-spin-foams-under-subdivision-and-gluing.pdf)** · [LaTeX source](supplement/latex/absolute-convergence-of-lorentzian-eprl-spin-foams-under-subdivision-and-gluing.tex) · [Reproduction guide](supplement/README.md) · [alphaXiv v5](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-spin-summabilityv5)
 
 The question is whether all ten internal spins of a Lorentzian EPRL 1 → 5 subdivision can be summed absolutely at fixed boundary spins. The usual weight gives each face one dimension $d=2j+1$. Theorem 1 covers the full admissible lattice, uniformly in real $\gamma$, including weights $d^\mu$ for $\mu<7/6$.
 
@@ -22,9 +22,8 @@ The largest-spin moment below order 1/2 and the product of face weights are sepa
 
 ## Relation to earlier work
 
-The [Regge response paper](../curved-regge-response/README.md), Proposition S2.4, already gives the unrestricted shell estimate. This draft presents its full proof alongside the product-weight extension and the results for coupled complexes. It strengthens the earlier fixed-sphere tail from power 5/2 to 5, up to logarithms. Independent specialist review is pending.
+The [Regge response paper](../curved-regge-response/README.md), Proposition S2.4, already gives the unrestricted shell estimate. This paper presents its full proof alongside the product-weight extension and the results for coupled complexes. It strengthens the earlier fixed-sphere tail from power 5/2 to 5, up to logarithms. Independent specialist review is pending.
 
-- [Absolute Spin Summability Near the Cuts of a Lorentzian EPRL Subdivision](absolute-spin-summability-near-the-cuts-of-a-lorentzian-eprl-subdivision.pdf) · [Earlier alphaXiv preprint](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-spin-summability) · [Original verification guide](https://github.com/JanErikFoss/quantum-gravity/tree/ae88cd0529db6968e24af0cf004d825185324802/papers/absolute-spin-summability/supplement)
-- [Spin-uniform bounds and absolute summability for coupled Lorentzian EPRL complexes](../spin-uniform-bounds/README.md) · [Earlier PDF](../spin-uniform-bounds/spin-uniform-bounds-and-absolute-summability-for-coupled-lorentzian-eprl-complexes.pdf)
+The [publication map](../../shared/publication-map.md#superseded-manuscripts) links to both earlier manuscripts and their original supplements.
 
 Jan Erik Sola Foss initiated the research. GPT-6.3 in OpenAI Codex assisted with the analysis, code, verification and manuscript. Earlier work used GPT-6.2.
