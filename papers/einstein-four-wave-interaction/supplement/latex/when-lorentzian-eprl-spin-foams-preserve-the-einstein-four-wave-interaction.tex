@@ -44,7 +44,7 @@ the Einstein Four-Wave Interaction\par}
 20 December 2026
 \end{center}
 \begin{abstract}
-Does a shared final geometry change a four-wave interaction in Lorentzian EPRL spin foams? The two histories can agree at the boundary while their normal derivatives differ. We prove that, given the interior Einstein interaction and explicit transfer and reconstruction bounds, the regular phase contribution retains the contact term and all three exchanges under refinement. The proof varies both histories together at the boundary. For nonlinear curvature readings, further estimates isolate one possible discrepancy, a shared displacement exchange. Third moments at two positive weights separate its pole and finite part. Under uniform bounds, a detector fixed before packet selection recovers the Einstein value after calibration with second and third moments.
+Does a shared final geometry change a four-wave interaction in Lorentzian EPRL spin foams? The two histories can agree at the boundary while their normal derivatives differ. We prove that, given the interior Einstein interaction and explicit transfer and reconstruction bounds, the regular phase contribution retains the contact term and all three exchanges under refinement. The proof varies both histories together at the boundary. For nonlinear curvature readings, further estimates isolate one possible discrepancy, a shared displacement exchange. Third moments at two positive weights separate its pole and finite part. Under uniform bounds, a single detector calibrated with second and third moments recovers the Einstein value for every fixed separated quartet.
 \end{abstract}
 
 \section{Main results}\label{sec:question}
@@ -64,7 +64,7 @@ Under the same hypotheses and Input~\ref{in:det} on the signed expansion and det
  \K_L(c):=Jh^{-2}\kappa_4(X_1,X_2,X_3,X_4)
  =\E+\frac{S_L(0)}{c b_0 h^2}+\frac{S'_L(0)}{h^2}+o(1).
 \end{equation}
-The error is absolute. Only the common force pairing $S_L$ of \eqref{eq:S} is expanded at zero weight, at fixed mesh. \hfill\textit{Proof, p.~\pageref{proof:read}.}
+The error is absolute. We expand only \eqref{eq:S} at zero weight, at fixed mesh. \hfill\textit{Proof, p.~\pageref{proof:read}.}
 \end{theorem}
 
 \begin{theorem}[Calibration before packet selection]\label{th:family}
@@ -78,8 +78,8 @@ The calibration uses both histories. Each reading acts on one. \hfill\textit{Pro
 
 \noindent\textbf{What remains open.} Agreement of the original detector with $\E$ at two distinct strengths requires both corrections in \eqref{eq:reduction} to vanish. Equation~\eqref{eq:twoest} tests them separately. The microscopic hypotheses still need verification on one family (p.~\pageref{sec:guide}).
 
-\paragraph{Relation to earlier work.}
-For the Engle--Pereira--Rovelli--Livine vertex \cite{eprl,barrett,hk}, earlier correlators include the Lorentzian two-point function at small $\gamma$ \cite{bd} and a Euclidean three-point function \cite{rz}. Refinement and linearized dynamics are studied in \cite{han,hhz,dk}. Han derives a quadratic effective action on a fixed triangulation \cite{heff}, tested numerically by Qu et al.\ \cite{qeff}. The four-wave comparison needs cubic and quartic vertices as well as control of the internal inverse as the region grows.
+\paragraph{Why four waves?}
+A fourth cumulant probes the quartic vertex and the inverse linking two cubic vertices. The latter samples the whole region. Earlier work on the Engle--Pereira--Rovelli--Livine vertex \cite{eprl,barrett,hk} includes the Lorentzian two-point function at small $\gamma$ \cite{bd}, a Euclidean three-point function \cite{rz}, refinement and linearized dynamics \cite{han,hhz,dk}. Han's quadratic action on a fixed triangulation \cite{heff} was tested numerically by Qu et al.\ \cite{qeff}.
 
 \section{The observable and the continuum target}\label{sec:setup}
 
@@ -112,20 +112,20 @@ Let $I_n$ be the $n$th variation at $\bar g$ of $\frac12\int\sqrt{|\det g|}\oper
 The covectors in \eqref{eq:amp} annihilate a displacement on the exchanged slot. Differentiate diffeomorphism invariance twice and use the two external linearized equations. Non-null exchange momenta make the quotient inverse regular. The weights in \eqref{eq:target} correspond to the free norm $\int 2\|A(q)\|^2\,\dd^3q/((2\pi)^3|\gamma|\,|q|)$. They do not specify a measured value of Newton's constant.
 
 \subsection{Two histories with a common output}
-Consider triangulated Lorentzian four-balls near a flat development, with a periodic measuring region. The two histories share the entire final label $\lambda$. Write $B_\lambda[F]$ for the EPRL boundary amplitude of the prepared ket with insertion $F$. The functional on products is
+Consider triangulated Lorentzian four-balls near a flat development, with a periodic measuring region. Pair the prepared EPRL amplitude $B_\lambda[F]$ with its conjugate at the same full final label $\lambda$. For insertions $F_\pm$ use
 \begin{equation}\label{eq:return}
  \langle F_+\overline{F_-}\rangle_b =
  \frac{\sum_\lambda B_\lambda[F_+]\,\overline{B_\lambda[F_-]}}
  {\sum_\lambda |B_\lambda[1]|^2}.
 \end{equation}
-Form products inside each amplitude. Assume a nonzero denominator and take connected moments by logarithmic source derivatives at zero. Keep the real group and spinor integrations in fixed local apertures, admissible half-integer spins with parity constraints, every allowed shared label and a rounded rim. Expand at the unrounded reference. The apertures stay fixed along a prescribed sequence of triangulations.
+Form products inside each amplitude. Assume a nonzero denominator and take logarithmic source derivatives at zero for connected moments. Keep real group and spinor integrals in local apertures fixed along the sequence, admissible half-integer spins with parity constraints, every allowed shared label and a rounded rim. Expand at the unrounded reference.
 
 For a local reading, recover each squared edge length once from a designated incident simplex using its regular ten-area inverse. Reuse it on all incident hinges. Take the oriented angle deficit on the branch vanishing at the flat reference and form the electric components of the hinge curvature with fixed reference tensors and areas. Center a hinge with barycenter $c_f$ by distributing it to nearby period sites with weights $\lambda_{fm}$ obeying $\sum_m\lambda_{fm}=1$ and $\sum_m\lambda_{fm} x_m=c_f$. Let $\mathcal D_n$ denote the resulting electric tensor at site $n$ divided by the period volume $V_0$. With $s(n)=j_f(n)/J$ for a fixed triangle type and $s_0>0$ its reference ratio, read
 \begin{equation}\label{eq:read}
  X_i=\sqrt J\,h V_0\sum_n
       (s(n)/s_0)^{\alpha_i} f_i(hx_n):\mathcal D_n .
 \end{equation}
-The factor multiplies the whole tensor. The exponents are bounded and may be zero. One may replace $\log(s/s_0)$ in the exponent by a linear combination of its period translates of bounded total absolute weight and range $o(T)$ when the estimates below hold uniformly. Each reading vanishes on nearby flat developments, so its first derivative kills their tangent vectors.
+The bounded powers $\alpha_i$ may vanish. If the estimates hold uniformly, $\log(s/s_0)$ in the exponent may be replaced by a sum of period translates with bounded total absolute weight and range $o(T)$. Each reading vanishes on nearby flat developments, so its derivative kills their tangents.
 
 \subsection{What is prepared}
 The limit is simultaneous. For fixed $13\le d\le14$, large fixed $k$, and $c$ in a compact subinterval of $(0,\infty)$, put
@@ -136,9 +136,9 @@ The limit is simultaneous. For fixed $13\le d\le14$, large fixed $k$, and $c$ in
  b=c b_0,\quad b_0=(kP)^{-110},\quad \tau=P^{-1/4}.
 \end{gathered}
 \end{equation}
-Here $M$ measures diameter in cells and $D$ in laboratory units. These scales are sufficient for the power estimates below.
+The diameter is $M$ cells, or $D$ in laboratory units.
 
-The two spacelike caps are graphs with fixed slope margins. In the frame used for the spin norm the limiting future graph has Lipschitz constant at most $1/100$. Its discrete approximation is within $O(h)$ in laboratory units. Individual mesh facets need only be uniformly spacelike. Require uniformly regular cells, area charts and lifts. The measuring region and its buffers occupy a small fixed fraction of the diameter inside the periodic part. The relevant rays in both time directions meet prescribed planar patches with macroscopic clearance from the rim, facet edges and auxiliary cutoffs.
+Both spacelike caps are graphs with fixed slope margins. In the spin norm frame, the future cap approximates a graph of Lipschitz constant $\le1/100$ to $O(h)$ in laboratory units. Its facets need only be uniformly spacelike. Require uniformly regular cells, area charts and lifts. The measuring region and buffers occupy a small fixed fraction of the diameter inside the periodic part. In both time directions the relevant rays meet prescribed planar patches with macroscopic clearance from the rim, facet edges and auxiliary cutoffs.
 
 Use both real quadratures of a transverse traceless Fourier synthesis, fixed before choosing the four readings. On $(-Q,Q)^3$, $Q=L^{d/2+2/5}$, use Fourier translates $|\pi n/Q|_\infty\le c_1D$ with $c_1$ fixed and small. The smooth frequency window is supported between $L^{-2/5}$ and $3Q/4$ and equals one between $2L^{-2/5}$ and $Q/2$. Normalize the profiles in the free norm above. For real quadrature coordinates $r$ use the multiplier
 \[
@@ -633,9 +633,7 @@ For measured data the inverse perturbation identity bounds the error of $(C^\sig
 Finally $\mathbb X(A)-a^\top\widetilde X=X_{\rm bare}((1-\Pi_L)A)$. Its derivatives are rapid by \eqref{eq:rapid}, even after all polynomial losses. Undo the projections also on the bare tree with the common term removed. Only then apply \eqref{eq:positive} at $c_*$ to the original profiles. Projected packets may have overlapping angular tails.
 \end{proof}
 
-\section{What the comparison tests}\label{sec:limits}
-
-Theorem~\ref{th:family} concerns each fixed separated quartet. Two changes to the experiment illustrate why both the angular restriction and the choice of output matter.
+\section{Why separation and the choice of output matter}\label{sec:limits}
 
 \paragraph{Repeating a packet.}
 Take $X,X,X^\circ,X^\circ$, with $\circ$ reflection from ket to conjugate bra. Assume a real common frame fixed by reflection in which the rows \eqref{eq:force} conjugate under reflection. Then $W_{X^\circ X^\circ}=\overline{W_{XX}}$ and $W_{X X^\circ}$ is real by symmetry. The three bilinear splits at $b>0$ give
@@ -658,42 +656,34 @@ Assume \eqref{eq:tree} for this list, with the contacts inside the braces, pair 
 This conditional divergence leaves the separated test \eqref{eq:criterion} open.
 
 \paragraph{Moving the output.}
-Take four channels with early and late vectors $Z,\bar Z$ for a centered circular Gaussian $Z$ of unit covariance. On each history rotate pairs $(1,3),(2,4)$ by $thR_\pm/\sqrt J$ with the same orientation. The real records $R_\pm$ are jointly centered Gaussian with bounded variances, independent of $Z$. Write $K(t)$ for the scaled fourth in slots $1^+,2^+,3^-,4^-$. Conditional on the records only the split $13|24$ contributes, with both covariances equal to the sine of the relative angle. Subtracting disconnected products gives
+In a Gaussian example take $Z,\bar Z$ on the two histories, with $Z$ a centered circular four-vector of unit covariance. Rotate both pairs $(1,3),(2,4)$ by $thR_\pm/\sqrt J$ in the same sense. The centered real Gaussian records have bounded variances and are jointly independent of $Z$. For the scaled fourth $K(t)$ in slots $1^+,2^+,3^-,4^-$, only $13|24$ contributes conditionally. Both covariances are the sine of the relative angle. Subtracting disconnected products gives
 \[
  \frac{K(1)+K(-1)-2K(0)}{2}
  =\frac{J}{h^2}\operatorname{Var}\!\left(\sin\frac{h(R_+-R_-)}{\sqrt J}\right)
  =\operatorname{Var}(R_+-R_-)+o(1).
 \]
-At a shared output the records coincide. Inside a larger region they can differ. For $R_\pm=k^\top x_\pm$ and Gaussian cost $\tfrac c2\sum_\pm x_\pm^\top H x_\pm$, $H>0$, plus terms depending only on their sum and a new output, $(x_+-x_-)/\sqrt2$ has covariance $(cH)^{-1}$. The test then gives $2k^\top H^{-1}k/c+o(1)$. Its application to a joined foam requires the free covariances and absolute errors at all three settings. It leaves the unrotated interaction undetermined.
+At a shared output the records coincide. At an internal cut take $R_\pm=k^\top x_\pm$ with cost $\tfrac c2\sum_\pm x_\pm^\top H x_\pm$, $H>0$, plus terms depending only on $x_++x_-$ and the new output. Then $(x_+-x_-)/\sqrt2$ has covariance $(cH)^{-1}$, giving $2k^\top H^{-1}k/c+o(1)$. A joined foam requires the free covariances and absolute errors at all three settings. This test alone cannot determine $K(0)$.
 
-\paragraph{Physical scope.}
-The state and detector are prescribed. The comparison leaves their dynamical selection, forward scattering, refinement independence and unitarity open.
+The preparation and detector remain prescribed. Their dynamical selection, forward scattering, refinement independence and unitarity are open.
 
-\clearpage
 \pdfbookmark[1]{Guide to the proofs}{guideproof}
 \section*{Guide to the proofs}\label{sec:guide}
+The appendices derive sufficient estimates. Check the five inputs on \emph{one} refining family with the same preparation, signs, scales and stationary section.
 
-Sections~\ref{sec:question}--\ref{sec:limits} prove the three comparisons from five numbered inputs. The appendices give sufficient conditions for those inputs and derive the corresponding estimates. They use the same preparation, scales, history signs and stationary section throughout. The list below separates deductions from tests that still have to be met by an actual sequence of triangulations.
-
-\paragraph{Regular phase contribution.}
-The proof of Theorem~\ref{th:reg} (p.~\pageref{proof:reg}) needs a weak equation through the cap, a strip bound and a reduction to the signed cubic.
+\paragraph{Boundary stability (Theorem~\ref{th:reg}, p.~\pageref{proof:reg}).}
+For Inputs~\ref{in:transfer}--\ref{in:match} follow three calculations.
 \begin{itemize}
-\item \textbf{Geometry and traces.} Appendix~\ref{app:hinge} (p.~\pageref{app:hinge}) derives the hinge identity, the strip gain and one displacement through the clamp for Inputs~\ref{in:trace} and \ref{in:match}. Check the open gradient of the actual phase, the joint angle and spin fit and the bulk load in \eqref{eq:loadsmall}. These tests involve the same representatives on both sides of the graph.
-\item \textbf{Localization.} Appendix~\ref{app:local} (p.~\pageref{app:local}) proves \eqref{eq:end}, including the case of two null directions contracting a single tensor. The frequency bounds on the returning fields and on the displacement in the mask transition need model-specific verification.
-\item \textbf{Transfer.} Appendix~\ref{app:transfer} (p.~\pageref{app:transfer}) treats the first two items of Input~\ref{in:transfer}. Check the transmitted amplitudes and vertices, the lattice shell and forced-response estimates, the motion cancellation \eqref{eq:transporttest} and the matched consistency estimates on shrinking boxes. A failure in the last row of a shared star can change this comparison.
+\item Appendix~\ref{app:hinge} (p.~\pageref{app:hinge}) derives the hinge identity, strip gain and common displacement. Check the open gradient, joint fit and load \eqref{eq:loadsmall} with the same representatives across the graph.
+\item Appendix~\ref{app:local} (p.~\pageref{app:local}) proves \eqref{eq:end} even for two null contractions on one tensor. Check frequencies of returning fields and the displacement in the mask transition.
+\item Appendix~\ref{app:transfer} (p.~\pageref{app:transfer}) treats transmission, vertices, lattice shells and forced response. Test the cancellation \eqref{eq:transporttest} and consistency on shrinking boxes.
 \end{itemize}
+\noindent For the stronger loss bound in Corollary~\ref{cor:loss} (p.~\pageref{cor:loss}), use \eqref{eq:orderedvolume} before summing labels or improving the budget. Check \eqref{eq:lossid} and \eqref{eq:pastcost} with the last field conjugated.
 
-\paragraph{A further consequence.}
-Corollary~\ref{cor:loss} (p.~\pageref{cor:loss}) applies \eqref{eq:orderedvolume} to a conjugated last field. It bounds the dissipative seminorm of a corrected exterior response. The proof works before imposing the improved upper budget and before summing over four labels. It requires the small errors in \eqref{eq:lossid} and \eqref{eq:pastcost} on that test. A bound on the full four-label sum alone would be insufficient.
+\paragraph{Original reading (Theorem~\ref{th:read}, p.~\pageref{proof:read}).}
+Input~\ref{in:det} combines two estimates. Appendix~\ref{app:signed} (p.~\pageref{app:signed}) derives signed errors from conditions~\ref{raw:loc}--\ref{raw:germ} on localization, inversion and marked products. In Appendix~\ref{app:detector} (p.~\pageref{app:detector}) check local cancellations, sampling and the projection in \eqref{eq:pivot}. Test \eqref{eq:twoest} at the row accuracy following \eqref{eq:third}.
 
-\paragraph{From the phase to a reading.}
-Theorem~\ref{th:read} (proof on p.~\pageref{proof:read}) needs Input~\ref{in:det}. Appendix~\ref{app:signed} (p.~\pageref{app:signed}) derives the signed stationary errors under conditions~\ref{raw:loc}--\ref{raw:germ}. Check localization on the original cycle, the quadratic inverse and the analytic bounds for marked products. Appendix~\ref{app:detector} (p.~\pageref{app:detector}) treats the combined force and the finite-region inverse. The local cancellations, sample maps and projection of \eqref{eq:pivot} remain tests on the actual detector.
-
-\paragraph{Calibration.}
-Proposition~\ref{prop:cal} is finite algebra. For Theorem~\ref{th:family} (proof on p.~\pageref{proof:family}), check Input~\ref{in:family} on arbitrary unit combinations, especially the transmission and ordered response blocks of \eqref{eq:orient}. Appendices~\ref{app:signed} and \ref{app:detector} explain how the errors and rank enter. No fourth-order fit is used.
-
-\paragraph{Scope checks.}
-Equation~\eqref{eq:twoest} tests the two coefficients using common spin insertions at two positive weights. It needs the full row accuracy following \eqref{eq:third}. Section~\ref{sec:limits} considers two changes to the experiment. The repeated-packet calculation requires its own projected response and tree bounds. The rotation example is Gaussian. Neither is a premise of the separated-packet results.
+\paragraph{Calibration (Theorem~\ref{th:family}, p.~\pageref{proof:family}).}
+Proposition~\ref{prop:cal} is finite algebra. Check Input~\ref{in:family} for arbitrary unit combinations as the rank grows, especially the blocks in \eqref{eq:orient}. Appendices~\ref{app:signed} and \ref{app:detector} track the errors.
 
 \clearpage
 \appendix

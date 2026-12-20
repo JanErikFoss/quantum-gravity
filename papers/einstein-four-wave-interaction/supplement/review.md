@@ -4,7 +4,7 @@
 
 The numbered inputs in the paper define the scope of its conditional claims. The references below identify the provenance of those inputs for further checking. The article states the hypotheses directly, so evaluating the implications does not require access to the research register.
 
-Start with Theorems 1–3 on page 1 and the proof guide on page 17 of the [single manuscript](../when-lorentzian-eprl-spin-foams-preserve-the-einstein-four-wave-interaction.pdf). The appendices reduce the five inputs to more local conditions. No proof yet establishes all those conditions on a single microscopic family.
+Start with Theorems 1–3 on page 1 and the proof guide on page 16 of the [single manuscript](../when-lorentzian-eprl-spin-foams-preserve-the-einstein-four-wave-interaction.pdf). The appendices reduce the five inputs to more local conditions. No proof yet establishes all those conditions on a single microscopic family.
 
 | Appendix | Derivation | First check to reproduce |
 | --- | --- | --- |
@@ -147,5 +147,7 @@ The original mathematical source snapshot is `f3d5608bbb78ca3c62ffb961151ede628c
 **Later source checks.** Research commit `18a4521024408aa2c51c120e95649f9c1a746b47` records the proof of Corollary 16 as R2180 in `CORRECTED_DRIVE_LOSS.md`. Research commit `6a6c5811089d8d798fde4c22996a7842f9402d44` includes the later-layer analysis through R2181. R2178 separates two exchanges in the joined problem. R2179 concerns two choices of area standard on a repeated direction. R2181 tests the intrinsic response of one repeated packet to smooth relative displacements on the cut. These experiments are outside the separated-quartet comparison in Theorems 1–3. Their conclusions cannot be substituted into the two conditions of Corollary 8.
 
 **Skew freedom and timing.** In research commit `176dd359e3e692567cbd5bc5e47feb369951fe52`, R2182 §2 gives the freedom to split a symmetric force between the slots of a pair. Proposition 9 retains this algebraic freedom. Theorem 3 fixes the symmetric split and does not rely on a choice of a moving laboratory. R2183 §§3–4 motivates the conditional timing example in Section 9. Its prediction involves an actual displacement gradient. The paper assumes the projected row directly at the physical strength, so it needs no continuation of a measured amplitude to zero weight. The estimate of the remaining terms follows by multiplying the explicitly assumed powers. No conclusion for four separated directions follows from this example.
+
+**Related two-slab tests.** R2185 in research commit `6be8eecb6c7bf5c869658ea32d49c04e23954e6b` finds a loss of transmission for a reflected difference of two time windows under its joint hypotheses. R2186 in `a8b1b88bb43b5ca172b99bb12d0a70d7af7feeb2` constructs a different reading using an equation of motion and the contact with the earlier readings, with one change per history at a known strength. Both concern a different experiment. Neither evaluates (7.6) for the original four separated packets.
 
 Independent review should test the uniform estimates on the same refining family. The older calculation with h = L⁻⁴ has its own exterior problem. Theorem 3 concerns packet lists at fixed apparatus settings. The unmodified common exchange, physical choice of the apparatus and its behavior through an additional dynamical region remain separate problems.
