@@ -44,7 +44,7 @@ in Lorentzian EPRL Spin Foams\par}
 20 December 2026
 \end{center}
 \begin{abstract}
-We show how a curvature detector can recover the Einstein four-wave interaction in Lorentzian EPRL spin foams without fitting four-point data. The theorem assumes the interior Einstein interaction and explicit bounds on propagation, reconstruction and measurement. We calibrate the detector once per mesh with second and third moments, before choosing the packets. Under refinement, the scaled fourth cumulant converges to the Einstein tree for every fixed quartet of separated packets. We exhibit a nonzero target near right-angle scattering. A joint variation at the final boundary shows that the regular phase retains the contact term and all three exchange channels. For the original detector, any discrepancy reduces to a single displacement exchange. Sufficiently accurate third moments at two positive weights separate its pole and finite part.
+We derive the quadratic, cubic and quartic Einstein vertices from the Lorentzian EPRL spin phase on a matched geometric branch. For separated waves the regular interior response gives the Einstein contact and all three exchanges under explicit propagation and transmission bounds. We show how this interaction survives a shared final boundary and can be recovered without fitting four-point data. Under additional reconstruction and signed error bounds, a detector calibrated once per mesh with second and third moments has a scaled fourth cumulant converging to the Einstein tree. The target is nonzero near right-angle scattering. For the original detector the remaining discrepancy reduces to one displacement exchange. Sufficiently accurate third moments at two positive weights separate its pole and finite part.
 \end{abstract}
 
 \section{Main results}\label{sec:question}
@@ -203,7 +203,7 @@ where $R$ is the retained block of $R_b$. Thus with $Y_i=L_r y_i$ the reduced cu
 \]
 This accounts once for each private exchange. Spin-only readings are unchanged by the lift.
 
-The sign in \eqref{eq:amp} comes from the negative Hessian. For example, suppose periodic metric vertices have symbols $\ii\gamma V_0h^2 I_n+O(h^3)$ for $n=2,3,4$, with $O(h^2)$ mixed Hessian and a bounded complementary inverse. The Schur correction is $O(h^4)$. On a compact non-null channel the metric inverse modulo displacements is then $-(\ii\gamma V_0h^2)^{-1}I_2^-+O(h^{-1})$. This fixes the exchange sign in the metric sector. The finite-region comparison requires a separate estimate.
+The exchange sign in \eqref{eq:amp} follows from the negative Hessian. Proposition~\ref{prop:vertices} derives the Einstein vertices by evaluating the stationary spin gradient on matching edges. Proposition~\ref{prop:quotient} isolates the six metric directions at non-null exchange momentum. Only their inverse has a pole of order $h^{-2}$ on the regular section. Propagation to the boundary requires further estimates.
 
 \section{From the interior to the final surface}\label{sec:transfer}
 
@@ -226,7 +226,7 @@ Each split occurs eight times, from ordering within and between pairs. Below $V,
 \begin{hyp}[Interior and transfer]\label{in:transfer}
 Assume the following estimates for the actual solutions at the scales \eqref{eq:scales}.
 \begin{enumerate}
-\item $Q[w]+\sum_{\pair}f_{ij}^{\top}R f_{kl}=\E+o(1)$. Each ordered mixed product $f_{ij}^{\top}R g_{kl}$ for disjoint pairs is $o(1)$.
+\item Use the local geometry, buffered inverse bounds and single-wave tests in Sections~\ref{sec:vertices}--\ref{sec:collision}, and the phase residual and separated exterior bounds in Sections~\ref{sec:resid}--\ref{sec:return}.
 \item $Q[1-w]+\sum_{\pair}g_{ij}^{\top}R g_{kl}=6\operatorname{Pol}\cC(V,A_*,(1-w)B_*)+o(1)$. Here $V$ includes the smooth incident wave and its exit displacement. $A_*,B_*$ are the reconstructed incident and driven errors after removing the incoming profiles. The cubic $\cC$ sums the third variations of the first-derivative Einstein action on the two histories with weights $+\ii\gamma,-\ii\gamma$. The factor six is the product of three pairings and the factor two in the mixed incident force in Appendix~\ref{app:transfer}.
 \item Use $\rho=D^{1/100}$, and let $\zeta$ vanish in the two end strips of width $\rho$ and equal one beyond a fixed multiple of this width. For $F=A_*,B_*$ write
 \[
@@ -242,6 +242,13 @@ Take $\beta=0$ within a fixed fraction of $\rho$ of the caps and $\beta=1$ on a 
 The subscript denotes the density of the same signed cubic. On the strips $1-w=1$. Apply the bound to each assignment before polarization.
 \end{enumerate}
 \end{hyp}
+
+By Proposition~\ref{prop:interior}, item 1 gives
+\[
+ Q[w]+\sum_{\pair}f_{ij}^{\top}R f_{kl}=\E+o(1),\qquad
+ f_{ij}^{\top}R g_{kl}=o(1)
+\]
+for disjoint pairs. Thus the only comparison still needed for the regular phase is at the exterior.
 
 We discard the total divergence before varying. The density is
 \[
@@ -683,22 +690,16 @@ The state and detector are prescribed. Their dynamical selection, transmission o
 
 \pdfbookmark[1]{Guide to the proofs}{guideproof}
 \section*{Guide to the proofs}\label{sec:guide}
-The appendices derive sufficient estimates. Check the five inputs on \emph{one} refining family with the same preparation, signs, scales and stationary section.
+Check all five inputs on one family, with the same preparation, signs and section.
 
 \paragraph{Boundary stability (Theorem~\ref{th:reg}, p.~\pageref{proof:reg}).}
-For Inputs~\ref{in:transfer}--\ref{in:match} follow three calculations.
-\begin{itemize}
-\item Appendix~\ref{app:hinge} (p.~\pageref{app:hinge}) derives the hinge identity, strip gain and common displacement. Check the open gradient, joint fit and load \eqref{eq:loadsmall} with the same representatives across the graph.
-\item Appendix~\ref{app:local} (p.~\pageref{app:local}) proves \eqref{eq:end} even for two null contractions on one tensor. Check frequencies of returning fields and the displacement in the mask transition.
-\item Appendix~\ref{app:transfer} (p.~\pageref{app:transfer}) treats transmission, vertices, lattice shells and forced response. Test the cancellation \eqref{eq:transporttest} and consistency on shrinking boxes.
-\end{itemize}
-\noindent For the stronger loss bound in Corollary~\ref{cor:loss} (p.~\pageref{cor:loss}), use \eqref{eq:orderedvolume} before summing labels or improving the budget. Check \eqref{eq:lossid} and \eqref{eq:pastcost} with the last field conjugated.
+Start with Appendix~\ref{app:transfer} (p.~\pageref{app:transfer}). Propositions~\ref{prop:vertices} and \ref{prop:quotient} derive the vertices and exchange. For Proposition~\ref{prop:interior} check linear transmission, the finite inverse and residual bounds. For the exterior check \eqref{eq:transporttest} and consistency on shrinking boxes. Appendix~\ref{app:hinge} (p.~\pageref{app:hinge}) needs a joint fit across the graph and the open load \eqref{eq:loadsmall}. Appendix~\ref{app:local} (p.~\pageref{app:local}) uses the unmasked frequencies to prove \eqref{eq:end}. For Corollary~\ref{cor:loss} (p.~\pageref{cor:loss}) use \eqref{eq:orderedvolume} before summing labels or improving the budget. Check \eqref{eq:lossid} and \eqref{eq:pastcost} with the last field conjugated.
 
 \paragraph{Original reading (Theorem~\ref{th:read}, p.~\pageref{proof:read}).}
-Input~\ref{in:det} combines two estimates. Appendix~\ref{app:signed} (p.~\pageref{app:signed}) derives signed errors from conditions~\ref{raw:loc}--\ref{raw:germ} on localization, inversion and marked products. In Appendix~\ref{app:detector} (p.~\pageref{app:detector}) check local cancellations, sampling and the projection in \eqref{eq:pivot}. Test \eqref{eq:twoest} at the row accuracy following \eqref{eq:third}.
+For Input~\ref{in:det} check signed localization and marked products in Appendix~\ref{app:signed} (p.~\pageref{app:signed}), then local cancellation, sampling and \eqref{eq:pivot} in Appendix~\ref{app:detector} (p.~\pageref{app:detector}). Test \eqref{eq:twoest} at the accuracy following \eqref{eq:third}.
 
 \paragraph{Calibration (Theorem~\ref{th:family}, p.~\pageref{proof:family}).}
-Proposition~\ref{prop:cal} is finite algebra. Check Input~\ref{in:family} for arbitrary unit combinations as the rank grows, especially the blocks in \eqref{eq:orient}. Appendices~\ref{app:signed} and \ref{app:detector} track the errors.
+Proposition~\ref{prop:cal} is finite algebra. Check Input~\ref{in:family}, especially \eqref{eq:orient}, for arbitrary unit combinations as the rank grows.
 
 \clearpage
 \appendix
@@ -714,9 +715,9 @@ Proposition~\ref{prop:cal} is finite algebra. Check Input~\ref{in:family} for ar
 
 \clearpage
 \section*{Reproducibility}
-The \href{https://github.com/JanErikFoss/quantum-gravity/tree/d61ace808925c1e8c85d98f3585fea813cc8cc65/papers/einstein-four-wave-interaction/supplement}{\textbf{companion files and review guide}} are in \texttt{JanErikFoss/quantum-gravity}, directory \texttt{papers/einstein-four-wave-interaction/supplement/}, at commit
-\begin{center}\small\texttt{d61ace808925c1e8c85d98f3585fea813cc8cc65}.\end{center}
-Extract \texttt{controls.zip}. In the extracted \texttt{113-bulk-tensors} directory run the eight programs listed in \texttt{README.md} with Julia 1.12.3. Start with the right-angle and gauge checks in Section~\ref{sec:setup}.
+The \href{https://github.com/JanErikFoss/quantum-gravity/tree/48af45a274ffbf8d431b4e5db95b9fbb2e479001/papers/einstein-four-wave-interaction/supplement}{\textbf{companion files and review guide}} are in \texttt{JanErikFoss/quantum-gravity}, directory \texttt{papers/einstein-four-wave-interaction/supplement/}, at commit
+\begin{center}\small\texttt{48af45a274ffbf8d431b4e5db95b9fbb2e479001}.\end{center}
+Extract \texttt{controls.zip}. In the extracted \texttt{113-bulk-tensors} directory run the ten programs listed in \texttt{README.md} with Julia 1.12.3. Test the local metric expansion and refinement powers separately from the right-angle and gauge checks in Section~\ref{sec:setup}.
 \begin{center}\small\texttt{julia --startup-file=no -t1 -O1 --check-bounds=yes four\_waves\_check.jl}\end{center}
 The stellar subdivision test pairs five clamped columns with fifteen geometric tests. It detects failure of \eqref{eq:open} if open rows are deleted. Other checks cover Section~\ref{sec:finite} and \eqref{eq:cal}. The file \texttt{review.md} gives 60 additional exact checks of \eqref{eq:twoest}, the pair correction and the reflected example. These tests verify signs, coefficients and finite products. They do not establish uniformity in $L$.
 
