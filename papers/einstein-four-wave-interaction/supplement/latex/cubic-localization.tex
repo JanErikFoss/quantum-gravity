@@ -1,0 +1,112 @@
+\section{Localization of the signed cubic}\label{app:local}
+
+This appendix proves \eqref{eq:end} from weak field estimates, local frequency bounds and the strip estimate. We state exactly which annular estimates are needed. They concern the actual driven field before multiplication by the spin mask.
+
+\subsection{Sufficient field estimates}
+
+Set $\delta=h\sqrt M$, $n=1-w$, $Q_0=\bar g^{-1}$ and $\Box_0=\partial_t^2-\Delta_x$. Write $F$ for either reconstructed field, $K_F=\sqrt M p_F$. On nested extensions require
+\begin{align}
+ D^{-1}\|F\|_2+\|\nabla F\|_2+\delta\|\nabla^2 F\|_2&\lesssim K_F,\label{eq:bulk}\\
+ |\langle G'(F),\varphi\rangle|&\lesssim
+ p_F(\|\varphi\|_{H^1}+h\|\varphi\|_{H^2})+\ell_F\|\varphi\|_2 ,
+ \label{eq:weakin}
+\end{align}
+for compact interior tests, up to rapid errors, with $\ell_A=0,\ \ell_B\lesssim D$. These follow from the mesh construction of Appendix~\ref{app:hinge} if the bulk test there holds away from the collars with $d_0=h\ell_F$. Indeed the second derivative of the mesh error pairs at cost $hp_F\|\nabla^2\varphi\|_2$ as in Lemma~\ref{lem:weak}. The strain is killed identically. In particular
+\[
+ p_F/\delta=K_F/D,\qquad \ell_F\lesssim K_F/D.
+\]
+Use the strip gradient conclusion of Lemma~\ref{lem:work}, including the clamped correction, on fixed enlargements at width $\rho$.
+
+On exterior radiation patches assume $|x|\asymp |t|\asymp D$ with one sign of $t$, and set
+\[
+ v=\operatorname{sgn}(t)x/|x|,\quad l=(v,-1),\quad U=Q_0 l=(v,1),
+ \quad s=t-\operatorname{sgn}(t)|x|,\quad \Omega=(1+s^2)^{-2}.
+\]
+Outside the cap layers use a free transverse traceless wave $V$ with smooth fixed annular data, modulo rapid errors. Where a displacement is varied require $G'(V)=0$ up to rapid error and the same $O(D^{-1})$ bounds on finitely many derivatives. Require rapid tails away from the active patches and margins as in Input~\ref{in:trace}. In the free region
+\begin{equation}\label{eq:ray}
+ |\partial^j V|\lesssim\Omega/D,\qquad
+ \partial_a V=-l_a\partial_t V+O(\Omega/D^2),\qquad
+ |(\partial_t^j V)U|\lesssim\Omega/D^2 .
+\end{equation}
+The identities hold also after fixed time derivatives and with two derivatives on $V$ and leading tensor $l_a l_b\partial_t^2 V$. To verify them for a sheet of \eqref{eq:label} without its switch, use polar momentum $q=r\theta$ and integrate in $\theta\cdot x/|x|$. The azimuthal average is smooth up to the endpoints by the even Taylor expansion in transverse polar coordinates. Integration by parts gives endpoint waves of size $1/|x|$ with the corresponding parallel or antiparallel polarization. Radial integration kills the endpoint with phase derivative of size $\asymp D$ and gives arbitrary decay in $s$ at the other. Its covector is proportional to $l$ and transversality kills its contraction with $U$. Higher endpoint terms gain another $D^{-1}$. Taking sufficiently many integrations makes the remainder smaller than $\Omega/D^2$ even at $|s|=O(D)$.
+
+We isolate the remaining frequency assumptions. Use a smooth low pass $L_0$ equal to one near zero and supported in $|k|\le 2c_0$, with $c_0$ small compared with the gap to the wave spectrum. Write $P_k=I-kk^\top/|k|^2$ in the auxiliary Euclidean metric. For the high pass $1-L_0$ in Section~\ref{sec:transfer} one has
+\[
+ F=L_0F+\Str W_F+X_{\rm full},\qquad
+ \widehat X_{\rm full}=(1-L_0)P_k\widehat F P_k .
+\]
+Indeed the last tensor is orthogonal to all strains, and subtraction of the least squares strain gives this projection. Apply a smooth upper cutoff equal to one for $|hk|\le1$ and zero for $|hk|\ge2$, calling the result $X$. Assume the following two estimates on the indicated enlarged patches.
+\begin{enumerate}
+\item On the fixed bands within $3c_0$ of the reflected incident spectrum the localized $H^1$ norm of $X$ is $\lesssim D^{-4}K_F$. It suffices to have bounds $D^{17/10}p_A$ and $D^2+D^{17/10}p_B$, since $\sqrt M\gtrsim D^7$ and $p_B\ge D^{1/5}$. This is a test of waves returning toward the prepared region.
+\item On the transition of $n$ the fixed annular part of $W_B$ in that test has $H^1$ norm $\lesssim D^{-4}K_B$. One sufficient condition is orthogonality of the driven spin field to compact developments, with error $\lesssim h D K_B$ when replacing its discrete pairing by the continuum Frobenius pairing with the restored field $B_*+R_{\rm in}$, and $\|R_{\rm in}\|_2\lesssim p_B\sqrt{D L^{2/5}}$. In fact the adjoint of the annular potential operator on a unit test is a strain with bounded fixed Sobolev norms, by its symbol. Cut the velocity off in the larger buffer at rapid cost. Subtracting $R_{\rm in}$ gives $hD K_B+p_B\sqrt{D L^{2/5}}\lesssim D^{-4}K_B$. For an integrated edge the strain integral is exactly the endpoint displacement difference contracted with the edge. Passing from the discrete spin metric to the stated Frobenius test still requires the local interpolation estimate.
+\end{enumerate}
+
+\begin{proposition}[Interior suppression]\label{prop:local}
+Under these conditions and the stated mask and strip margins the error in \eqref{eq:end} is $\lesssim K_AK_B/D^2$.
+\end{proposition}
+\begin{proof}
+\emph{Changing representatives.}
+A fixed high-pass multiplier of order $a$ used here has on a dyadic annulus $r\gtrsim1$ a kernel whose derivatives of order $j$ have $L^1$ norm beyond distance $b'$ bounded by
+$C_N r^{a+j}(1+rb')^{-N}$. Rescale and integrate by parts in the unit annulus. This holds uniformly at the upper cutoff. Summation gives rapid tails through gaps comparable with $\rho=D^{1/100}$. In particular $\|W_F\|_{H^2}\lesssim K_F$, $\|\nabla^3 W_F\|_2\lesssim K_F/\delta$, and on inner strips at distance comparable with $\rho$,
+\begin{equation}\label{eq:localstrip}
+ \|X\|_{H^1,\mathrm{strip}}+\|W_F\|_{H^2,\mathrm{strip}}
+       \lesssim\sqrt{\rho/D}\,K_F .
+\end{equation}
+For the last bound first recover the high fields from first derivatives of $F$, then restrict those derivatives to a wider strip and use Plancherel. This also proves the assertion about the sharp correction in Appendix~\ref{app:hinge}.
+
+Apply the compact displacement identity of Theorem~\ref{th:reg} to $\beta W_A$ with other slots $V,n B_*$. Localize the velocity inside the plateau where $n=0$ if necessary. The Lie test has $H^1,H^2$ norms $\lesssim K_A/D,K_A/(D\delta)$, respectively. Apply \eqref{eq:weakin} to $B_*$, using $[G',n]B_*$ of two-norm $\lesssim K_B/D$ by \eqref{eq:bulk} and the macroscopic derivatives of $n$. This costs $\lesssim K_AK_B/D^2$. The same reasoning with velocity $n\beta W_B$ works against the changed first field since $G'$ kills strains. There is an extra symmetric product of $\nabla n$ and $W_B$ from
+$n\Str(\beta W_B)-\Str(n\beta W_B)$.
+It has $H^1$ norm $\lesssim K_B/D$ and suffices against the high part of the other field. Against its low part insert the fixed annulus from the second frequency test. The lost terms are rapid because the sum frequency misses zero by a fixed gap. More explicitly, integrate the smooth masks against the nonzero sum frequency as many times as needed, gaining $\rho^{-1}$ each time against polynomial volume and spectral $L^1$ costs. An upper cutoff at $O(h^{-1})$ suffices for these costs, with $H^1$ tail of $W_B$ bounded by $O(hK_B)$. The fixed annulus estimate absorbs even the low mass $D K_A$.
+
+\emph{Interior decomposition.}
+It remains to estimate the part with $\zeta$, where $\beta=1$. The upper cutoff on $X_{\rm full}$ costs $hK_F/\delta$ in $H^1$, sufficient even against the full mass of the second field since $h/\delta=M^{-1/2}$. Two low slots miss the incident frequency. With one low slot the other lies on the reflected incident band up to the same rapid tails. The first frequency test pays for the low mass there. With two high slots a derivative of $n$ gives $D^{-1}$ in addition to the wave bound. Denote the two high fields by $X,Y$, their budgets by $K_X,K_Y$, and the remaining scalar cutoff by $\chi$. Its derivatives of order $j\ge1$ cost $O(D^{-j}+\rho^{-j}1_{\mathrm{strip}})$.
+
+\emph{Controlling the two null directions.}
+Set $G_i=\partial_i+v_i\partial_t$ and $G_4=0$. Use the notation $\operatorname{div}_{Q_0}X=\sum_a(\partial_a X)Q_0{}_{\cdot a}$. The Fourier identity for the lower Ricci tensor $R'$ is
+\[
+ 2\widehat {R'}=(k^\top Q_0 k)\widehat F+
+ kk^\top\tr(Q_0\widehat F)-k u^\top-u k^\top,\quad u=\widehat FQ_0 k .
+\]
+It kills strains. If $m$ is the product of high and upper cutoffs, multiplication by $P_k$ gives
+\[
+ \widehat{\Box_0 X}=2mP_k\widehat {R'}P_k,\qquad
+ \widehat X Q_0 k=-2mP_k\widehat {R'}k/|k|^2.
+\]
+The second formula follows by applying the identity to $X$, since $\widehat X k=0$. Only Euclidean denominators occur. By duality and \eqref{eq:weakin}, $\|\operatorname{div}_{Q_0}X\|_2\lesssim K_X/D$ on smaller patches. Indeed the adjoint symbol of order $-1$ sends unit tests into $H^1$ at bounded cost and $H^2$ at cost $O(h^{-1})$. The wave pairing obeys \eqref{eq:weakin} with $\Box_0 X$ on the left, by moving the order-zero multiplier onto the test. All transfers are inside nested buffers by the kernel estimate.
+
+Use the scalar energy current of Lemma~\ref{lem:work} against $\chi_0 F_0(s)$ with $\chi_0$ a nonnegative enlarged cutoff and $F_0$ a bounded primitive of $\Omega$. The derivative of $s$ pairs with the current to give $|G X|^2/2$ componentwise. Cutoff work costs $K_X^2/D$ by \eqref{eq:localstrip}, since $\rho^{-1}(\rho/D)=D^{-1}$. The forcing test $\chi_0 F_0\partial_t\overline X$ costs $K_X,K_X/\delta,K_X/(h\delta)$ in $L^2,H^1,H^2$ by \eqref{eq:bulk} and the upper cutoff. Thus the forcing costs $\lesssim K_X^2/D$ as well. We obtain
+\begin{equation}\label{eq:fluxgain}
+ \|\sqrt\Omega\, G X\|_2+
+ \|\sqrt\Omega\,(\partial_t X)U\|_2+
+ \|\sqrt\Omega\, X U\|_2 \lesssim K_X/\sqrt D .
+\end{equation}
+The second bound uses $\operatorname{div}_{Q_0} X=\sum_{j\le3}(G_j X)_{\cdot j}-(\partial_t X)U$. It then holds for all derivatives by $\partial_a=G_a-l_a\partial_t$. For the last bound recover $X=\sum_a M_a\partial_a X$ with symbol $k_a\chi_1(k)/(\ii |k|^2)$, where $\chi_1$ is one on the high band and zero near zero. These order $-1$ kernels have all fixed absolute moments. Commuting $U$ through them costs $K_X/D$ by its derivative bound. Weighted convolution is bounded because translations change $\sqrt\Omega$ by at most a polynomial in the translation length.
+
+\emph{Two contractions on the same field.}
+For any remaining components put $\Phi=\chi(\partial_t^2 V)Y$. We claim
+\begin{equation}\label{eq:pairednull}
+ \left|\int (U^\top X U)\Phi\right|\lesssim K_X K_Y/D^2 .
+\end{equation}
+By \eqref{eq:ray}, \eqref{eq:localstrip} and \eqref{eq:fluxgain},
+\[
+ \|\Omega^{-1/2}\Phi\|_2+\|\Omega^{-1/2}\nabla\Phi\|_2\lesssim K_Y/D,\qquad
+ \|\Omega^{-1/2}G\Phi\|_2\lesssim K_Y/D^{3/2}.
+\]
+In the second estimate $G$ on the wave gains $D^{-1}$, and on the strip cutoff costs $\rho^{-1}\sqrt{\rho/D}$. Recover $X$ by $M_a$ as above. Moving both copies of $U$ past $M_a$ costs $K_XK_Y/D^2$ in the pairing. Transfer $M_a$ to $\Phi$. The two bounds persist by the moment estimates, commuting $v$ past the kernel at cost $O(D^{-1})$ on $\partial_t\Phi$. Truncate the transferred test inside the larger buffer with rapid error. Now
+\[
+ U^\top(\partial_a X)U
+ =U^\top(G_a X)U-l_a\sum_{j\le3}U^\top(G_j X)_{\cdot j}
+    +l_a U^\top\operatorname{div}_{Q_0}X .
+\]
+The divergence term has the required bound. Integrate the $G$ derivatives by parts. Their coordinate divergence vanishes, and derivatives of $U,l$ cost $O(D^{-1})$. Every other term pairs $XU$ with a $G$ derivative of the transferred test. Cauchy--Schwarz with the two opposite weights proves \eqref{eq:pairednull}. This gain is specific to the pairing.
+
+\emph{Exhaustion of the contractions.}
+All lower indices are paired by $Q_0$. In the integrations below, a derivative on $\chi$ can be charged separately. On the strips the product of the two local norms supplies $\rho/D$, which pays the $\rho^{-1}$ derivative. Two derivatives on the cutoff satisfy the same estimate. Elsewhere one gains $D^{-1}$ directly. Derivatives of the direction coefficients also give this gain.
+\begin{enumerate}
+\item If the derivative indices are paired, expand $\Box_0$ on the product of the differentiated factors and move the product wave operator onto the third. It kills the free wave. For $\Box_0 X$ the test $\chi VY$ costs $\lesssim K_Y/D$ in $H^1$ and $\lesssim K_Y/(D\delta)$ in $H^2$. Use the wave pairing after \eqref{eq:localstrip} and interchange $X,Y$ as needed.
+\item A derivative targeting its own tensor gives the divergence, zero on the free wave and bounded by $\lesssim K_X/D$ or $\lesssim K_Y/D$ on the other slots.
+\item With both derivatives on unknowns targeting $V$, write each as $G_a-l_a\partial_t$. A factor $l$ on $V$ counts as contraction with $U$, so \eqref{eq:ray} suffices. For two $G$ derivatives use \eqref{eq:fluxgain} twice. Otherwise, up to interchange, a derivative on $X$ targets $Y$. Integrate it off $X$. On $Y$ it gives a derivative of the divergence, whose outer derivative can be moved back onto the other factors. On $V$ it gives the last case.
+\item With derivatives on $V,X$, first let the derivative on $X$ target $V$. Use the leading part of $\partial V$ and replace the derivative on $X$ by $G$ by transversality, at cost $O(\Omega/D^2)$ in the wave coefficient. If the remaining $l$ targets $Y$, pair $YU$ with $GX$. If it targets $X$, move $G$ off $XU$ onto $Y$ or the wave, using \eqref{eq:fluxgain} or \eqref{eq:ray}. Finally if the derivative on $X$ targets $Y$, integrate it off $X$. The term on $Y$ gives its divergence. The two derivatives on $V$ give two $l$ indices. On distinct unknowns use \eqref{eq:fluxgain} twice, and on one use \eqref{eq:pairednull}.
+\end{enumerate}
+Each cost is $\lesssim K_XK_Y/D^2$, as required.
+\end{proof}

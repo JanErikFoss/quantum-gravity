@@ -1,0 +1,127 @@
+\section{From hinge angles to graph estimates}\label{app:hinge}
+Work in unit mesh coordinates $Y$ on a box of diameter $O(M)$. Let $a$ be a consistent piecewise constant metric variation determined by squared edges. Use bounded star overlap and the shape and spacelike margins of Section~\ref{sec:setup}. Extend the clamped difference by zero at both ends. For the free sum extend only through the past and work below the continued future graph. No argument for the free sum prescribes its future trace.
+
+\subsection{Hinges and the matched gradient}
+\begin{lemma}[The boundary fan]\label{lem:fan}
+At each spacelike triangle let $N_f$ be a unit normal area form, $g_f$ the tangential background metric extended by zero in normal directions, and $\delta_f$ area measure. With the signed boost $\omega_f$ oriented by the first equality,
+\[
+ \Rm'(a)=-\sum_f\omega_f N_f\otimes N_f\,\delta_f,\qquad
+ G'(a)=-\sum_f\omega_f g_f\,\delta_f .
+\]
+At a clamped boundary the angle includes the completed exterior sector.
+\end{lemma}
+\begin{proof}
+Squared edges fix the tangential metric of every tetrahedron by polarization. Across a facet with conormal $n$ the jump is therefore $n\otimes u+u\otimes n$ for a covector $u$, also against zero at a clamped facet. Substitution in the lowered connection
+$\Gamma'_{ijk}=(\partial_j a_{ik}+\partial_k a_{ij}-\partial_i a_{jk})/2$
+gives $u_i n_j n_k$ times surface delta, with the same normalization of $n$ as in the derivative of the step. The exterior derivative in the connection one-form slot kills the normal derivative. Stokes on the facet leaves only a current on its boundary triangles.
+
+To compute its coefficient, cross the fan once with an oriented loop. The jump of a parallel vector with components $b$ is $-u^\sharp n(b)$, with the index raised by the background. This map fixes tangent vectors to first order and compensates the metric jump, as follows by polarizing the scalar product. These two conditions uniquely determine the infinitesimal matching across a non-null facet. The cyclic product therefore fixes the hinge and is the normal boost by the signed wedge sum relative to the flat fan. Its linearization is the sum of the crossing generators. The exterior sector has fixed endpoints and zero variation. With $\Rm'_{nsns}=-\omega_f\delta_f$ in orthonormal spacelike and timelike normal directions, the normal Ricci block is $\omega_f$ times the normal metric and the scalar curvature is $2\omega_f$. Trace reversal proves the second equality. Complex variations follow by linearity.
+\end{proof}
+
+Here is a sufficient test for the matched lift in Input~\ref{in:match}. On the geometric surface $y(q)$ of edge variations suppose the private rows of the unweighted exponent $\Phi$ are stationary, the internal spin gradients are the signed $\ii\gamma$ deficits, and the open mismatch vanishes at the matched centers and phases. Assume identical variations on both open fans with opposite endpoint source derivatives. The shared gradients then cancel along the surface. At the flat reference every residual vanishes, so the derivative of a chart Jacobian multiplying the residual drops out. Differentiating the gradient gives exactly the opposite internal angle rows for $H_0=-\Phi''$. Local bounded derivatives and incidence bound the lift norm. With two variations the chain rule instead gives
+\begin{equation}\label{eq:accel}
+ \Phi'''[y_1,y_2,d]
+   =d^\top\partial_{12}(\Phi'(y(q)))+y_{12}^\top H_0d .
+\end{equation}
+In straight spin coordinates with linear spin entries and private variables eliminated, the remaining acceleration is in the shared rows. It drops out only if those rows of $H_0d$ vanish or their product is negligible. Checking these gradient identities for the chosen phase through every sector of the fan is a microscopic obligation.
+
+\subsection{Two causal smoothings}
+
+Put $\mathcal F=G'(a)$ and suppose $\|\omega\|_{\ell^2}\lesssim p$. For free data extend the list of hinge sources to an enclosing box, using the equation only below the future. Choose a smooth probability bump $\zeta_0$ supported strictly inside the future timelike cone away from zero. Let $\psi_R$ be twice the bump dilated to radius $R$ minus its dilation to $2R$, with both masses normalized, and put $\psi=\psi_1$. This kernel has integral one and vanishing first moments. Its convolution samples the past.
+
+For a finite union $\mathcal U$ of fixed-width graph collars impose the following test on the smoothed load, for every smooth compact tensor $q$:
+\begin{equation}\label{eq:loadsmall}
+ |\langle\psi*\mathcal F,q\rangle|
+ \lesssim p\big(\|\nabla q\|_2+M^{-1}\|q\|_2+\|1_{\mathcal U}q\|_2\big)
+                +d_0\|q\|_2,\qquad \sqrt M\,d_0\lesssim p .
+\end{equation}
+The relevant bulk scales are $d_0=0$ and $O(hD)$. To obtain the collar term, cut the adjoint smoothing to zero within a fixed number of cells of each graph. Deleted hinges are bounded by Cauchy--Schwarz with $\|\omega\|_{\ell^2}$ and derivatives of the cutoff cost the enlarged collar norm by bounded overlap. For the other hinges use \eqref{eq:open} and the area comparison in Lemma~\ref{lem:weak}. One still needs the bulk bound in \eqref{eq:loadsmall} on the equation after subtracting the prepared incident fields. A general bulk load of norm $p$ does not suffice.
+
+\begin{lemma}[Reconstruction]\label{lem:reconstruction}
+On the indicated domain one can write
+\[
+ a=\Str w+B^0+e,\quad \|e\|_2\lesssim p,\qquad
+ M^{-1}\|B^0\|_2+\|\nabla B^0\|_2\lesssim\sqrt M p,\qquad
+ \|\nabla^2 B^0\|_2\lesssim p .
+\]
+\end{lemma}
+\begin{proof}
+For constant $v$ and $m(t)=\min(t,2-t)$ on $[0,2]$ use
+\[
+ \partial_v^2 a=\Str\big(\partial_v(av)-\tfrac12\partial(v^\top av)\big)
+                      -2\Rm'(a)_{\cdot v\cdot v}.
+\]
+Integrate against $m(t)$ along $Y-tv$ to get $a(Y)-2a(Y-v)+a(Y-2v)$. Average in $v$ against $\zeta_0$. The curvature kernel is bounded by
+$C\int_0^2 t\,t^{-4}1_{|Y|\le Ct}\,\dd t\le C'|Y|^{-2}1_{|Y|\le 2C}$.
+Against a bounded triangle this gives at worst a logarithm of the distance, square integrable in the two normal coordinates. Bounded overlap gives $L^2$ cost $O(p)$. The velocity kernel before its one derivative has symbol bounded by $C\int_0^2 t(1+t|\xi|)^{-4}\dd t\lesssim(1+|\xi|)^{-2}$, giving an $H^1$ velocity. Thus $a-\psi*a=\Str w_1+e$ across the clamped patch.
+
+Set $a_1=\psi*a$, $\Box_0=\partial_t^2-\Delta_x$, and use a bar for trace reversal. Twice the lower Ricci tensor equals $\Box_0a_1$ plus a strain, so
+\[
+ a_1=U+\Str w_2,\qquad U=2\Box_{0,\mathrm{ret}}^{-1}(\psi*\overline{\mathcal F}).
+\]
+The retarded inverse commutes with derivatives on sources with finite starting time. Past cones of the open subgraph stay inside by the slope bound. Apply the second difference to $a_1$ at $R=\sqrt M$. Modulo strains the result is
+\begin{align*}
+ B^0&=B_R+\psi_R*U,\\
+ B_R(Y)&=-2R^2\int\zeta_0(v)\int_0^2 m(t)
+       \Rm'(a_1)_{\cdot v\cdot v}(Y-Rtv)\,\dd t\,\dd v .
+\end{align*}
+The smoothed curvature and two derivatives cost $O(p)$ by Lemma~\ref{lem:fan}. Move one derivative onto the $v$ kernel at cost $C/(Rt)$ to get $\|\nabla B_R\|_2\lesssim Rp$. For two derivatives use the unit-smoothed bound up to $1/R$, then integrate by parts twice. This costs $O((1+\log R)p)$.
+
+Extend the bounded functional on $(\nabla q,q/M,1_{\mathcal U}q,d_0q/p)$ to the Hilbert direct sum. For $p>0$, \eqref{eq:loadsmall} gives
+\[
+ 2\psi*\overline{\mathcal F}=\operatorname{div}F_1+F_0+F_c,\quad
+ \|F_1\|_2+\|F_c\|_2\lesssim p,\quad
+ \|F_0\|_2\lesssim p/M+d_0,\quad \operatorname{supp}F_c\subset\mathcal U .
+\]
+The case $p=0$ is immediate. On a time interval of length $O(M)$ the gradient of a retarded wave forced by $f$ costs $\lesssim M\|f\|_2$ in volume by the slice energy estimate and Cauchy--Schwarz. For a unit collar this improves to $\sqrt M\|f\|_2$. Test a derivative on a final slice against unit spatial two-norm data and transfer the derivative to the backward sine solution with those terminal velocity data. Its gradient has bounded flux through every translated spacelike graph below the slice, by integrating the scalar energy identity between the clipped graph and the slice. Integrate over bounded collar offsets and then final times. Putting the divergence derivative on $\psi_R$ gives the total bound
+$C(Mp/R+p+Md_0+\sqrt M p)\lesssim\sqrt M p$.
+A further derivative of the smoothing costs $1/R$. Time integration from zero data bounds the mass.
+\end{proof}
+
+\subsection{Work on a moving graph}
+
+\begin{lemma}[Strip gain]\label{lem:work}
+For a vertical strip of width $1\le s\le M$ at a uniformly spacelike graph, $\|\nabla B^0\|_{2,\mathrm{strip}}\lesssim\sqrt{s}\,p$.
+\end{lemma}
+\begin{proof}
+In $B_R$ omit $0<t<1/R$ and smooth the resulting $B^0$ once more at unit scale. Call the result $Y_0$. The gradient error costs $O(p)$ by the one-derivative integral and the second-derivative bound in Lemma~\ref{lem:reconstruction}. Since $\Box_0\Rm'(a_1)=2\Rm'(\psi*\overline{\mathcal F})$, moving both curvature derivatives to the $v$ kernel on $t\ge1/R$ costs only $C\int_{1/R}^2\dd t/t$. Consequently
+\[
+ \Box_0 Y_0=\operatorname{div}T_1+T_0+T_c,\quad
+ \|T_1\|_{H^1}\lesssim p,\qquad \|T_0\|_2\lesssim p/M+d_0 .
+\]
+Here $T_c$ is an average of translated unit collar sources of norm $O(p)$ with at most logarithmic total weight. The $H^1$ norm on $T_1$ uses the final unit smoothing.
+
+Let $Z$ be the supremum of the gradient two-norm on graphs with a fixed strict slope margin in the box. For free data clip graphs below the continued future. For each scalar component $y$ of $Y_0$ the energy current
+\[
+ (e,j)=\big((|\partial_t y|^2+|\nabla_x y|^2)/2,
+                 -\operatorname{Re}(\overline{\partial_t y}\nabla_x y)\big)
+\]
+has divergence $\operatorname{Re}(\overline{\partial_t y}\Box_0 y)$ and flux $e-j\cdot\nabla g\ge (1-\|\nabla g\|_\infty)e$ through $t=g(x)$. The work of $T_0$ is $\lesssim(p/M+d_0)\sqrt M p$. Each translated collar costs $\lesssim pZ$ by vertical integration, clipping each graph to the portion below $g$. Integrate the divergence term by parts. The volume costs $\lesssim p^2$ by the second derivative bound. The boundary term costs $\lesssim pZ$ by the vertical $H^1$ trace inequality on $T_1$. There is no initial work. Smooth approximation with the same slope margin gives the result for Lipschitz graphs. Thus $Z^2\lesssim p^2+pZ$, and integration over $s$ vertical offsets proves the claim.
+\end{proof}
+
+\subsection{One displacement through the clamp}
+
+We give the extension step explicitly because a separate rigid fit on each facet need not be continuous. Require a uniformly regular covering by interior cubes of size $t$ comparable with one plus the distance to the boundary. Each has an exterior ball of comparable size at distance $O(t)$, with bounded overlapping chains between balls of neighboring cubes. Use bounded overlap at each dyadic size, also for the chains. In a graph patch one obtains these balls by translating in the exterior vertical direction by a sufficiently large multiple of $t$. At a rim the covering property must be checked on the actual domain.
+
+On each exterior ball project $B^0$ onto affine symmetric tensors $P_i$. Since $a=0$ there, choose a quadratic covector $a_i$ of strain $-P_i$. Indeed for affine strain $H$ the quadratic coefficients are
+\[
+ \partial_j\partial_k(a_i)_l
+    =(\partial_j H_{lk}+\partial_k H_{lj}-\partial_l H_{jk})/2 .
+\]
+Choose the remaining rigid motion by Korn's inequality on the ball. Scaled Poincaré and subtraction of the mean and mean gradient give
+\[
+ \|\nabla(w-a_i)\|_2+t^{-1}\|w-a_i\|_2
+ \lesssim \|e\|_2+
+ \min\{t^2\|\nabla^2B^0\|_2,\ t\|\nabla B^0\|_2,\ \|B^0\|_2\}=:L_i .
+\]
+Here and below one may enlarge the right side to the bounded chain. On an overlap the two polynomial fits differ by $O(tL_i)$ in two-norm. Scaling polynomial norms from the overlap to the interior cube costs a fixed constant and $t^{-1}$ per derivative. With a smooth subordinate partition $\theta_i$, put $V_c=\sum_i\theta_i a_i$. Subtracting $a_i$ before differentiating the partition gives $\|\nabla^j(V_c-a_i)\|_2\lesssim t^{1-j}L_i$ through order three. The affine projection also satisfies $\|\nabla P_i\|_2\lesssim\|\nabla B^0\|_2$ by subtracting a constant.
+
+Thus $B^1=B^0+\Str V_c$ retains the second-derivative bound, using the first alternative and $t\gtrsim1$. For its strip gradient use the second alternative. Cubes meeting the strip have $t\lesssim s$ and the exterior chains are within $O(s)$ of the graph. Sum Lemma~\ref{lem:work} at each size, losing at most logarithms. On unit boundary cubes subtract a single affine approximation to $B^0$ on a ball crossing the graph. Its error in $H^1$ is bounded by the second derivative norm there. Polynomial equivalence on the exterior sub-ball transfers this estimate to $P_i$. Summing shows that $B^1$ has $H^1$ norm $\lesssim p$ in the unit collar. Cut it to zero there and extend by zero, charging $O(p)$ to the mesh error. Extend the same unit partition briefly outside. The estimate for $w-a_i$ at $t\asymp1$ gives $\|w-V_c\|_{H^1}\lesssim p$ on that exterior collar. Taper this difference to zero outside. This constructs one $H^1$ displacement through the boundary.
+
+Consequently the corrected difference, if used for $hT(hY)$ up to mesh $L^2$ error $\lesssim p$, satisfies Input~\ref{in:match}, item 3, by subtracting $a-\psi*a=\Str w_1+e$. On the free sum use the original causal construction without an exterior fit. In laboratory variables the strip width is $s=\rho/h$ and the gradient norm is unchanged by the field rescaling. Hence
+\[
+ \sqrt{s}\,p=\sqrt{\rho/D}\sqrt M\,p=L_F .
+\]
+Time integration from a zero trace gives the mass bound $\rho L_F$ for clamped fields. For the average use the vertical trace bound
+$\sup_g\|B^0|_g\|_2^2\le2\|B^0\|_2\|\partial_t B^0\|_2$,
+from integration below each graph. After rescaling and integrating over offsets this gives $\sqrt{\rho D}\,K_F$. Reflection in a Lipschitz graph preserves the bounds by the chain rule. The sharp correction has the same gradient bound where $\beta$ varies: its multiplier away from zero acts on first derivatives with bounded order, and the omitted input beyond a wider strip has rapid kernel tails as shown in Appendix~\ref{app:local}. Near the cap $\beta=0$. These deductions require the same reconstructed fields in the cubic comparison. Neither a compatible reconstruction of arbitrary spin data nor the angle budget follows just from a choice of smoothing.
