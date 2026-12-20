@@ -1,0 +1,93 @@
+\section{The two readings on the same experiment}\label{app:fit}
+
+\subsection{Signed normalization and primitive readings}
+
+Use two straight spin lists with the penalties imposed before solving the shared phase equation. Thus the spin penalty is exactly quadratic in these variables. The physical lattice is in the raw spins, as in Appendix~\ref{app:signed}. We first verify its hypotheses for primitives and verify marked products below.
+
+Lemma~\ref{lem:select} proves condition~\ref{raw:loc}. For condition~\ref{raw:quad} use the bounded local rows and the raw inverse in Section~\ref{sec:coercivity}. The profile sampling norm in \eqref{eq:resetbounds} is $\lesssim P^3$ and the matched trial costs $\lesssim P^5$ since $h^{-1}\sqrt{D R_p}\asymp L^{14+7/10}$. Thus the mixed block costs at most $P^4$ and the pure profile block at most $P^{12}$ including the prescribed phase. Indeed the old quadratic on two such trials costs at most $O_{\rm sl}(P^{10})$ by bounded local rows on expanded variables. The symmetric retarded term is bounded up to slack by the slice bounds on each dyadic band and the source time one-norm there, using spatial frequency overlap before cropping. The Hermitian loss includes $I/4$. Internal linear phases are removed by the character, shared derivatives cancel and the prescribed phase cancels the past derivative. The real exponent has nonpositive real part. Rim rounding costs at most $O(P^{10}/J)$ in norm and the common linear rim phase cancels.
+
+For condition~\ref{raw:germ} the local charts have fixed analytic radii by the finite shape list, positive spin ratios and regular area maps. The Haar, projective and section densities and normalized dimension factors are analytic and nonzero near the reference. Summing $O(P^{20})$ local analytic terms gives the stated cubic remainder and log-density bounds. The straight coordinate map has bounded counting derivatives by bounded incidence and the spin and clamped difference operators are bounded. These estimates apply in raw coordinates on the complex balls before any private elimination.
+
+For label $f_i$ a site derivative has a fixed stencil times $h f_i$ including fixed volume factors. The area factor uses the analytic logarithm near the positive reference. The transpose moments proved in Proposition~\ref{prop:bands} and Plancherel on the switch give
+\[
+ \|m_i\|\lesssim h/\sqrt T,\qquad
+ \|a_i^{(2)}\|+\|a_i^{(3)}\|\lesssim h\|f_i\|_\infty .
+\]
+Indeed derivatives of the label have counting two-norm $\lesssim h^{-2}/\sqrt T$. Move the centered stencil onto the label for the first bound. For higher orders place two arguments in counting two-norm and the others in supremum. The analytic series beyond the linear term sums geometrically. This proves the $P^{26}z$ germ bound and polynomial physical growth on the spin apertures. Proposition~\ref{prop:signed} now gives a nonzero signed normalization for sufficiently large meshes and absolute scaled fourth error $O(P^{-310})$ for the primitives. The remaining issue for the original reading is the combined motion force.
+
+\subsection{Cancellation with the marked Hessians}\label{sec:orderedmarks}
+
+Continue the regular legs to $b=0$ by Appendix~\ref{app:detector}. In full variables write $y_i=R_0m_i$, so $H_0y_i=m_i$ since site readings vanish on all developments. The alignment error is $\lesssim\eta$ by Proposition~\ref{prop:incident} and the resolvent estimate. Test the combined $F_{ij}$ on the displacement $P_v u$ of vertex $v$ on one copy or jointly at the free output. Off the marked buffer \eqref{eq:starforce} gives an error of counting one-norm $\lesssim\eta^2$ on vertices since both equations vanish there.
+
+In the buffer fit $y_j$ by local developments $P q_{v,j}$ on simply connected period patches containing the stencils, stars and one period shift with fixed margin. Use least squares on the spins, fixing the nodal Killing freedom by minimum norm. Existence with the stated local errors follows by the kernel proof of \eqref{eq:flatstar} on a larger patch with free boundary slots. In the kernel the tuples equate edge lengths, the interior deficits give zero infinitesimal holonomy and the spanning disk construction gives the displacement on the inner patch. Finite dimensional inversion bounds the inner errors. Switching to the least-squares spin fit changes the full development by at most a constant times that spin error since areas fix the edges and a zero-edge development is Killing. Choose the maps by period translation. The errors on these patches and fixed enlargements have joint two-norm $\lesssim\eta$ by overlap.
+
+Let $m_{i,n},a_{i,n}$ be the site gradient and Hessian including the label. Up to another vertex remainder of one-norm $\lesssim\eta^2$, the ordered contributions are
+\begin{align}
+ m_{i,n}^\top k(P_v u,P q_{v,j})+a_{i,n}[P_v u,y_j]
+ &= a_{i,n}[P_v u,y_j-P q_{v,j}].\label{eq:orderfit}
+\end{align}
+Include both assignments and all anchors. Indeed one flat leg in the phase cubic gives the first term by \eqref{eq:flatstar} and the actual equation. Two fits give zero and two errors multiply. Extend the local fit to a clamped motion and differentiate the flat site identity twice to obtain the equality. This includes the area weight because the reading itself vanishes on the whole flat surface.
+
+For a motion of unit spin norm the velocity has bounded counting four-norm and supremum by \eqref{eq:kornfinite} and Sobolev. H\"older in \eqref{eq:orderfit} gives
+\begin{equation}\label{eq:commonbound}
+ \|W_{ij}(0)\|\lesssim\eta^2+h(\|f_i\|_4+\|f_j\|_4)\eta .
+\end{equation}
+Here the label norms are counting norms. Even a supremum bounded up to slack and two-norm $O_{\rm sl}(h^{-2})$ suffice for a bounded common row. No separation was used. This estimate is useful for calibration. It gives no right to discard a term multiplied by $b^{-1}h^{-2}$.
+
+\subsection{The clamped test}\label{sec:clampedforce}
+
+Test the private force with $V'=A^{-1}g$ for a unit counting vector $g$. We verify the velocity bounds of Appendix~\ref{app:detector}. On clamped vertices the direct cap block has no effect since its spin increments vanish. Before the first-jet correction the quadratic is a fixed multiple of Euclidean squared strain on the affine interpolant with lowered index. For a point load at $x_0$ test its solution $v$ against the nodal interpolant of $w^2v$, with $w=\varrho^{3/5}$, $\varrho^2=R'^2+|x-x_0|^2$ in mesh units. Put $H'=\|\nabla(w v)\|_2$. The zero extension, integration by parts and four-dimensional Hardy give
+\[
+ \int \operatorname{sym}\nabla v:\operatorname{sym}\nabla(w^2v)
+ \ \ge\ (1/2-9/25)(H')^2 .
+\]
+The negative product term is the square of $\operatorname{sym}(v\otimes\nabla w)$. Weighted gradient interpolation error costs $C H'/R'$ by the element second derivative bound $Cw^2(\varrho^{-1}|\nabla v|+\varrho^{-2}|v|)$. The compressed correction costs $C(H')^2/m_1$ by bounded weight ratios over its fixed translations for $R'\gg m_1$. Choose $m_1$ large, then $R'$, to absorb both errors. The point source costs $C_{R'} H'$ by the affine point bound and Hardy. Hence $\|v\|_2\lesssim M^{2/5}$ by $\|wv/\varrho\|_2\le H'$. Symmetry proves $\|V'\|_\infty\lesssim M^{2/5}$.
+
+In the periodic buffer the global value and edge difference norms cost $M^2$ and $M$ by Korn. Locally two period differences, and one period difference on each edge difference, have bounded two-norm. Indeed on a comparison torus of size comparable with $M$ compensate the total force by a smooth load outside the region of bounded two-norm. At frequency $\theta$ stiffness controls squared edge differences and hence $|\theta|^2$ times squared mass by period paths. This gives both derivative estimates by inversion, removing translations at zero and using the gap on the complement. The homogeneous difference satisfies the cutoff energy inequality of Section~\ref{sec:regularfinite} twice in nested boxes. The estimates persist under the final diameter cutoff. On dyadic mesh frequencies $\lambda$ from $M^{-1}$ through one, including zero in the first ball, the two-norm to supremum factor is $\lambda^2$. Summing proves the laboratory bound $\|V'\|_\infty\lesssim1$ and, splitting at small fixed laboratory frequency,
+\[
+ \|V'_{\rm lo}\|_\infty\lesssim1,\quad\|\omega V'_{\rm lo}\|_\infty\lesssim h,\quad
+ \|V'_{\rm hi}\|_2\lesssim h^{-2},\quad\|\omega V'_{\rm hi}\|_2\lesssim h^{-1}
+\]
+for every fixed path difference $\omega$, including changes of type.
+
+To get \eqref{eq:ordered} express a fixed translation $u=\sum_s c_s s$ in period vectors and put $\Delta_u=\sum c_s(\mathrm{shift}_s-1)$. Set $c(v)=\Delta_u q_{v,j}(v)$ using the same fit in each difference. On the marked spin stencils
+\[
+ \sum_v k(P_v u,P q_{v,j})_{\rm spin}
+     =\Delta_u(y_j)_{\rm spin}-(Uc)_{\rm spin}+e,\qquad \|e\|_2\lesssim\eta .
+\]
+On an edge $ab$ with vector $t$ and exact local development, the two endpoint fits differ from the common velocity by Killing fields $\Omega_v X+d_v$. Their summed mixed squared-edge derivative is
+\[
+ 2\langle u,q_b(b)-q_b(a)-q_a(b)+q_a(a)\rangle
+  =-2\langle t,(\Omega_b-\Omega_a)u\rangle
+\]
+in the Lorentz product. This is the period difference of the linear edge derivative less $2\langle t,c(b)-c(a)\rangle$. Straightening is linear on consistent squared-edge changes. Comparing to the larger patch fit proves the claim with a linear error stencil killing developments.
+
+In \eqref{eq:orderfit} replace $V'_v$ by a reference $V'_n$ for each site. The difference gives the second form in \eqref{eq:ordered}. For a translation the summed Hessian on the left vanishes, and every $m_{i,n}$ kills $Uc$. In the error term move the velocity to the spin before summing the centered row. This creates signed path differences times $e$, leaving at most $h\eta/\sqrt T$ by the centered row norm. Move $\Delta_u$ to the label times velocity. The product rule gives exactly the two forms of \eqref{eq:ordered}, allowing fixed shifts and integration of label derivatives along them. An area derivative on the motion is itself a sum of endpoint differences. Keep these differences signed until after filtering.
+
+All the error stencils and the linear site curvature kill integrated affine metrics, giving $h^2$ on fixed bands. Both enlarged signed bands of $i$ miss both of $j$ by the packet margins. Proposition~\ref{prop:bands} therefore gives counting error $\lesssim h L^{-13}$ on these bands, including the restored hard columns. The fit commutes with period translations and nested cutoffs cost rapid tails. Applying the low and high estimates of Appendix~\ref{app:detector} proves \eqref{eq:private} with both marked Hessians included. Its cost between two private rows is $\lesssim L^{-1}/\tau=L^{-1/4}$.
+
+The remaining parts of Input~\ref{in:det} follow from Proposition~\ref{prop:finiteends} and Section~\ref{sec:mixends} for the detector terms, and the resolvent formula in Appendix~\ref{app:detector} for the regular jets. In particular only the regular legs are evaluated at zero weak cost. This verifies the hypotheses of Theorem~\ref{th:read}.
+
+\subsection{A single calibration}\label{sec:actualfit}
+
+We check the uniformity needed for Input~\ref{in:family}. Apply the transmission argument of Sections~\ref{sec:reset}--\ref{sec:sheet} to arbitrary unit combinations in the sensor space, with either switch. The translation tail estimate in Appendix~\ref{app:detector} works with the larger preparation cube and the smaller sensor cutoff. The opposite temporal sheet is rapid at frequency at least $2T/\log L$. Fixed spacetime derivatives cost logarithms on the sensor annulus. The homogeneous tilted-plane bounds use the Jacobian $1\mp a\cdot q/|q|$ on a graph plane of slope $a$. For the forced solution integrate homogeneous propagations over source time with its time one-norm and elapsed-time restriction. The active cap facets have a gap to the switches. Central volume bounds use horizontal slices. Sampling uses $h\log L\ll1$. Thus trial counting norms cost $h^{-1}\sqrt D$ and cap samples $h^{-1/2}$, with private residuals $\lesssim\eta$ and mark gradient $\lesssim h/\sqrt T$ uniformly.
+
+Against a unit preparation coefficient the advanced comparison costs at most $\eta^2 Q^{3/2}+h^2\sqrt D\sqrt{Q/T}\lesssim\eta$ by the same flux test. It retains both quadratures in Section~\ref{sec:sheet}. Consequently alignment costs $\eta$ and the error from the projected trial costs $M^{3/2}\eta$ in counting norm. No traction bound on a growing sensor space is needed because linear readings kill motions. Testing by a mark therefore costs $h M^{3/2}\eta/\sqrt T=o(1)$ in error. The interpolation and centered stencil error costs $O_{\rm sl}(h^2\sqrt D/\sqrt T)$ by the affine strain cancellation.
+
+For a positive ket $z$ the two metrics for $\ii Y$ are $(\ell_R(z),\ell_R(z)-\ell_A(z))$. For its bra they are $(-\ell_R(\bar z)+\ell_A(\bar z),-\ell_R(\bar z))$. Test on the row's history against its electric source and divide by $\ii$. On opposite histories the sine difference has both time orders and selected coefficient $\ii\operatorname{sgn}(\gamma)/(2|q|)$ before multiplication by $4/\gamma$. Thus the transmitted pairing is the free Gram form with the corresponding transpose or conjugation. Equal frequency signs give rapid error. On one history with a conjugate row the two time derivatives of the electric source cancel the carrier factor $2/|q|^2$. Envelope derivatives cost $O_{\rm sl}(T^{-1})$ in time one-norm of spatial two-norm. The retarded term for $u<v$ contains
+\[
+ e^{\ii\operatorname{sgn}(\gamma)T|q|(v-u)}
+       \sin(T|q|(v-u))/|q|.
+\]
+The ordered integral in Appendix~\ref{app:detector} gives half the pairing. The remaining equal-sign block is bounded by the sine kernel and the two envelope one-norms, since the product carries precisely the free frequency weight up to constants. These estimates hold by duality on the entire unit balls, proving \eqref{eq:orient}.
+
+Choose $r_\sigma=2 E_{s,\sigma}^\top W_s x_\sigma$ in the independent straight spin coordinates. Each copy extends a common future velocity by the same unique clamped orthogonality solve, so its contribution to $E^\top D_s E$ is $I/2$. This gives bounded record derivatives on the full Euclidean record space, also with linear analytic growth in raw variables. The complementary inverse costs $P^{15}$ by Lemma~\ref{lem:finiteinv} and $M^2/\tau\lesssim P^{15}$ for clamped motions. Legs cost $P^5$ or $P^8$ after sampling. Two sampled legs and one adjoint sample map give $P^{19}$. The common row has power zero by \eqref{eq:commonbound}, using the sensor label supremum from spatial Fourier Cauchy--Schwarz. Continuing it in $b$ costs $O_{\rm sl}(bP^{31})$. Each extra complementary insertion costs $P^{15}$. These estimates also allow repeated sensor labels.
+
+Appendix~\ref{app:calerror} now gives the primitive powers $140,400$ and signed errors at most $P^{-1100}$ up to slack. To apply its last product test, the same absolute sums as in the proof of Theorem~\ref{th:family} apply to the analytic germs themselves. Each primitive has the linear bound above on the two complex balls. The record subtraction has power $20+r$ on a unit covector, $r=1/25$, and the common indices contract by Cauchy--Schwarz. With one and three target sums respectively the additional products cost $P^{20+2r}z^2$ and $P^{55+5r}z^3$, within the allowed $21,56$. The signed-data perturbation bounds there preserve these estimates by the same finite expansion in primitive germs. All products are polynomial on the physical apertures. This proves the signed comparison for the corrected observables themselves. Fixed smooth profile seminorms suffice with polynomial losses by the local stencil and sensor derivative bounds. This proves Input~\ref{in:family}.
+
+\begin{corollary}[One prepared refinement]\label{cor:family}
+For the single counting experiment of Appendix~\ref{app:family}, at $d=14$, fixed real $\gamma\ne0$ and compact positive range of $c$, equations \eqref{eq:lead}, \eqref{eq:reduction} and \eqref{eq:caltree} hold for every fixed quartet of Section~\ref{sec:setup} with the stated margins. The apparatus may be fitted from the signed second and third cumulants at a single reference strength before selecting the quartet.
+\end{corollary}
+\begin{proof}
+Use Corollary~\ref{cor:checkedreturn}, then the verifications of Inputs~\ref{in:det} and \ref{in:family} above and Theorems~\ref{th:read} and \ref{th:family}. The regular comparison is applied only after undoing the sensor projection on the bare tree with the common exchange removed. No separated estimate has been applied to the potentially overlapping tails of projected profiles.
+\end{proof}
