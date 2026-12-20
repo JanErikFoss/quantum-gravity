@@ -147,7 +147,7 @@ Let $H_0$ be minus the second derivative of the exponent per unit $J$ in the sta
  H_0[U\ E]=0,\qquad E^\top D_s E=1,\qquad U^\top D_s E=0,\qquad
  A=U^\top D_s U>0.
 \]
-With $C=U^\top D_s$ the quadratic spin cost in straight coordinates $u$ is $J(\tau\|Cu\|^2+b\,u^\top D_su)/2$. Thus $H=H_0+\tau C^\top C+bD_s$. Inverse formulas use ordinary transpose, including on complex solutions.
+Put $C_s=U^\top D_s$. The spin cost in straight coordinates $u$ is $J(\tau\|C_su\|^2+b\,u^\top D_su)/2$, so $H=H_0+\tau C_s^\top C_s+bD_s$. We use ordinary transposes for complex solutions.
 
 \begin{lemma}[Separation of the three spaces]\label{lem:split}
 Assume $H_0$ is invertible on the section orthogonal in the spin metric to $U$ and $E$, as a form on that section. Let $R_b$ be the inverse there of $H_0+bD_s$, included back into the full space. Whenever this inverse exists and $b>0$,
@@ -157,7 +157,7 @@ Assume $H_0$ is invertible on the section orthogonal in the spin metric to $U$ a
 For $m_i=(X_i/\sqrt J)'$ at the reference, $Y_i=H^{-1}m_i=R_bm_i$.
 \end{lemma}
 \begin{proof}
-Complete $[E\ U]$ by a basis $Z$ of the section. Congruence by $[E\ U\ Z]$ gives the diagonal blocks $b1$, $\tau A^2+bA$, and $Z^\top(H_0+bD_s)Z$. Inverting and multiplying back proves the identity. Flatness of the readings gives $E^\top m_i=U^\top m_i=0$.
+Complete $[E\ U]$ by a basis $Z$ of the section. Congruence by $[E\ U\ Z]$ gives the diagonal blocks $bI$, $\tau A^2+bA$, and $Z^\top(H_0+bD_s)Z$. Inverting and multiplying back proves the identity. Flatness of the readings gives $E^\top m_i=U^\top m_i=0$.
 \end{proof}
 
 Here \emph{regular} always refers to the internal line. All modes are integrated in \eqref{eq:return}. Write $T_3,T_4$ for the signed phase derivatives of orders three and four, without the spin penalties. Put $t_{ij}=T_3[Y_i,Y_j,\cdot]$. The quantity in \eqref{eq:lead} is
@@ -165,29 +165,28 @@ Here \emph{regular} always refers to the internal line. All modes are integrated
  \Reg=h^{-2}\left\{T_4[Y_1,Y_2,Y_3,Y_4]+
  \sum_{ij|kl\in\pair}t_{ij}^{\top}R_b t_{kl}\right\}.
 \end{equation}
-We use full variables in \eqref{eq:reg}. Equivalently, eliminate the private nonspin variables by their stationary equations. Then the reduced fourth vertex includes the three local contractions through the eliminated block. This follows by completing the square in the second-order response on that block. The measurements depend only on the retained spins. Including the local contractions a second time would change the answer.
+If the private nonspin block is invertible, completing the square in its second-order response absorbs its three local exchanges into the reduced fourth vertex. The spin readings are unchanged. Below we use this reduction once.
 
-\paragraph{Origin of the relative sign.}
-For a periodic cell, suppose the reduced phase vertices on integrated metric legs have symbols $\ii\gamma V_0h^2 I_n+O(h^3)$ for $n=2,3,4$. Suppose the complementary block has a bounded inverse, mixed Hessian entries are $O(h^2)$ and a cubic with one free complementary slot costs $O(h^2)$. On a compact non-null channel, its elimination changes the metric Hessian by $O(h^4)$. After removing displacements, the metric inverse therefore has leading term $-(\ii\gamma V_0h^2)^{-1}I_2^-$, with error $O(h^{-1})$. The two cubic factors in \eqref{eq:reg} give the minus sign of \eqref{eq:amp} after division by $\ii\gamma V_0h^2$. This computation explains the target. It does not estimate the inverse on a finite region or justify interchanging a spin sum and a continuum limit.
+The sign in \eqref{eq:amp} comes from the negative Hessian. For example, suppose periodic metric vertices have symbols $\ii\gamma V_0h^2 I_n+O(h^3)$ for $n=2,3,4$, with $O(h^2)$ mixed Hessian and a bounded complementary inverse. The Schur correction is $O(h^4)$. On a compact non-null channel the metric inverse modulo displacements is then $-(\ii\gamma V_0h^2)^{-1}I_2^-+O(h^{-1})$. This fixes the exchange sign in the metric sector. The finite-region comparison requires a separate estimate.
 
 \section{From the interior to the final surface}\label{sec:transfer}
 
-This section states the estimates needed from the finite spin foam. Keeping them separate from the boundary argument makes the scope of the result precise. The field estimates are stated in the laboratory frame except where mesh units are indicated. In the estimates $\lesssim$ allows a factor $C_\varepsilon D^\varepsilon$ for every $\varepsilon>0$. Rapid errors are smaller than every inverse power of $D$. All fields used with such errors have polynomial bounds. Norms in the continuum are Euclidean component norms in laboratory coordinates.
+Use Euclidean component norms in laboratory coordinates unless mesh units are indicated. Write $\lesssim$ for a bound up to $C_\varepsilon D^\varepsilon$ for every $\varepsilon>0$. Rapid errors beat every inverse power of $D$. Fields and test norms multiplying them grow at most polynomially.
 
 \subsection{The exterior comparison}
-Let $w$ be a smooth mask on spins supported in a buffered periodic box of diameter a small fixed fraction of $D$, equal to one on a smaller box. On other slots it is zero. In reduced variables let $Q_4$ be the reduced contact, $j_{ij}$ the reduced cubic force divided by $h$, and $R$ the retained block of $R_b$. Write $f_{ij}=w j_{ij}$ and $g_{ij}=(1-w)j_{ij}$. The mask acts on the ends of the contraction. The internal inverse still traverses the full region.
+Let $w$ be a smooth spin mask supported in a buffered periodic box of diameter a small fixed fraction of $D$, equal to one on a smaller box. In reduced variables set $Q(v)=h^{-2}Q_4[v,Y_2,Y_3,Y_4]$ for the reduced contact $Q_4$. Split the reduced cubic force divided by $h$ as $j_{ij}=f_{ij}+g_{ij}$ with $f_{ij}=w j_{ij}$. The retained block $R$ of $R_b$ still propagates through the full region.
 
 \begin{hyp}[Interior and transfer]\label{in:transfer}
 Assume the following estimates for the actual solutions at the scales \eqref{eq:scales}.
 \begin{enumerate}
-\item The contact with $wY_1$ in the first slot, scaled by $h^{-2}$, together with the three $f_{ij}^{\top} R f_{kl}$, converges to \eqref{eq:target}. Every $f_{ij}^{\top}R g_{kl}$ for disjoint pairs is $o(1)$.
-\item The complementary contact with $(1-w)Y_1$ and the three $g_{ij}^{\top} R g_{kl}$ together equal $6\cC(V,A_*,(1-w)B_*)+o(1)$. Here $V$ is the smooth incident metric including the displacement at the exit. $A_*,B_*$ are the reconstructed errors in the incident and driven fields after removing their incoming profile waves. The common cubic $\cC$ is the signed sum of the third variations of the first derivative Einstein density on the two copies, with factors $+\ii\gamma$ and $-\ii\gamma$. The mask in the continuum is one on the inner box and zero at the caps. In this polynomial notation we take the coefficient of four distinct labels divided by $4!$. The factor six counts the choices of the driven pair.
+\item $Q(wY_1)+\sum_{\pair}f_{ij}^{\top}R f_{kl}=\E+o(1)$. All mixed terms $f_{ij}^{\top}R g_{kl}$ for disjoint pairs are $o(1)$.
+\item $Q((1-w)Y_1)+\sum_{\pair}g_{ij}^{\top}R g_{kl}=6\cC(V,A_*,(1-w)B_*)+o(1)$. Here $V$ includes the smooth incident wave and its exit displacement. $A_*,B_*$ are the reconstructed incident and driven errors after removing the incoming profiles. The cubic $\cC$ sums the third variations of the first-derivative Einstein action on the two histories with weights $+\ii\gamma,-\ii\gamma$. Extract the coefficient of four distinct labels divided by $4!$. The six choices of driven pair give the prefactor.
 \item Use $\rho=D^{1/100}$, and let $\zeta$ vanish in the two end strips of width $\rho$ and equal one beyond a fixed multiple of this width. For $F=A_*,B_*$ write
 \[
  F^\sharp=F-\Str(\beta W_F),\qquad
  (\Str u)_{\mu\nu}=\partial_\mu u_\nu+\partial_\nu u_\mu .
 \]
-Here $\beta$ vanishes near the ends and equals one on an enlarged neighborhood of $\operatorname{supp}\zeta$ in the active patch. Its transition width is comparable with $\rho$. $W_F$ is the high-frequency displacement potential specified below. Assume
+Take $\beta=0$ within a fixed fraction of $\rho$ of the caps and $\beta=1$ on a $\rho$-scale neighborhood of $\operatorname{supp}\zeta$ in the active patch. Use the potential $W_F$ defined below. Assume
 \begin{equation}\label{eq:end}
  \left|\cC(V,A_*,(1-w)B_*)-
  \int (1-\zeta)\,\cC_{\rm dens}(V,A_*^\sharp,B_*^\sharp)\right|
@@ -197,16 +196,16 @@ The subscript denotes the density of the same signed cubic. On the two strips th
 \end{enumerate}
 \end{hyp}
 
-For clarity, the first derivative density here is obtained by dropping the total divergence in $\frac12\sqrt{|\det g|}\operatorname{Scal}(g)$ \emph{before} varying. In coordinates it is
+We discard the total divergence before varying. The density is
 \[
  \tfrac12\sqrt{|\det g|}\,g^{\mu\nu}
  \big(\Gamma^\lambda_{\mu\sigma}\Gamma^\sigma_{\nu\lambda}
        -\Gamma^\lambda_{\mu\nu}\Gamma^\sigma_{\lambda\sigma}\big).
 \]
-Equation~\eqref{eq:end} is a substantive localization hypothesis. An estimate with $D\rho$ in place of $D^2$ would allow growth for the strip used here. In particular it cannot be obtained simply by taking the strip to have small relative volume.
+Localization \eqref{eq:end} is an input. Replacing $D^2$ by $D\rho$ in its denominator would allow growth.
 
 \begin{hyp}[Reconstruction and graph estimates]\label{in:trace}
-Use the following bounds with $F=A_*,B_*$ respectively:
+For $F=A_*,B_*$ use respectively
 \begin{equation}\label{eq:budgets}
  p_A=h\sqrt D,\qquad D^{1/5}\le p_B\lesssim D^{2/5},\qquad
  K_F=\sqrt M\,p_F,\quad L_F=\sqrt{\rho/D}\,K_F .
@@ -216,38 +215,42 @@ We write $K_A,K_B$ for the corresponding budgets. In the strips, also on fixed e
  \|\nabla F\|_2+\|\nabla F^\sharp\|_2\lesssim L_F,\qquad
  \|F\|_2+\|F^\sharp\|_2\lesssim \sqrt{\rho D}\,K_F .
 \]
-For both fields on the past strip, and for the half difference of the two histories on the future strip, assume the stronger mass bound $O_\varepsilon(D^\varepsilon\rho L_F)$ and zero trace at the corresponding cap. The differences extend by zero in $H^1$. The average admits reflection with the same bounds on a fixed enlargement.
+On the past strip both fields have zero trace and norm $\lesssim \rho L_F$ in $L^2$. On the future strip require these bounds for the half difference of the histories. Apply them before and after the sharp correction. Differences extend by zero in $H^1$ and averages admit reflection with the preceding bounds.
 
 On active future patches the two copies of $V$ agree. In a fixed Lorentz frame $(y,s)$ with the limiting future plane at $s=0$ and $s$ increasing inward, assume $V$ has tangential Fourier support in a fixed annulus separated from zero, up to rapid tails. All needed derivatives including order zero cost $O(D^{-1})$ in supremum on both strips. In the future strip $G'(V)=0$ up to rapid error, where $G'$ denotes the linearized Einstein tensor. This allows the sum of free waves and a smooth displacement. Patches admit nested extensions with macroscopic margins in regions of rapid wave decay. On each patch $\beta,\zeta$ depend only on $s$, with derivatives of order $j$ bounded by $C_j\rho^{-j}$.
 \end{hyp}
 
-The high-frequency displacement potential is linear. For a nonzero Euclidean Fourier covector $\xi$ let $\Str_\xi u=\ii(\xi\otimes u+u\otimes\xi)$. Use the order $-1$ operator $\mathcal W$ with symbol
+For $\Str_\xi u=\ii(\xi\otimes u+u\otimes\xi)$ set $W_F=\mathcal W F$ on a buffered extension in the original frame. Use the multiplier
 \[
  \chi_{\rm hi}(\xi)(\Str_\xi^*\Str_\xi)^{-1}\Str_\xi^* ,
 \]
-where the star is the Hermitian adjoint for this auxiliary Euclidean fit. The smooth high pass is zero near zero and one above a sufficiently small fixed frequency. Put $W_F=\mathcal W F$ on a buffered extension in the original frame. Only the left inverse property on the band and order $-1$ kernel bounds are used. The left inverse identity transports under the fixed coordinate changes. The Euclidean fit itself need not be Lorentz invariant.
+with Euclidean adjoints and smooth cutoff zero near zero and one above a sufficiently small fixed frequency. Its left inverse property on the band survives a fixed change of frame.
 
 \subsection{What remains after the trace estimate}
-From \eqref{eq:budgets}, $K_A K_B\lesssim D^{19/10}$. In particular the right side of \eqref{eq:end} tends to zero. Because the background is constant, each term of the cubic density has two first derivatives on distinct factors. Terms with derivatives on both unknowns cost at most $L_A L_B/D$. If one derivative hits $V$, the stronger mass estimate for the undifferentiated unknown gives at most $\rho L_A L_B/D$. This disposes of the past strip.
+Since $K_AK_B=Mh\sqrt D\,p_B\lesssim D^{19/10}$, the error in \eqref{eq:end} vanishes. Each cubic term differentiates two distinct factors. Differentiating both errors costs $\lesssim L_A L_B/D$. If one derivative hits $V$, the stronger mass bound on the other undifferentiated field suffices on the past strip, at cost $\lesssim\rho L_A L_B/D$.
 
-At the future put $F^\pm=(F_1\pm F_2)/2$ with subscripts denoting histories. The difference of two products is twice the sum of average times difference in both orders. The preceding estimate applies when the undifferentiated factor is a difference. Thus
+At the future, put $F^\pm=(F_1\pm F_2)/2$. In $a_1b_1-a_2b_2=2(a^+b^-+a^-b^+)$ the same bound applies whenever the difference is undifferentiated. This leaves
 \begin{equation}\label{eq:future}
  \Reg=\E+6J_{\rm fut}+o(1),\qquad
  J_{\rm fut}=2\sum_{(C,T^\sharp)}\int(1-\zeta)\,
        \mathcal B(\partial V,C,\partial T^\sharp)\,\dd^4X .
 \end{equation}
-The sum is over $(C,T^\sharp)=((A_*^\sharp)^+,(B_*^\sharp)^-)$ and the reversed assignment. Each $\mathcal B$ collects exactly the polarized contractions with no derivative on $C$, including their coefficients for one copy. The integral is confined to the future strip. The lost terms cost $\lesssim D^{-1/10}\rho^2$ besides the preceding $o(1)$ errors. The unweighted mass estimate alone gives $\sqrt{\rho D}\,K_C L_F/D\lesssim D^{9/10}\rho$. Even a gain of $D^{-1/2}$ from localization to the wave would still allow $D^{2/5}\rho$.
+Sum over $C=(A_*^\sharp)^+$, $T^\sharp=(B_*^\sharp)^-$ and the reversed assignment. $\mathcal B$ retains every contraction with $C$ undifferentiated, including its one-copy coefficient. The discarded strip terms cost $\lesssim D^{-1/10}\rho^2$. For the remaining integral the direct bound $\sqrt{\rho D}\,K_C L_F/D\lesssim D^{9/10}\rho$ allows growth. We need information on the derivative of the difference.
 
 \section{One geometric test on both histories}\label{sec:weak}
 
-The key distinction at the final surface is between a difference that vanishes there and a test that is allowed to vary the surface. Write $T=F^-$ before the displacement correction, extended by zero across the future. In this section $p=p_F$ and $\ell=0$ for the incident error, $\ell\lesssim D$ for the driven error. All assertions are on a future patch away from the rim.
+The difference vanishes on the cap. The test must be free to move it. Write $T=F^-$ before the sharp correction and extend it by zero. Set $p=p_F$ and take $\ell=0$ for the incident error, $\ell\lesssim D$ for the driven error. Work on a future patch away from the rim.
 
 \begin{hyp}[Discrete geometry and matched equations]\label{in:match}
 In unit mesh coordinates let $e$ be the reconstructed change of squared edges in the half difference. It vanishes on boundary edges. Let $\Delta$ map edge changes to oriented angle changes, including open hinges, and let $A_e$ be the linear area map. Assume the following local comparisons.
 \begin{enumerate}
 \item The piecewise constant metric $C_e$ induced by $e$ extends by zero. Its distributional linearized Einstein pairing is the sum of $\Delta e$ against integrated tangential traces on all hinges, with the fixed conventional factor. In mesh units $\|\Delta e\|_2\lesssim p$ including the open rows.
-\item For a smooth metric test, its edge integrals $y$ have an identical geometric lift $t_y$ on both copies through the open stars. Application of $H_0$ to the lift leaves only the internal spin rows $\pm\ii\gamma(\Delta y)_{\rm int}$, with one common choice of overall sign. The actual spin difference agrees with $A_e e$ to counting norm $\lesssim p$ modulo paired displacements. The load on the test has size $\lesssim h\ell\|t_y\|_2$ up to rapid errors. The incident prediction has equal spins on the two copies here.
-\item For a fixed unit-scale smoothing kernel $\psi$, $T$ in laboratory units, pulled back to the mesh and multiplied by $h$, differs from $\psi*C_e$ by one global $H^1$ displacement strain and an $L^2$ error $\lesssim p$ on the patch. In particular the displacement is defined through the surface. Separate fits on the two sides would require a jump calculation.
+\item For edge integrals $y$ of a smooth metric test, use the same geometric lift $t_y$ through the open stars on both copies. The only nonzero rows of $H_0t_y$ are the internal spin rows $\pm\ii\gamma(\Delta y)_{\rm int}$, with opposite signs on the copies. For the paired response $z$ assume $|t_y^\top H_0 z|\lesssim h\ell\|t_y\|_2$ up to rapid error. Its spin half difference agrees with $A_e e$ to counting norm $\lesssim p$ after subtracting paired kernel vectors. The incident predictions coincide here.
+\item For a fixed smooth compactly supported unit-scale averaging kernel $\psi$, assume on the patch in mesh coordinates $Y$ that
+\[
+ hT(hY)=\psi*C_e(Y)+\Str v(Y)+e_0(Y),\qquad \|e_0\|_2\lesssim p .
+\]
+One $H^1$ displacement $v$ must work across the cap. Separate fits can introduce a jump.
 \end{enumerate}
 The stars have bounded overlap and uniformly bounded geometric lift maps. The angular and spin comparisons use the same representative.
 \end{hyp}
@@ -262,12 +265,12 @@ Under Input~\ref{in:match}, for a smooth test $\varphi$ compactly supported in t
 up to rapid errors on polynomially bounded tests.
 \end{lemma}
 \begin{proof}
-Transpose $H_0$ onto the common lift. Input~\ref{in:match} and fixed $\gamma\ne0$ give
+By symmetry $t_y^\top H_0z=(H_0t_y)^\top z$. Substituting the two spin rows and dividing by $2|\gamma|$ gives
 \[
  \left|\sum_{\rm int}(A_e e)_f(\Delta y)_f\right|
  \lesssim p\|(\Delta y)_{\rm int}\|_2+h\ell\|t_y\|_2 .
 \]
-Paired motions are in the kernel. By differentiating the simplex Schl\"afli identity $\sum_f A_f\,\dd\theta_f=0$ as a one-form, the assembled area-angle product is symmetric. Hence
+Kernel vectors drop out. Taking the exterior derivative of the simplex Schl\"afli identity $\sum_f A_f\,\dd\theta_f=0$ gives $\sum_f\dd A_f\wedge\dd\theta_f=0$. Assemble over simplices to obtain
 \begin{equation}\label{eq:open}
  \sum_{\rm all}(\Delta e)_f(A_e y)_f=
  \sum_{\rm all}(A_e e)_f(\Delta y)_f=
@@ -284,7 +287,7 @@ The Einstein tensor kills the global strain distributionally. The remaining erro
 
 \section{Removing the final boundary contribution}\label{sec:boundary}
 
-We work in the planar coordinates $(y,s)$ of Input~\ref{in:trace}. The difference $T$ vanishes for $s<-C h$ on the patch. All extensions below are on slabs $|s|\le C\rho$ with successively smaller buffers comparable to $\rho$. We use a smooth scalar tangential Fourier filter $\Pi$ supported in $0<c_-<|q|<c_+<\infty$. We choose this band to contain the frequencies needed in the proof of Theorem~\ref{th:reg}.
+In the planar frame $(y,s)$ the extended $T$ vanishes for $s<-Ch$. Work on nested slabs $|s|\le C\rho$ with buffers comparable to $\rho$. Let $\Pi$ be a smooth tangential Fourier filter supported in a fixed annulus $0<c_-<|q|<c_+$, chosen below.
 
 \begin{lemma}[Recovery modulo strain]\label{lem:recover}
 Under Inputs~\ref{in:trace} and \ref{in:match}, on the smaller slab,
@@ -296,7 +299,7 @@ Under Inputs~\ref{in:trace} and \ref{in:match}, on the smaller slab,
 The potential and remainder vanish in the empty interval on the exterior side. No normal frequency gap is required.
 \end{lemma}
 \begin{proof}
-Write $Z=\Pi T$. The tangential gap gives $\|Z\|_{H^1}\lesssim L_F$ by applying an order $-1$ multiplier to the tangential gradient for the zeroth-order bound. Tangential cutoffs on scale $D$ cost at most $\rho L_F/D$ using the stronger strip mass bound. Additional fixed tangential derivatives of $Z$ are bounded by the same estimate.
+Put $Z=\Pi T$. The tangential gap bounds $\|Z\|_{H^1}\lesssim L_F$, also after any fixed number of tangential derivatives. Indeed the zeroth-order norm is controlled by the tangential gradient, and differentiating a cutoff on scale $D$ costs $\lesssim \rho L_F/D$.
 
 Trace reversal gives \eqref{eq:weak} for $\Ric'(T)$. With the convention $\Rm'_{isjs}(Z)=-\partial_s^2 Z_{ij}/2$ when the normal row vanishes, the flat linearized curvature satisfies
 \begin{equation}\label{eq:bianchi}
@@ -338,9 +341,9 @@ With the cutoffs of Input~\ref{in:transfer}, on the contributing patch,
 \end{equation}
 \end{lemma}
 \begin{proof}
-On the support of $\Pi$ choose the fixed high pass in $\mathcal W$ equal to one for every normal frequency. This is possible by uniform bounds on the frame change. Extend $w_0$ on the full tangential planes and cut off in $s$ beyond a larger slab. Its tangential band is preserved. Hence $\mathcal W\Str w_0=w_0$ exactly there as an identity of operators on the extended field.
+A fixed invertible frame change keeps the full Euclidean frequency bounded away from zero on the band, for every normal frequency. Choose $\chi_{\rm hi}=1$ there. On full tangential planes extend $w_0$ by a smooth cutoff in $s$ beyond a larger slab. This preserves the band, so $\mathcal W\Str w_0=w_0$.
 
-Where $\beta$ is active in the strip there is a buffer of order $\rho$ to the actual surface. There $\Pi W_T$ agrees with $\mathcal W(\Pi T)$ to rapid accuracy. Before restriction these are translation invariant multipliers. Changes of the input outside the buffer give rapid tails, since the high pass removes the singularity at zero and repeated integration by parts gives arbitrary kernel decay at large distance. Apply $\mathcal W:L^2\to H^1$ to \eqref{eq:synch} on the larger buffer. This bounds $\Pi W_T-w_0$ in $H^1$ by $O_\varepsilon(D^\varepsilon\rho^4(p+\ell))$ where needed. Since $\beta$ is a function of $s$, $\Pi$ commutes with it, up to the same tails after localization. Substitution in $T^\sharp=T-\Str(\beta W_T)$ proves \eqref{eq:changed}. In particular the derivative of $\beta$ is retained. Where $\beta=0$ on the exterior, the assertion follows directly from Lemma~\ref{lem:recover}.
+The multipliers $\Pi,\mathcal W$ commute before localization. Where $\beta$ is active inside the strip, changes outside the $\rho$-scale buffer cost rapid tails by integration by parts in their kernels. Applying $\mathcal W:L^2\to H^1$ to \eqref{eq:synch} thus bounds $\|\Pi W_T-w_0\|_{H^1}\lesssim \rho^4(p+\ell)$ there. Since $\Pi$ commutes with $\beta(s)$, substitution in $T^\sharp=T-\Str(\beta W_T)$ proves \eqref{eq:changed}, including the derivative of $\beta$. Where $\beta$ vanishes identically use \eqref{eq:synch}.
 \end{proof}
 
 \begin{theorem}[Regular phase comparison]\label{th:reg}
@@ -351,7 +354,7 @@ For the preparation and scales of Section~\ref{sec:setup}, assume Inputs~\ref{in
 The displayed rate concerns only the last boundary integral.
 \end{theorem}
 \begin{proof}
-Extend the changed average $C$ by reflection through the graph. Extend the difference by zero before taking any tangential frequency cutoff. The product in \eqref{eq:future} is unchanged, since the extended difference has zero exterior derivative almost everywhere and zero trace. The full tangential planes can now be used at each $s$.
+Reflect $C$ and extend $T^\sharp$ by zero \emph{before} applying tangential filters. Its zero trace removes the surface term in its first derivative. We can now pair on full tangential planes.
 
 Split $C$ into $C_0$ at frequencies below a small fixed fraction of the lowest tangential frequency of $V$, and its complement. The latter has two-norm $\lesssim L_C$ by tangential differentiation. It contributes at most $L_C L_F/D$. For $C_0$, the Fourier support of $\partial V\,C_0$ lies in a fixed annulus. Choose $\Pi$ equal to one on the reflected annulus with a margin. We may insert it on $T^\sharp$ in the integral, including normal derivatives. Buffer errors are rapid as in Lemma~\ref{lem:recover}.
 
@@ -359,7 +362,7 @@ For the $E_1$ part of \eqref{eq:changed}, integrate by parts once. The empty int
 \begin{equation}\label{eq:error}
  K_C\rho^4(p+\ell)\lesssim K_C K_F D^{-6}\rho^4 .
 \end{equation}
-Indeed $\|\nabla C_0\|_2\lesssim L_C$, $\|C_0\|_2\lesssim\sqrt{\rho D}K_C$, and derivatives of $V$ cost $O(1/D)$. For the driven input, $(p+\ell)/K_F\lesssim(1+D^{4/5})/\sqrt M\lesssim D^{-6}$ since $d\ge13$. For the incident input the ratio is $1/\sqrt M$.
+Indeed $\|\nabla C_0\|_2\lesssim L_C$, $\|C_0\|_2\lesssim\sqrt{\rho D}K_C$, and derivatives of $V$ are $O(D^{-1})$. For the driven field $(p+\ell)/K_F\lesssim(1+D^{4/5})/\sqrt M\lesssim D^{-6}$ since $d\ge13$. For the incident field this ratio is $1/\sqrt M$.
 
 For the strain part, $\zeta=0$ on a buffer of the support of $u$. Cut $u$ off tangentially in rapid tails of $V$. Restore the full cubic in $V,C_0,\Str u$ by adding all terms with a derivative on $C_0$. Each costs at most
 \begin{equation}\label{eq:restored}
