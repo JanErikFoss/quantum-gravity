@@ -1,0 +1,101 @@
+\section{The signed stationary expansion}\label{app:signed}
+
+We give sufficient conditions for the stationary part of Input~\ref{in:det} and for the moment errors in Input~\ref{in:family}. They concern the original real integration cycle. The important distinction is between an error small compared with the mass of an integrand and one small compared with its \emph{signed} empty integral. The latter can cost an exponentially large factor in the number of incident modes.
+
+\subsection{The counting pairing and the local chart}
+
+Write $p_f=2j_f\bmod 2$. In each fixed parity class $j_f$ runs on a translate of the unit lattice. For a free output spin use
+\[
+ g_{a,\theta}(j)=(B/\pi J)^{1/4}
+       \exp[-B(j-a)^2/(2J)+\ii j\theta],\qquad B>0 .
+\]
+Integrating $g(j)\overline{g(j')}$ in $\dd a\,\dd\theta/(2\pi)$ over $\mathbb R\times[0,2\pi]$ gives $\delta_{jj'}$. The circle works because $j-j'$ is integral within the class. For each spin leg, averaging the outer product of a unit coherent vector over the rotation-invariant probability measure gives $I/(2j+1)$ by irreducibility and trace. Multiply each vector by $\sqrt{2j+1}$ and compress the tensor product by the orthogonal invariant projector. This resolves that projector exactly. It explains the shared output in \eqref{eq:return} and why one cannot choose independent future parities for the two histories.
+
+Even tetrahedral parity means that the face assignment is a simplicial $2$-cocycle over $\mathbb F_2$. A consistent assignment on the boundary three-sphere is the coboundary of an edge cochain since $H^2(S^3;\mathbb F_2)=0$. Extending the cochain to the ball and taking its coboundary gives a bulk extension. All extensions differ by relative cocycles, so their number is independent of the extendible boundary data. This counts parity classes only. The invariant projectors retain the other admissibility conditions. One must also check that the aligned phase character is trivial on differences of bulk extensions. A phase depending only on the shared boundary class cancels against its conjugate.
+
+Use $y\in\mathbb R^n$ for gauge-fixed raw deviations, including both copies and one output, $r\in\mathbb R^m$ for both incident quadratures, and $\epsilon=J^{-1/2}$. Spins in $y$ are ratios on grids of step $1/J$. Keep the raw grids until after Poisson summation. Let $n=O(P^{20})$. From \eqref{eq:scales},
+\[
+ m=O((DQ)^3)=O(P^{99/10}),\qquad
+ \frac{15(d/2+7/5)}{d+1}<\frac{99}{10}.
+\]
+Use the real profile balls $\|r_\pm\|\le P^5$. The following are sufficient local conditions. They are formulated so that no asymptotic cumulant is among the premises.
+
+\begin{enumerate}
+\item\label{raw:loc} After the character cancellation above, every surviving class has the same local phase and density up to grid translations and a common positive multiplicity. Retain a smooth chart cutoff equal to one on a ball of radius comparable to $P^{-300}$, supported in a fixed enlargement. In units of reference density times lattice volumes, the omitted real contributions, summed over classes and integrated over the profile balls, must be $O(\exp[-aP^{21}\log P])$ for some $a>0$, for the empty integral and each product of up to four marks. Use the same units for the retained chart. It suffices to have this estimate after division by the common multiplicity. The spin lattice is complete on this chart.
+\item\label{raw:quad} In stationary variables $(\sqrt J y,r)$ the negative quadratic is given by a complex symmetric matrix
+\[
+ {\cal H}=\begin{pmatrix}B_0&C\\ C^\top&D_0\end{pmatrix},
+ \quad \|B_0\|\le C_0,\quad \|B_0^{-1}\|\le P^{165},
+ \quad \|C\|\le P^4,\quad \|D_0\|\le P^{12}.
+\]
+Its Hermitian part dominates $0\oplus I/4$. On the real chart the full exponent after removal of the constant phase has nonpositive real part. At the unrounded reference there is no linear term. The homogeneous quadratic includes the prescribed profile phase.
+\item\label{raw:germ} Use analytic germs in raw variables and incident samples with sampling norm $\le P^4$. On the complex balls used below the phase per $J$ after its quadratic is bounded by $C_0P^{20}z^3$ at argument norm $z$, and the log density after its constant by $C_0P^{20}z$. Allow an extra rim argument of norm $O(P^{10}/J)$, of degree two, after the common constant rim phase cancels. Its mixed terms have the same local derivative bounds. Explicit $1/J$ entries have degree two. Require fixed complex radii in these variables and the same bounds for the corresponding analytic continuations. A mark is $\epsilon^{-1}$ times a germ vanishing at zero with linear growth bound $P^{26}z$. Products used as a single mark are covered below.
+\end{enumerate}
+
+For the auxiliary radial cutoffs take derivative bounds $(C_0N^2)^k$ through $10N$ derivatives on unit shells, $N=\lceil P^{21}\rceil$. Such cutoffs follow by smoothing a fixed interval indicator with $10N+2$ probability kernels of width proportional to $1/N$, applying successive derivatives to distinct kernels, then composing with the squared radius. Fixed powers lost in the volume of the chart, the grid normalization or the reference density amount to $\exp[O(P^{20}\log P)]$ and are harmless here.
+
+\begin{proposition}[Relative comparison]\label{prop:signed}
+Under conditions \ref{raw:loc}--\ref{raw:germ}, normalized connected coefficients for two, three and four marks agree with the stationary trees, with respective errors
+\[
+ \begin{array}{c|ccc}
+ \text{quantity}&\kappa_2&\sqrt J\,\kappa_3&Jh^{-2}\kappa_4\\ \hline
+ \text{absolute error}&O(P^{-2160})&O(P^{-1240})&O(P^{-310})
+ \end{array}
+\]
+up to the slack convention. The fourth tree uses the full phase, including any nonlinear penalty terms. The assertion is uniform when the local conditions are uniform.
+\end{proposition}
+\begin{proof}
+\emph{Removing nonzero images.}
+For a translated lattice in the free ratio slots, periodize the smooth compact integrand and expand in a Fourier series. The image $\nu$ contributes the additional phase $-2\pi\ii J\nu\cdot y_{\rm spin}$ and a unit character from the translation. For $\nu\ne0$ integrate along $\nu/|\nu|$. The derivative of the phase per $J$ in that direction has modulus at least $\pi|\nu|$ for large $P$ by the chart radius and the bounds above. Its reciprocal has the same order on a complex neighborhood of radius $c_0 P^{-300}$. Cauchy differentiation and the cutoff bounds give a cost per integration at most $C_0 P^{300}N^2/(J|\nu|)$. Polynomial mark factors and chart volumes fit the allowed exponential loss. Since the number of lattice directions is $\le n$, the sum of $|\nu|^{-N}$ costs at most $\exp[O(n\log n)]$ by grouping integer cubes. Thus all nonzero images together meet the error in condition \ref{raw:loc}.
+
+\emph{Raw annuli.}
+Set $\rho_1=P^{-1640}$, $\Lambda=J\rho_1^2\asymp P^{720}$. On $y=\rho t$, $|t|\asymp1$, $\rho_1\le\rho\lesssim P^{-300}$, divide the exponent by $J\rho^2$ and call the result $\phi$. Its $t$ gradient differs from $-B_0t$ by
+\[
+ O(P^{20}\rho+P^{11}\epsilon P^8/\rho)=o(P^{-165}).
+\]
+The Hessian is bounded. Use the vector $\overline{\nabla\phi}/|\nabla\phi|^2$ on the real shell to integrate by parts. In its analytic continuation conjugate the Taylor coefficients of the gradient. On a complex tube of radius $c_0P^{-165}$ the denominator stays comparable with its real value, by the gradient lower bound and the bounded Hessian. The vector costs $O(P^{165})$. For $N$ integrations the cost per step is bounded by
+\[
+ C_0 n P^{330} N^2/(J\rho^2)\lesssim P^{-328}.
+\]
+Indeed shrink the tube by its radius divided by $N$ per derivative, sum over the $n$ divergence entries, and use Leibniz on the cutoff. Equivalently each of the $N$ derivatives has at most $N+1$ factors to hit. For a factor hit $j$ times its analytic bound costs $j!$ and the cutoff costs at most $(C_0N^2)^j$. Grouping by the derivatives on the cutoff gives the stated $N^{2N}$ allowance by binomial expansion. Summing the annuli preserves exponential smallness.
+
+\emph{Polynomial completion.}
+In the remaining ball introduce $\theta$ multiplying deviations, including the incident samples, and $\theta^2$ multiplying the explicit degree-two entries. Divide the phase by $\theta^2$ and each mark by $\theta$. Leave the Gaussian fixed. At $|\theta|=P^{500}$ the cubic exponent is bounded by
+$O(P^{4000+20+500-3\cdot1640})=O(P^{-400})$,
+the varying density is bounded, and each mark costs at most $P^{390}$. These estimates hold on a fixed larger complex ball in $t=y/\rho_1$. Cauchy's formula truncates the product at degree $N$ with error $\exp[-a' N\log P]$ for some $a'>0$. A coefficient of degree $j$ with $l$ marks has polynomial degree at most $3j+l$ in the Gaussian variables. Complete only these polynomials to full Gaussian integrals. On exterior shells $|t|\asymp R\ge1$ the polynomial grows at most $(C_0 R)^{3N+4}$ by the homogeneous expansion, whereas $10N$ integrations against the quadratic give the extra factor $R^{-20N}$. This pays for the volume $R^n$ as well. Positive quadratic damping followed by a zero-damping limit justifies the completion for an oscillatory quadratic. The inverse bound persists for sufficiently small damping at each $P$.
+
+For fixed $r$ the conditional Gaussian in $t$ has mean of norm $\lesssim P^{165+4+5-360}$ and covariance of norm $\lesssim P^{165}/\Lambda$. For clarity, a complex symmetric covariance $G$ can be realized for polynomial averages as $LL^\top$ with $\|L\|^2=\|G\|$ by unitary symmetric factorization. Wick's formula then uses the ordinary real Gaussian $\xi$ evaluated through $L\xi$, with no conjugations in the polynomial. Its norm moment of order $k$ has $k$th root $\le C_0\sqrt{n+k}$ before applying $L$, by radial integration. Up to degree $3N+4$ the resulting root in $t$ is $o(1)$. Expand each coefficient homogeneously on the larger ball and sum the geometric majorant. Relative to the conditional Gaussian exponential the coefficient is bounded by $C_lP^{390l-500j}$.
+
+\emph{Completing the incident variables.}
+Write $S=D_0-C^\top B_0^{-1}C$. Evaluating the Hermitian part on $(-B_0^{-1}Cr,r)$ gives $\operatorname{Re} S\ge I/4$, and $\|S\|\le P^{175}$ for large $P$. Its Gaussian determinant costs at most $\exp[O(m\log P)]$ in passing from an absolute profile integral to the modulus of its signed leading value. Likewise the raw Gaussian unit, including the scaling of $y$, costs at most $\exp[O(n\log P)]$. The branches are the continuous ones from positive damping. Only the nonzero modulus is needed for division.
+
+Keep $j<j_0=\lceil P^{199/20}\rceil$. Since $99/10<199/20<10$, the discarded coefficients beat the profile determinant cost. For each retained coefficient extend the profile polynomial to all $r$. Beyond either profile ball the error in raw leading units is bounded by
+\[
+ \exp[-a'P^{10}+O((j_0+m+1)\log P)].
+\]
+Indeed keep half the Gaussian decay. Each Taylor entry costs a polynomial power per degree by the germ bounds. Choices of entries and pairings through degree $3j+l$ cost at most $(C_l P^C(j+1))^{C_l(j+1)}$, as do the remaining Gaussian moments. This extension never changes the physical aperture.
+
+Block inversion gives $\|{\cal H}^{-1}\|\le P^{339}$ since $\|S^{-1}\|\le4$. In stationary units the joint Gaussian norm moment roots through $3j_0+4$ are below $P^{182}$, even after a fixed enlargement. After sampling use $P^{186}$. Repeat the homogeneous estimate on $|\theta|=P^{1300}$, where the cubic costs $O(P^{-2000+1300+20+3\cdot186})=O(P^{-122})$. This gives the stronger joint bound
+\begin{equation}\label{eq:circle}
+ |a_{j,l}|\le C_l P^{220l-1300j},\qquad a_{j,l}=0\ \text{if }j+l\text{ is odd}.
+\end{equation}
+Here $a_{j,l}$ is divided by the full empty Gaussian. Parity follows by changing the sign of all stationary variables together, with the rounded entries of even degree. In particular the empty series is $1+O(P^{-2600})$. Its reciprocal and the finite connected subtractions preserve the grading and the bounds by geometric expansion.
+
+\emph{Tree selection.}
+In the logarithm only connected Wick diagrams remain, by grouping every pairing into its connected components. A phase vertex of order $j$ has at most $j+2$ legs, a marked vertex at most $j+1$, and a log density vertex at most $j$. Each rounding insertion loses two legs at its assigned order. For $v$ vertices, total order $j$ and $l$ marks, connectedness therefore requires $2(v-1)\le 2v+j-l$. Equality forces a tree with maximal degrees. Thus the leading connected orders are $0,1,2$, and by parity the first omitted orders are $2,3,4$. Inserting these in \eqref{eq:circle} and using $\sqrt J\asymp P^{2000}$ and $h^{-2}\le P^{10}$ gives the three errors claimed. A change to straight coordinates in this tree is legitimate by invariance of the stationary critical value with sources. Its Jacobian has the density degree loss.
+\end{proof}
+
+\subsection{Application to the calibration}\label{app:calerror}
+
+The rank of the apparatus need not be fixed. A tensor with three indices among $O(P^{20})$ coordinates loses at most $P^{30}$ up to constants in passing from entrywise bounds to its Hilbert--Schmidt norm. Three record maps of norm $P^{15}$ lose at most $P^{45}$ more. Thus even starting with separate spin coordinates the third-moment error exponent is at most $-1240+30+45=-1165$. This supplies the $-1100$ accuracy in Input~\ref{in:family} and the weaker row accuracy in \eqref{eq:third}, under the local conditions above.
+
+For the size bounds assume the common lift has bounded norm, the complementary inverse costs $P^{15}$, and the sample map costs $P^3$. Suppose primitive gradients and higher derivatives in the sampled variables cost at most $P^{15}$, with gradients in the original counting variables also bounded by $P^{15}$. Assume the local phase cubic is bounded on unit sampled arguments. By \eqref{eq:blocks} the full inverse costs $P^{110}$. A covariance costs at most $P^{15+110+15}$. Each sampled leg costs at most $P^{128}$. A third coefficient has one cubic or a marked Hessian, so costs at most $O(P^{384}+P^{271})$, within $P^{400}$. These are operator estimates, provided the primitive derivative bounds hold on unit combinations.
+
+For the corrected marks it suffices that the quadratic and cubic products in the unscaled germ be bounded by $P^{21}z^2$ and $P^{56}z^3$ on the two complex balls. These powers allow the sums in Theorem~\ref{th:family}. At stationary radius $P^a$ and generating radius $P^b$ their contributions to a scaled mark divided by $\theta$ have exponents
+\[
+ 21+2a+b-2000,\qquad 56+3a+2b-4000 .
+\]
+Both are negative for $(a,b)=(360,500),(186,1300)$. Such product bounds follow from corresponding analytic linear bounds on the factors by the sums in \eqref{eq:cal}. Bounds just on derivatives at the reference do not suffice without control on those balls. If the spin penalty in the chosen chart has no cubic and an additional quartic of norm $O(b)$ on sampled arguments, its direct scaled contact costs at most $bP^{10+32}$ on four sampled legs of size $P^8$.
+
+\paragraph{Remaining cycle test.}
+The exact output resolution does not prove condition~\ref{raw:loc}. For a given family one must exclude or account for other contributing charts on the same apertures, including lattice characters, and prove the localization bound for the marked words. Nor does the growth of $J$ imply the conditional inverse bound in condition~\ref{raw:quad}. These tests precede the relative comparison.
