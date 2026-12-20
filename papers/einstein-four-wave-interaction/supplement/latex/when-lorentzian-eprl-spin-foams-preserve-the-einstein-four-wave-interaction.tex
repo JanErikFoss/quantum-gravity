@@ -44,7 +44,7 @@ the Einstein Four-Wave Interaction\par}
 20 December 2026
 \end{center}
 \begin{abstract}
-Does a shared final geometry change a four-wave interaction in Lorentzian EPRL spin foams? The two histories can agree at the boundary while their normal derivatives differ. We prove that, given the interior Einstein interaction and explicit transfer and reconstruction bounds, the regular phase contribution retains the contact term and all three exchanges under refinement. The proof varies both histories together at the boundary. For nonlinear curvature readings, further estimates isolate one possible discrepancy, a shared displacement exchange. Third moments at two positive weights separate its pole and finite part. Under uniform bounds, a single detector calibrated with second and third moments recovers the Einstein value for every fixed separated quartet.
+Pairing a Lorentzian EPRL amplitude with its conjugate identifies the final geometries of two histories. Their normal derivatives can still differ. Assuming the interior Einstein interaction and explicit transfer and reconstruction bounds, we use a joint variation to prove that the surface term decays under refinement. The regular phase contribution thus retains the contact term and all three exchange channels. For nonlinear curvature readings, additional estimates reduce the discrepancy in the scaled fourth cumulant to a single displacement exchange. Sufficiently accurate third moments at two positive weights separate its pole and finite part. Under uniform bounds, one detector calibrated with second and third moments recovers the Einstein value for every fixed separated quartet without fitting four-point data.
 \end{abstract}
 
 \section{Main results}\label{sec:question}
@@ -59,16 +59,16 @@ Only the surface integral has the stated rate, up to arbitrarily small power los
 \end{theorem}
 
 \begin{theorem}[The original detector]\label{th:read}
-Under the same hypotheses and Input~\ref{in:det} on the signed expansion and detector forces, the connected fourth of two early and two late readings satisfies
+Under the same hypotheses and Input~\ref{in:det} on the signed expansion and detector forces, the fourth cumulant of two early and two late readings satisfies
 \begin{equation}\label{eq:reduction}
  \K_L(c):=Jh^{-2}\kappa_4(X_1,X_2,X_3,X_4)
  =\E+\frac{S_L(0)}{c b_0 h^2}+\frac{S'_L(0)}{h^2}+o(1).
 \end{equation}
-The error is absolute. We expand only \eqref{eq:S} at zero weight, at fixed mesh. \hfill\textit{Proof, p.~\pageref{proof:read}.}
+The error is absolute. Only $S_L$ in \eqref{eq:S} is expanded at zero, at fixed mesh. \hfill\textit{Proof, p.~\pageref{proof:read}.}
 \end{theorem}
 
 \begin{theorem}[Calibration before packet selection]\label{th:family}
-Assume the hypotheses of Theorem~\ref{th:read} and the uniform apparatus bounds of Input~\ref{in:family}. The reading \eqref{eq:apparatus} is basis independent, preserves the linear response and agrees on overlapping lists. For every fixed separated quartet, uniformly in $c$,
+Fix one early and one late window. Under the hypotheses of Theorem~\ref{th:read} and the uniform bounds of Input~\ref{in:family}, the reading \eqref{eq:apparatus} is basis independent, preserves the linear response and agrees on overlapping lists. For each fixed separated quartet, uniformly in $c$,
 \begin{equation}\label{eq:caltree}
  Jh^{-2}\kappa_4(\mathbb X_+(A_1),\mathbb X_+(A_2),
                     \mathbb X_-(A_3),\mathbb X_-(A_4))=\E+o(1).
@@ -76,7 +76,7 @@ Assume the hypotheses of Theorem~\ref{th:read} and the uniform apparatus bounds 
 The calibration uses both histories. Each reading acts on one. \hfill\textit{Proof, p.~\pageref{proof:family}.}
 \end{theorem}
 
-\noindent\textbf{What remains open.} Agreement of the original detector with $\E$ at two distinct strengths requires both corrections in \eqref{eq:reduction} to vanish. Equation~\eqref{eq:twoest} tests them separately. The microscopic hypotheses still need verification on one family (p.~\pageref{sec:guide}).
+\noindent\textbf{What remains open.} Does the original detector recover $\E$? At two distinct fixed strengths this holds exactly when both corrections in \eqref{eq:reduction} decay. Testing them via \eqref{eq:twoest} requires the accuracy stated after \eqref{eq:third}. The inputs still need verification on one microscopic family (p.~\pageref{sec:guide}).
 
 \paragraph{Why four waves?}
 A fourth cumulant probes the quartic vertex and the inverse linking two cubic vertices. The latter samples the whole region. Earlier work on the Engle--Pereira--Rovelli--Livine vertex \cite{eprl,barrett,hk} includes the Lorentzian two-point function at small $\gamma$ \cite{bd}, a Euclidean three-point function \cite{rz}, refinement and linearized dynamics \cite{han,hhz,dk}. Han's quadratic action on a fixed triangulation \cite{heff} was tested numerically by Qu et al.\ \cite{qeff}.
@@ -439,7 +439,7 @@ For an opposite detector force $a'$ with decomposition $(v',g')$, the products $
 Item 1 includes the empty normalization and connected subtractions. Item 3 allows $\|v\|_2$ as large as $h^{-1}L^{3/4-d/2}$. A bound on the entire detector response would miss its localization.
 
 \begin{proof}[Proof of Theorem~\ref{th:read}]\phantomsection\label{proof:read}
-First we show that the entire discrepancy at positive weight is
+At positive weight we first prove
 \begin{equation}\label{eq:positive}
  \K_L(c)-\E=\frac{S_L(c b_0)}{c b_0 h^2}+o(1).
 \end{equation}
@@ -467,12 +467,12 @@ The mixed lines with a phase force vanish by the other two transfer bounds. Theo
 
 To obtain \eqref{eq:reduction} expand only the numerator in \eqref{eq:positive}. Since $bP^{15}\to0$, the regular resolvent identity gives
 \[
- y_i=R_0m_i,\qquad \dot y_i=-R_0D_s y_i,\qquad
+ Y_i^0=R_0m_i,\quad \dot Y_i=-R_0D_s Y_i^0,\quad
  \dot W_{ij}=E^\top\!\left(
- T_3[\dot y_i,y_j,\cdot]+T_3[y_i,\dot y_j,\cdot]
- +a_i^{(2)}\dot y_j+a_j^{(2)}\dot y_i\right).
+ T_3[\dot Y_i,Y_j^0,\cdot]+T_3[Y_i^0,\dot Y_j,\cdot]
+ +a_i^{(2)}\dot Y_j+a_j^{(2)}\dot Y_i\right).
 \]
-In $S'_L(0)$ each split contributes both differentiated products. By item 4 the second derivative costs $\lesssim P^{32+30}$. As $h^{-2}\le P^{10}$, the divided Taylor remainder is $\lesssim bP^{72}=o(1)$. No derivative of an asymptotic error has been taken.
+Dots denote derivatives at $b=0$. Differentiate both factors of each split in $S_L$. By item 4 the second derivative costs $\lesssim P^{32+30}$. As $h^{-2}\le P^{10}$, the divided Taylor remainder is $\lesssim bP^{72}=o(1)$. No derivative of an asymptotic error has been taken.
 \end{proof}
 
 \begin{corollary}[Two strengths]\label{cor:two}
@@ -656,7 +656,7 @@ Assume \eqref{eq:tree} for this list, with the contacts inside the braces, pair 
 This conditional divergence leaves the separated test \eqref{eq:criterion} open.
 
 \paragraph{Moving the output.}
-In a Gaussian example take $Z,\bar Z$ on the two histories, with $Z$ a centered circular four-vector of unit covariance. Rotate both pairs $(1,3),(2,4)$ by $thR_\pm/\sqrt J$ in the same sense. The centered real Gaussian records have bounded variances and are jointly independent of $Z$. For the scaled fourth $K(t)$ in slots $1^+,2^+,3^-,4^-$, only $13|24$ contributes conditionally. Both covariances are the sine of the relative angle. Subtracting disconnected products gives
+In a Gaussian example take $Z,\bar Z$ on the two histories, with $Z$ a centered circular four-vector of unit covariance. Rotate both pairs $(1,3),(2,4)$ by $thR_\pm/\sqrt J$ in the same sense. The real pair $(R_+,R_-)$ is centered Gaussian with bounded variances, independent of $Z$. For the scaled fourth $K(t)$ in slots $1^+,2^+,3^-,4^-$, only $13|24$ contributes conditionally. Both covariances are the sine of the relative angle. Subtracting disconnected products gives
 \[
  \frac{K(1)+K(-1)-2K(0)}{2}
  =\frac{J}{h^2}\operatorname{Var}\!\left(\sin\frac{h(R_+-R_-)}{\sqrt J}\right)
@@ -705,7 +705,7 @@ In \texttt{JanErikFoss/quantum-gravity}, use the directory\\
 Extract \texttt{supplement/controls.zip}. In the extracted \texttt{113-bulk-tensors} directory run the programs in the companion guide with Julia 1.12.3. For example,
 \begin{center}\small\texttt{julia --startup-file=no -t1 -O1 --check-bounds=yes common\_test\_check.jl}\end{center}
 The stellar subdivision test pairs five clamped columns with fifteen geometric tests. It detects failure of \eqref{eq:open} if open rows are deleted. Other controls check the finite shift in Section~\ref{sec:finite}, the polynomial correction \eqref{eq:cal} and the rotation calculation in Section~\ref{sec:limits}. The additional 60 exact checks of \eqref{eq:twoest}, the pair correction and the reflected example are in \texttt{supplement/review.md} at commit
-\begin{center}\small\texttt{80e3dbc566347b1e9e55178c1d310a8fb78340a5}.\end{center}
+\begin{center}\small\texttt{2677ba8dadf4a45871c08fc53ac9aa4d36073f51}.\end{center}
 They test signs, coefficients and finite products. None of these checks establishes uniformity in $L$.
 
 \paragraph{Authorship and use of AI.}
