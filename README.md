@@ -1,4 +1,6 @@
-# Lorentzian EPRL spin foams under refinement
+# Quantum Gravity from Lorentzian Spin Foams
+
+*Investigating the mathematical foundations of the Lorentzian EPRL model and the emergence of continuum gravitational physics.*
 
 **Jan Erik Sola Foss** · Four main papers · [21 technical studies](studies/README.md) · [Verification guide](shared/README.md)
 
