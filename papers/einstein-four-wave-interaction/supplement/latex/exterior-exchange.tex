@@ -132,11 +132,21 @@ Work first with real motions and polarize the jets. Move the vertices through a 
 \[
  T_3[p,p,\cdot]=Hd,\qquad Q_4[p,p,p,\cdot]+3T_3[d,p,\cdot]=Hd_3.
 \]
-Also $B'$ kills every paired motion. The mixed flat acceleration with that motion is supported away from $m=Hx$ by the support of $V'$. This holds before private elimination too. On $x+s p$ the undivided row is $J'+2sB'+s^2Hd$ up to rapid error. In the contact every term containing $p$ drops the mask. In its sum with three exchanges the quartic coefficient cancels by $HRH=H$ and the second identity. The cubic cancels since $d_3^\top m=0$ and $B'{}^\top\Pi d=B'{}^\top d$. Before division by $h^2$ the quadratic coefficient divided by six is
+For a paired motion $w$ the mixed flat acceleration $d_{pw}$ satisfies $T_3[p,w,\cdot]=Hd_{pw}$. It is supported away from $m=Hx$ by the support of $V'$, so $B'{}^\top w=d_{pw}^\top m=0$. This also holds before private elimination. Set $x_s=x+sp$. Up to rapid errors consider the undivided polynomial
+\[
+ U(s)=Q_4[Nx_s,x_s,x_s,x_s]+3j(s)^\top Rj(s),\qquad
+ j(s)=J'+2sB'+s^2Hd .
+\]
+Every contact containing $p$ drops the mask by separation. Since $Hp=0$, $HRH=H$ and $P_m$ takes values in the paired motions, the two highest coefficients are
+\begin{align*}
+ [s^4]U&=-3d^\top Hd+3d^\top HRHd=0,\\
+ [s^3]U/4&=d_3^\top m-3B'{}^\top P_m d=0 .
+\end{align*}
+Here $d_3$ also misses $m$. In contrast, $J'$ need not kill motions. The coefficient $[s^2]U/6$ is
 \begin{equation}\label{eq:movedquad}
  Q_4[p,p,x,x]+T_3[d,x,x]+2B'{}^\top R B'-J'{}^\top P_m d .
 \end{equation}
-Here $J'{}^\top d=T_3[d,x,x]$ by separation. We use $Hx=m$ without requiring $\Pi x=x$.
+Indeed the cross term with $Hd$ is $J'{}^\top\Pi d$, and $J'{}^\top d=T_3[d,x,x]$ by separation. We use $Hx=m$ without requiring $\Pi x=x$.
 
 \emph{Projection.} In balls of mesh radius $n$ from one through $M$, $\|V'\|_{2,B_n}\lesssim A' n^{1+\beta_*}$ and $\|\nabla V'\|_{2,B_n}\lesssim A'n^{\beta_*}$. Indeed unbounded mass ratios would have maxima at diverging radii by Lemma~\ref{lem:velsup}, small compared with $M$ by the global mass. The same rescaling contradiction applies. The gradient follows by cutoff energy. The vertex cutoff respects both bounds. The spin of $d$ is the area derivative on twice the Minkowski products of velocity differences by straightening, of local norm $\lesssim (A')^2 n^{\beta_*}$. The velocity of $P_m d$ therefore has gradient and scaled mass $\lesssim (A')^2 M^{\beta_*}$ by projection and Korn, and supremum $\lesssim(A')^2$ by \eqref{eq:localvelocity} applied with the local spin estimate.
 
@@ -210,7 +220,11 @@ Finally use $\Pi k=k$ (zero spins), and expand
  J'{}^\top R J'&=h^2 g_c^\top Rg_c+k^\top(2J'-H k),\\
  J'{}^\top R B'&=k^\top B'+h g_c^\top t-h g_c^\top P_m t+h^2g_c^\top Rr_c .
 \end{align*}
-Combining the constant and linear terms with \eqref{eq:movedquad} proves \eqref{eq:transporttest}. Since $\operatorname{Pol} Q_{\rm out}=Q[1-w]$ at zero weak cost, the full exterior contribution reduces to
+On extracting four distinct labels the constant term of $U$ is thus $3h^2g_c^\top Rg_c$ and
+\[
+ [s]U/4=Q_4[p,x,x,x]+3J'{}^\top RB'=3h^2g_c^\top Rr_c+o(h^2)
+\]
+with the same $o(h^2)$ tolerance for the constant. Evaluating at one with \eqref{eq:movedquad} proves \eqref{eq:transporttest}. Since $\operatorname{Pol} Q_{\rm out}=Q[1-w]$ at zero weak cost, the full exterior contribution reduces to
 \[
  3\operatorname{Pol}\!\left[g_c^\top R_0^{\rm r}(g_c+4r_c)\right]+o(1).
 \]

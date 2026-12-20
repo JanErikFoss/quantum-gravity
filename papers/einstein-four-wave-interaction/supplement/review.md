@@ -4,7 +4,7 @@
 
 The claim to audit is Theorems 1–3 for the **same** prepared family at $d=14$. The state, spin norm, real counting integral and spin apertures are specified. Independent review of the proof is pending. The research register numbers at the end give provenance.
 
-Start with page 1 and the proof guide on page 16 of the [manuscript](../recovering-the-einstein-four-wave-interaction-in-lorentzian-eprl-spin-foams.pdf). To check for circular reasoning, read the second line of (J.4) first. Its right side may use polynomial growth of the driven field and the lower bound on its budget. The improved upper bound must come afterwards.
+Start with page 1 and the proof guide on page 18 of the [manuscript](../recovering-the-einstein-four-wave-interaction-in-lorentzian-eprl-spin-foams.pdf). To check for circular reasoning, read the second line of (J.4) first. Its right side may use polynomial growth of the driven field and the lower bound on its budget. The improved upper bound must come afterwards.
 
 | Appendix | Derivation | First check to reproduce |
 | --- | --- | --- |
@@ -25,13 +25,26 @@ Start with page 1 and the proof guide on page 16 of the [manuscript](../recoveri
 | Claim | What the paper derives | What needs an independent check in the EPRL family |
 | --- | --- | --- |
 | Lemmas 5–7 | A common test gives a weak equation through the future. Tangential curvature and two normal primitives recover a strain with a small error. | Match the geometric tests on both copies, check the signed open angles and justify a single displacement extension across the graph. |
-| Theorem 1 | Reinstating the full Einstein cubic controls the boundary pairing at absolute precision. | Estimates 1–3, especially the linear waves and finite response at the finer scales, the spin mask, simultaneous angular gains and the graph work estimate. |
+| Boundary estimate (3.3) | Reinstating the full Einstein cubic controls the boundary pairing at absolute precision. | Estimates 1–3, especially the linear waves and finite response at the finer scales, the spin mask, simultaneous angular gains and the graph work estimate. |
 | Theorem 2 and Corollary 8 | The private exchange decays and the common product leaves a pole and a finite term. | Estimate 4, including absolute errors after empty normalization, the projected detector residual through the exterior and the private force with both detector Hessians present. |
-| Third-moment statistic | The common product can be reconstructed using a spin insertion on the two histories. | A uniform bound in the common row norm is needed before amplification. The statistic uses a subtraction. |
+| Theorem 1 | The mixed derivative at fixed mean equals the subtracted statistic (7.8) up to an absolute error of order $P^{-510}$ with slack. | Verify the finite identity (7.11), then the uniform moment bounds from B.2 and K.1. Only the comparison in (7.12) has that rate. |
 | Proposition 9 | At tree order a quadratic and cubic change of each reading cancels the common product and preserves the complementary interaction. | Check the full two-sign covariance matrix for overlapping windows. Each dual uses both signs locally. The coefficients are calibrated with both histories. |
 | Theorem 3 | A single detector on each mesh accepts any fixed smooth packet list. A spectral projection is used only on the correction. | Estimate 5, especially the operator norm of each oriented response block, the record norm and stability of the signed calibration at growing rank. |
 | Repeated packet (below) | For a reflected list the three splits give a sum of squares. A projected timing response would force a divergent scaled fourth. | Prove that response at positive strength and check the separate bounds for repeated directions. Angular separation excludes this test from Theorem 1. |
 | Moving the output (below) | In the Gaussian example the even difference measures the variance of the relative record. | Applying it to a spin foam needs the paired free covariances, negligible wave–record contractions, the connected remainder and the actual cut metric. |
+
+## From the original reading to the two positive results
+
+1. In (7.10), include the term subtracting the empty mean. The formal source has derivative $-v_i$ at zero. Translate it before completing the square. In (7.11) use transposes throughout, including for signed complex moments. Test nonzero mixed covariance and a nonconstant covariance in the source. Both are present in the first new test set below.
+2. In (7.12) the three error exponents are $700-1210$, $10-810-110+400$ and $10+800-1320$. Each is −510. A calibration at one strength would not supply the needed estimate at all strengths. Use the primitive bounds of Proposition 12 directly. The row statistic uses both spin arrays and may involve interior spins.
+3. A polynomial of the unscaled common record with identity derivative adds only a Hessian acting on two zero common legs in the third tree. A new record with the same first derivative can give a different fourth if it uses transverse information. For a finite example let $q,x_1,\dots,x_4$ be independent signs. For $\delta>0$ hold the mean of $q+\delta(q^2+c(x_1x_2+x_3x_4))$ fixed. The mean shift is $\delta$, the variance $1+2c^2\delta^2$, the two nonzero distinct pair rows $c\delta$ and the mixed covariances zero. The unscaled identity behind (7.11) gives a fourth derivative of $-c^2\delta^2/(1+2c^2\delta^2)$. Dividing by $\delta^2$ distinguishes $c=0$ from $c=1$ in the limit. This is a counterexample to inferring invariance from first derivatives alone in a general signed problem. It uses no EPRL dynamics.
+4. Equation (8.7) instead changes the readings and leaves the original generating function intact. Count four choices of slot and six assignments. The sign average tests this coefficient with distinct indices. Claiming uniqueness or substituting the fitted readings into (7.10) would change the question.
+
+## Three points to challenge in the proofs
+
+- **Branch selection, Lemma 11.** Check that a last edge admits a higher neighbor or past tetrahedron, including parents where the edge is several steps long. For a missing link triangle the mixed coefficient on a boundary edge survives even when the edge basis reverses orientation. The test uses independent heights within a single colored star. It gives a generic palette for fixed nonzero $\gamma$ and the stated apertures. It supplies no contour information outside them.
+- **Moving solution, Proposition 25.** In the undivided polynomial $U(s)$ test the cubic and quartic cancellations before the quadratic one. In the latter $J'{}^\top RHd$ can differ from $J'{}^\top d$. The two-dimensional check below gives 21 and 31 respectively. Only after the projection estimate may the difference be dropped in the limit.
+- **Boundary loss, Corollary 27.** Apply (6.7) with $K_AK_B=D^{3/2}p_B$ to both lines of (J.4). Each pair must be internally separated. The second test repeats the pair and conjugates the final response alone. Replacing $H_{\rm r}\bar z$ by $\overline{H_{\rm r}z}$ or inferring the complex exchange from positivity alone fails even on a complex scalar.
 
 ## Where the Einstein interaction enters
 
@@ -52,17 +65,17 @@ The following checks isolate steps at which the verification for this family cou
 
 For the corrected exterior drive $g$ of (H.5), suppose $P_0=\operatorname{Re}H_0\ge 0$ in real coordinates. Take $E_g=\|P_0^{1/2} R_0g\|_2$ and $p_B=E_g+D^{1/5}$. If the driven real-part identity and directional estimate yield
 
-$
+$$
 E_g^2\lesssim 1+D^{2/5}(E_g+D^{1/5}),
-$
+$$
 
 then the quadratic inequality gives $E_g\lesssim D^{2/5}$. With $K_A=\sqrt h\,D$ one gets $K_AK_B\lesssim D^{19/10}$. A bound $D^{-11/10}K_AK_B$ still allows growth as $D^{4/5}$. Check both angular gains in the interior, including two derivatives contracting a single tensor and derivatives of the mask. The strip gain $\sqrt{\rho/D}$ in Estimate 2 requires control at a graph. Bounds on horizontal slices alone do not imply it.
 
 **Bound used in Appendix J.** Use the corrected drive of (H.5), with the nonspin stationary lift in the full loss norm. Keep $p_B=E_g+D^{1/5}$ through the boundary proof. With $\rho=D^{1/100}$ the signed volume is bounded by $D^{-1/2}\rho^3 p_B$ up to slack. On the same pair, conjugate only the last retained slot. Keep $H_{\rm r}\bar z$ in the acceleration term. The small errors in (J.1)–(J.3) give
 
-$
+$$
 E_g^2\lesssim D^{-47/100}(E_g+D^{1/5}).
-$
+$$
 
 Absorption yields $E_g\lesssim D^{-27/200}$, then a complex cross pairing of size $\lesssim D^{-27/100}$. An order-one replacement of the incoming remainder would prevent this deduction. A counterexample to the ordered conjugate estimate would also invalidate it. The uniform estimate rests on the analytical argument in the manuscript.
 
@@ -74,9 +87,9 @@ Use mesh coordinates and the strain $\mathcal S$ of Section 4. Suppose $C_e=\mat
 
 For Estimate 4, item 3, consider the periodic spin Schur Hessian $L_s$ with weak cost. Let $G$ span the internal motions and ten integrated metric columns on a smooth low-momentum chart. Choose a complementary frame $B$ orthogonal to $G$ in the spin metric. For a smooth cutoff $\lambda$ supported on this chart and equal to one near zero, test
 
-$
+$$
 v=B(B^*L_sB)^{-1}B^*\lambda a^0,\qquad g=a-L_s v .
-$
+$$
 
 Here $a^0$ uses area exponent zero. The star denotes transpose at opposite momentum. Check uniform invertibility through zero, decay outside the detector tube and projection to the finite section. In particular $R a=v+R g$ on the retained slots must hold up to rapid error.
 
@@ -97,9 +110,9 @@ The last two exponents at $x=q$ are $9/10-d/2$ and $-13/10$. Their slopes bound 
 
 For the right-angle table in Section 2, the two factors of $\mathrm i$ from Fourier differentiation give a minus sign. To reproduce both rows by hand, insert $g=\bar g+\sum_j s_j a_j$ in the density in Section 4. Work with commuting variables satisfying $s_j^2=0$, setting $\partial_\mu g=\mathrm i\sum_j s_j k_{j,\mu} a_j$. With $B=\bar g^{-1}(g-\bar g)$ expand the inverse as $(1-B+B^2)\bar g^{-1}$ and the volume as
 
-$
+$$
 1+\tfrac12\operatorname{tr}B+\tfrac18(\operatorname{tr}B)^2-\tfrac14\operatorname{tr}(B^2).
-$
+$$
 
 These degrees suffice because the two connections each carry a differentiated field. Read the $s_1s_2s_3s_4$ coefficient for the contact. For $J_{ij}$ keep legs $i,j$ and add one symmetric test tensor at momentum $-k_i-k_j$. Extract the cubic coefficient for each component, halving the result for off-diagonal symmetric tests. The three squared exchange momenta are $-4,2,2$ in table order. Trace reversal gives the three signed entries. Setting the first leg to a pure displacement tests cancellation in the full sum. The value $9/4$ precedes the packet integral and the factor $\mathrm i\gamma$ in (2.3).
 
@@ -151,10 +164,10 @@ The separate research check `julia --check-bounds=yes joined_radiation_check.jl`
 
 This separate control explains why a shared final label matters. On two histories use $Z,\bar Z$ for a centered circular Gaussian four-vector of unit covariance. Let $(R_+,R_-)$ be a centered real Gaussian pair of bounded variances, independent of $Z$. Rotate the component pairs $(1,3),(2,4)$ by $thR_\pm/\sqrt J$ with the same orientation. Let $K(t)$ be the fourth cumulant in slots $1^+,2^+,3^-,4^-$ times $J/h^2$. Conditional on the records, only the split $13|24$ contributes. Both covariances are the sine of the relative angle, up to a common sign. Subtract the disconnected products and use the bounded Gaussian moments to get
 
-$
+$$
 \frac{K(1)+K(-1)-2K(0)}2=\frac J{h^2}\operatorname{Var}\!\left(\sin\frac{h(R_+-R_-)}{\sqrt J}\right)
 =\operatorname{Var}(R_+-R_-)+o(1).
-$
+$$
 
 At a shared output the two records coincide. At an internal cut take $R_\pm=k^\top x_\pm$ with cost $\tfrac c2\sum_\pm x_\pm^\top Hx_\pm$, $H>0$, plus terms depending only on the sum $x_++x_-$ and the new output. Then $(x_+-x_-)/\sqrt2$ has covariance $(cH)^{-1}$, so the test gives $2k^\top H^{-1}k/c+o(1)$. This identity alone cannot determine the unrotated interaction on a joined foam.
 
@@ -162,7 +175,7 @@ At a shared output the two records coincide. At an internal cut take $R_\pm=k^\t
 
 **A fixed list.** The algebra in Proposition 9 works for any invertible finite witness matrix with the stated dual identities. For independent profiles let $N$ be the positive definite free Gram. If the ordered block is $H_{ij}=N_{ij}\int_{u<v}\chi_i(v)\chi_j(u)\,du\,dv$ with real windows of integral one, then $H+H^*=N$ by exchanging the time variables. Thus its least singular value is at least $\lambda_{\min}(N)/2$. An asymptotically triangular response with this block, a transposed Gram on the other diagonal and a bounded off-diagonal block has bounded inverse. The fixed-list strength comparison uses the proof of Theorem 3 at rank exponent zero. Its three error exponents are −20, −20 and −15. Recomputing the inverse after removing a packet may change the resulting detector.
 
-**Measured cumulants.** Estimate 5 bounds errors of signed second and scaled third cumulants in the full record norm. The reference estimates in R2174 §5 give candidate primitive remainders of orders $P^{440-2600}$ and $P^{660-3900+2000}$. Converting three indices to Euclidean norms and applying three record maps can cost $P^{3(10+15)}$. The larger exponent then becomes −1165 before the small rank losses. These starting estimates require independent verification on the same prepared family. The manuscript propagates the assumed errors through the detector fit and the fourth cumulant. No bound on a Monte Carlo sample size follows.
+**Measured cumulants.** Proposition 12 gives the absolute signed errors of second and scaled third cumulants. Converting three indices to Euclidean norms and applying three record maps can cost $P^{3(10+15)}$. The larger error exponent is then $-1240+75=-1165$ before the small rank losses. Check the mark hypotheses in K.1 and the growing-rank propagation in K.4 separately. No bound on a Monte Carlo sample size follows.
 
 ## How to audit the normalization
 
@@ -183,7 +196,7 @@ In test 3 the angle-shift program integrates the example with a product rule exa
 
 ## Additional exact checks
 
-The following block supplements the twenty archived programs. Paste it into Julia 1.12.3, or save it in a temporary file and run it with `julia --startup-file=no --check-bounds=yes`. The expected counts are 42, 18, 20 and 8. The first two test sets isolate the signs in (7.9) and the reflection identity above, timing, pair splitting and the midpoint identity in Proposition 9. The next two check the parent wall margins and the rational bounds used at the free graph. They do not test genericity of a perturbed palette or the asymptotic size of the original common displacement.
+The following block supplements the twenty archived programs. Paste it into Julia 1.12.3, or save the block as `review.jl` and run `julia --startup-file=no --check-bounds=yes review.jl`. Expect **138 passes** in nine groups of 42, 18, 20, 8, 24, 3, 12, 5 and 6. The first four cover the two-strength and reflection formulas, timing, pair splitting, the parent walls and free graph. The remaining groups check the fixed mean with a scalar polynomial, four distinct duals, the transverse record example and parts of the three proof checks above. They cannot establish genericity, uniform signed errors or asymptotic decay.
 
 ~~~julia
 using Test, LinearAlgebra
@@ -250,9 +263,75 @@ end
     @test (power + 1//5)/2 == -27//200
     @test power + 1//5 == -27//100
 end
+
+@testset "Holding one mean fixed" begin
+    for σ in (2//1, 7//3), δ in (0, 2, -3), e in (0, 1), f in (1, 3)
+        u = δ/σ
+        B = f-2*e*u
+        s(t) = -u*t-B*t^2/(2σ)
+        w(t) = 5t^4//24 + (σ+e*t)*s(t)^2/2 + (δ*t+f*t^2//2)*s(t)
+        @test w(-2)-4w(-1)+6w(0)-4w(1)+w(2) == 5-3B^2/σ
+    end
+end
+@testset "Four distinct duals" begin
+    for l in ((2,-1,3,4), (1,2,0,5), (-1,2,-1,1))
+        total = 0//1
+        for x in Iterators.product(ntuple(_ -> (-1,1),4)...)
+            g = sum(l .* x)
+            total += sum(l[i]*g^3*prod(x[j] for j in 1:4 if j != i) for i in 1:4)//(16*24)
+        end
+        @test total == prod(l)
+    end
+end
+@testset "Record alone or transverse information" begin
+    # Exact means on five independent signs. The four readings are x[1:4].
+    states = collect(Iterators.product(ntuple(_ -> (-1,1),5)...))
+    avg(f) = sum(f(x) for x in states) / (32//1)
+    for δ in (1//4, 1//10), c in (0,1)
+        q(x) = x[5] + δ*(x[5]^2 + c*(x[1]*x[2]+x[3]*x[4]))
+        u(x) = q(x)-avg(q)
+        Σ = avg(x -> u(x)^2)
+        B(i,j) = avg(x -> u(x)*x[i]*x[j])
+        @test Σ == 1+2c^2*δ^2
+        @test all(avg(x -> u(x)*x[i]) == 0 for i in 1:4)
+        @test -(B(1,2)*B(3,4)+B(1,3)*B(2,4)+B(1,4)*B(2,3))/(δ^2*Σ) ==
+              -c^2/(1+2c^2*δ^2)
+    end
+end
+@testset "Missing triangle and moving solution" begin
+    for (i,j,k) in (([1,0],[0,1],[2,-3]), ([1,2],[3,1],[-1,4]),
+                    ([3,1],[1,2],[-1,4]))
+        solve(u,v,a,b) = transpose(hcat(u,v) .// 1) \ [a,b]
+        function area(a,b)
+            x,y,z = solve(i,j,a,b), solve(j,k,b,2), solve(k,i,2,a)
+            det(hcat(y-x,z-x))
+        end
+        @test area(1,1)-area(1,0)-area(0,1)+area(0,0) == 2/det(hcat(i,j) .// 1)
+    end
+    H, R = Diagonal([0,2]), Diagonal([0,1//2])
+    d, j, w = [5,7], [2,3], [0,4]
+    row(t) = j + 2t*w + t^2*H*d
+    exch(t) = 3*dot(row(t),R*row(t))
+    u(t) = exch(t) - 3t^4*dot(d,H*d) - 12t^3*dot(w,d)
+    @test all(u(t)==exch(0)+12t*dot(j,R*w)+6t^2*(21+2dot(w,R*w)) for t in -3:3)
+    @test dot(j,d) == 31 && dot(j,R*H*d) == 21
+end
+@testset "Bilinear exchange and positive loss" begin
+    a = 2//1 + im
+    z = (1+2im)/a
+    @test real((1+2im)*conj(z)) == 2abs2(z)
+    @test real((1+2im)*z) != 2abs2(z)
+    @test a*conj(z) != conj(a*z)
+    power = -1//2 + 3//100
+    @test (power + 1//5)/2 == -27//200
+    @test power + 1//5 == -27//100
+    @test -14 + 2*(-963//800) + 15*(2721//4000) < 0
+end
 ~~~
 
 ## Research provenance
+
+The fixed-mean identity and four distinct slots are developed in R2223, research commit `a4cdac851b1ab39739de13c7d4df7bdfb6fa300a`, building on the elimination in R2072 for a different return. The polynomial stability argument is given directly in Section 7.3. The two-constraint analysis in R2225, research commit `df9bb323b854f92eb9f7682592ace44f8c7503de`, concerns a change of filling in a separate experiment. Its extra hypotheses and records are outside Theorem 1.
 
 The one-return verification corresponds to research revision `b50ee97137b91809f60ff88b2a107e5f1237dcf0`. Its analytical notes cover the mesh (R2196), inverse and transmission (R2197–98), frequency and interior comparison (R2200–01), exterior fields and transport (R2203–04, R2206), volume and decay (R2207, R2209), signed localization (R2211), measurements and uniform calibration (R2212, R2214). All are included as mathematical arguments in the manuscript. The research checkout is unnecessary for reviewing that chain. The extra-region and time-window notes below concern other experiments.
 
@@ -279,10 +358,10 @@ Theorem 3 fixes one early and one late window. The following test concerns a sep
 
 For a check at tree order, write $S$ for the action in local coordinates centered at a nondegenerate stationary point, $X_i$ for reference readings and $v_j$ for constant directions. Suppose that $D_{v_j}X_i$ and $D_{v_j}D_{v_k}S$ are constant through degree two in the coordinates. For $N_j=-D_{v_j}S$, take the stationary value $G(t,u)$ of $S+\sum_i t_i X_i+\sum_j u_jN_j$. Stationarity in direction $v_j$ gives, at the sourced point,
 
-$
+$$
 \partial_{u_j}G
 =\sum_i t_i D_{v_j}X_i-\sum_k u_k D_{v_j}D_{v_k}S .
-$
+$$
 
 The sourced displacement starts at first order. Thus the right side is linear up to terms of degree at least four. Every connected tree of order three or four containing a change $N_j$ vanishes, including repeated changes on the same side. Multilinearity preserves the fourth tree on replacing any subset of readings $X_i$ by $X_i+N_j$. The condition on the paired action derivatives controls the contacts between changes. A condition on the readings alone misses them.
 

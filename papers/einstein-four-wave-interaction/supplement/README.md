@@ -52,7 +52,7 @@ end
 | `strain_metric_check.jl` | 124 | Compares the spin Gram matrix and direct displacement strain. Checks the Hardy and first derivative estimates. |
 | `common_pole_check.jl` | 146 | Checks the inverse and separate Laurent coefficients on a finite moving section. |
 
-The 20 processes passed on 20 December 2026 from a fresh extraction. They reported **6,156 assertions including inherited tests**. The table counts 4,632 after omitting the 1,506 setup assertions run before the final 90 in `common_star_check.jl` and the nine assertions of `lattice_signs_check.jl` repeated inside each of `slab_mesh_check.jl` and `counting_grid_check.jl`. The counts carry no statistical confidence interpretation. Some finite matrix, projection, geometry and rotation controls use floating point. The [additional checks](review.md#additional-exact-checks) use exact arithmetic and give 88 passes separately.
+The 20 processes passed on 20 December 2026 from a fresh extraction. They reported **6,156 assertions including inherited tests**. The table counts 4,632 after omitting the 1,506 setup assertions run before the final 90 in `common_star_check.jl` and the nine assertions of `lattice_signs_check.jl` repeated inside each of `slab_mesh_check.jl` and `counting_grid_check.jl`. The counts carry no statistical confidence interpretation. Some finite matrix, projection, geometry and rotation controls use floating point. The [additional checks](review.md#additional-exact-checks) use exact arithmetic and give 138 passes separately, including source elimination, distinct packets, record changes and three proof checks.
 
 ## Provenance
 

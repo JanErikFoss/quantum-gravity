@@ -2,7 +2,7 @@
 \usepackage[letterpaper,margin=1in,headheight=14pt]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs,array}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Recovering the Einstein Four-Wave Interaction in Lorentzian EPRL Spin Foams: A calibrated fourth cumulant on one prepared family},pdfauthor={Jan Erik Sola Foss},pdfsubject={Boundary stability and the connected four-wave response under refinement}}
+\hypersetup{pdftitle={Recovering the Einstein Four-Wave Interaction in Lorentzian EPRL Spin Foams: A fixed-mean response and its realization on a prepared family},pdfauthor={Jan Erik Sola Foss},pdfsubject={Common displacements, the unconstrained reading and a calibrated detector}}
 \newtheoremstyle{principal}{8pt}{8pt}{\normalfont}{}{\bfseries}{.}{.55em}%
   {\thmname{#1}\thmnumber{ #2}\thmnote{. #3}}
 \theoremstyle{principal}
@@ -37,29 +37,30 @@
 {\LARGE\bfseries Recovering the Einstein Four-Wave Interaction\\[3pt]
 in Lorentzian EPRL Spin Foams\par}
 \vspace{6pt}
-{\large A calibrated fourth cumulant on one prepared family\par}
+{\large A fixed-mean response and its realization on a prepared family\par}
 \vspace{9pt}
 {\large Jan Erik Sola Foss\par}
 \vspace{2pt}
-20 December 2026
+21 December 2026
 \end{center}
 \begin{abstract}
-For each fixed real Barbero--Immirzi parameter $\gamma\ne0$ we construct a refining family of Lorentzian EPRL spin foams whose calibrated connected fourth cumulant converges, after scaling, to the Einstein four-wave tree. The preparation fixes the incident waves at quadratic order. We derive the quartic contact and all three exchanges from the spin phase and bound the contribution from the final surface. The limit is nonzero for suitable packets near right-angle scattering. We calibrate once per mesh from second and third cumulants before selecting the four packets. For the original detector we isolate a displacement exchange whose pole and finite part remain to be tested. The proof uses a fixed spin metric, one return and a joint refinement and large-spin limit.
+For each fixed real $\gamma\ne0$ we construct a refining family of Lorentzian EPRL spin foams for which the scaled fourth derivative at fixed mean of a common spin record converges to the Einstein four-wave tree. The preparation supplies the waves at quadratic order. We derive the quartic contact and three cubic exchanges from the spin phase, control the final boundary and find a nonzero limit near right-angle scattering. The limit is stable under polynomial changes of the record with controlled coefficients and identity linear part. A detector calibrated from lower moments before packet selection realizes the same limit. For the unconstrained readings two displacement terms remain open. The construction uses one return, a fixed spin metric and a joint refinement and large-spin limit.
 \end{abstract}
 
 \section{Main results}\label{sec:question}
-Fix real $\gamma\ne0$. Pair the amplitude in Appendix~\ref{app:family} with its conjugate by summing once over their common final label. Take two early and two late packets separated as in Section~\ref{sec:setup}. Write $\E$ for the Einstein tree \eqref{eq:target}. In \eqref{eq:scales} take mesh $h=L^{-14}$, diameter $D\asymp L$ and spin scale $J=L^{12000}$. The bounds are uniform for $b=c b_0$ with $c$ in a fixed compact interval in $(0,\infty)$.
+Pair the amplitude of Appendix~\ref{app:family} with its conjugate over one shared final label. Fix real $\gamma\ne0$ and two early and two late packets as in Section~\ref{sec:setup}. Write $\E$ for \eqref{eq:target}. In \eqref{eq:scales} take $h=L^{-14}$, $D\asymp L$, $J=L^{12000}$ and $b=c b_0$, uniformly for $c$ in a compact subinterval of $(0,\infty)$.
 
-\begin{theorem}[Boundary stability]\label{th:reg}
-The regular phase contribution \eqref{eq:reg} excludes the displacement exchange. For this contribution and the final surface integral \eqref{eq:future},
-\begin{equation}\label{eq:lead}
- \Reg=\E+o(1),\qquad |J_{\rm fut}|\lesssim D^{-7/100}.
+\begin{theorem}[Response at fixed mean]\label{th:fixed}
+Couple sources $t_i$ to the original readings $X_i$ of \eqref{eq:read}. Adjust the source for the common displacement record $Q_c$ on both histories to keep its mean fixed. The partial Legendre transform \eqref{eq:constraint} satisfies
+\begin{equation}\label{eq:fixed}
+ \frac{J}{h^2}\,\partial_{t_1}\partial_{t_2}\partial_{t_3}\partial_{t_4}
+ W_{\rm fix}(0)=\E+o(1).
 \end{equation}
-The rate applies only to the surface term, up to arbitrarily small power losses. \hfill\mbox{\textit{Proof, p.~\pageref{proof:reg}.}}
+This uses no detector calibration. \hfill\mbox{\textit{Proof, p.~\pageref{proof:fixed}.}}
 \end{theorem}
 
 \begin{theorem}[The original detector]\label{th:read}
-The scaled fourth cumulant separates into the Einstein tree and two possible corrections from displacements of the shared boundary,
+With the record source set to zero, the same readings give
 \begin{equation}\label{eq:reduction}
  \K_L(c):=Jh^{-2}\kappa_4(X_1,X_2,X_3,X_4)
  =\E+\frac{S_L(0)}{c b_0 h^2}+\frac{S'_L(0)}{h^2}+o(1).
@@ -68,7 +69,7 @@ Expand only $S_L$ in \eqref{eq:S} at zero on a fixed mesh. The error is absolute
 \end{theorem}
 
 \begin{theorem}[Calibration before packet selection]\label{th:family}
-Fix one early and one late window. The reading \eqref{eq:apparatus} preserves the linear response, is independent of basis and agrees on overlapping packet lists. For each fixed separated quartet,
+For fixed early and late windows, \eqref{eq:apparatus} preserves the linear response and is independent of basis and packet list. For every fixed separated quartet,
 \begin{equation}\label{eq:caltree}
  Jh^{-2}\kappa_4(\mathbb X_+(A_1),\mathbb X_+(A_2),
                     \mathbb X_-(A_3),\mathbb X_-(A_4))=\E+o(1).
@@ -76,13 +77,16 @@ Fix one early and one late window. The reading \eqref{eq:apparatus} preserves th
 Calibration uses both histories. Each reading acts on one. \hfill\mbox{\textit{Proof, p.~\pageref{proof:family}.}}
 \end{theorem}
 
-\noindent\textbf{Does the original detector recover $\E$?} At two distinct strengths this holds exactly when both corrections in \eqref{eq:reduction} decay (Corollary~\ref{cor:two}). Both tests remain open.
+\noindent\textbf{Does the original detector recover $\E$?} At two distinct strengths this is equivalent to decay of both corrections in \eqref{eq:reduction} (Corollary~\ref{cor:two}). Both tests remain open.
+
+\paragraph{What is held fixed?}
+As the four sources vary, a common displacement can mediate an exchange between pairs of waves. Holding its mean fixed removes precisely this channel in the limit. The record can use interior spins from both histories. Its mean is a derivative of a signed return. No conditioning on a measured outcome is involved.
 
 \paragraph{Why four waves?}
 The fourth cumulant probes both the quartic vertex and propagation between two cubic vertices. Neither is specified by the quadratic preparation. For the Engle--Pereira--Rovelli--Livine amplitude \cite{eprl,barrett,hk}, earlier comparisons include the Lorentzian two-point \cite{bd} and Euclidean three-point \cite{rz} functions, refinement and linearized dynamics \cite{han,hhz,dk}, and Han's quadratic action on a fixed triangulation \cite{heff}, tested by Qu et al.\ \cite{qeff}.
 
 \paragraph{Structure of the proof.}
-Sections~\ref{sec:split}--\ref{sec:boundary} derive Theorem~\ref{th:reg} from the regular inverse and Estimates~\ref{in:transfer}--\ref{in:match}. Theorems~\ref{th:read} and \ref{th:family} successively add Estimates~\ref{in:det} and \ref{in:family}. The appendices prove these estimates for the stated family (guide on p.~\pageref{sec:guide}). For a different preparation they are conditions to verify.
+Sections~\ref{sec:split}--\ref{sec:boundary} establish the regular limit \eqref{eq:lead} using Estimates~\ref{in:transfer}--\ref{in:match}. Section~\ref{sec:measured} adds Estimate~\ref{in:det}, isolates the displacement terms (Theorem~\ref{th:read}) and eliminates the common source (Theorem~\ref{th:fixed}). Only the separate detector construction (Theorem~\ref{th:family}) needs the witness inversion of Estimate~\ref{in:family}. The appendices verify the estimates for this family (guide on p.~\pageref{sec:guide}).
 
 \section{The observable and the continuum target}\label{sec:setup}
 
@@ -190,11 +194,19 @@ For $m_i=(X_i/\sqrt J)'$ at the reference, $Y_i=H^{-1}m_i=R_bm_i$.
 Complete $[E\ U]$ by a basis $Z$ of the section. Congruence by $[E\ U\ Z]$ gives the diagonal blocks $bI$, $\tau A^2+bA$, and $Z^\top(H_0+bD_s)Z$. Inverting and multiplying back proves the identity. Flatness of the readings gives $E^\top m_i=U^\top m_i=0$.
 \end{proof}
 
-Here \emph{regular} always refers to the internal line. All modes are integrated in \eqref{eq:return}. Write $T_3,T_4$ for the signed phase derivatives of orders three and four, without the spin penalties. Put $t_{ij}=T_3[Y_i,Y_j,\cdot]$. The quantity in \eqref{eq:lead} is
+Here \emph{regular} always refers to the internal line. All modes are integrated in \eqref{eq:return}. Write $T_3,T_4$ for the signed phase derivatives of orders three and four, without the spin penalties. Put $t_{ij}=T_3[Y_i,Y_j,\cdot]$. Define the regular phase contribution by
 \begin{equation}\label{eq:reg}
  \Reg=h^{-2}\left\{T_4[Y_1,Y_2,Y_3,Y_4]+
  \sum_{ij|kl\in\pair}t_{ij}^{\top}R_b t_{kl}\right\}.
 \end{equation}
+
+\paragraph{Boundary estimate.}
+The common step in the three theorems is the comparison
+\begin{equation}\label{eq:lead}
+ \Reg=\E+o(1),\qquad |J_{\rm fut}|\lesssim D^{-7/100}.
+\end{equation}
+The power bound, up to arbitrarily small losses, concerns only the final surface term \eqref{eq:future} (proof on p.~\pageref{proof:reg}).
+
 Section~\ref{sec:coercivity} also gives the inverse of the private nonspin block $H_{pp}$. Retain the spins, profiles and shared variables. Write $J_p$ for inclusion of the private slots and $L_r a=(a,-H_{pp}^{-1}H_{pr}a)$ for the stationary lift of retained data. The section constraint involves only spins. In the basis $(L_r,J_p)$ the Hessian is block diagonal, so
 \[
  R_b=L_r R L_r^\top+J_pH_{pp}^{-1}J_p^\top ,
@@ -224,7 +236,7 @@ This averages the four possible masked slots. In particular $Q[w]+Q[1-w]=Q[1]$ e
  3\operatorname{Pol}\big(j(y,y)^\top R j(y,y)\big)=
  \sum_{ij|kl\in\pair}j_{ij}^\top R j_{kl}.
 \]
-Each split occurs eight times, from ordering within and between pairs. Below $V,A_*$ are linear in the labels and $B_*$ is quadratic. Before polarization, estimates on such expressions concern each ordered assignment of the four distinct labels.
+Each split occurs eight times, from ordering within and between pairs. Below $V,A_*$ are linear in the labels and $B_*$ is quadratic. For the tree we extract four distinct labels. The ordered volume bound \eqref{eq:orderedvolume} also applies to the repeated pair used in the loss test of Appendix~\ref{app:back}.
 
 \begin{hyp}[Interior and transfer]\label{in:transfer}
 For disjoint pairs the interior and exterior contributions obey the following bounds.
@@ -285,7 +297,7 @@ At the future, put $F^\pm=(F_1\pm F_2)/2$. In $a_1b_1-a_2b_2=2(a^+b^-+a^-b^+)$ t
  J_{\rm fut}=2\sum_{(C,T^\sharp)}\int(1-\zeta)\,
        \mathcal B(\partial V,C,\partial T^\sharp)\,\dd^4X .
 \end{equation}
-Use $(C,T^\sharp)=((A_*^\sharp)^+,(B_*^\sharp)^-)$ and interchange $A_*,B_*$. Use the parent bounds $K_F,L_F$ in \eqref{eq:budgets} for each field. The form $\mathcal B$ includes each term with $C$ undifferentiated and its one-copy coefficient. Discarded terms cost $\lesssim D^{-1/10}\rho^2$. The direct estimate $\sqrt{\rho D}\,K_C L_F/D\lesssim D^{9/10}\rho$ permits growth. We need control of the differentiated difference.
+Use $(C,T^\sharp)=((A_*^\sharp)^+,(B_*^\sharp)^-)$ and interchange $A_*,B_*$. Use the parent bounds $K_F,L_F$ in \eqref{eq:budgets} for each field. The form $\mathcal B$ includes each term with $C$ undifferentiated and its one-copy coefficient. Discarded terms cost $\lesssim\rho L_A L_B/D=K_AK_B\rho^2/D^2$. The direct estimate $\sqrt{\rho D}\,K_C L_F/D\lesssim D^{9/10}\rho$ permits growth. We need control of the differentiated difference.
 
 \section{One geometric test on both histories}\label{sec:weak}
 
@@ -396,7 +408,7 @@ A fixed invertible frame change keeps the full Euclidean frequency bounded away 
 The multipliers $\Pi,\mathcal W$ commute before localization. Where $\beta$ is active inside the strip, changes outside the $\rho$-scale buffer cost rapid tails by integration by parts in their kernels. Applying $\mathcal W:L^2\to H^1$ to \eqref{eq:synch} thus bounds $\|\Pi W_T-w_0\|_{H^1}\lesssim \rho^4(p+\ell)$ there. Since $\Pi$ commutes with $\beta(s)$, substitution in $T^\sharp=T-\Str(\beta W_T)$ proves \eqref{eq:changed}, including the derivative of $\beta$. Where $\beta$ vanishes identically use \eqref{eq:synch}.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{th:reg}]\phantomsection\label{proof:reg}
+\begin{proof}[Proof of the boundary estimate \eqref{eq:lead}]\phantomsection\label{proof:reg}
 Reflect $C$ and extend $T^\sharp$ by zero \emph{before} applying tangential filters. Its zero trace removes the surface term in its first derivative. We can now pair on full tangential planes.
 
 Split $C$ into $C_0$ at frequencies below a small fixed fraction of the lowest tangential frequency of $V$, and its complement. The latter has two-norm $\lesssim L_C$ by tangential differentiation. It contributes at most $L_C L_F/D$. For $C_0$, the Fourier support of $\partial V\,C_0$ lies in a fixed annulus. Choose $\Pi$ equal to one on the reflected annulus with a margin. We may insert it on $T^\sharp$ in the integral, including normal derivatives. Buffer errors are rapid as in Lemma~\ref{lem:recover}.
@@ -409,7 +421,7 @@ Indeed $\|\nabla C_0\|_2\lesssim L_C$, $\|C_0\|_2\lesssim\sqrt{\rho D}K_C$, and 
 
 For the strain part, $\zeta=0$ on a buffer of the support of $u$. Cut $u$ off tangentially in rapid tails of $V$. Restore the full cubic in $V,C_0,\Str u$ by adding all terms with a derivative on $C_0$. Each costs at most
 \begin{equation}\label{eq:restored}
- \rho^2 L_C L_F/D \lesssim D^{-1/10}\rho^3.
+ \rho^2 L_C L_F/D=K_A K_B\rho^3/D^2.
 \end{equation}
 This step uses the actual tensor coefficients of the Einstein density. To estimate the restored expression let $v=\bar g^{-1}u$. Twice differentiating $\dd I(g)[\Lie_v g]=0$ for a compact displacement gives
 \[
@@ -482,7 +494,7 @@ up to slack. This uses the combined forces, before expanding their products. The
 \[
  a^\top R a'=v^\top a'+g^\top v'+g^\top R g'+o(1)=o(1).
 \]
-The mixed lines with a phase force vanish by the other two transfer bounds. Theorem~\ref{th:reg} applies to what remains on this section. The common term in \eqref{eq:blocks} gives exactly $S_L(b)/(bh^2)$.
+The mixed lines with a phase force vanish by the other two transfer bounds. The boundary estimate \eqref{eq:lead} applies to what remains on this section. The common term in \eqref{eq:blocks} gives exactly $S_L(b)/(bh^2)$.
 
 To obtain \eqref{eq:reduction} expand only the numerator in \eqref{eq:positive}. Since $bP^{15}\to0$, the regular resolvent identity gives
 \[
@@ -522,11 +534,11 @@ All mixed pair means vanish. Only the two quadratic insertions together contribu
 The residue vanishes while the finite limit is $-1/2$.
 
 \subsection{Reading the common term from three-point data}
-Write $x=\sqrt J\,u_{\rm spin}$ for the two straight spin arrays. For real unit $e$ in the common space, insert $M_e=b(D_s E e)^\top x$ and define
+Let $x=\sqrt J\,u_{\rm spin}$ be the two straight spin arrays and $Q_c=E^\top D_s x$ their common displacement record. For real unit $e$ insert $M_e=b e^\top Q_c$ and define
 \begin{equation}\label{eq:third}
  e^\top\widehat W_{ij}=\sqrt J\,\kappa_3(X_i,X_j,M_e).
 \end{equation}
-Since $H^{-1}bD_s E=E$, the tree coefficient is $e^\top W_{ij}(b)$, including both detector Hessians. Assume $\|\widehat W_{ij}-W_{ij}\|\lesssim P^{-200}$ in the full row norm. With $(bh^2)^{-1}\lesssim P^{120}$ and $\|W_{ij}\|\lesssim P^{16}$, the exchange error is $\lesssim P^{-64}$. Hence
+Since $H^{-1}bD_s E=E$, the tree coefficient is $e^\top W_{ij}(b)$, including both detector Hessians. Proposition~\ref{prop:signed} and Sections~\ref{app:calerror} and \ref{sec:primitive} give $\|\widehat W_{ij}-W_{ij}\|\lesssim P^{-200}$ in full row norm. Indeed the third-order error exponent $-1240$ absorbs $30$ for coordinate sums and $45$ for record maps, uniformly in $c$. With $(bh^2)^{-1}\lesssim P^{120}$ and $\|W_{ij}\|\lesssim P^{16}$, the exchange error is $\lesssim P^{-64}$. Hence
 \begin{equation}\label{eq:stat}
  \K_L(c)-\frac{1}{bh^2}\sum_{ij|kl\in\pair}
            \widehat W_{ij}^\top\widehat W_{kl}\longrightarrow \E .
@@ -540,14 +552,62 @@ This subtraction requires spin insertions on both histories, possibly in the int
 \end{equation}
 Here $O_{\rm sl}$ allows the slack of Section~\ref{sec:transfer}. Indeed $D_i$ is affine in $1/c_i$ to this accuracy since $b_0 P^{72}=O(P^{-38})$. Resolving the finite part requires absolute control of the subtraction.
 
+\subsection{Elimination at fixed mean}\label{sec:fixed}
+
+Let $W_L(t,s)$ be the log of \eqref{eq:return} with insertion
+$\exp(\sum_i t_i X_i+s^\top Q_c)$. Use the empty mean at each strength,
+$\mu=\partial_s W_L(0,0)$. Define
+\begin{equation}\label{eq:constraint}
+ \partial_s W_L(t,s(t))=\mu,\quad s(0)=0,\qquad
+ W_{\rm fix}(t)=W_L(t,s(t))-\mu^\top s(t).
+\end{equation}
+Only formal Taylor coefficients through order four are needed. An invertible affine recoding $Q_c\mapsto A Q_c+d$ leaves $W_{\rm fix}$ unchanged since $A^\top s$ replaces $s$ and the two linear terms in $d$ cancel. A nonlinear change requires an estimate.
+
+\begin{proof}[Proof of Theorem~\ref{th:fixed}]\phantomsection\label{proof:fixed}
+Write $\Sigma=\kappa_2(Q_c,Q_c)$. By \eqref{eq:blocks} the tree covariance is $I/b$ and the mixed covariance with $X_i$ is zero. The record is a bounded spin map in the straight chart by $E^\top D_s E=I$ and boundedness of $D_s$. Its raw germ is analytic on the selected chart. Proposition~\ref{prop:signed} and Section~\ref{app:calerror} therefore give
+\[
+ \|\Sigma-b^{-1}I\|+\max_i\|\kappa_2(Q_c,X_i)\|\lesssim P^{-1100}
+\]
+in operator norm. The second-order exponent $-2160$ absorbs the same coordinate and record losses as in \eqref{eq:third}. Hence for large $L$ the source is formally solvable and
+\[
+ \|\Sigma^{-1}-bI\|\lesssim P^{-1320},\qquad
+ v_i=\Sigma^{-1}\kappa_2(Q_c,X_i),\qquad \|v_i\|\lesssim P^{-1210}.
+\]
+
+Put $X_i^\perp=X_i-v_i^\top Q_c$ and $B_{ij}(Z)=\sqrt J\,\kappa_3(Q_c,Z_i,Z_j)$. Then exactly, with all derivatives evaluated at zero,
+\begin{equation}\label{eq:fixedexact}
+ \frac{J}{h^2}\partial_{1234}W_{\rm fix}
+ =\frac{J}{h^2}\kappa_4(X_1^\perp,X_2^\perp,X_3^\perp,X_4^\perp)
+ -\frac1{h^2}\sum_{ij|kl\in\pair}
+ B_{ij}(X^\perp)^\top\Sigma^{-1}B_{kl}(X^\perp).
+\end{equation}
+Indeed substitute $s=z-\sum_i t_i v_i$. This kills the mixed quadratic terms and changes the mean subtraction only by a linear form in $t$. Now $z(t)$ starts in degree two. With $a=\sum_{i,j}t_i t_j B_{ij}(X^\perp)/(2\sqrt J)$ the only fourth-order correction is the stationary value of $z^\top a+z^\top\Sigma z/2$, namely $-a^\top\Sigma^{-1}a/2$. The two orders within each pair and the two orders of the pairs give the three signed contractions.
+
+For any of the four readings and unit record combinations the scaled third costs at most $P^{400}$ and the scaled fourth $Jh^{-2}\kappa_4$ at most $P^{700}$. To see the latter, allow $P^{15}$ for primitive derivatives, $P^{110}$ for the full inverse and $P^3$ for sampling. A sampled leg costs $P^{128}$ and a pair force at most $P^{259}$ including adjoint sampling. With bounded sampled phase derivatives, the exchange in \eqref{eq:tree} costs $P^{10+2\cdot259+110}$ and both contacts cost less. The third uses at most three sampled legs or two legs and a marked Hessian. Proposition~\ref{prop:signed} covers the errors, also with repeated record entries.
+
+Replacing $X^\perp$ by $X$ now costs $\lesssim P^{-510}$ in the scaled fourth and $\lesssim P^{-810}$ in each $B$. In the contraction the latter costs $P^{10-810-110+400}$, and replacing $\Sigma^{-1}$ by $bI$ costs $P^{10+800-1320}$. Since $\widehat W_{ij}=b B_{ij}(X)$, we obtain
+\begin{equation}\label{eq:fixedstat}
+ \frac{J}{h^2}\partial_{1234}W_{\rm fix}
+ =\K_L(c)-\frac{1}{b h^2}\sum_{ij|kl\in\pair}\widehat W_{ij}^\top\widehat W_{kl}
+ +O_{\rm sl}(P^{-510}).
+\end{equation}
+This absolute rate compares two statistics. Equation~\eqref{eq:stat} gives the limit.
+\end{proof}
+
+\paragraph{Which changes of the record preserve the limit?}
+One may replace $Q_c$ by $\sqrt J\,f_L(Q_c/\sqrt J)$ in \eqref{eq:constraint}, using the new empty mean, for polynomials of uniformly bounded degree with $f_L(0)=0$, $f_L'(0)=I$ and uniformly bounded multilinear coefficients in the record norm. Indeed the composed mark still meets condition~\ref{raw:germ} by the bounded spin map and Section~\ref{sec:primitive}. Its polynomial growth on the aperture preserves the cuts in Lemma~\ref{lem:select}. The covariance trees are unchanged. The only new third-tree term in $B_{ij}(X)$ is
+\[
+ f_L''(0)[E^\top D_sY_i,E^\top D_sY_j]=0
+\]
+by \eqref{eq:blocks}. Thus the signed $B$ rows change by $\lesssim P^{-1100}$. The same fourth-order bounds give \eqref{eq:fixedstat} with the original right side, since $h^{-2}bP^{400-1100}\le C P^{-800}$. This stability concerns functions of the record alone. Adding dependence on other spin directions can change the Hessian on two incident legs.
 
 \section{A detector calibrated with lower moments}\label{sec:cal}
 
-The subtraction in \eqref{eq:stat} acts on the final statistic. Here we change each reading on its own history. Both histories enter the calibration.
+Theorem~\ref{th:fixed} uses both histories in a single derivative. We now realize its limit by changing each reading on its own history. Both histories still enter the calibration.
 
 \subsection{Removing the exchange at one strength}
 
-At $b_*=c_*b_0$ let $C_2,C_3,C_4$ denote the tree coefficients of $\kappa_2,\sqrt J\,\kappa_3,J\kappa_4$. Set $\epsilon_J=J^{-1/2}$. For a finite list of targets $X_i$ and the linear record $Q_c=E^\top D_s x$, \eqref{eq:blocks} gives
+At $b_*=c_*b_0$ let $C_2,C_3,C_4$ denote the tree coefficients of $\kappa_2,\sqrt J\,\kappa_3,J\kappa_4$. Set $\epsilon_J=J^{-1/2}$. For a finite list of targets $X_i$ and the same record $Q_c$, \eqref{eq:blocks} gives
 \begin{equation}\label{eq:Qc}
  C_2(Q_c,Q_c)=I/b_*,\quad C_2(Q_c,X_i)=0,\quad
  b_* C_3(Q_c,X_i,X_j)=W_{ij}(b_*).
@@ -593,7 +653,7 @@ Orthogonality of $U_\sigma$ kills the change for three targets. With one record 
 Differentiate \eqref{eq:cal}. Since $B_{\sigma,kl}(t)$ is affine, the derivative of $t B_{\sigma,kl}(t/2)$ is $B_{\sigma,kl}(t)$. For slot $i$ paired with $j$, the quadratic term gives $d_{ij}^\top C_3(U_\sigma,X_k(t),X_l(t))$. The cubic term removes $d_{ij}^\top B_{\sigma,kl}(t)$, the two assignments of $k,l$ canceling the factor $1/2$. What remains is $d_{ij}^\top C_3(Q_c,X_k(t),X_l(t))$. Summing over the two orientations gives $d_{ij}+d_{ji}=-W_{ij}$. Either pair of the split can be differentiated, so the derivative is $-2(1-t)S_L(b_*)/b_*$. Integration proves \eqref{eq:calfour}.
 \end{proof}
 
-At $t=1$ the entire common exchange disappears. The choice is not unique. For $i\ne j$, adding $\epsilon_J^2\lambda(G_j^{\sigma_i})^3/6$ to reading $i$ leaves $C_2,C_3$ unchanged and shifts $C_4$ on $(i,j,j,j)$ by $\lambda$.
+At $t=1$ the entire common exchange disappears.
 
 \subsection{One apparatus for all fixed packet lists}\label{sec:family}
 
@@ -652,14 +712,25 @@ For measured data the inverse perturbation identity bounds the error of $(C^\sig
 Finally $\mathbb X(A)-a^\top\widetilde X=X_{\rm bare}((1-\Pi_L)A)$. Its derivatives are rapid by \eqref{eq:rapid}, even after all polynomial losses. Undo the projections also on the bare tree with the common term removed. Only then apply \eqref{eq:positive} at $c_*$ to the original profiles. Projected packets may have overlapping angular tails.
 \end{proof}
 
-\clearpage
+\paragraph{Ambiguity on four distinct packets.}
+At $c_*$ fix a bounded linear functional $\ell$ on the early and conjugate late profile spaces. Restrict it to the retained basis, with values $\ell_i$. Then $G_\ell^\sigma=\sum_j\ell_jG_j^\sigma$ is basis independent and $C_2(G_\ell^\sigma,X_i)=\ell_i$. Outside the rule \eqref{eq:cal}, add to each fitted reading
+\begin{equation}\label{eq:ambig}
+ \Delta X_i=\frac{\eta h^2}{24J}\ell_i(G_\ell^{\sigma_i})^3,\qquad
+ \Delta(C_4/h^2)=\eta\,\ell_1\ell_2\ell_3\ell_4
+\end{equation}
+for fixed real $\eta$, setting reflected readings by conjugation. The gradient and Hessian are unchanged, hence so are the tree pairs, thirds and common force. The shift follows from four choices of the cubic insertion and six assignments of its factors. Extend by \eqref{eq:apparatus}. Projection tails are rapid against all polynomial losses by \eqref{eq:rapid}. Pairing with a smooth profile supported on four patches can give four nonzero values even for disjoint packets. Thus lower moments alone do not select the fourth tree. This change of instrument leaves \eqref{eq:constraint} for the original readings untouched.
+
 \section{What the comparison determines}\label{sec:limits}
-Near the right-angle example, dropping the contact or any one exchange changes the limiting kernel. The prescribed two-point phase fixes the incident normalization. The third and fourth derivatives that determine the interaction come from the matched spin gradient (Proposition~\ref{prop:vertices}). The observable matters too. Matching the linear response leaves freedom to change a fourth cumulant. Equation~\eqref{eq:cal} specifies that choice without fitting a four-point target.
+Dropping the contact or any one exchange changes the kernel near the right-angle example. The incident normalization comes from the two-point preparation. The third and fourth derivatives come from the matched spin gradient (Proposition~\ref{prop:vertices}). For the specified record, \eqref{eq:constraint} determines the response directly from the original generating function. Equation~\eqref{eq:cal} realizes its limit without fitting a four-point target.
 
 For the original detector the next test is \eqref{eq:twoest}, with the absolute accuracy following \eqref{eq:third}. Repeating a packet loses the separation used in the exchange estimates. Extending the region turns the former output into internal variables. Neither change is covered by the proof. We leave open physical selection of the preparation, spin metric and detector, regulator removal and unitarity.
 
+\clearpage
 \pdfbookmark[1]{Guide to the proofs}{guideproof}
 \section*{Guide to the proofs}\label{sec:guide}
+The proofs share a regular interaction and separate at the common displacement. The detector fit enters only the last proof.
+
+\paragraph{The common calculation.}
 To check the regular limit, start with the two tests in \eqref{eq:twotests}. The same-pair test bounds a positive square. Substituting that bound into the different-pair test controls the complex exchange. Corollary~\ref{cor:checkedreturn} keeps the driven norm in both tests until the last inequality.
 
 \begin{center}
@@ -676,10 +747,18 @@ Boundary fields & At the exit the sum is free and the difference is clamped & \r
 Exterior exchange & Motion of the contact and separation of the two sources & \ref{app:extpol}, p.~\pageref{app:extpol}\\[4pt]
 Return to the wave & Test a complex pairing, then a positive square, before bounding the loss & \ref{app:local}--\ref{app:back}, p.~\pageref{app:local}\\[4pt]
 Original reading & Both marked Hessians enter the clamped force & \ref{sec:orderedmarks}--\ref{sec:clampedforce}, p.~\pageref{sec:orderedmarks}\\[4pt]
+Fixed mean & Elimination of the common source & \ref{sec:fixed}, p.~\pageref{sec:fixed}\\[4pt]
 Calibration & Uniform estimates on both frequency signs & \ref{sec:actualfit}, p.~\pageref{sec:actualfit}\\
 \bottomrule
 \end{tabular}
 \end{center}
+
+\paragraph{Comparing the three responses.}
+Start with \eqref{eq:positive} on p.~\pageref{eq:positive}. Keep $b>0$ in the integral. The original detector retains a displacement exchange. Expanding its numerator gives \eqref{eq:reduction}. Even a vanishing residue can leave a finite shift, as on p.~\pageref{sec:finite}.
+
+For the response at fixed mean, read \eqref{eq:fixedexact} before \eqref{eq:fixedstat}. The former is an exact identity, the latter an estimate after scaling. This comparison uses only the original readings and the joint record.
+
+For the calibrated detector, check \eqref{eq:calfour} at one strength and then the uniform comparison on p.~\pageref{proof:family}. The four readings in \eqref{eq:caltree} act separately. Equation~\eqref{eq:ambig} shows why equality of the lower tree coefficients would be insufficient to infer their fourth.
 
 \clearpage
 \appendix
@@ -712,7 +791,7 @@ The \href{https://github.com/JanErikFoss/quantum-gravity/tree/fb738d517d8c72885f
 \begin{center}\small\texttt{fb738d517d8c72885ff0cc90bbff5c030f67a2ba}.\end{center}
 Extract \texttt{controls.zip}. In the extracted \texttt{113-bulk-tensors} directory run the twenty programs listed in \texttt{README.md} with Julia 1.12.3. Check the metric expansion and refinement powers separately from the right-angle and gauge calculations in Section~\ref{sec:setup}.
 \begin{center}\small\texttt{julia --startup-file=no -t1 -O1 --check-bounds=yes four\_waves\_check.jl}\end{center}
-The stellar subdivision test pairs five clamped columns with fifteen geometric tests. It detects failure of \eqref{eq:open} if open rows are deleted. Other checks cover Section~\ref{sec:finite} and \eqref{eq:cal}. The file \texttt{review.md} gives 88 additional exact checks covering \eqref{eq:twoest}, the pair correction, a repeated-packet example, the unperturbed parent geometries and the free boundary inequality. These tests verify signs, coefficients and finite products. They do not establish uniformity in $L$.
+The stellar subdivision test pairs five clamped columns with fifteen geometric tests. It detects failure of \eqref{eq:open} if open rows are deleted. Other checks cover Section~\ref{sec:finite} and \eqref{eq:cal}. The file \texttt{review.md} gives exact checks of source elimination, the distinct-packet shift, the two-strength test and the geometric and boundary arguments. These tests verify signs, coefficients and finite products. They do not establish uniformity in $L$.
 
 \paragraph{Authorship and use of AI.}
 Jan Erik Sola Foss directed the research. GPT-6.3 through \mbox{OpenAI Codex} assisted extensively with the mathematics, literature review, code and manuscript. Independent specialist review is pending.
