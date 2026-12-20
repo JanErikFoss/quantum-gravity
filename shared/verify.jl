@@ -63,9 +63,10 @@ function assemble(dest; paper=nothing)
     for (path, owner) in inventory()
         isnothing(paper) || owner in ("shared", paper) || continue
         if endswith(path, ".zip")
-            # The local estimates preserve a study tree with notes and partial sources.
-            # Check archive integrity without mixing those files into the flat drivers.
-            if basename(path) == "local-estimates.zip"
+            # These archives preserve relative paths between research directories.
+            # Their supplements give the commands to run after extraction.
+            if basename(path) == "local-estimates.zip" ||
+               (owner == "einstein-four-wave-interaction" && basename(path) == "controls.zip")
                 sevenzip = p7zip_jll.p7zip()
                 run(pipeline(`$sevenzip t $path`; stdout=devnull))
                 println("Archive integrity checked separately: ", relpath(path, ROOT))
