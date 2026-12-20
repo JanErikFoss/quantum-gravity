@@ -389,8 +389,6 @@ For the readings \eqref{eq:read} write $a_i^{(2)},a_i^{(3)}$ for the second and 
 \end{align}
 The Hessians in \eqref{eq:force} matter even when all the linearized readings are unchanged. There is no positivity argument for $S_L$.
 
-\subsection{Which estimates does a measurement add?}
-
 \begin{hyp}[Stationary expansion and measurement bounds]\label{in:det}
 Use the same family as Theorem~\ref{th:reg}. The following assumptions are uniform in the prescribed compact interval of $c$.
 \begin{enumerate}
@@ -410,7 +408,7 @@ For an opposite detector force $a'$ with decomposition $(v',g')$, the products $
 \end{enumerate}
 \end{hyp}
 
-The first item entails control of relative errors in the empty normalization and the connected subtractions. Pointwise stationary phase at fixed complex size would be insufficient. Item 3 separates the localized measurement response from what propagates. In the proposed estimates the local term can have norm of order $h^{-1} L^{3/4-d/2}$, which grows. A small upper bound on the entire raw detector response is therefore not used.
+Item 1 includes the empty normalization and connected subtractions. Item 3 allows $\|v\|_2$ as large as $h^{-1}L^{3/4-d/2}$. A bound on the entire detector response would miss its localization.
 
 \begin{theorem}[Measured reduction]\label{th:read}
 With the hypotheses of Theorem~\ref{th:reg} and Input~\ref{in:det}, the fourth cumulant of the nonlinear readings satisfies
@@ -464,7 +462,7 @@ These conditions imply convergence uniformly throughout the interval.
 Subtract the two instances of \eqref{eq:reduction}. The finite term cancels and $c_1^{-1}-c_2^{-1}\ne0$. Substitute the resulting residue estimate back into either instance. The converse uses the positive lower bound on $c$.
 \end{proof}
 
-Agreement \emph{between} the two readings alone tests the first condition only. In addition, the estimate $\|W_{ij}(0)\|\lesssim (h\sqrt D)^2$ would still allow a scaled pole of order $L^{2-2d+22(d+1)}$. Its positive exponent measures the weakness of this bound. It supplies no lower bound for the signed sum.
+Agreement \emph{between} strengths tests only the residue. Even $\|W_{ij}(0)\|\lesssim(h\sqrt D)^2$ allows a scaled pole of order $L^{2-2d+22(d+1)}$. The signed sum may cancel.
 
 \subsection{A finite part with zero residue}\label{sec:finite}
 An elementary example isolates the second condition. Let $x_0,\ldots,x_5$ be independent centered real Gaussians. Give $x_0$ variance $1/b$, $x_2,x_4$ variance $1/(1+b)$ and $x_5$ variance $1/(2+b)$. The other two variances are arbitrary and positive. Take
@@ -478,54 +476,43 @@ All pair means between distinct readings vanish. In the fourth moment only the p
  =\frac{1}{b(1+b)}\left(\frac1{1+b}-\frac2{2+b}\right)
  =-\frac{1}{(1+b)^2(2+b)} .
 \]
-The residue is identically zero and the finite limit is $-1/2$. Thus an argument which suppresses the residue alone fails already for a Gaussian integral with nonlinear readings. This example determines neither coefficient in the spin foam.
+The residue is zero but the finite limit is $-1/2$. This example tests the criterion without predicting either coefficient in the spin foam.
 
 \subsection{Reading the common term from three-point data}
-Let $x$ denote the two straight spin arrays in units $\sqrt J$, and for a real unit common vector $e$ insert $M_e=b(D_s E e)^\top x$. Assume the normalized third-moment expansion on these histories has row error $\lesssim P^{-200}$ in the following normalization:
+Write $x=\sqrt J\,u_{\rm spin}$ for the two straight spin arrays. For real unit $e$ in the common space, insert $M_e=b(D_s E e)^\top x$ and define
 \begin{equation}\label{eq:third}
  e^\top\widehat W_{ij}=\sqrt J\,\kappa_3(X_i,X_j,M_e).
 \end{equation}
-The insertion is linear in the common chart and $H^{-1}b D_s E=E$. The tree coefficient of \eqref{eq:third} is therefore $e^\top W_{ij}(b)$, with one cubic and both Hessian terms in \eqref{eq:force}. The row error must hold uniformly over the unit sphere, including the real and imaginary components. Since $(bh^2)^{-1}\lesssim P^{120}$ and the rows cost at most $P^{16}$ up to slack, the error in the reconstructed exchange is $o(1)$. Consequently
+Since $H^{-1}bD_s E=E$, the tree coefficient is $e^\top W_{ij}(b)$, including both detector Hessians. Assume $\|\widehat W_{ij}-W_{ij}\|\lesssim P^{-200}$ in the full row norm. With $(bh^2)^{-1}\lesssim P^{120}$ and $\|W_{ij}\|\lesssim P^{16}$, the exchange error is $\lesssim P^{-64}$. Hence
 \begin{equation}\label{eq:stat}
  \K_L(c)-\frac{1}{bh^2}\sum_{ij|kl\in\pair}
            \widehat W_{ij}^\top\widehat W_{kl}\longrightarrow \E .
 \end{equation}
-This statistic uses the original two histories. It requires access to a specified spin insertion on them. It does not identify that insertion with an observation on the final spins alone. Equation~\eqref{eq:stat} changes the statistic, while \eqref{eq:criterion} tests the original fourth cumulant.
+This subtraction requires spin insertions on both histories, possibly in the interior. Only \eqref{eq:criterion} tests the unmodified fourth cumulant.
 
 
 \section{A detector calibrated with lower moments}\label{sec:cal}
 
-The test in \eqref{eq:stat} combines measurements after forming cumulants. We now ask whether one can change each reading on its own history so that its fourth cumulant has the desired regular part. A correction that cancels only the leading pole need not do this. Section~\ref{sec:finite} shows why the finite part matters.
+Can one remove the common exchange within each reading, before forming the fourth cumulant? We first give an exact identity for tree coefficients. We then construct a single apparatus for all fixed packet lists. The calibration uses both histories. Each corrected reading acts on just one.
 
-\subsection{Calibration data at one strength}
-Fix $b_*=c_* b_0$ and a finite independent list of incident profiles together with reflected conjugates, including the four target labels. In this section let $\epsilon_J=J^{-1/2}$. Let $C_2,C_3,C_4$ denote the stationary tree coefficients of $\kappa_2,\epsilon_J^{-1}\kappa_3,\epsilon_J^{-2}\kappa_4$ respectively, all at $b_*$. Thus $C_4$ here has no factor $h^{-2}$. For $Q_c=E^\top D_s x$, Lemma~\ref{lem:split} and the linearity of this record imply
+\subsection{Removing the exchange at one strength}
+
+At $b_*=c_*b_0$ let $C_2,C_3,C_4$ denote the tree coefficients of $\kappa_2,\sqrt J\,\kappa_3,J\kappa_4$. Set $\epsilon_J=J^{-1/2}$. For a finite list of targets $X_i$ and the linear record $Q_c=E^\top D_s x$, \eqref{eq:blocks} gives
 \begin{equation}\label{eq:Qc}
- C_2(Q_c,Q_c)=1/b_*,\quad C_2(Q_c,X_i)=0,\quad
+ C_2(Q_c,Q_c)=I/b_*,\quad C_2(Q_c,X_i)=0,\quad
  b_* C_3(Q_c,X_i,X_j)=W_{ij}(b_*).
 \end{equation}
-The first equality means the identity matrix divided by $b_*$. Calibration can use information from both histories.
+On each history $\sigma$ take witnesses $Z^\sigma$ with gradients killing $E$, such that $C^\sigma_{\mu j}=C_2(Z_\mu^\sigma,X_j)$ is invertible. Then $G^\sigma=(C^\sigma)^{-1}Z^\sigma$ satisfies $C_2(G^\sigma_j,X_k)=\delta_{jk}$ and $C_2(G^\sigma_j,Q_c)=0$.
 
-For each history $\sigma$ suppose we have dual readings $G_j^\sigma$ with
-\[
- C_2(G_j^\sigma,X_k)=\delta_{jk},\qquad C_2(G_j^\sigma,Q_c)=0.
-\]
-One construction uses both frequency signs of the packet list on that history. For witness column $Z^\sigma$, form the \emph{finite} matrix $C^\sigma_{\mu j}=C_2(Z_\mu^\sigma,X_j)$ and set $G^\sigma=(C^\sigma)^{-1} Z^\sigma$.
-
-Here is a sufficient invertibility condition allowing overlapping windows. Suppose that after ordering witnesses and targets the diagonal blocks tend to $H_{\rm ord}$ and $N^\top$, the upper right block tends to zero, and the lower left block stays bounded. Let $N$ be the positive definite Hermitian Gram of the independent profiles in the free norm, and assume
-\[
- (H_{\rm ord})_{ij}=N_{ij}\int_{u<v}\chi_i(v)\chi_j(u)\,\dd u\,\dd v.
-\]
-Exchanging $u,v$ and using the unit integrals gives $H_{\rm ord}+H_{\rm ord}^*=N$. Its smallest singular value is at least $\lambda_{\min}(N)/2$ by taking the real part of the quadratic form. Block elimination gives a uniformly bounded inverse for large $L$. In particular the ordered block for identical windows is $N/2$. Establishing these covariance limits for the prepared family is an additional input.
-
-Take a record $r_\sigma$ on one history whose derivative on the common lift is the identity. For example, if $E_s$ is the spin lift on one copy and $W_s$ its spin metric with $E_s^\top W_s E_s=1/2$ times the identity, use $2E_s^\top W_s x_\sigma$. This record may involve interior spins. Put
+Choose a record $r_\sigma$ on that history with derivative equal to the identity along the common lift, in fluctuation units. For example, if its spin lift satisfies $E_s^\top W_s E_s=I/2$ in the one-copy metric $W_s$, use $2E_s^\top W_s x_\sigma$. All factors vanish at the reference. Set
 \begin{align*}
  U_\sigma&=r_\sigma-\sum_j C_2(r_\sigma,X_j)G_j^\sigma,\qquad V_\sigma=U_\sigma-Q_c,\\
  B_{\sigma,kl}&=C_3(V_\sigma,X_k,X_l),\qquad
  M_{\sigma\nu}=C_2(V_\sigma,V_\nu),\qquad d_{ij}=-W_{ij}(b_*)/2 .
 \end{align*}
-Both $U_\sigma$ and $V_\sigma$ have zero covariance with the targets, and $V_\sigma$ also has zero covariance with $Q_c$. These record symbols are local to this section. Choose the reflected conjugate convention throughout.
+Both $U_\sigma,V_\sigma$ are orthogonal to the targets under $C_2$. Subtracting $Q_c$ also gives $C_2(V_\sigma,Q_c)=0$.
 
-\begin{proposition}[Preservation of the regular fourth]\label{prop:cal}
+\begin{proposition}[Exact removal of the common exchange]\label{prop:cal}
 Let $\sigma_i$ be the history of target $i$. For $0\le t\le1$ define
 \begin{align}
  B_{\sigma,kl}(t)&= B_{\sigma,kl}
@@ -535,18 +522,16 @@ Let $\sigma_i$ be the history of target $i$. For $0\le t\le1$ define
    \sum_{k,l}B_{\sigma,kl}(t/2)\,G_k^\sigma G_l^\sigma\right],
    \quad \sigma=\sigma_i .\label{eq:cal}
 \end{align}
-The $k,l$ sum is ordered. With the usual tree expansion of products of readings vanishing at the reference, $C_2$ and $C_3$ of the targets stay fixed and
+Sum over ordered $k,l$. The corrected targets retain their gradients and their $C_2,C_3$. For any four slots, with $S_L$ formed on those slots,
 \begin{equation}\label{eq:calfour}
  C_4(X_1(t),\ldots,X_4(t))-C_4(X_1,\ldots,X_4)
        =\big((1-t)^2-1\big)\frac{S_L(b_*)}{b_*}.
 \end{equation}
-Every product in the new reading is on a single history. No four-point datum is used in its coefficients.
 \end{proposition}
-
 \begin{proof}
-The corrections leave the gradients unchanged. In a third coefficient a quadratic change $\epsilon_J A D$ contributes the two assignments of $A,D$ to the other two slots by covariance. In a fourth coefficient it contributes a covariance with one partner times a third coefficient with the other two, summed over assignments. A cubic change $\epsilon_J^2 A D F$ contributes the six assignments to three covariances. These rules follow by differentiating the products at the reference. Equivalently, cutting the product vertex in a connected tree gives precisely these partitions.
+In a connected tree, cutting a quadratic product $\epsilon_J AD$ partitions the other slots between $A,D$ in both orders. Thus it contributes products of two covariances to a third coefficient, and a covariance times a third coefficient to a fourth. A cubic product $\epsilon_J^2 ADF$ contributes the six assignments to three covariances. These are the product rules at the common zero.
 
-The quadratic change contains $U_\sigma$, so the three-target coefficient stays fixed. Applying the same rule with one record gives
+The quadratic change contains $U_\sigma$, so its contribution to three targets vanishes. With a record in one slot, the same rules give
 \[
  C_3(V_\sigma,X_k(t),X_l(t))=B_{\sigma,kl}(t),\qquad
  b_* C_3(Q_c,X_k(t),X_l(t))=(1-t)W_{kl}(b_*).
@@ -554,97 +539,70 @@ The quadratic change contains $U_\sigma$, so the three-target coefficient stays 
 Differentiate \eqref{eq:cal}. Since $B_{\sigma,kl}(t)$ is affine, the derivative of $t B_{\sigma,kl}(t/2)$ is $B_{\sigma,kl}(t)$. For slot $i$ paired with $j$, the quadratic term gives $d_{ij}^\top C_3(U_\sigma,X_k(t),X_l(t))$. The cubic term removes $d_{ij}^\top B_{\sigma,kl}(t)$, the two assignments of $k,l$ canceling the factor $1/2$. What remains is $d_{ij}^\top C_3(Q_c,X_k(t),X_l(t))$. Each unordered split occurs four times, giving a derivative $-2(1-t)S_L(b_*)/b_*$. Integration proves \eqref{eq:calfour}.
 \end{proof}
 
-\subsection{One detector across a range of strengths}
-At $t=1$ the scalar in \eqref{eq:calfour} cancels the \emph{whole} common product at the calibration strength. To pass from this finite identity to the signed amplitude one needs uniformity. We state the additional estimates to distinguish the two claims.
+At $t=1$ the entire exchange disappears, including its finite part. Lower moments alone do not select this correction. Adding $\epsilon_J^2\lambda(G_j^\sigma)^3/6$ to one reading preserves its two lower orders and shifts its fourth coefficient with three copies of target $j$ by $\lambda$.
 
-\begin{hyp}[Calibration and stability]\label{in:cal}
-Assume the duals exist as above. Assume absolute $o(1)$ error for the scaled stationary comparison with the product readings, uniformly in $c$. Replacing primitive tree data by the measured second and scaled third cumulants at $c_*$ must change the resulting scaled fourth by $o(1)$. For the detector fixed at $t=1$, assume the following bounds, up to arbitrarily small powers of $P$:
-\begin{enumerate}
-\item The inverse complementary to $E$, including the private block, costs at most $P^{15}$. The external legs cost $P^5$ before sampling and $P^8$ after sampling.
-\item The new pair force costs $P^{25}$ and the new third derivative of the unscaled reading costs $P^{55}$. The phase contact is bounded on unit sampled legs. The same product estimates apply with one regular resolvent insertion on a leg, paying an extra $P^{15}$. Direct weak quartics are negligible on the scaled comparison.
-\end{enumerate}
-\end{hyp}
+\subsection{One apparatus for all fixed packet lists}\label{sec:family}
 
-\begin{corollary}[Conditional calibrated measurement]\label{cor:cal}
-Under Theorem~\ref{th:read} and Input~\ref{in:cal}, the fixed detector $\widetilde X_i=X_i(1)$ satisfies
-\[
- \frac{J}{h^2}\kappa_4(\widetilde X_1,\ldots,\widetilde X_4)
-     =\E+o(1)
-\]
-uniformly for $c$ in the given compact interval. The detector may depend on the packet list and on $L$.
-\end{corollary}
-\begin{proof}
-Use the ideal calibration first. At $c_*$ apply \eqref{eq:calfour} and the first equality of \eqref{eq:reduction}. The new common row vanishes there by \eqref{eq:Qc} and the third-coefficient identity in the proof. Vary $c$ with the coefficients fixed. The resolvent identity on the complement changes a regular leg by at most $O(b_0P^{15})$ times its budget. Thus the new common row costs at most $b_0P^{40}$ up to slack. Its scaled product is bounded by $P^{10+80-110}=P^{-20}$. The complementary exchange changes by at most $P^{10+50+15+15-110}=P^{-20}$. The marked contact changes by at most $P^{10+55+15+15-110}=P^{-15}$, and the phase contact costs less. Apply the uniform error hypotheses to finish.
-\end{proof}
+Deleting a target and refitting the inverse can change the other readings. Instead fix one early and one late envelope and the area convention on each side. Calibrate once per mesh on a space chosen independently of the packets.
 
-The algebra would also preserve an incorrect regular interaction. It fixes the cubic correction by canceling the current third response of the complementary record. Merely keeping the second and third coefficients unchanged would leave the fourth undetermined. For example, adding $\epsilon_J^2\lambda(G_j^\sigma)^3/6$ to a reading changes its fourth coefficient with three copies of target $j$ by $\lambda$ and preserves the two lower orders. Physical selection of a detector therefore requires an argument beyond agreement of the lower moments.
-
-\subsection{Choosing the apparatus before the packets}\label{sec:family}
-
-Recomputing the duals after deleting a target generally changes the other readings. Instead fix one early and one late envelope and the area convention on each side. At each mesh we calibrate on a space of profiles once, using only the early ket and the conjugate late bra as target slots. Reflections of the resulting operators are then fixed by conjugation. There is no separate fit for the reflections.
-
-\paragraph{A finite space approximating every fixed packet.}
-Pass to unweighted coordinates $w^{1/2}A$ for $w(q)=2/(|\gamma|\,|q|)$ in the free norm of Section~\ref{sec:setup}. Put $R=\log L$, $\alpha=1/32$. On $(-2R,2R)^3$ synthesize orthonormal tensor Fourier modes of wave number at most $L^\alpha$ in maximum norm. Follow synthesis by the orthogonal transverse traceless projector $\Pi(q)$ and a smooth cutoff $0\le\lambda\le1$ supported in $1/R<|q|<R$ and equal to one on $2/R\le|q|\le R/2$. Its derivatives cost powers of $R$. Extend by zero. Call the resulting contraction $S$. For the orthogonal Fourier truncation $P_N$ one has
+\paragraph{Profile space.}
+In unweighted coordinates $\sqrt{2/(|\gamma|\,|q|)}\,A$ put $R=\log L$, $\alpha=1/32$. Synthesize orthonormal tensor Fourier modes on $(-2R,2R)^3$ with maximum wave number $L^\alpha$. Apply the transverse traceless projector $\Pi(q)$ and a smooth cutoff $0\le\lambda\le1$ supported in $1/R<|q|<R$, equal to one on $2/R\le|q|\le R/2$, with derivative costs polynomial in $R$. Extend by zero. For this synthesis $S$ and Fourier truncation $P_N$ set
 \[
  SS^*=\lambda\Pi P_N\Pi\lambda,\qquad
  \Pi_L={\bf1}_{[1/2,1]}(SS^*),\qquad
  n=\operatorname{rank}\Pi_L\lesssim(RL^\alpha)^3\lesssim P^r,\quad r=1/25 .
 \]
-Here $*$ is a Hermitian adjoint. The last inequality uses $15\alpha/(d+1)<r$. Return $\Pi_L$ to weighted coordinates by unitary conjugation. This projection changes only the detector.
-
-For each fixed smooth annular packet,
+Here $*$ is a Hermitian adjoint and $15\alpha/(d+1)<r$. Transport $\Pi_L$ back by the unitary weight change. Every fixed smooth annular packet satisfies
 \begin{equation}\label{eq:rapid}
  (1-\Pi_L)A=O(L^{-m})\quad\text{for every fixed }m
 \end{equation}
-in every fixed smooth seminorm. Indeed the error in free norm is bounded by $2\|(1-SS^*)w^{1/2}A\|_2$ by the spectral theorem. Eventually the cutoff is one on the support. The Fourier tail then costs $O_k(L^{-\alpha k})$ for every $k$ by Parseval applied to derivatives. Each unit vector in the retained space has a preimage under $S$ of norm at most $\sqrt2$. Thus its derivatives of order $k$ cost at most $L^{\alpha k}$ times powers of $\log L$ in two-norm, also after changing weights. Interpolation with the rapid error and Sobolev embedding on the zero extensions prove \eqref{eq:rapid}. No eigenvalue spacing at the cutoff is needed.
+in all fixed smooth seminorms. Indeed in unweighted coordinates the spectral theorem gives $\|(1-\Pi_L)f\|_2\le2\|(1-SS^*)f\|_2$. Eventually $\lambda\Pi f=f$ and the omitted Fourier tail costs $O_k(L^{-\alpha k})$ for every $k$ by Parseval. Each retained unit vector has a preimage of norm $\le\sqrt2$ under $S$. Its derivatives of order $k$ thus cost $L^{\alpha k}$ times logarithms in two-norm, also after changing weights. Interpolation and Sobolev embedding on zero extensions prove \eqref{eq:rapid}.
 
-\paragraph{Oriented coordinates.}
-In any orthonormal basis take the $n$ early ket and $n$ conjugate late bra targets $X$. On each history use the two signs of its own window as witnesses. The following input makes explicit the extra cost of increasing the dimension.
+Take an orthonormal basis and use its $n$ early ket and $n$ conjugate late bra readings as targets $X$. Use both frequency signs on each history as witnesses. Set reflected operators by conjugating the fitted readings.
 
-\begin{hyp}[Uniform estimates for the apparatus]\label{in:family}
-Assume the covariance matrices in this order satisfy
+\begin{hyp}[Uniform control of the apparatus]\label{in:family}
+At $c_*$ assume
 \begin{equation}\label{eq:orient}
  C^+=\begin{pmatrix}I/2&0\\ F_+&I\end{pmatrix}+o_{\rm op}(1),\qquad
  C^-=\begin{pmatrix}0&I/2\\ I&F_-\end{pmatrix}+o_{\rm op}(1)
 \end{equation}
-with bounded $F_\pm$. Assume the following estimates for unit profile combinations on the retained space, with the same slack as in Input~\ref{in:cal}.
+with bounded $F_\pm$. For unit profile combinations and the full Euclidean record index, use these bounds uniformly in $c$ unless specified.
 \begin{enumerate}
-\item Keep the leg, inverse, phase contact and insertion bounds of Input~\ref{in:cal}. In powers of $P$, the bare pair force costs $19$, the common row and fixed derivatives of unscaled bare targets and witnesses cost zero, and the record and its derivatives cost $15$. Use Euclidean bounds on the entire record index. The third coefficient with a complementary record is bounded by its propagated gradient against the bare force plus its own Hessian on two legs.
-\item Require the absolute stationary error and the accuracy of replacing tree data by signed lower moments in Input~\ref{in:cal} for this increasing rank and for the extended readings below. The jets of the bare reading of a profile are bounded by polynomial factors times fixed smooth seminorms on the expanding band.
+\item In powers of $P$ the inverse complementary to $E$ including private motions costs $15$, external legs $5$ before sampling and $8$ after, the bare pair force $19$ and its common row zero. Unscaled target and witness derivatives through order three cost zero, record derivatives $15$. The phase contact is bounded on unit sampled legs. The same estimates with one complementary resolvent insertion cost an extra $15$.
+\item At $c_*$ assume operator norm bounds $P^{140},P^{400}$ for primitive $C_2,C_3$ on targets, witnesses and records. For calibration with signed cumulants require absolute errors $\lesssim P^{-1100}$ in these same norms.
+\item Require the absolute scaled stationary error of Input~\ref{in:det}, item 1, for the corrected products below. Bare derivatives depend on fixed smooth profile seminorms with polynomial losses on the growing band.
 \end{enumerate}
 \end{hyp}
 
-The factors $1/2$ in \eqref{eq:orient} are the ordered integrals for identical windows. Entrywise convergence for each fixed pair would not suffice for \eqref{eq:orient}. If both switches were duplicated on the same side, transmission of identical spatial profiles could give repeated columns.
+The half factors in \eqref{eq:orient} correspond to $\int_{u<v}\chi(u)\chi(v)\,\dd u\,\dd v=1/2$. Convergence of individual entries would not imply the required operator bounds.
 
-\begin{theorem}[One calibration for every fixed separated quartet]\label{th:family}
-Use the hypotheses of Theorem~\ref{th:read} for the original fixed separated profiles and Input~\ref{in:family} for the apparatus. Write $Y=X(1)$ from \eqref{eq:cal} on the oriented coordinates. For a profile $A$ let $a$ be its $\Pi_L A$ coefficients in the early slots, or their conjugates in the late slots, zero elsewhere. Set
+\begin{theorem}[Calibration before packet selection]\label{th:family}
+Assume the hypotheses of Theorem~\ref{th:read} on the original separated profiles and Input~\ref{in:family} on the apparatus. Put $\widetilde X=X(1)$ using tree data or the indicated signed cumulants at $c_*$. For a profile $A$, let $a$ be the coefficients of $\Pi_L A$ in the early slots or their conjugates in the late slots, zero elsewhere. Use
 \begin{equation}\label{eq:apparatus}
- \mathbb X(A)=X_{\rm bare}(A)+a^\top(Y-X).
+ \mathbb X(A)=X_{\rm bare}(A)+a^\top(\widetilde X-X).
 \end{equation}
-This prescription is independent of the basis and exactly consistent under restriction to sublists at each sufficiently large mesh. The gradients are the original ones. For every fixed separated quartet, with the apparatus fixed before choosing the quartet,
+The reading is basis independent, retains its gradient and agrees exactly on overlapping lists. For every fixed separated quartet, uniformly over the prescribed strengths,
 \[
  J h^{-2}\kappa_4(\mathbb X_+(A_1),\mathbb X_+(A_2),
-                    \mathbb X_-(A_3),\mathbb X_-(A_4))=\E+o(1)
+                    \mathbb X_-(A_3),\mathbb X_-(A_4))=\E+o(1).
 \]
-uniformly over the prescribed strengths.
 \end{theorem}
 \begin{proof}
-Block inversion and a Neumann series in \eqref{eq:orient} give bounded inverses. Proposition~\ref{prop:cal} uses the two dual identities separately on each history, so it applies to this oriented list. Under a side-preserving coordinate change $T_0$ of targets and $A_\sigma$ of witnesses, $C^\sigma$ becomes $A_\sigma C^\sigma T_0^\top$. Thus $G^\sigma$ becomes $T_0^{-\top}G^\sigma$ and $U_\sigma$ stays fixed. Each of $d$ and $B_\sigma(t/2)$ transforms by $T_0$ on the left and $T_0^\top$ on the right. Contracting gives $Y\mapsto T_0Y$, proving invariance in \eqref{eq:apparatus} even for complex bases. This argument also holds with exact lower moments. The correction is at least quadratic and its evaluation uses only the given profile and the precomputed apparatus. The early map is linear, the late one conjugate-linear.
+Block inversion in \eqref{eq:orient} gives uniformly bounded inverses. Under side-preserving target changes $T_0$ and witness changes $A_\sigma$, $C^\sigma$ becomes $A_\sigma C^\sigma T_0^\top$ and $G^\sigma$ becomes $T_0^{-\top}G^\sigma$. Thus $U_\sigma$ stays fixed and each of $d,B_\sigma(t/2)$ transforms by $T_0$ and $T_0^\top$ on its two slots. Contraction gives $\widetilde X\mapsto T_0\widetilde X$, also with measured cumulants. Equation~\eqref{eq:apparatus} depends only on the given profile. Its correction starts at quadratic order.
 
-Count powers of $P$ for a unit target, taking it as a basis vector on its side. The record subtraction costs at most $u=20+r$, since its coefficient costs $15+5$ and there are $O(P^r)$ duals. The arrays $B,M$ cost at most $u+15+19$ and $2u+15$ respectively. Indeed a propagated $V$ costs $u+15$ and the record Hessian on two legs costs $u+10$. The quadratic correction has one sum and the cubic has three. The corrected Hessian, third derivative and full pair force therefore cost at most
-\[
- 20+2r,\qquad 55+5r,\qquad 25+2r
-\]
-respectively. By multilinearity the estimates hold on unit combinations in each free slot. Repeating the comparison in Corollary~\ref{cor:cal} with these powers bounds the scaled common product, complementary exchange change and marked contact change by
-\[
- P^{-20+4r},\qquad P^{-20+4r},\qquad P^{-15+5r}
-\]
-up to slack. All tend to zero. This compares the calibrated tree with the bare tree after deleting the common exchange at $c_*$. It requires no control of the latter by a constant.
+First use tree data. Count powers of $P$ on unit targets. The record subtraction costs $u=20+r$ from $15+5$ and one sum. The arrays $B,M$ cost $u+15+19$ and $2u+15$ at most. Indeed $V$ has no common leg, and its own Hessian on two external legs costs $u+10$. Counting one sum for the quadratic term and three for the cubic gives exponents $20+2r$, $55+5r$, $25+2r$ for the corrected Hessian, third derivative and pair force.
 
-Finally $\mathbb X(A)-a^\top Y=X_{\rm bare}((1-\Pi_L)A)$. By \eqref{eq:rapid} the omitted jets are rapid, even after paying polynomial costs for a full inverse of order $P^{110}$ and $h^{-2}$. The same argument removes the projections from the bare tree with the common exchange deleted. Only now apply the first comparison in Theorem~\ref{th:read} to the original separated profiles at $c_*$. Their projections can have overlapping angular tails. Applying the separated limit directly to them would be unjustified.
+At $c_*$ Proposition~\ref{prop:cal} removes the common exchange and gives zero common row. Hold the coefficients fixed. By the resolvent identity, changing $c$ costs at most $b_0P^{15}$ relative to each complementary bound. Thus the common row costs $b_0P^{40+2r}$. Since $h^{-2}\le P^{10}$, the scaled common product, change of complementary exchange and change of marked contact cost respectively
+\[
+ P^{10+2(40+2r)-110},\quad
+ P^{10+2(25+2r)+30-110},\quad P^{10+55+5r+30-110}.
+\]
+All decay. The phase contact uses four sampled legs and costs less.
+
+For measured data the inverse perturbation identity bounds the error of $(C^\sigma)^{-1}$ by $\lesssim P^{-1100}$. Hence the coefficients of $V$ in primitive readings change by at most $P^{-960}$ up to slack and have size $\lesssim P^{20+r}$. Expanding $B,M$ uses at most two such coefficients and one primitive moment. Even allowing $P^{10}$ for the sums, the errors cost at most $P^{-960+21+400+10}$. In \eqref{eq:cal} the other factors are bounded duals and $d$, with errors $\lesssim P^{-1100}$, or a record in the quadratic term. The resulting unscaled derivative errors are $\lesssim P^{-500}$ through order three. As gradients stay fixed, \eqref{eq:tree} absorbs these errors even with a full inverse of order $P^{110}$.
+
+Finally $\mathbb X(A)-a^\top\widetilde X=X_{\rm bare}((1-\Pi_L)A)$. Its derivatives are rapid by \eqref{eq:rapid}, even after all polynomial losses. Undo the projections also on the bare tree with the common term removed. Only then apply \eqref{eq:reduction} at $c_*$ to the original profiles. Projected packets may have overlapping angular tails.
 \end{proof}
-
-The quantifier is pointwise in the quartet. This construction gives neither uniform scattering estimates over all unit packets nor convergence in operator norm of the detector. The calibration still depends on the preparation, record, windows and mesh.
 
 \section{What remains to be established}\label{sec:limits}
 
