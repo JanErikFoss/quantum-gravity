@@ -714,8 +714,8 @@ Proposition~\ref{prop:cal} is finite algebra. Check Input~\ref{in:family} for ar
 
 \clearpage
 \section*{Reproducibility}
-The \href{https://github.com/JanErikFoss/quantum-gravity/tree/1825529e553ad15fd33d7c4ab05c1919f41f08b9/papers/einstein-four-wave-interaction/supplement}{\textbf{companion files and review guide}} are in \texttt{JanErikFoss/quantum-gravity}, directory \texttt{papers/einstein-four-wave-interaction/supplement/}, at commit
-\begin{center}\small\texttt{1825529e553ad15fd33d7c4ab05c1919f41f08b9}.\end{center}
+The \href{https://github.com/JanErikFoss/quantum-gravity/tree/d61ace808925c1e8c85d98f3585fea813cc8cc65/papers/einstein-four-wave-interaction/supplement}{\textbf{companion files and review guide}} are in \texttt{JanErikFoss/quantum-gravity}, directory \texttt{papers/einstein-four-wave-interaction/supplement/}, at commit
+\begin{center}\small\texttt{d61ace808925c1e8c85d98f3585fea813cc8cc65}.\end{center}
 Extract \texttt{controls.zip}. In the extracted \texttt{113-bulk-tensors} directory run the eight programs listed in \texttt{README.md} with Julia 1.12.3. Start with the right-angle and gauge checks in Section~\ref{sec:setup}.
 \begin{center}\small\texttt{julia --startup-file=no -t1 -O1 --check-bounds=yes four\_waves\_check.jl}\end{center}
 The stellar subdivision test pairs five clamped columns with fifteen geometric tests. It detects failure of \eqref{eq:open} if open rows are deleted. Other checks cover Section~\ref{sec:finite} and \eqref{eq:cal}. The file \texttt{review.md} gives 60 additional exact checks of \eqref{eq:twoest}, the pair correction and the reflected example. These tests verify signs, coefficients and finite products. They do not establish uniformity in $L$.
