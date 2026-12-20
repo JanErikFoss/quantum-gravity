@@ -1,23 +1,23 @@
-# The Einstein Four-Wave Interaction from Lorentzian EPRL Spin Foams
+# When Lorentzian EPRL Spin Foams Preserve the Einstein Four-Wave Interaction
 
-*A conditional refinement theorem for the regular phase contribution*
+*A conditional boundary theorem and a test for nonlinear detectors*
 
 Jan Erik Sola Foss · 20 December 2026 · Draft for mathematical review
 
-**[Read the paper](the-einstein-four-wave-interaction-from-lorentzian-eprl-spin-foams.pdf)** · [LaTeX source](supplement/latex/the-einstein-four-wave-interaction-from-lorentzian-eprl-spin-foams.tex) · [Reproduce the checks](supplement/README.md) · [Proof guide](supplement/review.md)
+**[Read the paper](when-lorentzian-eprl-spin-foams-preserve-the-einstein-four-wave-interaction.pdf)** · [LaTeX source](supplement/latex/when-lorentzian-eprl-spin-foams-preserve-the-einstein-four-wave-interaction.tex) · [Reproduce the checks](supplement/README.md) · [Proof guide](supplement/review.md)
 
 A wave can have zero value at a boundary and still have a nonzero normal derivative. When an amplitude and its conjugate share a final geometry, this distinction matters even for measurements in the interior. The paper tests both histories with a common geometric variation to control the remaining boundary term.
 
-The single PDF keeps the main argument on pages 1–16. **Page 17 maps the proofs and remaining assumptions.** Appendices A–E on pages 18–38 derive sufficient estimates for the five inputs. Page 39 lists the computational checks and references.
+**Page 1 states all three theorems and links to their proofs.** Pages 2–16 develop the argument. Page 17 maps the proofs and remaining assumptions. Appendices A–E on pages 18–38 derive sufficient estimates for the five inputs. Page 39 lists the computational checks and references.
 
 ## Reading the results
 
 | Question | Result | Scope |
 | --- | --- | --- |
-| Does the regular interaction retain the Einstein contact and all three exchanges? | Theorem 5, Sections 4–6 | Conditional on interior transfer, graph estimates and geometric reconstruction through the shared surface. |
-| Does the original nonlinear detector see that answer? | Theorem 6 and Corollary 7, Section 7 | The pole and the finite correction must both vanish. Equation (7.9) separates them using third moments at two positive strengths. |
-| Can a calibrated detector retain the interaction? | Proposition 8, Section 8.1 | An exact finite identity removes the entire common exchange using second and third moments. It preserves the rest of the tree. |
-| Can the detector be set up before the packets are chosen? | Theorem 9, Section 8.2 | For fixed early and late settings the readings agree exactly on overlapping lists. Convergence for every fixed separated quartet requires additional uniform control as the calibration space grows. |
+| Does the regular interaction retain the Einstein contact and all three exchanges? | Theorem 1, Sections 4–6 | Conditional on interior transfer, graph estimates and geometric reconstruction through the shared surface. |
+| Does the original nonlinear detector see that answer? | Theorem 2 and Corollary 8, Section 7 | The pole and the finite correction must both vanish. Equation (7.9) separates them using third moments at two positive strengths. |
+| Can a calibrated detector retain the interaction? | Proposition 9, Section 8.1 | An exact finite identity removes the entire common exchange using second and third moments. It preserves the rest of the tree. |
+| Can the detector be set up before the packets are chosen? | Theorem 3, Section 8.2 | For fixed early and late settings the readings agree exactly on overlapping lists. Convergence for every fixed separated quartet requires additional uniform control as the calibration space grows. |
 
 Corollary 16 on page 35 gives a further conditional result. A particular seminorm of the corrected exterior response tends to zero. It does not measure shared displacements, so the conclusion leaves the original detector test open.
 
@@ -32,7 +32,7 @@ The [review guide](supplement/review.md) identifies the dependencies that need i
 To rebuild the PDF, keep all six files in [the LaTeX directory](supplement/latex) together. From that directory run
 
 ~~~sh
-tectonic the-einstein-four-wave-interaction-from-lorentzian-eprl-spin-foams.tex
+tectonic when-lorentzian-eprl-spin-foams-preserve-the-einstein-four-wave-interaction.tex
 ~~~
 
 The review build used Tectonic 0.15.0. The command writes the rebuilt PDF beside the source. The reader copy is at the top of this paper folder.
