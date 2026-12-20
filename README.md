@@ -10,7 +10,7 @@ Can a Lorentzian spin foam reproduce the interaction of four gravitational waves
 
 ### [Recovering the Einstein Four-Wave Interaction in Lorentzian EPRL Spin Foams](papers/einstein-four-wave-interaction/README.md)
 
-**[PDF](papers/einstein-four-wave-interaction/recovering-the-einstein-four-wave-interaction-in-lorentzian-eprl-spin-foams.pdf)** · 21 December 2026 · [Supplement](papers/einstein-four-wave-interaction/supplement/README.md) · [Proof guide](papers/einstein-four-wave-interaction/supplement/review.md)
+**[PDF](papers/einstein-four-wave-interaction/recovering-the-einstein-four-wave-interaction-in-lorentzian-eprl-spin-foams.pdf)** · 21 December 2026 · [Supplement](papers/einstein-four-wave-interaction/supplement/README.md) · [Proof guide](papers/einstein-four-wave-interaction/supplement/review.md) · [alphaXiv v1](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-einstein-four-wave-interactionv1)
 
 **A fourth derivative at fixed mean of a common spin record recovers the quartic contact and all three exchanges of the Einstein tree.** The result holds for four separated wave packets in a joint refinement and large-spin limit at fixed real $\gamma\ne 0$. A detector calibrated from lower moments gives the same limit. Two displacement terms remain unresolved for the original unconstrained detector.
 
