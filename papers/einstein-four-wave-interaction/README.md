@@ -1,6 +1,6 @@
 # The Einstein Four-Wave Interaction from Lorentzian EPRL Spin Foams
 
-*Convergence of the Regular Phase Contribution under Refinement*
+*A conditional refinement theorem for the regular phase contribution*
 
 Jan Erik Sola Foss · 20 December 2026 · Draft for mathematical review
 
@@ -17,10 +17,12 @@ A wave can have zero value at a boundary and still have a nonzero normal derivat
 | Can a calibrated detector retain the interaction? | Proposition 8, Section 8.1 | An exact finite identity removes the entire common exchange using second and third moments. It preserves the rest of the tree. |
 | Can the detector be set up before the packets are chosen? | Theorem 9, Section 8.2 | For fixed early and late settings the readings agree exactly on overlapping lists. Convergence for every fixed separated quartet requires additional uniform control as the calibration space grows. |
 
+Section 9 gives a Gaussian example in which two histories share a spin record at the output and can differ once that surface becomes internal. The example tests rotated channels. It leaves the unmodified interaction open.
+
 The initial state is calibrated using a continuum two-point response. No four-point value is supplied to the detector. The calculation leaves the selection of a physical state and observable open.
 
 ## Version and review
 
-The article and appendices form one PDF. The exact [companion archive](supplement/controls.zip) and its instructions are in papers commit `b7343e9a934e5b9f1ddf2b30d697a9546d26e6ac`. The tests use Julia 1.12.3. The proof guide distinguishes estimates taken as inputs from implications proved in this draft.
+The PDF contains the hypotheses and proofs. The [review guide](supplement/review.md) collects auxiliary estimates and checks for the microscopic inputs. The exact [companion archive](supplement/controls.zip) and its instructions are in papers commit `1826002420240ba3452ba1363eae9b374c2e62ec`. The tests use Julia 1.12.3.
 
 Jan Erik Sola Foss directed the project with extensive assistance from GPT-6.3 through OpenAI Codex. Independent specialist review is pending.

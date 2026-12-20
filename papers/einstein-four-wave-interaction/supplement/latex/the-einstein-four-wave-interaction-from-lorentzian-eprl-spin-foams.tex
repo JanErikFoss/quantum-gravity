@@ -2,7 +2,7 @@
 \usepackage[letterpaper,margin=1in,headheight=14pt]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={The Einstein Four-Wave Interaction from Lorentzian EPRL Spin Foams: Convergence of the Regular Phase Contribution under Refinement},pdfauthor={Jan Erik Sola Foss},pdfsubject={Conditional analysis of the connected four-wave response}}
+\hypersetup{pdftitle={The Einstein Four-Wave Interaction from Lorentzian EPRL Spin Foams: A conditional refinement theorem for the regular phase contribution},pdfauthor={Jan Erik Sola Foss},pdfsubject={Conditional analysis of the connected four-wave response}}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -33,40 +33,32 @@
 {\LARGE\bfseries The Einstein Four-Wave Interaction\\[3pt]
 from Lorentzian EPRL Spin Foams\par}
 \vspace{7pt}
-{\large Convergence of the Regular Phase Contribution under Refinement\par}
+{\large A conditional refinement theorem for the regular phase contribution\par}
 \vspace{11pt}
 {\large Jan Erik Sola Foss\par}
 \vspace{3pt}
 20 December 2026
 \end{center}
 \begin{abstract}
-Does the interaction of four gravitational wave packets survive the passage from a periodic interior to a finite spin foam with a shared final boundary? We study the scaled connected fourth cumulant of two early and two late curvature readings in a prepared Lorentzian EPRL amplitude. Under explicit reconstruction, localization and stationary expansion hypotheses, the regular phase contribution converges to the Einstein contact term and all three exchange channels at fixed real $\gamma\ne0$. The key estimate uses one geometric variation on both histories. Retaining the open hinges gives a weak field equation across the final surface and removes a boundary contribution that a trace bound alone allows to grow. For nonlinear deficit readings, additional estimates reduce the discrepancy from the Einstein tree to one common displacement exchange. Its pole and finite part must both disappear for agreement at two regulator strengths. We give a test in terms of third cumulants. Using only second and third moments we also construct a detector that can be calibrated before the packets are chosen. Under additional uniform estimates it recovers the Einstein tree for every fixed separated quartet. Whether the original reading does so remains open.
+Do four gravitational wave packets interact as in Einstein gravity when a Lorentzian EPRL amplitude and its conjugate share a final geometry? For a prepared family at fixed real $\gamma\ne0$, we prove a conditional transfer theorem. Given the interior Einstein interaction and explicit localization and reconstruction bounds, the regular phase contribution retains the contact term and all three exchanges under refinement. A common variation of the two histories controls the normal derivative at the final surface. For nonlinear curvature readings, further estimates isolate a possible discrepancy in one displacement exchange. Agreement with Einstein gravity at two weak weights requires both its pole and its finite part to vanish. We construct a detector calibrated with second and third moments before the packets are chosen. Under uniform bounds it recovers the Einstein value for every fixed separated quartet. The unmodified detector remains an open test.
 \end{abstract}
 
-\section{Which part of the interaction survives?}\label{sec:question}
+\section{The boundary problem}\label{sec:question}
 
-A pair of free gravitational waves fixes a normalization. Four waves test the coupling. In the Einstein action a local fourth derivative and two third derivatives joined by an inverse Hessian enter with a fixed relative sign. There are three ways to pair the four waves. Dropping even one exchange generally spoils the cancellation under a linearized change of coordinates.
+The Einstein four-wave interaction combines a local contact with three pair exchanges. An internal line can leave the region where all four packets meet. In a spin foam the amplitude and its conjugate share the final geometry, so their fields can agree there while their normal derivatives differ. Can that difference change the interaction measured in the interior?
 
-A second cancellation is needed on a finite region. An amplitude and its conjugate are summed over a common final geometry. A field on the two copies can have the same boundary value and different normal derivatives. A surviving surface contribution can therefore change an interaction measured well inside the region. We ask whether the interior calculation survives this test.
-
-Write $\K_L(c)=J h^{-2}\kappa_4(X_1,X_2,X_3,X_4)$ for the normalized connected measurement. The mesh spacing is $h$, the spin scale is $J$, and $c$ multiplies a weak quadratic weight $b_0$ on spins. For the original readings the two conditional comparisons are
+Let $\K_L(c)=Jh^{-2}\kappa_4(X_1,X_2,X_3,X_4)$ be the connected response of two early and two late curvature readings. At spin scale $J$, mesh spacing $h$ and weak spin weight $b=c b_0$, we obtain two conditional comparisons
 \begin{align}
  \Reg&=\E+o(1),\label{eq:lead}\\
  \K_L(c)&=\E+\frac{S_L(0)}{c b_0 h^2}+\frac{S'_L(0)}{h^2}+o(1).
  \label{eq:reading}
 \end{align}
-Here $\Reg$ is the part with linear measurement vertices and regular internal propagation. The four external legs are solutions on the paired geometry. The target $\E$ uses the same incident normalization. $S_L$ is a signed bilinear contraction of responses to shared displacements. The prime differentiates in the weak weight $b=c b_0$ at fixed geometry.
+Here $\E$ is the Einstein tree, $\Reg$ uses linear readings and a regular internal line, and $S_L$ pairs forces on shared displacements. The prime differentiates in $b$ at fixed geometry.
 
-\paragraph{Status of the argument.}
-Theorem~\ref{th:reg} derives \eqref{eq:lead} from three finite-region inputs. Theorem~\ref{th:read} adds measurement bounds for \eqref{eq:reading}. Establishing all these inputs uniformly for the microscopic sum remains open.
+Theorem~\ref{th:reg} proves \eqref{eq:lead} from Inputs~\ref{in:transfer}--\ref{in:match}. The key is to vary the final geometry on both histories while keeping the open hinges. Input~\ref{in:det} adds the measurement estimates for Theorem~\ref{th:read} and \eqref{eq:reading}. Theorem~\ref{th:family} uses Input~\ref{in:family} for a different, calibrated reading. Establishing the inputs uniformly for the microscopic sum remains open.
 
-\paragraph{Changing the reading.}
-Section~\ref{sec:cal} treats a separate question. Can lower moments determine a detector whose fourth cumulant retains the regular interaction? We prove a finite tree identity for this construction and give sufficient bounds for the same detector to work at several weak weights. Calibration uses both histories. Each new reading acts on one history. Theorem~\ref{th:family} gives conditions for choosing the apparatus independently of the requested packets.
-
-\paragraph{Context.}
-The EPRL vertex \cite{eprl} and Lorentzian four-simplex asymptotics \cite{barrett} motivate comparison with the Regge action. The integral formulation of Han and Krajewski \cite{hk} identifies geometric critical data on a complex. Bianchi and Ding \cite{bd} compare a Lorentzian two-point function with Regge calculus in a combined large-spin and small-$\gamma$ limit. Rovelli and Zhang \cite{rz} study a Euclidean three-point function. Here $\gamma$ is fixed and nonzero.
-
-The simultaneous semiclassical and continuum limit studied by Han \cite{han}, the linearized response of Han, Huang and Zipfel \cite{hhz}, and the analysis of area degrees of freedom by Dittrich and Kogios \cite{dk} address different parts of this comparison. We ask whether interactions reconstructed in a periodic region persist when the internal line reaches the exterior and both copies meet at the output. A local Einstein symbol by itself cannot settle that question.
+\paragraph{Relation to earlier work.}
+The EPRL vertex, Lorentzian asymptotics and geometric critical data \cite{eprl,barrett,hk} motivate the Regge comparison. Earlier correlator calculations include a Lorentzian two-point function at small $\gamma$ \cite{bd} and a Euclidean three-point function \cite{rz}. Work on semiclassical refinement \cite{han}, linearized propagation \cite{hhz} and area degrees of freedom \cite{dk} motivates our question about the nonlinear response at fixed $\gamma$. We take the interior comparison as input and study its survival at a shared output.
 
 \section{The observable and the continuum target}\label{sec:setup}
 
@@ -77,7 +69,7 @@ Use the flat metric $\bar g=\operatorname{diag}(1,1,1,-1)$ in coordinates $(x,t)
  \int \frac{2 A(q)}{|q|^2}
  e^{\ii q\cdot x-\ii\epsilon |q|t}\frac{\dd^3q}{(2\pi)^3}.
 \end{equation}
-The real smooth envelope $\chi$ has compact support and integral one. The two ket envelopes are supported at negative scaled times away from zero. The two bra envelopes are supported at positive scaled times away from zero, and their insertions are conjugated. In the all-incoming convention,
+Each real smooth envelope has integral one and compact support away from zero, at negative times on the ket and positive times on the bra. Conjugate the bra insertions. With all momenta incoming,
 \[
  (s_1,s_2,s_3,s_4)=(\epsilon,\epsilon,-\epsilon,-\epsilon),\quad
  k_i=(q_i,-s_i|q_i|),\quad
@@ -86,7 +78,7 @@ The real smooth envelope $\chi$ has compact support and integral one. The two ke
  \overline{A_i(-q)}&i=3,4.
  \end{cases}
 \]
-Extend each polarization by zero in the time direction. We require fixed angular separation, clearance of the packet tubes at the detectors, and $|(k_i+k_j)^2|\ge \delta_{\rm ang}>0$ on every pair of supports. This excludes forward and collinear singularities. The amplitude contractions are complex bilinear. Conjugation has already been applied to the late labels.
+Set time components to zero. Require separated angular supports, clearance of the packet tubes at the detectors, and $|(k_i+k_j)^2|\ge\delta_{\rm ang}>0$ on each pair of supports. This excludes forward and collinear singularities. All amplitude contractions are bilinear in the displayed labels.
 
 Let $I_n$ be the $n$th variation at $\bar g$ of $\frac12\int\sqrt{|\det g|}\operatorname{Scal}(g)\,\dd^4X$, in Fourier space with the momentum delta removed. Use the multilinear derivative without a factorial. Write $I_{3,ij}$ for the covector with legs $a_i,a_j$, and $I_2^-$ for the inverse on the quotient by linearized displacements at the exchanged momentum. With $\pair=\{12|34,13|24,14|23\}$ define
 \begin{align}
@@ -105,9 +97,7 @@ Consider triangulated Lorentzian four-balls near a flat development, with a peri
  \frac{\sum_\lambda B_\lambda[F_+]\,\overline{B_\lambda[F_-]}}
  {\sum_\lambda |B_\lambda[1]|^2}.
 \end{equation}
-Products on one history are inserted inside the corresponding amplitude. Assume a nonzero denominator. Connected moments are derivatives of the logarithm of the normalized generating functional at zero sources, with the same pairing throughout.
-
-The experiment uses real group and spinor integrations in fixed local apertures, the admissible half-integer spin sums with their parity constraints, and a fixed rounded rim. The output sum includes every allowed shared label. The stationary comparison uses the unrounded reference. There is no removal of the apertures or sum over triangulations in this assertion.
+Form products inside each amplitude. Assume a nonzero denominator and take connected moments by logarithmic source derivatives at zero. Keep the real group and spinor integrations in fixed local apertures, admissible half-integer spins with parity constraints, every allowed shared label and a rounded rim. Expand at the unrounded reference. The apertures stay fixed along a prescribed sequence of triangulations.
 
 For a local reading, recover each squared edge length once from a designated incident simplex using its regular ten-area inverse. Reuse it on all incident hinges. Take the oriented angle deficit on the branch vanishing at the flat reference and form the electric components of the hinge curvature with fixed reference tensors and areas. Center a hinge with barycenter $c_f$ by distributing it to nearby period sites with weights $\lambda_{fm}$ obeying $\sum_m\lambda_{fm}=1$ and $\sum_m\lambda_{fm} x_m=c_f$. Let $\mathcal D_n$ denote the resulting electric tensor at site $n$ divided by the period volume $V_0$. With $s(n)=j_f(n)/J$ for a fixed triangle type and $s_0>0$ its reference ratio, read
 \begin{equation}\label{eq:read}
@@ -125,7 +115,7 @@ The limit is simultaneous. For fixed $13\le d\le14$, large fixed $k$, and $c$ in
  b=c b_0,\quad b_0=(kP)^{-110},\quad \tau=P^{-1/4}.
 \end{gathered}
 \end{equation}
-One may index by integer $P$. Here $M$ measures mesh diameter in cells and $D$ measures diameter in laboratory units. These powers supply slack in estimates. No optimality or equivalence to a coarser scaling is assumed.
+Here $M$ measures diameter in cells and $D$ in laboratory units. These scales are sufficient for the power estimates below.
 
 The two spacelike caps are graphs with fixed slope margins. In the frame used for the spin norm the limiting future graph has Lipschitz constant at most $1/100$. Its discrete approximation is within $O(h)$ in laboratory units. Individual mesh facets need only be uniformly spacelike. Require uniformly regular cells, area charts and lifts. The measuring region and its buffers occupy a small fixed fraction of the diameter inside the periodic part. The relevant rays in both time directions meet prescribed planar patches with macroscopic clearance from the rim, facet edges and auxiliary cutoffs.
 
@@ -133,18 +123,18 @@ Use both real quadratures of a transverse traceless Fourier synthesis, fixed bef
 \[
  {\bf1}_{\|r\|\le P^5}\exp(-\|r\|^2/8+\ii r^\top\Phi r/2).
 \]
-The phase is calibrated by comparing the finite Hessian before calibration, $H_{\rm old}$, on advanced linear trial fields $v_r$ with a continuum retarded pairing $G_{\rm ret}$ of the synthesized real profiles $f_r$:
+For advanced trial fields $v_r$, the Hessian $H_{\rm old}$ before calibration and the retarded pairing $G_{\rm ret}$ of the synthesized real profiles $f_r$, set
 \[
  r^\top\Phi u=\operatorname{Im}(v_r^\top H_{\rm old}v_u)
  -\tfrac12\{G_{\rm ret}(f_r,f_u)+G_{\rm ret}(f_u,f_r)\}.
 \]
-The conjugate copy has the opposite phase. The prescription supplies continuum information at quadratic order. It adds no cubic or quartic phase. The results concern any such realization satisfying the quantitative inputs below. Deriving this preparation from the dynamics is a separate problem.
+Use the opposite phase on the conjugate copy. This supplies continuum information at quadratic order. No cubic or quartic phase is added.
 
 \section{Isolating the regular phase contribution}\label{sec:split}
 
 Let $H_0$ be minus the second derivative of the exponent per unit $J$ in the stationary chart, including the preparation and excluding the two spin penalties. The spin norm $D_s$ is real, uniformly equivalent to the counting norm on spins and zero on other slots. We use the finite-range metric with the first derivative correction on a buffered periodic region. Let $U$ span the displacements of the two copies clamped on both caps, and $E$ lift displacements of the shared future boundary. Assume
 \[
- H_0[U\ E]=0,\qquad E^\top D_s E=1,\qquad U^\top D_s E=0,\qquad
+ H_0[U\ E]=0,\qquad E^\top D_s E=I,\qquad U^\top D_s E=0,\qquad
  A=U^\top D_s U>0.
 \]
 Put $C_s=U^\top D_s$. The spin cost in straight coordinates $u$ is $J(\tau\|C_su\|^2+b\,u^\top D_su)/2$, so $H=H_0+\tau C_s^\top C_s+bD_s$. We use ordinary transposes for complex solutions.
@@ -379,7 +369,7 @@ The larger error is bounded by \eqref{eq:restored}, which is $D^{-7/100}$ up to 
 \end{proof}
 
 
-\section{The nonlinear fourth and its remaining exchange}\label{sec:measured}
+\section{What the nonlinear detector measures}\label{sec:measured}
 
 For the readings \eqref{eq:read} write $a_i^{(2)},a_i^{(3)}$ for the second and third derivatives of $X_i/\sqrt J$ in the same chart as $m_i$. The force on a pair and its component in the common motion space are
 \begin{align}
@@ -577,7 +567,7 @@ with bounded $F_\pm$. For unit profile combinations and the full Euclidean recor
 The half factors in \eqref{eq:orient} correspond to $\int_{u<v}\chi(u)\chi(v)\,\dd u\,\dd v=1/2$. Convergence of individual entries would not imply the required operator bounds.
 
 \begin{theorem}[Calibration before packet selection]\label{th:family}
-Assume the hypotheses of Theorem~\ref{th:read} on the original separated profiles and Input~\ref{in:family} on the apparatus. Put $\widetilde X=X(1)$ using tree data or the indicated signed cumulants at $c_*$. For a profile $A$, let $a$ be the coefficients of $\Pi_L A$ in the early slots or their conjugates in the late slots, zero elsewhere. Use
+Assume the hypotheses of Theorem~\ref{th:read} on the original separated profiles and Input~\ref{in:family} on the apparatus. Put $\widetilde X=X(1)$ using tree data or their signed cumulants at $c_*$, computing $W$ by \eqref{eq:Qc}. For a profile $A$, let $a$ be the coefficients of $\Pi_L A$ in the early slots or their conjugates in the late slots, zero elsewhere. Use
 \begin{equation}\label{eq:apparatus}
  \mathbb X(A)=X_{\rm bare}(A)+a^\top(\widetilde X-X).
 \end{equation}
@@ -604,85 +594,36 @@ For measured data the inverse perturbation identity bounds the error of $(C^\sig
 Finally $\mathbb X(A)-a^\top\widetilde X=X_{\rm bare}((1-\Pi_L)A)$. Its derivatives are rapid by \eqref{eq:rapid}, even after all polynomial losses. Undo the projections also on the bare tree with the common term removed. Only then apply \eqref{eq:reduction} at $c_*$ to the original profiles. Projected packets may have overlapping angular tails.
 \end{proof}
 
-\section{What remains to be established}\label{sec:limits}
+\section{What the comparison tests}\label{sec:limits}
 
-There are two independent questions. First, do the uniform estimates hold on a concrete sequence of microscopic amplitudes? Second, if they hold, does the signed common exchange vanish for the original nonlinear readings? The first question concerns the validity of the reduction. The second concerns its physical interpretation. The calibrated construction in Section~\ref{sec:cal} answers a third question. It treats a changed observable, retaining its own Hessian and third derivative in \eqref{eq:tree}. Matching the two-point normalization alone gives no guarantee about that fourth cumulant.
+The regular contribution survives the shared boundary under Inputs~\ref{in:transfer}--\ref{in:match}. For the original detector the decisive test is \eqref{eq:criterion}. The calibrated detector removes that exchange by construction. Its limit is pointwise in each fixed separated quartet.
 
-The regular result keeps the exterior of the collision region and the physical final pairing. It is restricted to separated nonforward packets, fixed nonzero $\gamma$, the stated preparation and the fine simultaneous limit. The argument gives no continuation to forward scattering, no dynamical selection of the state, and no independence from the choice of apertures or refinement path. In particular, \eqref{eq:lead} neither constructs a unitary scattering operator nor establishes a continuum limit for the complete EPRL model.
+\paragraph{Why the choice of final surface matters.}
+Consider four orthonormal channels with early and late vectors $Z,\bar Z$, where $Z$ is centered circular Gaussian with unit covariance. Let $R_+,R_-$ be centered jointly Gaussian real spin records independent of the waves, with bounded variances. On each history rotate the pairs $(1,3)$ and $(2,4)$ through $thR_\pm/\sqrt J$ with the same orientation. Write $K(t)$ for the scaled fourth cumulant in slots $1^+,2^+,3^-,4^-$ after rotation.
 
-\appendix
-\section{Quantitative checks on the hypotheses}\label{sec:audit}
-
-We give intermediate estimates to make the conditional steps identifiable. The deductions below explain which losses are affordable. The bounds used as starting points in this appendix are themselves hypotheses for the microscopic application.
-
-\subsection{From an exterior loss to the two strip budgets}
-Use $P_0=\operatorname{Re}H_0\ge0$ in real coordinates. For the normalized exterior drive $g$ after the incident subtraction, put $E_g=\|P_0^{1/2}R_0g\|_2$ and $p_B=E_g+D^{1/5}$. Suppose the driven real-part identity and the two-direction estimate yield
+Conditioned on the records, the cross covariance is the relative rotation. Only the split $13|24$ contributes, with both entries equal to $\sin[t h(R_+-R_-)/\sqrt J]$. Subtracting the disconnected products therefore gives
 \[
- E_g^2\lesssim 1+D^{2/5}(E_g+D^{1/5}).
+ \frac{K(1)+K(-1)-2K(0)}{2}
+ =\frac{J}{h^2}\operatorname{Var}\!\left(\sin\frac{h(R_+-R_-)}{\sqrt J}\right)
+ =\operatorname{Var}(R_+-R_-)+o(1).
 \]
-Solving the scalar inequality gives $E_g\lesssim D^{2/5}$. With $K_A=\sqrt h D$ we then obtain
-\[
- K_AK_B\lesssim D^{19/10},\qquad
- D^{-11/10}K_AK_B\lesssim D^{4/5}.
-\]
-Even this improved cubic bound permits growth. Obtaining \eqref{eq:end} requires two directional gains in the interior, including the case of two derivative indices contracting a single tensor. In particular, an independent proof must control the angular projections where derivatives hit the spin mask. The further strip improvement in Input~\ref{in:trace} requires a graph energy estimate for the reconstructed curvature. An energy estimate on horizontal slices alone does not give the required factor $\sqrt{\rho/D}$.
+At a shared output the records coincide. If the surface becomes internal they can differ. For instance, let $R_\pm=k^\top x_\pm$. Suppose the Gaussian cost is $\tfrac c2\sum_\pm x_\pm^\top H x_\pm$, $H>0$, plus terms involving only their sum and the new output. Then $(x_+-x_-)/\sqrt 2$ has covariance $(cH)^{-1}$. The even difference is $2k^\top H^{-1}k/c+o(1)$.
 
-\subsection{A sufficient extension criterion for the clamp}
-In unit mesh coordinates suppose that on a patch across the future one has $C_e=\Str w+B^0+E'$ with $\|E'\|_2\lesssim p$. Suppose that on the inside the reconstructed metric differs from $B^0+\Str V_c$ by $O(p)$ in $L^2$ up to slack. Assume $w-V_c$ has a continuation across the graph, of $H^1$ norm $\lesssim p$ on an exterior collar of unit thickness, and that $C_e$ vanishes on the exterior. Then taper $w-V_c$ to zero in that collar. The derivative of the taper is bounded, so its exterior strain has norm $\lesssim p$. Subtracting this global strain leaves the desired comparison to the zero extension up to $O(p)$. If $C_e$ also differs from $\psi*C_e$ by a global strain and an error of this size, subtraction gives the last comparison in Input~\ref{in:match}. The required collar estimate is on the entire patch with bounded overlap. An independent rigid motion on every facet would give no such conclusion without a compatibility estimate.
+This calculation tests the detector. In a joined spin foam the identification requires control of the free covariances and the absolute connected error at each setting. Even a positive difference cannot determine whether the unrotated interaction changes.
 
-\subsection{Testing the detector force at small and large frequencies}
-For item 3 of Input~\ref{in:det} the proposed local solve uses the periodic spin Schur Hessian $L_s$ with the weak cost included. Let $G$ span internal motions and the ten integrated metric columns on a smooth low-momentum chart. Choose a complementary frame $B$ orthogonal to $G$ in the spin metric. For a smooth cutoff $\lambda$ supported there and equal to one near zero, the proposed subtraction is
-\[
- v=B(B^*L_sB)^{-1}B^*\lambda a^0,\qquad g=a-L_s v .
-\]
-Here $a^0$ is the part with the area exponent set to zero and the star on a frame denotes transpose at opposite momentum. Uniform invertibility of the complementary block through zero, decay outside the detector tube and the control of the projection back to the finite section all require proofs. In particular the finite-section relation $R_b a=v+R_b g$ must hold up to rapid error.
+\paragraph{Physical scope.}
+All microscopic estimates must hold on the same refining family. The state and detector are prescribed. No result here establishes their dynamical selection, forward scattering, independence of the refinement path or unitary evolution.
 
-A useful quantitative test puts $\delta_r=\|g_r\|_2/h$ on laboratory frequency shells $r=L^x$. Write $q=d/2+2/5$, so $Q=L^q$. The last column gives the power of $L$ after pairing with the reciprocal field for a unit loss test. The table assumes the corresponding shellwise bounds in its middle columns.
-\begin{center}
-\small
-\begin{tabular}{@{}llll@{}}
-\toprule
-Output band & $\delta_r$ & Reciprocal factor & Product exponent\\
-\midrule
-Small ball through zero & $L^{-d}$ & $hM^{3/2}$ & $3/2-d/2$\\
-Fixed annuli & $L^{3/4-d/2}$ & $\sqrt D$ & $5/4-d/2$\\
-Large, prepared & $L^{-d+3x/2}$ & $L^{(1-x)/2}$ & $1/2-d+x$\\
-Upper transition and above & $L^{-1/2}$ & $L^{d-2x}$ & $d-2x-1/2$\\
-\bottomrule
-\end{tabular}
-\end{center}
-The last two exponents at $x=q$ are $9/10-d/2$ and $-13/10$. Their slopes give the bounds on their respective sides, allowing constant enlargements at transition. Dyadic summation thus permits a loss norm $\lesssim L^{-13/10}$. For the transfer one must also bound $H_0R_b g$ by $O(h)$ globally and $O(h^2)$ beyond a macroscopic gap, with slack. Those projection and mixed transfer bounds do not follow from the table. The growth of $\|v\|_2$ explains why testing the full raw force by a global inverse norm would miss the estimate.
-
-\section{Reproducibility and review}\label{sec:replay}
-\begingroup\small
-
-The companion directory \texttt{supplement/} contains a guide and an archive of Julia sources. The exact revision in the papers repository is
-\begin{center}\small\texttt{b7343e9a934e5b9f1ddf2b30d697a9546d26e6ac}.\end{center}
-The archive is sufficient for the following checks without the research workspace. Extract \texttt{controls.zip}, enter \texttt{113-bulk-tensors} and run each file with Julia 1.12.3, startup disabled, one thread, optimization level one and bounds checking enabled. For example,
+\clearpage
+\section*{Reproducibility}
+The seven Julia programs and replay instructions are in the papers repository at commit
+\begin{center}\small\texttt{1826002420240ba3452ba1363eae9b374c2e62ec}.\end{center}
+Extract \texttt{supplement/controls.zip}. In the extracted \texttt{113-bulk-tensors} directory run the programs in the companion guide with Julia 1.12.3. For example,
 \begin{center}\small\texttt{julia --startup-file=no -t1 -O1 --check-bounds=yes common\_test\_check.jl}\end{center}
-\begin{center}
-\small
-\begin{tabular}{@{}llr@{}}
-\toprule
-Entry point & Primary check & Assertions\\
-\midrule
-\texttt{common\_test\_check.jl} & Curvature, primitives and powers & 434\\
-\texttt{common\_star\_check.jl} & Open hinge reciprocity & 90\\
-\texttt{fine\_detector\_check.jl} & Regular and common exchanges & 109\\
-\texttt{angle\_shift\_check.jl} & Finite correction in Section~\ref{sec:finite} & 72\\
-\texttt{detector\_transport\_check.jl} & Calibration and time windows & 219\\
-\texttt{packet\_family\_check.jl} & Basis changes and restriction & 88\\
-\bottomrule
-\end{tabular}
-\end{center}
+The stellar subdivision test pairs five clamped columns with fifteen geometric tests. It detects failure of \eqref{eq:open} if open rows are deleted. Other controls check the finite shift in Section~\ref{sec:finite}, the polynomial correction \eqref{eq:cal} and the rotation calculation in Section~\ref{sec:limits}. The companion review guide lists the estimates still needed for the microscopic family. These finite identities cannot establish uniformity in $L$.
 
-The stellar test assembles an independent Lorentzian subdivision. Five clamped edge columns are paired against all fifteen test columns. The open contribution is nonzero for every exterior test column on the clamped block. Including it restores reciprocity in \eqref{eq:open}. The count in the table omits earlier tests loaded to construct this geometry. The detector transport program checks the single-history product rule, a coupled Gaussian example, a fixed detector at two strengths and the use of coincident time windows. The last program checks basis covariance and exhibits a change on recalibrating a sublist. The fourth program integrates the finite example using a product rule exact to degree three in each active coordinate. For scalar variance $v$ use masses $v/[2(1+v)^2]$ at $\pm(1+v)$ and the remaining mass at zero. The vanishing odd moments and the exact second moment verify this rule directly.
-
-These finite tests check signs, coefficients and counterexamples. They cannot supply a uniform bound in $L$. Priorities for review are the interior and exterior comparison in Input~\ref{in:transfer}, the through-surface reconstruction in Input~\ref{in:match}, and the sensitivity of the signed cumulant to the common motion in \eqref{eq:criterion}.
-
-\endgroup
 \paragraph{Authorship and use of AI.}
-Jan Erik Sola Foss initiated and directed this research. GPT-6.3 through OpenAI Codex assisted with the mathematical development, literature review, implementation of checks and preparation of this manuscript. Independent specialist review is pending.
+Jan Erik Sola Foss directed the research. GPT-6.3 through OpenAI Codex assisted extensively with the mathematics, literature review, code and manuscript. Independent specialist review is pending.
 
 \begingroup
 \small
