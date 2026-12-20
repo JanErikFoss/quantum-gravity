@@ -1,0 +1,176 @@
+\section{The exterior contact and exchange}\label{app:extpol}
+
+Write $H=H_{\rm r}$ for the privately reduced negative Hessian at zero weak cost, $T_3,Q_4$ for the reduced phase derivatives. The following estimates always use distinct incident labels within a pair. For a fourth polynomial we extract the coefficient with four distinct labels divided by $4!$. The loss identity will also use the same pair twice, conjugating only the last response. In particular we never assume disjoint directions between that response and the two waves testing it.
+
+\subsection{Two local identities}\label{sec:star}
+
+Use $C_h(a,b,c)=h^{-1}T_3[ha,hb,hc]$ on normalized samples including the expanded incoming profile, with weights $h^4$ in squared norms even on a cap. The quadratic profile phase contributes no third derivative. Bounded local derivatives and exponential private locality give
+\begin{equation}\label{eq:rawlocal}
+ |C_h(a,b,c)|\lesssim h^{-2}\|a\|_\infty\|b\|_2\|c\|_2
+\end{equation}
+and all permutations by absolute kernel sums and translated H\"older. The same estimate works in layers with enlargements by $O(h\log^2 L)$, since longer tails are rapid.
+
+For two smooth metric lifts with zero past data and identical future collars use the surface linear in squared edges. Its acceleration $k(a,b)$ for tangents $ha,hb$ has only shared components by straightening. Section~\ref{sec:coercivity} and \eqref{eq:accel} give
+\begin{equation}\label{eq:row}
+ C_h(a,b,c)-h^{-1}k(a,b)^\top H(hc)=h^{-1}(hc)^\top\partial_1\partial_2\Psi'.
+\end{equation}
+The right side costs at most a constant times
+$\sum h^4|c_{\rm spin}|(A_2B_0+A_1B_1+A_0B_2)$
+with subscripts for star suprema of laboratory derivatives of the metrics. Apply the Taylor cancellation of Proposition~\ref{prop:finiteends} to each complete internal disk including disks touching the cap, after cancellation of the matched shared rows. No affine identity on an open fan is needed. Apply \eqref{eq:row} before taking absolute values or restricting the estimates to sites. For an actual last slot with a shared equation, only its difference from a smooth approximant carries that equation. Thus one subtraction using the two smooth incident approximants suffices for a single terminal defect. For a conjugated retained test the operator on the left is still $H$.
+
+The other identity estimates a motion even with a charged test. Near a free future first use raw spin coordinates and eliminate the center, half difference and step phase at the unweighted stationary point. The center precision and the $\pm2\ii$ coupling of Section~\ref{sec:coercivity} give a bounded local inverse. In this auxiliary chart the two spins are equal to their mean. In a star with free link write $H_v,T_v$ for its negative Hessian and cubic, $I$ for its interior rows. For a displacement $P$ of its central vertex and an arbitrary flat variation $Q'$,
+\begin{equation}\label{eq:flatstar}
+ H_vP=0,\qquad (H_vQ')_I=0,\qquad
+ T_v[P,Q',d]=k_v(P,Q')^\top H_vd .
+\end{equation}
+Indeed in a developed fan the character is the difference of its endpoint characters. The link endpoints for the central displacement are fixed. For a doubled future star the moving endpoint has identical frame and section on both histories and opposite signs, and fixed link tuple gradients are unchanged. This holds along flat changes of the links. Differentiate $H_vP=0$ there. The derivative $k_v$ of $P$ vanishes on link variables, although $H_vQ'$ need not.
+
+The distance to such flat fits is bounded by a constant times the alignment norm plus the norm of the interior equations. To prove it, in the joint kernel use cell reconstruction as in Section~\ref{sec:coercivity}. The interior spin equations kill the angle derivatives. Develop one cell, then extend over shared tetrahedra. A spanning disk in the star ball can avoid the codimension-three skeleton and cross the triangles transversely at isolated points. The loops around them therefore suffice, and their infinitesimal returns are the vanishing boosts. Align two developments on a common future tetrahedron. Advancing over a neighboring future triangle the only possible relative motion fixing the triangle and the new intrinsic lengths is a boost. The shared spin equation is $\pm\ii\gamma$ times the boost difference, since the intrinsic terms cancel. It vanishes, so matching propagates by connectedness. Use real alignment factors to complexify the kernel argument and the finite star list for uniform constants.
+
+Project two arguments $b',c'$ onto their flat fits. The two-fit term vanishes and each one-fit term is charged by the other interior equations by \eqref{eq:flatstar}. Chart changes add Hessian pairings with the coordinate accelerations, killed on the motion or charged by the same equations, including the rows of the auxiliary elimination. Second derivatives of link sampling against the motion meet its zero link reaction. Summing with bounded overlap, for a development $P(V')$ supported outside the mask with clearance we have in original counting units
+\begin{equation}\label{eq:starforce}
+ |T_3[P(V'),b',c']|\lesssim \|V'\|_\infty
+ (\epsilon_b\epsilon_c+\|b'\|_{\rm loc}q_c+\|c'\|_{\rm loc}q_b).
+\end{equation}
+Here $q$ measures the full unweighted internal equations in the relevant stars, $\epsilon$ includes $q$ and the alignment errors, and the local norms include expanded samples. The argument also gives the corresponding sum of local absolute bounds. This is where the actual exterior right side of \eqref{eq:extload} enters.
+
+\subsection{An interior source tested on the exterior}\label{sec:mixends}
+
+Take $W$ one with a macroscopic margin around the smaller mask and detector tubes, and $N=1-W$ on spins, identity otherwise. Use Appendix~\ref{app:reps} on the incident waves and the lift of a residual in Proposition~\ref{prop:finiteends}. Write $K_i=\sqrt M\eta$, $p_z=L^{-6/5}$, $K_z=\sqrt M p_z$. After subtracting the motions write the incident fields as $h(v+u)$ on the exterior. Here $v$ includes the exit term and the conversion from $\ii Y$ to $Y$. Denote the shifted response by $hz$. The motions vanish around $\operatorname{supp} W$ and the smooth approximants need only be constructed on an enlargement of $\operatorname{supp}N$.
+
+Two predictions have rapid product there by ray separation. The prediction and its derivatives cost $C\Omega/D$ with $\Omega=(1+||x|-|t||)^{-4}$ or a stronger fixed power. This follows by angular stationary phase, integration by parts off the rays and, for the exit, tangential annular localization with exponential depth decay. Switching is rapid this far outside. For a representative $B$ of budget $K$, $\|\Omega B\|_2\lesssim\sqrt D K$ by the one-dimensional trace inequality on time lines and integration over cone offsets. This also works on bounded smoothings and star suprema.
+
+For one prediction remove its entrance samples and cut it off on a past layer of width $a'=C h\log^2 L$. Each other slot has norm $\lesssim a' K$ there. By \eqref{eq:rawlocal} this costs $\lesssim D^{-1}K_iK_z$. Keep the common future term. In the other slots use the smoothings of Appendix~\ref{app:reps}, including the profiles and the mask on $z$, from scale one down to $h$. Make both zero through past depth $C(s+a')$ so the prediction transition meets a zero smooth partner. Match the future by cutting only the difference there. At scale $s$ the first and second derivative norms cost $K$ and $K/s$, adjacent differences cost $sK$ and terminal changes cost $hK$, including the mask commutator $h\|B\|_2/D$. The profiles fit by $\sqrt s L^{-73/10}\le sL^{-3/10}$.
+
+At the base leave the prediction free in \eqref{eq:row}. The weighted estimate on an undifferentiated slot, or the two gradient norms, gives $D^{-1/2}K_iK_z$. Change one approximant at a time with its difference free. Each step costs
+$D^{-1}s(\sqrt D+1/s)K_iK_z$.
+At the terminal step use \eqref{eq:row} for one defect and \eqref{eq:rawlocal} for two, costing at most $D^{-1}K_iK_z$ for the latter. Here all free slots have zero shared equation up to rapid error by the actual nonspin equations, killing of developments and remoteness of the mask. For a charged slot retain the subtraction specified after \eqref{eq:row}. The sum costs $\lesssim D^{-1/2}K_iK_z$.
+
+For two incident errors change all three slots successively, factoring out $K_i^2K_z$. Away from the past transition use \eqref{eq:repbands}. The first derivative four-norm squared costs $c(s)m(s)$ by interpolation of the increment bounds $sm(s)$ in two-norm and $c(s)/s$ in supremum and dyadic summation. The base costs one by two four-norms against a second derivative, or two first derivative norms against a supremum. The quadratic row then costs $c(s)m(s)$ in two-norm, so the per-level charge is
+\[
+ s^2m(s)^2 c(s)\lesssim 1+\sqrt h\,\delta^{-3/2}+(D\delta)^{-1/2}
+ \lesssim L^{11/4}.
+\]
+Use the uncapped expression at $\delta$ and monotonicity on its two sides after the factor $s^2m(s)^2$. In the past layer each reset field costs $s^2m(s)$ in two-norm and $c(s)$ in supremum. Each incoming profile costs at most $sL^{-3/10}$ and $L^{-1/10}$ respectively, with derivatives charged on smoothing and transition. Put any profile in supremum. This proves the same bound there.
+
+At the terminal step the two unmasked errors cost $e'=h^2/\delta$ each, the masked error $h$ by the commutator. For a single error \eqref{eq:row} costs $h/\delta^2$, for two \eqref{eq:rawlocal} costs $h^{-2}e'h/\delta$, and a third unmasked error costs at most $h^{-2} e'$ in supremum. In the past layer there is no mask commutator. Use the true reset bounds $e',1/\delta$ including the rim, and for a profile use the preceding layer argument. Thus the total is $\lesssim K_i^2K_z L^{11/4}$.
+
+Restore the shifts $P_k,P_l,P_z$ by the three terms
+\[
+ h^{-1}\big(T_3[P_k,Y_l,Z-P_z]+T_3[Y_k-P_k,P_l,Z-P_z]+T_3[Y_k,Y_l,P_z]\big).
+\]
+The mask drops by separation. In \eqref{eq:starforce} use $\epsilon_i\lesssim\eta$, $\epsilon_z\lesssim p_z$, $q_z\lesssim h^2$, $q_i\lesssim b h^{-1}\sqrt D$ up to rapid tails. The incident local norms are $O(h^{-1}\sqrt D)$ also after subtraction by Section~\ref{sec:cutmotion} and the profile bound. The driven local norm is less than $L^{72}$ by Lemma~\ref{lem:finiteinv} and the sample estimate. Lemma~\ref{lem:velsup} gives the three costs of Section~\ref{sec:return}, even using $D^{-1}$ for the incident velocity. All tend to zero. Proposition~\ref{prop:interior} therefore applies, including the change from $1-W$ to $1-w$. For a detector residual add its interior pairing from Proposition~\ref{prop:finiteends}. This proves the separated comparisons in item 1 of Input~\ref{in:transfer} and the propagated detector comparison.
+
+\subsection{The size of the corrected charge}\label{sec:charge}
+
+Return to zero weak cost on the regular section by the resolvent estimate of Appendix~\ref{app:detector}, justified by Lemma~\ref{lem:finiteinv} and Proposition~\ref{prop:incident}. The leg change is $O(P^{-90})$ before sample expansion, so use the same motions. Write $Y=x+p$ as in \eqref{eq:corrected}, now with $N=1-w$ on spins. The uncharged exterior equations of $x$ are zero. Take the shared acceleration $k$ from the terminal mixed metric approximants agreeing through future stars, zero in a thin past layer (width $C h\log^2 L$) and cut on the inside with clearance from $\operatorname{supp}N$. For a distinct pair,
+\begin{equation}\label{eq:gcharge}
+ \|(g_c)_{\rm loc}\|_2\lesssim q_*,\qquad
+ \|(g_c)_{\rm in}\|_2\lesssim D^{-1/10}.
+\end{equation}
+Here the first norm excludes only the profile equations. Away from the thin past layer we have the sharper local bound $hD$. Indeed $u$ has four-norm and gradient two-norm $\lesssim K_i$, supremum, second derivative two-norm and first derivative four-norm $\lesssim K_i/\delta\asymp\sqrt D$ on its smooth approximation. The terminal error costs $h^2\sqrt D$ in two-norm and $\sqrt D$ in supremum. The smooth row after \eqref{eq:row} costs $h$ times the laboratory derivative product norm, at most $C hD$ by H\"older, using mass $D K_i$ against a differentiated prediction. The correction is unchanged by $N$ up to rapid error. A terminal change costs $h^{-1}h^2\sqrt D\sqrt D$.
+
+In the layer the profile has norm $\lesssim h K_i D^{-3/10}$ and supremum $\lesssim K_i$, the reset parts cost $h^2\sqrt D$ and $\sqrt D$. Terms with a reset part cost $hD$, two profiles $K_i^2 D^{-3/10}$, and a prediction with a profile at most $D^{-1}K_i D^{-3/10}\asymp q_*$. Apply the transpose sampling map of norm $O(h^{-1/2}D^{1/5})$ there. Private tails from outside are rapid. This proves \eqref{eq:gcharge}. Projection changes the local bound by a bounded factor since motions have no profile and their lifts cost their spin norm. Thus the last row of Appendix~\ref{app:reps} applies to $Z_g$.
+
+Removing its motion against the corrected source now costs
+\[
+ h^{-1}\eta^2 M^{1-\beta_*}K_B\lesssim D^{-563/800}p_B
+\]
+by \eqref{eq:starforce} on $x,x$ and $H$ killing the motion. The estimate also holds on conjugated velocities. The two-error estimate above, retaining the acceleration on the single charged difference, gives $\lesssim D^{-7/4}p_B$. Two predictions are rapid. We retain the actual $p_B=E_g+D^{1/5}$ throughout.
+
+\subsection{Moving the stationary solution}\label{sec:transportpoly}
+
+\begin{proposition}\label{prop:motion}
+Equation \eqref{eq:transporttest} holds, with
+$|r_{c,\rm test}^\top R_0^{\rm r} g_c|\lesssim D^{-563/800}(E_g+q_*)$.
+\end{proposition}
+\begin{proof}
+Write $R=R_0^{\rm r}$, $\Pi=RH$, $P_m=I-\Pi$, $HR=\Pi^\top$ and put
+\[
+ J'=NT_3[x,x,\cdot],\qquad B'=T_3[p,x,\cdot],\qquad
+ A'=K_i M^{1-\beta_*},\qquad F'=D^{3/2}K_i .
+\]
+Work first with real motions and polarize the jets. Move the vertices through a flat family $a(s)$ in the velocity $V'$ of $p$, with retained second and third derivatives $d,d_3$. Along this family internal deficits vanish, the past is fixed and the common output derivatives cancel. Differentiating the gradient gives
+\[
+ T_3[p,p,\cdot]=Hd,\qquad Q_4[p,p,p,\cdot]+3T_3[d,p,\cdot]=Hd_3.
+\]
+Also $B'$ kills every paired motion. The mixed flat acceleration with that motion is supported away from $m=Hx$ by the support of $V'$. This holds before private elimination too. On $x+s p$ the undivided row is $J'+2sB'+s^2Hd$ up to rapid error. In the contact every term containing $p$ drops the mask. In its sum with three exchanges the quartic coefficient cancels by $HRH=H$ and the second identity. The cubic cancels since $d_3^\top m=0$ and $B'{}^\top\Pi d=B'{}^\top d$. Before division by $h^2$ the quadratic coefficient divided by six is
+\begin{equation}\label{eq:movedquad}
+ Q_4[p,p,x,x]+T_3[d,x,x]+2B'{}^\top R B'-J'{}^\top P_m d .
+\end{equation}
+Here $J'{}^\top d=T_3[d,x,x]$ by separation. We use $Hx=m$ without requiring $\Pi x=x$.
+
+\emph{Projection.} In balls of mesh radius $n$ from one through $M$, $\|V'\|_{2,B_n}\lesssim A' n^{1+\beta_*}$ and $\|\nabla V'\|_{2,B_n}\lesssim A'n^{\beta_*}$. Indeed unbounded mass ratios would have maxima at diverging radii by Lemma~\ref{lem:velsup}, small compared with $M$ by the global mass. The same rescaling contradiction applies. The gradient follows by cutoff energy. The vertex cutoff respects both bounds. The spin of $d$ is the area derivative on twice the Minkowski products of velocity differences by straightening, of local norm $\lesssim (A')^2 n^{\beta_*}$. The velocity of $P_m d$ therefore has gradient and scaled mass $\lesssim (A')^2 M^{\beta_*}$ by projection and Korn, and supremum $\lesssim(A')^2$ by \eqref{eq:localvelocity} applied with the local spin estimate.
+
+For the motion projection of any load supported with the exterior clearance, let $C_0$ bound its velocity supremum and $C_1$ its gradient and scaled mass. Then
+\begin{equation}\label{eq:projectcost}
+ |J'{}^\top\mathrm{motion}|\lesssim\eta^2 C_0+h^3 C_1 .
+\end{equation}
+Split the velocity with a diameter cutoff beyond $w$ and before the load and $p$. On the outer part use \eqref{eq:starforce} on $x,x$ with zero equation charge. On the inner part $x=Y$. The projecting velocity solves the homogeneous strain equation there. Period difference iteration as in Section~\ref{sec:regularfinite} and the product rule give order $j$ differences of the spin of the cutoff velocity bounded by $C_j M^{-j}C_1$. Above the bottom ball the result is rapid. In the ball each central undivided cubic costs $\lesssim h^2 L^{-12} r_0^2\lesssim h^3$ by \eqref{eq:shells} and rapid tails of the prediction there. Use the difference of central masks for $N$. For $d$ the resulting cost after division by $h^2$ is at most $D(A')^2+h(A')^2 M^{\beta_*}=o(1)$.
+
+\emph{The transport.} Write $\mathcal T,\mathcal Q$ for the full phase derivatives. In the auxiliary raw exit chart used in \eqref{eq:flatstar} denote restriction by $A_s$ and stationary linear lift by $L_s$, and use tildes for the resulting problem. Thus
+\[
+ A_s L_s=I,\qquad H_0(s)L_s=A_s^\top\widetilde H_s,\qquad
+ m=A_s^\top\widetilde m
+\]
+with $\widetilde m$ fixed by support. Replacing a test $w'$ by $L_0 A_0 w'$ costs its local equations by the bounded vertical inverse. Its restricted alignment and moving-star interior equations are consequently bounded in joint norm by $C(\|P_0^{1/2}w'\|+\|(H_0 w')_{\rm loc}\|)$, using the positive principal loss on the full variables.
+
+In star $a$ write the restriction of the full stationary lift of $x$ in these coordinates as $q_a+e_a$, its flat projection and error. The errors have joint norm $O_{\rm sl}(\eta)$. For the motion $p_a$ of that single vertex let $D_0$ be the sum of the $k_a(p_a,q_a)$ in \eqref{eq:flatstar} extended by zero off their interior slots. Define
+\[
+ t_{\rm full}=L'_0\widetilde x+L_0D_0,\qquad
+ \sigma=\widetilde{\mathcal T}[\widetilde p,\widetilde x,\cdot]-\widetilde H_0D_0 .
+\]
+For the restricted test the remaining pairing is the sum of $T_a[p_a,e_a,(I-Q_a)(A_0w')_a]$ with $Q_a$ the flat projector. The last flat part drops by \eqref{eq:flatstar} since the interior equations of $e_a$ vanish. Link profiles enter by the actual linear sample map. Differentiating the lift on $\widetilde x+sD_0$ and using the constant lifted right side gives, identifying full tangents in calligraphic derivatives,
+\begin{align*}
+ \mathcal T[p,x,\cdot]-H_0 t_{\rm full}&=A_0^\top\sigma,\qquad
+ \|(A_0^\top\sigma)_{\rm loc}\|\lesssim A'\eta,\\
+ |\sigma^\top A_0 w'|&\lesssim A'\eta
+  (\|P_0^{1/2}w'\|+\|(H_0w')_{\rm loc}\|).
+\end{align*}
+For the local norm take a unit list with no profile. The residual kills all paired motions. With $S$ the private stationary lift and $t$ the retained part of $t_{\rm full}$ we have $B'-Ht=S^\top A_0^\top\sigma=h r_c$. Testing on $Z_g$ proves the asserted transport bound by \eqref{eq:gcharge} since $A'\eta/h\asymp D^{-563/800}$.
+
+\emph{Derivative of the moving equation.} Set $z'=R_0 A_0^\top\sigma$ on full variables, $X'=t_{\rm full}+z'$. Then $H_0 z'=A_0^\top\sigma$ and $H_0X'=\mathcal T[p,x,\cdot]$. The preceding bound on $\bar z'$ gives
+\[
+ \|P_0^{1/2}z'\|^2\lesssim A'\eta(\|P_0^{1/2}z'\|+A'\eta).
+\]
+Use $H_0\bar z'=2P_0\bar z'-\overline{H_0z'}$ and the bounded local principal block. Hence the loss norm and local equations cost $O_{\rm sl}(A'\eta)$.
+
+At fixed mesh the full field $X_s=x+sX'$ solves $H_0(s)X_s=m$ through first order. Its restricted derivative is $D_0+A_0z'$. The derivative of its alignment costs $O_{\rm sl}(A'\eta)$. Indeed for the local alignment differential $B_a$, differentiation on a two-parameter flat family gives $(\partial_{p_a}B_a)q_a+B_a k_a(p_a,q_a)=0$. Sum over moving vertices, leaving changes of coefficients on the errors and the alignment of $z'$. The moving interior equations vanish through first order. The errors $e_a(s)$ are obtained by the inverse on the orthogonal complement of the joint kernel applied to alignments and interior equations. The inverse has derivative $O(A')$ by constant rank (the same star reconstruction holds on nearby flat stars) and the finite reference gaps. Thus the joint norm of $e_a'(0)$ costs $O_{\rm sl}(A'\eta)$.
+
+Through first order the full cubic $\mathcal T_s[a'(s),X_s,X_s]$ equals the sum of $T_a(s)[p_a(s),e_a(s),e_a(s)]$. Indeed vertical lift derivatives meet solved rows. Chart terms multiply $H_0(s)a'(s)=0$ or $H_0(s)X_s$ on changes away from $m$, and both fits drop by \eqref{eq:flatstar}. Its derivative therefore costs $O_{\rm sl}((A')^2\eta^2)$ including coefficient and motion derivatives. That derivative equals
+\[
+ \mathcal Q[p,p,x,x]+\mathcal T[d_{\rm full},x,x]+2\mathcal T[p,x,\cdot]^\top X' .
+\]
+The last $X'$ can be replaced by $R_0\mathcal T[p,x,\cdot]$ since their difference is an annihilated motion. For the included private inverse $I_p$ we have $d_{\rm full}=S d+I_p\mathcal T[p,p,\cdot]$ by private stationarity and $R_0=SRS^\top+I_p$. This supplies one and two private exchanges respectively, precisely the first three terms of \eqref{eq:movedquad}. The cost divided by $h^2$ is $(A')^2D=o(1)$.
+
+\emph{Projection of the transport.} Fix the rigid freedom of the local realizations so that a constant metric change $C$ uses affine linear part $\bar g^{-1}C/2$ on both halves, where $\bar g$ is the reference metric. Extend this rule linearly by first recovering the metric on one simplex. Indeed all link and interior spins determine the edge derivatives and a development with zero edge derivatives is Killing by matching across tetrahedra. Thus differences of flat fits are controlled by their full spin differences. For each entry compare all its contributing fits to one common constant from the smooth approximation of $x$, with the profile restored near the past. A simultaneous translation contributes zero by translation invariance. On an edge $e$ from $a$ to $b$ the constant contribution to the squared-length derivative is $2(V'_b-V'_a)^\top\bar g(\bar g^{-1} C/2)e$. The same translation cancellation holds on the other entries including the coefficients of $L'_0$.
+
+The constant costs $h\sqrt D$ in supremum. Deviations cost the fit and terminal errors $\eta$, variation $K_i$ in counting norm on $u$, and $h^2/D$ pointwise on $v$. Thus
+\[
+ \|t\|_2\lesssim h\sqrt D\|\nabla V'\|_2+A'(\eta+K_i)
+       +(h^2/D)\|V'\|_2\lesssim F'
+\]
+by $\|\nabla V'\|_2+M^{-1}\|V'\|_2\lesssim DK_i/h$. The transport has no profile and is exterior. Away from the past \eqref{eq:gcharge} with the sharper local bound gives $h^{-1}|g_c^\top t|\lesssim D F'$ there. In the thin past layer the transport costs $A'$ times local expanded $x$. Thus the normalized pairing costs $h^{-3}A'$ times a laboratory product of three normalized fields. With one prediction use $D^{-1}$ and two profile norms $h K_i D^{-3/10}$, giving $A'D^{2/5}$. Three profiles fit using a supremum $K_i$. With a reset use the bounds $\sqrt D,h^2\sqrt D,h K_i$, giving at most $A'DK_i$. Two predictions are rapid. The velocity of $P_m t$ has $C_0,C_1\lesssim F'$ by projection, Korn, four-dimensional Sobolev and the unit element point bound. By \eqref{eq:projectcost}, $h^{-1}|g_c^\top P_m t|\lesssim(D+h)F'=o(1)$.
+
+\emph{Contact.} It remains to verify
+\[
+ h^{-2}Q_4[Nx,x,x,x]=o(1),\quad h^{-2} k^\top(2J'-Hk)=o(1),\quad
+ h^{-2}(Q_4[p,x,x,x]+3 k^\top B')=o(1).
+\]
+On either thin cap layer $u$ has three-norm $\lesssim h^{1/3}K_i$. Indeed integrate the absolute cube along time lines to each translated graph. Its graph integral costs at most three times the squared four-norm times the gradient two-norm. Average through the layer and smoothing. Shared entries use bounded local maps, terminal errors cost $h^{-2/3}h^2\sqrt D$ and past profiles $h^{-2/3}hK_i D^{-3/10}$, all sufficient. Therefore a layer quartic costs at most $h^{-2}\sqrt D h K_i^3\asymp\sqrt h D^{7/2}$ by putting the possible prediction in supremum. This includes private exchanges and the shared contractions with $k$ by absolute kernel summation.
+
+Away from these layers replace the three nonfree factors in the first contact by smooth tangents $a$ in original units. A terminal change costs at most $h^{-2}(h^2\sqrt D) K_i^2\sqrt D$. Differentiate the matched gradient again with third acceleration $k_3$:
+\[
+ Q_4[a,a,a,\cdot]+3T_3[a,k,\cdot]-H k_3=\partial^3\Psi'.
+\]
+The acceleration terms are supported at the output up to rapid error. The internal row has the two-derivative gain on the three factors by the Taylor argument. A second derivative on $u$ costs $\sqrt D$ in two-norm against two four-norms $K_i$ and supremum $\sqrt D$. Two first derivatives on errors cost $K_i$ each against two suprema $\sqrt D$. With a first prediction derivative use its supremum $O(D^{-1})$, the other derivative in two-norm and two four-norms. With a second prediction derivative use mass $D K_i$ and two four-norms.
+
+For the last contact keep the future terms together. At the past use the preceding $h^{-3}A'$ bound. Elsewhere $\|p/h\|_{2,\rm lab}\lesssim D K_i$ so a terminal change costs $h^{-2} D K_i(h^2\sqrt D)D$. Apply the last differentiated identity against $p$. The $k_3$ term vanishes. Outside the past transition the derivative products have normalized two-norm $\lesssim D^{3/2}$ by the gradient four-norms or the second derivative norm and supremum bounds. If a prediction is differentiated use its supremum with the error mass bound. This costs at most $D^{5/2}K_i=o(1)$.
+
+Finally use $\Pi k=k$ (zero spins), and expand
+\begin{align*}
+ J'{}^\top R J'&=h^2 g_c^\top Rg_c+k^\top(2J'-H k),\\
+ J'{}^\top R B'&=k^\top B'+h g_c^\top t-h g_c^\top P_m t+h^2g_c^\top Rr_c .
+\end{align*}
+Combining the constant and linear terms with \eqref{eq:movedquad} proves the proposition.
+\end{proof}
