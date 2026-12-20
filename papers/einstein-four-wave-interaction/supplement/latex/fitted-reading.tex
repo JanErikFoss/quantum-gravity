@@ -78,7 +78,29 @@ For $f_i$ and fixed derivatives the supremum is $O(L^{-1})$ by the angular integ
 
 Together with the signed comparison above, the detector bounds in Appendix~\ref{app:bands} and Section~\ref{sec:mixends}, and the regular jets of Section~\ref{sec:regularjets}, this proves Estimate~\ref{in:det} and completes Theorem~\ref{th:read}.
 
-\subsection{A single calibration}\label{sec:actualfit}
+\subsection{Uniform calibration on the packet space}\label{sec:actualfit}
+We verify the three estimates used in the proof of Theorem~\ref{th:family}. Throughout, $c_*$ is fixed and $c$ ranges over the compact interval of Section~\ref{sec:question}.
+
+\paragraph{Profile space.}
+In unweighted coordinates $\sqrt{2/(|\gamma|\,|q|)}\,A$ put $R=\log L$, $\alpha=1/32$. Synthesize orthonormal tensor Fourier modes on $(-2R,2R)^3$ with maximum wave number $L^\alpha$. Apply the transverse traceless projector $\Pi(q)$ and a smooth cutoff $0\le\lambda\le1$ supported in $1/R<|q|<R$, equal to one on $2/R\le|q|\le R/2$, with derivative costs polynomial in $R$. Extend by zero. For this synthesis $S$ and Fourier truncation $P_N$ set
+\[
+ SS^*=\lambda\Pi P_N\Pi\lambda,\qquad
+ \Pi_L={\bf1}_{[1/2,1]}(SS^*),\qquad
+ n=\operatorname{rank}\Pi_L\lesssim(RL^\alpha)^3\lesssim P^r,\quad r=1/25 .
+\]
+Here $*$ is the Hermitian adjoint and $15\alpha/(d+1)<r$. Transport $\Pi_L$ back by the unitary weight change. Every fixed smooth annular packet satisfies
+\begin{equation}\label{eq:rapid}
+ (1-\Pi_L)A=O(L^{-m})\quad\text{for every fixed }m
+\end{equation}
+in all fixed smooth seminorms. Indeed in unweighted coordinates the spectral theorem gives $\|(1-\Pi_L)f\|_2\le2\|(1-SS^*)f\|_2$. Eventually $\lambda\Pi f=f$ and the omitted Fourier tail costs $O_k(L^{-\alpha k})$ for every $k$ by Parseval. Each retained unit vector has a preimage of norm $\le\sqrt2$ under $S$. Its derivatives of order $k$ thus cost $L^{\alpha k}$ times logarithms in two-norm, also after changing weights. Interpolation and Sobolev embedding on zero extensions prove \eqref{eq:rapid}.
+
+\paragraph{Inverting the witnesses.}
+With early targets first, at $c_*$ we claim
+\begin{equation}\label{eq:orient}
+ C^+=\begin{pmatrix}I/2&0\\ F_+&I\end{pmatrix}+o_{\rm op}(1),\qquad
+ C^-=\begin{pmatrix}0&I/2\\ I&F_-\end{pmatrix}+o_{\rm op}(1)
+\end{equation}
+with bounded $F_\pm$. Operator control is needed since the rank grows.
 
 On the ket, list the conjugate early witnesses first and the positive early witnesses second. On the bra use the reflected ordering for the late witnesses. For a retained unit vector, $k$ momentum derivatives cost at most $L^{k/32}$ times logarithms in two-norm. The preparation window eventually equals one throughout the retained annulus. By Parseval the discarded translation tail beyond a fixed fraction of $D$ in the preparation costs $\lesssim D^{-k} L^{k/32}$ for each $k$. Indeed each discarded coefficient carries frequency at least a constant times $D$, and the zero extension is smooth on the larger synthesis cube. Differentiating through the time switch replaces $L^{1/32}$ by $O(T+L^{1/32})$, still sufficient for rapid spatial tails.
 
@@ -95,9 +117,20 @@ For $u<v$ the retarded kernel contributes the oscillating factor
 \]
 The nonoscillating ordered integral is $1/2$ by symmetry. In the other term, integration by parts in $u$ against the envelope product costs $O((T|q|)^{-1})=O(\log L/T)$ uniformly, including the endpoint $u=v$. Thus we obtain half the pairing. The remaining equal-sign block is bounded by the sine kernel and the two envelope one-norms, since the product carries precisely the free frequency weight up to constants. These estimates hold by duality on the entire unit balls, proving \eqref{eq:orient}.
 
+\paragraph{Keeping the fit fixed.}
 Choose $r_\sigma=2 E_{s,\sigma}^\top W_s x_\sigma$ in the independent straight spin coordinates. Each copy extends a common future velocity by the same unique clamped orthogonality solve, so its contribution to $E^\top D_s E$ is $I/2$. This gives bounded record derivatives on the full Euclidean record space, also with linear analytic growth in raw variables. The complementary inverse costs $P^{15}$ by Lemma~\ref{lem:finiteinv} and $M^2/\tau\lesssim P^{15}$ for clamped motions. Legs cost $P^5$ or $P^8$ after sampling. Two sampled legs and one adjoint sample map give $P^{19}$. The common row has power zero by \eqref{eq:commonbound}, using the sensor label supremum from spatial Fourier Cauchy--Schwarz. Continuing it in $b$ costs $O_{\rm sl}(bP^{31})$. Each extra complementary insertion costs $P^{15}$. These estimates also allow repeated sensor labels.
+Unscaled target and witness derivatives through order three are bounded up to slack by the stencil bounds of Section~\ref{sec:primitive}. We allow $P^{15}$ for record derivatives and use the bounded phase contact on unit sampled legs.
 
-Section~\ref{app:calerror} now gives the primitive powers $140,400$ and signed errors at most $P^{-1100}$ up to slack. To apply its last product test, the same absolute sums as in the proof of Theorem~\ref{th:family} apply to the analytic germs themselves. Each primitive has the linear bound above on the two complex balls. The record subtraction has power $20+r$ on a unit covector, $r=1/25$, and the common indices contract by Cauchy--Schwarz. With one and three target sums respectively the additional products cost $P^{20+2r}z^2$ and $P^{55+5r}z^3$, within the allowed $21,56$. The signed-data perturbation bounds there preserve these estimates by the same finite expansion in primitive germs. All products are polynomial on the physical apertures. This proves the signed comparison for the corrected observables themselves. Fixed smooth profile seminorms suffice with polynomial losses by the local stencil and sensor derivative bounds. This proves Estimate~\ref{in:family}.
+First use tree data. Count powers of $P$ on unit targets. The record subtraction costs $u=20+r$ from $15+5$ and one sum. The arrays $B,M$ cost $u+15+19$ and $2u+15$ at most. Indeed $V$ has no common leg, and its own Hessian on two external legs costs $u+10$. Counting one sum for the quadratic term and three for the cubic gives exponents $20+2r$, $55+5r$, $25+2r$ for the corrected Hessian, third derivative and pair force.
 
-\paragraph{Completion of Theorem~\ref{th:family}.}
-Apply the calculation in Section~\ref{sec:family} with these signed data. Undo the sensor projection on the bare tree after removing the common exchange. Only then apply the regular limit proved in Appendix~\ref{app:back}. This order keeps the separation estimates away from potentially overlapping tails of projected packets.
+At $c_*$ Proposition~\ref{prop:cal} removes the common exchange and gives zero common row. Hold the coefficients fixed. By the resolvent identity, changing $c$ costs at most $b_0P^{15}$ relative to each complementary bound. Thus the common row costs $b_0P^{40+2r}$. Since $h^{-2}\le P^{10}$, the scaled common product, change of complementary exchange and change of marked contact cost respectively
+\[
+ P^{10+2(40+2r)-110},\quad
+ P^{10+2(25+2r)+30-110},\quad P^{10+55+5r+30-110}.
+\]
+All decay. The phase contact uses four sampled legs and costs less.
+
+\paragraph{Signed calibration.}
+Section~\ref{app:calerror} gives bounds $P^{140}, P^{400}$ on primitive second and scaled third trees in operator norm and errors $\lesssim P^{-1100}$ at $c_*$. For measured data the inverse perturbation identity bounds the error of $(C^\sigma)^{-1}$ by $\lesssim P^{-1100}$. Hence the coefficients of $V$ in primitive readings change by at most $P^{-960}$ up to slack and have size $\lesssim P^{20+r}$. Expanding $B,M$ uses at most two such coefficients and one primitive moment. Even allowing $P^{10}$ for the sums, the errors cost at most $P^{-960+21+400+10}$. In \eqref{eq:cal} the other factors are bounded duals and $d$, with errors $\lesssim P^{-1100}$, or a record in the quadratic term. The resulting unscaled derivative errors are $\lesssim P^{-500}$ through order three. As gradients stay fixed, \eqref{eq:tree} absorbs these errors even with a full inverse of order $P^{110}$.
+
+To apply the product estimate of Section~\ref{app:calerror}, repeat the coefficient bounds on the two complex balls of Appendix~\ref{app:signed}. Each primitive has linear growth in the argument norm $z$. Contract the record indices by Cauchy--Schwarz. With one and three target sums the additional products cost $P^{20+2r}z^2$ and $P^{55+5r}z^3$, within the allowed powers $21,56$. The signed perturbations preserve these bounds by the same finite expansion. Growth on the physical apertures is polynomial. This proves the signed comparison for the corrected products. All losses in fixed smooth profile seminorms are polynomial by the local stencil and the sensor derivative bounds.

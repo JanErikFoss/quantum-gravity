@@ -1,6 +1,6 @@
 # Four-wave interaction · Reproduction guide
 
-The [manuscript](../recovering-the-einstein-four-wave-interaction-in-lorentzian-eprl-spin-foams.pdf) gives the analytical argument for a single family in Appendices A–K. The controls test finite identities, examples, signs and scale arithmetic used throughout the paper. They do not evaluate a growing spin sum or prove the uniform estimates. See the [review guide](review.md) for the mathematical dependencies and a second set of exact checks.
+The [manuscript](../recovering-the-einstein-four-wave-interaction-in-lorentzian-eprl-spin-foams.pdf) gives the argument for one prepared family on pages 1–10, followed by a proof guide, the boundary estimate and Appendices A–K. The controls test finite identities, examples, signs and scale arithmetic used throughout the paper. They do not evaluate a growing spin sum or prove the uniform estimates. See the [review guide](review.md) for the mathematical dependencies and a second set of exact checks.
 
 ## Replay
 
@@ -52,7 +52,7 @@ end
 | `strain_metric_check.jl` | 124 | Compares the spin Gram matrix and direct displacement strain. Checks the Hardy and first derivative estimates. |
 | `common_pole_check.jl` | 146 | Checks the inverse and separate Laurent coefficients on a finite moving section. |
 
-The 20 processes passed on 20 December 2026 from a fresh extraction. They reported **6,156 assertions including inherited tests**. The table counts 4,632 after omitting the 1,506 setup assertions run before the final 90 in `common_star_check.jl` and the nine assertions of `lattice_signs_check.jl` repeated inside each of `slab_mesh_check.jl` and `counting_grid_check.jl`. The counts carry no statistical confidence interpretation. Some finite matrix, projection, geometry and rotation controls use floating point. The [additional checks](review.md#additional-exact-checks) use exact arithmetic and give 138 passes separately, including source elimination, distinct packets, record changes and three proof checks.
+The 20 processes passed on 21 December 2026 from a fresh extraction. They reported **6,156 assertions including inherited tests**. The table counts 4,632 after omitting the 1,506 setup assertions run before the final 90 in `common_star_check.jl` and the nine assertions of `lattice_signs_check.jl` repeated inside each of `slab_mesh_check.jl` and `counting_grid_check.jl`. The counts carry no statistical confidence interpretation. Some finite matrix, projection, geometry and rotation controls use floating point. The [additional checks](review.md#additional-exact-checks) use exact arithmetic and give 138 passes separately, including source elimination, distinct packets, record changes and three proof checks.
 
 ## Provenance
 

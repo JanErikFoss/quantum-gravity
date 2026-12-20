@@ -44,32 +44,32 @@ in Lorentzian EPRL Spin Foams\par}
 21 December 2026
 \end{center}
 \begin{abstract}
-For each fixed real $\gamma\ne0$ we construct a refining family of Lorentzian EPRL spin foams for which the scaled fourth derivative at fixed mean of a common spin record converges to the Einstein four-wave tree. The preparation supplies the waves at quadratic order. We derive the quartic contact and three cubic exchanges from the spin phase, control the final boundary and find a nonzero limit near right-angle scattering. The limit is stable under polynomial changes of the record with controlled coefficients and identity linear part. A detector calibrated from lower moments before packet selection realizes the same limit. For the unconstrained readings two displacement terms remain open. The construction uses one return, a fixed spin metric and a joint refinement and large-spin limit.
+For each fixed real $\gamma\ne0$ we construct a refining family of Lorentzian EPRL spin foams whose scaled fourth response at fixed mean of a common spin record converges to the Einstein four-wave tree. The preparation fixes the incident waves at quadratic order. We derive the quartic contact and all three exchanges from the spin phase, bound the final surface term and obtain a nonzero interaction near right-angle scattering. A detector calibrated from lower moments realizes the same limit. Without the mean constraint or calibration, two displacement terms remain unresolved.
 \end{abstract}
 
 \section{Main results}\label{sec:question}
-Pair the amplitude of Appendix~\ref{app:family} with its conjugate over one shared final label. Fix real $\gamma\ne0$ and two early and two late packets as in Section~\ref{sec:setup}. Write $\E$ for \eqref{eq:target}. In \eqref{eq:scales} take $h=L^{-14}$, $D\asymp L$, $J=L^{12000}$ and $b=c b_0$, uniformly for $c$ in a compact subinterval of $(0,\infty)$.
+Pair a prepared amplitude with its conjugate over one shared final label (Appendix~\ref{app:family}). Fix real $\gamma\ne0$ and two early and two late packets with the separation of Section~\ref{sec:setup}. Write $\E$ for the Einstein tree \eqref{eq:target}. Take $h=L^{-14}$, $D\asymp L$, $J=L^{12000}$ and $b=c b_0$ as in \eqref{eq:scales}, uniformly for $c$ in a compact subinterval of $(0,\infty)$.
 
 \begin{theorem}[Response at fixed mean]\label{th:fixed}
-Couple sources $t_i$ to the original readings $X_i$ of \eqref{eq:read}. Adjust the source for the common displacement record $Q_c$ on both histories to keep its mean fixed. The partial Legendre transform \eqref{eq:constraint} satisfies
+Couple sources $t_i$ to the readings \eqref{eq:read}. Vary the source for the common displacement record $Q_c$ so its mean stays at the zero-source value. The partial Legendre transform \eqref{eq:constraint} satisfies
 \begin{equation}\label{eq:fixed}
  \frac{J}{h^2}\,\partial_{t_1}\partial_{t_2}\partial_{t_3}\partial_{t_4}
  W_{\rm fix}(0)=\E+o(1).
 \end{equation}
-This uses no detector calibration. \hfill\mbox{\textit{Proof, p.~\pageref{proof:fixed}.}}
+This uses the original readings on both histories. \hfill\mbox{\textit{Proof, p.~\pageref{proof:fixed}.}}
 \end{theorem}
 
 \begin{theorem}[The original detector]\label{th:read}
-With the record source set to zero, the same readings give
+At zero record source the same readings give
 \begin{equation}\label{eq:reduction}
  \K_L(c):=Jh^{-2}\kappa_4(X_1,X_2,X_3,X_4)
  =\E+\frac{S_L(0)}{c b_0 h^2}+\frac{S'_L(0)}{h^2}+o(1).
 \end{equation}
-Expand only $S_L$ in \eqref{eq:S} at zero on a fixed mesh. The error is absolute. \hfill\mbox{\textit{Proof, p.~\pageref{proof:read}.}}
+Only $S_L$ in \eqref{eq:S} is expanded at $b=0$. The error is absolute. \hfill\mbox{\textit{Proof, p.~\pageref{proof:read}.}}
 \end{theorem}
 
 \begin{theorem}[Calibration before packet selection]\label{th:family}
-For fixed early and late windows, \eqref{eq:apparatus} preserves the linear response and is independent of basis and packet list. For every fixed separated quartet,
+Fix one early and one late window. The calibrated reading \eqref{eq:apparatus} preserves the linear response and is independent of basis and packet list. For each fixed separated quartet,
 \begin{equation}\label{eq:caltree}
  Jh^{-2}\kappa_4(\mathbb X_+(A_1),\mathbb X_+(A_2),
                     \mathbb X_-(A_3),\mathbb X_-(A_4))=\E+o(1).
@@ -77,16 +77,14 @@ For fixed early and late windows, \eqref{eq:apparatus} preserves the linear resp
 Calibration uses both histories. Each reading acts on one. \hfill\mbox{\textit{Proof, p.~\pageref{proof:family}.}}
 \end{theorem}
 
-\noindent\textbf{Does the original detector recover $\E$?} At two distinct strengths this is equivalent to decay of both corrections in \eqref{eq:reduction} (Corollary~\ref{cor:two}). Both tests remain open.
-
-\paragraph{What is held fixed?}
-As the four sources vary, a common displacement can mediate an exchange between pairs of waves. Holding its mean fixed removes precisely this channel in the limit. The record can use interior spins from both histories. Its mean is a derivative of a signed return. No conditioning on a measured outcome is involved.
+\noindent\textbf{What does the constraint do?}
+Pairs of waves can exchange a displacement of the common boundary. Holding its mean fixed removes this exchange in the limit. The record may use interior spins on both histories. Its mean is a derivative of the signed return, with no conditioning on a measured outcome.
 
 \paragraph{Why four waves?}
-The fourth cumulant probes both the quartic vertex and propagation between two cubic vertices. Neither is specified by the quadratic preparation. For the Engle--Pereira--Rovelli--Livine amplitude \cite{eprl,barrett,hk}, earlier comparisons include the Lorentzian two-point \cite{bd} and Euclidean three-point \cite{rz} functions, refinement and linearized dynamics \cite{han,hhz,dk}, and Han's quadratic action on a fixed triangulation \cite{heff}, tested by Qu et al.\ \cite{qeff}.
+The fourth response probes a quartic vertex and propagation between two cubic vertices. For the Engle--Pereira--Rovelli--Livine amplitude \cite{eprl,barrett,hk}, earlier comparisons include the Lorentzian two-point \cite{bd} and Euclidean three-point \cite{rz} functions, refinement and linearized dynamics \cite{han,hhz,dk}, and Han's quadratic action on a fixed triangulation \cite{heff}, tested by Qu et al.\ \cite{qeff}. Here both interaction orders follow from a single prepared family.
 
-\paragraph{Structure of the proof.}
-Sections~\ref{sec:split}--\ref{sec:boundary} establish the regular limit \eqref{eq:lead} using Estimates~\ref{in:transfer}--\ref{in:match}. Section~\ref{sec:measured} adds Estimate~\ref{in:det}, isolates the displacement terms (Theorem~\ref{th:read}) and eliminates the common source (Theorem~\ref{th:fixed}). Only the separate detector construction (Theorem~\ref{th:family}) needs the witness inversion of Estimate~\ref{in:family}. The appendices verify the estimates for this family (guide on p.~\pageref{sec:guide}).
+\paragraph{Reading the proof.}
+After separating the displacement in Section~\ref{sec:split}, we derive the three responses in Sections~\ref{sec:measured}--\ref{sec:cal}. The guide on p.~\pageref{sec:guide} links the boundary proof in Section~\ref{sec:transfer} to the estimates in the appendices.
 
 \section{The observable and the continuum target}\label{sec:setup}
 
@@ -124,7 +122,9 @@ Let $x,y,z,t$ denote unit covectors, with $y^2=y\otimes y$. At a right angle tak
  k=(x-\epsilon t,-x-\epsilon t,y+\epsilon t,-y+\epsilon t),\qquad
  a=(y^2-z^2,y^2-z^2,x^2-z^2,x^2-z^2).
 \]
-In harmonic gauge $I_2$ gives $-p^2/4$ times trace reversal. Thus the exchange is $4(J_{ij}:J_{kl}-\tr J_{ij}\tr J_{kl}/2)/p^2$ for $J_{ij}=I_{3,ij}$, $p=k_i+k_j$, contracting with $\bar g$. Polarizing the density of Section~\ref{sec:transfer} gives
+In harmonic gauge $I_2$ gives $-p^2/4$ times trace reversal. Thus the exchange is $4(J_{ij}:J_{kl}-\tr J_{ij}\tr J_{kl}/2)/p^2$ for $J_{ij}=I_{3,ij}$, $p=k_i+k_j$, contracting with $\bar g$.
+
+\noindent Polarizing the density in Section~\ref{sec:transfer} gives the following contact and exchange terms.
 \[
  \begin{array}{lrrrrr}
  \text{First polarization} & I_4 & 12|34 & 13|24 & 14|23 & \mathcal A\\
@@ -176,6 +176,8 @@ Use the opposite phase on the conjugate copy. This supplies continuum informatio
 
 \section{Isolating the regular phase contribution}\label{sec:split}
 
+Use Euclidean component norms in laboratory coordinates unless mesh units are indicated. Write $\lesssim$ for a bound up to $C_\varepsilon D^\varepsilon$ for every $\varepsilon>0$. Rapid errors beat every inverse power of $D$. Fields and test norms multiplying them grow at most polynomially.
+
 Let $H_0$ be minus the second derivative of the exponent per unit $J$ in the stationary chart, including the preparation and excluding the two spin penalties. The spin norm $D_s$ is real, uniformly equivalent to the counting norm on spins and zero on other slots. Section~\ref{sec:examplemesh} specifies its finite-range correction in the periodic buffer. Let $U$ span the displacements of the two copies clamped on both caps, and $E$ lift displacements of the shared future boundary. By Section~\ref{sec:coercivity},
 \[
  H_0[U\ E]=0,\qquad E^\top D_s E=I,\qquad U^\top D_s E=0,\qquad
@@ -194,18 +196,18 @@ For $m_i=(X_i/\sqrt J)'$ at the reference, $Y_i=H^{-1}m_i=R_bm_i$.
 Complete $[E\ U]$ by a basis $Z$ of the section. Congruence by $[E\ U\ Z]$ gives the diagonal blocks $bI$, $\tau A^2+bA$, and $Z^\top(H_0+bD_s)Z$. Inverting and multiplying back proves the identity. Flatness of the readings gives $E^\top m_i=U^\top m_i=0$.
 \end{proof}
 
-Here \emph{regular} always refers to the internal line. All modes are integrated in \eqref{eq:return}. Write $T_3,T_4$ for the signed phase derivatives of orders three and four, without the spin penalties. Put $t_{ij}=T_3[Y_i,Y_j,\cdot]$. Define the regular phase contribution by
+All modes are integrated in \eqref{eq:return}. The term \emph{regular} refers to using $R_b$ on the internal line. For the third and fourth signed phase derivatives $T_3,T_4$ without spin penalties put $t_{ij}=T_3[Y_i,Y_j,\cdot]$. The regular phase contribution is
 \begin{equation}\label{eq:reg}
  \Reg=h^{-2}\left\{T_4[Y_1,Y_2,Y_3,Y_4]+
  \sum_{ij|kl\in\pair}t_{ij}^{\top}R_b t_{kl}\right\}.
 \end{equation}
 
 \paragraph{Boundary estimate.}
-The common step in the three theorems is the comparison
+The three theorems share the comparison
 \begin{equation}\label{eq:lead}
  \Reg=\E+o(1),\qquad |J_{\rm fut}|\lesssim D^{-7/100}.
 \end{equation}
-The power bound, up to arbitrarily small losses, concerns only the final surface term \eqref{eq:future} (proof on p.~\pageref{proof:reg}).
+Only the final surface integral $J_{\rm fut}$ in \eqref{eq:future} has the stated power bound. Section~\ref{sec:transfer} proves \eqref{eq:lead} by testing both histories with the same boundary variation. Their difference vanishes at the output, but its normal derivative still enters the interaction. The open hinge equations control its contribution to the integral.
 
 Section~\ref{sec:coercivity} also gives the inverse of the private nonspin block $H_{pp}$. Retain the spins, profiles and shared variables. Write $J_p$ for inclusion of the private slots and $L_r a=(a,-H_{pp}^{-1}H_{pr}a)$ for the stationary lift of retained data. The section constraint involves only spins. In the basis $(L_r,J_p)$ the Hessian is block diagonal, so
 \[
@@ -218,228 +220,9 @@ where $R$ is the retained block of $R_b$. Thus with $Y_i=L_r y_i$ the reduced cu
 \]
 This accounts once for each private exchange. Spin-only readings are unchanged by the lift.
 
-The exchange sign in \eqref{eq:amp} follows from the negative Hessian. Proposition~\ref{prop:vertices} derives the Einstein vertices by evaluating the stationary spin gradient on matching edges. Proposition~\ref{prop:quotient} isolates the six metric directions at non-null exchange momentum. Only their inverse has a pole of order $h^{-2}$ on the regular section. Propagation to the boundary requires further estimates.
+The negative Hessian gives the exchange sign in \eqref{eq:amp}. On matching edges the stationary spin gradient yields the Einstein vertices (Proposition~\ref{prop:vertices}). At non-null exchange momentum only the six metric directions have an inverse pole of order $h^{-2}$ on the regular section (Proposition~\ref{prop:quotient}). The remaining question is how the readings couple to the other two blocks in \eqref{eq:blocks}.
 
-\section{From the interior to the final surface}\label{sec:transfer}
-
-Use Euclidean component norms in laboratory coordinates unless mesh units are indicated. Write $\lesssim$ for a bound up to $C_\varepsilon D^\varepsilon$ for every $\varepsilon>0$. Rapid errors beat every inverse power of $D$. Fields and test norms multiplying them grow at most polynomially.
-
-\subsection{The exterior comparison}
-Let $w$ be a smooth spin mask supported in a buffered periodic box of diameter a small fixed fraction of $D$, equal to one on a smaller box. Extend $w$ by zero on retained nonspin slots. Set $j_{ij}=h^{-1}L_r^\top t_{ij}$, $f_{ij}=w j_{ij}$ and $g_{ij}=j_{ij}-f_{ij}$. The inverse $R$ still propagates through the full region.
-
-Use formal variables $z_i$, $y=\sum_i z_i y_i$ and $\operatorname{Pol} F=[z_1z_2z_3z_4]F/4!$. For a mask $m$ define
-\[
- Q[m]=h^{-2}\operatorname{Pol} Q_4[my,y,y,y].
-\]
-This averages the four possible masked slots. In particular $Q[w]+Q[1-w]=Q[1]$ exactly. For a symmetric bilinear row $j$ one has
-\[
- 3\operatorname{Pol}\big(j(y,y)^\top R j(y,y)\big)=
- \sum_{ij|kl\in\pair}j_{ij}^\top R j_{kl}.
-\]
-Each split occurs eight times, from ordering within and between pairs. Below $V,A_*$ are linear in the labels and $B_*$ is quadratic. For the tree we extract four distinct labels. The ordered volume bound \eqref{eq:orderedvolume} also applies to the repeated pair used in the loss test of Appendix~\ref{app:back}.
-
-\begin{hyp}[Interior and transfer]\label{in:transfer}
-For disjoint pairs the interior and exterior contributions obey the following bounds.
-\begin{enumerate}
-\item $Q[w]+\sum_{\pair} f_{ij}^{\top}R f_{kl}=\E+o(1)$ and $f_{ij}^{\top}R g_{kl}=o(1)$ (Proposition~\ref{prop:interior}).
-\item $Q[1-w]+\sum_{\pair}g_{ij}^{\top}R g_{kl}=6\operatorname{Pol}\cC(V,A_*,(1-w)B_*)+o(1)$. Here $V$ includes the smooth incident wave and its exit displacement. $A_*,B_*$ are the reconstructed incident and driven errors after removing the incoming profiles. The cubic $\cC$ sums the third variations of the first-derivative Einstein action on the two histories with weights $+\ii\gamma,-\ii\gamma$. The factor six is the product of three pairings and the factor two in the mixed incident force in Appendix~\ref{app:extpol}.
-\item Use $\rho=D^{1/100}$, and let $\zeta$ vanish in the two end strips of width $\rho$ and equal one beyond a fixed multiple of this width. For $F=A_*,B_*$ write
-\[
- F^\sharp=F-\Str(\beta W_F),\qquad
- (\Str u)_{\mu\nu}=\partial_\mu u_\nu+\partial_\nu u_\mu .
-\]
-Take $\beta=0$ within a fixed fraction of $\rho$ of the caps and $\beta=1$ on a $\rho$-scale neighborhood of $\operatorname{supp}\zeta$ in the active patch. Use the potential $W_F$ defined below. Then
-\begin{equation}\label{eq:end}
- \left|\cC(V,A_*,(1-w)B_*)-
- \int (1-\zeta)\,\cC_{\rm dens}(V,A_*^\sharp,B_*^\sharp)\right|
- \lesssim K_A K_B/D^2 .
-\end{equation}
-The subscript denotes the density of the same signed cubic. On the strips $1-w=1$. Apply the bound to each assignment before polarization.
-\end{enumerate}
-\end{hyp}
-
-We discard the total divergence before varying. The density is
-\[
- \tfrac12\sqrt{|\det g|}\,g^{\mu\nu}
- \big(\Gamma^\lambda_{\mu\sigma}\Gamma^\sigma_{\nu\lambda}
-       -\Gamma^\lambda_{\mu\nu}\Gamma^\sigma_{\lambda\sigma}\big).
-\]
-For the table in Section~\ref{sec:setup}, insert $g=\bar g+\sum s_i a_i$ with commuting $s_i^2=0$ and $\partial_\mu g=\ii\sum s_i k_{i,\mu}a_i$. Extract the square-free coefficient. For $J_{ij}$ use a third test tensor at $-k_i-k_j$ and halve off-diagonal symmetric tests. Proposition~\ref{prop:local} gives sufficient conditions for \eqref{eq:end}.
-
-\begin{hyp}[Reconstruction and graph estimates]\label{in:trace}
-For $F=A_*,B_*$ use respectively
-\begin{equation}\label{eq:budgets}
- p_A=h\sqrt D,\qquad D^{1/5}\le p_B\lesssim D^{2/5},\qquad
- K_F=\sqrt M\,p_F,\quad L_F=\sqrt{\rho/D}\,K_F .
-\end{equation}
-On fixed enlargements of the strips,
-\[
- \|\nabla F\|_2+\|\nabla F^\sharp\|_2\lesssim L_F,\qquad
- \|F\|_2+\|F^\sharp\|_2\lesssim \sqrt{\rho D}\,K_F .
-\]
-On the past strip both fields have zero trace and norm $\lesssim \rho L_F$ in $L^2$. On the future strip these bounds hold for the half difference of the histories. Apply them before and after the sharp correction. Differences extend by zero in $H^1$ and averages admit reflection with the preceding bounds.
-
-On active future patches the two copies of $V$ agree. In a fixed Lorentz frame $(y,s)$ with the limiting future plane at $s=0$ and $s$ increasing inward, $V$ has tangential Fourier support in a fixed annulus separated from zero, up to rapid tails. All needed derivatives including order zero cost $O(D^{-1})$ in supremum on both strips. In the future strip $G'(V)=0$ up to rapid error, where $G'$ denotes the linearized Einstein tensor. This allows the sum of free waves and a smooth displacement. Patches admit nested extensions with macroscopic margins in regions of rapid wave decay. On each patch $\beta,\zeta$ depend only on $s$, with derivatives of order $j$ bounded by $C_j\rho^{-j}$.
-\end{hyp}
-
-For $\Str_\xi u=\ii(\xi\otimes u+u\otimes\xi)$ set $W_F=\mathcal W F$ on a buffered extension in the original frame. Use the multiplier
-\[
- \chi_{\rm hi}(\xi)(\Str_\xi^*\Str_\xi)^{-1}\Str_\xi^* ,
-\]
-with Euclidean adjoints and smooth cutoff zero near zero and one above a sufficiently small fixed frequency. Its left inverse property on the band survives a fixed change of frame.
-
-\subsection{What remains after the trace estimate}
-We first estimate a single ordered cubic. At the budgets \eqref{eq:budgets}, $K_AK_B=Mh\sqrt D\,p_B\lesssim D^{19/10}$, so the error in \eqref{eq:end} vanishes. Each cubic term differentiates two distinct factors. Differentiating both errors costs $\lesssim L_A L_B/D$. If one derivative hits $V$, the stronger mass bound on the other undifferentiated field suffices on the past strip, at cost $\lesssim\rho L_A L_B/D$.
-
-At the future, put $F^\pm=(F_1\pm F_2)/2$. In $a_1b_1-a_2b_2=2(a^+b^-+a^-b^+)$ the same bound holds for an undifferentiated difference. This leaves
-\begin{equation}\label{eq:future}
- \Reg=\E+6\operatorname{Pol} J_{\rm fut}+o(1),\qquad
- J_{\rm fut}=2\sum_{(C,T^\sharp)}\int(1-\zeta)\,
-       \mathcal B(\partial V,C,\partial T^\sharp)\,\dd^4X .
-\end{equation}
-Use $(C,T^\sharp)=((A_*^\sharp)^+,(B_*^\sharp)^-)$ and interchange $A_*,B_*$. Use the parent bounds $K_F,L_F$ in \eqref{eq:budgets} for each field. The form $\mathcal B$ includes each term with $C$ undifferentiated and its one-copy coefficient. Discarded terms cost $\lesssim\rho L_A L_B/D=K_AK_B\rho^2/D^2$. The direct estimate $\sqrt{\rho D}\,K_C L_F/D\lesssim D^{9/10}\rho$ permits growth. We need control of the differentiated difference.
-
-\section{One geometric test on both histories}\label{sec:weak}
-
-The difference vanishes on the cap. The common test may vary the cap geometry. Write $T=F^-$ before the sharp correction and extend it by zero. Set $p=p_F$ and take $\ell=0$ for the incident error, $\ell\lesssim D$ for the driven error. Work on a future patch away from the rim.
-
-\begin{hyp}[Discrete geometry and matched equations]\label{in:match}
-In unit mesh coordinates let $e$ be the reconstructed change of squared edges in the half difference. It vanishes on boundary edges. Let $\Delta$ map edge changes to oriented angle changes, including open hinges, and let $A_e$ be the linear area map.
-\begin{enumerate}
-\item The piecewise constant metric $C_e$ induced by $e$ extends by zero. Its distributional linearized Einstein pairing is the sum of $\Delta e$ against integrated tangential traces on all hinges, with the fixed conventional factor. In mesh units $\|\Delta e\|_2\lesssim p$ including the open rows.
-\item For edge integrals $y$ of a smooth metric test, use the same geometric lift $t_y$ through the open stars on both copies. The only nonzero rows of $H_0t_y$ are the internal spin rows $\pm\ii\gamma(\Delta y)_{\rm int}$, with opposite signs on the copies. For the paired response $z$ we have $|t_y^\top H_0 z|\lesssim h\ell\|t_y\|_2$ up to rapid error. Its spin half difference agrees with $A_e e$ to counting norm $\lesssim p$ after subtracting paired kernel vectors. The incident predictions coincide here.
-\item On the patch in mesh coordinates $Y$, for a fixed smooth compactly supported unit-scale averaging kernel $\psi$,
-\[
- hT(hY)=\psi*C_e(Y)+\Str v(Y)+e_0(Y),\qquad \|e_0\|_2\lesssim p .
-\]
-One $H^1$ displacement $v$ must work across the cap. Separate fits can introduce a jump.
-\end{enumerate}
-The stars have bounded overlap and uniformly bounded geometric lift maps. The angular and spin comparisons use the same representative.
-\end{hyp}
-
-\begin{lemma}[Weak estimate through the surface]\label{lem:weak}
-Under Estimate~\ref{in:match}, for a smooth test $\varphi$ compactly supported in the patch, including tests crossing the cap,
-\begin{equation}\label{eq:weak}
- |\langle G'(T),\varphi\rangle|
- \lesssim p\big(\|\nabla\varphi\|_2+h\|\nabla^2\varphi\|_2\big)
-             +\ell\|\varphi\|_2
-\end{equation}
-up to rapid errors on polynomially bounded tests.
-\end{lemma}
-\begin{proof}
-By symmetry $t_y^\top H_0z=(H_0t_y)^\top z$. Substituting the two spin rows and dividing by $2|\gamma|$ gives
-\[
- \left|\sum_{\rm int}(A_e e)_f(\Delta y)_f\right|
- \lesssim p\|(\Delta y)_{\rm int}\|_2+h\ell\|t_y\|_2 .
-\]
-Kernel vectors drop out. Taking the exterior derivative of the simplex Schl\"afli identity $\sum_f A_f\,\dd\theta_f=0$ gives $\sum_f\dd A_f\wedge\dd\theta_f=0$. Assemble over simplices to obtain
-\begin{equation}\label{eq:open}
- \sum_{\rm all}(\Delta e)_f(A_e y)_f=
- \sum_{\rm all}(A_e e)_f(\Delta y)_f=
- \sum_{\rm int}(A_e e)_f(\Delta y)_f .
-\end{equation}
-Only the last step uses the clamp. On the left, $(A_e y)_f$ may be nonzero at an open hinge. Deleting those rows first loses precisely the variation needed to test the extension.
-
-Set $\varphi_0(Y)=\varphi(hY)$, and form $y$ from $\psi^\top*\varphi_0$. The integrated trace on each triangle agrees with twice the area variation on constants. On a unit star the error is bounded by a constant times the first derivative supremum of the smoothed test. The counting two-norm of these suprema is $O(\|\nabla\varphi_0\|_2)$ by convolution and bounded overlap. The same estimate holds for interior angles by cancellation for constant metrics on complete stars. The lift norm costs $O(\|\varphi_0\|_2)$. Thus the mesh pairing on $\psi*C_e$ costs at most a constant times
-$p\|\nabla\varphi_0\|_2+h\ell\|\varphi_0\|_2$ up to slack.
-
-The Einstein tensor kills the global strain distributionally. The remaining error pairs with two derivatives at cost $p\|\nabla^2\varphi_0\|_2$. Multiplying the mesh pairing by $h$ and using $\|\nabla^j\varphi_0\|_2=h^{j-2}\|\nabla^j\varphi\|_2$ gives \eqref{eq:weak}.
-\end{proof}
-
-
-\section{Removing the final boundary contribution}\label{sec:boundary}
-
-In the planar frame $(y,s)$ the extended $T$ vanishes for $s<-Ch$. Work on nested slabs $|s|\le C\rho$ with buffers comparable to $\rho$. Let $\Pi$ be a smooth tangential Fourier filter supported in a fixed annulus $0<c_-<|q|<c_+$, chosen below.
-
-\begin{lemma}[Recovery modulo strain]\label{lem:recover}
-Under Estimates~\ref{in:trace} and \ref{in:match}, on the smaller slab,
-\begin{equation}\label{eq:synch}
- \Pi T=\Str w_0+E_0,\qquad
- \|w_0\|_{H^2}\lesssim \rho^2 L_F,\qquad
- \|E_0\|_2\lesssim \rho^4(p+\ell).
-\end{equation}
-The potential and remainder vanish in the empty interval on the exterior side. No normal frequency gap is required.
-\end{lemma}
-\begin{proof}
-Put $Z=\Pi T$. The tangential gap bounds $\|Z\|_{H^1}\lesssim L_F$, also after any fixed number of tangential derivatives. Indeed the zeroth-order norm is controlled by the tangential gradient, and differentiating a cutoff on scale $D$ costs $\lesssim \rho L_F/D$.
-
-Trace reversal gives \eqref{eq:weak} for $\Ric'(T)$. With the convention $\Rm'_{isjs}(Z)=-\partial_s^2 Z_{ij}/2$ when the normal row vanishes, the flat linearized curvature satisfies
-\begin{equation}\label{eq:bianchi}
- (\partial_s^2-\Delta_y)\Rm'_{ijkl}(T)=
-             2\Rm'_{ijkl}\big(\Ric'(T)\big),\qquad i,j,k,l\ \text{spatial}.
-\end{equation}
-Indeed twice the linearized Ricci tensor is $(\partial_s^2-\Delta_y)T$ plus a symmetric gradient, which curvature kills. All derivatives outside the Ricci tensor on the right are tangential.
-
-Test $\Pi\Rm'_{ijkl}(T)$ against a smooth function of unit two-norm supported on the smaller slab. Apply the transpose filter to the test and solve the transpose wave equation with zero value and first derivative at the larger $s$ endpoint. In tangential Fourier variables its integral kernel is
-\[
- {\bf1}_{s'\ge s}\,\frac{\sin((s'-s)|q|)}{|q|}.
-\]
-The $H^2$ norm of the solution is bounded by $C\rho^2$, also after any fixed number of tangential derivatives. The bound follows by integration over an interval of length $O(\rho)$, using the equation for the second normal derivative. Extend by zero at the terminal endpoint and cut at the other end where $T$ vanishes. Both terminal data are required for this extension in $H^2$.
-
-The tangential filter has Schwartz tails. To localize the test, split the filtered source into its restriction to a larger buffer and a tail using a smooth cutoff. The first part propagates distance $O(\rho)$, and every fixed tangential Sobolev norm of the tail is rapidly small by kernel moments. The wave estimate costs only a polynomial factor. Since $\rho$ grows as a positive power of $D$, the cutoff errors are rapid. Applying \eqref{eq:weak} to the transferred test in \eqref{eq:bianchi} now gives
-\begin{equation}\label{eq:tangential}
- \|\Pi\Rm'_{ijkl}(T)\|_2\lesssim \rho^2(p+\ell).
-\end{equation}
-
-Let $I$ mean integration in $s$ from a point in the empty exterior interval. Define
-\[
- (w_0)_s=\tfrac12 I Z_{ss},\qquad
- (w_0)_i= I\big(Z_{is}-\partial_i(w_0)_s\big).
-\]
-Each primitive costs $O(\rho)$ in $L^2$. At most one normal derivative of $Z$ occurs in the $H^2$ bound for $w_0$. The remainder $E_0=Z-\Str w_0$ has zero normal row. Taking the Lorentzian trace gives
-\[
- -\tfrac12\partial_s^2(E_0)_{ij}
-    =\sum_k\Pi\Rm'_{kikj}(T)-\Pi\Ric'_{ij}(T).
-\]
-Integrate twice as distributions. There is no homogeneous polynomial left since $E_0$ vanishes on an open exterior interval. The first term costs $\rho^4(p+\ell)$ by \eqref{eq:tangential}. For the second, move $I^2$ and the filter onto a unit test. The resulting $H^2$ cost is $O(\rho^2)$, so \eqref{eq:weak} suffices. This argument keeps any surface contribution from a jump in a first derivative. It extends to $L^2$ tests by density.
-\end{proof}
-
-\begin{lemma}[Compatibility of the two displacements]\label{lem:compat}
-With the cutoffs of Estimate~\ref{in:transfer}, on the contributing patch,
-\begin{equation}\label{eq:changed}
- \Pi T^\sharp=\Str u+E_1,\quad u=(1-\beta)w_0,\quad
- \|E_1\|_2\lesssim \rho^4(p+\ell),\quad
- \|u\|_{H^2}\lesssim \rho^2 L_F .
-\end{equation}
-\end{lemma}
-\begin{proof}
-A fixed invertible frame change keeps the full Euclidean frequency bounded away from zero on the band, for every normal frequency. Choose $\chi_{\rm hi}=1$ there. On full tangential planes extend $w_0$ by a smooth cutoff in $s$ beyond a larger slab. This preserves the band, so $\mathcal W\Str w_0=w_0$.
-
-The multipliers $\Pi,\mathcal W$ commute before localization. Where $\beta$ is active inside the strip, changes outside the $\rho$-scale buffer cost rapid tails by integration by parts in their kernels. Applying $\mathcal W:L^2\to H^1$ to \eqref{eq:synch} thus bounds $\|\Pi W_T-w_0\|_{H^1}\lesssim \rho^4(p+\ell)$ there. Since $\Pi$ commutes with $\beta(s)$, substitution in $T^\sharp=T-\Str(\beta W_T)$ proves \eqref{eq:changed}, including the derivative of $\beta$. Where $\beta$ vanishes identically use \eqref{eq:synch}.
-\end{proof}
-
-\begin{proof}[Proof of the boundary estimate \eqref{eq:lead}]\phantomsection\label{proof:reg}
-Reflect $C$ and extend $T^\sharp$ by zero \emph{before} applying tangential filters. Its zero trace removes the surface term in its first derivative. We can now pair on full tangential planes.
-
-Split $C$ into $C_0$ at frequencies below a small fixed fraction of the lowest tangential frequency of $V$, and its complement. The latter has two-norm $\lesssim L_C$ by tangential differentiation. It contributes at most $L_C L_F/D$. For $C_0$, the Fourier support of $\partial V\,C_0$ lies in a fixed annulus. Choose $\Pi$ equal to one on the reflected annulus with a margin. We may insert it on $T^\sharp$ in the integral, including normal derivatives. Buffer errors are rapid as in Lemma~\ref{lem:recover}.
-
-For the $E_1$ part of \eqref{eq:changed}, integrate by parts once. The empty interval and the cutoff $1-\zeta$ remove the endpoint terms. With the derivative on $V,C_0$ or $\zeta$, the bound is
-\begin{equation}\label{eq:error}
- K_C\rho^4(p+\ell)\lesssim K_C K_F D^{-6}\rho^4 .
-\end{equation}
-Indeed $\|\nabla C_0\|_2\lesssim L_C$, $\|C_0\|_2\lesssim\sqrt{\rho D}K_C$, and derivatives of $V$ are $O(D^{-1})$. For the driven field $(p+\ell)/K_F\lesssim(1+D^{4/5})/\sqrt M\lesssim D^{-6}$ since $d\ge13$. For the incident field this ratio is $1/\sqrt M$.
-
-For the strain part, $\zeta=0$ on a buffer of the support of $u$. Cut $u$ off tangentially in rapid tails of $V$. Restore the full cubic in $V,C_0,\Str u$ by adding all terms with a derivative on $C_0$. Each costs at most
-\begin{equation}\label{eq:restored}
- \rho^2 L_C L_F/D=K_A K_B\rho^3/D^2.
-\end{equation}
-This step uses the actual tensor coefficients of the Einstein density. To estimate the restored expression let $v=\bar g^{-1}u$. Twice differentiating $\dd I(g)[\Lie_v g]=0$ for a compact displacement gives
-\[
- I_3[V,C_0,\Str u]
-   =-I_2[V,\Lie_v C_0]-I_2[C_0,\Lie_v V].
-\]
-The first term is zero up to rapid errors by $G'(V)=0$. In the second move one derivative onto the Lie derivative of $V$. Its $H^1$ norm costs at most $C\rho^2 L_F/D$. The other derivative costs $L_C$. Smooth approximation justifies the identity for the stated Sobolev norms. No equation for the reflected average through the cap was needed.
-
-For later use, collect the estimates \emph{before} inserting the upper bound on $p_B$. For each ordered term,
-\begin{equation}\label{eq:orderedvolume}
- |\cC(V,A_*,(1-w)B_*)|\lesssim
- K_AK_B\left(\frac{1+\rho^2+\rho^3}{D^2}+\frac{\rho^4}{D^6}\right).
-\end{equation}
-The four contributions are localization, discarded strip terms, restoration of the strain and the primitive error, respectively. This estimate uses only \eqref{eq:end} and the local bounds of Estimates~\ref{in:trace} and \ref{in:match}, with $p_B\ge D^{1/5}$. Now use $K_AK_B\lesssim D^{19/10}$ and $\rho=D^{1/100}$. The largest contribution to $J_{\rm fut}$ costs $D^{-7/100}$ up to slack. Polarizing and using \eqref{eq:future} proves the claim.
-\end{proof}
-
-
-\section{What the nonlinear detector measures}\label{sec:measured}
+\section{The unconstrained fourth cumulant}\label{sec:measured}
 
 For the readings \eqref{eq:read} write $a_i^{(2)},a_i^{(3)}$ for the second and third derivatives of $X_i/\sqrt J$ in the same chart as $m_i$. The force on a pair and its component in the common motion space are
 \begin{align}
@@ -447,10 +230,10 @@ For the readings \eqref{eq:read} write $a_i^{(2)},a_i^{(3)}$ for the second and 
  W_{ij}(b)=E^\top F_{ij},\label{eq:force}\\
  S_L(b)&=\sum_{ij|kl\in\pair}W_{ij}(b)^\top W_{kl}(b).\label{eq:S}
 \end{align}
-The Hessians in \eqref{eq:force} matter even when all the linearized readings are unchanged. For distinct incident packets $S_L$ is a complex bilinear sum with no automatic sign.
+Both detector Hessians enter the common force even though the linear response kills displacements. The bilinear sum \eqref{eq:S} of the forces \eqref{eq:force} has no definite sign. Appendix~\ref{app:fit} completes the estimates below.
 
 \begin{hyp}[Stationary expansion and measurement bounds]\label{in:det}
-The following bounds hold uniformly in $c$.
+Uniformly in $c$,
 \begin{enumerate}
 \item For the normalized signed connected fourth, the finite stationary tree has absolute error $o(1)$ after scaling by $J/h^2$. This includes nonlinear reading derivatives, the empty normalization and connected subtractions. Terms from nonquadratic changes of the weak penalty are $o(1)$ on this scale.
 \item The combined private force and the third derivative of each mark obey
@@ -467,7 +250,6 @@ For an opposite detector force $a'$ with decomposition $(v',g')$, the products $
 \end{enumerate}
 \end{hyp}
 
-Item 3 allows $\|v\|_2$ as large as $h^{-1}L^{3/4-d/2}$. A bound on the entire detector response would miss its localization.
 
 \begin{proof}[Proof of Theorem~\ref{th:read}]\phantomsection\label{proof:read}
 At positive weight we first prove
@@ -517,51 +299,41 @@ These conditions imply convergence uniformly throughout the interval.
 Subtract the two instances of \eqref{eq:reduction}. The finite term cancels and $c_1^{-1}-c_2^{-1}\ne0$. Substitute the resulting residue estimate back into either instance. The converse uses the positive lower bound on $c$.
 \end{proof}
 
-Agreement \emph{between} strengths tests only the residue. Even $\|W_{ij}(0)\|\lesssim(h\sqrt D)^2$ allows a scaled pole of order $L^{2-2d+22(d+1)}$. The signed sum may cancel.
-
-\subsection{A finite part with zero residue}\label{sec:finite}
-Let $x_0,x_2,x_4,x_5$ be independent centered Gaussians with variances $1/b,1/(1+b),1/(1+b),1/(2+b)$ respectively. Take independent centered Gaussians $x_1,x_3$ independent of these and set
+Agreement between strengths tests only the residue. For example, take independent centered Gaussians $x_0,x_2,x_4,x_5$ of variances $1/b,1/(1+b),1/(1+b),1/(2+b)$ and read
 \[
- X_1=x_1+x_0x_2/\sqrt J,\quad X_2=x_2,\quad
- X_3=x_3+h^2x_0(x_4-2x_5)/\sqrt J,\quad X_4=x_4+x_5 .
+ (X_1,X_2,X_3,X_4)=
+ (x_0x_2/\sqrt J,\ x_2,\ h^2x_0(x_4-2x_5)/\sqrt J,\ x_4+x_5).
 \]
-All mixed pair means vanish. Only the two quadratic insertions together contribute, giving
-\[
- \frac{J}{h^2}\kappa_4
- =\frac{1}{b(1+b)}\left(\frac1{1+b}-\frac2{2+b}\right)
- =-\frac{1}{(1+b)^2(2+b)} .
-\]
-The residue vanishes while the finite limit is $-1/2$.
+All mixed pair means vanish. The scaled fourth is
+$\frac1{b(1+b)}(\frac1{1+b}-\frac2{2+b})=-1/[(1+b)^2(2+b)]$.
+The pole cancels, yet the finite part is $-1/2$.
 
-\subsection{Reading the common term from three-point data}
+\paragraph{The two corrections from third cumulants.}
 Let $x=\sqrt J\,u_{\rm spin}$ be the two straight spin arrays and $Q_c=E^\top D_s x$ their common displacement record. For real unit $e$ insert $M_e=b e^\top Q_c$ and define
 \begin{equation}\label{eq:third}
  e^\top\widehat W_{ij}=\sqrt J\,\kappa_3(X_i,X_j,M_e).
 \end{equation}
-Since $H^{-1}bD_s E=E$, the tree coefficient is $e^\top W_{ij}(b)$, including both detector Hessians. Proposition~\ref{prop:signed} and Sections~\ref{app:calerror} and \ref{sec:primitive} give $\|\widehat W_{ij}-W_{ij}\|\lesssim P^{-200}$ in full row norm. Indeed the third-order error exponent $-1240$ absorbs $30$ for coordinate sums and $45$ for record maps, uniformly in $c$. With $(bh^2)^{-1}\lesssim P^{120}$ and $\|W_{ij}\|\lesssim P^{16}$, the exchange error is $\lesssim P^{-64}$. Hence
+Since $H^{-1}bD_s E=E$, the tree row is $W_{ij}(b)$, including both detector Hessians. Proposition~\ref{prop:signed} and Sections~\ref{app:calerror} and \ref{sec:primitive} give $\|\widehat W_{ij}-W_{ij}\|\lesssim P^{-200}$ uniformly in $c$. The exponent $-1240$ absorbs $30$ for coordinate sums and $45$ for record maps. With $(bh^2)^{-1}\lesssim P^{120}$ and $\|W_{ij}\|\lesssim P^{16}$, replacing the rows in \eqref{eq:positive} costs $\lesssim P^{-64}$. Denote the resulting exchange by
 \begin{equation}\label{eq:stat}
- \K_L(c)-\frac{1}{bh^2}\sum_{ij|kl\in\pair}
-           \widehat W_{ij}^\top\widehat W_{kl}\longrightarrow \E .
+ D_L(c)=\frac{1}{bh^2}\sum_{ij|kl\in\pair}\widehat W_{ij}^\top\widehat W_{kl},
+ \qquad \K_L(c)-D_L(c)=\E+o(1).
 \end{equation}
-This subtraction requires spin insertions on both histories, possibly in the interior. It changes the statistic. To test the original reading, denote the subtracted term by $D_i$ at $b=c_i b_0$. The row error above and the Taylor bound in Theorem~\ref{th:read} give, for fixed $c_1\ne c_2$,
+For $D_i=D_L(c_i)$, $c_1\ne c_2$, the Taylor remainder $b_0 P^{72}=O(P^{-38})$ gives
 \begin{equation}\label{eq:twoest}
  \frac{D_1-D_2}{c_1^{-1}-c_2^{-1}}
    =\frac{S_L(0)}{b_0h^2}+O_{\rm sl}(P^{-38}),\qquad
  \frac{c_1D_1-c_2D_2}{c_1-c_2}
    =\frac{S'_L(0)}{h^2}+O_{\rm sl}(P^{-38}).
 \end{equation}
-Here $O_{\rm sl}$ allows the slack of Section~\ref{sec:transfer}. Indeed $D_i$ is affine in $1/c_i$ to this accuracy since $b_0 P^{72}=O(P^{-38})$. Resolving the finite part requires absolute control of the subtraction.
+Here $O_{\rm sl}$ allows the small power losses of Section~\ref{sec:split}. The finite part requires absolute accuracy in the subtraction.
 
-\subsection{Elimination at fixed mean}\label{sec:fixed}
-
-Let $W_L(t,s)$ be the log of \eqref{eq:return} with insertion
-$\exp(\sum_i t_i X_i+s^\top Q_c)$. Use the empty mean at each strength,
-$\mu=\partial_s W_L(0,0)$. Define
+\section{The fourth derivative at fixed mean}\label{sec:fixed}
+The subtraction in \eqref{eq:stat} has a direct meaning for the original generating function. Let $W_L(t,s)$ be the logarithm of \eqref{eq:return} with insertion $\exp(\sum_i t_i X_i+s^\top Q_c)$. Use the empty mean $\mu=\partial_s W_L(0,0)$ at each strength and define
 \begin{equation}\label{eq:constraint}
  \partial_s W_L(t,s(t))=\mu,\quad s(0)=0,\qquad
  W_{\rm fix}(t)=W_L(t,s(t))-\mu^\top s(t).
 \end{equation}
-Only formal Taylor coefficients through order four are needed. An invertible affine recoding $Q_c\mapsto A Q_c+d$ leaves $W_{\rm fix}$ unchanged since $A^\top s$ replaces $s$ and the two linear terms in $d$ cancel. A nonlinear change requires an estimate.
+Formal coefficients through degree four suffice. An invertible affine change $Q_c\mapsto A Q_c+d$ leaves $W_{\rm fix}$ unchanged since $A^\top s$ replaces $s$ and the two linear terms in $d$ cancel.
 
 \begin{proof}[Proof of Theorem~\ref{th:fixed}]\phantomsection\label{proof:fixed}
 Write $\Sigma=\kappa_2(Q_c,Q_c)$. By \eqref{eq:blocks} the tree covariance is $I/b$ and the mixed covariance with $X_i$ is zero. The record is a bounded spin map in the straight chart by $E^\top D_s E=I$ and boundedness of $D_s$. Its raw germ is analytic on the selected chart. Proposition~\ref{prop:signed} and Section~\ref{app:calerror} therefore give
@@ -587,14 +359,12 @@ For any of the four readings and unit record combinations the scaled third costs
 
 Replacing $X^\perp$ by $X$ now costs $\lesssim P^{-510}$ in the scaled fourth and $\lesssim P^{-810}$ in each $B$. In the contraction the latter costs $P^{10-810-110+400}$, and replacing $\Sigma^{-1}$ by $bI$ costs $P^{10+800-1320}$. Since $\widehat W_{ij}=b B_{ij}(X)$, we obtain
 \begin{equation}\label{eq:fixedstat}
- \frac{J}{h^2}\partial_{1234}W_{\rm fix}
- =\K_L(c)-\frac{1}{b h^2}\sum_{ij|kl\in\pair}\widehat W_{ij}^\top\widehat W_{kl}
- +O_{\rm sl}(P^{-510}).
+ \frac{J}{h^2}\partial_{1234}W_{\rm fix}=\K_L(c)-D_L(c)+O_{\rm sl}(P^{-510}).
 \end{equation}
-This absolute rate compares two statistics. Equation~\eqref{eq:stat} gives the limit.
+This rate compares the two statistics. The continuum limit follows from \eqref{eq:stat}.
 \end{proof}
 
-\paragraph{Which changes of the record preserve the limit?}
+\paragraph{Stability under changes of record.}
 One may replace $Q_c$ by $\sqrt J\,f_L(Q_c/\sqrt J)$ in \eqref{eq:constraint}, using the new empty mean, for polynomials of uniformly bounded degree with $f_L(0)=0$, $f_L'(0)=I$ and uniformly bounded multilinear coefficients in the record norm. Indeed the composed mark still meets condition~\ref{raw:germ} by the bounded spin map and Section~\ref{sec:primitive}. Its polynomial growth on the aperture preserves the cuts in Lemma~\ref{lem:select}. The covariance trees are unchanged. The only new third-tree term in $B_{ij}(X)$ is
 \[
  f_L''(0)[E^\top D_sY_i,E^\top D_sY_j]=0
@@ -603,7 +373,7 @@ by \eqref{eq:blocks}. Thus the signed $B$ rows change by $\lesssim P^{-1100}$. T
 
 \section{A detector calibrated with lower moments}\label{sec:cal}
 
-Theorem~\ref{th:fixed} uses both histories in a single derivative. We now realize its limit by changing each reading on its own history. Both histories still enter the calibration.
+To realize \eqref{eq:fixed} with separate readings we cancel the common exchange at a single strength, then keep the calibration fixed as the strength varies.
 
 \subsection{Removing the exchange at one strength}
 
@@ -620,11 +390,7 @@ Choose a record $r_\sigma$ on that history with derivative equal to the identity
  B_{\sigma,kl}&=C_3(V_\sigma,X_k,X_l),\qquad
  M_{\sigma\nu}=C_2(V_\sigma,V_\nu).
 \end{align*}
-Both $U_\sigma,V_\sigma$ are orthogonal to the targets under $C_2$. Subtracting $Q_c$ also gives $C_2(V_\sigma,Q_c)=0$. Choose common vectors $d_{ij}$ satisfying
-\[
- d_{ij}+d_{ji}=-W_{ij}(b_*).
-\]
-Theorem~\ref{th:family} uses $d_{ij}=-W_{ij}(b_*)/2$. A skew addition is allowed if used in both correction terms.
+Both $U_\sigma,V_\sigma$ are orthogonal to the targets under $C_2$, and $C_2(V_\sigma,Q_c)=0$. Choose $d_{ij}+d_{ji}=-W_{ij}(b_*)$. We use the symmetric choice $d_{ij}=-W_{ij}(b_*)/2$ in Theorem~\ref{th:family}.
 
 \begin{proposition}[Exact cancellation at tree order]\label{prop:cal}
 Let $\sigma_i$ be the history of target $i$. For $0\le t\le1$ define
@@ -653,93 +419,50 @@ Orthogonality of $U_\sigma$ kills the change for three targets. With one record 
 Differentiate \eqref{eq:cal}. Since $B_{\sigma,kl}(t)$ is affine, the derivative of $t B_{\sigma,kl}(t/2)$ is $B_{\sigma,kl}(t)$. For slot $i$ paired with $j$, the quadratic term gives $d_{ij}^\top C_3(U_\sigma,X_k(t),X_l(t))$. The cubic term removes $d_{ij}^\top B_{\sigma,kl}(t)$, the two assignments of $k,l$ canceling the factor $1/2$. What remains is $d_{ij}^\top C_3(Q_c,X_k(t),X_l(t))$. Summing over the two orientations gives $d_{ij}+d_{ji}=-W_{ij}$. Either pair of the split can be differentiated, so the derivative is $-2(1-t)S_L(b_*)/b_*$. Integration proves \eqref{eq:calfour}.
 \end{proof}
 
-At $t=1$ the entire common exchange disappears.
+\subsection{Calibration before choosing the packets}\label{sec:family}
+At $t=1$ the common exchange disappears. Refitting on a shorter packet list can, however, change a reading. Fix one window and area convention per side. On each mesh use the spectral projection $\Pi_L$ of Section~\ref{sec:actualfit}. Its rank grows at most as $P^{1/25}$ and its error on every fixed smooth annular packet is rapid. Use the early ket and conjugate late bra readings of an orthonormal basis of its range as targets. Both frequency signs on each history serve as witnesses. Set reflected readings by conjugation.
 
-\subsection{One apparatus for all fixed packet lists}\label{sec:family}
-
-Refitting after deleting a target can change other readings. Fix one window and area convention per side and calibrate once per mesh, before choosing the packets.
-
-\paragraph{Profile space.}
-In unweighted coordinates $\sqrt{2/(|\gamma|\,|q|)}\,A$ put $R=\log L$, $\alpha=1/32$. Synthesize orthonormal tensor Fourier modes on $(-2R,2R)^3$ with maximum wave number $L^\alpha$. Apply the transverse traceless projector $\Pi(q)$ and a smooth cutoff $0\le\lambda\le1$ supported in $1/R<|q|<R$, equal to one on $2/R\le|q|\le R/2$, with derivative costs polynomial in $R$. Extend by zero. For this synthesis $S$ and Fourier truncation $P_N$ set
-\[
- SS^*=\lambda\Pi P_N\Pi\lambda,\qquad
- \Pi_L={\bf1}_{[1/2,1]}(SS^*),\qquad
- n=\operatorname{rank}\Pi_L\lesssim(RL^\alpha)^3\lesssim P^r,\quad r=1/25 .
-\]
-Here $*$ is the Hermitian adjoint and $15\alpha/(d+1)<r$. Transport $\Pi_L$ back by the unitary weight change. Every fixed smooth annular packet satisfies
-\begin{equation}\label{eq:rapid}
- (1-\Pi_L)A=O(L^{-m})\quad\text{for every fixed }m
-\end{equation}
-in all fixed smooth seminorms. Indeed in unweighted coordinates the spectral theorem gives $\|(1-\Pi_L)f\|_2\le2\|(1-SS^*)f\|_2$. Eventually $\lambda\Pi f=f$ and the omitted Fourier tail costs $O_k(L^{-\alpha k})$ for every $k$ by Parseval. Each retained unit vector has a preimage of norm $\le\sqrt2$ under $S$. Its derivatives of order $k$ thus cost $L^{\alpha k}$ times logarithms in two-norm, also after changing weights. Interpolation and Sobolev embedding on zero extensions prove \eqref{eq:rapid}.
-
-Take an orthonormal basis and use its $n$ early ket and $n$ conjugate late bra readings as targets $X$. Use both frequency signs on each history as witnesses. Set reflected operators by conjugating the fitted readings.
-
-\begin{hyp}[Uniform control of the apparatus]\label{in:family}
-At the calibration strength $c_*$,
-\begin{equation}\label{eq:orient}
- C^+=\begin{pmatrix}I/2&0\\ F_+&I\end{pmatrix}+o_{\rm op}(1),\qquad
- C^-=\begin{pmatrix}0&I/2\\ I&F_-\end{pmatrix}+o_{\rm op}(1)
-\end{equation}
-with bounded $F_\pm$. For unit profile combinations and the full Euclidean record index, use these bounds uniformly in $c$ unless specified.
-\begin{enumerate}
-\item In powers of $P$ the inverse complementary to $E$ including private motions costs $15$, external legs $5$ before sampling and $8$ after, the bare pair force $19$ and its common row $0$ (bounded up to slack). Unscaled target and witness derivatives through order three cost zero, record derivatives $15$. The phase contact is bounded on unit sampled legs. The same estimates with one complementary resolvent insertion cost an extra $15$.
-\item At $c_*$ the operator norms of primitive $C_2,C_3$ on targets, witnesses and records are $\lesssim P^{140},P^{400}$ respectively. Signed calibration data have absolute errors $\lesssim P^{-1100}$ in these norms.
-\item The absolute error bound in Estimate~\ref{in:det}, item 1, extends to the corrected products below. Bare derivatives depend on fixed smooth profile seminorms with polynomial losses on the growing band.
-\end{enumerate}
-\end{hyp}
-
-The half factors come from $\int_{u<v}\chi(u)\chi(v)\,\dd u\,\dd v=1/2$. Entrywise convergence alone is insufficient.
-
-Use $d_{ij}=-W_{ij}(b_*)/2$ in \eqref{eq:cal}. Set $\widetilde X=X(1)$ using tree data or signed cumulants at $c_*$, computing $W$ by \eqref{eq:Qc}. Let $a$ be the coefficients of $\Pi_L A$ in the early slots or their conjugates in the late slots, zero elsewhere. Define
+Fit \eqref{eq:cal} once at $c_*$ with tree data or signed cumulants, computing $W$ by \eqref{eq:Qc}. Put $\widetilde X=X(1)$. Let $a$ contain the coefficients of $\Pi_L A$ in the early slots or their conjugates in the late slots, zero elsewhere. Project only the correction,
 \begin{equation}\label{eq:apparatus}
  \mathbb X(A)=X_{\rm bare}(A)+a^\top(\widetilde X-X).
 \end{equation}
 
 \begin{proof}[Proof of Theorem~\ref{th:family}]\phantomsection\label{proof:family}
-Block inversion in \eqref{eq:orient} gives uniformly bounded inverses. Under side-preserving target changes $T_0$ and witness changes $A_\sigma$, $C^\sigma$ becomes $A_\sigma C^\sigma T_0^\top$ and $G^\sigma$ becomes $T_0^{-\top}G^\sigma$. Thus $U_\sigma$ stays fixed and each of $d,B_\sigma(t/2)$ transforms by $T_0$ and $T_0^\top$ on its two slots. Contraction gives $\widetilde X\mapsto T_0\widetilde X$, also with measured cumulants. Equation~\eqref{eq:apparatus} depends only on the given profile. Its correction starts at quadratic order.
-
-First use tree data. Count powers of $P$ on unit targets. The record subtraction costs $u=20+r$ from $15+5$ and one sum. The arrays $B,M$ cost $u+15+19$ and $2u+15$ at most. Indeed $V$ has no common leg, and its own Hessian on two external legs costs $u+10$. Counting one sum for the quadratic term and three for the cubic gives exponents $20+2r$, $55+5r$, $25+2r$ for the corrected Hessian, third derivative and pair force.
-
-At $c_*$ Proposition~\ref{prop:cal} removes the common exchange and gives zero common row. Hold the coefficients fixed. By the resolvent identity, changing $c$ costs at most $b_0P^{15}$ relative to each complementary bound. Thus the common row costs $b_0P^{40+2r}$. Since $h^{-2}\le P^{10}$, the scaled common product, change of complementary exchange and change of marked contact cost respectively
+Section~\ref{sec:actualfit} proves that the witness matrices have uniformly bounded inverses, that the fit is stable under changes of $c$ and that using signed cumulants costs $o(1)$ in the scaled fourth. Under side-preserving basis changes $T_0$ on targets and $A_\sigma$ on witnesses,
 \[
- P^{10+2(40+2r)-110},\quad
- P^{10+2(25+2r)+30-110},\quad P^{10+55+5r+30-110}.
+ C^\sigma\mapsto A_\sigma C^\sigma T_0^\top,\qquad G^\sigma\mapsto T_0^{-\top}G^\sigma .
 \]
-All decay. The phase contact uses four sampled legs and costs less.
+Thus $U_\sigma$ stays fixed, $d,B_\sigma(t/2)$ transform on both target slots and $\widetilde X\mapsto T_0\widetilde X$ for either calibration. The reading depends only on the profile and its correction starts at quadratic order.
 
-For measured data the inverse perturbation identity bounds the error of $(C^\sigma)^{-1}$ by $\lesssim P^{-1100}$. Hence the coefficients of $V$ in primitive readings change by at most $P^{-960}$ up to slack and have size $\lesssim P^{20+r}$. Expanding $B,M$ uses at most two such coefficients and one primitive moment. Even allowing $P^{10}$ for the sums, the errors cost at most $P^{-960+21+400+10}$. In \eqref{eq:cal} the other factors are bounded duals and $d$, with errors $\lesssim P^{-1100}$, or a record in the quadratic term. The resulting unscaled derivative errors are $\lesssim P^{-500}$ through order three. As gradients stay fixed, \eqref{eq:tree} absorbs these errors even with a full inverse of order $P^{110}$.
-
-Finally $\mathbb X(A)-a^\top\widetilde X=X_{\rm bare}((1-\Pi_L)A)$. Its derivatives are rapid by \eqref{eq:rapid}, even after all polynomial losses. Undo the projections also on the bare tree with the common term removed. Only then apply \eqref{eq:positive} at $c_*$ to the original profiles. Projected packets may have overlapping angular tails.
+At $c_*$, \eqref{eq:calfour} removes the common line on the retained space. In \eqref{eq:apparatus} the omitted bare reading is $X_{\rm bare}((1-\Pi_L)A)$, rapid against the polynomial bounds of Section~\ref{sec:actualfit}. Undo the projections also on the bare tree with its common line removed. Only now apply \eqref{eq:positive} to the original quartet. Projected packets can have overlapping angular tails.
 \end{proof}
 
-\paragraph{Ambiguity on four distinct packets.}
+\paragraph{Why the prescription matters.}
 At $c_*$ fix a bounded linear functional $\ell$ on the early and conjugate late profile spaces. Restrict it to the retained basis, with values $\ell_i$. Then $G_\ell^\sigma=\sum_j\ell_jG_j^\sigma$ is basis independent and $C_2(G_\ell^\sigma,X_i)=\ell_i$. Outside the rule \eqref{eq:cal}, add to each fitted reading
 \begin{equation}\label{eq:ambig}
- \Delta X_i=\frac{\eta h^2}{24J}\ell_i(G_\ell^{\sigma_i})^3,\qquad
- \Delta(C_4/h^2)=\eta\,\ell_1\ell_2\ell_3\ell_4
+ \Delta X_i=\frac{\nu h^2}{24J}\ell_i(G_\ell^{\sigma_i})^3,\qquad
+ \Delta(C_4/h^2)=\nu\,\ell_1\ell_2\ell_3\ell_4
 \end{equation}
-for fixed real $\eta$, setting reflected readings by conjugation. The gradient and Hessian are unchanged, hence so are the tree pairs, thirds and common force. The shift follows from four choices of the cubic insertion and six assignments of its factors. Extend by \eqref{eq:apparatus}. Projection tails are rapid against all polynomial losses by \eqref{eq:rapid}. Pairing with a smooth profile supported on four patches can give four nonzero values even for disjoint packets. Thus lower moments alone do not select the fourth tree. This change of instrument leaves \eqref{eq:constraint} for the original readings untouched.
-
-\section{What the comparison determines}\label{sec:limits}
-Dropping the contact or any one exchange changes the kernel near the right-angle example. The incident normalization comes from the two-point preparation. The third and fourth derivatives come from the matched spin gradient (Proposition~\ref{prop:vertices}). For the specified record, \eqref{eq:constraint} determines the response directly from the original generating function. Equation~\eqref{eq:cal} realizes its limit without fitting a four-point target.
-
-For the original detector the next test is \eqref{eq:twoest}, with the absolute accuracy following \eqref{eq:third}. Repeating a packet loses the separation used in the exchange estimates. Extending the region turns the former output into internal variables. Neither change is covered by the proof. We leave open physical selection of the preparation, spin metric and detector, regulator removal and unitarity.
+for fixed real $\nu$, with reflected readings set by conjugation. The gradient and Hessian stay fixed, preserving tree pairs, thirds and the common force. Four choices of insertion and six assignments give the stated shift. Extend by \eqref{eq:apparatus} and use the rapid tails of \eqref{eq:rapid}. A smooth profile meeting four disjoint patches can define an $\ell$ nonzero on each packet. Thus lower moments alone leave the fourth tree undetermined even for distinct packets. The original generating function in \eqref{eq:constraint} is unchanged.
 
 \clearpage
-\pdfbookmark[1]{Guide to the proofs}{guideproof}
-\section*{Guide to the proofs}\label{sec:guide}
-The proofs share a regular interaction and separate at the common displacement. The detector fit enters only the last proof.
+\section{Scope and proof guide}\label{sec:guide}
+In the right-angle example of Section~\ref{sec:setup}, omitting the contact or any one of the three exchanges changes the Einstein kernel. The fixed-mean derivative retains all four contributions and removes the additional displacement exchange. For the original detector, Corollary~\ref{cor:two} reduces agreement with Einstein at two strengths to the two limits in \eqref{eq:criterion}. The third cumulants in \eqref{eq:twoest} test them separately. Agreement between strengths alone tests only the pole.
 
-\paragraph{The common calculation.}
-To check the regular limit, start with the two tests in \eqref{eq:twotests}. The same-pair test bounds a positive square. Substituting that bound into the different-pair test controls the complex exchange. Corollary~\ref{cor:checkedreturn} keeps the driven norm in both tests until the last inequality.
+\paragraph{One region.}
+The counting return \eqref{eq:return} identifies the final label across histories. Appending a region makes that label internal, with a separate sum on each history. A composition theorem must therefore specify the record at the new cut and control its covariance with the final record. Physical selection of the state, spin metric and constraint, regulator removal and unitarity remain open.
+
+\paragraph{Checking the proof.}
+For Theorem~\ref{th:fixed}, compare the exact elimination \eqref{eq:fixedexact} with the estimate \eqref{eq:fixedstat}. Only the calibrated reading \eqref{eq:caltree} needs the witness inversion. Equation~\eqref{eq:ambig} shows why matching lower moments would leave the fourth response undetermined. For the regular interaction, check the two tests in \eqref{eq:twotests}. Corollary~\ref{cor:checkedreturn} bounds a positive square on a repeated pair before using that bound in the complex exchange between different pairs.
 
 \begin{center}
 \small
 \renewcommand{\arraystretch}{1.15}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{.24\linewidth}>{\raggedright\arraybackslash}p{.46\linewidth}l@{}}
 \toprule
-Quantity & Key comparison & Appendix and page \\
+Quantity & Key comparison & Proof location \\
 \midrule
+Regular interaction & Common variation and final surface term & \ref{sec:transfer}, p.~\pageref{proof:reg}\\[4pt]
 Real integration & Area chart, parity classes and selection of the saddle & \ref{app:family}, p.~\pageref{app:family}\\[4pt]
 Signed normalization & Error relative to the empty integral & \ref{app:signed}, p.~\pageref{app:signed}\\[4pt]
 Interior tree & Metric vertices, inverse and transmission of the four waves & \ref{app:transfer}--\ref{app:bands}, p.~\pageref{app:transfer}\\[4pt]
@@ -753,12 +476,223 @@ Calibration & Uniform estimates on both frequency signs & \ref{sec:actualfit}, p
 \end{tabular}
 \end{center}
 
-\paragraph{Comparing the three responses.}
-Start with \eqref{eq:positive} on p.~\pageref{eq:positive}. Keep $b>0$ in the integral. The original detector retains a displacement exchange. Expanding its numerator gives \eqref{eq:reduction}. Even a vanishing residue can leave a finite shift, as on p.~\pageref{sec:finite}.
+\clearpage
+\section{Proof of the boundary estimate}\label{sec:transfer}
+It remains to justify the regular limit \eqref{eq:lead} used in Section~\ref{sec:measured}. We localize the interior interaction, isolate one final surface integral and control it by a variation common to both histories. Appendices~\ref{app:family}--\ref{app:back} verify the estimates used here.
 
-For the response at fixed mean, read \eqref{eq:fixedexact} before \eqref{eq:fixedstat}. The former is an exact identity, the latter an estimate after scaling. This comparison uses only the original readings and the joint record.
+\subsection{The exterior comparison}
+Take a smooth spin mask $w$ equal to one in an inner box and supported in a buffered periodic box of diameter a small fixed fraction of $D$. Extend it by zero on retained nonspin slots. Put $j_{ij}=h^{-1}L_r^\top t_{ij}$, $f_{ij}=w j_{ij}$, $g_{ij}=j_{ij}-f_{ij}$. The inverse $R$ acts on the full region.
 
-For the calibrated detector, check \eqref{eq:calfour} at one strength and then the uniform comparison on p.~\pageref{proof:family}. The four readings in \eqref{eq:caltree} act separately. Equation~\eqref{eq:ambig} shows why equality of the lower tree coefficients would be insufficient to infer their fourth.
+Use formal variables $z_i$, $y=\sum_i z_i y_i$ and $\operatorname{Pol} F=[z_1z_2z_3z_4]F/4!$. For a mask $m$ define
+\[
+ Q[m]=h^{-2}\operatorname{Pol} Q_4[my,y,y,y].
+\]
+This averages the four possible masked slots. In particular $Q[w]+Q[1-w]=Q[1]$ exactly. For a symmetric bilinear row $j$ one has
+\[
+ 3\operatorname{Pol}\big(j(y,y)^\top R j(y,y)\big)=
+ \sum_{ij|kl\in\pair}j_{ij}^\top R j_{kl}.
+\]
+Ordering within and between pairs counts each split eight times. The tree uses four distinct labels. The ordered bound \eqref{eq:orderedvolume} also covers the loss test with a repeated pair in Appendix~\ref{app:back}.
+
+\begin{hyp}[Interior and transfer]\label{in:transfer}
+For disjoint pairs,
+\begin{enumerate}
+\item $Q[w]+\sum_{\pair} f_{ij}^{\top}R f_{kl}=\E+o(1)$ and $f_{ij}^{\top}R g_{kl}=o(1)$ (Proposition~\ref{prop:interior}).
+\item $Q[1-w]+\sum_{\pair}g_{ij}^{\top}R g_{kl}=6\operatorname{Pol}\cC(V,A_*,(1-w)B_*)+o(1)$. The linear incident field $V$ includes the exit displacement. After removing incoming profiles, the incident error $A_*$ is linear in the labels and the driven error $B_*$ quadratic. The cubic $\cC$ sums the two third variations of the first-derivative Einstein action with weights $\pm\ii\gamma$. Three pairings and the mixed force in Appendix~\ref{app:extpol} give $3\cdot2=6$.
+\item Use $\rho=D^{1/100}$, and let $\zeta$ vanish in the two end strips of width $\rho$ and equal one beyond a fixed multiple of this width. For $F=A_*,B_*$ write
+\[
+ F^\sharp=F-\Str(\beta W_F),\qquad
+ (\Str u)_{\mu\nu}=\partial_\mu u_\nu+\partial_\nu u_\mu .
+\]
+Take $\beta=0$ within a fixed fraction of $\rho$ of the caps and $\beta=1$ on a $\rho$-scale neighborhood of $\operatorname{supp}\zeta$ in the active patch. Use the potential $W_F$ defined below. Then
+\begin{equation}\label{eq:end}
+ \left|\cC(V,A_*,(1-w)B_*)-
+ \int (1-\zeta)\,\cC_{\rm dens}(V,A_*^\sharp,B_*^\sharp)\right|
+ \lesssim K_A K_B/D^2 .
+\end{equation}
+Use the density of the same signed cubic on the strips, where $1-w=1$. This bound precedes polarization.
+\end{enumerate}
+\end{hyp}
+
+We discard the total divergence before varying. The density is
+\[
+ \tfrac12\sqrt{|\det g|}\,g^{\mu\nu}
+ \big(\Gamma^\lambda_{\mu\sigma}\Gamma^\sigma_{\nu\lambda}
+       -\Gamma^\lambda_{\mu\nu}\Gamma^\sigma_{\lambda\sigma}\big).
+\]
+For the table in Section~\ref{sec:setup}, insert $g=\bar g+\sum s_i a_i$ with commuting $s_i^2=0$ and $\partial_\mu g=\ii\sum s_i k_{i,\mu}a_i$. Extract the square-free coefficient. For $J_{ij}$ use a third test tensor at $-k_i-k_j$ and halve off-diagonal symmetric tests. Proposition~\ref{prop:local} gives sufficient conditions for \eqref{eq:end}.
+
+\begin{hyp}[Reconstruction and graph estimates]\label{in:trace}
+For $F=A_*,B_*$ use respectively
+\begin{equation}\label{eq:budgets}
+ p_A=h\sqrt D,\qquad D^{1/5}\le p_B\lesssim D^{2/5},\qquad
+ K_F=\sqrt M\,p_F,\quad L_F=\sqrt{\rho/D}\,K_F .
+\end{equation}
+On fixed enlargements of the strips,
+\[
+ \|\nabla F\|_2+\|\nabla F^\sharp\|_2\lesssim L_F,\qquad
+ \|F\|_2+\|F^\sharp\|_2\lesssim \sqrt{\rho D}\,K_F .
+\]
+Before and after correction, both fields on the past strip and their half differences on the future strip have zero trace and $L^2$ norm $\lesssim \rho L_F$. Differences extend by zero in $H^1$ and averages reflect with the same bounds.
+
+On active future patches the histories agree on $V$ and $G'(V)=0$ up to rapid errors, with $G'$ the linearized Einstein tensor. In a fixed Lorentz frame $(y,s)$ with limiting future plane $s=0$ and inward coordinate $s$, the tangential frequencies of $V$ lie in a fixed annulus away from zero up to rapid tails. All required derivatives, including order zero, cost $O(D^{-1})$ in supremum on both strips. Use nested extensions with macroscopic margins in rapid wave tails. On each patch $\beta,\zeta$ depend only on $s$, with order $j$ derivatives bounded by $C_j\rho^{-j}$.
+\end{hyp}
+
+For $\Str_\xi u=\ii(\xi\otimes u+u\otimes\xi)$ set $W_F=\mathcal W F$ on a buffered extension in the original frame. Use the multiplier
+\[
+ \chi_{\rm hi}(\xi)(\Str_\xi^*\Str_\xi)^{-1}\Str_\xi^* ,
+\]
+with Euclidean adjoints and smooth cutoff zero near zero and one above a sufficiently small fixed frequency. Its left inverse property on the band survives a fixed change of frame.
+
+\subsection{What remains after the trace estimate}
+At \eqref{eq:budgets}, $K_AK_B=Mh\sqrt D\,p_B\lesssim D^{19/10}$, so the error in \eqref{eq:end} vanishes. The cubic differentiates two distinct factors. Differentiating both errors costs $\lesssim L_A L_B/D$. If one derivative hits $V$, the past strip mass bound on the undifferentiated error gives $\lesssim\rho L_A L_B/D$.
+
+At the future, put $F^\pm=(F_1\pm F_2)/2$. In $a_1b_1-a_2b_2=2(a^+b^-+a^-b^+)$ the same bound holds for an undifferentiated difference. This leaves
+\begin{equation}\label{eq:future}
+ \Reg=\E+6\operatorname{Pol} J_{\rm fut}+o(1),\qquad
+ J_{\rm fut}=2\sum_{(C,T^\sharp)}\int(1-\zeta)\,
+       \mathcal B(\partial V,C,\partial T^\sharp)\,\dd^4X .
+\end{equation}
+Sum over $(C,T^\sharp)=((A_*^\sharp)^+,(B_*^\sharp)^-)$ and the interchange of $A_*,B_*$. Here $\mathcal B$ collects the one-copy terms leaving $C$ undifferentiated. Discarded terms cost $\lesssim\rho L_A L_B/D=K_AK_B\rho^2/D^2$. The direct bound $\sqrt{\rho D}\,K_C L_F/D\lesssim D^{9/10}\rho$ permits growth.
+
+\subsection{One geometric test on both histories}\label{sec:weak}
+
+On a future patch away from the rim extend $T=F^-$ by zero before the sharp correction. Set $p=p_F$ and take $\ell=0$ for the incident error, $\ell\lesssim D$ for the driven error. The test may vary the cap geometry.
+
+\begin{hyp}[Discrete geometry and matched equations]\label{in:match}
+In unit mesh coordinates let $e$ be the reconstructed change of squared edges in the half difference. It vanishes on boundary edges. Let $\Delta$ map edge changes to oriented angle changes, including open hinges, and let $A_e$ be the linear area map.
+\begin{enumerate}
+\item The piecewise constant metric $C_e$ induced by $e$ extends by zero. Its distributional linearized Einstein pairing is the sum of $\Delta e$ against integrated tangential traces on all hinges, with the fixed conventional factor. In mesh units $\|\Delta e\|_2\lesssim p$ including the open rows.
+\item For edge integrals $y$ of a smooth metric test, use the same geometric lift $t_y$ through the open stars on both copies. The only nonzero rows of $H_0t_y$ are the internal spin rows $\pm\ii\gamma(\Delta y)_{\rm int}$, with opposite signs on the copies. For the paired response $z$ we have $|t_y^\top H_0 z|\lesssim h\ell\|t_y\|_2$ up to rapid error. Its spin half difference agrees with $A_e e$ to counting norm $\lesssim p$ after subtracting paired kernel vectors. The incident predictions coincide here.
+\item On the patch in mesh coordinates $Y$, for a fixed smooth compactly supported unit-scale averaging kernel $\psi$,
+\[
+ hT(hY)=\psi*C_e(Y)+\Str v(Y)+e_0(Y),\qquad \|e_0\|_2\lesssim p .
+\]
+One $H^1$ displacement $v$ must work across the cap. Separate fits can introduce a jump.
+\end{enumerate}
+The stars have bounded overlap and uniformly bounded geometric lift maps. The angular and spin comparisons use the same representative.
+\end{hyp}
+
+\begin{lemma}[Weak estimate through the surface]\label{lem:weak}
+Under Estimate~\ref{in:match}, for a smooth test $\varphi$ compactly supported in the patch, including tests crossing the cap,
+\begin{equation}\label{eq:weak}
+ |\langle G'(T),\varphi\rangle|
+ \lesssim p\big(\|\nabla\varphi\|_2+h\|\nabla^2\varphi\|_2\big)
+             +\ell\|\varphi\|_2
+\end{equation}
+up to rapid errors on polynomially bounded tests.
+\end{lemma}
+\begin{proof}
+By symmetry $t_y^\top H_0z=(H_0t_y)^\top z$. Substituting the two spin rows and dividing by $2|\gamma|$ gives
+\[
+ \left|\sum_{\rm int}(A_e e)_f(\Delta y)_f\right|
+ \lesssim p\|(\Delta y)_{\rm int}\|_2+h\ell\|t_y\|_2 .
+\]
+Kernel vectors drop out. Taking the exterior derivative of the simplex Schl\"afli identity $\sum_f A_f\,\dd\theta_f=0$ gives $\sum_f\dd A_f\wedge\dd\theta_f=0$. Assemble over simplices to obtain
+\begin{equation}\label{eq:open}
+ \sum_{\rm all}(\Delta e)_f(A_e y)_f=
+ \sum_{\rm all}(A_e e)_f(\Delta y)_f=
+ \sum_{\rm int}(A_e e)_f(\Delta y)_f .
+\end{equation}
+Only the last step uses the clamp. On the left, $(A_e y)_f$ may be nonzero at an open hinge. Deleting those rows first loses precisely the variation needed to test the extension.
+
+Form $y$ from $\psi^\top*\varphi_0$ with $\varphi_0(Y)=\varphi(hY)$. On constants the integrated triangle trace equals twice the area variation. The error on a unit star costs the first derivative supremum of the smoothed test. These suprema have counting norm $O(\|\nabla\varphi_0\|_2)$ by convolution and bounded overlap. Interior angle variations satisfy the same bound by cancellation on constants on complete stars. The lift costs $O(\|\varphi_0\|_2)$. Thus the mesh pairing on $\psi*C_e$ costs at most a constant times
+$p\|\nabla\varphi_0\|_2+h\ell\|\varphi_0\|_2$ up to slack.
+
+The Einstein tensor kills the global strain distributionally. The remaining error pairs with two derivatives at cost $p\|\nabla^2\varphi_0\|_2$. Multiplying the mesh pairing by $h$ and using $\|\nabla^j\varphi_0\|_2=h^{j-2}\|\nabla^j\varphi\|_2$ gives \eqref{eq:weak}.
+\end{proof}
+
+
+\subsection{Removing the final boundary contribution}\label{sec:boundary}
+
+In the planar frame $(y,s)$ the extended $T$ vanishes for $s<-Ch$. Work on nested slabs $|s|\le C\rho$ with buffers comparable to $\rho$. Let $\Pi$ be a smooth tangential Fourier filter supported in a fixed annulus $0<c_-<|q|<c_+$, chosen below.
+
+\begin{lemma}[Recovery modulo strain]\label{lem:recover}
+Under Estimates~\ref{in:trace} and \ref{in:match}, on the smaller slab,
+\begin{equation}\label{eq:synch}
+ \Pi T=\Str w_0+E_0,\qquad
+ \|w_0\|_{H^2}\lesssim \rho^2 L_F,\qquad
+ \|E_0\|_2\lesssim \rho^4(p+\ell).
+\end{equation}
+The potential and remainder vanish in the empty interval on the exterior side. No normal frequency gap is required.
+\end{lemma}
+\begin{proof}
+Put $Z=\Pi T$. The tangential gap bounds $\|Z\|_{H^1}\lesssim L_F$, also after any fixed number of tangential derivatives. Indeed the zeroth-order norm is controlled by the tangential gradient, and differentiating a cutoff on scale $D$ costs $\lesssim \rho L_F/D$.
+
+Trace reversal gives \eqref{eq:weak} for $\Ric'(T)$. With the convention $\Rm'_{isjs}(Z)=-\partial_s^2 Z_{ij}/2$ when the normal row vanishes, the flat linearized curvature satisfies
+\begin{equation}\label{eq:bianchi}
+ (\partial_s^2-\Delta_y)\Rm'_{ijkl}(T)=
+             2\Rm'_{ijkl}\big(\Ric'(T)\big),\qquad i,j,k,l\ \text{spatial}.
+\end{equation}
+Indeed twice the linearized Ricci tensor is $(\partial_s^2-\Delta_y)T$ plus a symmetric gradient, which curvature kills. All derivatives outside the Ricci tensor on the right are tangential.
+
+Test $\Pi\Rm'_{ijkl}(T)$ against a smooth function of unit two-norm supported on the smaller slab. Apply the transpose filter to the test and solve the transpose wave equation with zero value and first derivative at the larger $s$ endpoint. In tangential Fourier variables its integral kernel is
+\[
+ {\bf1}_{s'\ge s}\,\frac{\sin((s'-s)|q|)}{|q|}.
+\]
+Integration over length $O(\rho)$ and the equation for the second normal derivative give an $H^2$ bound $C\rho^2$, also after any fixed number of tangential derivatives. Both terminal data are needed for zero extension in $H^2$. Cut the other end where $T$ vanishes.
+
+Smoothly cut the filtered source in a larger buffer. The retained part propagates distance $O(\rho)$ and the Schwartz tail is rapid in every fixed tangential Sobolev norm since $\rho$ is a positive power of $D$. The polynomial wave estimate preserves rapid decay. Apply \eqref{eq:weak} to the transferred test in \eqref{eq:bianchi} to obtain
+\begin{equation}\label{eq:tangential}
+ \|\Pi\Rm'_{ijkl}(T)\|_2\lesssim \rho^2(p+\ell).
+\end{equation}
+
+Let $I$ mean integration in $s$ from a point in the empty exterior interval. Define
+\[
+ (w_0)_s=\tfrac12 I Z_{ss},\qquad
+ (w_0)_i= I\big(Z_{is}-\partial_i(w_0)_s\big).
+\]
+Each primitive costs $O(\rho)$ in $L^2$. At most one normal derivative of $Z$ occurs in the $H^2$ bound for $w_0$. The remainder $E_0=Z-\Str w_0$ has zero normal row. Taking the Lorentzian trace gives
+\[
+ -\tfrac12\partial_s^2(E_0)_{ij}
+    =\sum_k\Pi\Rm'_{kikj}(T)-\Pi\Ric'_{ij}(T).
+\]
+Integrate twice in distributions to retain any surface term from a first derivative jump. The exterior zero interval excludes a homogeneous affine term. The first term costs $\rho^4(p+\ell)$ by \eqref{eq:tangential}. For the second, transferring $I^2$ and the filter to a unit test costs $O(\rho^2)$ in $H^2$. Apply \eqref{eq:weak} and use density for $L^2$ tests.
+\end{proof}
+
+\begin{lemma}[Compatibility of the two displacements]\label{lem:compat}
+With the cutoffs of Estimate~\ref{in:transfer}, on the contributing patch,
+\begin{equation}\label{eq:changed}
+ \Pi T^\sharp=\Str u+E_1,\quad u=(1-\beta)w_0,\quad
+ \|E_1\|_2\lesssim \rho^4(p+\ell),\quad
+ \|u\|_{H^2}\lesssim \rho^2 L_F .
+\end{equation}
+\end{lemma}
+\begin{proof}
+A fixed invertible frame change keeps the full Euclidean frequency bounded away from zero on the band, for every normal frequency. Choose $\chi_{\rm hi}=1$ there. On full tangential planes extend $w_0$ by a smooth cutoff in $s$ beyond a larger slab. This preserves the band, so $\mathcal W\Str w_0=w_0$.
+
+The multipliers $\Pi,\mathcal W$ commute before localization. Where $\beta$ is active inside the strip, changes outside the $\rho$-scale buffer cost rapid tails by integration by parts in their kernels. Applying $\mathcal W:L^2\to H^1$ to \eqref{eq:synch} thus bounds $\|\Pi W_T-w_0\|_{H^1}\lesssim \rho^4(p+\ell)$ there. Since $\Pi$ commutes with $\beta(s)$, substitution in $T^\sharp=T-\Str(\beta W_T)$ proves \eqref{eq:changed}, including the derivative of $\beta$. Where $\beta$ vanishes identically use \eqref{eq:synch}.
+\end{proof}
+
+\begin{proof}[Proof of the boundary estimate \eqref{eq:lead}]\phantomsection\label{proof:reg}
+Reflect $C$ and extend $T^\sharp$ by zero \emph{before} applying tangential filters. Its zero trace removes the surface term in its first derivative. We can now pair on full tangential planes.
+
+Split $C$ into $C_0$ at frequencies below a small fixed fraction of the lowest tangential frequency of $V$, and its complement. The latter has two-norm $\lesssim L_C$ by tangential differentiation. It contributes at most $L_C L_F/D$. For $C_0$, the Fourier support of $\partial V\,C_0$ lies in a fixed annulus. Choose $\Pi$ equal to one on the reflected annulus with a margin. We may insert it on $T^\sharp$ in the integral, including normal derivatives. Buffer errors are rapid as in Lemma~\ref{lem:recover}.
+
+For the $E_1$ part of \eqref{eq:changed}, integrate by parts once. The empty interval and the cutoff $1-\zeta$ remove the endpoint terms. With the derivative on $V,C_0$ or $\zeta$, the bound is
+\begin{equation}\label{eq:error}
+ K_C\rho^4(p+\ell)\lesssim K_C K_F D^{-6}\rho^4 .
+\end{equation}
+Indeed $\|\nabla C_0\|_2\lesssim L_C$, $\|C_0\|_2\lesssim\sqrt{\rho D}K_C$, and derivatives of $V$ are $O(D^{-1})$. For the driven field $(p+\ell)/K_F\lesssim(1+D^{4/5})/\sqrt M\lesssim D^{-6}$ since $d\ge13$. For the incident field this ratio is $1/\sqrt M$.
+
+For the strain part, $\zeta=0$ on a buffer of the support of $u$. Cut $u$ off tangentially in rapid tails of $V$. Restore the full cubic in $V,C_0,\Str u$ by adding all terms with a derivative on $C_0$. Each costs at most
+\begin{equation}\label{eq:restored}
+ \rho^2 L_C L_F/D=K_A K_B\rho^3/D^2.
+\end{equation}
+This step uses the actual tensor coefficients of the Einstein density. To estimate the restored expression let $v=\bar g^{-1}u$. Twice differentiating $\dd I(g)[\Lie_v g]=0$ for a compact displacement gives
+\[
+ I_3[V,C_0,\Str u]
+   =-I_2[V,\Lie_v C_0]-I_2[C_0,\Lie_v V].
+\]
+The first term is zero up to rapid errors by $G'(V)=0$. In the second move one derivative onto the Lie derivative of $V$. Its $H^1$ norm costs at most $C\rho^2 L_F/D$. The other derivative costs $L_C$. Smooth approximation justifies the identity for the stated Sobolev norms. No equation for the reflected average through the cap was needed.
+
+Before applying the upper bound on $p_B$, each ordered term satisfies
+\begin{equation}\label{eq:orderedvolume}
+ |\cC(V,A_*,(1-w)B_*)|\lesssim
+ K_AK_B\left(\frac{1+\rho^2+\rho^3}{D^2}+\frac{\rho^4}{D^6}\right).
+\end{equation}
+The terms represent localization, strip errors, strain restoration and primitive error. Only \eqref{eq:end}, the local bounds in Estimates~\ref{in:trace} and \ref{in:match} and $p_B\ge D^{1/5}$ enter here. Now $K_AK_B\lesssim D^{19/10}$ and $\rho=D^{1/100}$ give $D^{-7/100}$ up to slack for the largest term of $J_{\rm fut}$. Polarize and apply \eqref{eq:future}.
+\end{proof}
 
 \clearpage
 \appendix
@@ -784,18 +718,18 @@ For the calibrated detector, check \eqref{eq:calfour} at one strength and then t
 
 \input{fitted-reading.tex}
 
-\clearpage
 \pdfbookmark[1]{Reproducibility}{replay}
 \section*{Reproducibility}
 The \href{https://github.com/JanErikFoss/quantum-gravity/tree/2f0c19075d9ac27dfdf4b3a508a16ba7c43320c2/papers/einstein-four-wave-interaction/supplement}{\textbf{companion files and review guide}} are in \texttt{JanErikFoss/quantum-gravity}, directory \texttt{papers/einstein-four-wave-interaction/supplement/}, at commit
 \begin{center}\small\texttt{2f0c19075d9ac27dfdf4b3a508a16ba7c43320c2}.\end{center}
 Extract \texttt{controls.zip}. In the extracted \texttt{113-bulk-tensors} directory run the twenty programs listed in \texttt{README.md} with Julia 1.12.3. Check the metric expansion and refinement powers separately from the right-angle and gauge calculations in Section~\ref{sec:setup}.
 \begin{center}\small\texttt{julia --startup-file=no -t1 -O1 --check-bounds=yes four\_waves\_check.jl}\end{center}
-The stellar subdivision test pairs five clamped columns with fifteen geometric tests. It detects failure of \eqref{eq:open} if open rows are deleted. Other checks cover Section~\ref{sec:finite} and \eqref{eq:cal}. The file \texttt{review.md} gives exact checks of source elimination, the distinct-packet shift, the two-strength test and the geometric and boundary arguments. These tests verify signs, coefficients and finite products. They do not establish uniformity in $L$.
+The stellar subdivision test detects the failure of \eqref{eq:open} when the open rows are deleted. The file \texttt{review.md} gives 138 further exact checks, including the source elimination, the two-strength test and the ambiguity on distinct packets. These finite checks cannot establish uniformity in $L$.
 
 \paragraph{Authorship and use of AI.}
 Jan Erik Sola Foss directed the research. GPT-6.3 through \mbox{OpenAI Codex} assisted extensively with the mathematics, literature review, code and manuscript. Independent specialist review is pending.
 
+\clearpage
 \begingroup
 \small
 \pdfbookmark[1]{References}{papers}
