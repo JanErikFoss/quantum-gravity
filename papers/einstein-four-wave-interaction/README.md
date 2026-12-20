@@ -2,7 +2,7 @@
 
 *A fixed-mean response and its realization on a prepared family*
 
-Jan Erik Sola Foss · 21 December 2026 · [alphaXiv v1](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-einstein-four-wave-interactionv1) · Preprint for mathematical review
+Jan Erik Sola Foss · 21 December 2026 · [alphaXiv v2](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-einstein-four-wave-interactionv2) · Preprint for mathematical review
 
 **[Read the paper](recovering-the-einstein-four-wave-interaction-in-lorentzian-eprl-spin-foams.pdf)** · [LaTeX source](supplement/latex/recovering-the-einstein-four-wave-interaction-in-lorentzian-eprl-spin-foams.tex) · [Reproduce the checks](supplement/README.md) · [Proof guide](supplement/review.md)
 
