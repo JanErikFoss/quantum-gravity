@@ -155,7 +155,16 @@ Here \emph{regular} always refers to the internal line. All modes are integrated
  \Reg=h^{-2}\left\{T_4[Y_1,Y_2,Y_3,Y_4]+
  \sum_{ij|kl\in\pair}t_{ij}^{\top}R_b t_{kl}\right\}.
 \end{equation}
-If the private nonspin block is invertible, completing the square in its second-order response absorbs its three local exchanges into the reduced fourth vertex. The spin readings are unchanged. Below we use this reduction once.
+For Sections~\ref{sec:transfer}--\ref{sec:boundary} assume the block $H_{pp}$ on private nonspin variables is invertible. Retain the spins, profiles and shared variables. Write $J_p$ for inclusion of the private slots and $L_r a=(a,-H_{pp}^{-1}H_{pr}a)$ for the stationary lift of retained data. The section constraint involves only spins. In the basis $(L_r,J_p)$ the Hessian is block diagonal, so
+\[
+ R_b=L_r R L_r^\top+J_pH_{pp}^{-1}J_p^\top ,
+\]
+where $R$ is the retained block of $R_b$. Thus with $Y_i=L_r y_i$ the reduced cubic row is $L_r^\top t_{ij}$ and the reduced fourth vertex is
+\[
+ Q_4[y_1,y_2,y_3,y_4]=T_4[Y_1,Y_2,Y_3,Y_4]
+       +\sum_{ij|kl\in\pair} t_{ij}^{\top}J_p H_{pp}^{-1}J_p^\top t_{kl}.
+\]
+This accounts once for each private exchange. Spin-only readings are unchanged by the lift.
 
 The sign in \eqref{eq:amp} comes from the negative Hessian. For example, suppose periodic metric vertices have symbols $\ii\gamma V_0h^2 I_n+O(h^3)$ for $n=2,3,4$, with $O(h^2)$ mixed Hessian and a bounded complementary inverse. The Schur correction is $O(h^4)$. On a compact non-null channel the metric inverse modulo displacements is then $-(\ii\gamma V_0h^2)^{-1}I_2^-+O(h^{-1})$. This fixes the exchange sign in the metric sector. The finite-region comparison requires a separate estimate.
 
@@ -164,13 +173,24 @@ The sign in \eqref{eq:amp} comes from the negative Hessian. For example, suppose
 Use Euclidean component norms in laboratory coordinates unless mesh units are indicated. Write $\lesssim$ for a bound up to $C_\varepsilon D^\varepsilon$ for every $\varepsilon>0$. Rapid errors beat every inverse power of $D$. Fields and test norms multiplying them grow at most polynomially.
 
 \subsection{The exterior comparison}
-Let $w$ be a smooth spin mask supported in a buffered periodic box of diameter a small fixed fraction of $D$, equal to one on a smaller box. In reduced variables set $Q(v)=h^{-2}Q_4[v,Y_2,Y_3,Y_4]$ for the reduced contact $Q_4$. Split the reduced cubic force divided by $h$ as $j_{ij}=f_{ij}+g_{ij}$ with $f_{ij}=w j_{ij}$. The retained block $R$ of $R_b$ still propagates through the full region.
+Let $w$ be a smooth spin mask supported in a buffered periodic box of diameter a small fixed fraction of $D$, equal to one on a smaller box. Extend $w$ by zero on retained nonspin slots. Set $j_{ij}=h^{-1}L_r^\top t_{ij}$, $f_{ij}=w j_{ij}$ and $g_{ij}=j_{ij}-f_{ij}$. The inverse $R$ still propagates through the full region.
+
+Use formal variables $z_i$, $y=\sum_i z_i y_i$ and $\operatorname{Pol} F=[z_1z_2z_3z_4]F/4!$. For a mask $m$ define
+\[
+ Q[m]=h^{-2}\operatorname{Pol} Q_4[my,y,y,y].
+\]
+This averages the four possible masked slots. In particular $Q[w]+Q[1-w]=Q[1]$ exactly. For a symmetric bilinear row $j$ one has
+\[
+ 3\operatorname{Pol}\big(j(y,y)^\top R j(y,y)\big)=
+ \sum_{ij|kl\in\pair}j_{ij}^\top R j_{kl}.
+\]
+Each split occurs eight times, from ordering within and between pairs. Below $V,A_*$ are linear in the labels and $B_*$ is quadratic. Before polarization, estimates on such expressions concern each ordered assignment of the four distinct labels.
 
 \begin{hyp}[Interior and transfer]\label{in:transfer}
 Assume the following estimates for the actual solutions at the scales \eqref{eq:scales}.
 \begin{enumerate}
-\item $Q(wY_1)+\sum_{\pair}f_{ij}^{\top}R f_{kl}=\E+o(1)$. All mixed terms $f_{ij}^{\top}R g_{kl}$ for disjoint pairs are $o(1)$.
-\item $Q((1-w)Y_1)+\sum_{\pair}g_{ij}^{\top}R g_{kl}=6\cC(V,A_*,(1-w)B_*)+o(1)$. Here $V$ includes the smooth incident wave and its exit displacement. $A_*,B_*$ are the reconstructed incident and driven errors after removing the incoming profiles. The cubic $\cC$ sums the third variations of the first-derivative Einstein action on the two histories with weights $+\ii\gamma,-\ii\gamma$. Extract the coefficient of four distinct labels divided by $4!$. The six choices of driven pair give the prefactor.
+\item $Q[w]+\sum_{\pair}f_{ij}^{\top}R f_{kl}=\E+o(1)$. Each ordered mixed product $f_{ij}^{\top}R g_{kl}$ for disjoint pairs is $o(1)$.
+\item $Q[1-w]+\sum_{\pair}g_{ij}^{\top}R g_{kl}=6\operatorname{Pol}\cC(V,A_*,(1-w)B_*)+o(1)$. Here $V$ includes the smooth incident wave and its exit displacement. $A_*,B_*$ are the reconstructed incident and driven errors after removing the incoming profiles. The cubic $\cC$ sums the third variations of the first-derivative Einstein action on the two histories with weights $+\ii\gamma,-\ii\gamma$. The factor six is the product of three pairings and the factor two in the mixed incident force in Appendix~\ref{app:transfer}.
 \item Use $\rho=D^{1/100}$, and let $\zeta$ vanish in the two end strips of width $\rho$ and equal one beyond a fixed multiple of this width. For $F=A_*,B_*$ write
 \[
  F^\sharp=F-\Str(\beta W_F),\qquad
@@ -182,7 +202,7 @@ Take $\beta=0$ within a fixed fraction of $\rho$ of the caps and $\beta=1$ on a 
  \int (1-\zeta)\,\cC_{\rm dens}(V,A_*^\sharp,B_*^\sharp)\right|
  \lesssim K_A K_B/D^2 .
 \end{equation}
-The subscript denotes the density of the same signed cubic. On the two strips the exterior multiplier $1-w$ equals one.
+The subscript denotes the density of the same signed cubic. On the strips $1-w=1$. Apply the bound to each assignment before polarization.
 \end{enumerate}
 \end{hyp}
 
@@ -217,11 +237,11 @@ For $\Str_\xi u=\ii(\xi\otimes u+u\otimes\xi)$ set $W_F=\mathcal W F$ on a buffe
 with Euclidean adjoints and smooth cutoff zero near zero and one above a sufficiently small fixed frequency. Its left inverse property on the band survives a fixed change of frame.
 
 \subsection{What remains after the trace estimate}
-Since $K_AK_B=Mh\sqrt D\,p_B\lesssim D^{19/10}$, the error in \eqref{eq:end} vanishes. Each cubic term differentiates two distinct factors. Differentiating both errors costs $\lesssim L_A L_B/D$. If one derivative hits $V$, the stronger mass bound on the other undifferentiated field suffices on the past strip, at cost $\lesssim\rho L_A L_B/D$.
+We first estimate a single ordered cubic. At the budgets \eqref{eq:budgets}, $K_AK_B=Mh\sqrt D\,p_B\lesssim D^{19/10}$, so the error in \eqref{eq:end} vanishes. Each cubic term differentiates two distinct factors. Differentiating both errors costs $\lesssim L_A L_B/D$. If one derivative hits $V$, the stronger mass bound on the other undifferentiated field suffices on the past strip, at cost $\lesssim\rho L_A L_B/D$.
 
 At the future, put $F^\pm=(F_1\pm F_2)/2$. In $a_1b_1-a_2b_2=2(a^+b^-+a^-b^+)$ the same bound applies whenever the difference is undifferentiated. This leaves
 \begin{equation}\label{eq:future}
- \Reg=\E+6J_{\rm fut}+o(1),\qquad
+ \Reg=\E+6\operatorname{Pol} J_{\rm fut}+o(1),\qquad
  J_{\rm fut}=2\sum_{(C,T^\sharp)}\int(1-\zeta)\,
        \mathcal B(\partial V,C,\partial T^\sharp)\,\dd^4X .
 \end{equation}
@@ -341,7 +361,7 @@ For the preparation and scales of Section~\ref{sec:setup}, assume Inputs~\ref{in
 \[
  |J_{\rm fut}|\lesssim D^{-7/100},\qquad \Reg=\E+o(1).
 \]
-The displayed rate concerns only the last boundary integral.
+The displayed rate does not cover the transfer errors in Input~\ref{in:transfer}.
 \end{theorem}
 \begin{proof}
 Reflect $C$ and extend $T^\sharp$ by zero \emph{before} applying tangential filters. Its zero trace removes the surface term in its first derivative. We can now pair on full tangential planes.
@@ -365,7 +385,12 @@ This step uses the actual tensor coefficients of the Einstein density. To estima
 \]
 The first term is zero up to rapid errors by $G'(V)=0$. In the second move one derivative onto the Lie derivative of $V$. Its $H^1$ norm costs at most $C\rho^2 L_F/D$. The other derivative costs $L_C$. Smooth approximation justifies the identity for the stated Sobolev norms. No equation for the reflected average through the cap was needed.
 
-The larger error is bounded by \eqref{eq:restored}, which is $D^{-7/100}$ up to slack for the chosen $\rho$. Equations~\eqref{eq:end} and \eqref{eq:future} finish the proof.
+For later use, collect the estimates \emph{before} inserting the upper bound on $p_B$. For each ordered term,
+\begin{equation}\label{eq:orderedvolume}
+ |\cC(V,A_*,(1-w)B_*)|\lesssim
+ K_AK_B\left(\frac{1+\rho^2+\rho^3}{D^2}+\frac{\rho^4}{D^6}\right).
+\end{equation}
+The four contributions are localization, discarded strip terms, restoration of the strain and the primitive error, respectively. This estimate uses only \eqref{eq:end} and the local bounds of Inputs~\ref{in:trace} and \ref{in:match}, with $p_B\ge D^{1/5}$. Now use $K_AK_B\lesssim D^{19/10}$ and $\rho=D^{1/100}$. The largest contribution to $J_{\rm fut}$ costs $D^{-7/100}$ up to slack. Polarizing and using \eqref{eq:future} proves the claim.
 \end{proof}
 
 
@@ -377,7 +402,7 @@ For the readings \eqref{eq:read} write $a_i^{(2)},a_i^{(3)}$ for the second and 
  W_{ij}(b)=E^\top F_{ij},\label{eq:force}\\
  S_L(b)&=\sum_{ij|kl\in\pair}W_{ij}(b)^\top W_{kl}(b).\label{eq:S}
 \end{align}
-The Hessians in \eqref{eq:force} matter even when all the linearized readings are unchanged. There is no positivity argument for $S_L$.
+The Hessians in \eqref{eq:force} matter even when all the linearized readings are unchanged. For distinct incident packets $S_L$ is a complex bilinear sum with no automatic sign.
 
 \begin{hyp}[Stationary expansion and measurement bounds]\label{in:det}
 Use the same family as Theorem~\ref{th:reg}. The following assumptions are uniform in the prescribed compact interval of $c$.
@@ -388,12 +413,11 @@ Use the same family as Theorem~\ref{th:reg}. The following assumptions are unifo
  \|h^{-1}A^{-1}U^\top F_{ij}\|&\lesssim L^{-1/2},\label{eq:private}\\
  h^{-2}|a_i^{(3)}[Y_j,Y_k,Y_l]|&\lesssim L^{-1}\sqrt D\qquad(i,j,k,l\text{ distinct}).\nonumber
 \end{align}
-\item For $a=h^{-1}a_i^{(2)}Y_j$ there are a local term $v$ and a residual $g$ with $R_b a=v+R_b g$ up to rapid errors in the retained variables. Transfers against the opposite phase force $t_{kl}/h$ satisfy
+\item Identify the spin force $a=h^{-1}a_i^{(2)}Y_j$ with its retained row. Require a local term $v$ and a retained residual $g$ with $R a=v+R g$ up to rapid errors. For $j_{kl}=L_r^\top t_{kl}/h$ require
 \[
- |v^\top(t_{kl}/h)|\lesssim L^{3/4-d/2},\qquad
- |g^\top R_b(t_{kl}/h)|=o(1).
+ |v^\top j_{kl}|\lesssim L^{3/4-d/2},\qquad |g^\top R j_{kl}|=o(1).
 \]
-For an opposite detector force $a'$ with decomposition $(v',g')$, the products $v^\top a'$ and $g^\top v'$ are rapid and $g^\top R_b g'=o(1)$. The same bounds apply with the pairs exchanged.
+For an opposite detector force $a'$ with decomposition $(v',g')$, the products $v^\top a'$ and $g^\top v'$ are rapid and $g^\top R g'=o(1)$. The same bounds apply with the pairs exchanged.
 \item On the regular section $\|R_0\|\lesssim P^{15}$, $\|R_0m_i\|\lesssim P^5$. The common force satisfies $\|W_{ij}(0)\|\lesssim P^{16}$. The same bound with an extra $P^{15}$ per insertion holds for its first two derivatives in $b$ throughout $[0,c_{\max} b_0]$. Here only the regular legs are continued to zero.
 \end{enumerate}
 \end{hyp}
@@ -425,9 +449,9 @@ Apply \eqref{eq:blocks}. Since $A>0$, the norm of $A(\tau A^2+bA)^{-1}A$ is at m
 \[
  L^{-1}\tau^{-1}=L^{-1+(d+1)/20}\le L^{-1/4}
 \]
-up to slack. This uses the combined forces, before expanding their products. The contact terms containing a third derivative of a reading vanish by item 2. For the regular lines containing two detector ends, symmetry and item 3 give
+up to slack. This uses the combined forces, before expanding their products. The contact terms containing a third derivative of a reading vanish by item 2. Since $J_p^\top a=0$, the regular line with a detector end uses only the retained block. Symmetry and item 3 give
 \[
- a^\top R_b a'=v^\top a'+g^\top v'+g^\top R_b g'+o(1)=o(1).
+ a^\top R a'=v^\top a'+g^\top v'+g^\top R g'+o(1)=o(1).
 \]
 The mixed lines with a phase force vanish by the other two transfer bounds. Theorem~\ref{th:reg} applies to what remains on this section. The common term in \eqref{eq:blocks} gives exactly $S_L(b)/(bh^2)$.
 

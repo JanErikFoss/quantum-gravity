@@ -109,12 +109,12 @@ Here $k$ is the shared acceleration of the matched incident approximants and $t$
 \]
 For clarity we give the remaining finite-region tests explicitly.
 \begin{enumerate}
-\item The change to zero weak cost in the regular expression must cost $o(1)$. Write $j_{\rm out}$ for the raw divided exterior row there, $\Delta j=j_{\rm out}-g_c$ and $Q_{\rm out}$ for the exterior contact including private exchanges. Require the transport identity to absolute $o(1)$,
+\item The change to zero weak cost in the regular expression must cost $o(1)$. Write $j_{\rm out}$ for the raw divided exterior row there, $\Delta j=j_{\rm out}-g_c$ and $Q_{\rm out}$ for the polynomial $h^{-2}Q_4[Ny,y,y,y]$ in retained variables, including private exchanges. Require the transport identity to absolute $o(1)$,
 \begin{equation}\label{eq:transporttest}
- Q_{\rm out}+3\left(2g_c^\top R_0^{\rm r}\Delta j+
- \Delta j^\top R_0^{\rm r}\Delta j-4r_c^\top R_0^{\rm r}g_c\right)=o(1).
+ \operatorname{Pol}\left[Q_{\rm out}+3\left(2g_c^\top R_0^{\rm r}\Delta j+
+ \Delta j^\top R_0^{\rm r}\Delta j-4r_c^\top R_0^{\rm r}g_c\right)\right]=o(1).
 \end{equation}
-Use the coefficient of the four labels divided by $4!$ for all quartic polynomials here, including the contact. This test states precisely the cancellation required of the motion and acceleration terms. It cannot be inferred from $H_0p=0$. Expanding the square leaves $3g_c^\top R_0^{\rm r}(g_c+4r_c)$.
+Here $\operatorname{Pol} Q_{\rm out}=Q[1-w]$ at zero weak cost. This test states precisely the cancellation required of the motion and acceleration terms. It cannot be inferred from $H_0p=0$. Expanding the square leaves $3\operatorname{Pol}[g_c^\top R_0^{\rm r}(g_c+4r_c)]$.
 \item Assume the preliminary $E_g\lesssim\sqrt D$ and $|r_c^\top R_0^{\rm r}g_c|\lesssim D^{-1047/2000}(p_B+1)$. For any testing pair of distinct labels require that removing the motion from the last slot cost $\lesssim D^{-1047/2000}p_B$, and that the two-prediction and two-error terms after their acceleration subtractions cost respectively rapid error and $\lesssim D^{-3/2}p_B$. Use these tests also on the conjugated last slot of the same pair. In particular the latter requires no separation between the testing and driving pairs.
 \end{enumerate}
 For $z'=z$ or $\bar z$ define the remaining mixed term
@@ -189,7 +189,7 @@ Together with \eqref{eq:transporttest} and the stated transport bounds these est
 \begin{proof}
 Repeat the estimates for the volume in the proof of Theorem~\ref{th:reg} before inserting the upper bound on $K_B$. The weak estimate for the conjugate difference follows by testing the original weak equation against the conjugate test, since the linearized Einstein operator is real. The reflected frequency changes sign on both the momentum and the sheet, preserving the group velocity. Use the union of the tangential bands and their reflections. The potential has real kernel. The two copies of $V$ still agree, and the displacement identity is multilinear. Hence the same argument applies to each ordered term, even for the conjugated driven slot. This proof needs the ordered estimates before extraction of four distinct labels.
 
-Proposition~\ref{prop:local} costs $K_AK_B/D^2$, discarded strip terms cost $\rho^2 K_AK_B/D^2$ and \eqref{eq:error} and \eqref{eq:restored} cost at most $K_AK_B(D^{-6}\rho^4+D^{-2}\rho^3)$ up to slack. Since $K_AK_B=D^{3/2}p_B$, each volume is $\lesssim a_1 p_B$ with $a_1=D^{-1/2}\rho^3$. This step uses no estimate of the total fourth. The errors in \eqref{eq:lossid}, \eqref{eq:volume} and \eqref{eq:pastcost} also fit $a_1 p_B$. Thus
+Use Proposition~\ref{prop:local} for \eqref{eq:end} and then apply \eqref{eq:orderedvolume}. Since $K_AK_B=D^{3/2}p_B$, each volume is $\lesssim a_1 p_B$ with $a_1=D^{-1/2}\rho^3$. This step uses no estimate of the total fourth. The errors in \eqref{eq:lossid}, \eqref{eq:volume} and \eqref{eq:pastcost} also fit $a_1 p_B$. Thus
 \[
  E_g^2\lesssim a_1(E_g+D^{1/5}),\qquad
  E_g\lesssim a_1+\sqrt{a_1D^{1/5}} .
