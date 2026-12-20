@@ -44,11 +44,11 @@ in Lorentzian EPRL Spin Foams\par}
 21 December 2026
 \end{center}
 \begin{abstract}
-For each fixed real $\gamma\ne0$ we construct a refining family of Lorentzian EPRL spin foams whose scaled fourth response at fixed mean of a common spin record converges to the Einstein four-wave tree. The preparation fixes the incident waves at quadratic order. We derive the quartic contact and all three exchanges from the spin phase, bound the final surface term and obtain a nonzero interaction near right-angle scattering. A detector calibrated from lower moments realizes the same limit. Without the mean constraint or calibration, two displacement terms remain unresolved.
+For each fixed real $\gamma\ne0$ we construct a family of Lorentzian EPRL spin foams with fixed spin-ratio apertures. In a joint refinement and large-spin limit, the scaled fourth response at fixed mean of a common spin record converges to the Einstein four-wave tree. The preparation fixes the incident waves at quadratic order. We derive the quartic contact and all three exchanges from the spin phase, bound the final surface term and find a nonzero interaction near right-angle scattering. A detector calibrated from lower moments gives the same limit. Without the mean constraint or calibration, two displacement terms remain unresolved.
 \end{abstract}
 
 \section{Main results}\label{sec:question}
-Pair a prepared amplitude with its conjugate over one shared final label (Appendix~\ref{app:family}). Fix real $\gamma\ne0$ and two early and two late packets with the separation of Section~\ref{sec:setup}. Write $\E$ for the Einstein tree \eqref{eq:target}. Take $h=L^{-14}$, $D\asymp L$, $J=L^{12000}$ and $b=c b_0$ as in \eqref{eq:scales}, uniformly for $c$ in a compact subinterval of $(0,\infty)$.
+Pair a prepared amplitude with its conjugate at one shared output (Appendix~\ref{app:family}). Fix real $\gamma\ne0$ and two early and two late packets separated as in Section~\ref{sec:setup}. Let $\E$ be the Einstein tree \eqref{eq:target}. Take $h=L^{-14}$, $D\asymp L$, $J=L^{12000}$ and $b=c b_0$ as in \eqref{eq:scales}, uniformly for $c$ in a compact subinterval of $(0,\infty)$.
 
 \begin{theorem}[Response at fixed mean]\label{th:fixed}
 Couple sources $t_i$ to the readings \eqref{eq:read}. Vary the source for the common displacement record $Q_c$ so its mean stays at the zero-source value. The partial Legendre transform \eqref{eq:constraint} satisfies
@@ -78,13 +78,12 @@ Calibration uses both histories. Each reading acts on one. \hfill\mbox{\textit{P
 \end{theorem}
 
 \noindent\textbf{What does the constraint do?}
-Pairs of waves can exchange a displacement of the common boundary. Holding its mean fixed removes this exchange in the limit. The record may use interior spins on both histories. Its mean is a derivative of the signed return, with no conditioning on a measured outcome.
+Pairs of waves can exchange a displacement of the common boundary. Fixing its mean removes this exchange in the limit. The record can use interior spins on both histories. Its mean is a derivative of the signed return.
 
 \paragraph{Why four waves?}
-The fourth response probes a quartic vertex and propagation between two cubic vertices. For the Engle--Pereira--Rovelli--Livine amplitude \cite{eprl,barrett,hk}, earlier comparisons include the Lorentzian two-point \cite{bd} and Euclidean three-point \cite{rz} functions, refinement and linearized dynamics \cite{han,hhz,dk}, and Han's quadratic action on a fixed triangulation \cite{heff}, tested by Qu et al.\ \cite{qeff}. Here both interaction orders follow from a single prepared family.
+For the Engle--Pereira--Rovelli--Livine (EPRL) model \cite{eprl,barrett,hk}, Bianchi and Ding \cite{bd} compared a Lorentzian two-point function with Regge calculus. Rovelli and Zhang \cite{rz} studied the Euclidean three-point function. Both comparisons take large spins and small $\gamma$. Here $\gamma$ stays fixed. Four separated packets probe both a quartic vertex and propagation between two cubic vertices in the same refining region.
 
-\paragraph{Reading the proof.}
-After separating the displacement in Section~\ref{sec:split}, we derive the three responses in Sections~\ref{sec:measured}--\ref{sec:cal}. The guide on p.~\pageref{sec:guide} links the boundary proof in Section~\ref{sec:transfer} to the estimates in the appendices.
+Refinement and the linearized limit have been studied in \cite{han,hhz,dk}. On a fixed complex, Bruno, Donà and Sreeram \cite{bds} recover the Regge variational equations with geometric closure. Han \cite{heff} derives a quadratic effective action on a fixed triangulation, tested numerically by Qu et al.\ \cite{qeff}. Our observable is a normalized fourth derivative on two paired histories. Identifying the interior vertices still leaves the final surface and the common displacement to control (proof guide, p.~\pageref{sec:guide}).
 
 \section{The observable and the continuum target}\label{sec:setup}
 
@@ -328,7 +327,7 @@ For $D_i=D_L(c_i)$, $c_1\ne c_2$, the Taylor remainder $b_0 P^{72}=O(P^{-38})$ g
 Here $O_{\rm sl}$ allows the small power losses of Section~\ref{sec:split}. The finite part requires absolute accuracy in the subtraction.
 
 \section{The fourth derivative at fixed mean}\label{sec:fixed}
-The subtraction in \eqref{eq:stat} has a direct meaning for the original generating function. Let $W_L(t,s)$ be the logarithm of \eqref{eq:return} with insertion $\exp(\sum_i t_i X_i+s^\top Q_c)$. Use the empty mean $\mu=\partial_s W_L(0,0)$ at each strength and define
+Fixing the mean varies a source without conditioning on a measured outcome. Let $W_L(t,s)$ be the logarithm of \eqref{eq:return} with insertion $\exp(\sum_i t_i X_i+s^\top Q_c)$. Use the empty mean $\mu=\partial_s W_L(0,0)$ at each strength and define
 \begin{equation}\label{eq:constraint}
  \partial_s W_L(t,s(t))=\mu,\quad s(0)=0,\qquad
  W_{\rm fix}(t)=W_L(t,s(t))-\mu^\top s(t).
@@ -450,7 +449,7 @@ for fixed real $\nu$, with reflected readings set by conjugation. The gradient a
 In the right-angle example of Section~\ref{sec:setup}, omitting the contact or any one of the three exchanges changes the Einstein kernel. The fixed-mean derivative retains all four contributions and removes the additional displacement exchange. For the original detector, Corollary~\ref{cor:two} reduces agreement with Einstein at two strengths to the two limits in \eqref{eq:criterion}. The third cumulants in \eqref{eq:twoest} test them separately. Agreement between strengths alone tests only the pole.
 
 \paragraph{One region.}
-The counting return \eqref{eq:return} identifies the final label across histories. Appending a region makes that label internal, with a separate sum on each history. A composition theorem must therefore specify the record at the new cut and control its covariance with the final record. Physical selection of the state, spin metric and constraint, regulator removal and unitarity remain open.
+The counting return \eqref{eq:return} identifies the final label across histories. Appending a region makes that label internal, with a separate sum on each history. A composition theorem must therefore specify the record at the new cut and control its covariance with the final record. Physical selection of the state, spin metric and constraint, regulator removal and unitarity remain open. The joint scaling \eqref{eq:scales} keeps the spin-ratio apertures fixed. The result concerns a response of this prepared family and does not establish a physical scattering matrix.
 
 \paragraph{Checking the proof.}
 For Theorem~\ref{th:fixed}, compare the exact elimination \eqref{eq:fixedexact} with the estimate \eqref{eq:fixedstat}. Only the calibrated reading \eqref{eq:caltree} needs the witness inversion. Equation~\eqref{eq:ambig} shows why matching lower moments would leave the fourth response undetermined. For the regular interaction, check the two tests in \eqref{eq:twotests}. Corollary~\ref{cor:checkedreturn} bounds a positive square on a repeated pair before using that bound in the complex exchange between different pairs.
@@ -733,7 +732,7 @@ Jan Erik Sola Foss directed the research. GPT-6.3 through \mbox{OpenAI Codex} as
 \begingroup
 \small
 \pdfbookmark[1]{References}{papers}
-\begin{thebibliography}{10}
+\begin{thebibliography}{11}
 \raggedright
 \setlength{\itemsep}{2pt}
 \bibitem{eprl} J. Engle, E. Livine, R. Pereira and C. Rovelli,
@@ -747,6 +746,7 @@ Jan Erik Sola Foss directed the research. GPT-6.3 through \mbox{OpenAI Codex} as
 \bibitem{han} M. Han, \emph{Einstein equation from covariant loop quantum gravity in semiclassical continuum limit}, \arx{1705.09030}.
 \bibitem{hhz} M. Han, Z. Huang and A. Zipfel, \emph{Emergent 4-dimensional linearized gravity from spin foam model}, \arx{1812.02110}.
 \bibitem{dk} B. Dittrich and A. Kogios, \emph{From spin foams to area metric dynamics to gravitons}, \arx{2203.02409}.
+\bibitem{bds} M. Bruno, P. Donà and G. Sreeram, \emph{Closing the loop: from EPRL-FK spinfoams to Regge dynamics}, \arx{2609.37179}.
 \bibitem{heff} M. Han, \emph{Pure integral formula of spinfoam amplitude and curvature corrections in effective theory}, \arx{2611.25033}.
 \bibitem{qeff} D. Qu, S. Tobin, H. Liu and M. Han,
 \emph{Numerical implementation and tests of the quadratic effective action for Lorentzian spinfoam amplitudes}, \arx{2611.25031}.
