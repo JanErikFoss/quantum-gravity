@@ -2,7 +2,7 @@
 
 [Collection](../README.md) · [Publication map](publication-map.md) · [Notebook inventory](inventory.md)
 
-The collection includes [four main papers](../README.md) and [21 technical studies](../studies/README.md). Each paper links to the calculations behind its results. Each supplement distinguishes checks of archived outputs from fresh computations. The geometric Regge tests require only Julia, while the microscopic calculations use a separate project.
+The collection includes [five main papers](../README.md) and [21 technical studies](../studies/README.md). Each paper links to the calculations behind its results. Each supplement distinguishes checks of archived outputs from fresh computations. The geometric Regge tests require only Julia, while the microscopic calculations use a separate project.
 
 ## Check the collection
 
@@ -13,7 +13,7 @@ julia --startup-file=no shared/verify.jl --sources
 julia --startup-file=no shared/verify.jl
 ~~~
 
-The first command checks the integrity of the [local estimate archive](../papers/refinement-growth-and-spectral-gap/supplement/estimates.md) separately. That archive preserves a research directory tree with selected sources and notes. Its contents stay outside the flat Julia source set. For the flat set, the command checks unique filenames, Julia parsing and local includes with literal filenames. It also checks that each dependency is shared or belongs to the same paper. For the Regge paper it follows the documented `--local-only` branches, which omit recursive calls into the research archive. Dynamic fixture paths, external packages and numerical correctness require separate checks.
+The first command checks the integrity of the [local estimate archive](../papers/refinement-growth-and-spectral-gap/supplement/estimates.md) and the [four-wave archive](../papers/einstein-four-wave-interaction/supplement/README.md) separately. Both retain their original directories and have separate instructions. For the flat set, the command checks unique filenames, Julia parsing and local includes with literal filenames. It also checks that each dependency is shared or belongs to the same paper. For the Regge paper it follows the documented `--local-only` branches, which omit recursive calls into the research archive. Dynamic fixture paths, external packages and numerical correctness require separate checks.
 
 The second command also runs standalone tests in separate processes. It flags any calculation set that received source checks only. A passing test covers the claims identified in that paper’s supplement. Some tests recompute a geometric quantity from scratch, while others use archived rows or matrices.
 
@@ -21,7 +21,7 @@ The second command also runs standalone tests in separate processes. It flags an
 
 The 20 December 2026 source check covered 665 Julia files and 735 local includes. All 27 standalone programs passed across 20 calculation sets. The [three convergence programs](../papers/absolute-spin-summability/supplement/README.md) passed 73,108 assertions.
 
-Two papers have separate test suites. The [Regge supplement](../papers/curved-regge-response/supplement/README.md) reports 74,844 passing assertions across 23 local runs. The [spectral supplement](../papers/refinement-growth-and-spectral-gap/supplement/README.md) reports 50,028 across 12 suites, including 186 repeated controls. These totals include parameter sweeps. They measure the checks performed and give no confidence level for the mathematical proofs.
+Three papers have separate test suites. The [four-wave supplement](../papers/einstein-four-wave-interaction/supplement/README.md) reports 6,156 assertions across 20 programs including repeated setup checks, plus 138 exact checks in the review guide. The [Regge supplement](../papers/curved-regge-response/supplement/README.md) reports 74,844 passing assertions across 23 local runs. The [spectral supplement](../papers/refinement-growth-and-spectral-gap/supplement/README.md) reports 50,028 across 12 suites, including 186 repeated controls. These totals include parameter sweeps. They measure the checks performed and give no confidence level for the mathematical proofs.
 
 The links below lead to each paper’s instructions. A matrix or record check starts from the supplied numerical inputs. A fresh microscopic solve may require the separate environment described below.
 

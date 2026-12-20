@@ -2,11 +2,19 @@
 
 *Investigating the mathematical foundations of the Lorentzian EPRL model and the emergence of continuum gravitational physics.*
 
-**Jan Erik Sola Foss** · Four main papers · [21 technical studies](studies/README.md) · [Verification guide](shared/README.md)
+**Jan Erik Sola Foss** · Five main papers · [21 technical studies](studies/README.md) · [Verification guide](shared/README.md)
 
-What survives refinement in the Lorentzian Engle–Pereira–Rovelli–Livine model? The first three papers examine a curvature signal after one subdivision, correlations under repeated refinement and absolute convergence of the spin sums. The fourth asks how much of a quantum four-simplex can be reconstructed from its parts.
+Can a Lorentzian spin foam reproduce the interaction of four gravitational waves? The newest paper studies that question on a prepared family of refining regions. The other papers examine curvature under subdivision, correlations under refinement, convergence of spin sums and the information in a quantum four-simplex.
 
 ## Main results
+
+### [Recovering the Einstein Four-Wave Interaction in Lorentzian EPRL Spin Foams](papers/einstein-four-wave-interaction/README.md)
+
+**[PDF](papers/einstein-four-wave-interaction/recovering-the-einstein-four-wave-interaction-in-lorentzian-eprl-spin-foams.pdf)** · 21 December 2026 · [Supplement](papers/einstein-four-wave-interaction/supplement/README.md) · [Proof guide](papers/einstein-four-wave-interaction/supplement/review.md)
+
+**A fourth derivative at fixed mean of a common spin record recovers the quartic contact and all three exchanges of the Einstein tree.** The result holds for four separated wave packets in a joint refinement and large-spin limit at fixed real $\gamma\ne 0$. A detector calibrated from lower moments gives the same limit. Two displacement terms remain unresolved for the original unconstrained detector.
+
+Page 1 states all three results. Page 11 maps the proofs and explains the limits of the preparation.
 
 ### [Curved Regge response from degenerate refinement in Lorentzian EPRL spin foams](papers/curved-regge-response/README.md)
 
@@ -49,7 +57,7 @@ The [study index](studies/README.md) groups 21 studies by topic. The [publicatio
 <details>
 <summary>Reproduce the calculations with Julia</summary>
 
-Run `julia --startup-file=no shared/verify.jl` from the repository root with Julia 1.12.3. The [verification guide](shared/README.md) distinguishes fresh calculations from checks of archived data. The [spectral gap](papers/refinement-growth-and-spectral-gap/supplement/README.md) and [Regge](papers/curved-regge-response/supplement/README.md) supplements list additional checks to run separately.
+Run `julia --startup-file=no shared/verify.jl` from the repository root with Julia 1.12.3. The [verification guide](shared/README.md) distinguishes fresh calculations from checks of archived data. The [four-wave](papers/einstein-four-wave-interaction/supplement/README.md), [spectral gap](papers/refinement-growth-and-spectral-gap/supplement/README.md) and [Regge](papers/curved-regge-response/supplement/README.md) supplements list additional checks to run separately.
 
 [Notebook inventory](shared/inventory.md)
 

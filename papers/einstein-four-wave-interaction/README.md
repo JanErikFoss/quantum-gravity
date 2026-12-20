@@ -2,7 +2,7 @@
 
 *A fixed-mean response and its realization on a prepared family*
 
-Jan Erik Sola Foss · 21 December 2026 · Draft for mathematical review
+Jan Erik Sola Foss · 21 December 2026 · Preprint for mathematical review
 
 **[Read the paper](recovering-the-einstein-four-wave-interaction-in-lorentzian-eprl-spin-foams.pdf)** · [LaTeX source](supplement/latex/recovering-the-einstein-four-wave-interaction-in-lorentzian-eprl-spin-foams.tex) · [Reproduce the checks](supplement/README.md) · [Proof guide](supplement/review.md)
 
@@ -25,7 +25,7 @@ The proof uses one region, a prescribed state, fixed spin apertures and a specif
 
 ## Reproduction
 
-The PDF pins the [companion archive](supplement/controls.zip), guides and proof sources to papers commit `15242ac5a23ced2495e83db221a251585253bc95`. The reader copy changes the revision identifier in the LaTeX source to point to that snapshot. The archive contains the Julia dependencies for twenty entry points. The [review guide](supplement/review.md) includes 138 further exact checks. These are finite controls. Independent mathematical review of the estimates is pending.
+The PDF pins the [companion archive](supplement/controls.zip), guides and proof sources to papers commit [`9b2f7d24c3c25baacfc196e42a6afa4ddc55b6d0`](https://github.com/JanErikFoss/quantum-gravity/tree/9b2f7d24c3c25baacfc196e42a6afa4ddc55b6d0/papers/einstein-four-wave-interaction/supplement). The reader copy changes the revision identifier in the LaTeX source to point to that snapshot. The archive contains the Julia dependencies for twenty entry points. The [review guide](supplement/review.md) includes 138 further exact checks. These are finite controls. Independent mathematical review of the estimates is pending.
 
 To rebuild the PDF keep the thirteen files in [the LaTeX directory](supplement/latex) together. From that directory run
 
