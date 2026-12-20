@@ -1,0 +1,521 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Absolute convergence of Lorentzian EPRL spin foams under subdivision and gluing},pdfauthor={Jan Erik Sola Foss}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\F}{\mathrm F}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\E}{\mathbb E}
+\setlength{\emergencystretch}{1.7em}
+\setlength{\parindent}{1.25em}
+\raggedbottom
+\title{Absolute convergence of Lorentzian EPRL spin foams\\under subdivision and gluing}
+\author{Jan Erik Sola Foss}
+\date{20 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove absolute convergence of the unrestricted sum over all ten internal spins of a Lorentzian EPRL $1\to5$ subdivision at fixed boundary spins. For the direct vertex and orthonormal identity gluing the result holds uniformly in the real Barbero--Immirzi parameter, even with face weight $(2j+1)^\mu$ for every $\mu<7/6$. At the usual linear weight the sum admits moments of the largest internal spin of every order below $1/2$. The proof averages a pair of magnetic directions before summing the six local factors that share a face. Related estimates give finite fourth moments on chains of coupled internal edges and Hilbert--Schmidt transfers with fourth-order insertions on triangulated spheres of minimum valence five. A weaker estimate applies after each simultaneous subdivision of the sphere, with explicit dependence on its size.
+\end{abstract}
+
+\section{What can be summed absolutely?}
+Insert a vertex in a four-simplex and cone its five boundary tetrahedra to that vertex. The boundary stays fixed. The ten old edges now index ten new triangles, and the spins of these triangles can grow together. Absolute convergence near a cut separating the old vertices into two groups \cite{cuts} leaves open what happens when the ten spins grow at comparable rates or at several unrelated scales.
+
+Number the old vertices 1 through 5. Let $d_f=2j_f+1$. For the five children form the direct projected wedge matrices, contract magnetic indices with unit intertwiners, and take the absolute value of each resulting vertex entry \emph{before} integrating the frames. Sew the nonnegative arrays by summing each internal channel once. Write $A(d)$ for the resulting boundary tensor at the ten new dimensions $d=(d_f)$, before face weights. Section~\ref{sec:vertex} fixes the conventions. Set $D=\max_f d_f$, let $B$ be the largest old dimension, and use the Frobenius norm on the five open boundary indices. Put $\ell(x)=1+\log x$ for $x\ge1$.
+
+\begin{theorem}[One subdivision]\label{th:star}
+For every dyadic $N\ge1$ and every real $\gamma$,
+\begin{equation}\label{eq:shell}
+ \left\|\sum_{N\le D<2N} A(d)\prod_f d_f\right\|_{\F}
+ \le C B^{25/4}\ell(N)^{12}N^{-1/2}.
+\end{equation}
+For $0\le t<1/2$ and $\mu<7/6$, respectively,
+\begin{equation}\label{eq:mom}
+ \left\|\sum_d D^t A(d)\prod_f d_f\right\|_{\F}\le C_t B^{25/4},
+ \qquad
+ \left\|\sum_d A(d)\prod_f d_f^\mu\right\|_{\F}\le C_\mu B^{25/4}.
+\end{equation}
+The insertions are separate. Both sums include the entire admissible lattice.
+\end{theorem}
+
+Pairing with the entrywise modulus of a fixed unit boundary state gives the same bounds for the scalar sum. In particular, if $\mathcal A(d)$ denotes the fully integrated and contracted coefficient with linear face weights, then $\sum_d|\mathcal A(d)|<\infty$. Any exhaustion, or uniformly bounded regulator tending pointwise to one, gives the same limit. No modulus is moved inside the definition of a projected wedge. We make no assertion about absolute convergence of a further expansion in virtual spins.
+
+\paragraph{Where the gain comes from.}
+At a node meeting three new faces, a first angular average gives just enough decay to cancel the spin count and the face weights in each dyadic box. That leaves infinitely many boxes. A second estimate, averaged over one label, supplies a strictly summable power. Bounding ten factors by the maximum would allow an extra power below $1/20$ on each face. Keeping all six occurrences of each label raises this to $1/6$.
+
+
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(400,93)
+\small
+\newcommand{\marktext}[3]{\put(#1,#2){\makebox(0,0){#3}}}
+\newcommand{\dotpt}[2]{\put(#1,#2){\makebox(0,0){$\bullet$}}}
+
+\special{color push rgb .48 .50 .56}
+\linethickness{.72pt}
+\qbezier(38,48)(61.5,61)(85,74)\qbezier(38,48)(91.5,61)(145,74)\qbezier(38,48)(91.5,35)(145,22)\qbezier(38,48)(61.5,35)(85,22)
+\special{color pop}
+\special{color push rgb .02 .36 .43}
+\linethickness{1pt}
+\qbezier(85,74)(115,74)(145,74)\qbezier(85,22)(115,22)(145,22)\qbezier(85,74)(85,48)(85,22)\qbezier(145,74)(145,48)(145,22)
+\qbezier(85,74)(115,48)(145,22)\qbezier(85,22)(115,48)(145,74)
+\special{color pop}
+\dotpt{38}{48}\dotpt{85}{74}\dotpt{145}{74}\dotpt{145}{22}\dotpt{85}{22}
+\marktext{24}{48}{$K$}\marktext{85}{84}{$1$}\marktext{145}{84}{$2$}\marktext{145}{12}{$3$}\marktext{85}{12}{$4$}
+\marktext{291}{86}{other omitted vertex $t$}
+\marktext{204}{40}{child $c$}
+\marktext{247}{71}{$1$}\marktext{269}{71}{$2$}\marktext{291}{71}{$3$}\marktext{313}{71}{$4$}\marktext{335}{71}{$5$}
+\marktext{228}{59}{$1$}\marktext{228}{47}{$2$}\marktext{228}{35}{$3$}\marktext{228}{23}{$4$}\marktext{228}{11}{$5$}
+\multiput(247,59)(22,0){5}{\makebox(0,0){$\cdot$}}
+\multiput(247,47)(22,0){5}{\makebox(0,0){$\cdot$}}
+\multiput(247,35)(0,-12){3}{\makebox(0,0){$\cdot$}}
+\multiput(269,35)(0,-12){3}{\makebox(0,0){$\cdot$}}
+\marktext{291}{35}{$\cdot$}\marktext{313}{23}{$\cdot$}\marktext{335}{11}{$\cdot$}
+\special{color push rgb .02 .36 .43}
+\dotpt{313}{35}\dotpt{335}{35}\dotpt{291}{23}\dotpt{335}{23}\dotpt{291}{11}\dotpt{313}{11}
+\special{color pop}
+\end{picture}
+
+\begin{minipage}{.96\linewidth}\small
+\textbf{One new face, six factors.} Left, the child omitting vertex 5. Its boundary node $K$ has four old links. The new face over edge $12$ joins nodes 3 and 4 in this child. Right, the six large dots mark its endpoints across all children. Neither omitted vertex may be 1 or 2, and $c\ne t$.
+\end{minipage}
+\end{center}
+
+\paragraph{Other gluings.}
+Sections~\ref{sec:count}--\ref{sec:family} use the same local operators with all four legs variable. In the table $M$ is a cutoff on the largest variable dimension. The first three powers omit logarithms and apply at fixed complex size. The last row uses a constant $C$ independent of the number $F$ of triangles for a fixed bound on exterior spins.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Region & Quantity bounded & Tail\\
+\midrule
+One $1\to5$ move & Absolute tensor, fixed boundary & $M^{-1/2}$\\
+Chain of $m$ coupled edges & Absolute sum, fixed boundary & $M^{-24/5}$\\
+Sphere bridge, valence $\ge5$ & Hilbert--Schmidt norm & $M^{-5}$\\
+Subdivided sphere bridge & Hilbert--Schmidt norm & $C^F M^{-1/200}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+A bridge joins a triangulated sphere to a segment. We square sum over its two open ends. Absolute summation over both ends would be stronger. The size dependence in the last row leaves the continuum limit open.
+
+\paragraph{Relation to earlier results.}
+Fixed-label integrability \cite{kaminski} precedes the question of summing labels. Mikovi\'c and Vojinovi\'c \cite{mikovic} modify the vertex by dimension factors. Don\`a \cite{dona} studies divergence degrees by power counting. For the vertex renormalization graph Don\`a and Frisoni \cite[Secs.~8--9]{df} found numerical evidence of convergence at boundary spin $1/2$, $\gamma=0.1$ and face cutoff at most ten, with a virtual-spin extrapolation. Section~\ref{sec:vertex} explains the edge metric in that comparison. Other radiative graphs have different incidences \cite{radiative}.
+
+This paper develops the earlier cut analysis \cite{cuts} and incorporates the chain construction of \cite{chains}. Equation~\eqref{eq:shell} already appears in the Regge response paper \cite[Proposition~S2.4]{regge}. We include its proof to derive the product bound in \eqref{eq:mom} and to compare it with the gluing estimates. The open-end power improves from $5/2$ in \cite{chains} to $5$ here. No stationary-phase or noncancellation hypothesis enters these convergence results.
+
+\section{The vertex and its normalization}\label{sec:vertex}
+Write \(n=2j\in\mathbb N_0\), \(d=n+1\), and let \(V_j\) carry the unitary spin-\(j\) representation of \(\mathrm{SU}(2)\). Each edge of the complete graph on five nodes represents a triangle. Each node represents a tetrahedron. Use orthonormal bases of the invariant subspaces of the four incident legs, identifying duals by unitary bridges. Give each group variable in $\mathrm{SL}(2,\mathbb C)$ the Haar measure whose compact fiber has mass one and whose quotient on hyperbolic space is
+\[
+ d\mu=\sinh^2r\,dr\,d\Omega/(4\pi).
+\]
+Fix one group variable to the identity. Contract the five bases along the ten physical wedges to obtain the tensor \(T(g)\) of all intertwiner coefficients, and put \(V=\int T(g)\,dg\) over the other four variables.
+
+An EPRL wedge \cite{eprl,barrett} is \(Y_j^\dagger U(g_v^{-1}g_w)Y_j\), up to unitary endpoint factors, with \(Y_j\) the isometric inclusion of the lowest compact type and \(U\) the unitary principal series with real boost parameter $\rho=\gamma j$. Orientation reversal can exchange the two ends. We give the radial formula below to specify the normalization independently of representation labels. In particular the dimension in that formula occurs once. There is no edge amplitude multiplying an intertwiner sum. Internal face weights are inserted only after forming vertices.
+
+For clarity, a raw four-valent tensor $R_l$ made of two Wigner $3jm$ symbols coupled through dimension $l$ has squared norm $1/l$. Each symbol contributes a Clebsch--Gordan isometry divided by $\sqrt l$, and the reversal metric between them has squared norm $l$. Distinct $l$ give orthogonal ranges. Thus with $W_l=\sqrt l\,R_l$,
+\[
+ \sum_l l\, |R_l\rangle\langle R_l|=\sum_l|W_l\rangle\langle W_l|.
+\]
+This accounts for the intermediate dimension in the raw convention of \cite[Eq.~(4) and Appendix~A]{df}. A second factor $l$ on the right would change the model.
+
+\subsection{Positive operators at each end of a wedge}
+Write $\phi(r)=r/\sinh r$ and $h=-\log\phi(r)$, with $\phi(0)=1$. For the wedge $K$ at distance $r$, use the two operators $(KK^\dagger)^{1/2}/\phi$ and $(K^\dagger K)^{1/2}/\phi$, in the corresponding leg or dual basis. Denote either by $S$. Define
+\[
+ w=w_d(r)=\min\{1,(d\min(r,1)^2)^{-1}\},\qquad w_d(0)=1.
+\]
+\begin{lemma}\label{lem:mag}
+In the axial magnetic basis the $k$th eigenvalue of $S$ is bounded by $e^{-h\min(k,n-k)}$, $0\le k\le n$. Hence $0\le S\le I$ and $\tr S/d\le Cw$, uniformly in real $\gamma$.
+\end{lemma}
+\begin{proof}
+Use the spinor $(\sqrt{1-t},e^{i\theta}\sqrt t)$ with probability measure $dt\,d\theta/(2\pi)$. The normalized degree-$n$ monomial has squared modulus $dP_k(t)$, where $P_k(t)=\binom nk t^k(1-t)^{n-k}$. For the diagonal boost $(e^{r/2},e^{-r/2})$ put
+\[
+ b=1-(1-e^{-2r})t,\qquad u=e^{-2r}t/b,\qquad
+ u'=e^{-2r}/b^2 .
+\]
+The squared spinor norm becomes $e^r b$. The projective action has half-density $\sqrt{u'}$ and phase $\exp[-i\rho(r+\log b)]$. Integrating the azimuth leaves diagonal entries
+\[
+ d\int_0^1 \sqrt{P_k(t)P_k(u)u'}\ e^{-i\rho(r+\log b)}\,dt .
+\]
+At zero distance the beta integral gives one. A change of dual convention can conjugate the phase or reverse the magnetic order without changing the bounds. For $r>0$ set $s=1+(\log b)/(2r)$. Then $\sqrt{u'}\,|dt|=\phi\,|ds|$ and
+\[
+ \sqrt{tu}=\frac{\sinh(r(1-s))}{\sinh r},\qquad
+ \sqrt{(1-t)(1-u)}=\frac{\sinh(rs)}{\sinh r}.
+\]
+Convexity of $h(r)$ follows from $h''(r)=r^{-2}-\sinh^{-2}r\ge0$. Thus $\sinh(rs)/\sinh r\le s e^{-h(1-s)}$. Using this inequality for both factors bounds the entry divided by $\phi$ by
+\[
+ d\binom nk\int_0^1(1-s)^ks^{n-k}
+ e^{-h(ks+(n-k)(1-s))}\,ds\le e^{-h\min(k,n-k)} .
+\]
+Sum the two geometric tails and use $1-e^{-h}\ge c\min(r,1)^2$, by the expansion at zero and monotonicity.
+\end{proof}
+
+\paragraph{Singlet compression.}
+Let $P$ be the invariant projector at a node, $m=\tr P$, and put
+\[
+ L=P\left(\bigotimes_i S_i\right)P,\qquad f=(\tr L^2)^{1/4}.
+\]
+An unused leg can have $S_i=I$. Coupling two pairs shows that $m$ is the number of common intermediate spins, hence at most the smallest incident dimension. Zero multiplicity gives a zero contribution.
+
+Any contraction on a loop-free network with pairwise bonds is bounded in Frobenius norm by the product of local Frobenius norms. Merge two adjacent tensors along all common bonds at once by the matrix norm inequality. This creates no self-loop, so induction applies. Split a wedge into singular frames and assign the square roots of its stripped singular values to the two ends. In the squared norm, summing the intertwiner index inserts $P$. The local doubled tensor is, up to isometries, $\sqrt{S_*}P\sqrt{S_*}$ with $S_*=\bigotimes_i S_i$. Its squared norm is $\tr L^2$. Applying the contraction inequality and taking the square root gives
+\begin{equation}\label{eq:node}
+ \|T(g)\|_{\F}\le \prod_e\phi(r_e)\prod_v f_v .
+\end{equation}
+The integral of this bound also controls the norm of the entrywise absolute integral by the triangle inequality.
+
+\paragraph{Changing the fixed point.}
+Compact rotations at a neighbor cancel from the positive endpoint operator. A rotation of the center conjugates all legs simultaneously and commutes with $P$. Hence each $f_v$ descends to hyperbolic points and is invariant under common isometries. After separating the node factors by H\"older, each integral may fix its own center. Indeed if $x=b_x o$ is that center, translate the other points by the inverse pure boost $b_x^{-1}$. The old root becomes $b_x^{-1}o$, reversing the direction of $x$ at fixed radius. At fixed $x$ all remaining changes preserve measure. Iterated integration proves the assertion, including for nonnegative integrands before finiteness is known.
+
+In one such integral the neighbor directions are independent and uniform at fixed radii. Axial equivariance and Schur averaging give $\E S_i=(\tr S_i/d_i)I$. Conversely every unit invariant vector has reduced state $I/d_i$ on leg $i$. Thus
+\begin{equation}\label{eq:average}
+ \E\tr L=m\prod_i(\tr S_i/d_i),\qquad
+ \|L\|_{\op}\le C\min_i w_i .
+\end{equation}
+The minimum ranges over the retained endpoints. These expectations refer to a single center.
+
+\begin{lemma}[Two directions]\label{lem:axes}
+For any two retained legs with $w_i\le w_j$ and angle $\alpha$ between their axes,
+\[
+ \|L\|_{\op}\le C w_i\min(1,\sqrt{w_j}/\sin\alpha).
+\]
+\end{lemma}
+\begin{proof}
+Drop the other positive contractions. By Lemma~\ref{lem:mag}, in each axial frame $S$ is dominated by the sum of the degree-$n$ symmetric powers of $\operatorname{diag}(1,q)$ and its reversal, with $q=e^{-h}$. For each product $A$ in this expansion use
+$\|PAP\|_{\op}=\|\sqrt A P\sqrt A\|_{\op}$ and integrate the simultaneous rotation representing $P$ over probability Haar measure.
+
+Write a fundamental rotation as a unit quaternion $(s,v)$, $v\in\mathbb R^3$. On a leg with axis $a$, sandwich the rotation between the two square roots of its diagonal factor. Its squared singular values $b\ge l$ satisfy
+\[
+ bl=q^2,\qquad (1-b)(1-l)=(1-q)^2|v\times a|^2,\qquad b\le1 .
+\]
+Indeed the squared off-diagonal modulus of the rotation is $|v\times a|^2$ in this frame. The trace and determinant give the formulas for either diagonal ordering. Since $l\ge q^2$, the symmetric-power norm $b^{n/2}$ is at most $C\exp(-c|v\times a|^2/w)$, increasing $C$ for $w=1$.
+
+For the two legs the resulting quadratic form $Q$ on $v$ has determinant $AB(A+B)\sin^2\alpha$, where $A=c/w_i$, $B=c/w_j$ are the two coefficients. The perpendicular direction gives $A+B$ and the planar determinant is $AB\sin^2\alpha$. Bound $e^{-v^t Qv}$ by $(1+v^t Qv/2)^{-2}$. Its average on the unit three-sphere is $\det(I+Q/2)^{-1/2}$, by evaluating the four-dimensional Gaussian in polar coordinates with zero extra quadratic form on $s$. This is at most $C w_i\sqrt{w_j}/\sin\alpha$. Use \eqref{eq:average} for the cap at small angle.
+\end{proof}
+
+
+\section{Ten new faces with no spin window}\label{sec:stellar}
+\subsection{Reducing each child to four nodes}
+The node opposite the inserted point has four old links, and its factor in \eqref{eq:node} is at most $B^{1/4}$. The other four nodes form a complete graph on four vertices. At each of these replace the old endpoint by $I$. This increases $L$ in positive order and increases $\tr L^2$ by eigenvalue monotonicity. Keep all the scalar $\phi$ factors.
+
+Fix one of these four nodes. For their positions $x_i$ and the opposite position $y$,
+\[
+ \int\prod_{i=1}^4\phi(r(y,x_i))\,d\mu(y)
+ \le C e^{-\operatorname{diam}\{x_i\}/8}
+ \le C\prod_{i<j}e^{-r(x_i,x_j)/48}.
+\]
+Indeed $\phi^{1/4}\le C e^{-r/8}$ and the sum of the four distances dominates the diameter. The remaining integral is bounded by four-factor H\"older since $\int\phi^3\,d\mu<\infty$. The diameter dominates the mean of the six pair distances.
+
+Divide each remaining scalar link factor equally between its ends. Apply H\"older with four equal exponents, then fix each center in its own integral. A child costs at most $C B^{1/4}\prod_{v=1}^4 \mathcal T_v^{1/4}$, where for the three new legs at a node we set
+\begin{equation}\label{eq:T}
+ \mathcal T=\int \tr L^2\prod_{a=1}^3 d\eta_a,\qquad
+ d\eta=\phi(r)^2e^{-r/24}\sinh^2r\,dr\,\frac{d\Omega}{4\pi},
+ \qquad U=\frac{\mathcal T}{b}\prod_{a=1}^3 d_a^{4/3}.
+\end{equation}
+Here $b$ is the dimension of the remaining old leg. With respect to the radial part of $d\eta$, the integral of $w^p$ is at most $C_p d^{-p}$ for $0<p<3/2$, with an extra factor $\ell(d)$ at equality. Split at $d^{-1/2}$ and one, using the small-radius volume $O(r^2)\,dr$ and exponential decay at infinity. Since $m\le b$, \eqref{eq:average} and
+\[
+ \tr L^2\le\|L\|_{\op}\tr L,\qquad
+ \min_a w_a\le\left(\prod_a w_a\right)^{1/3}
+\]
+give $U\le C$. This is the borderline bound.
+
+\subsection{Averaging the missing power}
+\begin{lemma}\label{lem:power}
+Choose dyadic bins $D_a\le d_a<2D_a$, let $D_k=H$ be a largest bin scale, and fix the other two dimensions $d_i,d_j$. For the uniform counting mean over $d_k$,
+\begin{equation}\label{eq:power}
+ \E_{d_k} U^{3/2}\le C\ell(H)^3 H^{-1/2}.
+\end{equation}
+The constant is independent of $b$. Give forbidden assignments value zero.
+\end{lemma}
+\begin{proof}
+At fixed radii order $i,j$ so $w_i\le w_j$. Interpolate the second estimate of Lemma~\ref{lem:axes} to power $2/3$ with the one-leg estimate on $k$ to power $1/3$. Since $w_i^{2/3}w_j^{1/3}\le(w_iw_j)^{1/2}$,
+\[
+ \|L\|_{\op}\le C(w_iw_j)^{1/2}w_k^{1/3}(\sin\alpha)^{-2/3}.
+\]
+Write $d\Omega_*$ for the product of three angular probability measures. Define a measure of bounded mass by
+\[
+ d\nu_k=\frac{\tr L}{b w_iw_jw_k}\,d\Omega_* .
+\]
+After averaging over $d_k$, its marginal on the first two directions has density at most $C d_i d_j/H^2$ relative to their product probability.
+
+To prove the density bound, average the $k$ endpoint by Schur, at cost $Cw_k$. The remaining partial trace of $P$ onto the pair $i,j$ is $\sum_l \Pi_l/l$. Here $\Pi_l$ projects onto the irreducible of dimension $l$ in $i\otimes j$, and we sum only over dimensions also present in $k\otimes b$. This follows from the reduced state of the normalized singlet of two dimension-$l$ representations. For fixed $l$, the dimensions $d_k$ allowed by coupling $l$ and $b$ range in steps of two from $|l-b|+1$ to $l+b-1$. There are at most $\min(l,b)$ choices. If $b<H/2$ then $l\ge H/2$ for an occurrence. Orthogonality now gives
+\[
+ \sum_{H\le d_k<2H}\tr_{k,b}P\ \le\ \min(1,2b/H) I .
+\]
+Divide by $H b w_iw_j$ and use $\tr S_i\le C d_i w_i$ and the analogous estimate on $j$. This proves the asserted density bound without dividing by an invariant multiplicity.
+
+By \eqref{eq:T}, $U$ is bounded by the integral of $(\sin\alpha)^{-2/3}$ against $d\nu_k$ times the three radial measures and the weight
+\[
+ C(d_i d_j d_k)^{4/3} w_i^{3/2}w_j^{3/2}w_k^{4/3}.
+\]
+Use $2H$ in the prefactor and $w_H$ in place of $w_k$. Now the radial weight is common to the bin. The measure has mass at most $P_*=C(d_i d_j)^{-1/6}\ell(H)^2$ for each $d_k$. Use
+$(\int f\,dm)^{3/2}\le m(1)^{1/2}\int f^{3/2}\,dm$ \emph{before} averaging. The new angular singularity $1/\sin\alpha$ is integrable against two independent uniform directions. The marginal bound therefore gives
+\[
+ \E_{d_k}U^{3/2}\le C P_*^{3/2}\frac{d_i d_j}{H^2}
+ \le C\ell(H)^3 H^{-1/2},
+\]
+since $d_i,d_j<2H$. Replacing the power mean by the mean alone would lose the control needed at a shared face.
+\end{proof}
+
+\subsection{Two ways to sum the boxes}
+\begin{proof}[Proof of Theorem~\ref{th:star}]
+Label each child by the omitted old vertex $c\in\{1,\ldots,5\}$. Its four internal nodes have labels $(c,t)$ with $t\ne c$. A new face over edge $ij$ occurs at a node precisely when neither $c$ nor $t$ belongs to $\{i,j\}$. Thus each face occurs $3\cdot2=6$ times. The five opposite nodes and twenty old legs cost at most $B^{5/4+20/4}$. For a new face the linear weight and \eqref{eq:T} leave dimension power
+\[
+ 1-6\cdot(4/3)/4=-1 .
+\]
+The contraction inequality, followed by the triangle inequality, therefore bounds the contribution of a rectangular dyadic box by
+\begin{equation}\label{eq:box}
+ C B^{25/4}\E\prod_{c\ne t} U_{ct}^{1/4},
+\end{equation}
+where the ten averages are independent uniform dimension counts in their bins. The twenty factors need not be independent. To get \eqref{eq:box}, each $d_f^{-1}$ was bounded by the reciprocal bin length.
+
+First choose a face of largest bin scale $N$ and fix the other nine dimensions. Bound the fourteen factors missing this face by constants. On the remaining six apply H\"older with six equal exponents in its dimension. Each factor costs $(\E U^{3/2})^{1/6}$, and \eqref{eq:power} applies even at tied scales. There are at most $10(1+\log_2 N)^9$ boxes. This proves \eqref{eq:shell}, and summing the dyadic series gives the first moment statement in \eqref{eq:mom}.
+
+For the product weight, retain all factors. For independent finite averages and nonnegative $g_v$ with each variable occurring in at most six factors,
+\begin{equation}\label{eq:holder}
+ \E\prod_v g_v\le\prod_v(\E g_v^6)^{1/6}.
+\end{equation}
+Integrate one variable by H\"older, padding with ones, then repeat. The sixth power at the next step cancels the previous sixth root. With $g_v=U_v^{1/4}$, Lemma~\ref{lem:power} gives a cost $C\ell(H_v)^{1/2}H_v^{-1/12}$ per node, where $H_v$ is the largest of its three bin scales. It dominates their geometric mean. Each face thus gains $6/(3\cdot12)=1/6$ in the power of its bin scale. Bound each $\ell(H_v)$ by the product of the three incident logarithmic factors. At weight $d^\mu$ the box is bounded by
+\[
+ C_\mu B^{25/4}\prod_f D_f^{\mu-1-1/6}\ell(D_f)^3 .
+\]
+The ten independent dyadic series converge for $\mu<7/6$. The endpoint and the optimal exponent remain open.
+\end{proof}
+
+
+\section{An angular bound for four variable legs}\label{sec:coupled}
+For gluing several regions even the fourth leg at a node may grow. The trace can concentrate at parallel axes, so a bound on the angular probability under this trace is needed.
+
+\begin{proposition}[Open vertex]\label{prop:open}
+Write $D_v$ and $a_v$ for the largest and smallest incident dimensions at node $v$. For the ten links of a four-simplex,
+\begin{equation}\label{star}
+ \int\|T(g)\|_{\F}\,dg
+ \le C\prod_v a_v^{1/4}\prod_e d_e^{-3/5}\ell(d_e)^{2/5}.
+\end{equation}
+In particular,
+\begin{equation}\label{simple}
+ \int\|T(g)\|_{\F}\,dg
+ \le C\prod_v D_v^{-3/5}\ell(D_v)^{4/5}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Split each scalar factor in \eqref{eq:node} equally between the endpoints. H\"older with five equal exponents reduces each node to the fifth root of the integral of $(\tr L^2)^{5/4}$ with radial measures $\phi^{5/2}\sinh^2r\,dr$ and independent angular probabilities. We used the change of fixed point in Section~\ref{sec:vertex}.
+
+At fixed radii let $i$ minimize $w_i$ and choose $j\ne i$ so the selected pair includes a leg of minimum dimension $a=a_v$. Write $M$ for the larger selected dimension. Both choices precede angular integration. Tilt angular probability by $\tr L$ and normalize, obtaining $\nu$. Zero mass gives zero contribution. For $0<\delta\le1$,
+\begin{equation}\label{eq:cap}
+ \nu(\sin\alpha\le\delta)\le 3a\delta/m.
+\end{equation}
+Indeed after integrating the other directions the density on the two axes is
+\[
+ \frac{aM}{m}\tr\left[(\widehat S_i\otimes\widehat S_j)
+                \sum_l\Pi_l/l\right],\qquad \widehat S=S/\tr S ,
+\]
+by the same pair trace as in Lemma~\ref{lem:power}. Each channel has total mass $1/m$ by Schur averaging. The untilted probability of the cap is $1-\sqrt{1-\delta^2}\le\delta^2$. When $M\ge2a$, all $l\ge M/2$ so the density is at most $2a/m$. Otherwise the channels $l\le a\delta$ cost at most $a\delta/m$ everywhere together. For larger $l$, orthogonality bounds the density by $M/(m\delta)$. This proves \eqref{eq:cap}.
+
+Integrate the distribution function on $0<t<1$. For $u\ge0$,
+\[
+ \E_\nu\min(1,(u/\sin\alpha)^{3/2})
+ \le (3a/m)\,u\int_0^1 t^{-2/3}\,dt=9au/m .
+\]
+By Lemma~\ref{lem:axes} and \eqref{eq:average}, with $k,l$ the unselected legs,
+\begin{align*}
+ \E(\tr L^2)^{5/4}
+ &\le m^{1/4}\E(\|L\|_{\op}^{3/2}\tr L)\\
+ &\le C m^{1/4}a \left(\prod_{r=1}^4 w_r^{3/2}\right)
+                  \frac{w_i}{\sqrt{w_k w_l}}
+ \le C a^{5/4}\prod_{r=1}^4 w_r^{3/2}.
+\end{align*}
+Here $\tr L^2\le m\|L\|_{\op}^2$ supplies the quarter power. Each remaining radial integral is bounded by $C d^{-3/2}\ell(d)$ by splitting at $d^{-1/2}$ and one as before. The fifth roots and the two occurrences of each link give \eqref{star}.
+
+To obtain \eqref{simple}, distribute each link factor equally between its nodes. The second largest dimension at a nonzero node is at least $D_v/3$ by the polygon inequality. Thus the product of the four dimensions is at least $D_v^2 a_v^2/3$. The residual power $a_v^{1/4-3/5}$ is bounded by one.
+\end{proof}
+
+\section{From the vertex to physical spin sums}\label{sec:count}
+Fix a finite simplicial four-complex with a loop-free dual graph, each internal tetrahedron incident to two distinct four-simplices. Keep all boundary labels fixed. Glue by the identity in matched orthonormal intertwiner bases and include \(n_f+1\) per internal triangle. The following sufficient criterion handles simultaneous large labels.
+
+Partition the internal faces into nonempty groups \(G_i\), \(1\le i\le m\), of sizes \(b_i\). Assume that on admissible assignments the doubled spins in each group differ by at most a fixed constant. For example, a tetrahedron with two variable labels \(n,n'\) and fixed labels \(c,d\) requires \(|n-n'|\le c+d\). Connecting the labels in a group by such tetrahedra suffices. For a set \(A\) of groups let \(N(A)\) count the distinct internal tetrahedra incident to at least one face in those groups. Put
+\[
+ \delta(A)=\tfrac65 N(A)-\sum_{i\in A}(b_i+1),\qquad
+ \delta_*=\min_{A\ne\varnothing}\delta(A).
+\]
+
+\begin{theorem}\label{incidence}
+Let \(s\) be the number of four-simplices. If \(\delta_*>0\), the sum of absolute contributions over internal spins and intertwiner indices converges. For insertions bounded by \(C(1+\max_f n_f)^p\), \(0\le p<\delta_*\), the tail with some \(n_f>J\) is
+\[
+ O\big((1+J)^{p-\delta_*}(1+\log(1+J))^{4s+m-1}\big).
+\]
+If no two distinct minimizing sets are nested, the logarithmic exponent may be reduced to \(4s\).
+\end{theorem}
+\begin{proof}
+At fixed spins contract the entrywise absolute integrals of the vertex tensors. The Frobenius inequality sums internal intertwiner indices without an additional multiplicity. By \eqref{simple} each shared tetrahedron contributes two factors with exponent \(-3/5\) in its largest incident dimension. Each simplex contributes at most four powers of \(1+\log\max_i d_i\) in the notation below. Write \(d_i=1+\max_{f\in G_i} n_f\). For fixed maxima the number of offsets is bounded by a constant. A tetrahedron meeting groups \(I_t\ne\varnothing\) has largest dimension at least a fixed positive multiple of \(\max_{i\in I_t} d_i\), including small labels by increasing the constant. The bound before the insertion is therefore
+\[
+ C(1+\log\max_i d_i)^{4s}\prod_i d_i^{b_i}\prod_{t:I_t\ne\varnothing}(\max_{i\in I_t}d_i)^{-6/5}.
+\]
+
+In the block \(2^{k_i}\le d_i<2^{k_i+1}\) there are at most \(2^{k_i}\) choices for each maximum. Write \(K=\max_i k_i\) and \(A_h=\{i:k_i\ge h\}\). Counting each power of two by levels bounds the block by
+\[
+ C_p (1+K)^{4s}2^{pK-\sum_{h=1}^K\delta(A_h)} .
+\]
+There are at most \(m(K+1)^{m-1}\) choices at height \(K\). A tail requires \(2^{K+1}>J+1\), giving the first estimate by a geometric sum. For the improvement, fix the strictly decreasing chain of distinct nonempty sets visited by \(A_h\). There are only finitely many chains. Each set appears for a positive integer duration and the durations sum to \(K\). After extracting \(2^{(p-\delta_*)K}\), each nonminimizing duration has a summable geometric weight. At most one minimizing duration remains, determined by \(K\). This proves the improvement.
+\end{proof}
+
+The criterion controls a positive majorant. Failure of a cut inequality does not prove divergence. For an edge joined to a triangulated two-sphere with \(v\) vertices, the \(v\) variable triangles form one group and the \(3v-6\) link edges label shared tetrahedra. Thus \(\delta_*=(13v-41)/5\), already positive for the tetrahedral sphere.
+
+\section{Four-balls with coupled internal edges}
+Start with the join of edge \(e=(0,1)\) and the suspension of the cycle on \(2,3,4\) with poles \(5,6\). This is a four-ball with six four-simplices. Its five internal triangles and nine internal tetrahedra join \(e\) to the vertices and edges of the link sphere. Choose \(f=(2,3)\). Its link is the join of \(e\) and the two isolated poles. In particular the boundary star of \(f\) is \(f\) joined to the square alternating endpoints of \(e\) and poles.
+
+Attach a cone with new vertex \(z\) on this boundary three-ball. Gluing a four-ball along the entire base three-ball preserves the four-ball. The four base tetrahedra become internal and the cone adds four internal tetrahedra over the interior triangles of the base. Precisely five more triangles are internal, namely \(f\) joined to each square vertex or to \(z\). Indeed the rest of the base lies on its boundary and the only interior edge of the base is \(f\). Its new link consists of the two old triangles sharing \(e\) and the cone on their boundary square. Its graph is \(K_5\) minus the pole edge. For the next attachment use \(f\) as center and the edge from \(z\) to the first endpoint of \(e\) as next edge. Only the two newly added simplices containing that endpoint and \(z\) meet this edge, giving exactly the required link for induction.
+
+After \(m-1\) attachments there are \(4m+2\) simplices, \(5m\) internal faces and \(8m+1\) internal tetrahedra. Each group consists of the five faces of a center. Consecutive groups share one tetrahedron, the union of their centers. Indeed only the two old simplices containing the chosen next edge can supply an earlier center, and their common tetrahedron is that union. Each subsequent choice includes a fresh vertex and its two incident cells contain only the current center among the earlier centers. Thus no further overlaps arise. Removing the at most two shared link edges at each center leaves a connected graph since deleting three edges from \(K_5\) cannot disconnect it. The remaining link edges give the fixed-spectator inequalities of Theorem~\ref{incidence}.
+
+For \(a(A)\) adjacent pairs inside a nonempty subset of the path,
+\[
+ N(A)=9|A|-a(A),\qquad
+ \delta(A)=\tfrac{24}{5}|A|-\tfrac65 a(A)\ge \tfrac{18}{5}|A|+\tfrac65.
+\]
+Only singletons minimize. For \(0\le p<24/5\) the absolute moment tail is
+\[
+ O\left((1+J)^{p-24/5}(1+\log(1+J))^{4(4m+2)}\right).
+\]
+In particular the first four moments of a linearly growing area converge. The logarithmic exponent is a convenient overestimate. For a second count, at scales \(k_i\) the net decay exponent before logarithms is
+\[
+ \frac{24}5\sum_i k_i-\frac65\sum_{i=1}^{m-1}\min(k_i,k_{i+1}).
+\]
+Root the path at a largest scale and bound each minimum by its child's scale. This leaves \(24/5\) at the root and at least \(18/5\) elsewhere. The separate scales are genuine. With zero exterior labels and one constant label per group the tetrahedral pairing conditions hold independently, while at a shared tetrahedron the common channel count can grow without bound.
+
+
+\section{Unrestricted ends of a fixed bridge}\label{sec:bridge}
+Here the individual link dimensions in \eqref{star} are essential. Let \(S\) be a finite simplicial triangulation of a two-sphere with all vertex valences at least five. Join it to a segment with endpoints \(p,q\). Each triangle of \(S\) gives a four-simplex. Hold the spins on the sphere triangles fixed. A triangle containing one endpoint and a sphere edge carries a seam spin, with weight \(\sqrt d\). A triangle containing both endpoints and a sphere vertex carries a connecting spin, with weight \(d\). The seam indices at each end consist of all its seam spins and one invariant channel per end tetrahedron, with counting measure. Contract the other tetrahedral channels by matched identity sewing.
+
+Write $A$ for this matrix with the entrywise absolute integral at each vertex, and $A_{\ge M}$ for the part where any variable dimension reaches $M$.
+
+\begin{theorem}[Fixed sphere]\label{bridge}
+With $h$ variable spins and $F$ triangles of the sphere,
+\[
+ \|A_{\ge M}\|_{\HS}\le C M^{-5}\ell(M)^{h+4F},\qquad M\ge1.
+\]
+An insertion bounded by $C'(\max d)^p$, $0\le p<5$, replaces $-5$ by $p-5$. This permits, for instance, the square of $j(j+1)$ on a connecting face.
+\end{theorem}
+\begin{proof}
+Let $x,z$ denote the two sets of seam dimensions, $s=(x,z)$ and $y$ the connecting dimensions. At a sphere edge $uv$ the two adjacent cells share the tetrahedron with dimensions $x_{uv},z_{uv},y_u,y_v$. In each cell the two end tetrahedra have three seam legs and a fixed leg.
+
+\paragraph{Counts at fixed scales.}
+Bin every variable dimension in $[2^k,2^{k+1})$ and let $K$ be the largest $k$. At fixed dimensions contract all shared channels in Frobenius norm. Let $U$ bound the norm of the remaining array of open channels uniformly on this bin tuple, including the weights. Let $N_y$ bound the number of connector assignments, $N_{s|y}$ the number of seam assignments at any fixed connectors, and $N_{y|s}$ the number of connector assignments at any fixed seams. The Hilbert--Schmidt norm for the bin is bounded by
+\begin{equation}\label{eq:conditional}
+ U\sqrt{N_{y|s}\,N_y\,N_{s|y}} .
+\end{equation}
+Indeed if $n_s$ is the number of feasible $y$ at $s$, then $\sum_s n_s^2\le(\max_s n_s)\sum_s n_s$. The distinction between $N_y$ and $N_{y|s}$ will matter for one isolated large connector.
+
+At level $j=1,\ldots,K$ mark dimensions whose bin index is at least $j$. Discard levels at or below the largest fixed bin and levels with exactly one marked leg on any tetrahedron. The largest dimension on an admissible node is at most three times the second largest, so at most two levels per node are discarded above the fixed bins. Their total cost is bounded at fixed $S$. The other levels split into boundedly many consecutive blocks of identical markings, since each label changes status once.
+
+In a block of levels $l+1,\ldots,u$, with higher digits already fixed, each marked dimension has at most $2^{u-l}$ choices of binary digits at positions $l,\ldots,u-1$. The leading digit at position $k$ is fixed by its bin. If a node has precisely two marks, their dimensions differ by at most $4\cdot2^l$, since the other two are below $2^{l+1}$. Given one marked dimension's current and higher digits, the other therefore has a bounded number of choices for its digits in this block. The bound also holds at a terminal with a fixed leg. Lower digits and carries change only this constant. A saved digit per level below means a factor $O(1)$ in place of $2^{u-l}$ throughout the block. Process the blocks from high to low.
+
+\paragraph{Local contributions.}
+Use \eqref{star}. At each level a marked seam occurs twice, paying $1/2$ per occurrence in powers of two for its weight and the square root of its count. A marked connector of valence $v$ pays $2/v\le2/5$ per occurrence using the full counts in both connector factors. Each incidence gains $3/5$ from the vertex. A shared tetrahedron with four marks costs $1/4$ per incident cell from the smallest dimension factor. Thus if a triangle has $X$ marked seam incidences, $Y$ marked vertices and $b$ four-mark central nodes, the net decay in twentieths of a power is at least
+\[
+ 2X+4Y-5b .
+\]
+
+For $N_{s|y}$ count local seam assignments with the connectors fixed. Within a triangle take the larger $q$ of two counts:
+\begin{itemize}
+\item the number of end tetrahedra with exactly two marks,
+\item the number of central tetrahedra with exactly two marks including a seam.
+\end{itemize}
+In either choice the relevant seam sets are disjoint, so each counted node saves one digit per level. Each seam belongs to two triangles. Applying \eqref{eq:holder} with exponent two to the indicator functions of the local admissible seam digits bounds the global count by the product of square roots of the local counts. Equivalently, one may use the Frobenius contraction inequality on the indicators. The extra square root in \eqref{eq:conditional} gives $5q$ more twentieths.
+
+The local minimum over touched triangles is
+\[
+\begin{array}{c|rrrr}
+Y&0&1&2&3\\\hline
+\min(2X+4Y-5b+5q)&18&18&15&9 .
+\end{array}
+\]
+Here is a direct check. Write $x_i,z_i$ for the seam marks on the edge opposite vertex $i$, and $y_i$ for the vertex marks. The central degrees are $r_i=x_i+z_i+Y-y_i$. No degree can be one.
+\begin{itemize}
+\item For $Y=0$ each touched edge has both marks. At least two edges are touched, giving $X\ge4$, $q\ge2$ and $b=0$.
+\item For $Y=1$ the two edges incident to the marked vertex each have a seam mark, and the opposite edge has zero or two. Here $b=0$. For $X=2$ both incident edges give savings. The case $X=3$ is impossible since all three marks would be on one side, leaving just one on the opposite edge. For $X=4,5,6$ we have respectively $q\ge2,1,1$ from the ends or the opposite edge.
+\item For $Y=2$ the two mixed edges each have a seam mark and $b\le1$. When $X=2$ or $3$ only one side is marked, so $b=0$ and $q\ge2$. For $X=4,5,6$ use $q\ge2,1,0$ respectively.
+\item For $Y=3$ use $b\le X/2$ and $X\le6$.
+\end{itemize}
+For $Y=0$ mark both sides of two edges, and for $Y=1$ mark one side of the two incident edges. For $Y=2,3$ mark all seams. These attain the four minima.
+
+\paragraph{Global count.}
+The dual graph has girth at least five. In a dual triangle the three primal triangles share a vertex. In a chordless dual quadrilateral the opposite triangles have at most one common vertex, and each intermediate triangle shares edges with both, forcing that common vertex. In either case the cycle exhausts a primal link of length three or four, excluded by valence. If some vertices are marked and some unmarked, edges joining the two classes form cycles in the dual graph, since each mixed triangle meets exactly two such edges. Hence there are at least five mixed triangles.
+
+We need $100$ twentieths at every retained level. Write $V$ for the number of marked vertices and $n_i$ for the number of triangles with $i$ such vertices, $i=1,2,3$. If all are marked, Euler's formula and valence give at least twenty triangles. In a mixed region
+\[
+ n_1+2n_2+3n_3\ge5V,\quad n_2+3n_3\le V(V-1),\quad
+ n_3\le\binom V3 .
+\]
+The middle inequality counts the two incidences of each edge between marked vertices. For $V\ge4$ the table gives at least $15V+15n_1+9n_2\ge105$. For $V=2$ one has $n_1\ge6$. For $V=3$ substitute the first inequality into $18n_1+15n_2+9n_3$ to get at least $270-21n_2-45n_3\ge144$. For $V=1$, six incident triangles suffice, as do five and any additional touched triangle.
+
+\emph{No marked vertex.} Each marked edge carries both seam marks. Each touched triangle has at least two such edges, giving a dual cycle. Six triangles suffice by the table. If exactly five are touched, they form a chordless pentagon. The central pairs tie opposite seam dimensions on each edge, and each end ties adjacent dimensions around the cycle. Thus the ten seam dimensions have only one free digit block up to bounded choices. In place of the local savings take the nine global savings in $N_{s|y}$. The cost is $5\cdot8+9\cdot10=130$.
+
+\emph{One marked vertex, five touched triangles.} The edges opposite this vertex have no seam marks, since their other incident triangles are untouched. Every spoke has at least one seam mark by the central degree condition. On each side the two spoke marks of any incident triangle agree by the end degree condition. Hence each side is constant around the fan. If both sides are marked, each triangle gives $22$ twentieths including two end savings. If only one side is marked, the table gives $5\cdot18=90$. With seam dimensions fixed, a spoke with precisely two marks fixes the connector block up to bounded choices. This saves ten further twentieths in $N_{y|s}$ alone. No saving in $N_y$ was used.
+
+Thus the fixed bin costs at most $C(1+K)^{4F}2^{-5K}$ including the logarithms of \eqref{star}. Sum over at most $(1+K)^h$ tuples at each maximum and then over $K\ge\lfloor\log_2 M\rfloor$. An insertion costs at most $C_p 2^{pK}$, proving both assertions.
+\end{proof}
+
+
+\section{A bound that survives simultaneous subdivision}\label{sec:family}
+The preceding proof allows constants depending on the number of discarded levels. A different distribution of powers yields a common estimate on spheres of varying size, including ones with valence-three vertices.
+
+\begin{theorem}[Changing the sphere]\label{th:sub}
+Use the bridge of Section~\ref{sec:bridge}, now on any finite simplicial two-sphere on which each vertex of valence three has only neighbors of valence at least five. Keep exterior dimensions in a fixed bounded set. Write $W=\prod d^{1/200}$, counting every seam and connector dimension once, and insert it inside the sum. Then
+\[
+ \|A[W]\|_{\HS}\le C^F,\qquad
+ \|A_{\ge M}\|_{\HS}\le C^F M^{-1/200}.
+\]
+The constant is independent of the sphere and of real $\gamma$. Every simultaneous $1\to3$ subdivision of all faces satisfies the valence condition, regardless of the initial triangulation.
+\end{theorem}
+\begin{proof}
+Start in a finite spin box. Absorb each logarithm of \eqref{star} into a power $1/1000$ and an absolute constant. The two end nodes have bounded minimum dimension. Each central minimum $L=\min(x,z,y,u)$ occurs twice, where $x,z$ are the two seam dimensions on a sphere edge and $y,u$ are the connectors at its vertices. Contract internal channels by the Frobenius inequality. Including the usual weights, the exponent on each seam dimension before distributing $L^{1/2}$ is $1/2-2(0.599)=-0.698$. A connector of valence $v$ has exponent $1-0.599v$.
+
+On an edge without a trivalent endpoint use
+\[
+ L^{1/2}\le x^{0.18}z^{0.18}y^{0.07}u^{0.07}.
+\]
+If $y$ is at a trivalent endpoint, use instead
+\[
+ L^{1/2}\le x^{0.11}z^{0.11}u^{0.28},\qquad
+ 1\le 3^{0.08}(xzu/y)^{0.08}.
+\]
+The second inequality follows from $y\le x+z+u\le3xzu$ on the admissible support. Apply it on all three edges of such a vertex. The extra constants cost at most an exponential in $F$.
+
+Include $W$. The exponent on each seam is at most $-0.698+0.19+0.005=-0.503$. At a trivalent connector it is $1.005-3(0.599)-3(0.08)=-1.032$. At any other connector, let $k$ count trivalent neighbors. The exponent is at most
+\[
+ 1.005-0.599v+0.36k+0.07(v-k).
+\]
+Here $k=0$ for $v=4$, and $k\le\lfloor v/2\rfloor$ otherwise since consecutive neighbors in the link cycle are adjacent. Substitution gives at most $-1.032$ for $v=4,5$ and at most $1.005-0.384v$ for $v\ge6$.
+
+We may now drop all admissibility restrictions in the majorant. Summing the connector powers costs at most $\zeta(1.032)$ per vertex, and the seam square sums cost at most $\zeta(1.006)^{1/2}$ per seam. There are $3F$ seams and $F/2+2$ vertices. This gives $C^F$ after taking the monotone limit. On the discarded support $W\ge M^{1/200}$, which gives the tail bound by positivity. Finally simultaneous subdivision doubles each old valence and joins each new trivalent vertex only to old vertices.
+\end{proof}
+
+
+\clearpage
+\section{Scope and verification}
+For a fixed sphere of minimum valence five, Theorem~\ref{bridge} allows fourth-order insertions. Its threshold comes from the isolated five-triangle fan in the counting argument. It need not be optimal for the physical vertex. Theorem~\ref{th:sub} covers repeated simultaneous subdivision, but $C^F$ allows exponential growth. Neither comparison supplies a nonzero normalizing amplitude or a limit between boundary spaces of different sizes. Convergence for general four-complexes and the optimal face-weight range for one subdivision remain open.
+
+The \href{https://github.com/JanErikFoss/quantum-gravity/tree/e1d45cde5ffdc264f544543cdf725df71f68e38b/papers/absolute-spin-summability/supplement}{\underline{reproduction guide at \texttt{e1d45cd}}} links the three Julia programs and their expected output. The \href{https://github.com/JanErikFoss/quantum-gravity/blob/e1d45cde5ffdc264f544543cdf725df71f68e38b/papers/absolute-spin-summability/supplement/julia/verify_convergence.jl}{\underline{new checks}} compare the raw and orthonormal metrics with an independent Casimir projector, count the six appearances of each new face and reproduce the bridge table. The \href{https://github.com/JanErikFoss/quantum-gravity/tree/e1d45cde5ffdc264f544543cdf725df71f68e38b/papers/spin-uniform-bounds/supplement/julia}{\underline{earlier checks}} cover the magnetic normalization, change of root and chain construction. Finite checks support the proofs. The earlier Lean development concerns the cut argument in \cite{cuts}.
+
+\paragraph{Research and authorship.}
+Jan Erik Sola Foss initiated the project. GPT-6.3 in OpenAI Codex was used to develop and review mathematical arguments, write and run code, examine literature and prepare the manuscript. The earlier work used GPT-6.2. Independent specialist review is pending.
+
+\small\raggedright
+\begin{thebibliography}{10}
+\bibitem{eprl} J. Engle, E. Livine, R. Pereira and C. Rovelli, \emph{LQG vertex with finite Immirzi parameter}, \arx{0711.0146}.
+\bibitem{barrett} J. W. Barrett et al., \emph{Lorentzian spin foam amplitudes: graphical calculus and asymptotics}, \arx{0907.2440}.
+\bibitem{kaminski} W. Kami\'nski, \emph{All 3-edge-connected relativistic BC and EPRL spin-networks are integrable}, \arx{1010.5384}.
+\bibitem{mikovic} A. Mikovi\'c and M. Vojinovi\'c, \emph{A finiteness bound for the EPRL/FK spin foam model}, \arx{1101.3294}.
+\bibitem{cuts} J. E. S. Foss, \href{https://www.alphaxiv.org/abs/2612.lorentzian-eprl-spin-summability}{\emph{Absolute Spin Summability Near the Cuts of a Lorentzian EPRL Subdivision}}, alphaXiv (2026).
+\bibitem{radiative} P. Don\`a, P. Frisoni and E. Wilson-Ewing, \emph{Radiative corrections to the Lorentzian EPRL spin foam propagator}, \arx{2206.14755}.
+
+\bibitem{dona} P. Donà, \emph{Infrared divergences in the EPRL-FK spin foam model}, \arx{1803.00835}.
+\bibitem{df} P. Donà and P. Frisoni, \emph{Summing bulk quantum numbers with Monte Carlo in spin foam theories}, \arx{2302.00072}.
+\bibitem{chains} J. E. S. Foss, \href{https://github.com/JanErikFoss/quantum-gravity/tree/ae88cd0529db6968e24af0cf004d825185324802/papers/spin-uniform-bounds}{\emph{Spin-uniform bounds and absolute summability for coupled Lorentzian EPRL complexes}}, manuscript (2026).
+\bibitem{regge} J. E. S. Foss, \href{https://www.alphaxiv.org/abs/2612.lorentzian-eprl-regge-responsev5}{\emph{Curved Regge response from degenerate refinement in Lorentzian EPRL spin foams}}, revision 5 (2026).
+\end{thebibliography}
+\end{document}
