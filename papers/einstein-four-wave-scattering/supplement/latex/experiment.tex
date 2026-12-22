@@ -1,0 +1,200 @@
+\section{The state, measurement and target}\label{sec:experiment}
+
+\subsection{Scales and geometry}
+
+The following single schedule suffices. Choose $k$ large and fixed with the integer compatibilities of \prev{}, Appendix A. Take $L$ integral and set
+\begin{equation}\label{eq:scales}
+\begin{gathered}
+ P=L^3,\qquad M=(kP)^5,\qquad h=L^{-14},\qquad D=hM,\qquad T=\sqrt L,\\
+ J=P^{4000},\qquad \tau=P^{-1/4},\qquad b=cL^{-55},\qquad
+ \eta=h\sqrt D,\qquad \varepsilon=h^2/J .
+\end{gathered}
+\end{equation}
+Lengths in mesh units are multiplied by $h$ in laboratory units. The domain grows as $D\asymp L$, the switch duration grows as $T$, and their ratio diverges. In particular the weight $b$ is removed together with the mesh. Taking $b=0$ on a fixed complex would invalidate the inverse used below.
+
+In dimensionless coordinates join the twenty faces of the convex hull of the cyclic placements of $(0,\pm1,\pm2)$ at time zero to the pair of poles $\pm(v,1)/64$, $v=(6,6,6)$. Use barycentric slots of sum $M$ on each resulting four-simplex, with the three spatial vertices in lexicographic order followed by the past and future poles. Subdivide by integral consecutive sums. Keep bounded mesh perturbations, repeated with fixed period in the laboratory, on the required advanced supports and through the active past fans. Use the regular area charts, oriented lifts and small real apertures of \prev{}, Appendix A. In particular all tetrahedra must stay spacelike with strict margins. The clearance calculation below uses the nominal planes, allowing bounded displacements in mesh units.
+
+The collision center is $(x_0,0)$ with $x_0=(2,2,2)/3$. Write $(x,t)$ for laboratory coordinates relative to this center. The two active planes there are
+\begin{equation}\label{eq:planes}
+ t=-D/210+c_p\cdot x,\qquad t=D/174+c_f\cdot x,\qquad
+ c_p=(1,1,1)/210,\quad c_f=-(1,1,1)/174 .
+\end{equation}
+Their slopes are below $1/100$. Other parts of the caps enter the integral even when the predicted waves miss them.
+
+\subsection{Free packets and state labels}
+
+Use $\bar g=\operatorname{diag}(1,1,1,-1)$, $s=\operatorname{sign}\gamma$, $r=|q|$ and $\dd q=\dd^3q/(2\pi)^3$. For smooth complex spatial tensors of compact annular support require $q^a A_{ab}=0$, $A_{ab}=A_{ba}$ and $\delta^{ab}A_{ab}=0$. Use
+\begin{align}
+ \N(C,A)&=\int\overline{C(q)}:A(q)\,\rho(q)\,\dd q,
+       &\rho(q)&=\frac{2}{|\gamma|r},\label{eq:norm}\\
+ f_\chi(A)(x,t)&=\frac{\chi(t/T)}{T}
+   \int \frac{2A(q)}{r^2}e^{\ii q\cdot x-\ii sr t}\,\dd q .\label{eq:switch}
+\end{align}
+Choose a real smooth unit-integral switch supported in $(-2,-1)$ for constructing the state and its time reverse for the two late measurements. Apply a compact spatial cutoff on the generating tensor before any conserved differentiation, with a plateau containing the relevant wave tubes. Use nested boxes strictly inside the margin in Section~\ref{sec:layers}. The compact prescription matters for the \emph{exact} factorization there.
+
+Use both quadratures of a Fourier synthesis $F$ fixed before the labels are selected. On $(-Q,Q)^3$, $Q=L^{37/5}$, take the six orthonormal symmetric tensor columns times
+\[
+      (\pi/Q)^{3/2}\rho(q)^{-1/2}e^{\ii\pi n\cdot q/Q},\qquad n\in\mathbb Z^3 .
+\]
+Project onto transverse traceless tensors and apply the smooth window supported between $R_p^{-1}$ and $3Q/4$, equal to one between $2/R_p$ and $Q/2$, $R_p=L^{2/5}$. Use fixed smooth dilates at each end. Keep $|\pi n/Q|_\infty\le c_1 D$ for a sufficiently small fixed $c_1$ so Euclidean translation radii are below $D/500$ and lie well inside the spatial plateau. The Fourier columns are normalized for $\dd q$ before the density correction. For a fixed smooth annular $A$, $FF^*A=A$ up to rapid errors with every fixed derivative. Indeed the window is one on its support for large $L$, and integration by parts in the omitted Fourier coefficients beats any polynomial count or derivative cost. Here $F^*$ uses \eqref{eq:norm}.
+
+For a real coefficient vector $d=(d_x,d_y)$ form $f_d=\operatorname{Re} f_\chi(F(d_x-\ii d_y))$. Put $j_f=E_{\rm el}^*f$ for the adjoint of the linearized electric curvature $E_{\rm el}(a)_{ij}=\operatorname{Riem}'(a)_{itjt}$. It is conserved because the linearized curvature annihilates strains. With the Green functions of \prev{}, Appendix A, and trace reversal denoted by a bar on $j$, write
+\[
+     l_R(f)= (4/\gamma)G_{\rm ret}\bar j_f,\qquad
+     l_A(f)= (4/\gamma)G_{\rm adv}\bar j_f .
+\]
+The past packet uses straight edge integrals of $h l_A(f_d)$. Vary area centers, intrinsic coherent directions and the negatives of the developed open phase arguments by their differentials, divided by $\sqrt J$ in the packet chart. Use the projected coherent tuples and free spin Gaussians of \prev{}, Appendices A--B, with width parameter one. Transport the phases in the rotation section along the radial variation, removing the linear reference phase. Keep the same parallel convention on both copies.
+
+Write this packet as $\psi(d)$. With $c_A=F^*A$, set
+\begin{equation}\label{eq:state}
+ \begin{split}
+ q_A&=(c_A,\ii c_A),\qquad \ell_A(d)=\ii q_A^\top d/2,\\
+ \Psi_t&=\int_{\|d\|\le P^5}\psi(d)
+       \exp\left(-\|d\|^2/8+\ii\lambda d^\top\Phi d/2+
+        t_1\ell_{A_1}(d)+t_2\ell_{A_2}(d)\right)\dd d .
+ \end{split}
+\end{equation}
+The primary case is $\lambda=0$. For comparison we allow fixed $0\le\lambda\le1$. The real symmetric $\Phi$ is the imaginary quadratic form of the matched advanced lift in the negative Hessian before this correction and both spin costs, less the symmetric part of $\int j_f:l_R(g)$. Include all parallel phases in that Hessian. The conjugate copy has the opposite imaginary sign. At zero correction the prescription still uses free dispersion, polarizations, width and a chosen frame.
+
+\subsection{A return with marks on only one history}
+
+Use the actual real group and projective spinor integrals and transport the invariant tensors with the oriented signs of \prev{}, Appendix A. Take integer past spins, the fixed rounded integer outer rim and all allowed half-integer internal and final spins. Resolve the parity classes with invariant projectors. Sum internal labels separately in the two histories. Count each common final label once. The weak spin cost acts on each history including its output slots, so the quadratic form counts those spins twice. The two spin costs are specified in \eqref{eq:H}.
+
+For each hinge reconstruct the edge lengths using the designated ten-area inverses and one owner per edge. Reuse these lengths in the nonlinear oriented deficits on the branch through zero. Form the electric tensor with the reference areas and bivectors of \prev{}, Section 2. Distribute each hinge to nearby period sites with weights of sum one and first moment its barycenter, and divide by the period volume $V_0$ to obtain $\mathcal D_n$. With the late switch and no power of the fluctuating area, set
+\[
+ X_i=\sqrt J\,h V_0\sum_n\overline{f_{\chi_{\rm late}}(C_i)(hx_n)}:\mathcal D_n ,
+       \qquad i=3,4 .
+\]
+Only the coefficients are conjugated. Both operators act on the ket. Let $\mathcal U[g]$ denote the transfer with insertion $g$, and $\mathcal U=\mathcal U[1]$. Define
+\begin{equation}\label{eq:moment}
+ \mathcal M(t)=
+ \frac{\langle\mathcal U\Psi_0,\,
+       \mathcal U[\exp(t_3 X_3+t_4 X_4)]\Psi_t\rangle}
+      {\|\mathcal U\Psi_0\|^2},
+ \qquad K_4=\partial_1\partial_2\partial_3\partial_4\log\mathcal M(0).
+\end{equation}
+Use only coefficients multilinear in the four parameters. No exponential integrability assumption for nonlinear readings is necessary. Take the empty division and every disconnected subtraction at the same finite parameters, then divide by $\varepsilon$, then take the simultaneous limit. Replacing even a free two-point function by its limit before subtraction can swamp the interaction.
+
+\subsection{The continuum coefficient}
+
+Use all momenta incoming, with
+\[
+ \sigma=(s,s,-s,-s),\quad k_i=(q_i,-\sigma_i|q_i|),\qquad
+ a_i(q)=\begin{cases}A_i(q)& i=1,2,\\ \overline{C_i(-q)}& i=3,4.\end{cases}
+\] Extend each tensor by zero in the time components. Require strict angular separation, clearance of all direct and reflected tubes in the tests below and $|(k_i+k_j)^2|\ge\delta_0>0$ for every pair of supports. Let $I_n$ be the Fourier derivative of order $n$ of $\frac12\int\sqrt{|\det g|}\operatorname{Scal}(g)\,\dd^4X$ at $\bar g$, with no factorial and the overall delta removed. For $\PP=\{12|34,13|24,14|23\}$ put
+\begin{align}
+ \mathcal A&=I_4[a_1,a_2,a_3,a_4]
+      -\sum_{ij|kl\in\PP}I_{3,ij}^{\top}I_2^- I_{3,kl},\label{eq:tree}\\
+ \E&=\ii\gamma\int (2\pi)^4\delta^{(4)}\Big(\sum_i k_i\Big)
+      \mathcal A\prod_{i=1}^4 \rho(q_i)\,\dd q_i .\label{eq:E}
+\end{align}
+The covector $I_{3,ij}$ has two legs fixed. Differentiating diffeomorphism invariance twice shows it kills linearized displacements on free legs, since the remaining terms contain a free equation. Thus the quotient inverse $I_2^-$ is unambiguous at the stipulated non-null momenta.
+
+For example take unit covectors $x,y,z,t$ and momenta $(x-st,-x-st,y+st,-y+st)$. The first two polarizations $y^2-z^2$ and last two $x^2-z^2$ give $-3/2$ from the contact and $9/4,3/4,3/4$ from the signed exchanges, as evaluated in \prev{}, Section 2. The sum is $9/4$. The total momentum map has rank four there because the velocities differ. Small nonnegative bumps with smoothly projected polarizations therefore give nonzero pairings whenever the other margins hold. A given quartet can also give zero.
+
+\section{What the signed integral must supply}\label{sec:regular}
+
+We separate the hypotheses on the prepared EPRL model from the consequences of stationarity. The reference is the continuous flat development. Rounding affects the actual sum, including its vacuum term. We never move a stationary coefficient from an isolated complex saddle onto that sum.
+
+\begin{inputest}[Real integral and relative stationary comparison]\label{in:real}
+Use the three local conditions preceding Proposition 12 of \prev{}, Appendix B, on the present real apertures, marks and costs. In particular take $O(P^{20})$ raw variables with spin ratio step $1/J$ at fixed parity. Keep these grids through Poisson summation. Require the following jointly.
+\begin{enumerate}
+\item The surviving parity classes have a common oriented phase and density up to translations and positive multiplicity, with complete grids on the chart of radius comparable to $P^{-300}$. In reference density and lattice volume units the omitted real contribution is $O(\exp[-aP^{21}\log P])$, $a>0$, also with each product of up to four marks.
+\item In scaled raw and profile coordinates the negative Hessian is complex symmetric, its real part dominates $0\oplus 1/4$, and its raw, mixed and profile blocks have norms at most $C,P^4,P^{12}$ respectively. The raw block has inverse norm at most $P^{165}$. Require nonpositive real exponent after centering and zero linear term at the unrounded reference.
+\item On the fixed analytic radii and cutoffs of that proposition require the sampling bound $P^4$, phase remainder $CP^{20}z^3$ per $J$ and log-density variation $CP^{20}z$ at argument norm $z$. Allow the rounded rim argument $O(P^{10}/J)$ with degree two. Each mark divided by $\sqrt J$ is an analytic germ through zero bounded by $P^{26}z$.
+\end{enumerate}
+Use these conditions on the reassembled union for the actual layer costs as well.
+\end{inputest}
+
+The new incident mark divided by $\sqrt J$ is linear in $d/\sqrt J$ with bounded coefficient since $\|F^*A\|$ is bounded. Thus it fits the germ hypothesis. Proposition 12 gives eventual nonvanishing of the empty factor and absolute errors $\slO(P^{-310})$ in the scaled fourth and $\slO(P^{-2160})$ in the free contraction. In the stationary comparison the cutoff radius in raw ratios is $P^{-1640}$. Here $b^{-1}=O(P^{110})$ and $JbP^{-3280}=cP^{720-55/3}\gg P^{610}$. The profile dimension is $O((DQ)^3)=O(P^{42/5})$, whereas the squared cutoff radius is $P^{10}$. A fixed number of bounded profile rows adds polynomial factors. These inequalities check the power margins used for suppression and completion. They cannot check the branch or determinant hypotheses. The comparison uses the empty integral at each $\lambda$ and each choice of layers. A small perturbation of a Hessian does not imply a small relative perturbation of its determinant in growing dimension.
+
+\subsection{Three parts of the inverse}
+
+Take fluctuation coordinates scaled by $\sqrt J$ and use the negative Hessian $H_0$ of the exponent per unit $J$ in the corresponding unscaled coordinates, including the state and excluding both spin charges. The letter $\D$ denotes the paired straight spin metric, zero on nonspin coordinates. Use the additive simplex form, direct cap blocks and compressed laboratory correction of \prev{}, Appendix A. Write $U$ for the columns lifting independent displacements clamped on both original caps. Write $E$ for lifts with a common final trace, chosen to minimize spin energy modulo $U$. These are full variations, including the nonscalar variables.
+\begin{inputest}[Stationary chart]\label{in:chart}
+Require that the developed variations span the kernel, have zero profile, and admit a uniformly bounded projection in the spin section. In particular
+\[
+ H_0[U\ E]=0,\quad A=U^\top\D U>0,\quad U^\top\D E=0,\quad E^\top\D E=1 .
+\]
+Here and below $1$ on a space denotes its identity. The spin metric is uniformly equivalent to counting on the independent spin slots. Require uniform displacement energy control, in particular $\|w\|_2\lesssim M\|w\|_A$ for clamped nodal fields, with $\|w\|_A^2=w^*Aw$. On the complementary section require an inverse $R_b$ of $H_0+b\D$ as a form, included back into the full space, of norm $\slO(M^3)$ including $b=0$. Keep the local rank margins, real loss and private inverse estimates of \prev{}, Appendices A, C--E.
+\end{inputest}
+
+For straight spin deviations $u$ the cost per $J$ and resulting Hessian are
+\begin{equation}\label{eq:H}
+  \tfrac b2u^\top\D u+\tfrac\tau2\|U^\top\D u\|^2,\qquad
+  H=H_0+b\D+\tau\D UU^\top\D .
+\end{equation}
+Spin rows here mean the spin restrictions of the indicated full lifts. For a section basis $Z$, congruence by $[E\ U\ Z]$ gives the blocks $b1$, $bA+\tau A^2$ and $Z^\top(H_0+b\D)Z$. Consequently
+\begin{equation}\label{eq:inv}
+       H^{-1}=EE^\top/b+U(bA+\tau A^2)^{-1}U^\top+R_b .
+\end{equation}
+This is the splitting of \prev{}, Lemma 4. We keep the clamped inverse separate throughout.
+
+\subsection{The four derivatives}
+
+Denote by $m_i,B_i,C_i^{(3)}$ the first three mark derivatives, with a factor $J^{-(n-1)/2}$ removed from the derivative of order $n$ in fluctuation variables. Thus $m_i=\ii\Pi_+^\top q_{A_i}/2$ on the first two slots, where $\Pi_+$ selects the ket profile. Their higher derivatives vanish. Deficits vanish on all nearby flat developments. Hence every $m_i$ annihilates $U,E$ and $Y_i=H^{-1}m_i=R_bm_i$. Use $T_3,T_4$ for the third and fourth derivatives of the signed exponent per $J$. Define
+\begin{align}
+ j_{ij}&=T_3[Y_i,Y_j,\cdot]+B_iY_j+B_jY_i,\qquad W_{ij}=E^\top j_{ij},
+       \label{eq:current}\\
+ \mathcal Q&=T_4[Y_1,Y_2,Y_3,Y_4]
+      +\sum_i C_i^{(3)}[Y_j,Y_k,Y_l],\qquad \{j,k,l\}=\{1,2,3,4\}\setminus\{i\}.
+       \nonumber
+\end{align}
+
+\begin{lemma}[Stationary fourth derivative]\label{lem:fourth}
+Under Inputs~\ref{in:real} and \ref{in:chart},
+\begin{equation}\label{eq:full}
+ \frac{K_4}{\varepsilon}
+   =h^{-2}\left(\mathcal Q+\sum_{ij|kl\in\PP}j_{ij}^\top H^{-1}j_{kl}\right)+o(1).
+\end{equation}
+All contractions in the tree are bilinear. Hermitian norms will only be used in bounds.
+\end{lemma}
+\begin{proof}
+In the stationary expansion put $z=\sum_i t_iY_i$. The leading sourced exponent is $-x^\top Hx/2+\sum_i t_i m_i^\top x$. Its first correction, before $J^{-1/2}$, is
+\[
+       V(x)=T_3[x,x,x]/6+\tfrac12\sum_i t_i B_i[x,x].
+\]
+The critical point shifts by $J^{-1/2}H^{-1}V'(z)$. At second order this adds $V'(z)^\top H^{-1}V'(z)/(2J)$ to the critical value. The coefficient of $t_it_j$ in $V'(z)$ is exactly $j_{ij}$. The two orderings cancel the half. The explicit fourth and third derivatives of the phase and marks give $\mathcal Q/J$. The logarithm removes disconnected terms. Relative stationary comparison controls the remaining terms at this scale, including the amplitude density and the actual rounded vacuum. Multiplication by $J/h^2$ gives \eqref{eq:full}.
+\end{proof}
+
+\subsection{Which waves the incident marks produce}
+
+In the following table $z=f_{\chi}(A)$ uses the early construction switch and $X$ denotes the conjugated late label. The symbols $V_R,V_A^\pm$ denote the common retarded and the two private advanced lifts of \prev{}, Appendix D. Entries in the final two columns are the predicted metric parts of $\ii Y/h$ before the displacement correction.
+\[
+\begin{array}{c|l|cc}
+ \text{mark}&\text{trial for }\ii Y & + & -\\ \hline
+ \ell_A& V_R(z)-V_A^+(z)-V_A^-(z)&(l_R-l_A)(z)&(l_R-l_A)(z)\\
+ X&V_A^+(X)&l_A(X)&0
+\end{array}
+\]
+The early switch is used to define a homogeneous difference field. There is no early measurement in \eqref{eq:moment}.
+
+\begin{inputest}[Wave and regular vertex comparisons]\label{in:wave}
+Use the following estimates on the actual columns and internal lines. They state the extra uniformity needed when using the local comparisons of \prev{}, Section 8 and Appendices C--J.
+\begin{enumerate}
+\item For the calibrated trial equations use residuals $r$ with $\|r_{\rm private}\|\slk\eta$ and $|r^\top w|\slk\eta\,a(w)$ up to rapid errors on polynomially bounded tests. Here $a(w)$ is the square root of the real Hessian loss plus the norm of the private equations. Require the matched profile pairing, integrated edge comparison and the stability estimate $M^{3/2}\eta$ for the projected error. For the phase change require $\|\Phi q_A\|\slk h\sqrt{R_p}$ on fixed packets and the broad synthesis estimates on the reciprocal tests of the internal line. Retain the same estimates on the conjugate labels.
+\item On the central periodic box require the fixed-band symbol comparison for the third and fourth vertices with the Einstein variations on integrated metric legs. Include the local private elimination in the fourth vertex. Require the non-null internal inverse comparison on conserved pair sources, the strip estimates for the switched legs, and vanishing scaled errors from the hard modes, cutoff tails and nonlinear detector terms on the regular section.
+\item Outside the box require vanishing scaled mixed and exterior remainders after combining the transported contact and exchanges. Use the actual equations $H_0Y_i=m_i-b\D Y_i$, including their motion projection, the paired final variation and the actual matched entrance samples. Require the bounds
+\begin{equation}\label{eq:clamped}
+ h^{-1}\|A^{-1}U^\top j_{ij}\|\slk L^{-1/2},\qquad
+ \|R_bj_{ij}\|_{\rm spin}\slk L^{87/10}.
+\end{equation}
+\end{enumerate}
+\end{inputest}
+
+These are substantive hypotheses. In particular the third one cannot be inferred from convergence of four individual external waves. We spell out the normalization and the use of each part.
+
+On the calibrated cap the paired advanced equations for a fixed label have a real precision term $q_A^\top e/4$ and a skew term $-\ii\Omega(z,f_e)/2$ on the ket, with the opposite skew sign on the other copy. With the convention $\Omega(z,f_e)=\ii q_A^\top e/2$ up to rapid error these give $q_A^\top e/2$ and zero. Indeed electric curvature on a free transverse traceless wave contributes $r^2/2$, cancelling the multiplier $2/r^2$. The matched switch has integral one and the opposite switch has Fourier argument $2Tr$ and decays rapidly. The real quadrature gives the factor $1/2$. Both copies are extended complex linearly to the \emph{same} $q_A$. Subtracting their advanced equations from the retarded equation cancels the electric sources, leaving $-\Pi_+^\top q_A/2=\ii m_i$. This gives the first row. The second row uses only the ket advanced equation. At general $\lambda$ the extra fixed-label error $h\sqrt{R_p}=o(\eta)$ is allowed. Its effect in a more sensitive boundary test is treated in Section~\ref{sec:trace}.
+
+The projected error costs $M^{3/2}\eta\asymp L^9$ in counting units. In laboratory norm the error including the common exit traction correction is bounded by $h M^{3/2}\eta+\sqrt{hD}\slk L^{-5}$. In the central box only the ket has all four leading waves. Dividing the table by $\ii$ gives the positive incoming waves and the negative late waves with coefficients $\rho(q_i)a_i(q_i)$. Equivalently the free contraction of one incident and one late mark is $\N(C,A)+o(1)$ when tested on matched labels. The limit is taken with the same normalization as \eqref{eq:moment}.
+
+To see how the vertex comparison enters, eliminate private nonscalar slots by their stationary lift. In block coordinates $(r,p)$ the lift is $(r,-H_{pp}^{-1}H_{pr}r)$, so the inverse splits into the lifted retained inverse plus the included private inverse. The latter contributes the three private cubic contractions to the reduced fourth vertex exactly once. On the metric part the signed phase gives $\ii\gamma I_4$ and two factors $\ii\gamma I_3$ contracted with $-(\ii\gamma)^{-1}I_2^-$. The sign is fixed by the negative Hessian. Integrating the four waves gives the momentum delta in \eqref{eq:E}. The pair margins keep the inverse regular there. The second and third parts of Input~\ref{in:wave} thus give
+\[
+ h^{-2}\left(\mathcal Q+\sum_{ij|kl\in\PP} j_{ij}^\top R_bj_{kl}\right)=\E+o(1).
+\]
+The clamped term per split is bounded by $O_{\rm sl}(L^{-1}/\tau)=\slO(L^{-1/4})$ using \eqref{eq:clamped} and $A(bA+\tau A^2)^{-1}A\le\tau^{-1}1$. We have proved the reduction
+\begin{equation}\label{eq:obstruction}
+    \frac{K_4}{\varepsilon}=\E+
+     \sum_{ij|kl\in\PP}\frac{W_{ij}^\top W_{kl}}{b h^2}+o(1).
+\end{equation}
+The scale to beat in each current is $h\sqrt b\asymp L^{-83/2}$. Dropping the mean constraint requires a quantitative estimate at that scale.

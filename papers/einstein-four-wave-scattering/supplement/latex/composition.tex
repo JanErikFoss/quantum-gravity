@@ -1,0 +1,211 @@
+\section{Cutting a prepared region into layers}\label{sec:layers}
+
+The geometry is unchanged under the cuts considered here. A product of transfers with independent spin costs nevertheless changes the integrand. At an internal surface, vertices previously penalized by the strong term become boundary vertices on each side. The corresponding motions now feel only the weak cost. The new lines can in principle dominate the four-point function.
+
+\subsection{Two bands with different causal roles}
+
+Let $p,q$ be the integer barycentric slots of the past and future poles. Here $q$ denotes a slot. The outer past is $q=0$ and the final cap is $p=0$. Use levels
+\begin{equation}\label{eq:bands}
+    \frac{7}{32}\le p/M\le\frac14\quad\text{(early)},\qquad
+    \frac1{32}\le p/M\le\frac1{16}\quad\text{(late)} .
+\end{equation}
+In unit coordinates $(X,t)$ relative to the original ball, each supporting plane $n\cdot X=1$ gives the level graph
+\begin{equation}\label{eq:level}
+       t=\frac{1-2p/M-n\cdot X}{64-n\cdot v}.
+\end{equation}
+Indeed the spatial barycentric sum is $n\cdot(X-vt)$. The normals are $(\pm1,\pm1,\pm1)/3$ and cyclic placements of $(\pm1/2,\pm1/4,0)$. In particular the slopes are less than $1/100$ and $p$ decreases along future causal segments.
+
+\begin{figure}[ht]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(400,108)
+\put(12,52){\line(1,0){376}}
+\put(20,47){\line(0,1){10}}
+\put(104,30){\framebox(36,44){}}
+\put(295,30){\framebox(36,44){}}
+\put(216,52){\makebox(0,0){$\bullet$}}
+\put(256,52){\makebox(0,0){$\bullet$}}
+\put(375,47){\line(0,1){10}}
+\put(0,66){\makebox(58,12){\small past data}}
+\put(87,81){\makebox(70,12){\small early cuts}}
+\put(176,67){\makebox(80,12){\small collision}}
+\put(225,25){\makebox(62,12){\small readings}}
+\put(278,81){\makebox(70,12){\small late cuts}}
+\put(355,66){\makebox(42,12){\small exit}}
+\put(70,10){\makebox(104,12){\small $1/4$ to $7/32$}}
+\put(192,10){\makebox(48,12){\small $1/6$}}
+\put(263,10){\makebox(100,12){\small $1/16$ to $1/32$}}
+\end{picture}
+\caption{Order along the active region, with $p/M$ decreasing to the right. The bands have macroscopic clearance. The distance from collision to the late readings is of order $T\ll D$ and is enlarged here.}
+\label{fig:cuts}
+\end{figure}
+
+On the active parent, $n=(1,1,1)/3$ and $p/M=(1-n\cdot X-58t)/2$. Within $|X-x_0|,|t|\le1/2048$ this differs from $1/6$ by at most $(58+3/5)/4096$. The box is strictly between the two bands. Choose the compact sources, cropped detector stars and repeated laboratory correction in nested smaller boxes. Since $T/D\to0$, fixed multiples of $T$ fit. On the active past, for $|X-x_0|\le1/16$,
+\[
+       p/M=\frac{64(1-n\cdot X)}{70}
+           \ge\frac{64(1/3-(3/5)/16)}{70}>1/4.
+\]
+Use the active clearance of \prev{}, Lemma 10, so the advanced cones of all retained compact sources hit only this past patch with a fixed buffer. In particular every early cut separates all changed past samples from both readings. A late cut is after the readings. The earlier cuts also intersect the advanced trial of a late mark. Treating it as zero there would give an incorrect projection estimate.
+
+\subsection{Exact signed contraction at finite mesh}
+
+For a level $u$ put $\Gamma_u=\{p=u\}$ and $R_u=\{p=u,q=0\}$. Write $A_{l,u}=\{l\le p\le u,q=0\}$. Every four-cell spans one unit of $p$ by the consecutive-sum construction and full dimension. The region $p\ge u$ is the smaller cone obtained by subtracting $u$ from that slot. A layer $l\le p\le u$ has input $\Gamma_u\cup A_{l,u}$, output $\Gamma_l$ and rim $R_l$. At $u=M$ the upper level is just the apex. Processing layers in decreasing order of $p$ leaves the intermediate boundary $\Gamma_l\cup A_{0,l}$.
+
+\begin{inputest}[Layer data and uniformity]\label{in:layer}
+Use the same triangulation, orientations and coupling constants on both sides. Require absolute fixed-mesh convergence for the prepared polynomial insertions, common invariant identifications and spin plateaus whose product equals the original plateau. Apply the incident packet once. Each layer uses its own straight chart with first derivative the identity in spin coordinates, direct cap blocks and the same strain coefficient. Keep the compressed correction in the unchanged laboratory. Assume uniform area inverses, bounded analytic jets with bounded stencil overlap and the recovery discrepancy estimate of Section~\ref{sec:jets}.
+
+Use Inputs~\ref{in:real}--\ref{in:trace} uniformly on the auxiliary union with each resulting weak metric and all original clamped rows. Require the signed comparison also with the actual layer costs. In particular require the homogeneous motion bounds for the new metrics and the estimate $\|\mathcal L R_I g\|_2\slk M^{3/2}\|g\|$ for spin loads on their regular sections. Here $R_I$ denotes the charged section inverse for the cut set $I$. These uniform hypotheses concern separated placements as defined below. They do not assume a depth bound near any new cut.
+\end{inputest}
+
+\begin{lemma}[Reassembly]\label{lem:sew}
+For the prepared data the ordered product equals the original signed contraction with the layer multipliers retained, coefficient by coefficient.
+\end{lemma}
+\begin{proof}
+At a common triangle sphere decompose the boundary space as a direct sum over its spins of tensor products of the two incident spaces. Use orthonormal invariant labels on each tetrahedron, with all polygon and parity conditions in each summand. On $\Gamma_u\cup A_{0,u}$ regroup the input as $\Gamma_u\cup A_{l,u}$ and its spectator $A_{0,l}$. Apply the layer to the first factor and the identity to the second. Contraction on each internal tetrahedron inserts the identity on its invariant space.
+
+With $d_f=2j_f+1$ in this paragraph, a triangle on $\Gamma_u$ away from $R_u$ receives two $\sqrt{d_f}$ factors, hence the internal $d_f$. A triangle on $R_u$ receives no dimension from the preceding layer and $\sqrt{d_f}$ from the new input. Its spin already belongs to the original integer past. There is no new sum over a second copy of that spin. Other outer triangles receive $\sqrt{d_f}$ once off $R_0$, and $R_0$ receives no factor. All remaining internal triangles receive $d_f$.
+
+A matching parity cocycle on the boundary of a layer extends because this boundary is a three-sphere. Write it as the coboundary of an edge cochain, extend the cochain and take its coboundary. Conversely every allowed union assignment restricts to the indicated compatible assignments. Keep the polygon constraints separately. This counts each configuration once with the original wedge order and external compensation. Absolute convergence licenses regrouping. The second history has its own internal assignments, and only the original final labels are shared. No intermediate division has been made.
+\end{proof}
+
+\subsection{What changes with the metric}\label{sec:metric}
+
+Write $T_l$ for the restriction of union spin slots to a layer and $D_l$ for its linear metric. At the flat reference the new weak form is
+\begin{equation}\label{eq:metric}
+        \D_I=\sum_l T_l^\top D_l T_l,\qquad \Delta\D_I=\D_I-\D .
+\end{equation}
+Volumes add before replacing the cap blocks. Each triangle is in at most two successive layers. Hence the difference is bounded in operator norm and supported on fixed-width enlarged collars of the new levels. The original uniform area and direct block bounds give norm equivalence. Write $U_0$ for $U$ with the four components at each new sheet vertex deleted on both histories. Each remaining interior star lies in one layer and its motion has zero spin derivative on its boundary triangles. Thus the derivative of the stacked strong rows is precisely $U_0^\top\D_I$. The new rim vertices were already clamped at the past.
+
+There are $\asymp M$ possible levels in either band. Discard placements with two levels closer than $L^5$ in slot units. Pair counting gives excluded fraction $O(m^2L^5/M)=O(L^{2\theta-10})$. A mesh ball of radius $r\ge1$ meets at most $C(1+r/L^5)$ enlarged collars with at most $Cr^3$ stencils each, by \eqref{eq:level} and finite parent count. Thus the altered volume fraction in a growing ball is $O(1/r+L^{-5})$. This verifies dilution of the altered stencils. Uniform inverse estimates for rough coefficients require the extra hypotheses in Input~\ref{in:layer}.
+
+\begin{lemma}[Waves crossing a changed collar]\label{lem:collar}
+For the smooth fixed trials $v_0$ before clamped shear and after removing the explicit exit development, let $\chi_I$ restrict their spin samples to the changed stencils. Then
+\[
+    \|\chi_I s(v_0)\|_2\slk\sqrt{m/h},\qquad
+    \|\chi_I s(v_0)\|_\infty\slk h/D .
+\]
+\end{lemma}
+\begin{proof}
+The incident trial is homogeneous. On an early collar the retarded wave of the late source is zero by causal ordering, so its advanced solution equals the negative of its homogeneous difference. On a late collar the advanced solution vanishes. Use the compact source first and then the fixed annular approximation up to rapid tails. For a plane of slope $g$ the map $q\mapsto q\pm |q|g$ has distance distortion and Jacobian bounded below by $1-|g|$. Plancherel bounds the slice two-norm on each sheet independently of the intercept, also for fixed derivatives. A thickening of width $O(h)$ therefore has squared spacetime norm $O(h)$. Local rescaled Sobolev and bounded overlap give $O(h^{-4}h)$ for the squared sample norm before the spin factor $h^2$. Summing over $m$ sheets proves the first estimate. The uniform $O(1/D)$ decay on the fixed rays and rapid decay off them give the second.
+\end{proof}
+
+This calculation checks three sensitive comparisons in the uniformity hypothesis. The extra cost in the smooth spin projection is at most $Ch\sqrt{m/h}\le C\sqrt{hD}$. In a ball of radius $r\le CM$ the changed smooth term costs at most
+\[
+       C(h/D)r^{3/2}\sqrt m\le Cr\sqrt M\,\eta .
+\]
+In the remote spin work the added term is bounded by
+$CM^{3/2}\sqrt{m/h}\slk L^{59/2+\theta/2}\le L^{30}$ up to constants. Use the complete new metric to subtract a development. Its difference from the old metric need not separately annihilate a motion. The early collars change only the spin cost on the advanced lifts. Periodicity there was used for the uncharged equations. The fixed-packet estimates of Lemma~\ref{lem:collar} cannot be assigned to arbitrary profiles on the growing synthesis.
+
+\section{The displacements released by a cut}\label{sec:release}
+
+\subsection{Averaging with moving stationary solutions}
+
+First work in the union chart with quadratic charges. The uncharged $H_0$ is the same for every placement. Write $Y$ and $Y_I$ for a particular external solution at $\D$ and $\D_I$. A mark annihilates all motions. Thus even after deleting strong rows the external solutions obey the full equations with only the weak term and are orthogonal to every motion in the respective metrics. If $P_I$ lifts a $\D_I$-orthonormal basis of all motions and $Z_I=(\D_I-\D)Y$, subtraction gives
+\begin{equation}\label{eq:rotate}
+     Y_I-Y=-P_I P_I^\top Z_I-bR_I Z_I .
+\end{equation}
+This uses \eqref{eq:inv} without any strong penalty. The first term can be large. Only after applying the fixed fit list $\mathcal L$ does it vanish.
+
+Use averages over subsets with the prescribed split between the two bands. For bounds on the well-spaced placements extend nonnegative quantities by zero elsewhere, retaining the original denominator. Each candidate level is present with fraction at most $Cm/M$ and each enlarged slot belongs to boundedly many candidate collars. By \eqref{eq:metric}, \eqref{eq:rotate} and Input~\ref{in:layer},
+\begin{align}
+   \operatorname{av}\|Z_I\|^2 &\slk (m/M)L^{29},\\
+   \operatorname{av}\|\mathcal L(Y_I-Y)\|_2^2
+       &\slk b^2 M^3(m/M)L^{29}\slk mL^{-51}.\label{eq:average}
+\end{align}
+The first estimate involves a single fixed field. A separate average on each moving solution would have no such justification.
+
+\subsection{Projection onto the newly free lines}
+
+Use $A=U^\top\D_I U$ and $A_0=U_0^\top\D_I U_0$ for this subsection. For a full force $j$ solve $d=A^{-1}U^\top j$ and extend $d_0=A_0^{-1}U_0^\top j$ by zero at the deleted sites. Then $v=d-d_0$ is $A$-orthogonal to every displacement vanishing at these sites. Its norm
+\[
+       r_I(j)=\|v\|_A
+           =\sup_{w}|w^*U^\top j|
+\]
+uses $A$-unit clamped vectors $w$ harmonic away from the released sites. The strong rows vanish on this harmonic subspace. On the remaining subspace they act by $A_0$. In this orthogonal decomposition the positive inverse test for the clamped sector is exactly
+\begin{equation}\label{eq:release}
+       \frac{r_I(j)^2}{b}
+           +d_0^*(\tau 1+b A_0^{-1})^{-1}d_0 ,
+\end{equation}
+with $d_0$ restricted back to retained indices. The bilinear forms are bounded by the corresponding positive tests. Restricting $d$ directly instead of solving on $A_0$ would not give \eqref{eq:release}.
+
+For each pair evaluate $j=j_{ij}$ on $Y_I$ before adding the nonlinear charge derivatives. By the motion estimate of Input~\ref{in:local} and bounded variation of the slot $p$ per mesh step,
+\[
+     |w(z)|\slk\rho_I(z)=
+       \min\left(1,\sum_{u\in I}\frac1{1+|p(z)-u|}\right).
+\]
+Consequently $\operatorname{av}\rho_I(z)\le C(m/M)\log(2M)$. Split each fit list into its value on the original field plus the change. The bound $2|xy|\le |x|^2+|y|^2$ controls the fit contribution to $r_I(j)$ by a constant up to slack times
+\[
+     \sum_{i,z}\rho_I(z)|\mathcal LY_i(z)|^2
+             +\sum_i\|\mathcal L(Y_{I,i}-Y_i)\|_2^2.
+\]
+Its average is $\slO(m\eta^2/M+mL^{-51})=\slO(mL^{-42})$. The ordered tests cost $\slO(L^{-85/2})$. As in Proposition~\ref{prop:common}, one error in the drive costs $\slO(bL^{21/2})$ and two smooth factors cost $\slO(bh^{-2}/M)$ since all levels avoid the collision box. This proves
+\begin{equation}\label{eq:good}
+    r_I(j_{ij})\le L^{-83/2-\xi}\quad\text{for all six pairs}
+\end{equation}
+outside a fraction $\slO(mL^{\xi-1/2})$ by the counting form of Markov's inequality and a finite union. The positive test on the new lines divided by $h^2$ now costs $\slO(L^{-2\xi})$.
+
+\subsection{Independent straight charts}\label{sec:jets}
+
+The actual layer multipliers need not be quadratic in the union coordinates. Write their combined positive cost per $J$ as
+\[
+     b\,\phi_I(u)+\tfrac{\tau}{2}\|F_I(u)\|^2,\qquad
+     \phi_I(0)=\phi_I'(0)=0,\quad \phi_I''(0)=\D_I,\quad
+     F_I(0)=0,\quad F_I'(0)=U_0^\top\D_I .
+\]
+Here $F_I$ is the strong row map, independent of the Fourier synthesis $F$. In this paragraph evaluate every leg on the changed metric. The weak cubic changes $j$ to $j^\circ=j-b\phi_I'''[Y_i,Y_j,\cdot]$. By locality, bounded overlap and \eqref{eq:size},
+\[
+       \|j^\circ-j\|\slk bL^3,\qquad
+       |b\phi_I^{(4)}[Y_1,Y_2,Y_3,Y_4]|\slk bL^6 .
+\]
+With \eqref{eq:clamped} and the section inverse bound the change to each scaled regular exchange is at most
+\[
+      \slO\big(h^{-2}(bL^3 L^{87/10}+b^2L^6M^3)\big)
+                 =\slO(L^{-153/10}+L^{-31}) .
+\]
+The scaled contact costs $\slO(L^{-21})$. On a unit minimum motion the weak change costs $\slO(L^{-52})$, harmless in both \eqref{eq:margin} and \eqref{eq:good}.
+
+Set $d_{0,ij}=h^{-1}A_0^{-1}U_0^\top j^\circ$ on the retained indices and $\Delta_{ij}=h^{-1}F_I''[Y_i,Y_j]$. By nodal Poincar\'e on the full clamped domain and \eqref{eq:good},
+\[
+ \|d_{0,ij}\|\slk L^{-1/2}+h^{-1}M b L^3+h^{-1}M L^{-83/2-\xi}
+                      \slk L^{-1/2}.
+\]
+The second-jet recovery hypothesis is that the discrepancy of the two edge owners in one argument times the local spin size in the other, summed in both orders, bounds the strong second derivative. On compatible linearized edges the two area second variations agree. Subtracting the two bilinear forms one argument at a time gives this estimate when the owners are connected by a bounded chain of uniformly invertible stars. The discrepancy has two-norm $\slO(\eta)$ by the enlarged fits, and the spin size has supremum $\slO(L^{-6})$. Thus $\|\Delta_{ij}\|\slk h^{-1}\eta L^{-6}\slk L^{-11/2}$.
+
+Every external leg is killed by $F_I'(0)$. The extra strong cubic therefore lies only on the remaining clamped line. In the fourth derivative the terms involving $F_I'''$ vanish, leaving the three products of second derivatives. The full retained clamped contribution with this strong contact per split is
+\begin{equation}\label{eq:contact}
+ (d_{0,ij}-\tau\Delta_{ij})^\top
+       (\tau 1+b A_0^{-1})^{-1}(d_{0,kl}-\tau\Delta_{kl})
+                  -\tau\Delta_{ij}^\top\Delta_{kl}.
+\end{equation}
+The negative last term follows from subtracting the positive cost in the exponent. Bounding the middle inverse by $\tau^{-1}$ gives $\slO(L^{-1/4})$.
+
+\begin{proof}[Proof of the interaction claim in Theorem~\ref{th:many}]
+Reassemble the integrand by Lemma~\ref{lem:sew} before using the relative comparison. The all-row auxiliary estimate controls the regular and final lines by Theorem~\ref{th:one} with the new metric. Equations \eqref{eq:release}--\eqref{eq:contact} control every additional term from the actual layer charges. The two discarded fractions sum to \eqref{eq:exception}. Both exponents are negative. All comparisons use the empty factor of the chosen product.
+\end{proof}
+
+\section{What the intermediate state carries}\label{sec:state}
+
+Fix any early cut $u$. Write $r$ for all spins at $R_u$. These are variable original past labels. At fixed $r$ the original incident state factors as
+\[
+       \Psi_t=\bigoplus_r x_r(t)\otimes y_r .
+\]
+Indeed at fixed profile the spin weights are per triangle and the invariant projections are within tetrahedra. Count the joining coefficients once on the processed past. The compact source and clearance in Section~\ref{sec:layers} give exactly zero variation on the unused annulus. All synthesis factors, scalar phases and incident insertions can consequently be integrated in $x_r$ alone. Rapidly small tails in place of zero would require a relative error argument here.
+
+Let $B_{u,r}$ be the processed product in that sector. Retain the state
+\begin{equation}\label{eq:column}
+       b_u(t)=\bigoplus_r\|y_r\|\, B_{u,r}x_r(t) .
+\end{equation}
+Delete zero summands. Tensoring by $y_r/\|y_r\|$ in each summand restores the spectator isometrically. Subsequent layers, both late marks, the independently summed fixed bra and the empty division therefore define a linear functional $L_{u,v}$ with
+\[
+          \mathcal M(t_1,t_2,v_3,v_4)=L_{u,v} b_u(t_1,t_2).
+\]
+This proves the factorization in Theorem~\ref{th:many}. The rim belongs to the intermediate state and has not been fixed by measurement.
+
+\begin{proposition}[A rank test at each early cut]\label{prop:rank}
+Assume the free comparison of Section~\ref{sec:regular} for a fixed list of $d$ matched $\N$-orthonormal modes on the same input and geometry. For sufficiently large $L$ the vacuum and their incident derivatives in \eqref{eq:column} are linearly independent at every early cut of the same good stack.
+\end{proposition}
+\begin{proof}
+Form the matrix of $\mathcal M$ and its derivatives of order at most one on each of the incoming and outgoing lists, including order zero. Its vacuum pivot is one. The Schur complement is exactly the matrix of mixed derivatives of $\log\mathcal M$. On the regular section the resolvent change in a free contraction is bounded by $b\|Y_0\|_{\rm spin}\|Y_b\|_{\rm spin}\slk bL^{29}=o(1)$. No motion contributes at first order. Hence the Schur complement tends to the identity for fixed $d$. The matrix has rank $d+1$ and factors through the stated columns at each early cut.
+\end{proof}
+
+The rank argument uses the free comparison alone. A direct sum of $d+1$ scalar rim sectors could already pass it. There is no conclusion about transmission inside one sector, uniform conditioning for growing lists, or equality of the intermediate states at different placements.

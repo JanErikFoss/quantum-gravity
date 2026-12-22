@@ -1,0 +1,200 @@
+\section{The reciprocal wave at the entrance}\label{sec:trace}
+
+A global error estimate does not exclude concentration at the rim. Instead we test only the part of the error that could drive a remote displacement. Write $\Lambda$ for the stacked real physical loss rows in the remote terminal stars, with the necessary fixed enlargements. Omit the profile precision and both artificial spin costs. Use spatial radius above $.04D$ with overlap into the active parent. Select the active collar thin enough that its complement near the output is covered by this list. Write $R_*=R_0$ for the uncharged section inverse at the chosen $\lambda$ and put
+\[
+      y_i=R_*m_i,\qquad t=R_*\Lambda^\top u,\qquad \|u\|\le1 .
+\]
+In this section $t$ denotes a reciprocal solution. The real loss annihilates developments, so $H_0t=\Lambda^\top u$ on the full space. For $H_0$ accretive with this loss, $\operatorname{Re}(t^*H_0t)\le\|\Lambda t\|$. The loss of $t$ is at most one. Its two profile vectors $d_+,d_-$ are bounded by the precision term.
+
+\begin{inputest}[Local reconstruction and motion tests]\label{in:local}
+Use complete interior and paired terminal stars, with the clamped rim, actual shared equations and the private variables restored. Require uniform bounded local fits, including on enlarged stars. Let $\mathcal L$ be the linear list of fit discrepancies, vanishing on developments, and $d_i(z)$ the norm of its entries for $Y_i$ at vertex $z$. Use the following estimates in mesh counting norms.
+\begin{enumerate}
+\item $\|Y_i\|_{\rm exp}\slk L^{29/2}$, $\|d_i\|_2\slk\eta$. The expanded local sizes include prescribed samples. They are bounded by smooth and error sizes $s_i+e_i$ with
+\begin{equation}\label{eq:size}
+\begin{array}{c|ccc}
+ &\ell^2&\ell^\infty&\ell^4\\ \hline
+ s_i & L^{29/2}&L^{-14}&L^{1/4}\\
+ e_i & L^9 & L^{-6} & L^{3/2}
+\end{array}
+\end{equation}
+up to slack. For different legs $\|s_i s_j\|_1\slk h^{-2}$ with rapid tails outside the collision buffer. The $\ell^4$ estimates follow by interpolation.
+\item For depth $d_f$ to the whole final surface, the active-plane estimate through depth $r\le M^{1-\nu}$ is $\|d_i\|_{2,d_f\le r,\,{\rm active}}\slk\eta\sqrt{r/M^{1-\nu}}$, for arbitrarily small fixed $\nu>0$. On the remote list require $\|d_i\|_{2,{\rm remote}}\slk\|\Lambda Y_i\|+b\|Y_i\|_{\rm exp}$ up to rapid tails. The additional force has $M^{3/2}bL^{29/2}\ll\eta$.
+\item On a unit minimum motion $w$ with common final trace require $|w(z)|\slk(1+d_f(z))^{-1}$ and $\|w\|_4\slk1$. For clamped motions harmonic away from released sites use their distance to those sites instead. The first bound follows, for example, by taking the diagonal in a minimum covariance bounded by $C(1+|z-z'|+d_f(z)+d_f(z'))^{-2}$.
+\item Require the moving-star identity for the full pair force tested on either kind of motion, in nodal form
+\begin{equation}\label{eq:fit}
+      B_{ij}^{\rm fit}+O_{ij}+b\,C_{ij}^{\rm drive},\qquad
+ |B_{ij}^{\rm fit}(z)|\lesssim d_i(z)d_j(z),\quad
+ |C_{ij}^{\rm drive}(z)|\lesssim (s_i+e_i)(z)(s_j+e_j)(z).
+\end{equation}
+The combined ordered detector term tested on $w$ must be $\slO(L^{-85/2})$ when $w$ is harmonic in the buffered detector box. Here the pointwise constants are uniform. In \eqref{eq:fit} one must retain the terms from $-b\D Y_i$ in the equations and the two mark Hessians in \eqref{eq:current}. An incident profile row has no moving-star derivative.
+\end{enumerate}
+\end{inputest}
+
+The remaining weak estimates involve a reciprocal with unknown incident data. We give their precise use to distinguish an independent weak test from the small remote loss that is to be proved.
+
+\begin{inputest}[Paired weak and plane estimates]\label{in:trace}
+Assume the following for every such $t$ and the lifted smooth trial $v_i$ for $\ii y_i$, with its common exit correction. Use the calibrated mixed residual and the uncharged trial estimates below. Require $\|j_d\|_2\slk\sqrt{Q/T}\|d\|_2$ on the retained synthesis. Use periodic bulk and past stencils through the first adjacent fans, a strictly shallow continued graph, the local clamped normal problem with uniform flux and impedance margins and the causal buffers of \eqref{eq:planes}.
+\begin{enumerate}
+\item $\|t\|\slk M^{3/2}$. The trial has rapid remote loss. In converting the spin pairing $t^\top\D v_i$ to the incoming flux of the advanced wave driven by the corrected smooth field, the metric and traction error is $\slO(L^{30})$. The entrance source has bounded two-norm on a collar of fixed mesh width. Its vertical integral pairs with the incoming slope as in the plane tests below, to accuracy $\slO(L^{-13/2})$ per normalized test.
+\item Use the clamped weak trace equations stated in Section~\ref{sec:plane} for both histories, including the direct trial and the two independent transmitted tests. For a unit-scale smooth free wave $W$ launched by the sine test there, require the paired source estimate
+\begin{equation}\label{eq:paired}
+  \left|h^{-1}\int j_{d_+-d_-}:K_{\theta\phi}\,\dd^4X\right|\slk L^{-13/2}.
+\end{equation}
+Here $j_d=j_{f_d}$, $K$ reconstructs the integrated edges of the test in mesh metric units and $\theta$ is a switch equal to one on the source. On that source $K_{\theta\phi}$ agrees with $\sqrt h\,W$ modulo a strain and an interpolation error of laboratory two-norm $\slO(\sqrt h\,h^2\sqrt D)$, up to rapid tails.
+\item For the phase comparison use the skew boundary identity and low-frequency stencil remainder estimates specified in Section~\ref{sec:phase}. For the weak volume equation use the reset residual bounds and the two-scale decomposition in Section~\ref{sec:volume}. The matched lifts removed in the reset use the actual synthesis on each history. These assumptions apply before estimating $\Lambda y_i$.
+\end{enumerate}
+\end{inputest}
+
+\subsection{Two independent transverse tests}\label{sec:plane}
+
+We record the finite-dimensional content of the plane hypothesis. Work in the rest frame of the past plane, with mesh-normalized data $h^{3/2}U(h\,\cdot)$ for smooth annular tests. Write $\simeq$ for equality to $\slO(L^{-13/2})$ against such tests, including smooth annular multipliers. After extracting the travel phase allow amplitude derivatives of order $j$ bounded in two-norm by $\slO(T^j)$ on compact annuli. Direct tests use either sheet through the collision origin. Separated tests use the reflected phases below with the entire forward cone clear of the remote list. In a fixed angular chart let $a_\pm,b_\pm$ be the intercept and slope of the reciprocal after removing its matched profile lift. The normal problem gives $a_+\simeq Zb_+$, $a_-\simeq\overline Zb_-$ with a real symmetric flux matrix $G$ and complex symmetric $S=GZ$ satisfying $\operatorname{Im}_{H} S\ge c_0 1$, $c_0>0$. Here $\operatorname{Im}_{H} S=(S-S^*)/(2\ii)$.
+
+In a real screen basis $T_n$ for the two transverse traceless components and a remaining real column $N$, the constraints leave $b=T_n z+Nv$ and $N^\top G a\simeq0$. The direct profile equation tests $z_\pm\simeq0$ on packets coming through the prepared support. For separated packets the two transmitted tests instead give $z_+\simeq z_-$ and $T_n^\top G(a_+-a_-)\simeq0$. These weak equations with their error bounds are part of Input~\ref{in:trace}. A rank test on a single simplex alone cannot supply them.
+
+Eliminate $v$ by setting $U_n=T_n-N(N^\top S N)^{-1}N^\top S T_n$. Positivity bounds the scalar inverse. Thus $b_+\simeq U_n z_+$, $b_-\simeq\overline{U_n}z_-$. On the separated class the remaining equation gives
+\[
+   2\ii\operatorname{Im}_{H}(T_n^\top S U_n)z_+\simeq0,\qquad
+   \operatorname{Im}_{H}(T_n^\top S U_n)=U_n^*(\operatorname{Im}_{H}S)U_n .
+\]
+The identity follows from $N^\top S U_n=0$ and symmetry of the Schur complement. Its right side is uniformly positive since $U_n$ retains both screen components. The slopes and intercepts are therefore small in both classes. With just the first transmitted test a common two-component freedom would survive.
+
+\subsection{Which packets return to the past?}
+
+In rest coordinates of the future plane let $X$ be positive depth into its past. For an incident mode of frequency $\sigma r$, the advanced oscillator with zero terminal data is
+\begin{equation}\label{eq:reflected}
+ \frac{X e^{\ii\sigma r X}}{2\ii\sigma r}
+      +\frac{e^{\ii\sigma r X}-e^{-\ii\sigma r X}}{4r^2}.
+\end{equation}
+Applying $\partial_X^2+r^2$ gives $e^{\ii\sigma r X}$ and both initial data vanish. The opposite sheet is indispensable. For a late trial the iterated advanced kernel at time difference $d$ is $(\sin(rd)-rd\cos(rd))/(2r^3)$ by convolution. Switched integration over a unit-mass label gives growth at most $O(D)$ on a fixed annulus. The terminal traction correction has tangential factors times polynomials in $X$ times $e^{-\mu X+\ii\nu X}$, $\mu$ bounded below on the annulus. Sine integration therefore gives the same two phases with bounded coefficients at the entrance. This last representation requires the planar traction comparison of Input~\ref{in:wave}.
+
+For the reflected sheet set $D=1$ temporarily. An incident covector $(q,-\omega)$ reflects to $(q',-\omega')$ with
+\[
+ \alpha=\frac{\omega-c_f\cdot q}{1-|c_f|^2},\qquad
+ q'=q-2\alpha c_f,\qquad \omega'=\omega-2\alpha .
+\]
+This preserves the tangent covector and reverses the normal frequency. Put $v=q/\omega$, $v'=q'/\omega'$. Keeping the phase at the point of reflection gives the ray
+\[
+ e=\frac{1}{174(1-c_f\cdot v)},\qquad x=e v+(t-e)v',
+       \qquad t=-1/210+c_p\cdot x .
+\]
+For $\delta=1/100$ one has $1/176<e<1/172$, $|v'+v|\le4\delta(1+\delta)/(1-\delta)^2<1/20$. The plane equation implies $|t|<.005$, $|x|<.017$, and
+\[
+     |x|-|t|\ge(2-1/20)e-|t|/20>.010 .
+\]
+The reflected packet is separated from the $.002$ translation and source ball. The direct sheet uses the actual profile equation. The late advanced wave lies below its switch and has no new reflection from the exit. The switched kernels here can be resolved into the same annular packets by expanding the sine and cosine and integrating the resonant term against the switch. The nonresonant terms have frequency gap $2r$ and are rapid by integration by parts. On the past plane the affine position factor can be moved to the tangent momentum by one integration by parts. A derivative of the travel phase costs $O(D)$ and a derivative of the switched amplitude costs $O(T)$. The emission-time moment and observation-time factor enter additively. After division by $D$ the required derivative bounds therefore hold. The reflected cone stays within $.030D$ since $|x|<.017D$ at entrance and the flight time to the exit is below $.013D$ by \eqref{eq:planes}.
+
+Returning to mesh units costs $h^{-1}$ for the advanced inverse applied to $h$ times a lab field, and $h^{-3/2}$ for the spatial trace. Hence the incoming flux costs $\slO(h^{-5/2}D L^{-13/2})=\slO(L^{59/2})$. With the metric error of Input~\ref{in:trace} we conclude
+\begin{equation}\label{eq:work}
+                |t^\top\D v_i|\slk L^{30}.
+\end{equation}
+
+\subsection{Removing the response calibration}\label{sec:phase}
+
+One needs a better estimate than the norm bound for $\Phi q_A$. First test the incident trial on $t$, then its conjugate with histories exchanged. The trial has rapid remote loss. The residual estimate and $h\sqrt{R_p}=o(\eta)$ give
+\[
+        |q_A^\top d_+|+|\overline{q_A}^{\,\top}d_-|\slk\eta .
+\]
+Conjugating a test does not conjugate the reciprocal. To obtain the missing two projections launch the required free sheet from zero value on the past plane by sine evolution, dividing its derivative data by the half-wave multiplier $\pm1/(2\ii |p|)$ in the tangent frequency $p$. A change of screen representative adds a strain, killed by the conserved source. The other sheet at collision time has distance at least $(2-1/20)D/(210\cdot1.01)>.009D$ from the center by the same reflection calculation. Thus it misses the entire source, also at times $O(T)$ for large $L$.
+
+Use \eqref{eq:paired}, conservation and $\|j_{d_+-d_-}\|_2\slk\sqrt{Q/T}$. The desired wave obeys
+\[
+   \left|\int j_{d_+-d_-}:W\,\dd^4X\right|
+       \slk \sqrt h\,L^{-13/2}+h^2\sqrt D\sqrt{Q/T}\slk\eta .
+\]
+Taking $W$ with amplitude $\rho A$ and its conjugate gives the two difference projections divided by two, by the switch calculation in Section~\ref{sec:regular}. Extend the identity complex linearly from real profile data. We obtain, uniformly on bounded smooth fixed annuli,
+\begin{equation}\label{eq:proj}
+       |q_A^\top d_\pm|+|\overline{q_A}^{\,\top}d_\pm|\slk\eta .
+\end{equation}
+
+For precision, the phase input used here is the following. For $f=q_A$ or its conjugate and bounded profile $g$, the skew boundary identity gives $f^\top\Phi g$ as the symmetric part of
+\[
+ Z(f,g)=-\gamma h^2\Delta(l_f)^\top A'_{\rm int}(l_g)
+             -\int j_{f_g}:l_R(f_f)\,\dd^4X
+\]
+up to rapid errors. Here $l_f=l_A(f_f)$ is the advanced potential for coefficient vector $f$, $\Delta$ its linearized interior deficit, and $A'_{\rm int}$ the interior area variation. Use the integrated edges before the factor $h$. The parallel boundary correction fixes the omission of open rows. Assume the bulk, edge flux and switched interpolation remainders on a bounded upper band are respectively $\slO(h^2D)$, $\slO(h^2)$ and $\slO(h^2\sqrt{D/T})$. The remaining terms are a finite number of repeating collar layers with $h^4$ per tangent cell and smooth bilinear symbols on matched compact annuli. This last power requires affine angle cancellation times surface area, or the order-$h^2$ interpolation remainder against the order-$h^{-2}$ cutoff commutator in a volume of order $h^4$.
+
+Split the second frequency before cropping, above a sufficiently large fixed threshold. In the bulk the separated spatial frequencies give a period gap of order at least $h|k|$ in one of the period directions. On the past collar use the three tangent periods and $|k-u c_p|\ge(1-\delta)|k|$, $u=\pm|k|$. Repeated differences on the smooth envelopes cost $O(h/T+h/D)$ per step. No reciprocal copy enters since $hQ\to0$. With the repeated stencils and rapid crop tails required here the high part is rapid in either order. On the low part summing the tangent array contributes $h^{-3}$ and imposes
+\[
+        q-\omega c_p+k-u c_p=0,\qquad
+        \text{phase }D(\omega+u)/210 .
+\]
+Both tangent maps have Jacobian bounded below by $1-\delta$, so the matched second modulus is also away from zero. Opposite signs give $k=-q$ and zero phase. The residual collar multiplier is then a smooth annular test of $g$ times $h$. Project onto the transverse traceless tensors and absorb the nonzero density and smooth Jacobian into the test in \eqref{eq:proj}. For equal signs the phase per $D$ is homogeneous of degree one. Euler's identity gives gradient at least $1/210$ in modulus. A retained translation costs less than $1/500$ in these units. Integration by parts beats the polynomial count of translates. Thus
+\begin{equation}\label{eq:mixedphase}
+       |f^\top\Phi d_\pm|\slk h^2D+h\eta\slk\eta^2.
+\end{equation}
+The argument used the actual reciprocal at each $\lambda$ before the signed limit. It never compared vacuum determinants between preparations.
+
+\subsection{Gaining one power in the remote loss}\label{sec:volume}
+
+\begin{lemma}[Remote estimate]\label{lem:remote}
+Under Inputs~\ref{in:real}--\ref{in:trace}, $\|\Lambda y_i\|\slk L^{-21}$ and $\|\Lambda Y_i\|\slk L^{-21}$.
+\end{lemma}
+\begin{proof}
+Let $r_i=H_0v_i-\ii m_i$. By symmetry
+$\ii u^\top\Lambda y_i=v_i^\top\Lambda^\top u-r_i^\top t$.
+The first term is rapid. Remove the matched advanced lifts of the two profiles from $t$. The removed pairing uses the calibrated mixed stencil residual bound $\slO(\eta^2)$ on the actual profiles in Input~\ref{in:trace}, with \eqref{eq:mixedphase} for the phase change. The reset remainder has zero profile.
+
+Here is the precise volume input to this step. Put $R=\sqrt M$. In the weak periodic reconstruction assume the past and future cutoff terms cost $\eta/\sqrt M$ and $\eta R/M$ up to slack, and the period replacement errors cost $\slO(\eta(h+M^{-1/2}+(RM)^{-1/2}))$. Require the equation and matched lift errors to cost $\slO(\eta^2)$, using the frequency split before cropping. In the curvature test the reconstructed strain drops out. After moving two derivatives off the bounded interpolation error and one off the propagated metric, the remaining interior tests are finite sums of
+\begin{equation}\label{eq:volume}
+       \int \partial B\,\chi g,\qquad
+       g=h^4 w_{\rm lab}(h\,\cdot),\qquad \|g\|_2\slk\eta h .
+\end{equation}
+Here $\chi$ cuts off the ends and $w_{\rm lab}$ is a fixed derivative combination of switched labels and wave predictions. Require $\|\partial g\|_2\slk\eta h^2$ and the tilted strip bound $\|g\|_{2,\text{width }a}\slk\eta h\sqrt{a/M}$ for $1\le a\le R$.
+
+Specifically require $B=B_0+\psi_R*(U_p+U_f)$ where $\psi_R$ has bounded one-norm and support of radius $O(R)$, $U_p,U_f$ are the retarded waves of the bounded collar sources, and
+\[
+ \|B_0\|_2\slk M,\qquad
+ \|\nabla B_0\|_2+\|\nabla U_p\|_2+\|\nabla U_f\|_2\slk\sqrt M .
+\]
+These bounds and the reduction to \eqref{eq:volume} constitute the volume hypotheses in Input~\ref{in:trace}. A direct gradient bound costs $\sqrt M\,\eta h\asymp L^{-20}$, insufficient here.
+
+For $B_0$ broaden the transition of $\chi$ to width $R$ in \eqref{eq:volume} alone and integrate by parts. The strip replacement and the new bulk cost together are bounded by
+\[
+ \sqrt M\,\eta h\sqrt{R/M}
+       + M\eta h\big(h+(RM)^{-1/2}\big)\slk L^{-95/4}.
+\]
+For the waves transfer the smoothing to the test. Away from the ends a translation costs $Rh$ relatively. At the ends use the strip bound. Replacing the test by a constant times $\mathbf1_\Omega g$ on the nominal region costs at most
+$\slO(\sqrt M\,\eta h(Rh+\sqrt{R/M}))=\slO(L^{-95/4})$.
+The final wave reaches only a bounded terminal collar inside the spacelike graph and costs $\slO(\eta h)$.
+
+For the past wave put the derivative and inverse on the test. Up to a constant tensor map the test is $\partial G_{\rm adv}(\mathbf1_\Omega g)$. The derivative acts on the entire solution, including the effect of the cutoff. The formulas leading to \eqref{eq:reflected} give normalized trace size
+\[
+       h^4 h^{-2} h\,h^{-3/2}D\asymp L^{-20}.
+\]
+A differentiated homogeneous mode has unchanged annular support. On a switched mode differentiate the sine kernel, retaining the endpoint. Second lab derivatives on the patch cost at most $O(D^2)$ by absolute annular bounds. Across a collar of lab width $O(h)$ the variation costs $O(hD^2)$. The omitted past slice of the advanced spherical mean contributes $O(h)$ to a first derivative since the zero-delay kernel vanishes. Thus the total replacement error in mesh two-norm is $\slO(h^4D^2M^{3/2})=\slO(L^{-63/2})$. The remaining incoming test costs $\slO(L^{-20-13/2})$ by Section~\ref{sec:plane}. The largest retained terms are now $\eta/\sqrt M\asymp L^{-21}$. This proves the first bound by duality.
+
+For the charged field use the exact relation
+\[
+      u^\top\Lambda Y_i=u^\top\Lambda y_i-b\,t^\top\D Y_i .
+\]
+Modulo developments $\ii Y_i-v_i$ costs $\slO(L^9)$ in counting norm. The reciprocal is spin-orthogonal to those developments. Hence \eqref{eq:work} gives
+\[
+      \|\Lambda Y_i\|\slk L^{-21}+b(L^{30}+L^{63/2})\slk L^{-21}.
+\]
+This estimate uses the actual charged solution. Using just its smooth part would miss the term $bL^{63/2}$.
+\end{proof}
+
+\section{The free final surface}\label{sec:terminal}
+
+\begin{proposition}[Size of the common force]\label{prop:common}
+For each distinct pair $\|W_{ij}\|\slk L^{-42}$.
+\end{proposition}
+\begin{proof}
+Test \eqref{eq:fit} on an arbitrary unit minimum motion. At distance at least a fixed fraction of $M$ from the output the fit product costs $\slO(\eta^2/M)=\slO(L^{-42})$ by Cauchy--Schwarz. On the active collar split $1+d_f$ into dyadic intervals of size $r$. Through $M^{1-\nu}$ the product on each interval costs at most $\slO(\eta^2 r/M^{1-\nu})$ in one-norm and the motion costs $\slO(1/r)$. Beyond that scale use the total mass $\slO(\eta^2)$. The logarithm and arbitrarily small $\nu$ are absorbed by slack. On the remote list Lemma~\ref{lem:remote} and the fit estimate give $\slO(L^{-21})$ for each discrepancy norm. Their product costs $\slO(L^{-42})$ without counting the corners separately.
+
+For the drive use $\ell^2,\ell^4,\ell^4$ on an error, the other size and the motion. This costs at most $\slO(L^{21/2})$ before $b$. Two smooth factors give $\slO(h^{-2}/M)=\slO(L^{13})$ because their overlap stays in the central buffer. Adding the ordered detector bound gives
+\[
+       \|W_{ij}\|\slk L^{-42}+L^{-85/2}
+                               +b(L^{21/2}+L^{13})\slk L^{-42}.
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:one}]
+Use \eqref{eq:obstruction} and bound each bilinear product by the product of the Hermitian norms. The result per split is
+\begin{equation}\label{eq:margin}
+      \frac{\slO(L^{-84})}{c L^{-55}L^{-28}}=\slO(L^{-1}) .
+\end{equation}
+The same argument applies at $\lambda=0$ by \eqref{eq:mixedphase}.
+\end{proof}
+
+There is a narrow margin in \eqref{eq:margin}. The cruder loss bound $L^{-20}$ would give $L^{-40}$ for the remote force and permit growth as $L^3$ in the scaled exchange. Nor does this proof settle the faster removal $b\asymp P^{-110}$ of \prev{}. Even a numerator of size $L^{-84}$ on that schedule permits $L^{274}$ after division. This comparison gives no lower bound and is no evidence of divergence.
