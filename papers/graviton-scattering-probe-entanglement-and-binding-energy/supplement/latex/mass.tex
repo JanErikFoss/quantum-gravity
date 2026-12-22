@@ -56,26 +56,18 @@ where $\#$ conjugates coefficients. Rank at most six removes the apparent pole i
 \[
  n=(2/\ii\gamma)H_0 v_{\rm met}(\mathcal F_L(-\ii\partial)W_*) ,
 \]
-with the uncharged geometric negative Hessian $H_0$ on straight spin slots and compatible linear metric lift $v_{\rm met}$ (edge strains followed by area differentiation). This is the real angle stencil. The continuum symbol alone cannot justify using an unfiltered metric source here.
+with the privately reduced, uncharged geometric negative Hessian $H_0$ on straight spin slots and compatible linear metric lift $v_{\rm met}$ (edge strains followed by area differentiation). This is the real angle stencil. The continuum symbol alone cannot justify using an unfiltered metric source here.
 
-\begin{requirement}[Shifted return and compact inverse]\label{req:small}
-Keep the same real-cycle localization, spin classes, uniform private pivots and relative empty comparison. For the finite lists of compact germs used here, assume the following at fixed windows. Put $F_t$ equal to the signed linear combination in the strengths $t$, including the minus sign of the bra, $l_t=F_t'(0)$, $v_t=H^{-1}l_t$ and $T_3$ equal to the positive log cubic per $J$. With constants subtracted, the normalized overlap must have expansion
-\begin{align}
- S_L(t)&=e^{-l_t^t v_t/2}\{1+A_1(t)+A_3(t)+O(P^{-2600})\},\label{eq:shift}\\
- A_3(t)&=-\frac{\ii}{6\sqrt J}
- \{T_3[v_t,v_t,v_t]+3 F_t''[v_t,v_t]\}.\nonumber
-\end{align}
-Require bounded pair contractions, $A_1$ linear, $A_1,A_3=O(P^{-1300})$ uniformly on fixed compact strength sets. For derivatives at zero require the corresponding coefficient bounds through degree three. Real value bounds alone do not imply those bounds.
-
-For the single mass column write $E=G'$, $\Pi$ for Euclidean transverse projection on both indices, $V=\Pi s^8D^4W_*$ in Fourier notation, $k=2V/\gamma$. Require the compatible lift of $v_1$ to have smoothed metric limit $-\ii k$ on the body, with one derivative, and
+\begin{requirement}[Compact inverse and cubic]\label{req:small}
+Use the local conditions of Appendix~\ref{sec:phases} for the compact germs at fixed windows with the same private pivots. Write $l_1=F'(0)$ and $v_1=H^{-1}l_1$. For the single mass column write $E=G'$, $\Pi$ for Euclidean transverse projection on both indices, $V=\Pi s^8D^4W_*$ in Fourier notation, $k=2V/\gamma$. Require the compatible lift of $v_1$ to have smoothed metric limit $-\ii k$ on the body, with one derivative, and
 \[
  l_1^t v_1\to-\ii\int(EV):k,\qquad
  T_3[v_1,v_1,v_1]/\ell\to-\gamma I_3[k,k,k].
 \]
-Here $I_j$ are derivatives of half the Einstein action with $I_2[a,b]=-\int(Ea):b/2$. These are relative signed and bulk consistency hypotheses, including control after projection and smoothing.
+Here $I_j$ are derivatives of half the Einstein action with $I_2[a,b]=-\int(Ea):b/2$. The cubic comparison includes projection and the exterior of the compact trial. A local metric vertex alone does not imply it.
 \end{requirement}
 
-The three placements of the material Hessian in \eqref{eq:shift} follow by shifting the Gaussian by $\ii v_t$. The constant terms of its log cubic and of the quadratic insertion give $\ii^3 T_3[v_t^3]/(6\sqrt J)$ and $-\ii F_t''[v_t,v_t]/(2\sqrt J)$. Single contractions give linear terms. The difficult step is the error bound for the original sum. For example $P^{-1300}$ can exceed the entire signal $\delta_*$, whereas $P^{-2600}=o(\delta_*)$ by \eqref{eq:labscale}. No bound on unshifted moments alone replaces this requirement.
+Lemma~\ref{lem:phases} now applies because the first pairing is bounded. The error $O(P^{-2800})$ is $o(\delta_*)$, whereas the linear correction can exceed the entire signal. Taking coefficients of the log removes this linear drift.
 
 \begin{result}[Binding of a relaxed body]\label{th:mass}
 Under Estimate~\ref{req:small} let $A_L(z)$ denote the log of the single mass overlap, based at zero. With $L\to\infty$, then $T\to\infty$, then $R\to\infty$,
@@ -113,4 +105,4 @@ At fixed nonzero real $z$ let $p(A)=A/|A|$. Form the unit complex number
 \[
  U_L(z)=p\!\left(\frac{S_L(2z)S_L(-z)^2}{S_L(-2z)S_L(z)^2}\right).
 \]
-In the log the multipliers of the linear, quadratic and cubic terms are $0,0,12z^3$. The bounded Gaussian stays away from zero at fixed windows. Products of the small corrections cost $O(P^{-2600})$, so the principal argument after combining entries, divided by $12z^3T\delta_*$, gives the second limit in \eqref{eq:binding} even without differentiating the remainder. This extracts a vanishing signal. Holding $\lambda_{\rm g}$ fixed would require $z$ of order $\delta_*^{-1}$, outside Estimate~\ref{req:small}.
+In the log the multipliers of the linear, quadratic and cubic terms are $0,0,12z^3$. The bounded Gaussian stays away from zero at fixed windows. Products of the small corrections cost $O(P^{-2800})$, so the principal argument after combining entries, divided by $12z^3T\delta_*$, gives the second limit in \eqref{eq:binding} even without differentiating the remainder. This extracts a vanishing signal. Holding $\lambda_{\rm g}$ fixed would require $z$ of order $\delta_*^{-1}$, outside Estimate~\ref{req:small}.

@@ -4,7 +4,7 @@ So far we have inferred the binding correction and the wave energy separately. T
 Use the direct mass current of Section~\ref{sec:stress} with $\omega_T=\beta*\mathbf1_{[0,T]}$ for a fixed smooth compact $\beta$ of unit integral. Write $F_T$ for the mass germ including \eqref{eq:material} with that window. Use the earlier TT current $f$ of Section~\ref{sec:threshold} with $f_{-s}(t,x)=f(t+s,x)$, both pulses before the mass turns on. Take $T>|s|$ with room for the ramps, $a_*=\lambda_{\rm g}^{3/2}/\delta_*$ and $z/\gamma>0$.
 
 \begin{result}[The combined energy correction from seven settings]\label{th:delay}
-Assume Estimate~\ref{req:exterior} on the direct mass windows, Estimate~\ref{req:gram} on the TT currents with the measure of Section~\ref{sec:threshold}, and \eqref{eq:shift} jointly on this list with bounded pairings before specializing the strengths. For $n=0,\ldots,6$ let $\Gamma_n(s)$ be the overlap in common empty units with bra and ket phase arguments respectively
+Assume Estimate~\ref{req:exterior} on the direct mass windows, Estimate~\ref{req:gram} on the TT currents with the measure of Section~\ref{sec:threshold}, and the local conditions of Appendix~\ref{sec:phases} jointly on this list. For $n=0,\ldots,6$ let $\Gamma_n(s)$ be the overlap in common empty units with bra and ket phase arguments respectively
 \[
  \sqrt J(n^2z F_T+n^3 a_* F_f),\qquad
  \sqrt J(n^2z F_{T+s}+n^3 a_* F_{f_{-s}}).
@@ -24,10 +24,12 @@ Take $L\to\infty$ at fixed experiments and fixed $s$, remove the wave cutoff, ta
 \end{equation}
 \end{result}
 \begin{proof}
-The sixth difference annihilates degrees below six and gives $720$ on $n^6$. In the Gaussian log the degrees are four for matter, five for the mixed pairing and six for radiation. The entire mixed term cancels at finite mesh, including interpolation error. In \eqref{eq:shift} the linear correction has degrees two and three. The cubic correction has degrees six to nine. Degree six is pure matter. Each higher term contains at least one factor $a_*$. Before substitution its coefficients are $O(P^{-1300})$ by polarization on a fixed rectangle. Taking the local log of the small bracket adds $O(P^{-2600})$. Both errors vanish after scaling since
+On the joint list \eqref{eq:lossgraph} and the saddle bound in Lemma~\ref{lem:phases} give a lower bound $-C P^{131/15}$ for the real quadratic. The pure matter and radiation entries are bounded by the two linear comparisons. Testing sums and differences therefore bounds the real mixed entries by $O(P^{131/15})$. This gives \eqref{eq:shift} on the full rectangle. At the actual wave strength $a_*$ the real mixed exponent is $o(1)$, so the fringes stay away from zero. No bound on the imaginary mixed entry is needed for cancellation.
+
+The sixth difference annihilates degrees below six and gives $720$ on $n^6$. In the Gaussian log the degrees are four for matter, five for the mixed pairing and six for radiation. The entire mixed term cancels at finite mesh, including interpolation error. In \eqref{eq:shift} the linear correction has degrees two and three. The cubic correction has degrees six to nine. Degree six is pure matter. Each higher term contains at least one factor $a_*$. Before substitution its coefficients are $O(P^{-1400})$ by polarization on a fixed rectangle. Taking the local log of the small bracket adds $O(P^{-2800})$. Both errors vanish after scaling since
 \[
  a_*^2=\frac{z^3\delta_*}{64\gamma^3},\qquad
- P^{-1300}/\sqrt{\delta_*}\to0,\qquad P^{-2600}/\delta_*\to0 .
+ P^{-1400}/\sqrt{\delta_*}\to0,\qquad P^{-2800}/\delta_*\to0 .
 \]
 Combine the exponentials before choosing a branch. The surviving exponent is $O(\delta_*)$ at fixed windows. Translation invariance of the radiation self terms leaves $a_*^2(C(-s)-C(0))$ after differencing and dividing by $720$, giving the integral in \eqref{eq:jointdelay}.
 

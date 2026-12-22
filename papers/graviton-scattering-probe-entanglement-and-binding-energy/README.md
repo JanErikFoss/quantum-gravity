@@ -1,6 +1,6 @@
 # Graviton Scattering, Probe Entanglement and Binding Energy in Lorentzian EPRL Spin Foams
 
-Jan Erik Sola Foss · 22 December 2026 · 60 pages · Draft for mathematical review
+Jan Erik Sola Foss · 23 December 2026 · 64 pages · Draft for mathematical review
 
 **[Read the manuscript](graviton-scattering-probe-entanglement-and-binding-energy-in-lorentzian-eprl-spin-foams.pdf)** · [Review guide](supplement/review.md) · [Reproduce the checks](supplement/README.md) · [LaTeX](supplement/latex/graviton-scattering-probe-entanglement-and-binding-energy-in-lorentzian-eprl-spin-foams.tex)
 
@@ -18,6 +18,10 @@ The connected four-wave response converges to the tree-level Einstein interactio
 | 37–39 | Can we measure binding and radiation together? | Theorem E isolates the combined coefficient from seven settings of one external delay. |
 | 40 | What remains open? | Scope and assumptions for each result |
 | 41–59 | How do the boundary and composition arguments work? | Appendices A–E give the separate scattering proofs. Appendix F covers position measurements and recovery. |
+| 59–60 | Why do the local vertices agree with Einstein gravity? | Proposition 13 derives the coefficients from the linearized hinge identity and changes of flat coordinates. |
+| 60–63 | When do finite phases survive the signed spin sum? | Lemma 14 separates the raw, pin and profile estimates and bounds the effect of compact sources. |
+
+The local calculation uses a periodic region. Applying it to the actual incoming state still requires control of the wave columns and both ends of the growing region. For the separated Bell test, the crucial additional check is that a receiver outside the causal future of a source has vanishing response on the specified pairs of time intervals.
 
 The incoming vacuum spectrum, probe couplings and material law are prescribed. Joint realization of the estimates on one explicit refining family remains open. The paper does not establish dynamical vacuum selection, physical unitarity or a finite-coupling continuum limit.
 

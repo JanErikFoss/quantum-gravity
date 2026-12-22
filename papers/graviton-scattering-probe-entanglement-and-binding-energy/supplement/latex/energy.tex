@@ -48,7 +48,7 @@ is a contraction for $f$ supported on a fixed ball in $C^\alpha$, $0<\alpha<1$, 
 \paragraph{A delay measurement on the same mass preparation.}
 Put the filtered mass phase on both histories. Add a real TT wave $h_0$ with smooth annular spectrum via the switched current $f=(\gamma/4)\boxw(\chi h_0)$, where $\chi$ rises from zero to one before observation and the wave sign is retarded. To obtain compact TT approximants divide by $|k|^4$ on the annulus, cut off the spatial potential, then apply the TT polynomial above. Its action on a TT tensor is $|k|^4$ times that tensor. Schwartz convergence permits removal of the cutoff after refinement. Write $f_s(t,x)=f(t-s,x)$.
 
-Require \eqref{eq:shift} also for these linear phases, a unit limiting mass diagonal, vanishing mixed mass--wave contractions and the free radiation Gram. A spatial TT test annihilates both the scalar and longitudinal parts of the filtered column. We require this cancellation in the limit at fixed cutoffs. Use $L$ first, then remove the wave cutoff and take the static limits. Differentiate the resulting limiting function. With the tensor trace removed the free measure is
+Use the local conditions of Appendix~\ref{sec:phases} jointly, bounded pairings, a unit limiting mass diagonal, vanishing mixed mass--wave contractions and the free radiation Gram. A spatial TT test annihilates both the scalar and longitudinal parts of the filtered column. We require this cancellation in the limit at fixed cutoffs. Use $L$ first, then remove the wave cutoff and take the static limits. Differentiate the resulting limiting function. With the tensor trace removed the free measure is
 \[
  \dd\mu_f=\frac{2|\widehat f(q,\sigma |q|)|^2}{|\gamma| |q|}
  \frac{\dd^3q}{(2\pi)^3},\qquad
@@ -66,7 +66,7 @@ Set $a_*=\lambda_{\rm g}^{3/2}/\delta_*$ and take the odd combination $D_L(f)=(V
  1-|\langle\widehat V_L(0),\widehat V_L(a_* f)\rangle|^2
  &=a_*^2(C(0)+o(1)),\label{eq:invisible}
 \end{align}
-where hats on vectors mean normalization. For the first limit take the centered mixed difference of \eqref{eq:shift}. The Gaussian has bounded derivatives on fixed strength rectangles. The polynomial corrections have derivatives of the same small order by finite degree, and $P^{-2600}/a_*^2\to0$. Only the mixed Gram survives. For the second, subtract the two diagonal log norms from the log cross modulus squared. Constant and linear terms cancel by Hermitian symmetry. The quadratic is minus the cross pairing of the wave with itself. Even $O(a_*P^{-1300})=o(a_*^2)$ suffices for the polynomial correction.
+where hats on vectors mean normalization. For the first limit take the centered mixed difference of \eqref{eq:shift}. The Gaussian has bounded derivatives on fixed strength rectangles. The polynomial corrections have derivatives of the same small order by finite degree, and $P^{-2800}/a_*^2\to0$. Only the mixed Gram survives. For the second, subtract the two diagonal log norms from the log cross modulus squared. Constant and linear terms cancel by Hermitian symmetry. The quadratic is minus the cross pairing of the wave with itself. Even $O(a_*P^{-1400})=o(a_*^2)$ suffices for the polynomial correction.
 
 For time-symmetric wave data $(T_0,0)$ the unconditioned rate in mass units is
 \[
@@ -82,7 +82,7 @@ We give two tests. The first uses a stronger inverse estimate to measure binding
 For each smooth compact symmetric potential $W$ put $j=G' W/2$. Instead of the determinant filter, take the real mark $\ell^{-1}\int j:K'\xi$ in the straight coordinates on each independent history before eliminating the output. This source class excludes generic radiating currents. Its inverse need not be compact.
 
 \begin{requirement}[Exterior comparison for direct sources]\label{req:exterior}
-At $b=c_0L^{-55}$ on the unpartitioned regular union, require \eqref{eq:shift}, the paired inverse and boundary estimates with free terminal links, matched first period jets and the following projected-column comparisons. For any fixed linear combination of the above sources take $k=\Pi W/\gamma$. In \eqref{eq:shift} require the quadratic, geometric cubic divided by $\ell$ and smoothed contact columns to converge respectively as
+At $b=c_0L^{-55}$ on the unpartitioned regular union, use the local conditions of Appendix~\ref{sec:phases}, the paired inverse and boundary estimates with free terminal links, matched first period jets and the following projected-column comparisons. For any fixed linear combination of the above sources take $k=\Pi W/\gamma$. In \eqref{eq:shift} require the quadratic, geometric cubic divided by $\ell$ and smoothed contact columns to converge respectively as
 \[
  l^t v\to-\ii\int j:k,\qquad
  T_3[v^3]/\ell\to-\gamma I_3[k^3],\qquad
@@ -98,7 +98,7 @@ To see the precision needed in Estimate~\ref{req:exterior}, suppose an interior 
 \]
 The two-norm estimate alone would fail. This calculation isolates an essential check. It leaves the first-jet match, reconstruction on the enlarged boundary samples, terms involving developments and the remaining mixed columns as hypotheses of the direct comparison.
 
-Under this estimate substitution in \eqref{eq:shift} yields $\ii\int j:k/2$ and $\ii(\gamma I_3[k^3]/6+\sum z_i C_i[k])$ at the two scales. For the mass take $W_m=\omega(t/T)\chi(x/S)U I_4$ with smooth compact $\omega$ equal to one on the probe window. For a unit exterior lapse use $W_p$ with only $tt$ entry $\alpha(t/T)\chi(x/R)$, where $\int\alpha=1$ and $S>4R$. The current of the latter is supported on the transition shell since $G'$ of a pure lapse uses only spatial derivatives. Use the mass on both arms and the probe on the ket. If their strengths are $z,w$ and the overlap is $P_L(z,w)$, the combination
+The quadratic comparison bounds the real part needed in Lemma~\ref{lem:phases}. Substitution in \eqref{eq:shift} yields $\ii\int j:k/2$ and $\ii(\gamma I_3[k^3]/6+\sum z_i C_i[k])$ at the two scales. For the mass take $W_m=\omega(t/T)\chi(x/S)U I_4$ with smooth compact $\omega$ equal to one on the probe window. For a unit exterior lapse use $W_p$ with only $tt$ entry $\alpha(t/T)\chi(x/R)$, where $\int\alpha=1$ and $S>4R$. The current of the latter is supported on the transition shell since $G'$ of a pure lapse uses only spatial derivatives. Use the mass on both arms and the probe on the ket. If their strengths are $z,w$ and the overlap is $P_L(z,w)$, the combination
 \[
  V_L=\prod_{s=\pm1}p\!\left(\frac{P_L(z,sw)P_L(-z,sw)}{P_L(0,sw)^2}\right)^s
 \]
@@ -136,7 +136,7 @@ The polynomial is harmonic. Hence $b_2$ is exterior and $K_N\rho=H_2$ on the bod
 \]
 All other entries vanish. Direct differentiation gives conservation on both ramps.
 
-Use the same direct mass and pulse gradients in both arms, but $\mathcal A_t$ on the ket and $\mathcal A$ on the bra. Assume \eqref{eq:shift} and convergence of the two smoothed difference columns on the material support to $-\ii k_m,-\ii k_p$, where $k_m=\Pi W_m/\gamma$ and $k_p$ is the projected retarded trace-reversed field of $j$ with multiplier $4/\gamma$. Require an integrable time majorant on this support for the pulse and its first spatial derivatives as the mass window grows. This is an additional retarded-column test. No compact Einstein potential is required for $j$.
+Use the same direct mass and pulse gradients in both arms, but $\mathcal A_t$ on the ket and $\mathcal A$ on the bra. Use the local conditions of Appendix~\ref{sec:phases}, bounded real quadratic pairings and convergence of the two smoothed difference columns on the material support to $-\ii k_m,-\ii k_p$, where $k_m=\Pi W_m/\gamma$ and $k_p$ is the projected retarded trace-reversed field of $j$ with multiplier $4/\gamma$. Require an integrable time majorant on this support for the pulse and its first spatial derivatives as the mass window grows. This is an additional retarded-column test. No compact Einstein potential is required for $j$.
 
 In the mixed reversal above, the geometric cubic and the Gaussian are identical to those at $t=0$, where the overlap is positive. They cancel at finite mesh. The two placements of the pulse in the material Hessian leave $(C_{\mathcal A_t}-C_{\mathcal A})'[k_m] k_p$ after division by $\ii\delta_*$. The plateau stress difference is $t\Sigma/(4\gamma)$ by the displacement change in Theorem~\ref{th:mass}. Stationarity eliminates derivatives of the maximizing displacement, leaving $-t\int\Sigma:(k_p)_s/(8\gamma)$ integrated in time. Spatial strains pair to zero. Only $j^{tt}$ survives time integration, and the integrated retarded kernel is Newton's kernel. Trace reversal thus gives $(K_N\rho)I/\gamma$ modulo spatial strains. Taking $L$ first and then $T$ gives
 \[

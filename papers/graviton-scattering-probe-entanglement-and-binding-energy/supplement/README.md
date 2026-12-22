@@ -2,6 +2,8 @@
 
 These controls accompany *Graviton Scattering, Probe Entanglement and Binding Energy in Lorentzian EPRL Spin Foams*. They test finite identities, signs, distances, model examples and powers in the estimates. They do not evaluate the growing signed integral, establish uniform estimates or certify a joint geometric family.
 
+The analytical proofs in Appendices G and H require no additional programs. The archived controls below predate those proofs. In particular, the finite phase examples cannot establish the uniform shifted loss estimate or the real exclusions. The [review guide](review.md) lists the mathematical checks.
+
 ## Replay
 
 Extract [controls.zip](controls.zip) into a fresh directory, preserving its layout. In the extracted `113-bulk-tensors` directory start Julia 1.12.3 with `julia --startup-file=no` and paste the following. The 98 programs run in separate processes and require only Julia and its standard libraries. The archived paths resolve all local includes.

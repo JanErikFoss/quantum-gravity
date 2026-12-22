@@ -10,7 +10,7 @@ The collection explores how Lorentzian spin foams encode gravitational waves, qu
 
 ### [Graviton Scattering, Probe Entanglement and Binding Energy in Lorentzian EPRL Spin Foams](papers/graviton-scattering-probe-entanglement-and-binding-energy/README.md)
 
-**[PDF](papers/graviton-scattering-probe-entanglement-and-binding-energy/graviton-scattering-probe-entanglement-and-binding-energy-in-lorentzian-eprl-spin-foams.pdf)** · 22 December 2026 · Draft for mathematical review · [Supplement](papers/graviton-scattering-probe-entanglement-and-binding-energy/supplement/README.md) · [Proof guide](papers/graviton-scattering-probe-entanglement-and-binding-energy/supplement/review.md)
+**[PDF](papers/graviton-scattering-probe-entanglement-and-binding-energy/graviton-scattering-probe-entanglement-and-binding-energy-in-lorentzian-eprl-spin-foams.pdf)** · 23 December 2026 · Draft for mathematical review · [Supplement](papers/graviton-scattering-probe-entanglement-and-binding-energy/supplement/README.md) · [Proof guide](papers/graviton-scattering-probe-entanglement-and-binding-energy/supplement/review.md)
 
 **Under explicit assumptions, the four-wave response converges to the tree-level Einstein interaction.** The same incoming state yields the graviton vacuum covariance and the curvature driven by two waves. Further tests predict entanglement between tidal probes and recover the first two binding corrections for an elastic body. The vacuum spectrum and the material response are prescribed. The joint estimates remain open.
 

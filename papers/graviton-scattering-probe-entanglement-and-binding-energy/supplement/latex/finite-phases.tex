@@ -1,0 +1,66 @@
+\section{Real phases on the translated spin grids}\label{sec:phases}
+
+Here we prove the finite-strength expansion used in Sections~\ref{sec:probes}--\ref{sec:delay}. The proof keeps the pin and profile determinants separate. All norms refer to fluctuation coordinates. Write $x$ for the remaining raw variables, $z$ for the two real pin lists and $d$ for the profiles. The pins have step $J^{-1/2}$ at fixed parity. Empty lists are allowed.
+
+\paragraph{Local conditions.}
+Use Input~\ref{in:real} at fixed $z,d$, before the extra pin weight, with the following specifications.
+\begin{enumerate}
+\item Keep the real exclusions there uniformly for the spin phases used, and products through degree three at zero strength. A bound after taking absolute values over spins outside the retained region suffices for unit phases if the inner exclusions are uniform at those spins. A cancellation only after summing unphased spins need not persist. Take $O(P^{15})$ pins, $O(P^{42/5})$ profiles, radii $P^{41/4},P^5$ respectively, and retain the parity translates and common character.
+\item Write $H$ for the full negative Hessian including the packet and charges. Require the $xx$ block $B_0$ to have inverse norm $\le P^{50}$, the mixed block with $(z,d)$ to have norm $\le P^4$ and the last block norm $\le P^{12}$. The first bound follows, for example, if the raw loss controls $b$ times the squared spin norm and private rows and spins together with the square root of the loss control the raw norm uniformly. Indeed for unit $x$ the loss is at most $\|B_0x\|$, giving $\|B_0x\|\gtrsim b$.
+\item For each fixed finite real combination $F_t$ of spin germs take the negative bra sign, subtract constants and require $|F_t(\xi)|\le P^{26}\|\xi\|$ on the fixed analytic ball, uniformly on compact strength sets. Put $l_t=F_t'(0)$ and $v_t=H^{-1}l_t$. Let $u=(x,z,d)$ solve $(Hu)_x=\ii(l_t)_x$ with $y=(z,d)$ real. Use either of the following tests.
+\begin{enumerate}
+\item The loss $\operatorname{Re}(u^*Hu)$ is at least $c\|y\|^2-C$ on these solutions.
+\item Require only the zero-load Schur margin $cI$ on $y$, with $\|l_t\|=O(\ell)$, raw spin loss at least $c b$ times squared raw spin norm, and nonnegative Hermitian part before adding the bounded pin multiplier.
+\end{enumerate}
+Constants are uniform at fixed windows. The first test holds, for instance, if the loss dominates $c\|y\|^2$ on solutions of the homogeneous private rows. Spin sources leave these rows unchanged.
+\end{enumerate}
+The gradient size in the second test follows for the compact sources. Direct cell integration gives $O(\ell^{-4})$ entries of size $O(\ell^3)$. For the filtered mass, each area row of the uncharged matched angle stencil on the integrated potential is $O(\ell^2)$ by the affine cancellation in Appendix~\ref{sec:flatjet}. The extra factor $\ell$ in $F$ gives the same bound. Indeed each determinant after division by $b^4$ starts at weighted degree twelve, assigning degree two to $b$, by expansion in columns of $L_0$ and $bM_b$. At most six columns can come from $L_0=O(|p|^2)$. Thus all coefficients of the finite filter stay bounded since $b/\ell^2\to0$. At fixed windows the sampled seed has bounded derivatives of each required order. The smoothed reconstruction and one derivative cost $O(\ell)$ times subpower factors from counting norm to continuum $L^2$, by cell volumes and convolution. Coercivity bounds the quadratic germ.
+
+\begin{lemma}[Finite phases]\label{lem:phases}
+Under these local conditions suppose $\operatorname{Re}(l_t^\top v_t)\le C P^9$ on compact real strength sets. The return in empty units obeys
+\begin{align}
+ S_L(t)&=e^{-l_t^\top v_t/2}
+       \{1+A_1(t)+A_3(t)+O(P^{-2800})\},\label{eq:shift}\\
+ A_3(t)&=-\frac{\ii}{6\sqrt J}
+ \{T_3[v_t,v_t,v_t]+3 F_t''[v_t,v_t]\}.\nonumber
+\end{align}
+Here $T_3$ is the third derivative of the log phase per $J$, including the costs. The corrections are linear and cubic respectively, both $O(P^{-1400})$ on compact strength sets. The same bounds hold coefficientwise through degree three at zero in the bracket. No bound on the imaginary mixed pairing is needed.
+\end{lemma}
+\begin{proof}
+We detail the changes to the real comparison of \prev{}, Proposition 12. The additional phase is $\ii\sqrt J F_t$. Its gradient per $J$ is $O(P^{26}/\sqrt J)=o(P^{-165-1640})$. Thus in excluding nonzero raw Poisson images and integrating the raw annuli it can be kept in the phase. The fixed pin and profile shifts satisfy the same gradient tolerance. The error $\exp(-aP^{21}\log P)$ absorbs the possible pin multiplier $\exp(O(P^{41/2}))$ and all initial volume and determinant costs $\exp(O(P^{20}\log P))$.
+
+\emph{Cost of the shift.}
+In the second test write $H=H_{\rm base}+Y_{\rm pin}$ and $u=u_0+w$, with $u_0$ the zero-load solution at the same $y$. Write $p^2(a)=\operatorname{Re}(a^*H_{\rm base}a)$. Since $w$ has only raw entries,
+\[
+ cb\|w_{\rm spin}\|^2\le p^2(w)
+   =\operatorname{Re}(w_x^*\ii(l_t)_x)\le C\ell\|w_{\rm spin}\| .
+\]
+Consequently $p^2(w)=O(\ell^2/b)=O(P^{131/15})$. If $Q=\operatorname{Re}(u_0^*Hu_0)$ then $Q\ge c\|y\|^2$ and $p^2(u_0)\le Q+C\|y\|^2\lesssim Q$. Only the base form contributes to the cross term. Cauchy--Schwarz and absorption give in both tests
+\begin{equation}\label{eq:lossgraph}
+ \operatorname{Re}(u^*Hu)\ge c'\|y\|^2-C'P^{131/15}.
+\end{equation}
+The exponent $131/15<9$ fits below both profile truncations. The zero-load margin by itself would not give a bounded shift cost. For example take a two-variable Hessian with diagonal $(a,-1)$ and off-diagonal $\ii\sqrt{2a}$, $a>0$. Its Schur precision is one, but raw load one gives loss $(z-\sqrt{2/a})^2-1/a$.
+
+At the conditional critical point,
+\[
+ \operatorname{Re}(-u^\top Hu/2+\ii l_t^\top u)
+       =-\operatorname{Re}(u^*Hu)/2 .
+\]
+Indeed $u-\bar u$ is supported on solved rows. Thus \eqref{eq:lossgraph} supplies real Gaussian tails. At zero load, the unshifted margin (or dilation in the first test) gives that the Schur complement $S$ on $(z,d)$ has Hermitian part at least $cI$, and $\|S\|\le P^{60}$. Completing $z$ preserves the profile bound including its additive loss. To see this, the real part at the complex Gaussian saddle is at most the maximum on the real integration plane, by multiplying the exponent by a positive scalar, taking absolute values in the integral and letting that scalar grow. This also gives $\operatorname{Re}(l_t^\top v_t)\ge -C'P^{131/15}$.
+
+On the raw ball of fluctuation radius $P^{360}$ use the generating parameter of Proposition 12, with a phase monomial of degree $j+1$ assigned order $j$. On radius $P^{500}$ the nonlinear insertion costs
+$O(P^{26+720+500-2000})$.
+Truncate through $N=\lceil P^{21}\rceil$. The raw remainder, completion of the polynomials on exterior shells and the determinant division use the polynomial completion estimates in that proposition. In particular the degree is at most $3j$ at order $j$, and conditional averages of coefficients relative to their Gaussian are bounded by $C P^{-500j}$. Indeed the raw mean is bounded by $P^{50}(O(P^{26})+P^4 O(P^{41/4}))$, and Gaussian norm moment roots through $3N+4$ cost at most $C P^{25}\sqrt{O(P^{20})+3N+4}$. Both are well inside the raw radius.
+
+\emph{Two further completions.}
+First discard $j>P^{18}$ in raw leading units. The pin and profile determinants still cost at most $\exp(O(P^{15}\log P))$. Extend the pin polynomials to the full translated grids. Half the real Gaussian decay at radius $P^{41/4}$ dominates $\exp(O((P^{18}+P^{15})\log P))$ from coefficients, lattice volumes and moments. Poisson summation in $z$ gives a penalty at least $c'J P^{-120}|\nu|^2$ in a nonzero image $\nu$, since
+$\operatorname{Re}(S_{zz}^{-1})=S_{zz}^{-*}(\operatorname{Re} S_{zz})S_{zz}^{-1}$.
+The linear change costs at most $O(\sqrt J P^{85}|\nu|)$ by block elimination. Polynomial growth costs at most $\exp(O(P^{18}\log(P(1+|\nu|))))$. These estimates sum over $O(P^{15})$ dimensions by grouping integer shells.
+
+After this zero image, the inverse on the first two lists costs $\le P^{110}$ by block inversion. The same bound holds on all three lists. Means at fixed profiles and norm moment roots still fit $P^{145}$, so the homogeneous $C P^{-500j}$ bound persists after pin completion. Discard $j>P^{199/20}$, paying only the profile determinant cost $\exp(O(P^{42/5}\log P))$. Extending the remaining polynomials in $d$ now costs $\exp(-c'P^{10}+O(P^{199/20}\log P))$. Each polynomial cost here follows by expanding the Gaussian moments, with polynomially bounded entries and at most $(C(j+1))^{C(j+1)}$ choices of contractions apart from powers of $P$ per degree.
+
+\emph{Precision after division.}
+For the full Gaussian the mean is $\ii v_t$, of norm $O(P^{136})$. The moment root bound also follows directly by writing a symmetric covariance as $LL^\top$ with $\|L\|^2=\|H^{-1}\|$ and using the real Gaussian norm moments. Even with the sampling factor $P^4$ these bounds fit $P^{150}$. On generating radius $P^{1400}$ the cubic remainder costs $O(P^{20+450+1400-2000})$ and the nonlinear source $O(P^{26+300+1400-2000})$. Bounding homogeneous parts on this enlarged fluctuation ball and summing their geometric moment bounds gives $O(P^{-1400j})$ at order $j$. Orders $j\ge2$ therefore cost $O(P^{-2800})$. The factor $\exp(O(P^9))$ allowed on removing the full leading Gaussian is absorbed even by the last profile errors. These estimates on completed polynomials hold on fixed complex strength discs. For the discarded errors differentiate only at zero, inserting up to three polynomially bounded marks before the estimates. Fixed powers from differentiating the Gaussian factor are absorbed by the exponentially small tails. This justifies the coefficient statement without analytically continuing the real apertures.
+
+At order one the cubic evaluated at $\ii v_t$ and the source Hessian give the displayed $A_3$. Their single contractions, density and rounded terms are linear. The empty order one vanishes by oddness. Polarization separates the two polynomials and division by the empty series preserves the error. The cubic combination is invariant under a change of stationary coordinates with identity first jet, by differentiating the sourced critical value.
+\end{proof}

@@ -1,0 +1,47 @@
+\section{Why the local vertices are Einstein vertices}\label{sec:flatjet}
+
+The following argument uses the linear hinge identity at nearby constant metrics. It determines the nonlinear coefficients without taking a continuum limit of a nonlinear field equation as input. Work on the periodic cover, in mesh units of period volume $V_0$. Use the uncharged phase per $J$ on the positive sheet, stationary in the private variables. Denote it by $\Psi$. In the straight chart a change of squared lengths $v$ has spin coordinate $\mathcal A'(0)v$, where $\mathcal A$ gives the area ratios. Let $S_h a$ apply this map to the straight integrals of $e^t a e$ along the edges $he$. Use the matched gradient and private locality of \prev{}, Proposition 13 and its proof. Thus on compatible lengths the raw gradient is $\ii\gamma$ times the oriented deficit, transformed by the transpose chart Jacobian. The flat character has been removed. The private elimination includes the three private exchanges in the fourth derivative.
+
+\begin{proposition}[Local identification from flat data]\label{prop:flatjet}
+For fixed bounded frequencies summing to zero, per period,
+\[
+  \Psi^{(n)}[S_h a_1,\ldots,S_h a_n]
+       =\ii\gamma V_0 h^2 I_n[a_1,\ldots,a_n]+O(h^3),
+       \qquad n=2,3,4 .
+\]
+Here $I_n$ denotes the symbol of the variation of half the Einstein action. Replacing one column by an arbitrary bounded spin column gives $O(h^2)$. The leading metric formula persists under bounded $O(h^2)$ corrections to the integrated columns.
+\end{proposition}
+\begin{proof}
+For a smooth metric $g$ near $\bar g$, test the compatible spin gradient in one period at $X$ against a constant metric column $S_0 a$. Divide by $\ii\gamma V_0$. Constant metrics have zero deficit. About any such metric affine perturbations are strains of quadratic displacements, and their straight integrals give the exact linearized endpoint changes. Thus the constant and first spatial orders vanish even in each free spin row. Taylor expansion of the local matched gradient gives
+\[
+ h^2\{A_Q[\partial^2g]+B_Q[\partial g,\partial g]\}:a+O(h^3),
+ \qquad Q=g(X).
+\]
+All coefficients are smooth. For the projected force this uses only length derivatives, since the test changes the straight lengths exactly. For the free-row statement at the reference, each fixed inverse chart jet has bounded range by differentiation at the identity first jet. The estimates hold through the required parameter derivatives. Using a smooth final test instead of its constant value costs $O(h^3)$ per period.
+
+\emph{The second derivative coefficient.}
+Linearize at each constant $Q$. For a compact smooth variation $u$, let $u_h$ be the simplex metric reconstructed from its edge integrals. In physical units the tested variation times $h^2$ is the sum of the linearized deficits times the area variations. By the fan formula of \prev{}, Lemma 20, this is
+\[
+ -\tfrac12\int G'_Q(u_h):a\,\dd V_Q+O(h)
+   =-\tfrac12\int G'_Q(u):a\,\dd V_Q+O(h)
+\]
+for smooth compact tests, raising with $Q$. Indeed the integrated tangential trace divided by two differs from the area variation by $O(h^3)$ on a hinge, its angle variation is $O(h^2)$, and there are $O(h^{-4})$ hinges. The second equality follows by moving the two distributional derivatives onto the test since $u_h-u=O(h)$. A constant change of frame gives the same fan identity at every $Q$. Riemann summation of the displayed local expansion therefore identifies $A_Q$ pointwise with the principal coefficient of the variational density of $\frac12\int\operatorname{Scal}\,\dd V$.
+
+\emph{The quadratic first derivatives.}
+Take $g=\phi^*Q$ with $\phi'(X)=1$. Replacing each straight integral by the corresponding squared chord of $\phi$ gives an exactly flat development. For $w(t)=\phi'(X'+the)e$ on an edge from $X'$, the difference in mesh units is
+\[
+ \int_0^1 Q(w-\bar w,w-\bar w)\,\dd t,\qquad
+ \bar w=\int_0^1w\,\dd t .
+\]
+On the period and its neighboring stars this is $h^2$ times a periodic list frozen at $X$, up to $O(h^3)$. The list need not come from a constant metric. Its contribution to the tested gradient at order two is the zero-momentum Hessian at $Q$ paired with $S_0 a$. This vanishes by symmetry since the full gradient is zero along every constant metric. Freezing the Hessian costs $O(h^3)$ by smoothness. Consequently the tested second-order expression vanishes for these flat pullbacks. The Einstein density also vanishes there. The difference now depends only on first derivatives, which are arbitrary since one may set
+\[
+ Q_{i l}\partial_j\partial_k\phi^l(X)
+       =(\partial_jg_{ik}+\partial_kg_{ij}-\partial_i g_{jk})/2 .
+\]
+Polarization identifies $B_Q$. Differentiating in the metric parameters gives the assertion on plane waves. One corrected slot uses the free-row estimate and two use bounded jets.
+\end{proof}
+
+\paragraph{Exchange on a separated band.}
+For clarity, the linear algebra also fixes the normalization of the internal line. Use the periodic kernel and section of \prev{}, Proposition 14. Modulo developments the six metric directions have negative Hessian $-\ii\gamma V_0h^2 I_2+O(h^3)$, the mixed block is $O(h^2)$ by the free-row estimate, and the remaining block has bounded inverse. On a compact non-null band $I_2$ is invertible on the quotient by harmonic gauge fixing. The Schur correction is $O(h^4)$, so the metric inverse is $-(\ii\gamma V_0h^2)^{-1} I_2^-+O(h^{-1})$. Other inverse blocks are bounded. A change of section by a translation pairs at leading order with a pure gauge argument of $I_3$, zero on the other two vacuum waves by twice differentiating diffeomorphism invariance. For periodic microscopic motions use the $O(h^3)$ current estimate in the same proposition, including the moving-column terms. Combining the two cubic factors with this inverse gives the minus sign relative to $I_4$. The opposite history conjugates the convention.
+
+The calculation concerns the smooth part of the columns. Neither pointwise replacement of the full finite inverse by its periodic symbol nor removal of the boundary and charged-column errors follows from this local argument.

@@ -11,19 +11,37 @@ Here $\ell$ denotes the mesh in probe coordinates. It replaces the low-frequency
 
 Write $V_L(f)$ for the output with real phase $\exp(\ii\sqrt J F_f)$, in units of the empty norm. For a curvature smear $f$, integrate by parts to get its conserved metric current $j_f$ and use $F_f=\ell^{-1}\int j_f:K'\xi$ with the cell reconstruction of the metric tangent from spin ratios $\xi$. Use the actual sum over cells for the integral. Smooth extensions outside the local chart are real and bounded. The same rule applies to sums of the tests.
 
-\begin{requirement}[Two-history return at finite strength]\label{req:gram}
-For every fixed finite list of the real tests used below assume the relative signed completion and the contractions
+For a real test $f$ write $n_\pm(f)$ for the two gradients of $F_f$ before the bra sign. With the actual charged Hessian define
+\[
+ G_L(f,g)=n_-(f)^\top H^{-1}n_+(g),\qquad
+ W_L(f,g)=n_+(f)^\top H^{-1}n_+(g).
+\]
+The conjugate histories make $G_L$ Hermitian and $W_L$ is symmetric.
+
+\begin{requirement}[Linear response tests]\label{req:gram}
+Use the local conditions of Appendix~\ref{sec:phases} on the fixed list of phases in question. Take $G_L\to G_0$ on the transverse vacuum shell with weight \eqref{eq:norm} in probe coordinates. For the full response use the common retarded metric lift $U_f$ with trace-reversed kernel $(4/\gamma)(\boxw)^{-1}_{\rm ret}$, matched at the exit. Require
+\[
+ n_+(g)^\top U_f=R(g,f)+o(1),\quad
+ (H^{-1}n_+(g))^\top\{HU_f-\ii(n_+(f)-n_-(f))\}=o(1).
+\]
+Here $R(g,f)$ is the continuum pairing of the receiving current with that metric. For Theorem~\ref{th:bell} alone the weaker tests below suffice.
+\end{requirement}
+
+Testing the lift gives $G_L(f,g)-W_L(f,g)=\ii R(g,f)+o(1)$. The opposite-history limit can use the covariance proof of Section~\ref{sec:reading} at $r=r_*$ when its hypotheses hold for the same linear owner and weights. The new test concerns the difference of the two histories. Applying Lemma~\ref{lem:phases} to $l=n_+(g)-n_-(f)$ gives
 \begin{align}
  \langle V_L(f),V_L(g)\rangle
  &\longrightarrow \exp\{-\overline{W(f,f)}/2-W(g,g)/2+G_0(f,g)\},\label{eq:gramreal}\\
  W(f,g)&=G_0(f,g)-\ii R(g,f),\qquad
  2\operatorname{Im}G_0(f,g)=R(g,f)-R(f,g).\nonumber
 \end{align}
-Here $G_0$ is a positive Hermitian Gram form. $R(g,f)$ receives $f$ at $g$. Assume the transverse vacuum shell and the retarded trace-reversed metric kernel with normalization $4/\gamma$ in these units, specified below. Changing the regional weights requires a new comparison.
-\end{requirement}
+The last identity also follows by subtracting the advanced from the retarded propagator, using the sine kernel and the two frequency sheets as in Section~\ref{sec:reading}.
 
-For example, completing the doubled Gaussian gives the exponent
-$-\tfrac12(l_g^+-l_f^-)^tH^{-1}(l_g^+-l_f^-)$ with $H$ the negative log Hessian per spin scale and $l$ the gradients on the indicated copies. The two diagonal blocks give $W,\overline W$ and the mixed block gives $G_0$. The symmetry of $W$ fixes the sign in \eqref{eq:gramreal}. Passing this calculation through the growing signed sum and identifying the blocks are the substantive assumptions. An estimate only for opposite histories would lose the retarded phase.
+\paragraph{A weaker test for separated probes.}
+Let $\rho>0$ be the spatial gap. Retain the local conditions, the vacuum comparison for the two pulses and their time pieces, and bounded $\operatorname{Re}W_L(f,f),\operatorname{Re}W_L(g,g)$. It suffices to check
+\begin{equation}\label{eq:forbidden}
+ G_L(a,b)-W_L(a,b)=o(1)
+\end{equation}
+when $b$ misses the causal future of $a$, for cross pairs in a fixed smooth partition of the two pulses into time intervals of length $<\rho/3$. No self phase or nonzero retarded pairing is required. Indeed if the intervals overlap the pieces are spacelike. Otherwise the earlier receiver misses the later source's future. In either case one ordering in \eqref{eq:forbidden} fixes the symmetric $W_L$ on that pair. The other follows by Hermitian symmetry of $G_L$. The continuum skew identity and retarded support give precisely the same difference in both orders. Summing the finite partition proves the two cross formulas. The support condition is substantive. Adding an imaginary symmetric bilinear form to $W$ keeps $G_0$ and the diagonal norms unchanged while changing the entangling phase.
 
 For the electric component $R^{(1)}_{0z0z}$ the symbol of the current is $aa^t/2$ up to a common sign, $a=(0,0,\omega,-q_z)$ with time last. Contraction with trace reversal gives $(\omega^2-q_z^2)^2/8$. With $k=|q|$, $q_\perp=(q_x,q_y)$ and the unnormalized Fourier transform this gives
 \begin{align}
@@ -36,7 +54,7 @@ For the electric component $R^{(1)}_{0z0z}$ the symbol of the current is $aa^t/2
 The second identity is for disjoint spatial supports. The difference of the two numerator polynomials $(\omega^2-q_z^2)^2$ and $|q_\perp|^4$ is divisible by $k^2-\omega^2$. Applying the retarded inverse therefore leaves a local distribution in the difference. This argument cannot discard the self contacts.
 
 \begin{result}[Entangling pulse and spacelike control]\label{th:bell}
-Under Estimate~\ref{req:gram}, two initially independent Pauli probes coupled diagonally to electric curvature in disjoint balls admit fixed smooth pulses with limiting CHSH expectation above $2.55$. Compressing the pulses to spacelike separation gives a separable limiting state for this input.
+Under Estimate~\ref{req:gram} or its separated version, two initially independent Pauli probes coupled diagonally to electric curvature in disjoint balls admit fixed smooth pulses with limiting CHSH expectation above $2.55$. Compressing the pulses to spacelike separation gives a separable limiting state for this input.
 \end{result}
 \begin{proof}
 Take nonnegative smooth unit radial densities $F,H$ in balls of radii $<d/8$ about $0,d e_z$ respectively. Put
@@ -58,7 +76,7 @@ Let $V=\operatorname{Re}G_0$ on the two smears, $v_i=V_{ii}$. The angular mean o
 \]
 The last inequality follows by Cauchy--Schwarz and Plancherel. Differentiate distinct box factors. Each differentiated box has variation $10$ and a remaining box has norm $\sqrt5$, hence $\|a^{(j)}\|_2\le10^j\sqrt5$ for $j\le3$. Also $\|b_1^{(j)}\|_2\le2\|a^{(j-1)}\|_2$ for $j\ge1$. Thus $v_1\le\pi/36$ and $v_2\le\pi/900$.
 
-Start each probe in the positive $X$ eigenstate. In the $Z$ basis the output is $\frac12\sum_s|s\rangle V_L(s_1f+s_2g)$ over $s_i=\pm1$. Its squared norm tends to one by \eqref{eq:gramreal}. Trace out the common count. The self phases cancel since $s_i^2=1$, leaving
+Start each probe in the positive $X$ eigenstate. In the $Z$ basis the output is $\frac12\sum_s|s\rangle V_L(s_1f+s_2g)$ over $s_i=\pm1$. For the full test the squared norm tends to one. For the separated version apply \eqref{eq:shift} before normalizing. The cross formulas bound the real quadratic together with the two self bounds. Since $s_i^2=1$, all self phases cancel and the remaining self factors are common to the four branches and bounded away from zero. The diagonal cross terms cancel because $\operatorname{Re}W(f,g)=\operatorname{Re}G_0(f,g)$. Dividing by the total count and tracing it out therefore gives in either case
 \begin{equation}\label{eq:twospins}
  \rho_{st}=\tfrac14\exp\{\ii\theta(s_1s_2-t_1t_2)-(s-t)^tV(s-t)/2\}.
 \end{equation}

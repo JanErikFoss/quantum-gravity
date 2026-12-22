@@ -1,19 +1,21 @@
 # Guide for mathematical review
 
-Page 1 defines the shared normalization. Page 2 compares the three measurements. Theorems A and B appear on page 3, C on page 26, D on page 32 and E on page 38. The scope table on page 40 lists the preparation for each result. Joint realization of all the estimates on one explicit family remains open.
+Page 1 defines the shared normalization. Page 2 compares the three measurements. Theorems A and B appear on page 3, C on page 27, D on page 32 and E on page 38. The scope table on page 40 lists the preparation for each result. Joint realization of all the estimates on one explicit family remains open.
 
 ## What would change the main conclusions?
 
 | Target | Input to challenge | Independent test |
 | --- | --- | --- |
 | Appendix E.1 | Additive regional projection in a periodic late band | Check both detector bounds on opposite sides of a split and uniformity down to a strip one cell thick. A norm on one strip cannot be reused as a norm on the union. |
-| Theorem C | Estimate F for real phase histories | Trace all four settings with one empty norm. Verify the factor 4/γ, contact subtraction only at disjoint supports, both time orderings and the two one-flip signs. A real symmetric covariance alone cannot give the gate. |
+| Appendix G, Proposition 13 | Matched gradient, private locality and linear hinge identity at every nearby constant metric | The squared chord error is of order h². Check its cancellation against the constant metric column over a period before identifying the quadratic first-derivative terms. Keep the finite charged-column and boundary comparisons separate. |
+| Appendix H, Lemma 14 | Real exclusions with the phases, raw inverse and one of the two loss tests | Check the zero-load Schur margin jointly on pins and profiles. The second test also needs weak charge on every relevant raw spin direction. Compare 131/15 with 9, 199/20 and 10. Check coefficient bounds before differentiating at zero. |
+| Theorem C | Estimate F or the separated support test (9.3) with the vacuum and real self bounds | Trace all four settings with one empty norm. Verify the factor 4/γ, contact subtraction only at disjoint supports, both time orderings and the two one-flip signs. For (9.3) split the two pulses into intervals shorter than one third of their spatial gap. Check the vanishing direction for every pair before using the skew covariance for the other ordering. |
 | Section 9.2 | Conserved extension of F and a common static background | Check the switching flux and support of the balancing terms. Expand the complete nine-pair kernel both at small and at large separation. |
 | Section 9.3 | F for every finite list before the bin limit | Check the two operator orderings, the overlap-area estimate and the orientation of the free clock. A change of the gap convention interchanges excitation and decay. |
 | Theorem D | Estimate G on the filtered mass column | Check the power of the determinant filter, the source Hessian sign, both ramp errors and the displacement trial space. Evaluate the conformal cubic and the ADM flux independently. Holding the displacement fixed tests another matter law. |
 | Section 10.3 | Mixed contraction on a common mass background | Test the positive 1/32 coefficient with a transverse mode. Verify the shrinking odd-sign probability before converting the delay rate to mass units. |
 | Section 11 | Estimate H for a direct source or a separate difference-column hypothesis for two materials | Check the first period correction and the four-norm bound. In the contrast experiment the identical gravitational cubic must cancel before division by the small scale. |
-| Theorem E | F, the joint shifted expansion of G and H for the direct mass | Apply the sixth difference to the full finite-mesh exponent. The mixed degree-five term is much too large to ignore. Check integrability of the switching kernel, both time endpoints and the log branch. Only the derivative of the limiting statistic is taken. |
+| Theorem E | F on radiation, H on direct mass and the joint local conditions in Appendix H | Apply the sixth difference to the full finite-mesh exponent. The mixed degree-five term is much too large to ignore. Check integrability of the switching kernel, both time endpoints and the log branch. Only the derivative of the limiting statistic is taken. |
 
 The latter experiment uses a programmed clock and a family of overlap ratios. The direct and filtered currents need different inverse estimates. Neither matching their cubic nor passing the [finite tests](README.md) gives a bound on repeated-copy visibility, a physical success probability or a dynamical Hamiltonian.
 
@@ -47,7 +49,7 @@ Use the [fixed version of the preceding paper](https://github.com/JanErikFoss/qu
 | Geometry, density and measurement | Section 2 and Appendix A, especially Lemma 10 | Periodicity through the active past, compact source before differentiation, tilted reflection clearance and local ranks on the same mesh |
 | Input 1 and Lemma 3 | Appendix B, three conditions preceding Proposition 12 | Actual phase, parity, rounding, analytic and tail estimates for both the incident marks and independent layer charges |
 | Input 2 and equation (3.2) | Lemma 4 and the inverse estimates of Appendix A | Keep both copies of a common spin in the metric. Use the full motion kernel and the new section at each cost |
-| Input 3 and the free-exit reduction | Section 8 and Appendices C–J | Incoming legs on both histories, late marks on the ket, and the force on the internal line. Check exterior transport with the motion projection retained |
+| Input 3, Appendix G and the free-exit reduction | Propositions 13–14 and Lemma 20 for the periodic calculation, Section 8 and Appendices C–J for transfer | Incoming legs on both histories, late marks on the ket, and the force on the internal line. Check exterior transport with the motion projection retained |
 | Inputs 4–5 and Appendices A–B | No direct implication from the earlier fixed-mean theorem | Complete moving stars, clamped normal flux, the two transmitted polarizations, the mixed quadratic phase and the reset volume identity |
 | Input 6 and Appendices C–E | New composition argument | The exact contraction is distinct from control of the changed stationary comparison. Verify uniformity on the reassembled geometry with altered spin metrics |
 | Input 7 and Theorem 11 | Additional measured histories | Check the real bra and ket continuations separately. Verify the patch residual including the clamped shear, the analytic comparison after the difference loss, and the bound on the inverse with sampled profile entries |
@@ -82,6 +84,8 @@ The original wave arguments use research revision `551814b22b85d5a6291a10305ec12
 | 10 | R2596, R2600, R2604–R2605, R2614–R2619 | Filtered source, relaxed energy, independent flux identity, TT exception and its delay measurement |
 | 11 | R2616, R2620–R2622 | Direct lapse under additional boundary estimates and coherent tidal difference |
 | 12 | R2618–R2619, R2622–R2623 | Joint delay, finite differences and translated endpoints |
+| G | R1881, R1889, R2201, R2632 | Independent local derivation using the constant-background fan and flat coordinate variations |
+| H | R2211, R2501, R2513–R2514, R2618, R2632, R2634 | Finite-strength proof and the compact source bound. Check the proof directly in the PDF. |
 | F | R2414, R2421, R2433–R2440 | Recorded positions, limits of reconstruction and recovery after classical feedback |
 
 The earlier [incoming-state draft at its original Git revision](https://github.com/JanErikFoss/quantum-gravity/tree/d73cda89f36a140a52d60a46bfb16cd2cf7079b0/papers/einstein-four-wave-scattering) remains available for comparison. The fixed-mean preprint is a separate paper.
