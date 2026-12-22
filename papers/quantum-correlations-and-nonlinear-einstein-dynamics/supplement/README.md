@@ -4,7 +4,7 @@ These controls accompany *Quantum Correlations and Nonlinear Einstein Dynamics f
 
 ## Replay
 
-Extract [controls.zip](controls.zip) into a fresh directory, preserving its layout. In the extracted `113-bulk-tensors` directory start Julia 1.12.3 with `julia --startup-file=no` and paste the following. The 97 programs run in separate processes and require only Julia and its standard libraries. The archived paths resolve all local includes.
+Extract [controls.zip](controls.zip) into a fresh directory, preserving its layout. In the extracted `113-bulk-tensors` directory start Julia 1.12.3 with `julia --startup-file=no` and paste the following. The 98 programs run in separate processes and require only Julia and its standard libraries. The archived paths resolve all local includes.
 
 ~~~julia
 ENV["OPENBLAS_NUM_THREADS"] = "1"
@@ -41,7 +41,7 @@ programs = [
     "translation_flow", "matter_translation", "shell_capacity",
     "static_third", "exterior_virial", "elastic_adm",
     "reversed_phase", "critical_radiation", "clock_moments",
-    "tidal_material", "direct_exterior",
+    "tidal_material", "direct_exterior", "joint_delay",
 ]
 for program in programs
     file = program * "_check.jl"
@@ -58,7 +58,7 @@ julia --startup-file=no --history-file=no --compiled-modules=existing --check-bo
 ## Where to start
 
 - For the controlled probes, start with `tidal_pair`. Then compare `tidal_dynamics` and `resonant_return`. The Bell values are analytical consequences of the assumed limiting correlations.
-- For the mass comparison, start with `static_third`, `exterior_virial` and `elastic_adm`. Follow `reversed_phase` and `critical_radiation` for the two shrinking signals. Compare `tidal_material` and `direct_exterior` for different exterior tests. Only the latter requires the extended global inverse estimate.
+- For the mass comparison, start with `static_third`, `exterior_virial` and `elastic_adm`. Follow `reversed_phase` and `critical_radiation` for the two shrinking signals. Compare `tidal_material` and `direct_exterior` for different exterior tests. Use `joint_delay` for the combined coefficient. Only the latter requires the extended global inverse estimate.
 - For sensitivity to preparation and subdivision, use `correlated_clamp`, `local_aperture`, `plain_interaction` and `layer_pivot`. These test intermediate estimates and examples. Neither these programs nor the paper verify uniform estimates for arbitrary fillings.
 
 - For the local equation and its sign run `collision_einstein`. For passage from early to late curvature and the separate covariance range run `driven_readout`, `shell_vacuum`, `remote_tides` and `tidal_window`.
@@ -68,7 +68,7 @@ julia --startup-file=no --history-file=no --compiled-modules=existing --check-bo
 
 ## Reference replay
 
-The 97 entry points passed 51,719 assertions on 22 December 2026 using Julia 1.12.3. Each count includes any repeated test sets run by that entry point. Research record numbers identify provenance only. All programs and their local dependencies are in the archive.
+The 98 entry points passed 52,095 assertions on 22 December 2026 using Julia 1.12.3. Each count includes any repeated test sets run by that entry point. Research record numbers identify provenance only. All programs and their local dependencies are in the archive.
 
 | Entry point | Passed | Research record |
 | --- | ---: | --- |
@@ -169,6 +169,7 @@ The 97 entry points passed 51,719 assertions on 22 December 2026 using Julia 1.1
 | `clock_moments_check.jl` | 472 | R2620 |
 | `tidal_material_check.jl` | 384 | R2621 |
 | `direct_exterior_check.jl` | 740 | R2622 |
+| `joint_delay_check.jl` | 376 | R2623 |
 
 ## What to check in the position reconstruction
 
@@ -176,8 +177,8 @@ The seven programs from `recorded_tree` through `position_response` exercise the
 
 ## Provenance
 
-The archive contains 245 Julia files with LF line endings and paths relative to `Quantum gravity research/experiments/`. It retains all 191 files of the earlier archive byte for byte from research revision `551814b22b85d5a6291a10305ec12b051562409c`. The remaining 54 files are from `35601e03f416b3fe89adc5a18b06187df1c1ff00`. The research identifiers in this table are provenance only. All tests run directly from this ZIP with Julia 1.12.3 and its standard libraries.
+The archive contains 247 Julia files with LF line endings and paths relative to `Quantum gravity research/experiments/`. It retains all 191 files of the earlier archive byte for byte from research revision `551814b22b85d5a6291a10305ec12b051562409c`. The next 54 files are from `35601e03f416b3fe89adc5a18b06187df1c1ff00`. The two joint delay sources are from `82a2b5f5614360350594af82cf2ed9b4bc2a2398`. The research identifiers in this table are provenance only. All tests run directly from this ZIP with Julia 1.12.3 and its standard libraries.
 
-SHA-256 of `controls.zip` is `1a79dc9031eb7167459030ed512e7bb15f0c0f3ad25dadceb7c1e75b614b1fc2`.
+SHA-256 of `controls.zip` is `11074756bbe4179b6460a83292bdab3f4679131b8b381ee557057654fa5bdbee`.
 
 For the original one-region comparison and controls use [the predecessor's fixed source release](https://github.com/JanErikFoss/quantum-gravity/tree/d27dbdd91794241f70cb98fcdbdf274d6ac58424/papers/einstein-four-wave-interaction/supplement). Its incident marks and removal schedule differ.
