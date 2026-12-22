@@ -1,10 +1,10 @@
 # Reproducing the finite checks
 
-These controls accompany *Graviton Vacuum Fluctuations and Nonlinear Einstein Dynamics from Lorentzian EPRL Spin Foams*. They test finite identities, signs, distances, model examples and powers in the estimates. They do not evaluate the growing signed integral, establish uniform estimates or certify a joint geometric family.
+These controls accompany *Quantum Correlations and Nonlinear Einstein Dynamics from Lorentzian EPRL Spin Foams*. They test finite identities, signs, distances, model examples and powers in the estimates. They do not evaluate the growing signed integral, establish uniform estimates or certify a joint geometric family.
 
 ## Replay
 
-Extract [controls.zip](controls.zip) into a fresh directory, preserving its layout. In the extracted `113-bulk-tensors` directory start Julia 1.12.3 with `julia --startup-file=no` and paste the following. The 71 programs run in separate processes and require only Julia and its standard libraries. The archived paths resolve all local includes.
+Extract [controls.zip](controls.zip) into a fresh directory, preserving its layout. In the extracted `113-bulk-tensors` directory start Julia 1.12.3 with `julia --startup-file=no` and paste the following. The 97 programs run in separate processes and require only Julia and its standard libraries. The archived paths resolve all local includes.
 
 ~~~julia
 ENV["OPENBLAS_NUM_THREADS"] = "1"
@@ -33,6 +33,15 @@ programs = [
     "selected_scattering", "all_pole_cuts", "band_loss",
     "weight_frontier", "laboratory_release", "detector_split",
     "end_loss", "motion_slice",
+    "correlated_clamp", "local_aperture", "plain_interaction",
+    "layer_pivot", "spin_control", "tidal_pair",
+    "tidal_dynamics", "resonant_return", "constraint_shell",
+    "positive_balance", "static_binding", "real_shell",
+    "filtered_lapse", "ray_calibration", "translation_action",
+    "translation_flow", "matter_translation", "shell_capacity",
+    "static_third", "exterior_virial", "elastic_adm",
+    "reversed_phase", "critical_radiation", "clock_moments",
+    "tidal_material", "direct_exterior",
 ]
 for program in programs
     file = program * "_check.jl"
@@ -48,6 +57,10 @@ julia --startup-file=no --history-file=no --compiled-modules=existing --check-bo
 
 ## Where to start
 
+- For the controlled probes, start with `tidal_pair`. Then compare `tidal_dynamics` and `resonant_return`. The Bell values are analytical consequences of the assumed limiting correlations.
+- For the mass comparison, start with `static_third`, `exterior_virial` and `elastic_adm`. Follow `reversed_phase` and `critical_radiation` for the two shrinking signals. Compare `tidal_material` and `direct_exterior` for different exterior tests. Only the latter requires the extended global inverse estimate.
+- For sensitivity to preparation and subdivision, use `correlated_clamp`, `local_aperture`, `plain_interaction` and `layer_pivot`. These test intermediate estimates and examples. Neither these programs nor the paper verify uniform estimates for arbitrary fillings.
+
 - For the local equation and its sign run `collision_einstein`. For passage from early to late curvature and the separate covariance range run `driven_readout`, `shell_vacuum`, `remote_tides` and `tidal_window`.
 - For the common four-wave result run `selected_scattering`. For release at the detectors and both physical ends run `detector_split` and `end_loss`. For the separate transverse-weight extension run `motion_slice`.
 - The earlier group through `earlier_shell` tests the underlying incoming-state and layer calculations, including the zero extra phase option. The position and recovery checks concern the appendix only.
@@ -55,7 +68,7 @@ julia --startup-file=no --history-file=no --compiled-modules=existing --check-bo
 
 ## Reference replay
 
-The 71 entry points passed 41,232 assertions on 22 December 2026 using Julia 1.12.3. Each count includes any repeated test sets run by that entry point. Research record numbers identify provenance only. All programs and their local dependencies are in the archive.
+The 97 entry points passed 51,719 assertions on 22 December 2026 using Julia 1.12.3. Each count includes any repeated test sets run by that entry point. Research record numbers identify provenance only. All programs and their local dependencies are in the archive.
 
 | Entry point | Passed | Research record |
 | --- | ---: | --- |
@@ -130,6 +143,32 @@ The 71 entry points passed 41,232 assertions on 22 December 2026 using Julia 1.1
 | `detector_split_check.jl` | 474 | R2536 |
 | `end_loss_check.jl` | 621 | R2537 |
 | `motion_slice_check.jl` | 553 | R2538 |
+| `correlated_clamp_check.jl` | 223 | R2567 |
+| `local_aperture_check.jl` | 194 | R2568 |
+| `plain_interaction_check.jl` | 536 | R2582 |
+| `layer_pivot_check.jl` | 271 | R2583 |
+| `spin_control_check.jl` | 282 | R2587 |
+| `tidal_pair_check.jl` | 718 | R2588 |
+| `tidal_dynamics_check.jl` | 391 | R2589 |
+| `resonant_return_check.jl` | 331 | R2590 |
+| `constraint_shell_check.jl` | 602 | R2592 |
+| `positive_balance_check.jl` | 711 | R2593 |
+| `static_binding_check.jl` | 169 | R2596 |
+| `real_shell_check.jl` | 309 | R2598 |
+| `filtered_lapse_check.jl` | 666 | R2600 |
+| `ray_calibration_check.jl` | 253 | R2604 |
+| `translation_action_check.jl` | 371 | R2605 |
+| `translation_flow_check.jl` | 268 | R2607 |
+| `matter_translation_check.jl` | 408 | R2608 |
+| `shell_capacity_check.jl` | 612 | R2614 |
+| `static_third_check.jl` | 137 | R2615 |
+| `exterior_virial_check.jl` | 636 | R2616 |
+| `elastic_adm_check.jl` | 420 | R2617 |
+| `reversed_phase_check.jl` | 232 | R2618 |
+| `critical_radiation_check.jl` | 151 | R2619 |
+| `clock_moments_check.jl` | 472 | R2620 |
+| `tidal_material_check.jl` | 384 | R2621 |
+| `direct_exterior_check.jl` | 740 | R2622 |
 
 ## What to check in the position reconstruction
 
@@ -137,6 +176,8 @@ The seven programs from `recorded_tree` through `position_response` exercise the
 
 ## Provenance
 
-The archive contains 191 Julia files from research revision `551814b22b85d5a6291a10305ec12b051562409c` under `Quantum gravity research/experiments/`. Paths are relative to that directory, and line endings are normalized to LF. The archive preserves all 107 original sources and adds the controls for the enlarged preparation, curvature response and displacement estimates. No checkout of the research repository is required. The SHA-256 digest of the ZIP is `4f4427017e6eb514590633998b57e2473793a24ddf9902538cd41d29f5a7a0dd`.
+The archive contains 245 Julia files with LF line endings and paths relative to `Quantum gravity research/experiments/`. It retains all 191 files of the earlier archive byte for byte from research revision `551814b22b85d5a6291a10305ec12b051562409c`. The remaining 54 files are from `35601e03f416b3fe89adc5a18b06187df1c1ff00`. The research identifiers in this table are provenance only. All tests run directly from this ZIP with Julia 1.12.3 and its standard libraries.
+
+SHA-256 of `controls.zip` is `1a79dc9031eb7167459030ed512e7bb15f0c0f3ad25dadceb7c1e75b614b1fc2`.
 
 For the original one-region comparison and controls use [the predecessor's fixed source release](https://github.com/JanErikFoss/quantum-gravity/tree/d27dbdd91794241f70cb98fcdbdf274d6ac58424/papers/einstein-four-wave-interaction/supplement). Its incident marks and removal schedule differ.

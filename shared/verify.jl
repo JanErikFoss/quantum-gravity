@@ -66,7 +66,7 @@ function assemble(dest; paper=nothing)
             # These archives preserve relative paths between research directories.
             # Their supplements give the commands to run after extraction.
             if basename(path) == "local-estimates.zip" ||
-               (owner in ("einstein-four-wave-interaction", "graviton-vacuum-fluctuations-and-nonlinear-einstein-dynamics") && basename(path) == "controls.zip")
+               (owner in ("einstein-four-wave-interaction", "quantum-correlations-and-nonlinear-einstein-dynamics") && basename(path) == "controls.zip")
                 sevenzip = p7zip_jll.p7zip()
                 run(pipeline(`$sevenzip t $path`; stdout=devnull))
                 println("Archive integrity checked separately: ", relpath(path, ROOT))
