@@ -4,7 +4,7 @@ These controls accompany *Einstein Four-Wave Scattering from Incoming Quantum St
 
 ## Replay
 
-Extract [controls.zip](controls.zip) into a fresh directory, preserving its layout. In the extracted `113-bulk-tensors` directory start Julia 1.12.3 with `julia --startup-file=no` and paste the following. The 32 programs run in separate processes and require only Julia and its standard libraries. The archived paths resolve all local includes.
+Extract [controls.zip](controls.zip) into a fresh directory, preserving its layout. In the extracted `113-bulk-tensors` directory start Julia 1.12.3 with `julia --startup-file=no` and paste the following. The 33 programs run in separate processes and require only Julia and its standard libraries. The archived paths resolve all local includes.
 
 ~~~julia
 ENV["OPENBLAS_NUM_THREADS"] = "1"
@@ -19,7 +19,7 @@ programs = [
     "shell_interaction", "earlier_shell", "recorded_tree",
     "terminal_calibration", "phase_probes", "stencil_probes",
     "array_recovery", "patch_yield", "position_response",
-    "radiation_gate", "pointer_leakage",
+    "radiation_gate", "pointer_leakage", "interaction_leakage",
 ]
 for program in programs
     file = program * "_check.jl"
@@ -35,7 +35,7 @@ julia --startup-file=no --history-file=no --compiled-modules=existing --check-bo
 
 ## Reference replay
 
-A clean extraction on 22 December 2026 passed 24,049 assertions. Each row counts the passed assertions reported by the Julia test sets for the named entry point. The tests also cover comparisons with other parameter schedules. The manuscript uses the single choice `b = c L^(-55)`.
+A clean extraction on 22 December 2026 passed 24,621 assertions. Each row counts the passed assertions reported by the Julia test sets for the named entry point. The tests also cover comparisons with other parameter schedules. The manuscript uses the single choice `b = c L^(-55)`.
 
 | Entry point | Passed | Research record |
 | --- | ---: | --- |
@@ -71,13 +71,14 @@ A clean extraction on 22 December 2026 passed 24,049 assertions. Each row counts
 | `position_response_check.jl` | 830 | R2437 |
 | `radiation_gate_check.jl` | 1516 | R2438 |
 | `pointer_leakage_check.jl` | 913 | R2439 |
+| `interaction_leakage_check.jl` | 572 | R2440 |
 
 ## What to check in the position reconstruction
 
-The seven programs from `recorded_tree` through `position_response` exercise the recorded tree, history assignments, phase and curvature probes, Gaussian response, patch weights and polynomial extrapolation. `position_response_check.jl` includes the two-variable disturbance example and tests the interpolation degree and weights. The last two programs check the free radiation comparison and recovery examples, including cases outside the manuscript. The reference count includes setup assertions repeated across programs. The proof uses one particular patch size and no intermediate measurement. The archive also checks alternatives that are outside the stated theorems.
+The seven programs from `recorded_tree` through `position_response` exercise the recorded tree, history assignments, phase and curvature probes, Gaussian response, patch weights and polynomial extrapolation. `position_response_check.jl` includes the two-variable disturbance example and tests the interpolation degree and weights. The next two programs check the free radiation comparison and recovery examples, including cases outside the manuscript. The final program checks the feedback bound, including the finite Gram normalization, a factorized control and interpolation. Its spectral checks use floating-point tolerances and its interpolation checks use rational arithmetic. The reference count includes setup assertions repeated across programs. The proof uses one particular patch size and no intermediate measurement. The archive also checks alternatives that are outside the stated theorems.
 
 ## Provenance
 
-The archive contains 105 Julia files copied byte for byte from research revision `c171a5b95f4bbd62b0792a90aaa5ba3119b46a67` under `Quantum gravity research/experiments/`, retaining paths relative to that directory. It contains the listed entry points and their local include dependencies. That revision is for provenance. No checkout of the research repository is needed. The SHA-256 digest of the ZIP is `fff346f5bd0b71be341abd9f9f5c6ae00ee75ef7a7412d422246956fd0221f8f`.
+The archive contains 107 Julia files copied byte for byte from research revision `91b71cd194603d97acecb0071407085a17dd46a9` under `Quantum gravity research/experiments/`, retaining paths relative to that directory. It contains the listed entry points and their local include dependencies. That revision is for provenance. No checkout of the research repository is needed. The SHA-256 digest of the ZIP is `71a8c3764e35f98c8267cbf495498b3ed955f2c52ade594ff839c4527ad4bd19`.
 
 For the original one-region comparison and controls use [the predecessor's fixed source release](https://github.com/JanErikFoss/quantum-gravity/tree/d27dbdd91794241f70cb98fcdbdf274d6ac58424/papers/einstein-four-wave-interaction/supplement). Its incident marks and removal schedule differ.
