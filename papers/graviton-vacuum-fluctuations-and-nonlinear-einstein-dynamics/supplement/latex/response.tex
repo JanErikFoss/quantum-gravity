@@ -1,0 +1,110 @@
+\section{The driven field and its free part}\label{sec:driven}
+
+For the two incoming ket marks alone, the leading predictions on both histories are
+\begin{equation}\label{eq:incident}
+ f_i(x,t)=\int \rho(q)A_i(q)e^{\ii q\cdot x-\ii s|q|t}\,\dd q,\qquad i=1,2 .
+\end{equation}
+Use complex bilinear contractions for this response. Put $M_h=\mathcal D(K)$, with the test applied componentwise. Distributional statements below are on fixed interior laboratory boxes.
+
+\subsection{The local equation}
+Write $x_i$ for the stationary external solutions of the enlarged experiment. In the stationary jet after private elimination put $f_{12}=j_{12}/h$ and let $z$ solve the charged equation with this right side. Include all cost derivatives in this definition. Let $K_z$ be the metric of its linear owner. For a smooth compact metric test $V$ set $v=hS_hV$, with $S_h$ denoting straight edge integration followed by linear area variation on the measured history. Use $\sigma=+1$ on the ket and $-1$ on the bra. The following hypotheses separate measurements of an equation from estimates for its inverse.
+
+\begin{requirement}[Compact equation and sampling]\label{req:compact}
+Use the compatible test identity $H_0 v=-\sigma\ii\gamma h\,\delta\Theta(V)$ on spin slots with $\|H_0v\|\slk h$, where $\delta\Theta$ denotes the linearized angle list. Require the following local comparisons, also for bounded smooth families of tests.
+\begin{enumerate}
+\item On this test the work removed by projection of $f_{12}$ onto motions is $\slO(L^{-1/2})$. Require $\|z_{\rm reg}\|_{\rm spin}\slk L^{87/10}/h$ on the regular section, including the extra packet terms. The selected list misses the support of $v$.
+\item On replacing the two external legs in the privately reduced cubic by $h S_h f_i$, the work against $v$ after division by $h$ changes by $o(1)$. Require convergence of the integrated compatible cubic $h^2T_3[S_hV,S_h f_1,S_h f_2]$ to $\sigma\ii\gamma I_3[V,f_1,f_2]$ on compact cutoffs. Here $I_3$ denotes the corresponding position-space variation. All additional chart and cost terms in this compact comparison have $o(1)$ work.
+\item For the compatible area list $z_g$ of $K_z$ and its linear angles $d$, require
+$\|z_{\rm spin}-z_g\|_{2,\rm loc}+\|d\|_{2,\rm loc}\slk L^{-27/200}$ with a fixed buffer. Assume the linear hinge identity and quadrature bounds
+\[
+ \langle V,G'K_z\rangle=-2\sum_f t_f(V)d_f,\qquad
+ \left|\sum_f(a_f(V)-t_f(V))d_f\right|\le C_V h^2\|d\|_{2,\rm loc} ,
+\]
+where $a_f$ is the physical area variation and $t_f=\tfrac12\int_f\operatorname{tr}_{\rm tan}V$. Use the linear owner, or require $o(1)$ work of the second owner jet in this test.
+\end{enumerate}
+\end{requirement}
+
+\begin{proposition}[Local second variation]\label{prop:weak}
+Under the compact estimates and signed comparison,
+$\langle V,G'M_h\rangle\to-\langle V,G''[f_1,f_2]\rangle$.
+\end{proposition}
+\begin{proof}
+The leading mixed metric response is $K_z/h$ in the normalization of \eqref{eq:orders}. Indeed the marks are linear and the derivative of the cubic gives $j_{12}/\sqrt J$ in fluctuation coordinates. The metric carries another $1/\sqrt J$ and the two normalizations supply $J/h^2$. The motion part of $z$ is killed by $H_0$. The strong rows have no regular work, and the weak cost on the section contributes at most
+$b\|v\|\|z_{\rm reg}\|_{\rm spin}\slk b h^{-2}L^{87/10}=L^{-183/10}$.
+The term from \eqref{eq:packet} vanishes against $v$. Thus
+\[
+ v^\top H_0 z=v^\top f_{12}+o(1)=\sigma\ii\gamma I_3[V,f_1,f_2]+o(1).
+\]
+Conversely replace $z$ locally by $z_g$ at cost $\slO(hL^{-27/200})$. By symmetry, the hinge formula and the area comparison,
+\[
+ v^\top H_0 z_g=-\frac{\sigma\ii\gamma}{h}\sum_f a_f(V)d_f
+ =\frac{\sigma\ii\gamma}{2}\langle V,G'(K_z/h)\rangle+o(1).
+\]
+The first variation of $\frac12\int\sqrt{|\det g|}\operatorname{Scal}(g)$ with respect to the covariant metric pairs $-\frac12 G$ with the test. Differentiating twice leaves only $G''[f_1,f_2]$ since $G(\bar g)=G'f_i=0$. Equating the two expressions proves the assertion. There is no factorial on a mixed derivative.
+\end{proof}
+
+\paragraph{A sign and nonzero check.}
+For $\gamma>0$ take unit stripped modes with phases $x-t,-x-t$ and polarization $yy-zz$. Set $w$ to their linear combination and consider
+$\dd x^2-\dd t^2+(1+w)\dd y^2+(1-w)\dd z^2$.
+On the $(x,t)$ base the quadratic Ricci entries are $w w_{ij}+w_i w_j/2$, and the two transverse entries are each $(\partial w)^2/2$ on free waves. The mixed coefficient of $(\partial w)^2$ is $4e^{-2\ii t}$. Subtracting half the scalar trace gives
+\[
+ -G''[f_1,f_2]=\operatorname{diag}(4,1,1,0)e^{-2\ii t}
+\]
+before packet weights. The summed momentum is timelike. Continuity gives nonzero compactly tested sources for smooth narrow packets when the geometry admits their supports. The quadratic vacuum term balances this source. There is no matter insertion.
+
+\subsection{Determining what the local test misses}
+A freely propagating solution can be added to $M_h$ without changing its linear Einstein tensor. Set $S_{12}=-G''[f_1,f_2]$ and define
+\begin{equation}\label{eq:particular}
+ \widehat M_*(q,\omega)=\frac{2\,\overline{\widehat S_{12}}(q,\omega)}
+ {|q|^2-\omega^2},
+ \qquad \overline H=H-\tfrac12\bar g\operatorname{tr}_{\bar g}H .
+\end{equation}
+The bar in the numerator is trace reversal. The differentiated Bianchi identity makes $S_{12}$ conserved. Addition of the two null momenta has full rank on the supports since the two velocity directions differ. The resulting smooth density has compact support away from the cone by the pair margin. Extension by zero makes \eqref{eq:particular} unambiguous, and harmonic gauge gives $G'M_*=S_{12}$. This division would fail on the free component.
+
+We give the scale estimates needed to control that component. To isolate the effect of changing the incoming packet, first keep the new legs but use the uncharged regular inverse on their original interaction force. Denote the resulting metric after division as above by $M^o$. In this comparison one may discard exterior accelerations only if their interior tested contribution is rapid. Denote the linear curvature discrepancy by $Z^o=\Cur(M^o-M_*)$, extending the metric before applying derivatives. A low pass at $\nu$ is denoted by a subscript $\nu$.
+
+\begin{requirement}[Grid, cone and reconstruction errors]\label{req:cone}
+Assume the following uniform estimates for this driven solution and the indicated tests.
+\begin{enumerate}
+\item Against a unit combination of the weighted currents \eqref{eq:grid}, require error in the advanced comparison bounded up to slack by
+\[
+ L^{-27/200}+h\sqrt{D/\mu}
+ +h^{-2}D^{-1}\sqrt{h/\mu}\,L^{-203/10}+L^{-13}.
+\]
+The main source misses this low band. Require polynomial exterior bounds and a buffer of order $D$ around the sampling box. For the low-passed contracted Bianchi source require $L^1_tL^2_x$ norm at most $\slO(D^{5/2}L^{-5}\mu^3)$ on its domain of dependence.
+\item In dyadic spacetime bands $u\gtrsim\nu$ through $L$ require the transverse traceless part of $Z^o$ near the cone to have spatial two-norm $\slO(u^{3/2}L^{-1/10})$ on inner slices. Assume that the remaining Einstein and off-cone errors against $F_r$ are summably $\slO(L^{-1/10})$, with rapid tails above $L$. These are estimates on the corrected field with its actual incident legs.
+\item For either linear mark $n$ require $\|R_b n\|\slk M^{3/2}$, $\|B R_b n\|+\|L_eR_b n\|\lesssim1$ and the corresponding bounded local traces after \eqref{eq:wood}. Here $L_e$ reads the linear owners of the selected edges. Use the pair bounds \eqref{eq:pairhyp} below. Restoring the weak cubic and the regular weight on the mixed source costs $\slO(L^{-13/10})$ in the linear test. Require motion blindness of the linear curvature on developments.
+\item Require the switched compatible test of $\Cur^* B_F$ to satisfy the weak equation with integrated residual $\slO(r^{-1/2}L^{-13/10})$, including the projected motion and exterior accelerations. Require the two quadratic evaluations on the smoothed first variations and on \eqref{eq:recon} to agree with their evaluations on $f_i$ to $\slO(L^{-1})$ in the displayed pairings. The reflected smoothing of the smooth target has this accuracy as well.
+\end{enumerate}
+\end{requirement}
+The last condition concerns an expanding switch, which does not follow by applying Proposition~\ref{prop:weak} to a fixed test.
+
+\begin{proof}[Proof of \eqref{eq:thirdmain}]
+The largest past error has exponent $28-1-34/5-203/10=-1/10$ up to logarithms. Duality on the \emph{whole} unit ball in the first estimate gives
+\[
+ \| (Z_\nu^o(x_j,0))_j\|_2\slk\mu^3 L^{-1/10}.
+\]
+The factor $\mu^3$ removes the grid weight. On the reciprocal spatial cube, orthogonality and a smooth cutoff equal to one through $2\nu$ bound the interpolation map by $C\nu^{-3/2}$. Outside samples contribute rapidly little by decay of its Schwartz kernel and the buffer. This gives the initial spatial norm $\slO(\mu^{3/2} L^{-1/10})$.
+
+For each last pair of indices $a,b$ write $E_i=Z^o_{\nu,0iab}$ in time-first notation and $B^{\rm mag}=(Z^o_{\nu,23ab},Z^o_{\nu,31ab},Z^o_{\nu,12ab})$. Bianchi and its contraction give
+\[
+ \partial_t E=-\operatorname{curl}B^{\rm mag}-J_{\rm Ric},
+ \qquad\partial_t B^{\rm mag}=\operatorname{curl}E,\qquad
+ (J_{\rm Ric})_i=\partial_a\operatorname{Ric}_{ib}-\partial_b\operatorname{Ric}_{ia}
+\]
+with Ricci formed from the same low-passed discrepancy. Integrating the energy on shrinking balls gives outward flux bounded by the energy density, by $2|E\times B^{\rm mag}|\le |E|^2+|B^{\rm mag}|^2$. Thus the slice bound increases by at most the stated source norm. Since $\|F_r\|_{L^1_tL^2_x}=O(r^{-3/2})$, the low part costs
+\[
+ \slO\left((\mu/r)^{3/2} L^{-1/10}
+       +r^{-3/2}D^{5/2}L^{-5}\mu^3\right)=\slO(L^{-1/10}).
+\]
+This argument passes through frequency zero without dividing by a null symbol.
+
+On the annuli the test norm is at most $C_N u^{3/2}r^{-3}(1+u/r)^{-N}$ by Fourier scaling and integration by parts in time. Multiplication by the slice bound gives a dyadic sum of $(u/r)^3(1+u/r)^{-N} L^{-1/10}$ up to slack. This is summable uniformly for $N>3$. The remaining errors are those of Estimate~\ref{req:cone}.
+
+By \eqref{eq:wood} and \eqref{eq:pairhyp}, the change of the internal line contributes
+\[
+ -(B R_b n)^\top K_b(B R_b j_{12}/h)=\slO(L^{-27/200}).
+\] Only a bounded first factor is needed, explaining the wider frequency interval here. The extra packet cubic contracts through $B$ or $L_e$ with two external variations of size at most $\slO(\eta)$ each, hence costs $\slO(\eta^2/h)=\slO(L^{-13})$. Together with the assumed restoration estimates this proves the early linear comparison. Differentiating the local curvature adds the mixed $\Ric''$ term once.
+
+Finally $\boxw\Cur M=2\Cur\overline{G'M}$, since the remaining terms in trace-reversed linearized Einstein are strains. Hence the difference of the early and late linear readings on $M$ is $2\langle\Cur^* B_F,\overline{G'M}\rangle$. Substituting the weak mixed equation gives $-2\langle\Cur^*B_F,\overline{G''[f_1,f_2]}\rangle$ within the switch error. This is precisely the mixed derivative of the negative quadratic term in \eqref{eq:late}. The last term restores the local $\Ric''$ response. Both reconstruction errors and the switch error are smaller than $L^{-1/10}$ up to slack, proving the claim.
+\end{proof}

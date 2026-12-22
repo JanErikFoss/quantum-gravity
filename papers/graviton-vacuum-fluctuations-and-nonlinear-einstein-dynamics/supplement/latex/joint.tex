@@ -1,0 +1,138 @@
+\section{Completing the incoming state}\label{sec:joint}
+
+The following construction changes the preparation of Section~\ref{sec:experiment}. The changes are fixed before any of the two, three or four derivatives are taken. We give the equal-width case so that the two physical ends and the role of the interior weight can be tracked separately.
+
+\subsection{A low-frequency completion}
+Write $\ell=L^{-2/5}$ and $\mu=\ell/(1+\log L)$. In Sections~\ref{sec:joint}--\ref{sec:driven} $r$ denotes inverse test scale, and $k=|q|$. Use $\lambda=1$ in \eqref{eq:state}. In the old Fourier cube choose the lower ramp $\sin\alpha(k/\ell)$, where $\alpha$ rises smoothly from zero through argument one to $\pi/2$ at two. Add a second cube $(-4\ell,4\ell)^3$ with the same normalization for $\dd q$, translations cut off at $c_1D$, two real quadratures and window
+\[
+ w_1(q)=\sin\alpha(k/\mu)\cos\alpha(k/\ell).
+\]
+Denote the combined synthesis by $\Bdy$. With $w_0$ the old window,
+$w_0^2+w_1^2=1$ on $2\mu\le k\le Q/2$. Thus $\|\Bdy\|\le1$ by Bessel's inequality separately on each cube. In particular the overlap of the ramps does not double the vacuum density. For smooth rescaled annuli of width comparable to $u\gg\mu$ inside the plateau, the error of $\Bdy\Bdy^*$ is rapid on the admitted supports. Integrating the omitted Fourier coefficients by parts gains arbitrary powers of $(uD)^{-1}$. Even $\mu D$ and $\mu T$ grow by powers up to logarithms.
+
+The vacuum choice uses $\Bdy(d_x-\ii d_y)$. To test dependence on the choice, allow a real smooth $\xi$ supported in $(0,1/2)$ and set
+\begin{equation}\label{eq:squeeze}
+ Sa(q)=\cosh(\xi(k/\ell))a(q)+\sinh(\xi(k/\ell))\overline{a(-q)} .
+\end{equation}
+Use $S\Bdy$ inside the real part of the generating current and $\xi=0$ for Theorem~\ref{th:joint}. The original fixed incident bands eventually miss this change. The inverse is obtained by replacing $\xi$ by $-\xi$.
+
+The two cubes still miss the origin. Add real coefficients for all independent curvature components on a spatial grid at time zero. Choose an even smooth spacetime multiplier $m$ equal to one on the unit ball and zero beyond radius two. For $\nu=C_0\mu$, $C_0$ sufficiently large and fixed, use spacing $a/\nu$ with $2a<\pi$. At each grid point $x_j$ in the inner sampling box take the current
+\begin{equation}\label{eq:grid}
+   \mu^{-3}\Cur^*\big[m(-\ii\partial/\nu)\delta_{(x_j,0)}\big].
+\end{equation}
+Component selectors are understood. Crop the test before applying $\Cur^*$, leaving a macroscopic buffer to the edge of the box. The new source crops lie inside radius $.002D$. Keep both quadratures of the annuli, these value samples, precision $1/4$ on every real coefficient and the radius $P^5$ of \eqref{eq:state}. Use the full quadratic phase there, including all cross terms, with conjugate prescription on the other copy. Sample the advanced fields only at the original entrance. The grid contributes $O((D\mu)^3)$ real slots. It supplies information on the field at low frequency that a wave equation by itself cannot give.
+
+\subsection{A remote change of the packet}\label{sec:pin}
+Choose $p_*\asymp M^3$ separated past triangles in the inactive region $M/128<p<M/64$, with $p$ the past pole coordinate of Section~\ref{sec:layers}. Require a full stencil buffer from active profile samples, the rim and other selected stars. Use the actual integer labels $z=(j-Js_{\rm ref})/\sqrt J$ there. Restrict to $\|z\|\le P^{41/4}$ and multiply the ket once by
+\begin{equation}\label{eq:packet}
+                 \exp(-z^\top Yz/2),\qquad Y=Y^\top,\qquad \|Y\|\le C .
+\end{equation}
+Use the conjugate multiplier on the independently summed bra. Here $Y$ is fixed before choosing marks. The result applies to a class of packets. No assertion of optimal transmission is needed.
+
+On both histories let $B$ extract the linearized selected list and put $Y_d=\operatorname{diag}(Y,\bar Y)$. Write $R_b$ for the regular inverse before the multiplier in the enlarged experiment and $T_b=B R_b B^\top$. The pin precision after elimination is $T_b^{-1}$. Require bounded $T_b,T_b^{-1}$, a uniformly positive real part of $T_b^{-1}$ and
+\[
+ \operatorname{Re}(T_b^{-1}+Y_d)\ge a_0\,1,\qquad a_0>0
+\]
+after the invariant projection, with the corresponding fixed-profile comparison. This is a condition on the effective quadratic form, not just on the raw spin widths. For instance a bounded positive real $Y$ preserves a given positive lower margin. Since $B$ kills every motion, the section is unchanged. Direct multiplication gives the regular inverse after the change,
+\begin{equation}\label{eq:wood}
+ R'=R_b-R_bB^\top K_b B R_b,\qquad
+ K_b=Y_d-Y_d(T_b^{-1}+Y_d)^{-1}Y_d .
+\end{equation}
+In particular $K_b$ is bounded even for singular $Y$. Transposes in this identity are ordinary transposes. Complex conjugation has already entered through the second packet.
+
+\subsection{Common domain of the three tests}
+Cut at $1\le m_0\le L^\theta$ integer levels in $[M/32,M/16]$, with gaps at least $L^5$ and fixed $0\le\theta<1/2$. Carry the unused past and its rim. Sum the two copies independently at internal cuts. Retain the final common count. Use the geometry and incidence convention of Section~\ref{sec:layers}, with this modification to the weights. Add the simplex energies, with direct external blocks only on the original caps shared in proportion to incidence. Use the original compressed correction in the laboratory. For each layer with straight coordinates $u_j$, energy matrix $D_j$ and nodal lift $U_j$ clamped at both its ends, multiply each history by
+\begin{equation}\label{eq:add}
+ \det(1+(\tau/b)U_j^\top D_j U_j)^{1/2}
+ \exp\{-J(b\,u_j^\top D_j u_j+\tau\|U_j^\top D_j u_j\|^2)/2\}.
+\end{equation}
+Take $c=1$ in $b=cL^{-55}$ here and through Section~\ref{sec:whole}. The determinant is constant in the labels and cancels at the same cut list. At the reference point every chart has the same differential. The quadratic metric $\D$ is therefore independent of the list. Clamped columns at a new interface lose their strong rows. The corresponding weak inverse is retained.
+
+\paragraph{Common hypotheses of Theorem~\ref{th:joint}.}
+Require Inputs~\ref{in:real}--\ref{in:layer} on this geometry with the changes in this section. The single-region stationary chart uses the additive metric, and the layer comparison uses \eqref{eq:add} in place of the internal direct blocks. In Input~\ref{in:wave} replace the external equation by
+$H_0 x_i=m_i-b\D x_i-B^\top Y_d B x_i$.
+Use the full phase, so that the estimates for changing $\lambda$ are unnecessary. Apply the regular vertex comparison to these actual legs before restoring explicit cost derivatives. Require the free reset, inverse, fit, active-plane and private estimates on the enlarged profile ball, including the tilted sampling and collar errors for the added currents. The small angular and profile buffers are uniform. In particular no fixed-list estimate is used as an operator bound on a growing list. Estimates~\ref{req:ann}--\ref{req:four} below specify the additional comparisons. Estimate~\ref{req:ends} is used only for the second theorem.
+
+For clarity, the signed comparison is needed with the following order of operations. Hold the integer pins and profiles fixed during completion on the other raw variables. Apply raw accretivity before the new pin multiplier. After elimination use the projected margin in Section~\ref{sec:pin} on the remaining pin block, with the unused real profile precision. Require the real exclusions, translated lattice bounds and analytic estimates of Input~\ref{in:real} uniformly at those pins. Include \eqref{eq:packet} in the resulting precision before completing the two pin lists. Its absolute cost is at most $\exp(CP^{41/2})$, absorbed by the $P^{21}\log P$ exclusion. The dimension cost $O(M^3\log P)$ is smaller than $P^{41/2}$, so a positive projected margin controls the pin tail even with fixed polynomial insertions. Require the same nonzero lattice frequency bounds and polynomial completion through four marks, including the smoothed and reconstructed tests below. At fluctuation order $j$ and mark count $l$ the polynomial degree is at most $3j+l$. With the bound $P^{220l-1300j}$ on omitted orders, the next allowed orders after the connected tree for $l=2,3,4$ are $2,3,4$, respectively. Even the fourth remainder times $J/h^2$ tends to zero. These are relative estimates with the appropriate empty sum. No lower bound on the absolute probability of preparing a state follows.
+
+\section{A tidal measurement at two times}\label{sec:reading}
+
+Use the ten-area charts to assign one squared edge perturbation per edge. In each simplex determine the piecewise constant metric change $K$ by its ten contractions on the reference edges. Use the same straight union owners on both measurement regions. Throughout, metric and curvature tests contract using $\bar g$ in the prescribed laboratory. Take the Taylor jets at zero or bounded extensions agreeing on the smaller stationary aperture. Only the first two jets of a curvature reading enter the limits below.
+
+For a product of tagged readings, insert each on its indicated copy in the numerator of \eqref{eq:moment}. A real bra reading enters by conjugating that copy. The $X_1,X_2$ derivatives always act on the ket. Extract the multilinear coefficient of the logarithm with one scalar per insertion, setting all unused sources to zero. In particular $\kappa_2$ subtracts the product of the two one-point readings before rescaling.
+
+For a compact unit mollifier write $\check\rho_\delta(X)=\rho_\delta(-X)$. With $F$ now denoting the actual test (possibly $F_r$), put
+\begin{align}
+ O_E(F)&=\langle F,\Ric(\bar g+\rho_{L^{-2}}*K)\rangle,\qquad
+ F_0=\check\rho_{L^{-2}}*F,\\
+ \boxw&=\partial_t^2-\Delta,\qquad B_F=\chi G_{\rm ret}F_0,\qquad
+ F_L=F_0-\boxw B_F .\label{eq:window}
+\end{align}
+Here $G_{\rm ret}$ inverts $\boxw$ componentwise and $\chi$ decreases smoothly from one to zero on $|t-T_0|\le1/r$, $T_0=D/200$, with fixed rescaled shape. The last test is supported where the switch changes. The spherical wave formula confines it to $||x|-T_0|\le C_F/r$.
+
+Reconstruct a linear field $P_hK$ from the electric components $e_{ij}=(\Cur(\rho_{L^{-6}}*K))_{itjt}$, spatially cut off at distance $2\sqrt D$ from the sphere of radius $T_0$ and unchanged through $\sqrt D$. Use a smooth unit-integral weight $w$ supported in $|t-T_0|<1$, even for dilated tests. With $\Pi_q$ spatial transverse traceless projection, define
+\begin{equation}\label{eq:recon}
+ \widehat{P_hK}(t,q)=\frac{2\zeta(k)}{k^2}\Pi_q\int\widehat e(z,q)
+ \left(2w(z)\cos k(t-z)-\frac{w'(z)}k\sin k(t-z)\right)\dd z .
+\end{equation}
+Set the temporal components to zero. Use a smooth window supported on $[L^{-1/4},L^{1/4}]$, one between twice the lower and half the upper bound. On a free transverse traceless wave $\hat e=k^2\hat f/2$. Average the value and time-derivative propagation formula against $w$ and integrate the derivative term by parts. This gives the factor two on the cosine and the minus sign on $w'$. The inverse is only needed on the two fixed incident bands.
+
+With a bar on a symmetric tensor denoting trace reversal, set
+\begin{equation}\label{eq:late}
+\begin{split}
+ O_L(F)={}&\langle F_L,\Cur K\rangle
+ -\langle\Cur^*B_F,\overline{G''[P_hK,P_hK]}\rangle\\
+ &+\tfrac12\langle F,\Ric''[P_hK,P_hK]\rangle .
+\end{split}
+\end{equation}
+The last two integrals use a computed field. They read no earlier spins. In laboratory units $p/M=1/6-29t/D-(1,1,1)\cdot x/(6D)$ in the active parent. On this shell $|x|\le T_0+o(D)$, since $\mu^{-1}=o(\sqrt D)$. Thus the limiting interval lies inside $(0,1/32)$ with a fixed margin. The collision has $p/M=1/6$. This proves the required separation of the regions even with the full reconstruction stencils. The last layer is internal to the spacetime calculation.
+
+\subsection{The complex covariance}
+For a real test $F$ let $f=\Cur^*F$ and restrict its spatial components by
+\begin{equation}\label{eq:sheet}
+ a_F(q)=\Pi_q\widehat f_{\rm spatial}(s|q|,q),\qquad
+ \widehat f(\omega,q)=\int e^{\ii\omega t-\ii q\cdot x} f(x,t)\,\dd^4X .
+\end{equation}
+The adjoint is conserved and has a quadratic Fourier zero at the origin. We first give the argument with $Y=0$ at the level of the regular inverse. For the extension \eqref{eq:squeeze} put $b_F=S^{-1}a_F$.
+
+\begin{requirement}[Radiative and dual estimates]\label{req:ann}
+Use the Hessian $H$ with the charges of \eqref{eq:add}, before the pin update. For a linear mark $n$ of $Z_i(F_r)$ assume it kills motions and $\|n\|\le C h r$. In the loss dual norm $\sup_{p(v)\le1}|n^\top v|$ on the regular section, $p(v)^2=\operatorname{Re}(v^*Hv)$, require the following bounds, or the same bounds on the inverse tests used below with bounded loss and bounded private residual.
+\begin{enumerate}
+\item Below $C_0\mu$ the bound is $C(\mu/r)^{3/2}+o(1)$. On dyadic annuli $u$ above this range it is $C_N(u/r)^3(1+u/r)^{-N}$ plus summably vanishing errors, with vanishing tails above $L$. The difference of the two linear readings tends to zero in this norm. Off the radiative transverse traceless part of a retained annulus the weak Einstein tests give $o(1)$.
+\item On any fixed compact annulus in $u/r$, require the weak retarded and advanced lift equations with their common exit matching. For the trial below, after subtracting the continuum source and profile work, the error against the inverse tests $H^{-1}n$ and $R_b B^\top v$, $\|v\|\le1$, is bounded up to slack by
+\[
+ h\sqrt{D/\mu}(1+h\sqrt D Q^{3/2})+
+ h^2\sqrt{D/\mu}(Q^{3/2}+\sqrt{Q/T}+1)+
+ \sqrt b\,h^{-1}\sqrt{D/\mu}.
+\]
+Require the lifted readings to agree with their continuum pairings to $o(1)$, the grid cross terms to be rapid on these annuli when $r/\mu\to\infty$, and the matched lifts to miss the selected past slots. Assume uniform loss and private bounds for those inverse tests and that loss controls the selected spin list.
+\end{enumerate}
+\end{requirement}
+
+For the matched lift statement the required residual is a weak equation. Write $A_\pm$ for the advanced lifts with the indicated profiles and $T_r$ for the common retarded lift. They are the sampled metric variations with their private stationary lifts and open angle variations. For the combination $V_f=A_+(u)-T_r(u)-A_-(z_S)$ below, require that $t^\top(HV_f-\ii n_-(F))$ after the leading coefficient work is bounded by the displayed error, for the indicated tests $t$. In particular the common exit variations must agree before applying this equation. These assumptions concern deterministic linear equations and frequency tails. In particular a bounded dual norm alone cannot fix the two-point answer. The last term in the displayed error is $O(L^{-64/5}\sqrt{1+\log L})$ and all three terms vanish.
+
+\begin{proof}[Proof of \eqref{eq:covmain}]
+The dyadic bound is summable at both ends for $N>3$. The continuum bound follows from the quadratic zero and rapid decay in \eqref{eq:sheet}. By the centered counting Cauchy--Schwarz inequality and the low bound we may retain a compact annulus in each test's own scale, then exhaust these annuli. On them the opposite frequency sheet must be kept.
+
+Complexify the real labels as pairs $(a,\bar a)$ with second momentum reversed. For pairs define
+\[
+ \Omega(x,y)=\int(x_2:y_1-x_1:y_2)\rho(q)\,\dd q .
+\]
+The sine kernel of $l_A-l_R$ gives $\int g:(l_A-l_R)u=\ii\Omega(u,g)$ on the two sheets, writing the lifts here as functions of their conserved currents. Indeed the two exponentials in the sine give opposite signs and the factor $4/\gamma$ gives the weight in \eqref{eq:norm} with the indicated choice of sheet. The extension of $S$ preserves $\Omega$ by evenness and $\cosh^2-\sinh^2=1$.
+
+Choose the synthesized current $z_S$ with pair $S(b_F,0)$ and put $u=f-z_S$. Its pair is $S(0,\bar b_F)$ up to rapid errors. For $c_F=\Bdy^*b_F$, the plus profile $(\bar c_F,-\ii\bar c_F)$ generates the latter sheet because its two combinations are $0,2\bar c_F$. With the full phase removing symmetric retarded work, the coefficient equation against any real radiative reset $d$ reduces to
+\[
+ \tfrac14\{c_F^*(d_x-\ii d_y)
+       -\N(b_F,\Bdy(d_x-\ii d_y))\}=0 .
+\]
+Use the conjugate profile on the minus lift. If the currents match only on the sheets, include the clamped correction for $u-\overline{z_S}$ in the advanced lift. It has zero radiation to rapid accuracy. Its weak work is included in Estimate~\ref{req:ann}. The trial is the plus advanced lift of $u$, less the common retarded lift of $u$ and the minus advanced lift of $z_S$. Its plus bulk source cancels and its remaining source is $\ii n_-(F)$. For $g=\Cur^*H_{\rm test}$, test against the inverse of $n_+(H_{\rm test})$ and use symmetry. The result is
+\[
+ \ii n_-^\top H^{-1} n_+
+ =\int g:(l_A-l_R)u+o(1)
+ =\ii\N(b_F,b_{H_{\rm test}})+o(1).
+\]
+Testing instead on $R_b B^\top v$ gives $B R_b n=o(1)$ uniformly on unit $v$, since the trial misses the pins. Exhaustion extends this to both readings. Thus the correction
+$-(B R_b n)^\top K_b(B R_b n')$ in \eqref{eq:wood} vanishes. The signed completion leaves only the linear jets at this order. This proves the formula with $b_F$ in place of $a_F$ and hence \eqref{eq:covmain} at $S=1$.
+\end{proof}
+
+The distinction between bounded and vanishing pin traces is essential. For $R_b=1$, $B=(1,0)$ and $Y_d=1$ on this single test slot, the covariance of the first coordinate drops from one to one half. Also, with a nonzero squeeze the symmetric covariance can change at $r\asymp\ell$ while the skew form is preserved. The mixed response below therefore cannot select the vacuum.

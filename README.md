@@ -4,17 +4,17 @@
 
 **Jan Erik Sola Foss** · Six main papers · [21 technical studies](studies/README.md) · [Verification guide](shared/README.md)
 
-Can a Lorentzian spin foam reproduce the interaction of four gravitational waves? The two newest papers study what changes when the incoming state carries the excitations, the final geometry is freely summed, or several regions are joined. The other papers examine curvature under subdivision, correlations under refinement, convergence of spin sums and the information in a quantum four-simplex.
+Can a single incoming state reproduce both the fluctuations of the gravitational vacuum and the interaction of gravitational waves? The lead manuscript tests these predictions on a prepared Lorentzian EPRL family. The other papers study four-wave interactions, curvature under subdivision, correlations under refinement, convergence of spin sums and the information in a quantum four-simplex.
 
 ## Main results
 
-### [Einstein Four-Wave Scattering from Incoming Quantum States in Lorentzian EPRL Spin Foams](papers/graviton-vacuum-fluctuations-and-nonlinear-einstein-dynamics/README.md)
+### [Graviton Vacuum Fluctuations and Nonlinear Einstein Dynamics from Lorentzian EPRL Spin Foams](papers/graviton-vacuum-fluctuations-and-nonlinear-einstein-dynamics/README.md)
 
-**[PDF](papers/graviton-vacuum-fluctuations-and-nonlinear-einstein-dynamics/einstein-four-wave-scattering-from-incoming-quantum-states-in-lorentzian-eprl-spin-foams.pdf)** · 22 December 2026 · Draft for mathematical review · [Supplement](papers/graviton-vacuum-fluctuations-and-nonlinear-einstein-dynamics/supplement/README.md) · [Proof guide](papers/graviton-vacuum-fluctuations-and-nonlinear-einstein-dynamics/supplement/review.md)
+**[PDF](papers/graviton-vacuum-fluctuations-and-nonlinear-einstein-dynamics/graviton-vacuum-fluctuations-and-nonlinear-einstein-dynamics-from-lorentzian-eprl-spin-foams.pdf)** · 22 December 2026 · Draft for mathematical review · [Supplement](papers/graviton-vacuum-fluctuations-and-nonlinear-einstein-dynamics/supplement/README.md) · [Proof guide](papers/graviton-vacuum-fluctuations-and-nonlinear-einstein-dynamics/supplement/review.md)
 
-**Under stated hypotheses, two incident excitations and two late curvature readings recover the Einstein four-wave tree with the final geometry freely summed.** The coefficient survives composition for most placements of cuts in two specified bands. The joint estimates on a single geometric family remain open.
+**Under joint hypotheses, one prepared amplitude yields the complex free graviton covariance, the mixed second-order Einstein response and the Einstein four-wave tree.** The incoming state prescribes the vacuum spectrum. The first two readings can be reconstructed in the last layer. The scattering detectors remain in the laboratory.
 
-Pages 1–2 state the main results. Section 9 derives a separate reconstruction from position measurements at eleven strengths and bounds how accurately the incident states can be recovered after recording the results.
+A separate argument removes the strong interior displacement penalty for scattering. With additional localization estimates, the remaining Gaussian can act on vertex displacements alone. The uniform estimates still require joint verification on one family.
 
 ### [Recovering the Einstein Four-Wave Interaction in Lorentzian EPRL Spin Foams](papers/einstein-four-wave-interaction/README.md)
 
@@ -65,7 +65,7 @@ The [study index](studies/README.md) groups 21 studies by topic. The [publicatio
 <details>
 <summary>Reproduce the calculations with Julia</summary>
 
-Run `julia --startup-file=no shared/verify.jl` from the repository root with Julia 1.12.3. The [verification guide](shared/README.md) distinguishes fresh calculations from checks of archived data. The [incoming-state](papers/graviton-vacuum-fluctuations-and-nonlinear-einstein-dynamics/supplement/README.md), [fixed-mean four-wave](papers/einstein-four-wave-interaction/supplement/README.md), [spectral gap](papers/refinement-growth-and-spectral-gap/supplement/README.md) and [Regge](papers/curved-regge-response/supplement/README.md) supplements list additional checks to run separately.
+Run `julia --startup-file=no shared/verify.jl` from the repository root with Julia 1.12.3. The [verification guide](shared/README.md) distinguishes fresh calculations from checks of archived data. The [vacuum and dynamics](papers/graviton-vacuum-fluctuations-and-nonlinear-einstein-dynamics/supplement/README.md), [fixed-mean four-wave](papers/einstein-four-wave-interaction/supplement/README.md), [spectral gap](papers/refinement-growth-and-spectral-gap/supplement/README.md) and [Regge](papers/curved-regge-response/supplement/README.md) supplements list additional checks to run separately.
 
 [Notebook inventory](shared/inventory.md)
 

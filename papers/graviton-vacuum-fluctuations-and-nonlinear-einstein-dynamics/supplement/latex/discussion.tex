@@ -1,57 +1,27 @@
-\section{Scope and priorities for review}
-
-Three comparisons enter the argument. Each changes a different part of the experiment.
-
+\section{Scope and priorities for review}\label{sec:scope}
+The common-state result and the two changes of preparation have different logical force.
 \begin{center}
 \small
-\begin{tabular}{@{}p{.19\linewidth}p{.35\linewidth}p{.36\linewidth}@{}}
+\begin{tabular}{@{}p{.21\linewidth}p{.35\linewidth}p{.36\linewidth}@{}}
 \toprule
-Result & What varies & What agrees in the limit\\
+Result & Preparation & Controlled quantity\\
 \midrule
-Theorem~\ref{th:one} & The scale of refinement and the spin penalty & The freely summed response and the Einstein tree\\[3pt]
-Theorem~\ref{th:many} & The positions and number of cuts within two bands & The composed and single-region coefficients on the good sets\\[3pt]
-Theorem~\ref{th:position} & The strength of a late position measurement & The extrapolated coefficient and the response without the array\\
+Theorem~\ref{th:joint} & Both quadratures, full phase, grid and remote packet & Complex covariance, mixed curvature and separated fourth on common good lists\\[3pt]
+\shortstack[l]{Theorem~\ref{th:whole} and\\Proposition~\ref{prop:motion}} & Single owners, no strong rows, optionally only a displacement weight & The laboratory fourth. Its detectors have not been transferred to the exit.\\[3pt]
+Theorems~\ref{th:one}--\ref{th:many} & Simpler input, including $\lambda=0$ & Scattering with a freely summed exit and composition in two bands\\[3pt]
+Appendix~\ref{sec:measurement} & Simpler input with additional position probes & Reconstruction at eleven strengths and a conditional recovery bound\\
 \bottomrule
 \end{tabular}
 \end{center}
 
-In particular $K_4$ in \eqref{eq:moment} uses negative late marks on the ket. The algebraic $K(0)$ in Section~\ref{sec:measurement} uses real marks averaged between histories. The comparison identifies their leading coefficients by frequency support. It does not identify their finite-mesh values. The calculation neither selects a vacuum dynamically nor determines Newton's constant.
+The most important open verification is simultaneous realization on one explicit family. Three checks can change the interpretation. First, verify that the full real exclusions, parity classes and relative empty estimates survive the enlarged grid and the sparse pins. Second, test the incoming moment comparison and charged spectral support through both ends. The filtered remainder in \eqref{eq:twoproduct} is needed even with exact leading waves. Third, verify the low-frequency grid and the moving annuli together. An equation for the source alone leaves free radiation undetermined.
 
-Joint verification on an explicit repeated family is the priority.
-\begin{enumerate}
-\item Verify loss, phase and parity exclusions on the rounded grids. The stationary tree requires relative control of this signed sum.
-\item Test the entrance flux and both transmitted equations on the templates used for the volume estimate. Without $L^{-21}$, the common line in \eqref{eq:obstruction} can matter.
-\item Check uniformity of exterior transport, chart acceleration and the internal inverse under the layer metrics. The single-region limit does not need this extension.
-\item Check the retarded lift \eqref{eq:patchres} and the signed comparison with pointer loss. The feedback bound also requires uniform code moments and an invertible Gram with bounded inverse.
-\end{enumerate}
-
-The interaction theorems exclude exceptional placements, overlapping directions, cuts through the collision and unrestricted apertures. We do not compare absolute empty returns across products. Scattering means a separated response at tree order with prescribed free radiation density and boundary data. A physical scattering matrix, unitarity and an interacting continuum theory remain open.
+The prescribed vacuum density, the option of a squeezed input and the chosen frame are physical restrictions. The conclusions give no intrinsic prescription for the remaining displacement width. They do not determine an absolute success probability, Newton's constant, unitarity or a finite-coupling scattering matrix.
 
 \paragraph{Reproducibility.}
-The \href{https://github.com/JanErikFoss/quantum-gravity/tree/feb7ebf6ed076d722cf95f18f1212813ff9d1b8b/papers/einstein-four-wave-scattering/supplement}{companion archive and replay guide} are fixed at Git revision\par\noindent
-\texttt{feb7ebf6ed076d722cf95f18f1212813ff9d1b8b}.
-Extract \texttt{supplement/controls.zip} and follow the guide from the extracted \texttt{113-bulk-tensors} directory. The 33 programs passed 24,621 assertions in single-threaded Julia 1.12.3. They check finite identities, geometric margins and scale arithmetic. The uniform estimates still require proof.
+The \href{https://github.com/JanErikFoss/quantum-gravity/tree/1bd923a8e6c23907333fe781ca944b6487494345/papers/graviton-vacuum-fluctuations-and-nonlinear-einstein-dynamics/supplement}{companion archive and replay guide} are fixed at Git revision\par\noindent
+\texttt{1bd923a8e6c23907333fe781ca944b6487494345}.
+Extract \texttt{supplement/controls.zip} and run the documented entry points in \texttt{113-bulk-tensors}. The 71 programs passed 41,232 assertions in single-threaded Julia 1.12.3. They check finite identities, signs, examples and scale arithmetic. They do not certify the uniform hypotheses.
 
 \paragraph{Authorship and review.}
 Jan Erik Sola Foss used GPT-6.3 extensively through OpenAI Codex for mathematical development, computational checks and preparation of this manuscript. The arguments await independent specialist review.
-
-\begingroup
-\small
-\begin{thebibliography}{9}
-\bibitem{first} J. E. S. Foss,
-\emph{Recovering the Einstein Four-Wave Interaction in Lorentzian EPRL Spin Foams. A fixed-mean response and its realization on a prepared family},
-\href{https://www.alphaxiv.org/abs/2612.lorentzian-eprl-einstein-four-wave-interactionv2}{alphaXiv, version 2}, 21 December 2026.
-\href{https://github.com/JanErikFoss/quantum-gravity/blob/166b7b02532eb40ec60128d4dcc578f4d1fbc455/papers/einstein-four-wave-interaction/recovering-the-einstein-four-wave-interaction-in-lorentzian-eprl-spin-foams.pdf}{Fixed PDF}
-and \href{https://github.com/JanErikFoss/quantum-gravity/tree/d27dbdd91794241f70cb98fcdbdf274d6ac58424/papers/einstein-four-wave-interaction/supplement}{source and checks}.
-\bibitem{eprl} J. Engle, E. Livine, R. Pereira and C. Rovelli,
-\emph{LQG vertex with finite Immirzi parameter}, \AR{0711.0146}.
-\bibitem{barrett} J. W. Barrett, R. J. Dowdall, W. J. Fairbairn, F. Hellmann and R. Pereira,
-\emph{Lorentzian spin foam amplitudes: graphical calculus and asymptotics}, \AR{0907.2440}.
-\bibitem{han} M. Han and T. Krajewski, \emph{Path integral representation of Lorentzian spinfoam model, asymptotics, and simplicial geometries}, \AR{1304.5626}.
-\bibitem{bianchi} E. Bianchi and Y. Ding, \emph{Lorentzian spinfoam propagator}, \AR{1109.6538}.
-\bibitem{rovelli} C. Rovelli and M. Zhang, \emph{Euclidean three-point function in loop and perturbative gravity}, \AR{1105.0566}.
-\bibitem{continuum} M. Han, \emph{Einstein equation from covariant loop quantum gravity in semiclassical continuum limit}, \AR{1705.09030}.
-\bibitem{review} S. K. Asante, B. Dittrich and S. Steinhaus, \emph{Spin foams, refinement limit and renormalization}, \AR{2211.09578}.
-\bibitem{gw} M. Gregoratti and R. F. Werner, \emph{On quantum error-correction by classical feedback in discrete time}, \AR{quant-ph/0403092}, \href{https://arxiv.org/pdf/quant-ph/0403092#page=8}{Proposition 4}.
-\end{thebibliography}
-\endgroup

@@ -1,0 +1,169 @@
+\section{The fourth derivative on the completed state}\label{sec:four}
+
+Agreement of two states in norm does not bound the fourth derivative after multiplication by $J/h^2$. We track separately the change of the internal inverse, the new vertices and the weakly penalized displacements.
+
+\begin{requirement}[Pair forces on the enlarged preparation]\label{req:four}
+Use the regular comparison of Input~\ref{in:wave} on the actual four external columns $x_i=R'm_i$. Denote by $j$ any one of their six pair forces before adding the explicit cost jets. Require the following estimates uniformly in the allowed layers.
+\begin{enumerate}
+\item Let $R_0$ be the uncharged regular inverse before the pin update. Assume
+\begin{equation}\label{eq:pairhyp}
+ \|R_0 j\|_{\rm spin}\slk L^{87/10},\qquad
+ \|B R_0 j/h\|\slk L^{-27/200},\qquad
+ \|B R_b\|_{\rm spin\ force}\slk M^{3/2}.
+\end{equation}
+The second bound concerns the trace of the divided solution on the entire selected list. It requires the exterior transport and its mixed accelerations even when the predicted packet vanishes there. Use the same regular bounds for the divided force tests of Estimate~\ref{req:cone}.
+\item On each external column assume counting norms $\|x_i\|_2\slk L^{29/2}$, $\|x_i\|_4\slk L^{3/2}$, $\|x_i\|_\infty\slk L^{-6}$ on the local cost slots and
+$\|B x_i\|+\|L_e x_i\|\slk L^{-21}$. Require the incoming and exit loss estimates of Sections~\ref{sec:trace}--\ref{sec:terminal} for the enriched profile reset, including the remote selected stars. In particular the change of the full local fit list due to the packet costs $\slO(L^{-21})$ in two-norm. Assume bounded local chart derivatives with bounded stencil overlap.
+\item For unit spin-energy motions harmonic near the detectors, use the ordered mark, smooth drive and one-fit estimates of Sections~\ref{sec:terminal} and~\ref{sec:release}. Their work, including the explicit weak pair force, is $\slO(L^{-42})$ apart from the two-fit product $\sum_v |V_v|d_i(v)d_j(v)$, where $d_i$ majorizes the local linear fit errors. Use the depth and distance estimates there on the unchanged metric. On the full clamped subspace require $\|A^{-1}U^\top j/h\|\slk L^{-1/2}$ and the divided second jet bound $\slO(L^{-11/2})$ for the retained strong rows.
+\end{enumerate}
+\end{requirement}
+
+These are stronger requirements than testing the pair $12$ against one compact row. They do not assume smallness of the full exchange with the weak inverse.
+
+\subsection{Regular exchange and contact}
+Using \eqref{eq:resolvent} and $b M^3=o(1)$ first absorbs the regular spin perturbation. The change of a scaled exchange is bounded by $b h^{-2}L^{87/5}=L^{-48/5}$ up to slack. In the second bound of \eqref{eq:pairhyp} restoration costs at most $bM^{3/2}L^{87/10}/h=L^{-49/5}$. Thus \eqref{eq:wood} changes each scaled exchange by
+\[
+ -(B R_b j/h)^\top K_b (B R_b \widetilde j/h)=\slO(L^{-27/100}).
+\]
+The additional spin solution has norm at most $\slO(M^{3/2}hL^{-27/200})$. We can still use $L^{87/10}$ for the regular spin norm.
+
+A quadratic function of raw spins need not be quadratic in the straight chart. For a zero-centered map $a$ and a symmetric weight, the fourth derivative of $a^\top Y a/2$ contains three second-by-second and four first-by-third products. The three wave jets of the straight weak cost map are bounded by $L^{29/2},L^3,L^{-3}$ up to slack by the two four-norms and one supremum. On the selected raw list the corresponding bounds are $L^{-21},L^{-42},L^{-18}$. For the second bound the area remainder starts with two linear edge owners. For the third, one second owner costs $L^3$ and the other linear owner costs $L^{-21}$. This gives the scaled contact bound
+\[
+ h^{-2}\big[b(L^6+L^{23/2})+L^{-39}\big]=o(1).
+\]
+The cubic has three orderings. A unit test on the first derivative of the selected map costs two small wave factors. A unit test on its second derivative still leaves one small linear owner and one small pin. For the weak map the mixed product of a wave and unit test costs at most $L^{-6}$, paired with $L^{29/2}$. Thus the additional pair force $q$ has norm $\slO(L^{-42}+b L^{17/2})=\slO(L^{-42})$. Its regular exchanges cost
+\[
+ h^{-2}\big(L^{-42} L^{87/10}+M^3 L^{-84}\big)=O(L^{-53/10})
+\]
+up to slack. Motion tests still require the marked Hessians in \eqref{eq:current}. A selected past triangle has fixed edge lengths along an interior displacement, so its area remainder and its first differential vanish along that flat path. This prevents an extra raw past force from appearing in a mixed motion derivative.
+
+\subsection{One list of cuts for all three measurements}
+For a unit common exit motion the depth estimate gives a bound $C_{\rm sl}/(1+d_f)$ at distance $d_f$ from the exit. The squared fit mass in the bulk is $\slO(\eta^2)$ and on the active plane through depth $r_0$ it is $\slO(\eta^2 r_0/M)$. Dyadic summation gives $\slO(\eta^2/M)=\slO(L^{-42})$, including the logarithm. The remote squared mass and the squared error from the changed packet each cost $\slO(L^{-42})$. Apply $2|ab|\le |a|^2+|b|^2$ to the enlarged majorants. The common exchange is therefore $\slO(L^{-84}/(bh^2))=\slO(L^{-1})$.
+
+For internal releases fix the four columns before changing the list. This is possible because their first marks kill motions and the additive metric is unchanged. For the columns before the packet change take a fixed positive squared fit sum $B_v$ with $\sum_v B_v\slk\eta^2$. Put
+\[
+ t_a=\sum_v\frac{B_v}{1+|p(v)-a|}.
+\]
+For an energy-unit motion released on a list $I$ the distance bound and the Lipschitz bound on $p$ give a pair norm $\lesssim_{\rm sl} L^{-42}+\sum_{a\in I}t_a$. In particular a global change of fit norm $L^{-21}$ suffices even if concentrated at one cut. Summing the kernel over levels costs $O(\log M)$ per vertex. The average of $\sum_{a\in I}t_a$ over $m_0$-subsets is therefore $\slO(m_0\eta^2/M)$. Discard lists where this sum exceeds $L^{-83/2-\xi_0}$, $0<\xi_0<1/2-\theta$. Including the close pairs, the discarded fraction among all subsets is
+\[
+ \slO(L^{\theta+\xi_0-1/2}+L^{2\theta-10}).
+\]
+On the remaining lists the scaled released exchange is $\slO(L^{-2\xi_0})$.
+
+Projection off these motions adds at most $\slO(ML^{-83/2-\xi_0}/h)$ to the divided retained displacement. The additional force $q$ costs $\slO(ML^{-42}/h)$. Thus the retained divided displacement $d_0$ is still $\slO(L^{-1/2})$. For retained Gram $A_0$ and divided second chart derivative $\Delta_0$, the combined scaled strong exchange and contact on a split is
+\[
+ (d_0-\tau\Delta_0)^\top(\tau 1+b A_0^{-1})^{-1}
+        (\widetilde d_0-\tau\widetilde\Delta_0)
+       -\tau\Delta_0^\top\widetilde\Delta_0 .
+\]
+This follows by differentiating the squared strong row and completing its block in \eqref{eq:inv}. The inverse is bounded by $1/\tau$, so the expression is $\slO(L^{-1/4})$. Substituting in Lemma~\ref{lem:fourth} proves \eqref{eq:fourmain}. The estimates of the lower derivatives apply on every retained list and the packet and denominator have not been changed. This completes the proof of Theorem~\ref{th:joint}.
+
+\section{Scattering without strong interior penalties}\label{sec:whole}
+
+Here we change the experiment. Keep the incoming state, fixed real apertures and common exit. For each charged triangle choose a single incident simplex, recover its squared edge deviations $v$ by the ten-area inverse, and use the straight cost coordinate $u_f=A_f'(0)v$. Supply rounded values at frozen slots. This amounts to subtracting the nonlinear remainder of the area in that simplex. It may change the cost away from compatible metrics. Apply the whole additive $\D$ once per history in these coordinates. Set the list of strong rows empty. The determinant in \eqref{eq:add} is then one. This removes an actual term in the exponent and changes the inverse on all clamped displacements to $A^{-1}/b$ in nodal coordinates.
+
+Smoothly crop the late electric weights to disjoint tubes around the two outgoing directions in $(x/T,t/T)$, with fixed positive angular margins. Take each crop equal to one on the stationary directions of its own support, vanishing outside $|x|\le2t$ and off the enlarged tube. On the discarded portion the phase gradient in $q$ is bounded below by a positive multiple of $T$ for the fixed annular data. Repeated integration by parts makes each discarded coefficient rapid. This comparison applies to stationary jets with polynomial bounds. Apply the signed completion to the cropped marks themselves, without dividing a bare tail estimate by the empty return.
+
+Use the periodic interior and active end planes of the preceding calculation. Require the same signed completion, regular pair and common exit estimates for the changed chart, including the uniform real sweep, lift and inverse hypotheses. No part of the proof of Theorem~\ref{th:joint} at order two or three is invoked. The new issue is the size of each complementary pair on the full clamped space.
+
+\subsection{End estimates and concentration}
+We state the additional local estimates in a form separating the two physical ends from the interior. Write $\Lambda$ for the local real loss rows before private elimination, including incoming center errors and the matched exit tuples. Omit the artificial spin weights, the packet and the profile precision. Require $\Lambda^\top\Lambda\le C\operatorname{Re}H_0$ and zero work on paired developments and matched compact metric lifts. For $y=R_0m_i$ and a unit loss test $u_0$ the reciprocal $t=R_0\Lambda^\top u_0$ has bounded loss by testing its equation against $t^*$. Use the same regular estimate $\|t\|\slk M^{3/2}$ as in Section~\ref{sec:trace}.
+
+\begin{requirement}[Both caps and the detector patches]\label{req:ends}
+Use the following estimates for the full local list. The velocity norm is $\|V\|_A$. A unit velocity has $\|V\|_4\lesssim1$ and bounded mesh gradient in two-norm.
+\begin{enumerate}
+\item Require the period reduction of the tested residual to a local list $a_i$ and a finite set of incoming moments of $t$, of maximum magnitude $I(t)\slk1$. With $v_i$ the smooth matched trial for $\ii y$ and $y_b=R_bm_i$, require
+\begin{align}
+ |u_0^\top(\Lambda y-a_i)|&\slk L^{-21}+L^{-20}I(t),&
+ |t^\top\D v_i|&\slk L^{30}+L^{36}I(t),\label{eq:recip}\\
+ |t^\top\D(\ii y_b-v_i)|&\slk L^{63/2},&
+ \|\Lambda(x_i-y_b)\|_2&\slk L^{-21}.\nonumber
+\end{align}
+On fixed stencil enlargements assume $\|a_i\|_4\slk h^2$ and $\||a_i||a_j|\|_{4/3}\slk h^3$ for distinct packets. The local fits factor through these loss lists and the internal equations by bounded finite-range maps, with explicit smooth mark terms satisfying the same bounds and remaining two-norm error $\slO(L^{-21})$.
+\item On the active incoming lattice use $P_\delta=\psi\,1_{|\vartheta|\le\delta}\psi$, $\delta=L^{-7}$, on the first $4\lceil\log^2(2+M)\rceil$ normal layers with a fixed stencil buffer. The middle factor is the three-dimensional tangential Fourier projection and $\psi$ a smooth lateral plateau with interior margins. Extend by zero elsewhere. Require $I(t)\slk L^{-13/2}$ for $u_0=(1-P_\delta)w$, $\|w\|\le1$. This is a filtered version of the entrance moment hypothesis, with the applied private forces retained.
+\item Take two disjoint buffered detector patches in $(x/T,t/T)$, each missing the other three wave tubes there. Assume the propagated upper frequency cutoff and off-cone control on the actual columns there. Specifically for $j\ne i$ on patch $i=3,4$, require
+\[
+ \|d_j\|_2\slk L^{-21},\quad \|d_j\|_4\slk L^{-113/4},
+ \quad \|x_j\|_2\slk L^9,\quad \|x_j\|_4\slk L^{-6}.
+\]
+Use the smooth and one-fit work bounds of Estimate~\ref{req:four} for velocities harmonic on the detector patches. For a compact velocity on patch $i$ require the ordered mark identity with the two stencil bounds in \eqref{eq:rough} below. For the other pair require the local one-fit bound by the applied weak drive times the four-norms of velocity and opposite wave. These estimates must include the marked Hessian and the acceleration of the chart.
+\end{enumerate}
+\end{requirement}
+
+Two features of \eqref{eq:recip} matter in an audit. At the future plane eliminate the purely normal second derivative \emph{before} differentiating a cutoff. In a constant Lorentz rest frame, time index $0$, the exact identity is
+\[
+ R'_{0i0j}=\sum_{k\ {\rm spatial}}R'_{kikj}-G'_{ij}
+                   +\tfrac12\delta_{ij}\operatorname{tr}_{\bar g}G' .
+\]
+It follows by contraction on slots one and three and trace reversal. Every remaining curvature derivative has at least one tangential factor, which kills the nominal future cutoff. Dropping the Einstein term would lose a normal variation. At the entrance a smooth packet test $w$ supported inside the plateau with first period differences $\slO(h)$ has $\|(1-P_\delta)w\|_2\slk h/\delta=L^{-7}$ by Plancherel. Applying this to contracted private equations permits fixed tangential shifts. It cannot be applied pointwise to the full profile transpose. Transferring this gain through the normal pivot to the moment bound is an explicit hypothesis.
+
+\begin{proof}[Proof of Theorem~\ref{th:whole}]
+Write $e_i=\Lambda x_i-a_i$. The resolvent gives $u_0^\top\Lambda(y_b-y)=-b\,t^\top\D y_b$. By \eqref{eq:recip}, $bL^{36}=L^{-19}$ and the filtered term improves to $bL^{30}$. The trial error is $\slO(L^{-47/2})$. Thus
+\[
+ \|e_i\|_2\slk L^{-19},\qquad \|(1-P_\delta)e_i\|_2\slk L^{-21}.
+\]
+The three-dimensional Fourier volume bound gives a two-to-infinity norm $O(\delta^{3/2})$ and hence a two-to-four norm $O(\delta^{3/4})$. Multiply on both sides by the cutoffs and sum fourth powers over layers. It follows that $\|P_\delta e_i\|_4\slk L^{-97/4}$. Idempotence of the masked operator is unnecessary.
+
+The fit list is consequently bounded by a sum $A_i+B_i+C_i$ with the $a_i$ bounds for $A_i$, $\|B_i\|_2\slk L^{-21}$, $\|C_i\|_2\slk L^{-19}$ and $\|C_i\|_4\slk L^{-97/4}$. H\"older gives
+\begin{equation}\label{eq:twoproduct}
+ \sum_v |V_v|d_i(v)d_j(v)\slk L^{-42}\qquad (i\ne j).
+\end{equation}
+Indeed the $A,A$ and $B,B$ terms cost $h^3$ and $L^{-42}$. The mixed $A$ terms cost at most $h^2 L^{-19}$, and $B,C$ and $C,C$ cost $L^{-181/4}$ and $L^{-173/4}$ using exponents $4,2,4$. Without the filter the product could have size $L^{-38}$, giving $L^7$ after the two ends and the inverse.
+
+Choose smaller patches with a full stiffness collar. In the $A$ inner product split the clamped space into velocities supported inside each smaller patch and their orthogonal complement. The two compact spaces are orthogonal by finite range. The complement is harmonic on the smaller patches by testing against each compact space. On it, \eqref{eq:twoproduct} and the smooth estimates give pair norms $\slO(L^{-42})$.
+
+On a compact space for detector $i$, first take a pair containing $i$ and write $g_i$ for its switched detector weight. After summation by parts the ordered mark bounds for the other leg $j$ are
+\begin{equation}\label{eq:rough}
+ C h\|g_i\|_\infty\|\nabla_{\rm mesh}V\|_2\|d_j\|_2,
+ \qquad C h^2\|\partial g_i\|_\infty\|V\|_2\|d_j\|_2 .
+\end{equation}
+The fixed annular switch gives $\|g_i\|_\infty+\|\partial g_i\|_\infty\slk L^{-1}$. The support volume and four-norm give $\|V\|_2\lesssim T/h$. The bounds are $\slO(L^{-36}+L^{-71/2})$. The complementary pair $k,l$ has no ordered mark there. Its two-fit work is at most $C\|V\|_4\|d_k\|_2\|d_l\|_4\slk L^{-197/4}$. The remaining local drive costs $bL^9 L^{-6}=L^{-52}$. A weak cubic costs at most $bL^3$ by the global four-norms and bounded overlap. The pin force kills these motions.
+
+Each split uses exactly one of each type on a compact patch. In real orthogonal bases the transpose pairing respects the same decomposition. The full scaled clamped exchange is bounded up to slack by
+\[
+ \frac{L^{-84}+2L^{-71/2-197/4}}{b h^2}
+       = L^{-1}+2L^{-7/4}.
+\]
+There is no retained strong contact. The common exit and regular terms of Section~\ref{sec:four} still apply under the stated hypotheses, proving the claim. Repeated labels could put the larger bound at both ends. They are excluded.
+\end{proof}
+
+\subsection{How much of the weak weight is needed?}\label{sec:slice}
+There is a further conditional extension of Theorem~\ref{th:whole}. On a single history let $V$ now be the spin lift of all nodal motions with just the past fixed, including the free output. In this subsection $D_s$ is the single-copy additive spin metric. Set
+\begin{equation}\label{eq:transverse}
+ C=D_sV(V^\top D_sV)^{-1}V^\top D_s,\qquad D_z=C+z(D_s-C),
+ \qquad 0\le z\le1 .
+\end{equation}
+Use $\exp(-Jb u^\top D_z u/2)$ in the single-owner chart on each history. In $D_s$-orthonormal coordinates the two forms $C$ and $D_s-C$ are complementary projections. For compatible squared edge changes $t$ the cost slots equal the reference area differential $B_A t$ exactly. At $z=0$ the multiplier is one whenever $V^\top D_s B_A t=0$. The counting sum still uses the original spin lattice. No statement of gauge equivalence is involved.
+
+\begin{proposition}[Displacement weight alone]\label{prop:motion}
+For the separated fourth, \eqref{eq:fourmain} continues to hold uniformly for \eqref{eq:transverse}, subject to the following additional localization and uniformity conditions.
+\begin{enumerate}
+\item On sufficiently small fixed apertures require the real alignment, closure, branch and full-step phase exclusions of Input~\ref{in:real} at fixed pins, using only the original boundary Gaussians and the motion norm. In detail, for $\sigma_0=P^{80}/\sqrt J$ require reconstruction of past-clamped edge data $t$ to error $O(\sigma_0)$, $\|D_z^{1/2}u\|\lesssim\sigma_0/\sqrt b$ and the available signed boost deviations of two-norm $O(\sigma_0)$. These bounds apply outside the discarded integral error, with bounded comparison frames. Each pin has a nonrim edge incident to no other pin.
+\item Use the free-output rigidity estimate
+$\operatorname{dist}(B_A t,\operatorname{ran}V)\lesssim M^5\|\delta\Theta_{\rm full}\|+\epsilon_0\|t\|$ for the complete angle list, with sufficiently small fixed $\epsilon_0$ and uniform area inverse. Require recovery of the other charts and the parity and analytic comparisons on the localized ball.
+\item Require the $O(M^3)$ regular inverse bound also with pins and profiles fixed. Use the projected margins of Section~\ref{sec:pin}. Require Estimates~\ref{req:four} and~\ref{req:ends} for the changed regular force described below, in particular the upper frequency control of the charged legs. No positive lower bound on $D_z$ on transverse spins is assumed.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+A missing angle cannot be bounded by taking a spin difference at a fixed pin. Extend the past-clamped metric by the reference metric across the entrance. In a small linking two-sphere of the selected edge, parallel transport is flat off the punctures. Join the meridians to a common base point in their boundary order. Their product is the identity, since it bounds the cut sphere. With exactly one missing factor it is determined by the others. Bounded conjugations and the small-boost chart give the same bound on that angle. Bounded incidence permits summation in two-norm. Two missing factors could be mutual inverses.
+
+For any spin list $y$, orthogonal projection in $D_s$ and norm equivalence give $\|y\|\lesssim\|D_z^{1/2}y\|+\operatorname{dist}(y,\operatorname{ran}V)$ uniformly in $z$. Apply this to $B_A t$, use the reconstruction error and absorb the small multiple of $\|t\|$. Thus
+\[
+ \|t\|\lesssim (b^{-1/2}+M^5)\sigma_0\lesssim P^{105}/\sqrt J=o(P^{-1640}).
+\]
+This supplies the spin localization at the singular endpoint. The output directions in $V$ are essential for this estimate.
+
+On paired motions $D_zV=D_sV$ on each copy. Hence the motion block and its orthogonal complement are unchanged. On the complement the perturbation is $O(b)$, so $bM^3=o(1)$ gives the inverse by a Neumann series, also at fixed pins. Together with the positive motion block this gives the bound $O(1/b)$ in spin norm for the completion. Restore the pin precision as in \eqref{eq:wood}. A small inverse change alone would not bound a determinant in growing dimension. The signed comparison always divides by the empty return at the same $z$.
+
+For clarity, if $W$ is the single-history $D_s$-orthonormal minimum lift of terminal displacements, the applied weak force on a regular column $x$ is
+\[
+       -b\{z D_s x+(1-z)D_s W W^\top D_s x\}.
+\]
+The clamped part is zero on this column. The uniformity required in part 3 includes the $O_{\rm sl}(L^9)$ bound on the second vector before multiplication by $b$ and its high-period suppression on the detector patches. These conditions keep the local drive estimate $bL^3$ in the preceding proof. The two weak denominators are still $b$ in energy units. Thus the proof of Theorem~\ref{th:whole} applies through $z=0$. There is no interchange of a singular limit with an unrestricted sum.
+\end{proof}
+
+\paragraph{Sewing a prescribed cost.}
+Even at singular precision, cutting a fixed filling need not discard any cross term. Factor the positive semidefinite weight as $\|B_0 u\|^2$ including its scale. After processing indices $E$, retain the projection of $B_{0,E}u_E$ onto the range of the remaining columns. Charge the squared norm of the orthogonal part immediately. At the next block add its columns to the retained vector and repeat. The discarded component is orthogonal to every future contribution, so induction by Pythagoras gives the exact full weight at the end. This needs the remaining column ranges in advance and extra boundary data. It establishes an identity on histories with prescribed owners, without proving physical equivalence of different fillings.
+
+\paragraph{Return to the simpler preparation.}
+The next sections prove Theorems~\ref{th:one} and~\ref{th:many} using the original two-band construction. Their dependent estimates are stated for that construction. The extensions to the enlarged state used above were required explicitly.
