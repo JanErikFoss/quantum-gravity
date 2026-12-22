@@ -1,6 +1,10 @@
-\section{The fourth derivative on the completed state}\label{sec:four}
+\section{The four-wave interaction on the prepared state}\label{sec:four}
 
-Agreement of two states in norm does not bound the fourth derivative after multiplication by $J/h^2$. We track separately the change of the internal inverse, the new vertices and the weakly penalized displacements.
+The observable is amplified by $J/h^2$. A small change of state can therefore matter. For example, mix two centered Gaussians of covariances $I\pm\eta A$ with equal weights, $A$ symmetric and $\eta$ small. Each connected fourth vanishes. After mixing, the log generating function is $|t|^2/2+\log\cosh(\eta t^\top A t/2)$. Its derivative on four distinct slots is
+\[
+ \eta^2(A_{12}A_{34}+A_{13}A_{24}+A_{14}A_{23}).
+\]
+At $\eta=\sqrt{\varepsilon}$ this can survive scaling. We therefore compare the connected derivative after the output sum, tracking the inverse, new vertices and weakly penalized displacements separately.
 
 \begin{requirement}[Pair forces on the enlarged preparation]\label{req:four}
 Use the regular comparison of Input~\ref{in:wave} on the actual four external columns $x_i=R'm_i$. Denote by $j$ any one of their six pair forces before adding the explicit cost jets. Require the following estimates uniformly in the allowed layers.
@@ -13,8 +17,8 @@ Use the regular comparison of Input~\ref{in:wave} on the actual four external co
 \end{equation}
 The second bound concerns the trace of the divided solution on the entire selected list. It requires the exterior transport and its mixed accelerations even when the predicted packet vanishes there. Use the same regular bounds for the divided force tests of Estimate~\ref{req:cone}.
 \item On each external column assume counting norms $\|x_i\|_2\slk L^{29/2}$, $\|x_i\|_4\slk L^{3/2}$, $\|x_i\|_\infty\slk L^{-6}$ on the local cost slots and
-$\|B x_i\|+\|L_e x_i\|\slk L^{-21}$. Require the incoming and exit loss estimates of Sections~\ref{sec:trace}--\ref{sec:terminal} for the enriched profile reset, including the remote selected stars. In particular the change of the full local fit list due to the packet costs $\slO(L^{-21})$ in two-norm. Assume bounded local chart derivatives with bounded stencil overlap.
-\item For unit spin-energy motions harmonic near the detectors, use the ordered mark, smooth drive and one-fit estimates of Sections~\ref{sec:terminal} and~\ref{sec:release}. Their work, including the explicit weak pair force, is $\slO(L^{-42})$ apart from the two-fit product $\sum_v |V_v|d_i(v)d_j(v)$, where $d_i$ majorizes the local linear fit errors. Use the depth and distance estimates there on the unchanged metric. On the full clamped subspace require $\|A^{-1}U^\top j/h\|\slk L^{-1/2}$ and the divided second jet bound $\slO(L^{-11/2})$ for the retained strong rows.
+$\|B x_i\|+\|L_e x_i\|\slk L^{-21}$. Require the incoming and exit loss estimates of Appendices~\ref{sec:trace}--\ref{sec:terminal} for the enriched profile reset, including the remote selected stars. In particular the change of the full local fit list due to the packet costs $\slO(L^{-21})$ in two-norm. Assume bounded local chart derivatives with bounded stencil overlap.
+\item For unit spin-energy motions harmonic near the detectors, use the ordered mark, smooth drive and one-fit estimates of Appendices~\ref{sec:terminal} and~\ref{sec:release}. Their work, including the explicit weak pair force, is $\slO(L^{-42})$ apart from the two-fit product $\sum_v |V_v|d_i(v)d_j(v)$, where $d_i$ majorizes the local linear fit errors. Use the depth and distance estimates there on the unchanged metric. On the full clamped subspace require $\|A^{-1}U^\top j/h\|\slk L^{-1/2}$ and the divided second jet bound $\slO(L^{-11/2})$ for the retained strong rows.
 \end{enumerate}
 \end{requirement}
 
@@ -67,7 +71,7 @@ Smoothly crop the late electric weights to disjoint tubes around the two outgoin
 Use the periodic interior and active end planes of the preceding calculation. Require the same signed completion, regular pair and common exit estimates for the changed chart, including the uniform real sweep, lift and inverse hypotheses. No part of the proof of Theorem~\ref{th:joint} at order two or three is invoked. The new issue is the size of each complementary pair on the full clamped space.
 
 \subsection{End estimates and concentration}
-We state the additional local estimates in a form separating the two physical ends from the interior. Write $\Lambda$ for the local real loss rows before private elimination, including incoming center errors and the matched exit tuples. Omit the artificial spin weights, the packet and the profile precision. Require $\Lambda^\top\Lambda\le C\operatorname{Re}H_0$ and zero work on paired developments and matched compact metric lifts. For $y=R_0m_i$ and a unit loss test $u_0$ the reciprocal $t=R_0\Lambda^\top u_0$ has bounded loss by testing its equation against $t^*$. Use the same regular estimate $\|t\|\slk M^{3/2}$ as in Section~\ref{sec:trace}.
+We state the additional local estimates in a form separating the two physical ends from the interior. Write $\Lambda$ for the local real loss rows before private elimination, including incoming center errors and the matched exit tuples. Omit the artificial spin weights, the packet and the profile precision. Require $\Lambda^\top\Lambda\le C\operatorname{Re}H_0$ and zero work on paired developments and matched compact metric lifts. For $y=R_0m_i$ and a unit loss test $u_0$ the reciprocal $t=R_0\Lambda^\top u_0$ has bounded loss by testing its equation against $t^*$. Use the same regular estimate $\|t\|\slk M^{3/2}$ as in Appendix~\ref{sec:trace}.
 
 \begin{requirement}[Both caps and the detector patches]\label{req:ends}
 Use the following estimates for the full local list. The velocity norm is $\|V\|_A$. A unit velocity has $\|V\|_4\lesssim1$ and bounded mesh gradient in two-norm.
@@ -164,6 +168,3 @@ The clamped part is zero on this column. The uniformity required in part 3 inclu
 
 \paragraph{Sewing a prescribed cost.}
 Even at singular precision, cutting a fixed filling need not discard any cross term. Factor the positive semidefinite weight as $\|B_0 u\|^2$ including its scale. After processing indices $E$, retain the projection of $B_{0,E}u_E$ onto the range of the remaining columns. Charge the squared norm of the orthogonal part immediately. At the next block add its columns to the retained vector and repeat. The discarded component is orthogonal to every future contribution, so induction by Pythagoras gives the exact full weight at the end. This needs the remaining column ranges in advance and extra boundary data. It establishes an identity on histories with prescribed owners, without proving physical equivalence of different fillings.
-
-\paragraph{Return to the simpler preparation.}
-The next sections prove Theorems~\ref{th:one} and~\ref{th:many} using the original two-band construction. Their dependent estimates are stated for that construction. The extensions to the enlarged state used above were required explicitly.

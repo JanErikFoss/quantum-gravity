@@ -1,13 +1,13 @@
-\section{Two probes coupled to curvature}\label{sec:probes}
-The complex covariance in Theorem~\ref{th:joint} is measured across the two histories. For a quantum probe there are also phases \emph{within} each history. The following calculation separates those phases from noise. It needs control at fixed real strength, even if the first few derivatives are already known.
+\section{Entanglement between two tidal probes}\label{sec:probes}
+Theorem~\ref{th:joint} pairs one curvature measurement on the bra with one on the ket. For a pair of probes the phase accumulated \emph{within} each history also matters. We derive the entangling phase and the radiative noise from different terms of one overlap.
 
-\subsection{The additional amplitude estimate}
-Use the real angular integrals, spin lattice, parity translates, past, rounded rim, singlets and counting of the calibrated product with both quadratures and the full phase. Keep the projected packet margin, $P^{-10}$ apertures and the same empty division for every setting of a given product. Fix a positive weak coefficient $b=c_0L^{-55}$. In this and the following sections the metric and test coordinates are scaled to the probe. We write
+\subsection{A finite-strength test of the amplitude}
+Use the real angular integrals, spin lattice, parity translates, past, rounded rim, singlets and counting of the calibrated product with both quadratures and the full phase. Keep the projected packet margin, $P^{-10}$ apertures and one common normalization for all settings of a given product. Fix a positive weak coefficient $b=c_0L^{-55}$. In Sections~\ref{sec:probes}--\ref{sec:delay} we use probe coordinates. We write
 \begin{equation}\label{eq:labscale}
  r_*=\frac{L^{-2/5}}{\sqrt{1+\log L}},\qquad
  \ell=h r_*,\qquad \delta_*=\ell/\sqrt J,\qquad \sigma=\operatorname{sign}\gamma .
 \end{equation}
-Thus $\ell$ denotes the spatial mesh in these coordinates, distinct from the interaction scale $\varepsilon$ in \eqref{eq:orders}. All fixed compact experiments have room in the laboratory before taking $L\to\infty$.
+Here $\ell$ denotes the mesh in probe coordinates. It replaces the low-frequency notation of Section~\ref{sec:joint} and differs from the interaction scale $\varepsilon$ in \eqref{eq:orders}. All fixed compact experiments have room in the laboratory before taking $L\to\infty$.
 
 Write $V_L(f)$ for the output with real phase $\exp(\ii\sqrt J F_f)$, in units of the empty norm. For a curvature smear $f$, integrate by parts to get its conserved metric current $j_f$ and use $F_f=\ell^{-1}\int j_f:K'\xi$ with the cell reconstruction of the metric tangent from spin ratios $\xi$. Use the actual sum over cells for the integral. Smooth extensions outside the local chart are real and bounded. The same rule applies to sums of the tests.
 
@@ -19,7 +19,7 @@ For every fixed finite list of the real tests used below assume the relative sig
  W(f,g)&=G_0(f,g)-\ii R(g,f),\qquad
  2\operatorname{Im}G_0(f,g)=R(g,f)-R(f,g).\nonumber
 \end{align}
-Here $G_0$ is a positive Hermitian Gram form. $R(g,f)$ receives $f$ at $g$. Assume the transverse vacuum shell and the retarded trace-reversed metric kernel with normalization $4/\gamma$ in these units, specified below. We use the same-law normalized scalar for all entries. Any change of regional weights requires its own comparison.
+Here $G_0$ is a positive Hermitian Gram form. $R(g,f)$ receives $f$ at $g$. Assume the transverse vacuum shell and the retarded trace-reversed metric kernel with normalization $4/\gamma$ in these units, specified below. Changing the regional weights requires a new comparison.
 \end{requirement}
 
 For example, completing the doubled Gaussian gives the exponent
@@ -72,7 +72,7 @@ Every separable state has absolute expectation at most two by $|b+b'|+|b-b'|\le2
 For $T<d/4$ the largest time difference is $\le3T$ while the spatial gap exceeds $3d/4$. Both cross responses vanish. Equation~\eqref{eq:twospins} with $\theta=0$ is an average of local $Z$ rotations with joint Gaussian angle covariance $V$. The input product consequently stays separable.
 \end{proof}
 
-The entangling pulses allow causal contact. The control concerns this commuting interaction only. Gravitational entanglement proposals \cite{bose,marletto}, local phase mediation \cite{local}, fluctuation and radiation constraints \cite{wald} and vacuum harvesting with different couplings \cite{harvest} address related questions. The specific test here is the combination of \eqref{eq:proberet} with a finite noise budget on one normalized count. The external probes, clock and postselection preclude interpreting it as a loophole-free Bell experiment or a derivation of a matter sector.
+The entangling pulses allow causal contact. The control concerns this commuting interaction only. Gravitational entanglement proposals \cite{bose,marletto}, local phase mediation \cite{local}, fluctuation and radiation constraints \cite{wald} and vacuum harvesting with different couplings \cite{harvest} address related questions. Here we combine \eqref{eq:proberet} with a finite noise budget on one normalized count. The probes and clock are external. This calculation on selected outputs does not constitute a loophole-free Bell experiment.
 
 \subsection{A Newtonian phase with conserved settings}\label{sec:balance}
 The diagonal control has a useful variant. A difference of positive-energy histories need not itself be positive. Let $F_s(x)=F(x-se)$ translate a radial probability bump of radius $<d/8$ along a unit vector perpendicular to the line of centers. Set

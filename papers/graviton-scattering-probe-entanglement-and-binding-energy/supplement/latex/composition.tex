@@ -1,6 +1,6 @@
-\section{Cutting a prepared region into layers}\label{sec:layers}
+\section{Composition across early and late cuts}\label{sec:layers}
 
-The geometry is unchanged under the cuts considered here. A product of transfers with independent spin costs nevertheless changes the integrand. At an internal surface, vertices previously penalized by the strong term become boundary vertices on each side. The corresponding motions now feel only the weak cost. The new lines can in principle dominate the four-point function.
+The cuts preserve the geometry. Assigning independent spin costs to the regions changes the integrand. At an internal surface, vertices previously penalized by the strong term become boundary vertices on each side. The corresponding motions now feel only the weak cost. The new lines can in principle dominate the four-point function.
 
 \subsection{Two bands with different causal roles}
 
@@ -52,7 +52,7 @@ Use the active clearance of \prev{}, Lemma 10, so the advanced cones of all reta
 For a level $u$ put $\Gamma_u=\{p=u\}$ and $R_u=\{p=u,q=0\}$. Write $A_{l,u}=\{l\le p\le u,q=0\}$. Every four-cell spans one unit of $p$ by the consecutive-sum construction and full dimension. The region $p\ge u$ is the smaller cone obtained by subtracting $u$ from that slot. A layer $l\le p\le u$ has input $\Gamma_u\cup A_{l,u}$, output $\Gamma_l$ and rim $R_l$. At $u=M$ the upper level is just the apex. Processing layers in decreasing order of $p$ leaves the intermediate boundary $\Gamma_l\cup A_{0,l}$.
 
 \begin{inputest}[Layer data and uniformity]\label{in:layer}
-Use the same triangulation, orientations and coupling constants on both sides. Require absolute fixed-mesh convergence for the prepared polynomial insertions, common invariant identifications and spin plateaus whose product equals the original plateau. Apply the incident packet once. Each layer uses its own straight chart with first derivative the identity in spin coordinates, direct cap blocks and the same strain coefficient. Keep the compressed correction in the unchanged laboratory. Assume uniform area inverses, bounded analytic jets with bounded stencil overlap and the recovery discrepancy estimate of Section~\ref{sec:jets}.
+Use the same triangulation, orientations and coupling constants on both sides. Require absolute fixed-mesh convergence for the prepared polynomial insertions, common invariant identifications and spin plateaus whose product equals the original plateau. Apply the incident packet once. Each layer uses its own straight chart with first derivative the identity in spin coordinates, direct cap blocks and the same strain coefficient. Keep the compressed correction in the unchanged laboratory. Assume uniform area inverses, bounded analytic jets with bounded stencil overlap and the recovery discrepancy estimate of Appendix~\ref{sec:jets}.
 
 Use Inputs~\ref{in:real}--\ref{in:trace} uniformly on the auxiliary union with each resulting weak metric and all original clamped rows. Require the signed comparison also with the actual layer costs. Keep the homogeneous motion bounds for the new metrics. The local fit estimate on their regular sections must give
 \[
@@ -198,7 +198,7 @@ Fix any early cut $u$. Write $r$ for all spins at $R_u$. These are variable orig
 \[
        \Psi_t=\bigoplus_r x_r(t)\otimes y_r .
 \]
-Indeed at fixed profile the spin weights are per triangle and the invariant projections are within tetrahedra. Count the joining coefficients once on the processed past. The compact source and clearance in Section~\ref{sec:layers} give exactly zero variation on the unused annulus. All synthesis factors, scalar phases and incident insertions can consequently be integrated in $x_r$ alone. Rapidly small tails in place of zero would require a relative error argument here.
+Indeed at fixed profile the spin weights are per triangle and the invariant projections are within tetrahedra. Count the joining coefficients once on the processed past. The compact source and clearance in Appendix~\ref{sec:layers} give exactly zero variation on the unused annulus. All synthesis factors, scalar phases and incident insertions can consequently be integrated in $x_r$ alone. Rapidly small tails in place of zero would require a relative error argument here.
 
 Let $B_{u,r}$ be the processed product in that sector. Retain the state
 \begin{equation}\label{eq:column}
@@ -219,7 +219,7 @@ Form the matrix of $\mathcal M$ and its derivatives of order at most one on each
 
 The rank argument uses the free comparison alone. A direct sum of $d+1$ scalar rim sectors could already pass it. There is no conclusion about transmission inside one sector, uniform conditioning for growing lists, or equality of the intermediate states at different placements.
 
-\subsection{A separate uniform test for late subdivisions}\label{sec:allcuts}
+\subsection{A uniform criterion for all late subdivisions}\label{sec:allcuts}
 The exceptional set in Theorem~\ref{th:many} concerns two bands and a simpler input. Here is a sufficient condition for a different question. Can \emph{every} level in a late band be used for the selected fourth derivative? Restrict to the calibrated quartet with both quadratures, the full phase and a small fixed periodic perturbation of one filling. Require spectral and projection margins on the whole active enlargement. The planes have tilt $-(1,1,1)/174$ and intercept $1/174-(p/M)/29$ in diameter units at pole level $p$. Stay in the late interval with active intercept at least $1/181$, separated from the true exit by a fixed fractional margin. Keep the two distinct detector patches before these cuts.
 
 Use the weight $\exp(-J b\|B^0\xi\|^2/2)$ on each copy, $b=L^{-55}$. Here $B^0$ consists of the ordinary orthogonal projections on regional infinitesimal motions in the additive cell strain norm, with both internal traces and the true exit free and only the original past fixed. Each compressed correction is counted once. No incident fit or terminal filter is added. A global motion restricts to a motion in each region, so summing its projected squared cell norms gives exactly the unpartitioned motion norm. This equality on motions does not control the complementary forces.

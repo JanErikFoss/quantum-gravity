@@ -1,6 +1,6 @@
 # Reproducing the finite checks
 
-These controls accompany *Quantum Correlations and Nonlinear Einstein Dynamics from Lorentzian EPRL Spin Foams*. They test finite identities, signs, distances, model examples and powers in the estimates. They do not evaluate the growing signed integral, establish uniform estimates or certify a joint geometric family.
+These controls accompany *Graviton Scattering, Probe Entanglement and Binding Energy in Lorentzian EPRL Spin Foams*. They test finite identities, signs, distances, model examples and powers in the estimates. They do not evaluate the growing signed integral, establish uniform estimates or certify a joint geometric family.
 
 ## Replay
 
@@ -63,7 +63,7 @@ julia --startup-file=no --history-file=no --compiled-modules=existing --check-bo
 
 - For the local equation and its sign run `collision_einstein`. For passage from early to late curvature and the separate covariance range run `driven_readout`, `shell_vacuum`, `remote_tides` and `tidal_window`.
 - For the common four-wave result run `selected_scattering`. For release at the detectors and both physical ends run `detector_split` and `end_loss`. For the separate transverse-weight extension run `motion_slice`.
-- The earlier group through `earlier_shell` tests the underlying incoming-state and layer calculations, including the zero extra phase option. The position and recovery checks concern the appendix only.
+- The earlier group through `earlier_shell` tests the underlying incoming-state and layer calculations, including the zero extra phase option. The position and recovery checks concern Appendix F only.
 - Some programs deliberately include alternative weights, failed estimates and illustrative finite matrices. Their presence in the archive does not extend the theorems to those cases.
 
 ## Reference replay

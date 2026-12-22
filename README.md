@@ -4,15 +4,15 @@
 
 **Jan Erik Sola Foss** · Six main papers · [21 technical studies](studies/README.md) · [Verification guide](shared/README.md)
 
-The lead manuscript tests graviton fluctuations, wave scattering, entanglement and binding energy on prepared Lorentzian EPRL spin foams. The other papers study four-wave interactions, curvature under subdivision, correlations under refinement, convergence of spin sums and the information in a quantum four-simplex.
+The collection explores how Lorentzian spin foams encode gravitational waves, quantum correlations and the response of geometry to refinement. Each paper includes its assumptions, proofs and computational checks.
 
 ## Main results
 
-### [Quantum Correlations and Nonlinear Einstein Dynamics from Lorentzian EPRL Spin Foams](papers/quantum-correlations-and-nonlinear-einstein-dynamics/README.md)
+### [Graviton Scattering, Probe Entanglement and Binding Energy in Lorentzian EPRL Spin Foams](papers/graviton-scattering-probe-entanglement-and-binding-energy/README.md)
 
-**[PDF](papers/quantum-correlations-and-nonlinear-einstein-dynamics/quantum-correlations-and-nonlinear-einstein-dynamics-from-lorentzian-eprl-spin-foams.pdf)** · 22 December 2026 · Draft for mathematical review · [Supplement](papers/quantum-correlations-and-nonlinear-einstein-dynamics/supplement/README.md) · [Proof guide](papers/quantum-correlations-and-nonlinear-einstein-dynamics/supplement/review.md)
+**[PDF](papers/graviton-scattering-probe-entanglement-and-binding-energy/graviton-scattering-probe-entanglement-and-binding-energy-in-lorentzian-eprl-spin-foams.pdf)** · 22 December 2026 · Draft for mathematical review · [Supplement](papers/graviton-scattering-probe-entanglement-and-binding-energy/supplement/README.md) · [Proof guide](papers/graviton-scattering-probe-entanglement-and-binding-energy/supplement/review.md)
 
-**One prepared state conditionally reproduces the complex graviton covariance, the mixed second-order Einstein response and the Einstein four-wave tree.** Additional controlled experiments predict entanglement between two tidal probes and compare gravitational binding energy with Einstein initial data. A single delay protocol extracts the combined elastic and radiative correction. The incoming vacuum spectrum and the material law are prescribed. Joint verification of the uniform estimates remains open.
+**Under explicit assumptions, the four-wave response converges to the tree-level Einstein interaction.** The same incoming state yields the graviton vacuum covariance and the curvature driven by two waves. Further tests predict entanglement between tidal probes and recover the first two binding corrections for an elastic body. The vacuum spectrum and the material response are prescribed. The joint estimates remain open.
 
 ### [Recovering the Einstein Four-Wave Interaction in Lorentzian EPRL Spin Foams](papers/einstein-four-wave-interaction/README.md)
 
@@ -63,7 +63,7 @@ The [study index](studies/README.md) groups 21 studies by topic. The [publicatio
 <details>
 <summary>Reproduce the calculations with Julia</summary>
 
-Run `julia --startup-file=no shared/verify.jl` from the repository root with Julia 1.12.3. The [verification guide](shared/README.md) distinguishes fresh calculations from checks of archived data. The [vacuum and dynamics](papers/quantum-correlations-and-nonlinear-einstein-dynamics/supplement/README.md), [fixed-mean four-wave](papers/einstein-four-wave-interaction/supplement/README.md), [spectral gap](papers/refinement-growth-and-spectral-gap/supplement/README.md) and [Regge](papers/curved-regge-response/supplement/README.md) supplements list additional checks to run separately.
+Run `julia --startup-file=no shared/verify.jl` from the repository root with Julia 1.12.3. The [verification guide](shared/README.md) distinguishes fresh calculations from checks of archived data. The [vacuum and dynamics](papers/graviton-scattering-probe-entanglement-and-binding-energy/supplement/README.md), [fixed-mean four-wave](papers/einstein-four-wave-interaction/supplement/README.md), [spectral gap](papers/refinement-growth-and-spectral-gap/supplement/README.md) and [Regge](papers/curved-regge-response/supplement/README.md) supplements list additional checks to run separately.
 
 [Notebook inventory](shared/inventory.md)
 

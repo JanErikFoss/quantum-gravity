@@ -1,4 +1,4 @@
-\subsection{An independent energy calculation}\label{sec:adm}
+\subsection{The ADM energy from the Einstein constraint}\label{sec:adm}
 Here $\lambda=2\pi G_N$ is unrelated to the entrance phase. Take a complete regular time-symmetric slice on $\mathbb R^3$ with one end, spatial metric $q$, material positions $F(x)$ and proper energy per label volume $E_{\rm rest}$. Assume $q-I=O(|x|^{-1})$, $\partial q=O(|x|^{-2})$, existence of the flux and no inner boundary terms. The constraint and ADM flux are
 \[
  D_3(q)=\tfrac12\sqrt{\det q}\,{\rm Scal}(q)=4\lambda F_* E_{\rm rest},\qquad
@@ -33,10 +33,10 @@ $\int|\nabla U|^2=B$ and $2\int U|\nabla U|^2=D_2$. Equation~\eqref{eq:fluxres} 
 \end{equation}
 The constraint allows other displacements. For static equilibrium assume also $N=1-2\lambda U+o(\lambda)$ and $q=(1+4\lambda U)I+o(\lambda)$ in $C^1$ near the body and differentiable stored energy with the corresponding derivative bounds. Vary $\int N(F) E_{\rm rest}$ in $F$ at fixed fields. At first order the variation is exactly \eqref{eq:stationary} with its right side moved to the left. Thus equilibrium selects the minimum in Theorem~\ref{th:mass}. Static existence for a class of elastic bodies at small coupling is established in \cite{elastic}. Its application requires checking the material hypotheses and weighted remainders.
 
-\paragraph{A discriminating coefficient.}
+\paragraph{Two laws with the same Newtonian limit.}
 Freeze rest labels in a conformally flat chart, omit elastic work and solve $\psi=1+\lambda K_N(m/\psi)$. Expanding gives $\psi=1+\lambda U-\lambda^2K_N(mU)+O(\lambda^3)$. Symmetry yields $\int mK_N(mU)=D_2$, hence $\int m/\psi=M_0-\lambda B+2\lambda^2D_2+O(\lambda^3)$. The alternative scalar law $v_0=1-\lambda K_N(mv_0)$ gives the same linear correction in $\int mv_0$ and only $\lambda^2D_2$ at the next order. Both expansions follow by contraction on a sup-norm ball about one on the support. This separates two specific laws at fixed cell convention.
 
-\subsection{Free energy at the threshold of the mass test}\label{sec:threshold}
+\subsection{When free radiation changes the mass}\label{sec:threshold}
 Suppose instead that $g-I=\lambda^{3/2}T_0+o(\lambda^{3/2})$ uniformly and in gradient $L^2$, for smooth compact transverse trace-free $T_0$. The linear Christoffel trace vanishes. At each frequency along the third axis, write $D_{ab}=\partial_3(T_0)_{ab}/2$ in the transverse block. The linear symbols are $\Gamma^3_{ab}=-D_{ab}$ and $\Gamma^a_{3b}=\Gamma^a_{b3}=D_{ab}$. The three placements in \eqref{eq:fluxres} give $1-1-1$ times $|D|^2$ before the factor $1/2$. Equation~\eqref{eq:adm} therefore acquires
 \begin{equation}\label{eq:threshold}
  +\frac{\lambda^2}{32}\int|\nabla T_0|^2 .
@@ -78,7 +78,7 @@ Approximate compact TT data by smooth annular truncations in gradient norm and t
 \section{What can an exterior probe distinguish?}\label{sec:stress}
 We give two tests. The first uses a stronger inverse estimate to measure binding on one body. The second cancels an unknown gravitational term by comparing two materials coherently.
 
-\subsection{An alternative with direct metric sources}
+\subsection{The exterior binding signal from direct metric sources}
 For each smooth compact symmetric potential $W$ put $j=G' W/2$. Instead of the determinant filter, take the real mark $\ell^{-1}\int j:K'\xi$ in the straight coordinates on each independent history before eliminating the output. This source class excludes generic radiating currents. Its inverse need not be compact.
 
 \begin{requirement}[Exterior comparison for direct sources]\label{req:exterior}
@@ -92,7 +92,7 @@ on the ket with conjugate log terms on the bra and vanishing mixed contributions
 \end{requirement}
 
 \paragraph{Precision required at the outer boundary.}
-Here is a useful audit of the second comparison in Estimate~\ref{req:exterior}. Suppose an interior trial $A$ matches the uncharged source up to $O(\ell^3)$ in two-norm, including its first period correction, and the actual spin inverse column is $O(\ell^{-1})$ in that norm. Remove the paired motion projection from $A$ and denote the remaining error by $w$. Its residual has norm $f\slk\ell^3+b/\ell\slk L^{-40.6}$. A regular inverse bound $O(M^3)$ gives $\|w\|_2\slk L^{4.4}$. Pairing the residual with $w$ bounds the square root of the Hermitian loss by $M^{3/2}f\slk L^{-18.1}$. If the exterior reconstruction gives a metric representative $q$ modulo a development with four-norm at most $\sqrt M$ times this loss bound, then $\|q\|_4\slk L^{-10.6}$. The summable local cubic on three such slots costs after restoration
+To see the precision needed in Estimate~\ref{req:exterior}, suppose an interior trial $A$ matches the uncharged source up to $O(\ell^3)$ in two-norm, including its first period correction, and the actual spin inverse column is $O(\ell^{-1})$ in that norm. Remove the paired motion projection from $A$ and denote the remaining error by $w$. Its residual has norm $f\slk\ell^3+b/\ell\slk L^{-40.6}$. A regular inverse bound $O(M^3)$ gives $\|w\|_2\slk L^{4.4}$. Pairing the residual with $w$ bounds the square root of the Hermitian loss by $M^{3/2}f\slk L^{-18.1}$. If the exterior reconstruction gives a metric representative $q$ modulo a development with four-norm at most $\sqrt M$ times this loss bound, then $\|q\|_4\slk L^{-10.6}$. The summable local cubic on three such slots costs after restoration
 \[
  \ell^{-1}\|q\|_4^2\|q\|_2\slk L^{14.4-21.2+4.4}=L^{-2.4}.
 \]
@@ -104,7 +104,7 @@ Under this estimate substitution in \eqref{eq:shift} yields $\ii\int j:k/2$ and 
 \]
 retains $4z^2w$ times the mixed cubic in its log through third order. Use $L$, then $T$, then $S$, then $R$ tending to infinity.
 
-For clarity we give the static reduction. At fixed spatial cutoffs the projection multiplier at temporal frequency $\nu/T$ tends to its static value almost everywhere. Dominated convergence in frequency $L^1$ and $L^2$ with fixed derivative weights gives uniform and square-integrable convergence in rescaled time. The inputs are smooth and compact and the projection is bounded. Time derivatives gain $1/T$. Products in the integrated cubic use two square-integrable factors and one bounded factor. In the core the mass field is $k=(u,uI+2e(X))$ in time and space blocks, $u=U/\gamma$, and the probe is a constant lapse $1/\gamma$. The strain contribution is a spatial divergence against a constant lapse. Equivalently vary the static half action $\int N D_3(q)$ in that lapse. For $q=(1+z u)I$ one has $D_3=-4\psi\Delta\psi$, $\psi=(1+z u)^{1/4}$, so its integrated quadratic is $\int|\nabla u|^2/4$. The lapse variation $-1/(2\gamma\sqrt{1-zu})$ produces an extra term from its denominator. That term cancels the mixed variation of $\int m k_{tt}^2/8$ because the linear density is $-\Delta u=m/\gamma$. Constant lapse has zero gradient and spatial strain in \eqref{eq:material}. Outside radius $R$ the two mass fields decay as $O(r^{-1})$ with one inverse power per derivative, giving an integrated $O(R^{-1})$ tail in the two-derivative cubic. These bounds follow for the projected strain by differentiating the radial cutoff Newton potential twice, splitting the integral at $r/2$ and $2r$ and subtracting the local constant in the singular kernel. Thus
+At fixed spatial cutoffs the projection multiplier at temporal frequency $\nu/T$ tends to its static value almost everywhere. Dominated convergence in frequency $L^1$ and $L^2$ with fixed derivative weights gives uniform and square-integrable convergence in rescaled time. The inputs are smooth and compact and the projection is bounded. Time derivatives gain $1/T$. Products in the integrated cubic use two square-integrable factors and one bounded factor. In the core the mass field is $k=(u,uI+2e(X))$ in time and space blocks, $u=U/\gamma$, and the probe is a constant lapse $1/\gamma$. The strain contribution is a spatial divergence against a constant lapse. Equivalently vary the static half action $\int N D_3(q)$ in that lapse. For $q=(1+z u)I$ one has $D_3=-4\psi\Delta\psi$, $\psi=(1+z u)^{1/4}$, so its integrated quadratic is $\int|\nabla u|^2/4$. The lapse variation $-1/(2\gamma\sqrt{1-zu})$ produces an extra term from its denominator. That term cancels the mixed variation of $\int m k_{tt}^2/8$ because the linear density is $-\Delta u=m/\gamma$. Constant lapse has zero gradient and spatial strain in \eqref{eq:material}. Outside radius $R$ the two mass fields decay as $O(r^{-1})$ with one inverse power per derivative, giving an integrated $O(R^{-1})$ tail in the two-derivative cubic. These bounds follow for the projected strain by differentiating the radial cutoff Newton potential twice, splitting the integral at $r/2$ and $2r$ and subtracting the local constant in the singular kernel. Thus
 \[
  \frac{\arg V_L}{4z^2wT\delta_*}\longrightarrow-\frac B{8\gamma^2}.
 \]
