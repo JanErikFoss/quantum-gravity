@@ -1,6 +1,6 @@
 # Graviton Scattering, Probe Entanglement and Binding Energy in Lorentzian EPRL Spin Foams
 
-Jan Erik Sola Foss · 23 December 2026 · 64 pages · Draft for mathematical review
+Jan Erik Sola Foss · 23 December 2026 · 71 pages · Draft for mathematical review
 
 **[Read the manuscript](graviton-scattering-probe-entanglement-and-binding-energy-in-lorentzian-eprl-spin-foams.pdf)** · [Review guide](supplement/review.md) · [Reproduce the checks](supplement/README.md) · [LaTeX](supplement/latex/graviton-scattering-probe-entanglement-and-binding-energy-in-lorentzian-eprl-spin-foams.tex)
 
@@ -14,14 +14,18 @@ The connected four-wave response converges to the tree-level Einstein interactio
 | 5–25 | How do waves interact? | Theorem A recovers the contact term and three exchanges. Theorem B changes the spin weight for the fourth derivative. |
 | 25–30 | Can the field entangle two probes? | Theorem C gives a limiting Bell–CHSH expectation above 2.55 and a separable spacelike control. |
 | 30–35 | What contributes to mass? | Theorem D matches two binding corrections to the ADM energy of a relaxed elastic body. |
-| 35–37 | What can an exterior probe distinguish? | Two bodies can agree in binding energy at the tested orders and still differ in tidal response. |
-| 37–39 | Can we measure binding and radiation together? | Theorem E isolates the combined coefficient from seven settings of one external delay. |
+| 35–38 | What can an exterior probe distinguish? | Two bodies can agree in binding energy at the tested orders and still differ in tidal response. |
+| 38–39 | Can we measure binding and radiation together? | Theorem E isolates the combined coefficient from seven settings of one external delay. |
 | 40 | What remains open? | Scope and assumptions for each result |
 | 41–59 | How do the boundary and composition arguments work? | Appendices A–E give the separate scattering proofs. Appendix F covers position measurements and recovery. |
 | 59–60 | Why do the local vertices agree with Einstein gravity? | Proposition 13 derives the coefficients from the linearized hinge identity and changes of flat coordinates. |
 | 60–63 | When do finite phases survive the signed spin sum? | Lemma 14 separates the raw, pin and profile estimates and bounds the effect of compact sources. |
+| 63–65 | Which packets admit the signed comparison? | Proposition 15 restores all past spin steps under positive total width and a weak weight on every spin. |
+| 65–67 | How does the phase follow from covariance? | Proposition 16 uses the difference of the open angles at the shared exit. |
+| 67–68 | How is the filtered mass response derived? | Proposition 17 gives the compact inverse and geometric cubic independently of radiation. |
+| 69–70 | What if the source is direct? | Proposition 18 gives the quadratic phase and the metric at the body. The cubic is still conditional. |
 
-The local calculation uses a periodic region. Applying it to the actual incoming state still requires control of the wave columns and both ends of the growing region. For the separated Bell test, the crucial additional check is that a receiver outside the causal future of a source has vanishing response on the specified pairs of time intervals.
+For the probe result, the early covariance must hold on the very same preparation. The principal wave tests still concern transport through the physical boundaries and the low-frequency part of the spectrum. For the seven-setting measurement, the filtered version uses the early radiation covariance. The direct version needs additional control of the cubic.
 
 The incoming vacuum spectrum, probe couplings and material law are prescribed. Joint realization of the estimates on one explicit refining family remains open. The paper does not establish dynamical vacuum selection, physical unitarity or a finite-coupling continuum limit.
 

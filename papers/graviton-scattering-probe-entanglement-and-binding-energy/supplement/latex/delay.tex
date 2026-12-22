@@ -1,10 +1,10 @@
 \section{Measuring binding and radiation energy together}\label{sec:delay}
-So far we have inferred the binding correction and the wave energy separately. To measure their sum, extend the exposure to the mass and advance the radiation pulse by the same interval. The difficulty is that the mixed phase can be larger than either signal. A sixth difference cancels this phase before the limit.
+Extend the mass exposure and advance the radiation pulse by the same interval. A sixth difference cancels their potentially larger mixed phase before taking the limit.
 
-Use the direct mass current of Section~\ref{sec:stress} with $\omega_T=\beta*\mathbf1_{[0,T]}$ for a fixed smooth compact $\beta$ of unit integral. Write $F_T$ for the mass germ including \eqref{eq:material} with that window. Use the earlier TT current $f$ of Section~\ref{sec:threshold} with $f_{-s}(t,x)=f(t+s,x)$, both pulses before the mass turns on. Take $T>|s|$ with room for the ramps, $a_*=\lambda_{\rm g}^{3/2}/\delta_*$ and $z/\gamma>0$.
+Take $\omega_T=\beta*\mathbf1_{[0,T]}$ for a fixed smooth compact $\beta$ of unit integral. Write $F_T$ for the mass germ including \eqref{eq:material} with that window. Choose either the filtered source of Section~\ref{sec:mass} with $\alpha_T=\omega_T$, or the direct source of Section~\ref{sec:stress}. Keep the choice fixed on both arms. Use the earlier TT current $f$ of Section~\ref{sec:threshold} with $f_{-s}(t,x)=f(t+s,x)$, both pulses before the mass turns on. Take $T>|s|$ with room for the ramps, $a_*=\lambda_{\rm g}^{3/2}/\delta_*$ and $z/\gamma>0$.
 
 \begin{result}[The combined energy correction from seven settings]\label{th:delay}
-Assume Estimate~\ref{req:exterior} on the direct mass windows, Estimate~\ref{req:gram} on the TT currents with the measure of Section~\ref{sec:threshold}, and the local conditions of Appendix~\ref{sec:phases} jointly on this list. For $n=0,\ldots,6$ let $\Gamma_n(s)$ be the overlap in common empty units with bra and ket phase arguments respectively
+For filtered mass use Proposition~\ref{prop:compact} and the early covariance hypothesis of Proposition~\ref{prop:chargedret} on the TT tests of this product. For direct mass assume Estimate~\ref{req:exterior} on the mass windows, Estimate~\ref{req:gram} on the TT currents with the measure of Section~\ref{sec:threshold}, and the local conditions of Appendix~\ref{sec:phases} jointly on this list. For $n=0,\ldots,6$ let $\Gamma_n(s)$ be the overlap in common empty units with bra and ket phase arguments respectively
 \[
  \sqrt J(n^2z F_T+n^3 a_* F_f),\qquad
  \sqrt J(n^2z F_{T+s}+n^3 a_* F_{f_{-s}}).
@@ -17,25 +17,25 @@ The bra is conjugated. Set $c_n=(-1)^{6-n}\binom6n$. Take the principal logarith
  \mathcal L(s)&=-\frac{\ii s z^3 E_2}{16\gamma^2}
  +\frac{z^3}{64\gamma^3}\int(e^{-\ii\sigma|q|s}-1)\dd\mu_f(q).\nonumber
 \end{align}
-Take $L\to\infty$ at fixed experiments and fixed $s$, remove the wave cutoff, take $T\to\infty$ at fixed mass cutoff $S$, then send $S\to\infty$. For time-symmetric wave data $(T_0,0)$ the limiting statistic satisfies
+Take $L\to\infty$ at fixed experiments and fixed $s$, remove the wave cutoff, take $T\to\infty$ at fixed mass cutoff ($R$ or $S$), then remove it. For time-symmetric wave data $(T_0,0)$ the limiting statistic satisfies
 \begin{equation}\label{eq:jointenergy}
  \frac{16\gamma^2}{z^3}\,\ii\mathcal L'(0)
  =E_2+\frac1{32}\int|\nabla T_0|^2 .
 \end{equation}
 \end{result}
 \begin{proof}
-On the joint list \eqref{eq:lossgraph} and the saddle bound in Lemma~\ref{lem:phases} give a lower bound $-C P^{131/15}$ for the real quadratic. The pure matter and radiation entries are bounded by the two linear comparisons. Testing sums and differences therefore bounds the real mixed entries by $O(P^{131/15})$. This gives \eqref{eq:shift} on the full rectangle. At the actual wave strength $a_*$ the real mixed exponent is $o(1)$, so the fringes stay away from zero. No bound on the imaginary mixed entry is needed for cancellation.
+By \eqref{eq:lossgraph} and Lemma~\ref{lem:phases} the real quadratic is bounded below by $-C P^{131/15}$. The pure pairings are bounded, so sums and differences bound the real mixed entries by $O(P^{131/15})$. Thus \eqref{eq:shift} applies on the full rectangle. At strength $a_*$ the real mixed exponent is $o(1)$ and the fringes stay away from zero.
 
-The sixth difference annihilates degrees below six and gives $720$ on $n^6$. In the Gaussian log the degrees are four for matter, five for the mixed pairing and six for radiation. The entire mixed term cancels at finite mesh, including interpolation error. In \eqref{eq:shift} the linear correction has degrees two and three. The cubic correction has degrees six to nine. Degree six is pure matter. Each higher term contains at least one factor $a_*$. Before substitution its coefficients are $O(P^{-1400})$ by polarization on a fixed rectangle. Taking the local log of the small bracket adds $O(P^{-2800})$. Both errors vanish after scaling since
+The sixth difference kills degrees below six and gives $720$ on $n^6$. The Gaussian log has degrees four (mass), five (mixed) and six (radiation). Even the imaginary mixed term cancels exactly. In \eqref{eq:shift} the linear correction has degrees two and three. The cubic has degrees six to nine, with only pure mass at six. Higher degrees contain $a_*$ and have coefficients before substitution $O(P^{-1400})$ by polarization. Taking the log of the bracket adds $O(P^{-2800})$. Both errors vanish after scaling since
 \[
  a_*^2=\frac{z^3\delta_*}{64\gamma^3},\qquad
  P^{-1400}/\sqrt{\delta_*}\to0,\qquad P^{-2800}/\delta_*\to0 .
 \]
-Combine the exponentials before choosing a branch. The surviving exponent is $O(\delta_*)$ at fixed windows. Translation invariance of the radiation self terms leaves $a_*^2(C(-s)-C(0))$ after differencing and dividing by $720$, giving the integral in \eqref{eq:jointdelay}.
+Combine exponentials before choosing a branch. The surviving exponent is $O(\delta_*)$. By translation invariance the radiation terms after division by $720$ give $a_*^2(C(-s)-C(0))$ in the limit to this order.
 
-Write $B_S(T)$ for the real coefficient of $\ii\delta_*$ on the unit-strength mass ket after refinement. The remaining term is $\ii z^3[B_S(T+s)-B_S(T)]$. A limit for $B_S(T)/T$ alone would leave this difference uncontrolled.
+Write $B_R(T)$ or $B_S(T)$ for the coefficient of $\ii\delta_*$ on a unit mass ket after refinement. We need its increment over $s$, since a time average would miss endpoint terms. For filtered mass the multiplier of Estimate~\ref{req:small} is polynomial and the contact instantaneous. Disjoint ramps give translation-independent endpoint integrals. Hence the increment is exactly $s$ times the plateau rate, tending to $-sE_2/(16\gamma^2)$ by Theorem~\ref{th:mass}.
 
-At fixed $S$ collect in $b(t)$ the projected field for the single window $\beta$, its derivatives through order two and the scalar window. Use spatial $H^k$ norms for the fields with $k\ge3$. This vector is integrable in time. The nonlocal projection of a scalar times $I_4$ is a Hessian of the four-dimensional Euclidean Newton potential. Away from support its derivatives decay at least as $(1+|x|+|t|)^{-4}$, giving spatial $L^2$ tails $O_S(|t|^{-5/2})$. Local bounds follow from the bounded Fourier multiplier. The vector for $\omega_T$ is $\mathbf1_{[0,T]}*b$. The spatial cubic and the window times the stationary quadratic form a bounded trilinear form $\mathcal J$ by polarization, Sobolev embedding and coercivity in \eqref{eq:material}.
+For direct mass at fixed $S$ collect in $b(t)$ the projected field for the single window $\beta$, its derivatives through order two and the scalar window. Use spatial $H^k$ norms for the fields with $k\ge3$. This vector is integrable in time. The nonlocal projection of a scalar times $I_4$ is a Hessian of the four-dimensional Euclidean Newton potential. Away from support its derivatives decay at least as $(1+|x|+|t|)^{-4}$, giving spatial $L^2$ tails $O_S(|t|^{-5/2})$. Local bounds follow from the bounded Fourier multiplier. The vector for $\omega_T$ is $\mathbf1_{[0,T]}*b$. The spatial cubic and the window times the stationary quadratic form a bounded trilinear form $\mathcal J$ by polarization, Sobolev embedding and coercivity in \eqref{eq:material}.
 
 Write $d(u)=\max_i u_i-\min_i u_i$. Intersecting the three translated intervals and applying Fubini gives
 \[
@@ -47,4 +47,4 @@ The ramp difference is bounded by $|s|$ and tends pointwise to $s$. Dominated co
 The static direct mass field is $k_{tt}=\chi(x/S)U/\gamma$ with spatial block $k_{tt}I+2e(X)$, $X=-\nabla\Delta^{-1}k_{tt}/2$. The displacement substitution in Theorem~\ref{th:mass} applies on the body. In the distant completion $m_S=-\Delta(\chi(x/S)U)=O(S^{-3})$, $k_{tt}=O(S^{-1})$, $\nabla k_{tt}=O(S^{-2})$ and $X=O(1)$ by rescaling the cutoff potential. The self cubic there is $O(S^{-2})$. At fixed $S$ first cut off the strain generator outside the completion in the diffeomorphism identity and remove this cutoff by Newton decay. Thus the static difference tends to $-sE_2/(16\gamma^2)$. This proves \eqref{eq:jointdelay}. Differentiate the limiting integral using its finite energy moment and the normalization in Section~\ref{sec:threshold} to obtain \eqref{eq:jointenergy}. Annular approximation may be taken last.
 \end{proof}
 
-The exponential of $\mathcal L$ is a characteristic function in the convention $e^{-\ii s E}$. Expanding its second exponential gives a Poisson sum of signed frequencies with intensity $z^3\mu_f/(64\gamma^3)$ in addition to a constant shift. This law belongs to the limiting statistic. The finite product uses inverse powers of measured overlaps. It need not be a physical overlap or a positive definite function of the delay. Direct substitution requires errors $o(\delta_*)$ in the fringes. The externally scheduled operations do not supply an autonomous clock or an interacting Hamiltonian.
+In the $e^{-\ii s E}$ convention $\exp\mathcal L$ describes a constant shift plus a Poisson sum of signed frequencies of intensity $z^3\mu_f/(64\gamma^3)$. The finite product uses inverse overlaps and need not be positive definite. It requires fringe errors $o(\delta_*)$. The delay is externally scheduled.

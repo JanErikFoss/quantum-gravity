@@ -2,6 +2,19 @@
 
 Page 1 defines the shared normalization. Page 2 compares the three measurements. Theorems A and B appear on page 3, C on page 27, D on page 32 and E on page 38. The scope table on page 40 lists the preparation for each result. Joint realization of all the estimates on one explicit family remains open.
 
+## Which assumptions can now be derived?
+
+Begin on pages 63–70. The four propositions use the fully weighted spin lists. Changing the weight to act on displacements alone takes the experiment outside this argument.
+
+| Proof | Dependency | Independent check |
+| --- | --- | --- |
+| I, Proposition 15 | The earlier paper’s Lemmas 10–11 and Proposition 12 on the stated palette | Restore only the hard radius, keep the extra Gaussian and test every past integer step. Check the difference cost exponent −281. The omitted exponent 41/2 beats 20 but falls short of 21. Restore the edge after comparison with the empty integral. Try a zero total width as a failure test. |
+| J, Proposition 16 | Early part of (1.2) on this same product, including the fixed derivative tests | Verify the degree-eleven correction on the test, with replacement error of order L^(−13/5) up to logs. In (J.1) add the two exit spin rows before taking bounds. Close the loss estimate on the real diagonal before using it off the diagonal. |
+| K, Proposition 17 | The corrected period metric, matched private elimination and Proposition 13, with the filter kept at finite mesh | Multiply (K.1) by the Schur matrix. Check the four determinant factors and three adjugate factors of the weak charge. Keep the hard correction, the projection in the contact and all three factors of −i in the cubic. Substitution of the limiting filter before inversion would invalidate the error estimate. |
+| L, Proposition 18 | Uncut product, compact Einstein potential and the full spin metric | Keep the weak work when taking imaginary parts in (L.3). Check the factor V₀ in both Gram formulas and approximate off the light cone before using the loss to obtain (L.4). Test the inference to a cubic on a concentrated sequence. |
+
+These are analytical arguments. In particular the direct metric proof applies to compact Einstein potentials. A radiating exterior pulse in Section 11.2 needs a separate column estimate.
+
 ## What would change the main conclusions?
 
 | Target | Input to challenge | Independent test |
@@ -9,15 +22,15 @@ Page 1 defines the shared normalization. Page 2 compares the three measurements.
 | Appendix E.1 | Additive regional projection in a periodic late band | Check both detector bounds on opposite sides of a split and uniformity down to a strip one cell thick. A norm on one strip cannot be reused as a norm on the union. |
 | Appendix G, Proposition 13 | Matched gradient, private locality and linear hinge identity at every nearby constant metric | The squared chord error is of order h². Check its cancellation against the constant metric column over a period before identifying the quadratic first-derivative terms. Keep the finite charged-column and boundary comparisons separate. |
 | Appendix H, Lemma 14 | Real exclusions with the phases, raw inverse and one of the two loss tests | Check the zero-load Schur margin jointly on pins and profiles. The second test also needs weak charge on every relevant raw spin direction. Compare 131/15 with 9, 199/20 and 10. Check coefficient bounds before differentiating at zero. |
-| Theorem C | Estimate F or the separated support test (9.3) with the vacuum and real self bounds | Trace all four settings with one empty norm. Verify the factor 4/γ, contact subtraction only at disjoint supports, both time orderings and the two one-flip signs. For (9.3) split the two pulses into intervals shorter than one third of their spatial gap. Check the vanishing direction for every pair before using the skew covariance for the other ordering. |
+| Theorem C | Proposition 16, Estimate F or the separated support test (9.3) with vacuum and real self bounds | Trace all four settings with one empty norm. Verify the factor 4/γ, contact subtraction only at disjoint supports, both time orderings and the two one-flip signs. For (9.3) split the two pulses into intervals shorter than one third of their spatial gap. Check the vanishing direction for every pair before using the skew covariance for the other ordering. |
 | Section 9.2 | Conserved extension of F and a common static background | Check the switching flux and support of the balancing terms. Expand the complete nine-pair kernel both at small and at large separation. |
 | Section 9.3 | F for every finite list before the bin limit | Check the two operator orderings, the overlap-area estimate and the orientation of the free clock. A change of the gap convention interchanges excitation and decay. |
-| Theorem D | Estimate G on the filtered mass column | Check the power of the determinant filter, the source Hessian sign, both ramp errors and the displacement trial space. Evaluate the conformal cubic and the ADM flux independently. Holding the displacement fixed tests another matter law. |
+| Theorem D | Proposition 17 or Estimate G on the filtered column | Check the power of the determinant filter, the source Hessian sign, both ramp errors and the displacement trial space. Evaluate the conformal cubic and the ADM flux independently. Holding the displacement fixed tests another matter law. |
 | Section 10.3 | Mixed contraction on a common mass background | Test the positive 1/32 coefficient with a transverse mode. Verify the shrinking odd-sign probability before converting the delay rate to mass units. |
-| Section 11 | Estimate H for a direct source or a separate difference-column hypothesis for two materials | Check the first period correction and the four-norm bound. In the contrast experiment the identical gravitational cubic must cancel before division by the small scale. |
-| Theorem E | F on radiation, H on direct mass and the joint local conditions in Appendix H | Apply the sixth difference to the full finite-mesh exponent. The mixed degree-five term is much too large to ignore. Check integrability of the switching kernel, both time endpoints and the log branch. Only the derivative of the limiting statistic is taken. |
+| Section 11 | The remaining geometric cubic in H, or the pulse column in the material comparison | Check the first period correction and the four-norm bound. In the contrast experiment the identical gravitational cubic must cancel before division by the small scale. |
+| Theorem E | For filtered mass, Proposition 17 and the radiation input of Proposition 16. For direct mass, F on radiation, H on mass and the joint local conditions in Appendix H | Apply the sixth difference to the full finite-mesh exponent. The mixed degree-five term is much too large to ignore. Check integrability of the switching kernel, both time endpoints and the log branch. Only the derivative of the limiting statistic is taken. |
 
-The latter experiment uses a programmed clock and a family of overlap ratios. The direct and filtered currents need different inverse estimates. Neither matching their cubic nor passing the [finite tests](README.md) gives a bound on repeated-copy visibility, a physical success probability or a dynamical Hamiltonian.
+The latter experiment uses a programmed clock and a family of overlap ratios. The two mass protocols have distinct endpoints. For filtered mass verify that the finite differential operator gives fixed ramp contributions once the ramps are disjoint. Neither matching their cubic nor passing the [finite tests](README.md) gives a bound on repeated-copy visibility, a physical success probability or a dynamical Hamiltonian.
 
 ## Which implications can be checked independently?
 
@@ -67,7 +80,7 @@ Use the [fixed version of the preceding paper](https://github.com/JanErikFoss/qu
 
 ## Provenance of the argument
 
-The original wave arguments use research revision `551814b22b85d5a6291a10305ec12b051562409c`. The extended draft includes selected results through `82a2b5f5614360350594af82cf2ed9b4bc2a2398`. The [archive guide](README.md) records the source of each group. The manuscript and the finite replay are designed for readers without access to the research register. The numbered estimates in the PDF define the conditional inputs.
+The original wave arguments use research revision `551814b22b85d5a6291a10305ec12b051562409c`. The extended draft includes selected results through `82a2b5f5614360350594af82cf2ed9b4bc2a2398`. The [archive guide](README.md) records the source of each group. The manuscript and the finite replay are designed for readers without access to the research register. The numbered estimates specify the hypotheses for the general preparations. Appendices I–L establish a subset under the more restrictive conditions above.
 
 | Sections | Research records | Scope |
 | --- | --- | --- |
@@ -86,6 +99,10 @@ The original wave arguments use research revision `551814b22b85d5a6291a10305ec12
 | 12 | R2618–R2619, R2622–R2623 | Joint delay, finite differences and translated endpoints |
 | G | R1881, R1889, R2201, R2632 | Independent local derivation using the constant-background fan and flat coordinate variations |
 | H | R2211, R2501, R2513–R2514, R2618, R2632, R2634 | Finite-strength proof and the compact source bound. Check the proof directly in the PDF. |
+| I | R2637 at `16b4e90f8c1c28edf694606508eaee603ba5c5b8` | Positive total past width, signed comparison and regular inverse update |
+| J | R2639 at `f0678046cbc37bdc05c618285afa9144cb111ef3` | From early covariance to the retarded phase through the shared exit |
+| K and 12 | R2640 at `0e202972fb07bc44fbf196673b6f2af5901f83b3` | Filtered mass column, cubic and a second delay protocol |
+| L | R2642 at `dc39d37fb3cbf964f6af205c6153d5afee0457c8` | Scaled spin norm and direct metric using the diagonal loss |
 | F | R2414, R2421, R2433–R2440 | Recorded positions, limits of reconstruction and recovery after classical feedback |
 
 The earlier [incoming-state draft at its original Git revision](https://github.com/JanErikFoss/quantum-gravity/tree/d73cda89f36a140a52d60a46bfb16cd2cf7079b0/papers/einstein-four-wave-scattering) remains available for comparison. The fixed-mean preprint is a separate paper.

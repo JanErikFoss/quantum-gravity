@@ -2,7 +2,7 @@
 Theorem~\ref{th:joint} pairs one curvature measurement on the bra with one on the ket. For a pair of probes the phase accumulated \emph{within} each history also matters. We derive the entangling phase and the radiative noise from different terms of one overlap.
 
 \subsection{A finite-strength test of the amplitude}
-Use the real angular integrals, spin lattice, parity translates, past, rounded rim, singlets and counting of the calibrated product with both quadratures and the full phase. Keep the projected packet margin, $P^{-10}$ apertures and one common normalization for all settings of a given product. Fix a positive weak coefficient $b=c_0L^{-55}$. In Sections~\ref{sec:probes}--\ref{sec:delay} we use probe coordinates. We write
+Use the real angular integrals, spin lattice, parity translates, past, rounded rim, singlets and counting of the calibrated product with both quadratures and the full phase. Keep either packet condition of Section~\ref{sec:pin}, $P^{-10}$ apertures and one common normalization for all settings of a given product. Fix a positive weak coefficient $b=c_0L^{-55}$. In Sections~\ref{sec:probes}--\ref{sec:delay} we use probe coordinates. We write
 \begin{equation}\label{eq:labscale}
  r_*=\frac{L^{-2/5}}{\sqrt{1+\log L}},\qquad
  \ell=h r_*,\qquad \delta_*=\ell/\sqrt J,\qquad \sigma=\operatorname{sign}\gamma .
@@ -27,7 +27,7 @@ Use the local conditions of Appendix~\ref{sec:phases} on the fixed list of phase
 Here $R(g,f)$ is the continuum pairing of the receiving current with that metric. For Theorem~\ref{th:bell} alone the weaker tests below suffice.
 \end{requirement}
 
-Testing the lift gives $G_L(f,g)-W_L(f,g)=\ii R(g,f)+o(1)$. The opposite-history limit can use the covariance proof of Section~\ref{sec:reading} at $r=r_*$ when its hypotheses hold for the same linear owner and weights. The new test concerns the difference of the two histories. Applying Lemma~\ref{lem:phases} to $l=n_+(g)-n_-(f)$ gives
+Testing the lift gives $G_L(f,g)-W_L(f,g)=\ii R(g,f)+o(1)$. Proposition~\ref{prop:chargedret} derives both tests from the early covariance on the same positive-width preparation. Applying Lemma~\ref{lem:phases} to $l=n_+(g)-n_-(f)$ gives
 \begin{align}
  \langle V_L(f),V_L(g)\rangle
  &\longrightarrow \exp\{-\overline{W(f,f)}/2-W(g,g)/2+G_0(f,g)\},\label{eq:gramreal}\\
@@ -54,7 +54,7 @@ For the electric component $R^{(1)}_{0z0z}$ the symbol of the current is $aa^t/2
 The second identity is for disjoint spatial supports. The difference of the two numerator polynomials $(\omega^2-q_z^2)^2$ and $|q_\perp|^4$ is divisible by $k^2-\omega^2$. Applying the retarded inverse therefore leaves a local distribution in the difference. This argument cannot discard the self contacts.
 
 \begin{result}[Entangling pulse and spacelike control]\label{th:bell}
-Under Estimate~\ref{req:gram} or its separated version, two initially independent Pauli probes coupled diagonally to electric curvature in disjoint balls admit fixed smooth pulses with limiting CHSH expectation above $2.55$. Compressing the pulses to spacelike separation gives a separable limiting state for this input.
+Under Proposition~\ref{prop:chargedret}, Estimate~\ref{req:gram} or its separated version, two initially independent Pauli probes coupled diagonally to electric curvature in disjoint balls admit fixed smooth pulses with limiting CHSH expectation above $2.55$. Compressing the pulses to spacelike separation gives a separable limiting state for this input.
 \end{result}
 \begin{proof}
 Take nonnegative smooth unit radial densities $F,H$ in balls of radii $<d/8$ about $0,d e_z$ respectively. Put

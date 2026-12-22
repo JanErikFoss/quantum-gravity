@@ -1,6 +1,6 @@
 \clearpage
 \section{What the comparisons establish}\label{sec:scope}
-Theorem~\ref{th:joint} uses one state for three orders of response. Passing to probes or matter requires additional control of the phases.
+Propositions~\ref{prop:positive}--\ref{prop:directnorm} derive the phase comparisons for a common family of packets.
 \begin{center}
 \small\renewcommand{\arraystretch}{1.04}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{.21\linewidth}>{\raggedright\arraybackslash}p{.35\linewidth}>{\raggedright\arraybackslash}p{.36\linewidth}@{}}
@@ -11,19 +11,19 @@ Theorem~\ref{th:joint} & Both quadratures, full phase, grid and remote packet & 
 \shortstack[l]{Theorem~\ref{th:whole} and\\Proposition~\ref{prop:motion}} & No strong penalty, optionally only a displacement weight & Fourth derivative with laboratory detectors\\[3pt]
 Theorems~\ref{th:one}--\ref{th:many} & Simpler input, including $\lambda=0$ & Scattering with a freely summed exit and composition in two bands\\[3pt]
 Theorem~\ref{th:bell} & Real curvature phases and an external two-state system in each ball & Bell witness and, with all finite histories, resonant exchange\\[3pt]
-Theorem~\ref{th:mass} & Filtered mass, prescribed elasticity and a compact inverse estimate & First two binding corrections\\[3pt]
-Section~\ref{sec:stress} & Direct currents with either boundary control or two coherent material choices & Binding or a relative tidal response\\[3pt]
-Theorem~\ref{th:delay} & Direct mass and an early wave on both arms & Combined energy coefficient from seven overlaps\\[3pt]
+Theorem~\ref{th:mass} & Filtered mass and prescribed elasticity on the periodic interior & First two binding corrections\\[3pt]
+Section~\ref{sec:stress} & Direct currents with boundary control or two material choices & Binding or a relative tidal response\\[3pt]
+Theorem~\ref{th:delay} & Filtered or direct mass and an early wave on both arms & Combined energy coefficient from seven overlaps\\[3pt]
 Appendix~\ref{sec:measurement} & Simpler input with additional position probes & Reconstruction at eleven strengths and a conditional recovery bound\\
 \bottomrule
 \end{tabular}
 \end{center}
 
-\paragraph{The central open test.} Do the uniform estimates hold together on an explicit refining family? In particular the enlarged product needs uniform real-cycle and parity control, relative empty estimates and the incoming comparison through both ends. The filtered remainder in \eqref{eq:twoproduct} matters even with exact leading waves. The moving frequency annuli must also be matched to the grid because a local source equation leaves free radiation undetermined.
+\paragraph{The central open test.} For a positive total past width the signed comparison follows on the palette of Appendix~\ref{sec:positive}. The enlarged wave preparation still needs uniform transport through both ends, including the small divided trace in \eqref{eq:pairhyp}. The filtered remainder in \eqref{eq:twoproduct} matters even with exact leading waves. The moving frequency annuli must also match the grid since a local source equation leaves free radiation undetermined.
 
-\paragraph{Limits of the energy measurement.} The retarded phase and vacuum noise require separate checks. For matter we need a cubic error below $\delta_*$ and control of the boundary projection. Theorem~\ref{th:delay} measures a combined coefficient. It leaves open which physical preparation fixes the free energy and whether the dynamics generates that delay. Agreement of phase coefficients alone gives no visibility bound under repetition. For instance, if a normalized fringe has modulus $1-d_L$, a common control on $N$ independent copies gives modulus $(1-d_L)^N\le e^{-N d_L}$. Even $d_L=o(1)$ permits complete loss when $N$ grows.
+\paragraph{Limits of the energy measurement.} On this family the early covariance suffices for the retarded test and the filtered binding proof is independent of it. For direct mass on the uncut pair the smoothed metric follows, while the projected cubic remains open. Theorem~\ref{th:delay} uses a prescribed clock. Its coefficients give no visibility bound under repetition. For instance, if a normalized fringe has modulus $1-d_L$, a common control on $N$ independent copies gives modulus $(1-d_L)^N\le e^{-N d_L}$. Even $d_L=o(1)$ permits complete loss when $N$ grows.
 
-The spectrum, material law, frame and controls are prescribed. The calculation leaves open the probability of preparing this sector, the choice of residual weight, physical unitarity and the finite-coupling limit.
+We prescribe the spectrum, material law, frame and controls. Preparation probability, choice of weight, physical unitarity and the finite-coupling limit remain open.
 
 \paragraph{Reproducibility.}
 The \href{https://github.com/JanErikFoss/quantum-gravity/tree/8b876023da1bb8f3e48d2dd31a744594000890bb/papers/quantum-correlations-and-nonlinear-einstein-dynamics/supplement}{companion archive and replay guide} are fixed at Git revision\par\noindent

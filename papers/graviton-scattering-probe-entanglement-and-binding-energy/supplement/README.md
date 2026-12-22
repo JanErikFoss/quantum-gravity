@@ -2,7 +2,7 @@
 
 These controls accompany *Graviton Scattering, Probe Entanglement and Binding Energy in Lorentzian EPRL Spin Foams*. They test finite identities, signs, distances, model examples and powers in the estimates. They do not evaluate the growing signed integral, establish uniform estimates or certify a joint geometric family.
 
-The analytical proofs in Appendices G and H require no additional programs. The archived controls below predate those proofs. In particular, the finite phase examples cannot establish the uniform shifted loss estimate or the real exclusions. The [review guide](review.md) lists the mathematical checks.
+The analytical proofs in Appendices G–L require no additional programs. The archived controls predate those proofs. For a short replay use the six entries `tidal_pair`, `filtered_lapse`, `reversed_phase`, `joint_delay`, `elastic_adm` and `critical_radiation` in the loop below (2,563 assertions). They check ingredients of the probe and energy calculations. The [review guide](review.md) gives independent mathematical checks for the signed grid, final boundary, filtered inverse and direct metric arguments.
 
 ## Replay
 
