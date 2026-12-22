@@ -54,7 +54,11 @@ For a level $u$ put $\Gamma_u=\{p=u\}$ and $R_u=\{p=u,q=0\}$. Write $A_{l,u}=\{l
 \begin{inputest}[Layer data and uniformity]\label{in:layer}
 Use the same triangulation, orientations and coupling constants on both sides. Require absolute fixed-mesh convergence for the prepared polynomial insertions, common invariant identifications and spin plateaus whose product equals the original plateau. Apply the incident packet once. Each layer uses its own straight chart with first derivative the identity in spin coordinates, direct cap blocks and the same strain coefficient. Keep the compressed correction in the unchanged laboratory. Assume uniform area inverses, bounded analytic jets with bounded stencil overlap and the recovery discrepancy estimate of Section~\ref{sec:jets}.
 
-Use Inputs~\ref{in:real}--\ref{in:trace} uniformly on the auxiliary union with each resulting weak metric and all original clamped rows. Require the signed comparison also with the actual layer costs. In particular require the homogeneous motion bounds for the new metrics and the estimate $\|\mathcal L R_I g\|_2\slk M^{3/2}\|g\|$ for spin loads on their regular sections. Here $R_I$ denotes the charged section inverse for the cut set $I$. These uniform hypotheses concern separated placements as defined below. They do not assume a depth bound near any new cut.
+Use Inputs~\ref{in:real}--\ref{in:trace} uniformly on the auxiliary union with each resulting weak metric and all original clamped rows. Require the signed comparison also with the actual layer costs. Keep the homogeneous motion bounds for the new metrics. The local fit estimate on their regular sections must give
+\[
+    \|\mathcal L z\|_2\slk \sqrt{\operatorname{Re}(z^*H_0 z)}+\|H_0 z\|,
+\]
+with the full equations including the paired final rows and profile loss. These uniform hypotheses concern separated placements as defined below. They do not assume a depth bound near any new cut.
 \end{inputest}
 
 \begin{lemma}[Reassembly]\label{lem:sew}
@@ -104,7 +108,12 @@ First work in the union chart with quadratic charges. The uncharged $H_0$ is the
 \begin{equation}\label{eq:rotate}
      Y_I-Y=-P_I P_I^\top Z_I-bR_I Z_I .
 \end{equation}
-This uses \eqref{eq:inv} without any strong penalty. The first term can be large. Only after applying the fixed fit list $\mathcal L$ does it vanish.
+This uses \eqref{eq:inv} without any strong penalty. The first term can be large. It vanishes on applying the fixed fit list $\mathcal L$. Here $R_I$ is the charged section inverse at $\D_I$. For $z=R_I g$ and a spin load $g$,
+\[
+   H_0 z=\Pi_I^\top g-b\D_I z,\qquad
+   \Pi_I=1-P_I P_I^\top\D_I .
+\]
+Bounded projection and $bM^3=o(1)$ imply $\|H_0 z\|\slk\|g\|$. The energy satisfies $\operatorname{Re}(z^*H_0 z)\le\|z\|\|H_0 z\|\slk M^3\|g\|^2$. The fit bound gives $\|\mathcal L R_I g\|_2\slk M^{3/2}\|g\|$.
 
 Use averages over subsets with the prescribed split between the two bands. For bounds on the well-spaced placements extend nonnegative quantities by zero elsewhere, retaining the original denominator. Each candidate level is present with fraction at most $Cm/M$ and each enlarged slot belongs to boundedly many candidate collars. By \eqref{eq:metric}, \eqref{eq:rotate} and Input~\ref{in:layer},
 \begin{align}
@@ -180,7 +189,7 @@ Every external leg is killed by $F_I'(0)$. The extra strong cubic therefore lies
 The negative last term follows from subtracting the positive cost in the exponent. Bounding the middle inverse by $\tau^{-1}$ gives $\slO(L^{-1/4})$.
 
 \begin{proof}[Proof of the interaction claim in Theorem~\ref{th:many}]
-Reassemble the integrand by Lemma~\ref{lem:sew} before using the relative comparison. The all-row auxiliary estimate controls the regular and final lines by Theorem~\ref{th:one} with the new metric. Equations \eqref{eq:release}--\eqref{eq:contact} control every additional term from the actual layer charges. The two discarded fractions sum to \eqref{eq:exception}. Both exponents are negative. All comparisons use the empty factor of the chosen product.
+Reassemble by Lemma~\ref{lem:sew} before using the relative comparison. The all-row auxiliary estimate controls the regular and final lines by Theorem~\ref{th:one} with the new metric. Equations \eqref{eq:release}--\eqref{eq:contact} control every additional term from the actual layer charges. The two discarded fractions sum to \eqref{eq:exception}. Both exponents are negative. All comparisons use the empty factor of the chosen product.
 \end{proof}
 
 \section{What the intermediate state carries}\label{sec:state}

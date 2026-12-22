@@ -170,14 +170,14 @@ In the following table $z=f_{\chi}(A)$ uses the early construction switch and $X
 The early switch is used to define a homogeneous difference field. There is no early measurement in \eqref{eq:moment}.
 
 \begin{inputest}[Wave and regular vertex comparisons]\label{in:wave}
-Use the following estimates on the actual columns and internal lines. They state the extra uniformity needed when using the local comparisons of \prev{}, Section 8 and Appendices C--J.
+Use the local comparisons of \prev{}, Section 8 and Appendices C--J, with the following uniformity. Evaluate the vertices on the actual charged external legs $Y_i$ but use the uncharged section inverse $R_0$ on the internal line in this input.
 \begin{enumerate}
 \item For the calibrated trial equations use residuals $r$ with $\|r_{\rm private}\|\slk\eta$ and $|r^\top w|\slk\eta\,a(w)$ up to rapid errors on polynomially bounded tests. Here $a(w)$ is the square root of the real Hessian loss plus the norm of the private equations. Require the matched profile pairing, integrated edge comparison and the stability estimate $M^{3/2}\eta$ for the projected error. For the phase change require $\|\Phi q_A\|\slk h\sqrt{R_p}$ on fixed packets and the broad synthesis estimates on the reciprocal tests of the internal line. Retain the same estimates on the conjugate labels.
 \item On the central periodic box require the fixed-band symbol comparison for the third and fourth vertices with the Einstein variations on integrated metric legs. Include the local private elimination in the fourth vertex. Require the non-null internal inverse comparison on conserved pair sources, the strip estimates for the switched legs, and vanishing scaled errors from the hard modes, cutoff tails and nonlinear detector terms on the regular section.
 \item Outside the box require vanishing scaled mixed and exterior remainders after combining the transported contact and exchanges. Use the actual equations $H_0Y_i=m_i-b\D Y_i$, including their motion projection, the paired final variation and the actual matched entrance samples. Require the bounds
 \begin{equation}\label{eq:clamped}
  h^{-1}\|A^{-1}U^\top j_{ij}\|\slk L^{-1/2},\qquad
- \|R_bj_{ij}\|_{\rm spin}\slk L^{87/10}.
+ \|R_0j_{ij}\|_{\rm spin}\slk L^{87/10}.
 \end{equation}
 \end{enumerate}
 \end{inputest}
@@ -186,9 +186,18 @@ These are substantive hypotheses. In particular the third one cannot be inferred
 
 On the calibrated cap the paired advanced equations for a fixed label have a real precision term $q_A^\top e/4$ and a skew term $-\ii\Omega(z,f_e)/2$ on the ket, with the opposite skew sign on the other copy. With the convention $\Omega(z,f_e)=\ii q_A^\top e/2$ up to rapid error these give $q_A^\top e/2$ and zero. Indeed electric curvature on a free transverse traceless wave contributes $r^2/2$, cancelling the multiplier $2/r^2$. The matched switch has integral one and the opposite switch has Fourier argument $2Tr$ and decays rapidly. The real quadrature gives the factor $1/2$. Both copies are extended complex linearly to the \emph{same} $q_A$. Subtracting their advanced equations from the retarded equation cancels the electric sources, leaving $-\Pi_+^\top q_A/2=\ii m_i$. This gives the first row. The second row uses only the ket advanced equation. At general $\lambda$ the extra fixed-label error $h\sqrt{R_p}=o(\eta)$ is allowed. Its effect in a more sensitive boundary test is treated in Section~\ref{sec:trace}.
 
-The projected error costs $M^{3/2}\eta\asymp L^9$ in counting units. In laboratory norm the error including the common exit traction correction is bounded by $h M^{3/2}\eta+\sqrt{hD}\slk L^{-5}$. In the central box only the ket has all four leading waves. Dividing the table by $\ii$ gives the positive incoming waves and the negative late waves with coefficients $\rho(q_i)a_i(q_i)$. Equivalently the free contraction of one incident and one late mark is $\N(C,A)+o(1)$ when tested on matched labels. The limit is taken with the same normalization as \eqref{eq:moment}.
+Write $y_i=R_0m_i$. The uncharged projected error costs $M^{3/2}\eta\asymp L^9$ in counting units. On a fixed section,
+\begin{equation}\label{eq:resolvent}
+      R_b-R_0=-b R_0\D R_b,\qquad b\|R_0\D\|\slk L^{-10}.
+\end{equation}
+Thus the actual charge changes an external solution by at most $\slO(bM^3L^{29/2})=\slO(L^{9/2})$ in counting norm, using the trial bound $\|y_i\|\slk h^{-1}\sqrt D$. This also explains why the $L^9$ spin error suffices below. In laboratory norm the error including the common exit traction correction is bounded by $h M^{3/2}\eta+\sqrt{hD}\slk L^{-5}$. In the central box only the ket has all four leading waves. Dividing the table by $\ii$ gives the positive incoming waves and the negative late waves with coefficients $\rho(q_i)a_i(q_i)$. Equivalently the free contraction of one incident and one late mark is $\N(C,A)+o(1)$ when tested on matched labels. The limit is taken with the same normalization as \eqref{eq:moment}.
 
-To see how the vertex comparison enters, eliminate private nonscalar slots by their stationary lift. In block coordinates $(r,p)$ the lift is $(r,-H_{pp}^{-1}H_{pr}r)$, so the inverse splits into the lifted retained inverse plus the included private inverse. The latter contributes the three private cubic contractions to the reduced fourth vertex exactly once. On the metric part the signed phase gives $\ii\gamma I_4$ and two factors $\ii\gamma I_3$ contracted with $-(\ii\gamma)^{-1}I_2^-$. The sign is fixed by the negative Hessian. Integrating the four waves gives the momentum delta in \eqref{eq:E}. The pair margins keep the inverse regular there. The second and third parts of Input~\ref{in:wave} thus give
+To see how the vertex comparison enters, eliminate private nonscalar slots by their stationary lift. In block coordinates $(r,p)$ the lift is $(r,-H_{pp}^{-1}H_{pr}r)$, so the inverse splits into the lifted retained inverse plus the included private inverse. The latter contributes the three private cubic contractions to the reduced fourth vertex exactly once. On the metric part the signed phase gives $\ii\gamma I_4$ and two factors $\ii\gamma I_3$ contracted with $-(\ii\gamma)^{-1}I_2^-$. The sign is fixed by the negative Hessian. Integrating the four waves gives the momentum delta in \eqref{eq:E}. The pair margins keep the inverse regular there. For the internal line, project \eqref{eq:resolvent} onto spin slots. Since $\D$ acts only there and $bM^3=o(1)$, the second bound of \eqref{eq:clamped} transfers to $R_bj_{ij}$ by absorption. Symmetry gives, with both pair forces evaluated at the same $Y$,
+\[
+ h^{-2}|j_{ij}^\top(R_b-R_0)j_{kl}|
+    \slk h^{-2}bL^{87/5}\asymp L^{-48/5}.
+\]
+Thus the uncharged internal comparison in Input~\ref{in:wave} suffices for
 \[
  h^{-2}\left(\mathcal Q+\sum_{ij|kl\in\PP} j_{ij}^\top R_bj_{kl}\right)=\E+o(1).
 \]
@@ -197,4 +206,4 @@ The clamped term per split is bounded by $O_{\rm sl}(L^{-1}/\tau)=\slO(L^{-1/4})
     \frac{K_4}{\varepsilon}=\E+
      \sum_{ij|kl\in\PP}\frac{W_{ij}^\top W_{kl}}{b h^2}+o(1).
 \end{equation}
-The scale to beat in each current is $h\sqrt b\asymp L^{-83/2}$. Dropping the mean constraint requires a quantitative estimate at that scale.
+It suffices to bound each current by $o(h\sqrt b)$, where $h\sqrt b\asymp L^{-83/2}$.

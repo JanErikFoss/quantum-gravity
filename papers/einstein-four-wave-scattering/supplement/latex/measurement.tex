@@ -1,0 +1,154 @@
+\section{Recovering the coefficient from positions}\label{sec:measurement}
+
+A pointer changes the paired amplitude even when its outcome is ignored. We now recover \eqref{eq:E} from real observations at finitely many strengths. It uses the same incident states and the stacks of Theorem~\ref{th:many} with at least one early cut. There is no intermediate measurement in this version. Only this section uses Input~\ref{in:probe}.
+
+\subsection{What is measured}
+
+For $S\subset\{1,2\}$ let $\Psi_S$ denote the coefficient of $\prod_{i\in S}t_i$ in \eqref{eq:state}. Prepare $\sum_S |S\rangle\Psi_S$ with two binary tags and a single overall normalization. In particular the two incident weights are multiplied \emph{inside} the integral for $\Psi_{\{1,2\}}$. Leave the tags untouched during propagation.
+
+On each of the two separated outgoing tubes take the real reading $R_j=X_j+\overline{X_j}$ on a real history. Conjugate the coefficients before analytic continuation. Crop the smooth tails inside a laboratory box of diameter $O(T)$ whose retarded cones reach the active exit with clearance. Take a smooth partition of unity $\chi_a$ of bounded overlap on each tube, with patch diameter $\delta=L^{-1/4}$ in the four laboratory coordinates and derivatives of order $k$ bounded by $C_k\delta^{-k}$. For each real tensor label $f$ in the two readings set
+\begin{equation}\label{eq:patch}
+ d_a^2=\sum_{k=0}^8\delta^{2k}\|\partial^k(\chi_a f)\|_{2,\rm lab}^2,
+ \qquad F_a=\chi_a f/d_a,\qquad w_a=\sqrt T\,d_a .
+\end{equation}
+Omit zero patches. The reading $r_a$ uses $F_a/\sqrt T$ in the original nonlinear electric stencil, including its $h\sqrt J$ factor. Thus $R_j=w_j^\top r$ exactly, with weights extended by zero on the other patches. There are $O(T^4\delta^{-4})=O(L^3)$ patches. The product rule and $\|\partial^k f\|_2=O(T^{-1/2})$ for fixed $k$ give $\|w_j\|_2=O(1)$. Averaging takes place before each pointer couples. A patch shrinks in laboratory units while containing a growing number of spins.
+
+Use independent Gaussian pointers with outgoing position wave functions proportional to $\exp[-\alpha(x_a-r_a)^2]$ at strength $\alpha>0$. Write $\Sigma=(r^++r^-)/2$ and $\Delta=r^+-r^-$ for the mean and the difference on the two histories. Multiplication by the conjugate wave function gives the exact kernel per patch
+\[
+ \sqrt{2\alpha/\pi}\exp[-2\alpha(x_a-\Sigma_a)^2-\alpha\Delta_a^2/2] .
+\]
+Retain only $x_3=w_3^\top x$ and $x_4=w_4^\top x$ in each trial. Let $\rho_\alpha[S,\emptyset](x)$ be the corresponding tag density entry before compressing the positions. Local Pauli measurements determine its real and imaginary contributions to any required moment. With $t_S=\prod_{i\in S}t_i$ and $t_1^2=t_2^2=0$ use
+\begin{equation}\label{eq:positions}
+ K(\alpha)=[t_1t_2t_3t_4]\log
+ \frac{\int\sum_S t_S\rho_\alpha[S,\emptyset](x)
+       \exp(t_3x_3+t_4x_4)\,\dd x}
+      {\int\rho_\alpha[\emptyset,\emptyset](x)\,\dd x}.
+\end{equation}
+The common trace normalization cancels. Integrating the Gaussian adds $(t_3w_3+t_4w_4)^\top(t_3w_3+t_4w_4)/(8\alpha)$ to the formal logarithm, which has no mixed fourth coefficient. What remains is the connected derivative for the two incident tags and $w_j^\top\Sigma$, with the additional loss $\alpha\Delta^\top\Delta/2$ in the exponent. Divide at each strength separately. Define $K(0)$ by omitting this loss after removing the noise. No pointer with zero momentum variance is required.
+
+\begin{inputest}[Additional comparisons for the measurement]\label{in:probe}
+Use the same family and good sets, with the following uniform extensions.
+\begin{enumerate}
+\item Require the regular, moving-star and reciprocal comparisons also for the positive late ket column, its adjoint and their separated combinations. The positive column uses the retarded and retarded-minus-advanced solutions of \prev{}, Appendix D. Keep the real conjugate convention and clearance on their full continuations.
+\item For $0\le\alpha\le\alpha_{\max}$ fixed independently of $L$, require Input~\ref{in:real} for the additional real difference loss and the mean marks, including the relative empty determinant comparison. Require reflection of the paired Hessian by interchange of histories. On the full stationary variables let $H$ include the original charges, $G=H^{-1}$, $p(z)^2=\operatorname{Re}(z^*Hz)$ and $d(z)=\|(Hz)_{\rm private}\|$. If $E_{\rm sam}$ adjoins the profile samples, require
+\[
+ \|E_{\rm sam}\|\lesssim P^4,\qquad
+ \|E_{\rm sam} z\|\slk L^{55/2}p(z)+\|Hz\|.
+\]
+Use bounded multilinear norms of the local phase and mark jets through fourth order on these expanded slots after extracting their powers of $J$. Require the four unperturbed marked solutions to have expanded norm $\slO(L^{29/2})$.
+\item For the centered curvature rows require cancellation of constants and affine test weights on every input spin type. For the common retarded lifts use the mixed hinge and clamped comparison \eqref{eq:patchres} below, also on the conjugate error. These are additional small-patch tests of the local geometry.
+\end{enumerate}
+\end{inputest}
+
+\begin{theorem}[A finite position measurement]\label{th:position}
+Under Theorem~\ref{th:many} and Input~\ref{in:probe}, let $\alpha_j$, $0\le j\le10$, be distinct fixed strengths in $(0,\alpha_{\max}]$. With the same tags, partition and readings throughout, put
+\begin{equation}\label{eq:interpolate}
+ \lambda_j=\prod_{k\ne j}\frac{-\alpha_k}{\alpha_j-\alpha_k},
+ \qquad A_L=\sum_{j=0}^{10}\lambda_j K(\alpha_j).
+\end{equation}
+Then $A_L/\varepsilon\to\E$. Raw convergence $K(\alpha)/\varepsilon\to\E$ uniformly on $[0,\alpha_{\max}]$ holds if and only if all node differences $K(\alpha_i)-K(\alpha_j)$ are $o(\varepsilon)$. The ratio of the empty returns with and without the pointers tends uniformly to one on that interval.
+\end{theorem}
+
+\subsection{The reference value and the disturbance}
+
+At zero loss, expand the real marks before applying the wave comparison. In the central box the leading columns of $Y$ with the common density suppressed are
+\[
+ \begin{array}{c|cc}
+     &\text{ket}&\text{conjugate history}\\ \hline
+ \text{incident ket}&A&A\\
+ \text{negative late ket}&\overline{C(-q)}&0\\
+ \text{positive late ket}&0&C(q)\\
+ \text{real late mark on either history}&\overline{C(-q)}&C(q)
+ \end{array}
+\]
+Indeed the negative ket is the advanced row of Section~\ref{sec:regular}. Before the switch the retarded part of the positive row is zero and its homogeneous difference propagates on the other history. Interchange and conjugation give the real bra row. The equality is restricted to the collision box. The two real columns have different continuations through the switch. Taking their mean leaves the ket quartet of \eqref{eq:E}. On the other history all four energies have the same sign, so the momentum delta has empty support. The extended estimates, taking a finite union of the exceptional sets, give $K(0)/\varepsilon\to\E$.
+
+Put $B=\Delta'(0)$ in stationary fluctuation units, $S=BGB^\top$, and $u_i=BGM_i$ for the four target gradients $M_i$. Under reflection $B$ changes sign and $G$ goes to $\overline G$, so $S$ is real symmetric. Accretivity gives $v^*Sv=p(GB^\top v)^2$ and hence $S\ge0$. We need
+\begin{equation}\label{eq:smallS}
+       \operatorname{tr} S\slk L^{-93/4},\qquad \|u_i\|\slk1 .
+\end{equation}
+Here is the scale calculation and the precise residual hypothesis it uses. Taylor subtraction of the centered test weights supplies $h^2$ on second derivatives, counting costs $h^{-2}$, and the mark contributes $h/\sqrt T$. With bounded overlap this gives $\|B\|\slk h\delta^{-2}/\sqrt T$. Passing to stencil suprema uses rescaled Sobolev with three further derivatives, within \eqref{eq:patch}. Errors of size $L^9$ in the fixed legs therefore give $\slO(L^{-19/4})$. Developments drop out. On the smooth part the integrated angles of $h l$ have counting norm $O(h\sqrt T)$ on the switch slab by affine cancellation and the bounded slice norms of its second derivatives. The map from these angles to the normalized patch rows costs $O(1/(h\sqrt T))$, by bounded overlap. This proves the second estimate.
+
+For one patch let $l=(4/\gamma)G_{\rm ret}\bar j_{F_a}$. Then
+$\sup_t\|\partial^k l(t)\|_{2,\rm space}\lesssim\delta^{-k-1/2}$ for $0\le k\le5$. In the sine integral commute the derivatives onto the compact source and use $\||\nabla|^{-1}g\|_2\lesssim\delta\|g\|_2$ on spatial support of diameter $O(\delta)$. Below frequency $1/\delta$ this follows from $\|\widehat g\|_\infty\lesssim\delta^{3/2}\|g\|_2$ by integration in three dimensions, and above it from the multiplier bound. Two source derivatives cost $\delta^{-2}$ and time integration gains $\sqrt\delta$.
+
+Lift $h l/\sqrt T$ on both histories, with zero entrance, common exit and clamped shear, to a trial $v_a$. For $r=Hv_a-\ii B_a^\top$ and $u=\ii GB_a^\top-v_a$, the required weak estimate in Input~\ref{in:probe} is
+\begin{equation}\label{eq:patchres}
+ \begin{gathered}
+ p(v_a)+\|r_{\rm private}\|\slk e,\qquad
+ |r^\top z|\slk e[p(z)+d(z)],\qquad d(\overline u)\slk p(u)+e,\\
+ e=h\sqrt{D/T}\,\delta^{-5/2}+
+       \sqrt b\,h^{-1}\sqrt{D/T}\,\delta^{-1/2}\asymp L^{-105/8}.
+ \end{gathered}
+\end{equation}
+The two scales correspond to interpolation with two derivatives and the weak spin cost of the trial. Testing $Hu=-r$ on $\overline u$ gives $p(u)^2\slk e(p(u)+e)$ and $S_{aa}\slk e^2$. Summing over $O(L^3)$ patches proves \eqref{eq:smallS}. In the relative signed comparison the new quadratic is $H+\alpha B^\top B$. The determinant lemma gives the vacuum ratio $\det(1+\alpha S)^{-1/2}(1+o(1))$ with branch continuous from zero. Its determinant factor has log modulus bounded by $\alpha\operatorname{tr}S/2$.
+
+\subsection{Why eleven settings suffice}
+
+\begin{proof}[Proof of Theorem~\ref{th:position}]
+Let $U_j$ denote the $j$th derivatives at zero of the \emph{original} stationary value with sources for the four marks and an auxiliary source $v$ for the nonlinear difference $\Delta$. Use fluctuation units, keeping the powers of $J$. Put
+\[
+   D_\alpha=\alpha(1+\alpha S)^{-1},\qquad
+   l_i=e_i\oplus(-D_\alpha u_i),\qquad
+   f_{ij}^{\top}v=U_3[l_i,l_j,0\oplus v].
+\]
+The $e_i$ are the four source coordinate vectors. The disturbed stationary fourth is exactly
+\begin{equation}\label{eq:forward}
+ V(\alpha)=U_4[l_1,l_2,l_3,l_4]
+               -\sum_{ij|kl\in\PP} f_{ij}^\top D_\alpha f_{kl}.
+\end{equation}
+Indeed add $v^\top v/(2\alpha)$ to the original stationary value with source $v$ and impose stationarity in $v$. Its equation $v=-\alpha\Delta$ produces the required negative quadratic loss, including all nonlinear jets. The Hessian in $v$ is $S+\alpha^{-1}1$ at the origin. The first derivatives of the stationary $v$ are $-D_\alpha u_i$. The second derivatives are $-D_\alpha f_{ij}$. Substitution, or polarization of the stationary fourth in Lemma~\ref{lem:fourth}, gives the minus sign in \eqref{eq:forward}. The identity extends to zero. Uniform signed comparison gives $K(\alpha)=V(\alpha)+o(\varepsilon)$ after the Gaussian noise has been removed.
+
+Write $\mu=93/4$ and $\beta=(55-\mu)/2=127/8$. For a unit difference source the full expanded column has norm $\slO(L^\beta)$ by \eqref{eq:smallS}, the loss bound in Input~\ref{in:probe} and the bound on $B$. The four target columns fit the same bound. In this step it is essential to count the profile samples in both the external legs and the internal line. For $z=GE_{\rm sam}^\top y$ one has $p(z)^2\le\|E_{\rm sam}z\|\|y\|$. Absorbing the square root in the expanded estimate gives $\|E_{\rm sam}GE_{\rm sam}^\top\|\slk L^{55}$, since $P^4=L^{12}$. Applying the jet bounds to the contact and the three exchanges now gives
+\[
+        \sqrt J\,\|U_3\|\slk L^{3\beta},\qquad
+        J\|U_4\|\slk L^{4\beta+55}.
+\]
+In particular the two terms of \eqref{eq:forward} divided by $\varepsilon$ cost at most $L^{193-2\mu}$ and $L^{193-3\mu}$ up to slack, before using any further powers of $S$.
+
+Expand $D_\alpha=\sum_{k\ge0}(-S)^k\alpha^{k+1}$, uniformly convergent for all sufficiently large $L$. The first term of \eqref{eq:forward} contains at most four such factors and the second at most five. A monomial of degree $n$ therefore contains at least $n-4$ or $n-5$ powers of $S$, respectively, for $n\ge5$. The number of splittings is polynomial in $n$. The geometric tail beyond degree ten is bounded in scaled units by
+\[
+     \slO\big(L^{193-2\mu-7\mu}+L^{193-3\mu-6\mu}\big)
+               =\slO(L^{-65/4}).
+\]
+Use $\|S\|\slk L^{-\mu}$ with a fixed sufficiently small loss before summing the tail. Thus $K(\alpha)/\varepsilon$ differs uniformly by $o(1)$ from a polynomial of degree at most ten. Its coefficients need not converge.
+
+Interpolation is exact on that polynomial. Evaluating at zero proves \eqref{eq:interpolate} has the asserted limit. If all node differences are $o(\varepsilon)$, their scaled values differ from $A_L/\varepsilon$ by $o(1)$ since the weights sum to one. Interpolation on the fixed interval then gives uniform convergence. The converse is immediate. The relative empty return was proved above.
+\end{proof}
+
+For a concrete choice take the eleven extrema of the degree-ten Chebyshev polynomial mapped to $[\alpha_{\max}/441,\alpha_{\max}]$. The signs of the interpolation weights at zero alternate. Interpolating these signs by the same polynomial yields
+\[
+     \sum_{j=0}^{10}|\lambda_j|
+         =\cosh(10\log(11/10))<1.55 .
+\]
+This controls the amplification of deterministic errors in the connected coefficients. Resolving the scale $\varepsilon$ can still require very many repetitions. The strengths are positive but their final linear combination is signed.
+
+\paragraph{Why the raw value needs a separate test.}
+Even $\operatorname{tr}S\to0$ does not force $u_i\to0$. For example, let
+\[
+ H=\begin{pmatrix}1&\ii\\ \ii&b\end{pmatrix},\qquad B=(1,0),\qquad b\downarrow0 .
+\]
+Then $S=b/(1+b)$, but with all sources on the second coordinate and a unit quartic jet there, the stationary fourth changes from $(1+b)^{-4}$ to $[(1+\alpha)/(1+b(1+\alpha))]^4$. This follows by inverting $H+\alpha B^\top B$. The example concerns an accretive two-variable model. Whether a single positive strength already yields the Einstein coefficient on the actual family is a separate question.
+
+\subsection{Recovering a coefficient and recovering a state}\label{sec:leakage}
+
+The relative return in Theorem~\ref{th:position} concerns an empty input. There is a simple obstruction to using it as a test of information loss. For this paragraph allow an additional normalized incident mode $A$ that overlaps one measured ray. This is a separate free two-point test, outside the separated quartet. Let $v_0,v_A$ be the vacuum and one-mode vectors of the purified output, including all pointers, with a common vacuum normalization. Write $X=w_j^\top x$ for a pointer position sum at fixed $\alpha>0$.
+
+\begin{proposition}[A record that obstructs terminal recovery]\label{prop:leak}
+Suppose the matched free comparison gives
+\begin{equation}\label{eq:record}
+ \langle v_0,Xv_A\rangle\longrightarrow\N(C_j,A)\ne0,\qquad
+ \|Xv_0\|+\|Xv_A\|\le C .
+\end{equation}
+A trace-preserving operation on the terminal output alone cannot restore both states to their respective orthogonal input states with vanishing trace-norm error after the pointers are discarded.
+\end{proposition}
+\begin{proof}
+Retain a Kraus index to implement the operation as an isometry. This acts trivially on the pointer, preserving \eqref{eq:record}. Use the same symbols for the lifted vectors. Let $P$ project the decoded system onto the vacuum and let $e$ bound the two trace-norm errors. Testing by $1-P$ and $P$ gives $\|(1-P)v_0\|^2,\|Pv_A\|^2\le e$. Insert the two projectors, commuting them through $X$ and moving $X$ to the other vector on one term. Thus
+\[
+   |\langle v_0,Xv_A\rangle|
+      \le\|Xv_0\|\|Pv_A\|+\|(1-P)v_0\|\|Xv_A\|\le C\sqrt e .
+\]
+This uses only second moments, even though position is unbounded.
+\end{proof}
+
+For \eqref{eq:record} one needs the free comparison on repeated directions and bounded second moments in the measured return. Indeed the additional loss changes a free mixed contraction by $-\alpha u_A^\top(1+\alpha S)^{-1}u_X$. The incident column satisfies $u_A=o(1)$ under the fixed-leg approximation used in \eqref{eq:smallS}, since its two history predictions agree even on the measured ray. The other column is bounded and the position noise adds $\|w_j\|^2/(4\alpha)$ to its variance. These requirements are independent of the four-point limit. For the two separated incident rays of that limit, the overlap in \eqref{eq:record} vanishes and this obstruction says nothing about the optimal recovery error.

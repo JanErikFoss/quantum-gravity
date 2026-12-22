@@ -41,11 +41,11 @@ Quantum States in Lorentzian EPRL Spin Foams\par}
 \end{center}
 
 \begin{abstract}
-We derive a conditional limit in which two excitations of an incoming quantum state and two late curvature readings recover the Einstein four-wave tree. The observable is a connected derivative of a signed Lorentzian EPRL amplitude paired with an unmarked copy. It sums over the common final geometry. The preparation retains the free radiation density and parallel phases. It dispenses with a quadratic phase calibrated to a continuum response.
+Two excitations of an incoming quantum state and two late curvature readings recover the Einstein four-wave tree in a conditional limit of Lorentzian EPRL spin foams. The connected response includes the quartic contact and all three exchanges. It sums over the final geometry and requires no quadratic phase calibrated to a continuum response.
 
-The obstruction is an exchange through displacements of the final surface. Its inverse grows as a spin penalty is removed. We bound the force coupling each pair of waves to these displacements and obtain a vanishing exchange in a simultaneous refinement and large-spin limit. The same coefficient survives composition of independently weighted layers for a fraction tending to one of the permitted cut placements, including cuts between preparation and detection.
+Each pair of waves can also couple through displacements of the shared final surface. We bound these additional exchanges as the spin penalty vanishes during refinement and the large-spin limit. The Einstein coefficient survives composition of independently weighted layers for a fraction tending to one of the allowed cut placements, including cuts between preparation and detection.
 
-The argument requires uniform signed stationary estimates, local geometric reconstruction and wave comparisons on one family. Their joint realization remains open. The limit concerns separated packets on a prepared region and does not establish a physical scattering matrix.
+Under additional probe estimates, two weighted position sums and two incident tags recover the same coefficient using eleven positive strengths. The argument distinguishes this reconstruction from the response measured at one strength. The joint geometric, wave and signed integral hypotheses remain to be verified on one family. The limit concerns separated packets in a prepared region.
 \end{abstract}
 
 \section{Which interaction passes through a cut?}\label{sec:intro}
@@ -54,7 +54,7 @@ The Einstein four-wave interaction combines a quartic vertex with three exchange
 
 The earlier calculation \prev{} isolated this extra term for two early measurements on one history and two late measurements on the conjugate history. It recovered the Einstein tree by holding specified record means fixed, or by combining readings. Here the incoming \emph{state} carries the two excitations. Both late readings act on that same history. We sum over the exit and change the rate at which a positive spin penalty tends to zero.
 
-\subsection{The two results}
+\subsection{Main results}
 
 Write $L$ for the refinement index, $h=L^{-14}$ for the mesh scale, $J=L^{12000}$ for the spin scale and $\varepsilon=h^2/J$. Use a weak cost $b=cL^{-55}$ with $c>0$ fixed. Let $K_4$ be the coefficient of four distinct marks in the logarithm of the normalized return \eqref{eq:moment}. Let $\E$ be the Einstein contact and three exchanges in \eqref{eq:E}. All hypotheses apply to one family at fixed real $\gamma\ne0$.
 
@@ -62,7 +62,7 @@ Write $L$ for the refinement index, $h=L^{-14}$ for the mesh scale, $J=L^{12000}
 Use the return of Section~\ref{sec:experiment} and Inputs~\ref{in:real}--\ref{in:trace} below. For fixed smooth separated transverse traceless packets, $\varepsilon^{-1}K_4\to\E$, including at zero phase correction. The common displacement exchange in the scaled tree is $\slO(L^{-1})$. This rate applies only to that exchange.
 \end{theorem}
 
-The distinction between the spin cost and the measured quantity matters. The cost is applied inside each amplitude before summation. No output record is selected or subtracted to cancel the exchange.
+The spin cost acts inside each amplitude before summation. No output record is selected or subtracted to cancel the exchange.
 
 \newpage
 \begin{theorem}[Transmission under composition]\label{th:many}
@@ -73,10 +73,13 @@ Assume also the layer hypotheses of Section~\ref{sec:layers}. Choose $m\le L^\th
 of these placements, the product satisfies the same limit. At each early cut the incident dependence factors through a state of the cut and its rim. With the additional free tests in Proposition~\ref{prop:rank}, this state carries at least $d+1$ independent columns for any fixed admitted list of $d$ orthonormal incident modes and the vacuum.
 \end{theorem}
 
+\paragraph{A measurement consequence.}
+Theorem~\ref{th:position} reconstructs the coefficient from real pointer positions under Input~\ref{in:probe}. It gives a finite test for disturbance at the interaction scale. Proposition~\ref{prop:leak} tests separately whether the terminal output can preserve a mode that overlaps a measured ray.
+
 Here $X\slk Y$ means $|X|\le C_\delta L^\delta Y$ for each sufficiently small fixed $\delta>0$. We use $\slO$ in the same sense. Rapid errors are $O(L^{-N})$ for every fixed $N$. The fraction in \eqref{eq:exception} uses finite subset counting. It supplies no guarantee for a prescribed cut. In particular there is no statistical confidence assumption on the choice of levels.
 
 \paragraph{What has to be checked.}
-The largest outstanding issue is simultaneous validity of the estimates. The signed input concerns the actual spin grids. In particular, absolute convergence does not control the size of the empty signed return. The regular input concerns the wave equation, including the internal line. The other inputs concern the force on moving vertices and weak tests near the boundary. They may each fail independently. The proofs below separate their consequences so a failed boundary estimate, for example, leaves the algebraic exchange formula intact. Nothing here infers the existence of a family from numerical checks of finite examples.
+All inputs must hold on the same family. Absolute convergence alone cannot control the size of the signed empty return. Agreement of the external waves alone cannot determine the internal exchange. If the remote boundary estimate fails, the algebraic decomposition \eqref{eq:obstruction} still identifies the term that must be tested.
 
 \paragraph{Relation to earlier work.}
 We use the finite-Immirzi vertex \cite{eprl}, the distinction between geometric phases in Lorentzian asymptotics \cite{barrett} and the spinor integral framework \cite{han}. Boundary correlations have been studied at two and three points \cite{bianchi,rovelli}. Semiclassical recovery of the Einstein equation \cite{continuum} and the behavior of amplitudes under refinement \cite{review} motivate a different test here. We ask for a specified connected coefficient after summation and composition. The placement estimate does not amount to invariance of the transfer operator under refinement.
@@ -90,7 +93,8 @@ Part of the argument & Role in the limit\\
 Sections~\ref{sec:experiment}--\ref{sec:regular} & Identify the signed observable, its regular tree and the remaining displacement exchange.\\[3pt]
 Sections~\ref{sec:trace}--\ref{sec:terminal} & Test the remote error, dispense with the quadratic calibration and bound the common force.\\[3pt]
 Sections~\ref{sec:layers}--\ref{sec:release} & Track the changed spin metric, the released vertices and the nonlinear cost of each layer.\\[3pt]
-Section~\ref{sec:state} & Identify the intermediate state and distinguish a rank test from transmission within a fixed rim sector.\\
+Section~\ref{sec:state} & Identify the intermediate state and distinguish a rank test from transmission within a fixed rim sector.\\[3pt]
+Section~\ref{sec:measurement} & Derive the position statistic, the eleven strengths and the test for disturbance.\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -98,5 +102,6 @@ Section~\ref{sec:state} & Identify the intermediate state and distinguish a rank
 \input{experiment}
 \input{boundary}
 \input{composition}
+\input{measurement}
 \input{discussion}
 \end{document}

@@ -1,20 +1,36 @@
 \section{Scope and priorities for review}
 
-The conditional result is an equality of a normalized response coefficient. It includes the sign and the free measures of the four external waves, as well as the three exchange channels. The common mean is allowed to fluctuate and no response-dependent quadratic phase is needed at $\lambda=0$. The calculation still uses a chosen free radiation density, parallel phases, a prepared sector, aperture restrictions, a specific final pairing and a joint cost schedule. It neither selects a vacuum dynamically nor determines Newton's constant.
+Three comparisons enter the argument. Each changes a different part of the experiment.
 
-The most consequential test is to verify the hypotheses jointly on an explicit repeated family. The following three checks would change the status of the conclusions.
+\begin{center}
+\small
+\begin{tabular}{@{}p{.19\linewidth}p{.35\linewidth}p{.36\linewidth}@{}}
+\toprule
+Result & What varies & What agrees in the limit\\
+\midrule
+Theorem~\ref{th:one} & The scale of refinement and the spin penalty & The freely summed response and the Einstein tree\\[3pt]
+Theorem~\ref{th:many} & The positions and number of cuts within two bands & The composed and single-region coefficients on the good sets\\[3pt]
+Theorem~\ref{th:position} & The strength of a late position measurement & The extrapolated coefficient and the response without the array\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In particular $K_4$ in \eqref{eq:moment} uses negative late marks on the ket. The algebraic $K(0)$ in Section~\ref{sec:measurement} uses real marks averaged between histories. The comparison identifies their leading coefficients by frequency support. It does not identify their finite-mesh values. The calculation neither selects a vacuum dynamically nor determines Newton's constant.
+
+The most consequential test is to verify the hypotheses jointly on an explicit repeated family. Four checks would change the status of the conclusions.
 \begin{enumerate}
-\item Check the loss, phase and parity exclusions through the actual rounded counting sum under the replacement of the marks and costs. Failure of relative control leaves the stationary calculation without a signed amplitude interpretation.
-\item Check the clamped entrance flux and the two transmitted equations of Section~\ref{sec:plane} on the same templates as the weak volume reduction. Failure of the $L^{-21}$ remote bound leaves \eqref{eq:obstruction} with a possibly significant common line.
-\item Check the uniform mixed and exterior estimates for the changed spin metrics, including the chart acceleration and the internal regular inverse. Failure only here can invalidate the composition theorem while leaving the one-region calculation intact.
+\item Verify loss, phase and parity exclusions on the rounded grids. The stationary tree requires relative control of this signed sum.
+\item Test the entrance flux and both transmitted equations on the templates used for the volume estimate. Without $L^{-21}$, the common line in \eqref{eq:obstruction} can matter.
+\item Check uniformity of exterior transport, chart acceleration and the internal inverse under the layer metrics. The single-region limit does not need this extension.
+\item Check the retarded lift \eqref{eq:patchres} and the signed comparison with pointer loss. Both enter Theorem~\ref{th:position} only.
 \end{enumerate}
 
-The results do not cover exceptional placements, overlapping directions, cuts through the collision, unrestricted apertures or a different order of limits. They give no absolute comparison of the empty returns across products. Scattering here means a separated incoming-to-outgoing response at tree order. Physical unitarity and an interacting continuum theory remain open.
+The interaction theorems exclude exceptional placements, overlapping directions, cuts through the collision and unrestricted apertures. We do not compare absolute empty returns across products. Scattering means a separated response at tree order with prescribed free radiation density and boundary data. A physical scattering matrix, unitarity and an interacting continuum theory remain open.
 
 \paragraph{Reproducibility.}
-The \href{https://github.com/JanErikFoss/quantum-gravity/tree/9859a3a7a36e30022e53a804781dec21d229ea08/papers/einstein-four-wave-scattering/supplement}{companion archive and replay guide} are fixed at Git revision\par\noindent
-\texttt{9859a3a7a36e30022e53a804781dec21d229ea08}.
-In a local copy use the adjacent \texttt{supplement} directory. Extract \texttt{controls.zip}, retain the directory structure and follow the guide from the extracted \texttt{113-bulk-tensors} directory. A single-threaded Julia 1.12.3 replay passed 16,825 assertions in 23 programs. They check finite algebra, signs, geometric margins and power counts. They supply no estimate of the full signed amplitude and no proof of the joint inputs.
+The \href{https://github.com/JanErikFoss/quantum-gravity/tree/f88a2331ecfccb29fc512b4d434a46046aebf007/papers/einstein-four-wave-scattering/supplement}{companion archive and replay guide} are fixed at Git revision\par\noindent
+\texttt{f88a2331ecfccb29fc512b4d434a46046aebf007}.
+Extract \texttt{supplement/controls.zip} and follow the guide from the extracted \texttt{113-bulk-tensors} directory. The 32 programs passed 24,049 assertions in single-threaded Julia 1.12.3. They check finite identities, geometric margins and scale arithmetic. The uniform estimates still require proof.
 
 \paragraph{Authorship and review.}
 Jan Erik Sola Foss used GPT-6.3 extensively through OpenAI Codex for mathematical development, computational checks and preparation of this manuscript. The arguments await independent specialist review.
