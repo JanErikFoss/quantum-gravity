@@ -2,11 +2,19 @@
 
 *Investigating the mathematical foundations of the Lorentzian EPRL model and the emergence of continuum gravitational physics.*
 
-**Jan Erik Sola Foss** · Five main papers · [21 technical studies](studies/README.md) · [Verification guide](shared/README.md)
+**Jan Erik Sola Foss** · Six main papers · [21 technical studies](studies/README.md) · [Verification guide](shared/README.md)
 
-Can a Lorentzian spin foam reproduce the interaction of four gravitational waves? The newest paper studies that question on a prepared family of refining regions. The other papers examine curvature under subdivision, correlations under refinement, convergence of spin sums and the information in a quantum four-simplex.
+Can a Lorentzian spin foam reproduce the interaction of four gravitational waves? The two newest papers study what changes when the incoming state carries the excitations, the final geometry is freely summed, or several regions are joined. The other papers examine curvature under subdivision, correlations under refinement, convergence of spin sums and the information in a quantum four-simplex.
 
 ## Main results
+
+### [Einstein Four-Wave Scattering from Incoming Quantum States in Lorentzian EPRL Spin Foams](papers/einstein-four-wave-scattering/README.md)
+
+**[PDF](papers/einstein-four-wave-scattering/einstein-four-wave-scattering-from-incoming-quantum-states-in-lorentzian-eprl-spin-foams.pdf)** · 22 December 2026 · Draft for mathematical review · [Supplement](papers/einstein-four-wave-scattering/supplement/README.md) · [Proof guide](papers/einstein-four-wave-scattering/supplement/review.md)
+
+**Under stated hypotheses, two incident excitations and two late curvature readings recover the Einstein four-wave tree with the final geometry freely summed.** The coefficient survives composition for most placements of cuts in two specified bands. The joint estimates on a single geometric family remain open.
+
+Pages 1–2 state the main results. Section 9 derives a separate reconstruction from position measurements at eleven strengths and bounds how accurately the incident states can be recovered after recording the results.
 
 ### [Recovering the Einstein Four-Wave Interaction in Lorentzian EPRL Spin Foams](papers/einstein-four-wave-interaction/README.md)
 
@@ -57,7 +65,7 @@ The [study index](studies/README.md) groups 21 studies by topic. The [publicatio
 <details>
 <summary>Reproduce the calculations with Julia</summary>
 
-Run `julia --startup-file=no shared/verify.jl` from the repository root with Julia 1.12.3. The [verification guide](shared/README.md) distinguishes fresh calculations from checks of archived data. The [four-wave](papers/einstein-four-wave-interaction/supplement/README.md), [spectral gap](papers/refinement-growth-and-spectral-gap/supplement/README.md) and [Regge](papers/curved-regge-response/supplement/README.md) supplements list additional checks to run separately.
+Run `julia --startup-file=no shared/verify.jl` from the repository root with Julia 1.12.3. The [verification guide](shared/README.md) distinguishes fresh calculations from checks of archived data. The [incoming-state](papers/einstein-four-wave-scattering/supplement/README.md), [fixed-mean four-wave](papers/einstein-four-wave-interaction/supplement/README.md), [spectral gap](papers/refinement-growth-and-spectral-gap/supplement/README.md) and [Regge](papers/curved-regge-response/supplement/README.md) supplements list additional checks to run separately.
 
 [Notebook inventory](shared/inventory.md)
 
