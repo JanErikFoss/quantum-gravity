@@ -8,9 +8,9 @@ Can a Lorentzian spin foam reproduce the interaction of four gravitational waves
 
 ## Main results
 
-### [Einstein Four-Wave Scattering from Incoming Quantum States in Lorentzian EPRL Spin Foams](papers/einstein-four-wave-scattering/README.md)
+### [Einstein Four-Wave Scattering from Incoming Quantum States in Lorentzian EPRL Spin Foams](papers/graviton-vacuum-fluctuations-and-nonlinear-einstein-dynamics/README.md)
 
-**[PDF](papers/einstein-four-wave-scattering/einstein-four-wave-scattering-from-incoming-quantum-states-in-lorentzian-eprl-spin-foams.pdf)** · 22 December 2026 · Draft for mathematical review · [Supplement](papers/einstein-four-wave-scattering/supplement/README.md) · [Proof guide](papers/einstein-four-wave-scattering/supplement/review.md)
+**[PDF](papers/graviton-vacuum-fluctuations-and-nonlinear-einstein-dynamics/einstein-four-wave-scattering-from-incoming-quantum-states-in-lorentzian-eprl-spin-foams.pdf)** · 22 December 2026 · Draft for mathematical review · [Supplement](papers/graviton-vacuum-fluctuations-and-nonlinear-einstein-dynamics/supplement/README.md) · [Proof guide](papers/graviton-vacuum-fluctuations-and-nonlinear-einstein-dynamics/supplement/review.md)
 
 **Under stated hypotheses, two incident excitations and two late curvature readings recover the Einstein four-wave tree with the final geometry freely summed.** The coefficient survives composition for most placements of cuts in two specified bands. The joint estimates on a single geometric family remain open.
 
@@ -65,7 +65,7 @@ The [study index](studies/README.md) groups 21 studies by topic. The [publicatio
 <details>
 <summary>Reproduce the calculations with Julia</summary>
 
-Run `julia --startup-file=no shared/verify.jl` from the repository root with Julia 1.12.3. The [verification guide](shared/README.md) distinguishes fresh calculations from checks of archived data. The [incoming-state](papers/einstein-four-wave-scattering/supplement/README.md), [fixed-mean four-wave](papers/einstein-four-wave-interaction/supplement/README.md), [spectral gap](papers/refinement-growth-and-spectral-gap/supplement/README.md) and [Regge](papers/curved-regge-response/supplement/README.md) supplements list additional checks to run separately.
+Run `julia --startup-file=no shared/verify.jl` from the repository root with Julia 1.12.3. The [verification guide](shared/README.md) distinguishes fresh calculations from checks of archived data. The [incoming-state](papers/graviton-vacuum-fluctuations-and-nonlinear-einstein-dynamics/supplement/README.md), [fixed-mean four-wave](papers/einstein-four-wave-interaction/supplement/README.md), [spectral gap](papers/refinement-growth-and-spectral-gap/supplement/README.md) and [Regge](papers/curved-regge-response/supplement/README.md) supplements list additional checks to run separately.
 
 [Notebook inventory](shared/inventory.md)
 
