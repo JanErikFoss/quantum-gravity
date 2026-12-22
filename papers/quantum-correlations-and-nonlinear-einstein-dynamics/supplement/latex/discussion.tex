@@ -1,27 +1,34 @@
+\clearpage
 \section{Scope and priorities for review}\label{sec:scope}
-The common-state result and the two changes of preparation have different logical force.
+The following comparisons have different hypotheses and error scales.
 \begin{center}
-\small
-\begin{tabular}{@{}p{.21\linewidth}p{.35\linewidth}p{.36\linewidth}@{}}
+\small\renewcommand{\arraystretch}{1.04}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.21\linewidth}>{\raggedright\arraybackslash}p{.35\linewidth}>{\raggedright\arraybackslash}p{.36\linewidth}@{}}
 \toprule
 Result & Preparation & Controlled quantity\\
 \midrule
 Theorem~\ref{th:joint} & Both quadratures, full phase, grid and remote packet & Complex covariance, mixed curvature and separated fourth on common good lists\\[3pt]
-\shortstack[l]{Theorem~\ref{th:whole} and\\Proposition~\ref{prop:motion}} & Single owners, no strong rows, optionally only a displacement weight & The laboratory fourth. Its detectors have not been transferred to the exit.\\[3pt]
+\shortstack[l]{Theorem~\ref{th:whole} and\\Proposition~\ref{prop:motion}} & Single owners, no strong rows, optionally only a displacement weight & Fourth derivative with laboratory detectors\\[3pt]
 Theorems~\ref{th:one}--\ref{th:many} & Simpler input, including $\lambda=0$ & Scattering with a freely summed exit and composition in two bands\\[3pt]
+Theorem~\ref{th:bell} & Real curvature phases and an external two-state system in each ball & Bell witness and, with all finite histories, resonant exchange\\[3pt]
+Theorem~\ref{th:mass} & Filtered mass, prescribed elasticity and a shifted return & First two binding corrections\\[3pt]
+Section~\ref{sec:stress} & Direct currents with either boundary control or two coherent material choices & Binding or a relative tidal response\\[3pt]
+Theorem~\ref{th:delay} & Direct mass and an early wave on both arms & Combined energy coefficient from seven overlaps\\[3pt]
 Appendix~\ref{sec:measurement} & Simpler input with additional position probes & Reconstruction at eleven strengths and a conditional recovery bound\\
 \bottomrule
 \end{tabular}
 \end{center}
 
-The most important open verification is simultaneous realization on one explicit family. Three checks can change the interpretation. First, verify that the full real exclusions, parity classes and relative empty estimates survive the enlarged grid and the sparse pins. Second, test the incoming moment comparison and charged spectral support through both ends. The filtered remainder in \eqref{eq:twoproduct} is needed even with exact leading waves. Third, verify the low-frequency grid and the moving annuli together. An equation for the source alone leaves free radiation undetermined.
+The decisive open test is joint realization on one explicit family. In particular the enlarged product needs uniform real-cycle and parity control, relative empty estimates and the incoming comparison through both ends. The filtered remainder in \eqref{eq:twoproduct} matters even with exact leading waves. The moving frequency annuli must also be matched to the grid because a local source equation leaves free radiation undetermined.
 
-The prescribed vacuum density, the option of a squeezed input and the chosen frame are physical restrictions. The conclusions give no intrinsic prescription for the remaining displacement width. They do not determine an absolute success probability, Newton's constant, unitarity or a finite-coupling scattering matrix.
+For probes the same-history response must be checked separately from vacuum noise. For matter we need a cubic error below $\delta_*$ and control of the boundary projection. Theorem~\ref{th:delay} measures a combined coefficient. It leaves open which physical preparation fixes the free energy and whether the dynamics generates that delay. Agreement of phase coefficients alone gives no visibility bound under repetition. For instance, if a normalized fringe has modulus $1-d_L$, a common control on $N$ independent copies gives modulus $(1-d_L)^N\le e^{-N d_L}$. Even $d_L=o(1)$ permits complete loss when $N$ grows.
+
+The prescribed spectrum, external controls, material law and chosen frame restrict the physical interpretation. We have no absolute gain, intrinsic prescription for the residual weight, determination of Newton's constant, physical unitarity or finite-coupling continuum limit.
 
 \paragraph{Reproducibility.}
-The \href{https://github.com/JanErikFoss/quantum-gravity/tree/1bd923a8e6c23907333fe781ca944b6487494345/papers/graviton-vacuum-fluctuations-and-nonlinear-einstein-dynamics/supplement}{companion archive and replay guide} are fixed at Git revision\par\noindent
-\texttt{1bd923a8e6c23907333fe781ca944b6487494345}.
-Extract \texttt{supplement/controls.zip} and run the documented entry points in \texttt{113-bulk-tensors}. The 71 programs passed 41,232 assertions in single-threaded Julia 1.12.3. They check finite identities, signs, examples and scale arithmetic. They do not certify the uniform hypotheses.
+The \href{https://github.com/JanErikFoss/quantum-gravity/tree/8b876023da1bb8f3e48d2dd31a744594000890bb/papers/quantum-correlations-and-nonlinear-einstein-dynamics/supplement}{companion archive and replay guide} are fixed at Git revision\par\noindent
+\texttt{8b876023da1bb8f3e48d2dd31a744594000890bb}.
+Extract \texttt{supplement/controls.zip} and run the documented entry points in \texttt{113-bulk-tensors}. The 98 programs passed 52,095 assertions in single-threaded Julia 1.12.3. They check finite identities, signs, examples and scale arithmetic. They do not certify the uniform hypotheses.
 
 \paragraph{Authorship and review.}
-Jan Erik Sola Foss used GPT-6.3 extensively through OpenAI Codex for mathematical development, computational checks and preparation of this manuscript. The arguments await independent specialist review.
+Jan Erik Sola Foss used GPT-6.3 extensively through OpenAI Codex for mathematics, checks and writing. Independent specialist review is pending.

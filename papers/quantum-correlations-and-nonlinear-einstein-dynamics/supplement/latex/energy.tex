@@ -1,0 +1,147 @@
+\subsection{An independent energy calculation}\label{sec:adm}
+Here $\lambda=2\pi G_N$ is unrelated to the entrance phase. Take a complete regular time-symmetric slice on $\mathbb R^3$ with one end, spatial metric $q$, material positions $F(x)$ and proper energy per label volume $E_{\rm rest}$. Assume $q-I=O(|x|^{-1})$, $\partial q=O(|x|^{-2})$, existence of the flux and no inner boundary terms. The constraint and ADM flux are
+\[
+ D_3(q)=\tfrac12\sqrt{\det q}\,{\rm Scal}(q)=4\lambda F_* E_{\rm rest},\qquad
+ H(q)=\frac1{8\lambda}\lim_{r\to\infty}\int_{S_r}
+ (\partial_jq_{ij}-\partial_i q_{jj})n_i\,\dd S .
+\]
+Use $p=1+\lambda U$, $g=p^{-4}q$, $A_g=\sqrt{\det g}\,g^{-1}$. This split imposes no conformal flatness. Put $\mathcal R_g=H(g)-(4\lambda)^{-1}\int D_3(g)$. Then
+\begin{equation}\label{eq:flux}
+ H(q)=\int_\Omega\frac{E_{\rm rest}(x)}{p(F(x))^2}\dd x+
+ \lambda\int\frac{(\nabla U)^t A_g\nabla U}{p^2}+\mathcal R_g .
+\end{equation}
+Indeed $H(q)=M_0+H(g)$ from the flux of $p$. Divide
+$D_3(q)=p^2D_3(g)-4p\,\operatorname{div}(A_g\nabla p)$ by $p^2$. The integral of $\operatorname{div}(A_g\nabla p)/p$ equals $-\lambda M_0+\int(\nabla p)^t A_g\nabla p/p^2$. Integrating the two differentiated Christoffel terms in the Ricci scalar gives
+\begin{equation}\label{eq:fluxres}
+ -4\lambda\mathcal R_g
+ =\tfrac12\int\sqrt{\det g}\, g^{ij}
+ (\Gamma^k_{il}\Gamma^l_{jk}-\Gamma^k_{ij}\Gamma^l_{kl}).
+\end{equation}
+The boundary term is half the linear metric flux since $O(|g-I||\partial g|)$ has vanishing flux. Thus $|\mathcal R_g|\le C\|\nabla g\|_2^2/\lambda$ near $I$.
+
+Assume as $\lambda\downarrow0$ that
+\begin{equation}\label{eq:smallmetric}
+ F={\rm id}+\lambda v+o(\lambda)\ \text{in }C^1(\Omega),\quad
+ \|g-I\|_\infty=o(\lambda),\quad \|\nabla g\|_2=o(\lambda^{3/2}) .
+\end{equation}
+With $E=(F^*q-I)/2$ take $E_{\rm rest}=m+\mathcal A[E,E]/2+o(|E|^2)$ uniformly. Then $E=\lambda Z_v+o(\lambda)$. The first integral gives
+$M_0-2\lambda B+\lambda^2(3D_2+\mathcal P_{\rm el}(v))+o(\lambda^2)$.
+The second is $\lambda B-\lambda^2D_2+o(\lambda^2)$ by
+$\int|\nabla U|^2=B$ and $2\int U|\nabla U|^2=D_2$. Equation~\eqref{eq:fluxres} controls the remainder. Hence
+\begin{equation}\label{eq:adm}
+ H(q)=M_0-\lambda B+\lambda^2(2D_2+\mathcal P_{\rm el}(v))+o(\lambda^2).
+\end{equation}
+The constraint allows other displacements. For static equilibrium assume also $N=1-2\lambda U+o(\lambda)$ and $q=(1+4\lambda U)I+o(\lambda)$ in $C^1$ near the body and differentiable stored energy with the corresponding derivative bounds. Vary $\int N(F) E_{\rm rest}$ in $F$ at fixed fields. At first order the variation is exactly \eqref{eq:stationary} with its right side moved to the left. Thus equilibrium selects the minimum in Theorem~\ref{th:mass}. Static existence for a class of elastic bodies at small coupling is established in \cite{elastic}. Its application requires checking the material hypotheses and weighted remainders.
+
+\paragraph{A discriminating coefficient.}
+Freeze rest labels in a conformally flat chart, omit elastic work and solve $\psi=1+\lambda K_N(m/\psi)$. Expanding gives $\psi=1+\lambda U-\lambda^2K_N(mU)+O(\lambda^3)$. Symmetry yields $\int mK_N(mU)=D_2$, hence $\int m/\psi=M_0-\lambda B+2\lambda^2D_2+O(\lambda^3)$. The alternative scalar law $v_0=1-\lambda K_N(mv_0)$ gives the same linear correction in $\int mv_0$ and only $\lambda^2D_2$ at the next order. Both expansions follow by contraction on a sup-norm ball about one on the support. This separates two specific laws at fixed cell convention.
+
+\subsection{Free energy at the threshold of the mass test}\label{sec:threshold}
+Suppose instead that $g-I=\lambda^{3/2}T_0+o(\lambda^{3/2})$ uniformly and in gradient $L^2$, for smooth compact transverse trace-free $T_0$. The linear Christoffel trace vanishes. At each frequency along the third axis, write $D_{ab}=\partial_3(T_0)_{ab}/2$ in the transverse block. The linear symbols are $\Gamma^3_{ab}=-D_{ab}$ and $\Gamma^a_{3b}=\Gamma^a_{b3}=D_{ab}$. The three placements in \eqref{eq:fluxres} give $1-1-1$ times $|D|^2$ before the factor $1/2$. Equation~\eqref{eq:adm} therefore acquires
+\begin{equation}\label{eq:threshold}
+ +\frac{\lambda^2}{32}\int|\nabla T_0|^2 .
+\end{equation}
+This occurs even on exact vacuum data. Set $g_0=I+a T_0$, $a=\lambda^{3/2}$, $q=\theta^4g_0$. The scalar curvature of $g_0$ is $O(a^2)$ by the two TT conditions. Write $\theta=1-K_N f$. The equation
+$f=(\Delta-\Delta_{g_0})\theta+{\rm Scal}(g_0)\theta/8$
+is a contraction for $f$ supported on a fixed ball in $C^\alpha$, $0<\alpha<1$, since the local Newton map is bounded into $C^{2,\alpha}$ and the operator difference has coefficients $O(a)$. Hence $f=O(a^2)$, $\theta>0$ and $\theta-1=O(a^2)$ uniformly and in gradient $L^2$ by Newton decay. This gives a complete scalar-flat example. Nonzero compact $T_0$ result from applying the polynomial symbol $P b P-P\,{\rm tr}(P b)/2$, $P=|k|^2 I-kk^t$, to a bump with an anisotropic constant symmetric $b$.
+
+\paragraph{A delay measurement on the same mass preparation.}
+Put the filtered mass phase on both histories. Add a real TT wave $h_0$ with smooth annular spectrum via the switched current $f=(\gamma/4)\boxw(\chi h_0)$, where $\chi$ rises from zero to one before observation and the wave sign is retarded. To obtain compact TT approximants divide by $|k|^4$ on the annulus, cut off the spatial potential, then apply the TT polynomial above. Its action on a TT tensor is $|k|^4$ times that tensor. Schwartz convergence permits removal of the cutoff after refinement. Write $f_s(t,x)=f(t-s,x)$.
+
+Require \eqref{eq:shift} also for these linear phases, a unit limiting mass diagonal, vanishing mixed mass--wave contractions and the free radiation Gram. A spatial TT test annihilates both the scalar and longitudinal parts of the filtered column. We require this cancellation in the limit at fixed cutoffs. Use $L$ first, then remove the wave cutoff and take the static limits. Differentiate the resulting limiting function. With the tensor trace removed the free measure is
+\[
+ \dd\mu_f=\frac{2|\widehat f(q,\sigma |q|)|^2}{|\gamma| |q|}
+ \frac{\dd^3q}{(2\pi)^3},\qquad
+ C(s)=\int e^{\ii\sigma |q|s}\dd\mu_f .
+\]
+The retarded multiplier $4/\gamma$ multiplies the on-shell weight $1/(2|q|)$. Past the switch, the forced oscillator at $k=|q|$ has mode coefficients of modulus $2|\widehat f(q,\mp k)|/(|\gamma|k)$. Adding kinetic and gradient norms cancels their interference. Reality pairs the integrated sheet norms, giving
+\[
+ -\ii C'(0)=\frac{\gamma}{8}\int(|\partial_t h_0|^2+|\nabla h_0|^2).
+\]
+On the radiative one-particle space a delay multiplies by $e^{\ii\sigma |q|s}$. Its generator is multiplication by $\sigma |q|$ on the finite second-moment domain by dominated convergence.
+
+Set $a_*=\lambda_{\rm g}^{3/2}/\delta_*$ and take the odd combination $D_L(f)=(V_L(a_* f)-V_L(-a_* f))/2$ with the common mass background understood. Then
+\begin{align}
+ \langle D_L(f),D_L(f_s)\rangle/a_*^2&\longrightarrow C(s),\\
+ 1-|\langle\widehat V_L(0),\widehat V_L(a_* f)\rangle|^2
+ &=a_*^2(C(0)+o(1)),\label{eq:invisible}
+\end{align}
+where hats on vectors mean normalization. For the first limit take the centered mixed difference of \eqref{eq:shift}. The Gaussian has bounded derivatives on fixed strength rectangles. The polynomial corrections have derivatives of the same small order by finite degree, and $P^{-2600}/a_*^2\to0$. Only the mixed Gram survives. For the second, subtract the two diagonal log norms from the log cross modulus squared. Constant and linear terms cancel by Hermitian symmetry. The quadratic is minus the cross pairing of the wave with itself. Even $O(a_*P^{-1300})=o(a_*^2)$ suffices for the polynomial correction.
+
+For time-symmetric wave data $(T_0,0)$ the unconditioned rate in mass units is
+\[
+ \frac{\delta_*}{z}a_*^2(-\ii C'(0))
+ =\frac{\lambda_{\rm g}^2}{32}\int|\nabla T_0|^2 .
+\]
+Approximate compact TT data by smooth annular truncations in gradient norm and take this limit last. The coefficient matches \eqref{eq:threshold}, although the odd outcome has probability only $a_*^2(C(0)+o(1))$ in accepted trials. The wave and delay are supplied. This comparison uses separate measurements. Section~\ref{sec:delay} tests their sum by a single protocol.
+
+\section{What can an exterior probe distinguish?}\label{sec:stress}
+We give two tests. The first uses a stronger inverse estimate to measure binding on one body. The second cancels an unknown gravitational term by comparing two materials coherently.
+
+\subsection{An alternative with direct metric sources}
+For each smooth compact symmetric potential $W$ put $j=G' W/2$. Instead of the determinant filter, take the real mark $\ell^{-1}\int j:K'\xi$ in the straight coordinates on each independent history before eliminating the output. This source class excludes generic radiating currents. Its inverse need not be compact.
+
+\begin{requirement}[Exterior comparison for direct sources]\label{req:exterior}
+At $b=c_0L^{-55}$ on the unpartitioned regular union, require \eqref{eq:shift}, the paired inverse and boundary estimates with free terminal links, matched first period jets and the following projected-column comparisons. For any fixed linear combination of the above sources take $k=\Pi W/\gamma$. In \eqref{eq:shift} require the quadratic, geometric cubic divided by $\ell$ and smoothed contact columns to converge respectively as
+\[
+ l^t v\to-\ii\int j:k,\qquad
+ T_3[v^3]/\ell\to-\gamma I_3[k^3],\qquad
+ \mathcal M v\to-\ii k
+\]
+on the ket with conjugate log terms on the bra and vanishing mixed contributions to these orders. The compact-column hypothesis of Estimate~\ref{req:small} does not imply this extended comparison.
+\end{requirement}
+
+\paragraph{Precision required at the outer boundary.}
+Here is a useful audit of the second comparison in Estimate~\ref{req:exterior}. Suppose an interior trial $A$ matches the uncharged source up to $O(\ell^3)$ in two-norm, including its first period correction, and the actual spin inverse column is $O(\ell^{-1})$ in that norm. Remove the paired motion projection from $A$ and denote the remaining error by $w$. Its residual has norm $f\slk\ell^3+b/\ell\slk L^{-40.6}$. A regular inverse bound $O(M^3)$ gives $\|w\|_2\slk L^{4.4}$. Pairing the residual with $w$ bounds the square root of the Hermitian loss by $M^{3/2}f\slk L^{-18.1}$. If the exterior reconstruction gives a metric representative $q$ modulo a development with four-norm at most $\sqrt M$ times this loss bound, then $\|q\|_4\slk L^{-10.6}$. The summable local cubic on three such slots costs after restoration
+\[
+ \ell^{-1}\|q\|_4^2\|q\|_2\slk L^{14.4-21.2+4.4}=L^{-2.4}.
+\]
+The two-norm estimate alone would fail. This calculation isolates an essential check. It leaves the first-jet match, reconstruction on the enlarged boundary samples, terms involving developments and the remaining mixed columns as hypotheses of the direct comparison.
+
+Under this estimate substitution in \eqref{eq:shift} yields $\ii\int j:k/2$ and $\ii(\gamma I_3[k^3]/6+\sum z_i C_i[k])$ at the two scales. For the mass take $W_m=\omega(t/T)\chi(x/S)U I_4$ with smooth compact $\omega$ equal to one on the probe window. For a unit exterior lapse use $W_p$ with only $tt$ entry $\alpha(t/T)\chi(x/R)$, where $\int\alpha=1$ and $S>4R$. The current of the latter is supported on the transition shell since $G'$ of a pure lapse uses only spatial derivatives. Use the mass on both arms and the probe on the ket. If their strengths are $z,w$ and the overlap is $P_L(z,w)$, the combination
+\[
+ V_L=\prod_{s=\pm1}p\!\left(\frac{P_L(z,sw)P_L(-z,sw)}{P_L(0,sw)^2}\right)^s
+\]
+retains $4z^2w$ times the mixed cubic in its log through third order. Use $L$, then $T$, then $S$, then $R$ tending to infinity.
+
+For clarity we give the static reduction. At fixed spatial cutoffs the projection multiplier at temporal frequency $\nu/T$ tends to its static value almost everywhere. Dominated convergence in frequency $L^1$ and $L^2$ with fixed derivative weights gives uniform and square-integrable convergence in rescaled time. The inputs are smooth and compact and the projection is bounded. Time derivatives gain $1/T$. Products in the integrated cubic use two square-integrable factors and one bounded factor. In the core the mass field is $k=(u,uI+2e(X))$ in time and space blocks, $u=U/\gamma$, and the probe is a constant lapse $1/\gamma$. The strain contribution is a spatial divergence against a constant lapse. Equivalently vary the static half action $\int N D_3(q)$ in that lapse. For $q=(1+z u)I$ one has $D_3=-4\psi\Delta\psi$, $\psi=(1+z u)^{1/4}$, so its integrated quadratic is $\int|\nabla u|^2/4$. The lapse variation $-1/(2\gamma\sqrt{1-zu})$ produces an extra term from its denominator. That term cancels the mixed variation of $\int m k_{tt}^2/8$ because the linear density is $-\Delta u=m/\gamma$. Constant lapse has zero gradient and spatial strain in \eqref{eq:material}. Outside radius $R$ the two mass fields decay as $O(r^{-1})$ with one inverse power per derivative, giving an integrated $O(R^{-1})$ tail in the two-derivative cubic. These bounds follow for the projected strain by differentiating the radial cutoff Newton potential twice, splitting the integral at $r/2$ and $2r$ and subtracting the local constant in the singular kernel. Thus
+\[
+ \frac{\arg V_L}{4z^2wT\delta_*}\longrightarrow-\frac B{8\gamma^2}.
+\]
+The quadratic cross term is $\ii M_0/(2\gamma)$ per unit duration from $\int j_m:k_p$ after removing the shells. The two coefficients give $M_0-\lambda_{\rm g}B$ in the same lapse units. Resolving this shrinking phase still requires increasing precision.
+
+\subsection{Equal energies, distinct tidal responses}
+Use a spherical body, nonzero radial $m$, constant isotropic positive $\mathcal A$ and the centered rotation-equivariant solution of \eqref{eq:stationary}. Let $E_0=Z_v$. There is an interior annulus on which $|E_0|>c>0$. Indeed interior smoothness and radial symmetry reduce the claim to nonvanishing somewhere. Otherwise \eqref{eq:stationary} gives $m\nabla U=0$, contradicting $\int m x\cdot\nabla U=-B/2$ by symmetrization. Put $H_2=x_1^2-x_2^2$, $A=\nabla^2 H_2$. For a radial bump $\beta$ of nonzero integral on the annulus form
+\[
+ \Sigma_{ij}=\epsilon_{ikl}\epsilon_{jmn} A_{ln}\partial_k\partial_m\beta,
+ \qquad
+ L_0=\frac{\Sigma\otimes E_0+E_0\otimes\Sigma}{|E_0|^2}
+ -\frac{(\Sigma:E_0)E_0\otimes E_0}{|E_0|^4}.
+\]
+Extend $L_0$ by zero outside the annulus. Then $L_0E_0=\Sigma$, and $\mathcal A_t=\mathcal A+tL_0$ stays positive for small real $t$. The stress change is divergence free and does no work on any displacement. Its trace is $-A:\nabla^2\beta$, so
+\[
+ \int U\,{\rm tr}\Sigma=0,\qquad \int H_2\,{\rm tr}\Sigma=-8\int\beta .
+\]
+The first equality is angular averaging and the second is integration by parts. Thus the same $v$ minimizes both functionals and the difference of minima is $t\int U\,{\rm tr}\Sigma=0$. The two bodies agree in \eqref{eq:binding}. Affine trace moments also agree since $\Sigma$ is a double derivative. This example tests linearized equilibrium.
+
+For a strictly exterior source choose a cutoff $\chi=1$ near the body and put
+\[
+ b_2=-\Delta[\chi(x_1^4-6x_1^2x_2^2+x_2^4)/12],\qquad
+ \rho=\partial_1^2 b_2 .
+\]
+The polynomial is harmonic. Hence $b_2$ is exterior and $K_N\rho=H_2$ on the body. With a compact smooth pulse $\alpha$ of integral one set
+\[
+ j^{tt}=\alpha\rho/2,\quad j^{t1}=j^{1t}=-\alpha'\partial_1 b_2/2,\qquad
+ j^{11}=\alpha'' b_2/2 .
+\]
+All other entries vanish. Direct differentiation gives conservation on both ramps.
+
+Use the same direct mass and pulse gradients in both arms, but $\mathcal A_t$ on the ket and $\mathcal A$ on the bra. Assume \eqref{eq:shift} and convergence of the two smoothed difference columns on the material support to $-\ii k_m,-\ii k_p$, where $k_m=\Pi W_m/\gamma$ and $k_p$ is the projected retarded trace-reversed field of $j$ with multiplier $4/\gamma$. Require an integrable time majorant on this support for the pulse and its first spatial derivatives as the mass window grows. This is an additional retarded-column test. No compact Einstein potential is required for $j$.
+
+In the mixed reversal above, the geometric cubic and the Gaussian are identical to those at $t=0$, where the overlap is positive. They cancel at finite mesh. The two placements of the pulse in the material Hessian leave $(C_{\mathcal A_t}-C_{\mathcal A})'[k_m] k_p$ after division by $\ii\delta_*$. The plateau stress difference is $t\Sigma/(4\gamma)$ by the displacement change in Theorem~\ref{th:mass}. Stationarity eliminates derivatives of the maximizing displacement, leaving $-t\int\Sigma:(k_p)_s/(8\gamma)$ integrated in time. Spatial strains pair to zero. Only $j^{tt}$ survives time integration, and the integrated retarded kernel is Newton's kernel. Trace reversal thus gives $(K_N\rho)I/\gamma$ modulo spatial strains. Taking $L$ first and then $T$ gives
+\[
+ \frac{\arg V_L}{4z^2 w\delta_*}\longrightarrow
+ -\frac{t}{8\gamma^2}\int (K_N\rho)\,{\rm tr}\Sigma
+ =\frac{t}{\gamma^2}\int\beta .
+\]
+The pulse has fixed integral, explaining the absence of a duration factor. This is a coherent contrast of specified materials. It does not measure the absolute response of an unknown body.

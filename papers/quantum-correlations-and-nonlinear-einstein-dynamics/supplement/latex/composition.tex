@@ -218,3 +218,22 @@ Form the matrix of $\mathcal M$ and its derivatives of order at most one on each
 \end{proof}
 
 The rank argument uses the free comparison alone. A direct sum of $d+1$ scalar rim sectors could already pass it. There is no conclusion about transmission inside one sector, uniform conditioning for growing lists, or equality of the intermediate states at different placements.
+
+\subsection{A separate uniform test for late subdivisions}\label{sec:allcuts}
+The exceptional set in Theorem~\ref{th:many} concerns two bands and a simpler input. Here is a sufficient condition for a different question. Can \emph{every} level in a late band be used for the selected fourth derivative? Restrict to the calibrated quartet with both quadratures, the full phase and a small fixed periodic perturbation of one filling. Require spectral and projection margins on the whole active enlargement. The planes have tilt $-(1,1,1)/174$ and intercept $1/174-(p/M)/29$ in diameter units at pole level $p$. Stay in the late interval with active intercept at least $1/181$, separated from the true exit by a fixed fractional margin. Keep the two distinct detector patches before these cuts.
+
+Use the weight $\exp(-J b\|B^0\xi\|^2/2)$ on each copy, $b=L^{-55}$. Here $B^0$ consists of the ordinary orthogonal projections on regional infinitesimal motions in the additive cell strain norm, with both internal traces and the true exit free and only the original past fixed. Each compressed correction is counted once. No incident fit or terminal filter is added. A global motion restricts to a motion in each region, so summing its projected squared cell norms gives exactly the unpartitioned motion norm. This equality on motions does not control the complementary forces.
+
+We state explicitly the estimates needed for this test. Assume the signed fourth comparison, regular inverse, central contact and propagation estimates of the calibrated calculation uniformly for these projections. In particular require the regular pair solutions to have spin norm $\slO(L^{87/10})$, the mixed force errors on a complementary split to be bounded in dual motion norm by $\slO(L^{-42})$ on each side away from detector patches, and by $\slO(L^{-71/2})$ and $\slO(L^{-197/4})$ on opposite sides at a detector. Require the regular projected form perturbation bounded by $C b$ on those slots and the common motion comparison of Section~\ref{sec:whole}. These are stronger uniform hypotheses. They concern the forces before inversion, not the value of the fourth.
+
+To see the needed uniformity, a short strip of $d$ levels, $1\le d\le L^6$, has a tangential bending displacement. With centered depth $u$, unit normal $e$ and tangential frequency $k$ in a fixed annulus its nodal values are proportional to
+\[
+ e^{\ii h k\cdot z}(e-\ii h u k)/(d h^2).
+\]
+The zeroth-order translation and first-order rotation have zero strain. The remaining tangential strain in the smooth symmetric sum is $2(u/d)kk^t e^{\ii h k\cdot z}$. An estimate dividing by the translation scale alone loses this mode. For example, a sufficient bound on the amplitude factors $b_l$ in a short strip is $\sum_{l=1}^d b_l^2\le C d$. Cauchy--Schwarz then gives $h\sum_{\rm strips}\sum_l |b_l|\le C' hM$ regardless of the number of cuts. Verification of the required discrete projection and force estimates on all strips remains a separate obligation.
+
+Under the stated estimates, the resolvent identity bounds a change on the regular pair solutions by $\slO(h^{-2} b L^{87/5})=o(1)$. The inverse motion form costs at most $C/b$ in dual norm. The scaled complementary exchanges therefore cost at most a constant, up to arbitrarily small power losses, times
+\[
+ L^{28+55}\left(L^{-84}+2L^{-71/2-197/4}\right)=L^{-1}+2L^{-7/4}.
+\]
+There is no further wall factor since the assumed norms are on the additive union. With the contact and common motion comparison this yields \eqref{eq:fourmain} for any allowed partition, including one cut per level. This implication tests a fourth derivative only. It neither upgrades every conclusion of Theorem~\ref{th:joint} nor permits a change of filling.

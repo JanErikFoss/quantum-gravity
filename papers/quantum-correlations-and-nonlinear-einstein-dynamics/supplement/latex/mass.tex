@@ -1,0 +1,116 @@
+\section{Gravitational binding energy}\label{sec:mass}
+The preceding measurements have order-one limits. A nonlinear phase can be much smaller than the error allowed in \eqref{eq:gramreal}. We give a separate comparison at the required precision and then compute the target energy independently from the Einstein constraint. Set $K_N=(-\Delta_x)^{-1}$ on $\mathbb R^3$ with kernel $1/(4\pi|x-y|)$. In this section $M_0$ denotes rest mass, distinct from the subdivision parameter $M$. For smooth $m\ge0$ compactly supported in a bounded connected Lipschitz body $\Omega$ put
+\[
+ U=K_Nm,\qquad M_0=\int m,\qquad B=\int mU,\qquad D_2=\int mU^2 .
+\]
+For two static densities the cross term in $B$ is $2\int m_1 K_N m_2$. For disjoint spherical bodies the spherical means give $M_1M_2/(2\pi d)$. With $\lambda_{\rm g}=2\pi G_N$ the corresponding energy term is $-G_NM_1M_2/d$. This is a normalization test on the source. It does not derive the value of $G_N$.
+
+\subsection{An elastic source and a signed comparison}
+Let $e(v)=(\nabla v+\nabla v^t)/2$. Use $H^1(\Omega)$ vector fields modulo rigid motions, a fixed bounded choice of representatives, Korn's inequality and a bounded symmetric uniformly positive elasticity tensor $\mathcal A$. Brackets below integrate the tensor contraction over $\Omega$. Define
+\begin{align}
+ Z_v&=e(v)+2U I,\quad
+ \mathcal P_{\rm el}(v)=\tfrac12\langle Z_v,\mathcal A Z_v\rangle
+                       -2\int m v\cdot\nabla U,\label{eq:elasticenergy}\\
+ E_2&=2D_2+\min_v\mathcal P_{\rm el}(v).\nonumber
+\end{align}
+The force annihilates rigid motions by antisymmetry of the Newton gradient and its parallelism to $x-y$. Coercivity gives a unique minimizer modulo rigid motions. Its equation and excess work are
+\begin{equation}\label{eq:stationary}
+ \langle\mathcal A Z_v,e(b')\rangle=2\int m b'\cdot\nabla U,\qquad
+ \mathcal P_{\rm el}(v+w)-\mathcal P_{\rm el}(v)=\tfrac12\langle e(w),\mathcal A e(w)\rangle .
+\end{equation}
+
+The additional material assumption is an instantaneous quadratic response to a metric perturbation $k$. Write $k_s$ for its spatial block and prescribe
+\begin{equation}\label{eq:material}
+ C_{\mathcal A}[k]=\int m k_{tt}^2/8+
+ \max_y\left\{\tfrac12\int m y\cdot\nabla k_{tt}
+ -\tfrac12\langle e(y)+k_s/2,\mathcal A(e(y)+k_s/2)\rangle\right\}.
+\end{equation}
+Use the chosen representative on generic inputs. The maximizer is linear and bounded in $\|k_s\|_2+\|\nabla k_{tt}\|_2$ by the same coercivity. The first term is the second-order term of $-\sqrt{1-k_{tt}}$. No mechanical relaxation in time is inferred.
+
+\paragraph{Microscopic source.}
+In the calibrated product of Section~\ref{sec:probes}, on the ket insert $\exp(\ii z\sqrt J F)$ with the real germ
+\[
+ F=\ell n^t\xi+\ell C[\mathcal M\xi],\qquad
+ \mathcal M\xi=(K'\xi/\ell)_{\rm smooth}.
+\]
+Smooth by convolution in the fixed laboratory with a smooth compact unit approximate identity of inverse width growing slower than any power of $L$. Integrate \eqref{eq:material} against a time window with plateau of length $T$ and fixed width smooth ramps to obtain $C$. Keep the quadratic on the body only. The linear mark includes a distant signed compensation. With $\chi=1$ on the unit ball and zero outside twice that ball put
+\begin{equation}\label{eq:seed}
+ P_R(x)=\chi(x/R)\int\frac{|x-y|^{23}}{4\pi\,24!}m(y)\dd y,\quad
+ U_R=\Delta^{12}P_R,\quad m_R=-\Delta U_R,\quad W_*=\tfrac12\alpha_T P_R I_4 .
+\end{equation}
+Here $\alpha_T$ is the plateau window. The identity $\Delta |x|^j=j(j+1)|x|^{j-2}$ down to $j=1$ gives $U_R=U$ on the core. On the compensating shell $\partial^j U_R=O(R^{-1-j})$. The cutoff is taken large at the end.
+
+For specificity we describe the filter defining $n$. On the ten integrated symmetric metric slots of a periodic interior, eliminate private and hard slots and internal periodic motions. Use an orthonormal tensor frame with reduced negative Hessian
+\[
+ L_b(p)=L_0(p)+b M_b(p),\quad
+ L_0(p)=\ii\alpha G'(p)+O(|p|^4),\quad M_b(p)=I+O(|p|^2),\quad
+ \alpha=\gamma V_0/2 ,
+\]
+where $V_0$ is the reference period volume and $G'$ the raised Einstein symbol. Require analytic matched frames, transpose symmetry at $-p$ and four strain null directions at zero charge for each nonzero $p$. Write
+\[
+ d_b(p)=\det L_b(p)/b^4,\qquad c_* =-(\ii\alpha)^6/32,\qquad
+ \mathcal F_L(q)=
+ {\rm Taylor}_{q=0}^{1200}\frac{d_b(\ell q)d_b^\#(\ell q)}{|c_*|^2\ell^{24}},
+\]
+where $\#$ conjugates coefficients. Rank at most six removes the apparent pole in $b$. On the transverse plane the trace reversal has determinant $-2$ on symmetric tensors and raising both indices has determinant $(\det Q)^4$ with eigenvalues of $Q$ equal to $1,1,-s/D$, $s=|q|^2_E$, $D=|q_{\rm space}|^2-q_t^2$. Thus the transverse determinant of $G'$ is $-s^4D^2/32$ by multiplication by $(D/2)^6$, extended polynomially. Since $b/\ell^2\to0$, the leading multiplier is $s^8D^4$. Keep the lower terms of the finite polynomial. Use
+\[
+ n=(2/\ii\gamma)H_0 v_{\rm met}(\mathcal F_L(-\ii\partial)W_*) ,
+\]
+with the uncharged geometric negative Hessian $H_0$ on straight spin slots and compatible linear metric lift $v_{\rm met}$ (edge strains followed by area differentiation). This is the real angle stencil. The continuum symbol alone cannot justify using an unfiltered metric source here.
+
+\begin{requirement}[Shifted return and compact inverse]\label{req:small}
+Keep the same real-cycle localization, spin classes, uniform private pivots and relative empty comparison. For the finite lists of compact germs used here, assume the following at fixed windows. Put $F_t$ equal to the signed linear combination in the strengths $t$, including the minus sign of the bra, $l_t=F_t'(0)$, $v_t=H^{-1}l_t$ and $T_3$ equal to the positive log cubic per $J$. With constants subtracted, the normalized overlap must have expansion
+\begin{align}
+ S_L(t)&=e^{-l_t^t v_t/2}\{1+A_1(t)+A_3(t)+O(P^{-2600})\},\label{eq:shift}\\
+ A_3(t)&=-\frac{\ii}{6\sqrt J}
+ \{T_3[v_t,v_t,v_t]+3 F_t''[v_t,v_t]\}.\nonumber
+\end{align}
+Require bounded pair contractions, $A_1$ linear, $A_1,A_3=O(P^{-1300})$ uniformly on fixed compact strength sets. For derivatives at zero require the corresponding coefficient bounds through degree three. Real value bounds alone do not imply those bounds.
+
+For the single mass column write $E=G'$, $\Pi$ for Euclidean transverse projection on both indices, $V=\Pi s^8D^4W_*$ in Fourier notation, $k=2V/\gamma$. Require the compatible lift of $v_1$ to have smoothed metric limit $-\ii k$ on the body, with one derivative, and
+\[
+ l_1^t v_1\to-\ii\int(EV):k,\qquad
+ T_3[v_1,v_1,v_1]/\ell\to-\gamma I_3[k,k,k].
+\]
+Here $I_j$ are derivatives of half the Einstein action with $I_2[a,b]=-\int(Ea):b/2$. These are relative signed and bulk consistency hypotheses, including control after projection and smoothing.
+\end{requirement}
+
+The three placements of the material Hessian in \eqref{eq:shift} follow by shifting the Gaussian by $\ii v_t$. The constant terms of its log cubic and of the quadratic insertion give $\ii^3 T_3[v_t^3]/(6\sqrt J)$ and $-\ii F_t''[v_t,v_t]/(2\sqrt J)$. Single contractions give linear terms. The difficult step is the error bound for the original sum. For example $P^{-1300}$ can exceed the entire signal $\delta_*$, whereas $P^{-2600}=o(\delta_*)$ by \eqref{eq:labscale}. No bound on unshifted moments alone replaces this requirement.
+
+\begin{result}[Binding of a relaxed body]\label{th:mass}
+Under Estimate~\ref{req:small} let $A_L(z)$ denote the log of the single mass overlap, based at zero. With $L\to\infty$, then $T\to\infty$, then $R\to\infty$,
+\begin{equation}\label{eq:binding}
+ \frac{[z^2] A_L}{\ii T}\longrightarrow\frac B{4\gamma},
+ \qquad \frac{[z^3] A_L}{\ii T\delta_*}\longrightarrow-\frac{E_2}{16\gamma^2}.
+\end{equation}
+Including the bare mass, the two separately scaled coefficients in mass units give $M_0-\lambda_{\rm g} B+\lambda_{\rm g}^2 E_2$ with $\lambda_{\rm g}=z\delta_* /(4\gamma)>0$. They match the ADM coefficients under the rest, stationarity and remainder conditions of Section~\ref{sec:adm}.
+\end{result}
+\begin{proof}
+At fixed cutoffs \eqref{eq:shift} gives $\ii\int(EV):k/2$ and $\ii(\gamma I_3[k^3]/6+C[k])$ for the two coefficients before time division, the second after division by $\delta_*$. The two inverse slots in $F''$ supply $(-\ii)^2$, with no conjugation. The log correction from products of $A_j$ is negligible. At zero time frequency the projector gives
+\[
+ k_{tt}=u=U_R/\gamma,\quad k_{ti}=0,\quad
+ k_s=u I+2e(X),\quad X=-\tfrac12\nabla\Delta^{-1}u,\quad
+ EV=(m_R/2)e_t e_t^t .
+\]
+The multiplier defining $V$ cancels the denominators of $\Pi$, so derivatives on time ramps cost $O_R(1)$ before division by $T$. This proves the quadratic claim after removing the shell.
+
+For $k_0=u I_4$ use lapse $N=\sqrt{1-zu}$ and spatial factor $\psi=(1+zu)^{1/4}$. After integration by parts the static half action per unit time is
+\[
+ -4\int N\psi\Delta\psi=4\int\nabla(N\psi)\cdot\nabla\psi
+ =z^2\int(-1/4-zu/2+O(z^2))|\nabla u|^2 .
+\]
+Since $-\Delta u=m_R/\gamma$, the cubic times $\gamma$ is $-\int m_Ru^2/4$. Restoring $k=k_0+\mathcal L_X\eta$ adds $\int m_R X\cdot\nabla u/2$. Indeed differentiating $I'(g)[\mathcal L_Xg]=0$ twice gives
+\[
+ I_3[\mathcal L_X\eta,a,b]=-I_2[\mathcal L_Xa,b]-I_2[a,\mathcal L_Xb].
+\]
+There are three single-strain placements. The others vanish since $E\mathcal L_X\eta=0$ and $(\mathcal L_X^2\eta)_{tt}=0$.
+
+On the body the proper-time term returns $\int m u^2/8$. Combining the remaining work with \eqref{eq:material} replaces $y$ by $X+y$ in both work and strain. Put $v=4\gamma(X+y)$ modulo rigid motions. The maximum is now $-\min\mathcal P_{\rm el}/(16\gamma^2)$. This change of variables needs the full displacement space or a correspondingly transformed trial space. The shell terms in $\int m_R U_R$, $\int m_R U_R^2$ and $\int m_R X\cdot\nabla u$ are $O(R^{-1}),O(R^{-2}),O(R^{-2})$, respectively, since $X=O(1)$ there. This proves \eqref{eq:binding}. The bare phase would be $-T z M_0/\delta_*$. Multiplication of the phase rate by $-\delta_*/z$ gives the claimed units.
+\end{proof}
+
+\paragraph{A finite alternative to differentiation.}
+At fixed nonzero real $z$ let $p(A)=A/|A|$. Form the unit complex number
+\[
+ U_L(z)=p\!\left(\frac{S_L(2z)S_L(-z)^2}{S_L(-2z)S_L(z)^2}\right).
+\]
+In the log the multipliers of the linear, quadratic and cubic terms are $0,0,12z^3$. The bounded Gaussian stays away from zero at fixed windows. Products of the small corrections cost $O(P^{-2600})$, so the principal argument after combining entries, divided by $12z^3T\delta_*$, gives the second limit in \eqref{eq:binding} even without differentiating the remainder. This extracts a vanishing signal. Holding $\lambda_{\rm g}$ fixed would require $z$ of order $\delta_*^{-1}$, outside Estimate~\ref{req:small}.

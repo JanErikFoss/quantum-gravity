@@ -1,0 +1,142 @@
+\section{Two probes coupled to curvature}\label{sec:probes}
+The complex covariance in Theorem~\ref{th:joint} is measured across the two histories. For a quantum probe there are also phases \emph{within} each history. The following calculation separates those phases from noise. It needs control at fixed real strength, even if the first few derivatives are already known.
+
+\subsection{The additional amplitude estimate}
+Use the real angular integrals, spin lattice, parity translates, past, rounded rim, singlets and counting of the calibrated product with both quadratures and the full phase. Keep the projected packet margin, $P^{-10}$ apertures and the same empty division for every setting of a given product. Fix a positive weak coefficient $b=c_0L^{-55}$. In this and the following sections the metric and test coordinates are scaled to the probe. We write
+\begin{equation}\label{eq:labscale}
+ r_*=\frac{L^{-2/5}}{\sqrt{1+\log L}},\qquad
+ \ell=h r_*,\qquad \delta_*=\ell/\sqrt J,\qquad \sigma=\operatorname{sign}\gamma .
+\end{equation}
+Thus $\ell$ denotes the spatial mesh in these coordinates, distinct from the interaction scale $\varepsilon$ in \eqref{eq:orders}. All fixed compact experiments have room in the laboratory before taking $L\to\infty$.
+
+Write $V_L(f)$ for the output with real phase $\exp(\ii\sqrt J F_f)$, in units of the empty norm. For a curvature smear $f$, integrate by parts to get its conserved metric current $j_f$ and use $F_f=\ell^{-1}\int j_f:K'\xi$ with the cell reconstruction of the metric tangent from spin ratios $\xi$. Use the actual sum over cells for the integral. Smooth extensions outside the local chart are real and bounded. The same rule applies to sums of the tests.
+
+\begin{requirement}[Two-history return at finite strength]\label{req:gram}
+For every fixed finite list of the real tests used below assume the relative signed completion and the contractions
+\begin{align}
+ \langle V_L(f),V_L(g)\rangle
+ &\longrightarrow \exp\{-\overline{W(f,f)}/2-W(g,g)/2+G_0(f,g)\},\label{eq:gramreal}\\
+ W(f,g)&=G_0(f,g)-\ii R(g,f),\qquad
+ 2\operatorname{Im}G_0(f,g)=R(g,f)-R(f,g).\nonumber
+\end{align}
+Here $G_0$ is a positive Hermitian Gram form. $R(g,f)$ receives $f$ at $g$. Assume the transverse vacuum shell and the retarded trace-reversed metric kernel with normalization $4/\gamma$ in these units, specified below. We use the same-law normalized scalar for all entries. Any change of regional weights requires its own comparison.
+\end{requirement}
+
+For example, completing the doubled Gaussian gives the exponent
+$-\tfrac12(l_g^+-l_f^-)^tH^{-1}(l_g^+-l_f^-)$ with $H$ the negative log Hessian per spin scale and $l$ the gradients on the indicated copies. The two diagonal blocks give $W,\overline W$ and the mixed block gives $G_0$. The symmetry of $W$ fixes the sign in \eqref{eq:gramreal}. Passing this calculation through the growing signed sum and identifying the blocks are the substantive assumptions. An estimate only for opposite histories would lose the retarded phase.
+
+For the electric component $R^{(1)}_{0z0z}$ the symbol of the current is $aa^t/2$ up to a common sign, $a=(0,0,\omega,-q_z)$ with time last. Contraction with trace reversal gives $(\omega^2-q_z^2)^2/8$. With $k=|q|$, $q_\perp=(q_x,q_y)$ and the unnormalized Fourier transform this gives
+\begin{align}
+ G_0(f,f)&=\int\frac{|q_\perp|^4}{4|\gamma|k}
+ |\widehat f(q,\sigma k)|^2\,\frac{\dd^3q}{(2\pi)^3},\label{eq:probevar}\\
+ R(g,f)&=\frac1{2\gamma}\int g(x,t) f(y,s)\,
+ \Delta_\perp^2\frac{\delta(t-s-|x-y|)}{4\pi |x-y|}\,\dd^3x\,\dd^3y\,\dd t\,\dd s .
+ \label{eq:proberet}
+\end{align}
+The second identity is for disjoint spatial supports. The difference of the two numerator polynomials $(\omega^2-q_z^2)^2$ and $|q_\perp|^4$ is divisible by $k^2-\omega^2$. Applying the retarded inverse therefore leaves a local distribution in the difference. This argument cannot discard the self contacts.
+
+\begin{result}[Entangling pulse and spacelike control]\label{th:bell}
+Under Estimate~\ref{req:gram}, two initially independent Pauli probes coupled diagonally to electric curvature in disjoint balls admit fixed smooth pulses with limiting CHSH expectation above $2.55$. Compressing the pulses to spacelike separation gives a separable limiting state for this input.
+\end{result}
+\begin{proof}
+Take nonnegative smooth unit radial densities $F,H$ in balls of radii $<d/8$ about $0,d e_z$ respectively. Put
+\[
+ f=\lambda_1 F(x)T^{-1/2}a(t/T),\qquad
+ g=\lambda_2 H(x)T^{-1/2}b_1(t/T).
+\]
+Convolve four centered unit-integral boxes of width $1/5$ with a smooth probability bump supported in $(-1/20,1/20)$ to obtain $a$. Put $b_1={\bf1}_{[-2,2]}*a$. Then $a$ is supported in $[-1/2,1/2]$ and $b_1=1$ on $[-3/2,3/2]$. For $T>5d/4$, both integrals $\int a(u)b_1(u\pm |x-y|/T)\dd u$ are identically one in an open neighborhood of the spatial supports. We can therefore differentiate the time-integrated kernel. Off the diagonal $\Delta_\perp^2 |x-y|^{-1}=\partial_z^4 |x-y|^{-1}$. This function is harmonic in each ball. The two spherical means reduce the derivative to $24/d^5$ at the centers, giving
+\[
+ R(g,f)=R(f,g)=\theta=\frac{3\lambda_1\lambda_2}{\pi\gamma d^5}.
+\]
+Choose $\lambda_1=\pi\sqrt{|\gamma|d^5/12}$, $\lambda_2=\sigma\lambda_1$ and $T=10d$. Then $\theta=\pi/4$ and the cross Gram is real.
+
+Let $V=\operatorname{Re}G_0$ on the two smears, $v_i=V_{ii}$. The angular mean of $\sin^4$ is $8/15$. Bounding each spatial transform by one in \eqref{eq:probevar} yields, for $c=a,b_1$ respectively,
+\[
+ v_i\le \frac{(d/T)^5}{180} I_c,\qquad
+ I_c=\int_0^\infty u^5|\widehat c(u)|^2\dd u
+ \le\pi\|c''\|_2\|c'''\|_2 .
+\]
+The last inequality follows by Cauchy--Schwarz and Plancherel. Differentiate distinct box factors. Each differentiated box has variation $10$ and a remaining box has norm $\sqrt5$, hence $\|a^{(j)}\|_2\le10^j\sqrt5$ for $j\le3$. Also $\|b_1^{(j)}\|_2\le2\|a^{(j-1)}\|_2$ for $j\ge1$. Thus $v_1\le\pi/36$ and $v_2\le\pi/900$.
+
+Start each probe in the positive $X$ eigenstate. In the $Z$ basis the output is $\frac12\sum_s|s\rangle V_L(s_1f+s_2g)$ over $s_i=\pm1$. Its squared norm tends to one by \eqref{eq:gramreal}. Trace out the common count. The self phases cancel since $s_i^2=1$, leaving
+\begin{equation}\label{eq:twospins}
+ \rho_{st}=\tfrac14\exp\{\ii\theta(s_1s_2-t_1t_2)-(s-t)^tV(s-t)/2\}.
+\end{equation}
+For the choices $-Y,-Z$ and $(Z+Y)/\sqrt2,(Z-Y)/\sqrt2$, the Bell operator is $-\sqrt2(Y\otimes Z+Z\otimes Y)$. Each term flips just one sign. Its expectation in the indicated combination is
+\[
+ \sqrt2\sin(2\theta)(e^{-2v_1}+e^{-2v_2})
+ \ \ge\ \sqrt2(2-\pi/18-\pi/450)>2.55 .
+\]
+Every separable state has absolute expectation at most two by $|b+b'|+|b-b'|\le2$ for local means in $[-1,1]$. Entrywise convergence gives trace norm convergence here.
+
+For $T<d/4$ the largest time difference is $\le3T$ while the spatial gap exceeds $3d/4$. Both cross responses vanish. Equation~\eqref{eq:twospins} with $\theta=0$ is an average of local $Z$ rotations with joint Gaussian angle covariance $V$. The input product consequently stays separable.
+\end{proof}
+
+The entangling pulses allow causal contact. The control concerns this commuting interaction only. Gravitational entanglement proposals \cite{bose,marletto}, local phase mediation \cite{local}, fluctuation and radiation constraints \cite{wald} and vacuum harvesting with different couplings \cite{harvest} address related questions. The specific test here is the combination of \eqref{eq:proberet} with a finite noise budget on one normalized count. The external probes, clock and postselection preclude interpreting it as a loophole-free Bell experiment or a derivation of a matter sector.
+
+\subsection{A Newtonian phase with conserved settings}\label{sec:balance}
+The diagonal control has a useful variant. A difference of positive-energy histories need not itself be positive. Let $F_s(x)=F(x-se)$ translate a radial probability bump of radius $<d/8$ along a unit vector perpendicular to the line of centers. Set
+\[
+ \Phi_R=-\tfrac12\int_{-R}^R(R-|s|)F_s\,\dd s,\qquad
+ \rho_R=\partial_e^2\Phi_R=F_0-(F_R+F_{-R})/2 .
+\]
+For $A(t)=a(t/T)$ use the symmetric current
+$j^{tt}=\mu A\rho_R$, $j^{te}=-\mu A'\partial_e\Phi_R$, $j^{ee}=\mu A''\Phi_R$. Its divergence vanishes even during switching. Its density has zero monopole and dipole. Put $a_i=\|a^{(i)}\|_\infty$, $P_0=F_0+(F_R+F_{-R})/2$, $Q_0=\tfrac12\int_{-R}^R F_s\dd s$. Since $|\partial_e\Phi_R|\le Q_0$ by integration by parts, the static density
+\[
+ D_0=|\mu|\big(a_0 P_0+2a_1 Q_0/T-a_2\Phi_R/T^2\big)
+\]
+makes each $D_0 e_t e_t^t\pm j$ conserved with energy density at least twice the absolute flux plus the absolute axial stress. Contracting with any future timelike velocity gives a future causal energy flux. This construction tests source consistency during the experiment. It supplies no mechanical device.
+
+Use the second ball at $d e_z$, axis $e'$ with $e\cdot e'=c$, $|c|<1$, strength $\nu$ and envelope $b_1$. In addition to Estimate~\ref{req:gram} assume its conserved-current version on the compact histories and a common completion of the two static backgrounds. The common background may induce local rotations, which we track. Indeed the cross terms with that background in the Gaussian exponent are linear in the separate sign differences, with real parts cancelling by common normalization. For $T>5d/4+2R$ all delays land on the second plateau. Its spatial stress there is zero. Trace reversal pairs its density with half the sum of the first density and axial stress. The latter integrates to zero. The nine pairs of radial translates reduce by spherical means to their center distances, hence the two cross responses coincide at
+\[
+ \theta=\frac{\mu\nu T}{2\pi\gamma}
+ \left(\frac1d-\frac2{\sqrt{d^2+R^2}}
+ +\sum_{\pm}\frac1{2\sqrt{d^2+2(1\pm c)R^2}}\right).
+\]
+The bracket is $1/d+O_c(1/R)$ for $R\gg d$, but for $d\gg R$ it is $3(1+2c^2)R^4/(4d^5)+O(R^6/d^7)$. Balance matters. The smearing of electric curvature is $\pm2\mu A\Phi_R$ up to the common sign convention. Since $\|\Phi_R\|_1=R^2/2$, \eqref{eq:probevar} bounds its variance by $\mu^2R^4 I_a/(15\pi^2|\gamma|T^4)$, with the analogous second bound. At fixed geometry with nonzero bracket, choose increasing durations giving $|\theta|=\pi/4$ modulo $\pi/2$. Taking refinement first for each duration yields a maximally entangled limit up to local rotations. No simultaneous duration and mesh rate is used.
+
+\subsection{Exchange with a nonzero energy gap}\label{sec:resonance}
+One can also test the sense of positive frequency. This requires Estimate~\ref{req:gram} for \emph{every fixed finite list} of smooth histories of spatial $R^{(1)}_{xyxy}$, including both signs in each bin. For this spatial symbol the transverse numerator is $|q_\perp|^4/8$ before restricting to the shell, so the retarded kernel has no temporal contact from cancelling a wave operator. Choose identical radial profiles as above with transform $p(k)$. Let $\Omega>0$ be the external gap and $a_i=|g\rangle\langle e|_i$. In the free frame couple to
+$A_i(t)=e^{-\ii\Omega t}a_i+e^{\ii\Omega t}a_i^*$ with strength $T^{-1/2}$ for $0<t<Tu$. First refine at fixed $T,u$ and finite smooth bins, next take the bin width and total switching gaps to zero, finally send $T$ to infinity. The gap is fixed in the scaled coordinates.
+
+Integrating \eqref{eq:probevar} over angles, with $\tau$ the bra time minus the ket time, gives
+\begin{align}
+ C_{ij}(\tau)&=\int_0^\infty J_{ij}(k)e^{-\ii\sigma k\tau}\dd k,\quad
+ J_{ii}=\frac{k^5 p(k)^2}{15\pi^2|\gamma|},\quad J_{12}=J_{21}=J_{11}r(kd),\\
+ r(x)&=\frac{15}{16}\int_{-1}^1(1-v^2)^2\cos(xv)\dd v .\nonumber
+\end{align}
+The response at $\tau>0$ is $-2\operatorname{Im} C_{ij}(\tau)$. Six integrations by parts, retaining the fifth derivative at zero, give $C=O((1+|\tau|)^{-6})$.
+
+\paragraph{From ordered histories to a generator.}
+Write $L_i,R_i$ for left and right multiplication by $A_i$. For $t>s$ put
+\[
+ P(t,s)=-\sum_{ij}(L_i-R_i)(t)
+ [ C_{ij}(t-s)L_j(s)-\overline{C_{ij}(t-s)}R_j(s)] .
+\]
+The reduced evolution after the first two limits is
+\[
+ \sum_{m\ge0}\frac{1}{m!T^m}
+ \int_{\{0<s_b<t_b<Tu\}_{b=1}^m}
+ {\rm Chron}\prod_{b=1}^m P(t_b,s_b)\prod_b\dd t_b\,\dd s_b .
+\]
+Here chronological order acts on each multiplication separately, latest to the left. Indeed expand \eqref{eq:gramreal} for two sign paths. The ket terms give $-C$, the bra terms $-\overline C$, and the two mixed orders $C,\overline C$. Resolving the frozen $A_i$ spectrally at each bin puts left and right multiplications in precisely this order, with reversed bra products. With $b_0=4\sum_{ij}|C_{ij}|$ and $M_j=\int_0^\infty\tau^j b_0(\tau)\dd\tau$, the trace norm series is bounded by $e^{uM_0}$. Dominated convergence justifies removal of the bin masks and the frozen approximation at fixed $T$.
+
+Ordering entire pairs by their later time changes only intersecting intervals. For two lengths $\tau,\tau'$ the exceptional endpoint area is at most $Tu(\tau+\tau')$. Summing over $\binom m2$ pairs and both orders bounds the error by $2u M_1 M_0 e^{u M_0}/T$. Extending the lower time to $-\infty$ in the resulting generator costs at most $M_1 e^{uM_0}/T$ by integrating the missing tail. The generator in slow time now has a constant part and harmonics at $\pm2T\Omega$. Each oscillating part has primitive $O((T\Omega)^{-1})$ on bounded intervals. Integration by parts against the bounded evolution, whose first derivative is bounded, removes them. This establishes the averaging step directly. For the operator approach to weak coupling see \cite{weak}.
+
+Put $g(w)=\int_0^\infty C(\tau)e^{\ii w\tau}\dd\tau$, $D=2\operatorname{Re}g$, $S=\operatorname{Im}g$ entrywise and $a_i(\Omega)=a_i$, $a_i(-\Omega)=a_i^*$. Keeping opposite frequencies at the two times gives, summed over $i,j$ and $w=\pm\Omega$,
+\begin{align*}
+ \dot\rho&=-\ii[H_s,\rho]+\sum D_{ij}(w)
+ \left(a_j(w)\rho a_i(w)^*-\tfrac12\{a_i(w)^*a_j(w),\rho\}\right),\\
+ H_s&=\sum S_{ij}(w)a_i(w)^*a_j(w).
+\end{align*}
+For $\sigma=+1$, Fourier inversion gives $D(-\Omega)=0$ and $D(\Omega)$ with diagonal $\Gamma=2\Omega^5p(\Omega)^2/(15\pi|\gamma|)$ and off-diagonal $\Gamma r(x)$, $x=\Omega d$. At the opposite sign with the clock held fixed, upward and downward interchange. The vacuum orientation is stipulated.
+
+\paragraph{An explicit resonant test.}
+The exchange coefficient $S_{12}(\Omega)+S_{12}(-\Omega)$ equals minus the real part of the transformed retarded response, hence
+\[
+ J_{\rm ex}=-\frac{p(\Omega)^2}{\pi\gamma d^5}
+ \operatorname{Re}[(3-3\ii x-x^2)e^{\ii x}].
+\]
+To see the radial factors, the spherical mean of the outgoing Helmholtz kernel about either center solves the regular radial equation with value at radius zero fixed. Its ratio to that value is $\sin(\Omega r)/(\Omega r)$. Integrating twice gives $p(\Omega)^2$. Applying $\Delta_\perp^2$ on the axis to $e^{\ii\Omega d}/d$ gives $8(3-3\ii x-x^2)e^{\ii x}/d^5$.
+
+Choose the downward orientation and start in $|eg\rangle$. The symmetric and antisymmetric modes evolve, up to a common phase, by $z_\pm=e^{-\Gamma(1\pm r(x))u/2\mp\ii J_{\rm ex}u}$. Jumps feed only $|gg\rangle$. Thus $\rho_{eg,ge}=e^{-\Gamma u}[-\sinh(\Gamma r(x)u)+\ii\sin(2J_{\rm ex}u)]/2$. For $0<x\le1$ the real polynomial-wave factor above is at least one and $p(\Omega)>0$. At $u_*=\pi/(4|J_{\rm ex}|)$ one has $\Gamma u_*\le\pi/30$. In $g,e$ order the Bell operator $-\operatorname{sign}(J_{\rm ex})\sqrt2(X\otimes Y-Y\otimes X)$ therefore gives $2\sqrt2 e^{-\Gamma u_*}>2.53$. This includes emission. The free-frame rotations and the gap are external. Related polarizable systems and resonant quadrupole forces were studied in \cite{polar,resonant}.

@@ -2,7 +2,7 @@
 \usepackage[letterpaper,margin=1in,headheight=14pt]{geometry}
 \usepackage{amsmath,amssymb,amsthm,array,booktabs}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Graviton Vacuum Fluctuations and Nonlinear Einstein Dynamics from Lorentzian EPRL Spin Foams},pdfauthor={Jan Erik Sola Foss},pdfsubject={A conditional result under refinement and composition}}
+\hypersetup{pdftitle={Quantum Correlations and Nonlinear Einstein Dynamics from Lorentzian EPRL Spin Foams},pdfauthor={Jan Erik Sola Foss},pdfsubject={Conditional predictions for waves, probes and gravitating matter}}
 \newtheoremstyle{main}{9pt}{7pt}{\normalfont}{}{\bfseries}{.}{.45em}{\thmname{#1}\thmnumber{ #2}\thmnote{. #3}}
 \theoremstyle{main}
 \newtheorem{theorem}{Theorem}
@@ -40,24 +40,78 @@
 \newcommand{\boxw}{\Box_{\!+}}
 \begin{document}
 \begin{center}
-{\LARGE\bfseries Graviton Vacuum Fluctuations and Nonlinear\\[4pt]
-Einstein Dynamics from Lorentzian EPRL Spin Foams\par}
-\vspace{6pt}
-{\large A conditional result under refinement and composition\par}
+{\LARGE\bfseries Quantum Correlations and Nonlinear Einstein\\[4pt]
+Dynamics from Lorentzian EPRL Spin Foams\par}
+\vspace{7pt}
+{\large Conditional predictions for waves, probes and gravitating matter\par}
 \vspace{10pt}
 {\large Jan Erik Sola Foss}\\[3pt]
 22 December 2026
 \end{center}
-
 \begin{abstract}
-On one prepared family of Lorentzian EPRL spin foams the same normalized amplitude conditionally reproduces the complex free graviton covariance of curvature measurements, the mixed second-order Einstein response to two incoming waves and the Einstein four-wave tree. The entrance state prescribes the vacuum spectrum. We show how its fluctuations and the nonlinear response can both be read from spins in the last layer, while the four-wave measurement uses two detectors in the original laboratory.
+Under explicit assumptions on prepared Lorentzian EPRL amplitudes, we obtain the free graviton covariance, the mixed second-order Einstein response and the Einstein four-wave tree from three connected measurements of one incoming state. We then ask what the phases of these amplitudes predict for quantum probes and for the energy of gravitating matter.
 
-The second-order equation leaves a free radiative field undetermined. Low-frequency data and tests on the light cone control this ambiguity. A separate estimate shows that the four-wave coefficient survives removal of every strong interior displacement penalty. With additional localization estimates the remaining Gaussian can act on vertex displacements alone. For scattering alone a simpler preparation needs no extra quadratic phase calibration.
+For two initially independent tidal probes, the retarded phase competes with radiative noise. We give smooth pulses for which the limiting CHSH expectation exceeds $2.55$ and a spacelike control with a separable output. With a prescribed elastic source, the second and third derivatives of the phase yield the first two binding corrections to the Einstein mass of a relaxed body. A single delay protocol extracts the second correction together with the energy of an incoming wave invisible in the leading state norm.
 
-The limits couple refinement, large spin and decreasing spin weight at fixed nonzero Immirzi parameter. Uniform geometric, wave and signed integral estimates on a common family remain hypotheses. The argument neither selects the vacuum dynamically nor establishes a finite-coupling continuum limit.
+These statements require different tests of the signed integral. We specify the additional estimates for each and the order of their weak-field limits. Joint realization of the estimates on an explicit refining family remains open. The vacuum spectrum, probe couplings and material law are supplied. Neither dynamical vacuum selection nor a finite-coupling continuum limit follows.
 \end{abstract}
 
-\section{Three measurements of one state}\label{sec:intro}
+\section{What does a prepared amplitude predict?}\label{sec:intro}
+A gravitational wave changes curvature. A pair of waves also changes how curvature propagates, and energy carried by a wave contributes to the mass of a system. Can these effects be identified in the same microscopic variables? We study spin measurements on a growing Lorentzian region with two histories, a ket and a bra, joined by counting their common output. The phase of the return carries information that its modulus alone discards.
+
+\paragraph{Three tests.}
+First we differentiate one return at its prescribed vacuum state. Then we compare a finite set of real phase insertions, keeping their relative phases when tracing out the output. Finally we resolve a much smaller phase due to gravitational binding. The last two tests need more than agreement of a few derivatives at zero. In particular, the energy test distinguishes sequences of states whose normalized overlap tends to one.
+
+\paragraph{Scope.}
+Throughout we keep a fixed admitted real Immirzi parameter $\gamma\ne0$. Refinement, large spin and the decrease of a positive spin weight are linked. All probabilities refer to the normalized selected count. We make no inference about its absolute weight in an unrestricted spin sum.
+\newpage
+
+\subsection{Main predictions and their dependencies}
+The diagram shows what is held fixed when passing from one measurement to another. Each branch starts from a specified preparation and requires its own uniform estimates. The arrows denote logical dependence.
+\begin{center}
+\small
+\setlength{\unitlength}{1pt}
+\begin{picture}(445,97)
+\put(222,89){\makebox(0,0){\textbf{Real spin sums, calibrated incoming data, common empty division}}}
+\put(222,79){\line(0,-1){7}}\put(71,72){\line(1,0){301}}
+\put(71,72){\makebox(0,-13){$\downarrow$}}\put(222,72){\makebox(0,-13){$\downarrow$}}\put(372,72){\makebox(0,-13){$\downarrow$}}
+\put(71,49){\makebox(0,0){Connected derivatives}}
+\put(222,49){\makebox(0,0){Bounded real phases}}
+\put(372,49){\makebox(0,0){Resolved cubic phase}}
+\put(71,41){\makebox(0,-11){$\downarrow$}}\put(222,41){\makebox(0,-11){$\downarrow$}}\put(372,41){\makebox(0,-11){$\downarrow$}}
+\put(71,20){\makebox(0,0){\textbf{A, B. Waves}}}
+\put(222,20){\makebox(0,0){\textbf{C. Probes}}}
+\put(372,20){\makebox(0,0){\textbf{D, E. Energy}}}
+\put(71,6){\makebox(0,0){Covariance and scattering}}
+\put(222,6){\makebox(0,0){Entanglement}}
+\put(372,6){\makebox(0,0){Binding and free energy}}
+\end{picture}
+\end{center}
+
+\paragraph{A single state, three orders.}
+Theorem~\ref{th:joint} gives the complex free covariance of two curvature readings, the curvature driven by two incident packets and the four-wave amplitude including its contact and three exchanges. Only the last two observables depend on the nonlinear vertices. Theorem~\ref{th:whole} changes the weight and tests the fourth derivative separately.
+
+\paragraph{Entanglement with an explicit noise bound.}
+Theorem~\ref{th:bell} couples two initially independent two-state probes to electric curvature in separated balls. For the prescribed pulses at distance $d$ the phase and single-probe variances satisfy
+\[
+ \theta=\frac{3\lambda_1\lambda_2}{\pi\gamma d^5}=\frac\pi4,\qquad
+ v_1\le\frac{\pi}{36},\quad v_2\le\frac{\pi}{900}.
+\]
+These inequalities suffice to violate a Bell bound in the reduced probe state. Communication during the long pulses is possible. The same diagonal coupling with spacelike supports gives a mixture of local rotations. A separate resonant experiment in Section~\ref{sec:resonance} tests the frequency orientation.
+
+\paragraph{What gravitates?}
+Theorem~\ref{th:mass} compares coefficients of a spin phase with the Arnowitt--Deser--Misner (ADM) energy of time-symmetric Einstein data. For a prescribed mass density $m$, Newton potential $U=(-\Delta)^{-1}m$ and material work functional $\mathcal P_{\rm el}$, the common coefficients are
+\[
+ M-\lambda_{\rm g}\int mU+\lambda_{\rm g}^2
+ \left(2\int mU^2+\min_v\mathcal P_{\rm el}(v)\right).
+\]
+The second correction is sensitive to free radiation. Theorem~\ref{th:delay} extracts both terms at this order using seven settings of one external delay protocol. Section~\ref{sec:stress} gives two bodies with equal mass coefficients and different exterior tidal responses.
+
+\paragraph{What would invalidate a joint reading?}
+Convergence in state norm need not control a scaled connected derivative. A thermal or squeezed preparation can change the covariance, and fixing material displacements can change an exterior response. Section~\ref{sec:scope} separates the hypotheses for each conclusion. No implication between the three branches is assumed.
+\newpage
+
+\subsection{Three measurements of one state}
 Two waves passing through the same region produce a curvature that is absent when either wave travels alone. The vacuum already fluctuates before the waves are introduced. These effects can be tested in the same experiment by taking different derivatives of one normalized amplitude. The distinction matters. The low-frequency preparation can change the fluctuations while leaving the separated interaction unchanged.
 
 Let $K$ be the metric perturbation reconstructed from spins and $X_1,X_2$ the two incident state labels. Write $\kappa_n$ for a connected derivative, with the empty return divided out before differentiation. For a curvature reading $O$ put
@@ -89,9 +143,25 @@ The two factors in $\mathcal D$ serve different purposes. The first fixes the sc
 \end{picture}\par
 \small Measurement order for Theorem~\ref{th:joint}. The exit is summed. Distances are schematic.
 \end{center}
+
+\paragraph{Which normalization is shared?}
+Let $Y_L(j)$ be the counted output for source $j$ and define
+\[
+ \mathcal Z_L(j,k)=
+ \frac{\langle Y_L(j),Y_L(k)\rangle}{\langle Y_L(0),Y_L(0)\rangle}.
+\]
+The reference in this formula is the empty run of the \emph{same} law. For waves we take Taylor coefficients of $\log\mathcal Z_L$ near the origin. For tidal probes we trace the matrix of $\mathcal Z_L$ on a finite set of controlled histories. For matter we reverse the signs of sources before taking an argument. The denominators cancel in the last operation. Separate normalization of controlled branches can change their relative amplitudes and is not part of the trace.
+
+\paragraph{Why different accuracies matter.}
+Consider a fluctuating two-point response with equally likely conditional Gaussian covariances $I\pm\eta A$, for a fixed symmetric $4\times4$ matrix $A$ and small $\eta>0$. Each conditional connected fourth is zero. The log moment generating function after mixing is
+\[
+ \tfrac12|t|^2+\log\cosh(\eta t^tAt/2).
+\]
+Its derivative on four distinct slots is $\eta^2(A_{12}A_{34}+A_{13}A_{24}+A_{14}A_{23})$. Taking $\eta=\sqrt{\varepsilon}$ changes the scaled fourth by order one although the two conditional laws approach one another. This elementary example explains why the connected comparison must include the sum over the output. The gravitational energy in Section~\ref{sec:threshold} gives a different sensitivity test on the actual prepared histories.
+
 \newpage
 
-\subsection{Main results}
+\subsection{Wave theorems}
 Use the scales in \eqref{eq:scales}, fixed admitted real $\gamma\ne0$ and separated packets as in Section~\ref{sec:experiment}. Let $G$ be the Einstein tensor, $\Cur=\Ric'$ the all-lower linearized curvature at the flat metric and $f_i$ the incident waves in \eqref{eq:incident}. Write $F_r(X)=rF(rX)$ for a smooth compact real curvature test. The two readings $O_E,O_L$ of Section~\ref{sec:reading} use spins near the collision and in the last layer, respectively. Superscripts $-$ and $+$ denote bra and ket. The long-wavelength scale is $\mu=L^{-2/5}/(1+\log L)$.
 
 \begin{result}[Vacuum fluctuations and interaction on one preparation]\label{th:joint}
@@ -149,7 +219,7 @@ The Lorentzian vertex, geometric phase and spinor representation follow \cite{ep
 The earlier calculation \prev{} held specified record means fixed or combined readings on two histories. Here the two incident derivatives act on the state. Both late electric marks act on the ket, and we sum over the entire admitted exit. The weight schedule also changes. A result for one normalized derivative need not survive either change.
 
 \paragraph{Reading guide.}
-Sections~\ref{sec:experiment}--\ref{sec:regular} fix conventions and isolate the extra displacement exchange. Sections~\ref{sec:joint}--\ref{sec:whole} develop the two main results. Sections~\ref{sec:trace}--\ref{sec:state} supply the entrance, exit and layer arguments for the simpler preparation. Appendix~\ref{sec:measurement} treats position measurements. Each named input or estimate is a hypothesis wherever invoked. No numerical test is used to infer one.
+Sections~\ref{sec:experiment}--\ref{sec:regular} fix conventions and isolate the extra displacement exchange. Sections~\ref{sec:joint}--\ref{sec:whole} develop the two main results. Sections~\ref{sec:trace}--\ref{sec:state} supply the entrance, exit and layer arguments for the simpler preparation. Sections~\ref{sec:probes}--\ref{sec:delay} treat the probe and binding tests. Appendix~\ref{sec:measurement} treats position measurements. Each named input or estimate is a hypothesis wherever invoked. No numerical test is used to infer one.
 \newpage
 \input{experiment}
 \input{joint}
@@ -157,6 +227,10 @@ Sections~\ref{sec:experiment}--\ref{sec:regular} fix conventions and isolate the
 \input{scattering}
 \input{boundary}
 \input{composition}
+\input{probes}
+\input{mass}
+\input{energy}
+\input{delay}
 \input{discussion}
 \appendix
 \input{measurement}

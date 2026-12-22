@@ -1,0 +1,48 @@
+\section{One delay for matter and radiation}\label{sec:delay}
+The coefficient in \eqref{eq:threshold} was inferred from a wave measurement alongside a static phase. We can extract their \emph{sum} directly from one family of overlaps. A longer exposure to the mass is paired with an earlier radiation pulse. The mixed phase can be larger than either contribution of interest.
+
+Use the direct mass current of Section~\ref{sec:stress} with $\omega_T=\beta*\mathbf1_{[0,T]}$ for a fixed smooth compact $\beta$ of unit integral. Write $F_T$ for the mass germ including \eqref{eq:material} with that window. Use the earlier TT current $f$ of Section~\ref{sec:threshold} with $f_{-s}(t,x)=f(t+s,x)$, both pulses before the mass turns on. Take $T>|s|$ with room for the ramps, $a_*=\lambda_{\rm g}^{3/2}/\delta_*$ and $z/\gamma>0$.
+
+\begin{result}[The combined energy correction from seven settings]\label{th:delay}
+Assume Estimate~\ref{req:exterior} on the direct mass windows, Estimate~\ref{req:gram} on the TT currents with the measure of Section~\ref{sec:threshold}, and \eqref{eq:shift} jointly on this list with bounded pairings before specializing the strengths. For $n=0,\ldots,6$ let $\Gamma_n(s)$ be the overlap in common empty units with bra and ket phase arguments respectively
+\[
+ \sqrt J(n^2z F_T+n^3 a_* F_f),\qquad
+ \sqrt J(n^2z F_{T+s}+n^3 a_* F_{f_{-s}}).
+\]
+The bra is conjugated. Set $c_n=(-1)^{6-n}\binom6n$. Take the principal logarithm after forming the product. Then
+\begin{align}
+ \mathcal L_{\delta_*}(s)&=\frac1{720\delta_*}
+       \operatorname{Log}\prod_{n=0}^6\Gamma_n(s)^{c_n}
+       \longrightarrow\mathcal L(s),\label{eq:jointdelay}\\
+ \mathcal L(s)&=-\frac{\ii s z^3 E_2}{16\gamma^2}
+ +\frac{z^3}{64\gamma^3}\int(e^{-\ii\sigma|q|s}-1)\dd\mu_f(q).\nonumber
+\end{align}
+Take $L\to\infty$ at fixed experiments and fixed $s$, remove the wave cutoff, take $T\to\infty$ at fixed mass cutoff $S$, then send $S\to\infty$. For time-symmetric wave data $(T_0,0)$ the limiting statistic satisfies
+\begin{equation}\label{eq:jointenergy}
+ \frac{16\gamma^2}{z^3}\,\ii\mathcal L'(0)
+ =E_2+\frac1{32}\int|\nabla T_0|^2 .
+\end{equation}
+\end{result}
+\begin{proof}
+The sixth difference annihilates degrees below six and gives $720$ on $n^6$. In the Gaussian log the degrees are four for matter, five for the mixed pairing and six for radiation. The entire mixed term cancels at finite mesh, including interpolation error. In \eqref{eq:shift} the linear correction has degrees two and three. The cubic correction has degrees six to nine. Degree six is pure matter. Each higher term contains at least one factor $a_*$. Before substitution its coefficients are $O(P^{-1300})$ by polarization on a fixed rectangle. Taking the local log of the small bracket adds $O(P^{-2600})$. Both errors vanish after scaling since
+\[
+ a_*^2=\frac{z^3\delta_*}{64\gamma^3},\qquad
+ P^{-1300}/\sqrt{\delta_*}\to0,\qquad P^{-2600}/\delta_*\to0 .
+\]
+Combine the exponentials before choosing a branch. The surviving exponent is $O(\delta_*)$ at fixed windows. Translation invariance of the radiation self terms leaves $a_*^2(C(-s)-C(0))$ after differencing and dividing by $720$, giving the integral in \eqref{eq:jointdelay}.
+
+Write $B_S(T)$ for the real coefficient of $\ii\delta_*$ on the unit-strength mass ket after refinement. The remaining term is $\ii z^3[B_S(T+s)-B_S(T)]$. A limit for $B_S(T)/T$ alone would leave this difference uncontrolled.
+
+At fixed $S$ collect in $b(t)$ the projected field for the single window $\beta$, its derivatives through order two and the scalar window. Use spatial $H^k$ norms for the fields with $k\ge3$. This vector is integrable in time. The nonlocal projection of a scalar times $I_4$ is a Hessian of the four-dimensional Euclidean Newton potential. Away from support its derivatives decay at least as $(1+|x|+|t|)^{-4}$, giving spatial $L^2$ tails $O_S(|t|^{-5/2})$. Local bounds follow from the bounded Fourier multiplier. The vector for $\omega_T$ is $\mathbf1_{[0,T]}*b$. The spatial cubic and the window times the stationary quadratic form a bounded trilinear form $\mathcal J$ by polarization, Sobolev embedding and coercivity in \eqref{eq:material}.
+
+Write $d(u)=\max_i u_i-\min_i u_i$. Intersecting the three translated intervals and applying Fubini gives
+\[
+ B_S(T)=\int_{\mathbb R^3}(T-d(u))_+
+ \mathcal J(b(u_1),b(u_2),b(u_3))\,\dd^3u .
+\]
+The ramp difference is bounded by $|s|$ and tends pointwise to $s$. Dominated convergence gives $s\mathcal J(\int b,\int b,\int b)$. Time derivatives integrate to zero. The integrated projection is its zero-frequency value by spatial Fourier convergence.
+
+The static direct mass field is $k_{tt}=\chi(x/S)U/\gamma$ with spatial block $k_{tt}I+2e(X)$, $X=-\nabla\Delta^{-1}k_{tt}/2$. The displacement substitution in Theorem~\ref{th:mass} applies on the body. In the distant completion $m_S=-\Delta(\chi(x/S)U)=O(S^{-3})$, $k_{tt}=O(S^{-1})$, $\nabla k_{tt}=O(S^{-2})$ and $X=O(1)$ by rescaling the cutoff potential. The self cubic there is $O(S^{-2})$. At fixed $S$ first cut off the strain generator outside the completion in the diffeomorphism identity and remove this cutoff by Newton decay. Thus the static difference tends to $-sE_2/(16\gamma^2)$. This proves \eqref{eq:jointdelay}. Differentiate the limiting integral using its finite energy moment and the normalization in Section~\ref{sec:threshold} to obtain \eqref{eq:jointenergy}. Annular approximation may be taken last.
+\end{proof}
+
+The exponential of $\mathcal L$ is a characteristic function in the convention $e^{-\ii s E}$. Expanding its second exponential gives a Poisson sum of signed frequencies with intensity $z^3\mu_f/(64\gamma^3)$ in addition to a constant shift. This law belongs to the limiting statistic. The finite product uses inverse powers of measured overlaps. It need not be a physical overlap or a positive definite function of the delay. Direct substitution requires errors $o(\delta_*)$ in the fringes. The externally scheduled operations do not supply an autonomous clock or an interacting Hamiltonian.

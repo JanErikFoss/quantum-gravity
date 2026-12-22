@@ -4,17 +4,15 @@
 
 **Jan Erik Sola Foss** · Six main papers · [21 technical studies](studies/README.md) · [Verification guide](shared/README.md)
 
-Can a single incoming state reproduce both the fluctuations of the gravitational vacuum and the interaction of gravitational waves? The lead manuscript tests these predictions on a prepared Lorentzian EPRL family. The other papers study four-wave interactions, curvature under subdivision, correlations under refinement, convergence of spin sums and the information in a quantum four-simplex.
+The lead manuscript tests graviton fluctuations, wave scattering, entanglement and binding energy on prepared Lorentzian EPRL spin foams. The other papers study four-wave interactions, curvature under subdivision, correlations under refinement, convergence of spin sums and the information in a quantum four-simplex.
 
 ## Main results
 
-### [Graviton Vacuum Fluctuations and Nonlinear Einstein Dynamics from Lorentzian EPRL Spin Foams](papers/quantum-correlations-and-nonlinear-einstein-dynamics/README.md)
+### [Quantum Correlations and Nonlinear Einstein Dynamics from Lorentzian EPRL Spin Foams](papers/quantum-correlations-and-nonlinear-einstein-dynamics/README.md)
 
-**[PDF](papers/quantum-correlations-and-nonlinear-einstein-dynamics/graviton-vacuum-fluctuations-and-nonlinear-einstein-dynamics-from-lorentzian-eprl-spin-foams.pdf)** · 22 December 2026 · Draft for mathematical review · [Supplement](papers/quantum-correlations-and-nonlinear-einstein-dynamics/supplement/README.md) · [Proof guide](papers/quantum-correlations-and-nonlinear-einstein-dynamics/supplement/review.md)
+**[PDF](papers/quantum-correlations-and-nonlinear-einstein-dynamics/quantum-correlations-and-nonlinear-einstein-dynamics-from-lorentzian-eprl-spin-foams.pdf)** · 22 December 2026 · Draft for mathematical review · [Supplement](papers/quantum-correlations-and-nonlinear-einstein-dynamics/supplement/README.md) · [Proof guide](papers/quantum-correlations-and-nonlinear-einstein-dynamics/supplement/review.md)
 
-**Under joint hypotheses, one prepared amplitude yields the complex free graviton covariance, the mixed second-order Einstein response and the Einstein four-wave tree.** The incoming state prescribes the vacuum spectrum. The first two readings can be reconstructed in the last layer. The scattering detectors remain in the laboratory.
-
-A separate argument removes the strong interior displacement penalty for scattering. With additional localization estimates, the remaining Gaussian can act on vertex displacements alone. The uniform estimates still require joint verification on one family.
+**One prepared state conditionally reproduces the complex graviton covariance, the mixed second-order Einstein response and the Einstein four-wave tree.** Additional controlled experiments predict entanglement between two tidal probes and compare gravitational binding energy with Einstein initial data. A single delay protocol extracts the combined elastic and radiative correction. The incoming vacuum spectrum and the material law are prescribed. Joint verification of the uniform estimates remains open.
 
 ### [Recovering the Einstein Four-Wave Interaction in Lorentzian EPRL Spin Foams](papers/einstein-four-wave-interaction/README.md)
 

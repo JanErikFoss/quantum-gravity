@@ -1,28 +1,28 @@
-# Graviton Vacuum Fluctuations and Nonlinear Einstein Dynamics from Lorentzian EPRL Spin Foams
+# Quantum Correlations and Nonlinear Einstein Dynamics from Lorentzian EPRL Spin Foams
 
-*A conditional result under refinement and composition*
+*Conditional predictions for waves, probes and gravitating matter*
 
-Jan Erik Sola Foss · 22 December 2026 · Draft for mathematical review
+Jan Erik Sola Foss · 22 December 2026 · 60 pages · Draft for mathematical review
 
-**[Read the manuscript](graviton-vacuum-fluctuations-and-nonlinear-einstein-dynamics-from-lorentzian-eprl-spin-foams.pdf)** · [Review guide](supplement/review.md) · [Reproduce the checks](supplement/README.md) · [LaTeX](supplement/latex/graviton-vacuum-fluctuations-and-nonlinear-einstein-dynamics-from-lorentzian-eprl-spin-foams.tex)
+**[Read the manuscript](quantum-correlations-and-nonlinear-einstein-dynamics-from-lorentzian-eprl-spin-foams.pdf)** · [Review guide](supplement/review.md) · [Reproduce the checks](supplement/README.md) · [LaTeX](supplement/latex/quantum-correlations-and-nonlinear-einstein-dynamics-from-lorentzian-eprl-spin-foams.tex)
 
-Can the same incoming quantum state account for vacuum fluctuations and for the interaction between two gravitational waves? We examine three connected measurements of one prepared Lorentzian EPRL amplitude.
+What can the phase of a Lorentzian EPRL amplitude tell us about waves, quantum probes and the energy of gravitating matter? The paper starts with three measurements on one incoming state. It then asks what additional information is needed to predict entanglement and to weigh the energy carried by a wave.
 
-| Measurement | Conditional prediction |
-| --- | --- |
-| Two curvature readings | Complex free graviton covariance for a prescribed vacuum spectrum, above the low-frequency threshold |
-| Two incident labels and a curvature reading | Mixed second-order Einstein response, including the part the local equation alone leaves undetermined |
-| Two incident labels and two late electric readings | The Einstein four-wave tree, including the contact and three exchanges |
+## Where to start
 
-**Theorem A** gives the joint result on a common family of cuts. The covariance and mixed response can be reconstructed from spins in the last layer. The four-wave detectors remain in the original laboratory.
+| Pages | Question | Result under the named estimates |
+| --- | --- | --- |
+| 1–5 | What is common to the experiments? | Overview, dependencies, common normalization and wave theorems |
+| 6–38 | What does one prepared state predict? | Theorem A joins the complex graviton covariance, driven curvature and the four-wave tree. Theorem B changes the weight for the fourth derivative. Section 13.1 gives a separate sufficient condition for every subdivision of a late band. |
+| 39–43 | Can two probes become entangled? | Theorem C gives a limiting CHSH value above 2.55 and a separable spacelike control. Sections 14.2–14.3 treat conserved settings and resonant exchange. |
+| 43–48 | Does the gravitational field contribute to mass? | Theorem D compares two binding coefficients with time-symmetric Einstein data for a prescribed elastic law. A free wave can shift the second correction. |
+| 48–50 | Can an exterior probe distinguish equal-energy bodies? | A relative tidal response depends on stresses left undetermined by the binding coefficients. The argument continues on page 51. |
+| 51–52 | Can the binding and radiation terms be read together? | Theorem E extracts their sum from seven settings of a controlled delay. |
+| 53–60 | What remains open? | Scope table, position measurements, recovery bound and references |
 
-**Theorem B and Proposition 5** separately test how the fourth derivative depends on the spin weight. With additional assumptions the strong penalty on every interior displacement can be removed and the remaining Gaussian can be restricted to vertex displacements, including those at the exit.
+The spectrum, probe controls and material law are supplied. Joint realization of the uniform geometric, propagation and signed estimates on a single explicit refining family remains open. The delay is externally imposed. No finite-coupling limit, dynamical vacuum selection or physical unitarity is inferred.
 
-**Theorems 1 and 2** retain the simpler scattering result with a freely summed final geometry, including the case without extra quadratic phase calibration. Appendix A gives an independent position measurement protocol at eleven strengths and a conditional bound on recovery using classical feedback.
-
-The geometric, wave and signed integral estimates still need joint verification. The calculation assumes a vacuum preparation and a specific simultaneous scaling. Dynamical vacuum selection, absolute physical normalization and a finite-coupling continuum limit remain open.
-
-This draft expands the [incoming-state manuscript](https://github.com/JanErikFoss/quantum-gravity/tree/d73cda89f36a140a52d60a46bfb16cd2cf7079b0/papers/einstein-four-wave-scattering). The [earlier fixed-mean preprint](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-einstein-four-wave-interactionv2) remains separate.
+The [fixed companion archive](https://github.com/JanErikFoss/quantum-gravity/tree/8b876023da1bb8f3e48d2dd31a744594000890bb/papers/quantum-correlations-and-nonlinear-einstein-dynamics/supplement) contains 98 Julia entry points. The tests check finite calculations and do not certify the asymptotic hypotheses. The [incoming-state manuscript](https://github.com/JanErikFoss/quantum-gravity/tree/d73cda89f36a140a52d60a46bfb16cd2cf7079b0/papers/einstein-four-wave-scattering) is an earlier draft. The [fixed-mean preprint](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-einstein-four-wave-interactionv2) remains separate.
 
 ## Rebuild the PDF
 
@@ -30,7 +30,7 @@ With Tectonic 0.15.0 available, run the following from this folder. The first ru
 
 ~~~sh
 cd supplement/latex
-tectonic --outdir ../.. graviton-vacuum-fluctuations-and-nonlinear-einstein-dynamics-from-lorentzian-eprl-spin-foams.tex
+tectonic --outdir ../.. quantum-correlations-and-nonlinear-einstein-dynamics-from-lorentzian-eprl-spin-foams.tex
 ~~~
 
 The author used GPT-6.3 extensively through OpenAI Codex in the research, checks and drafting. Independent specialist review is pending.

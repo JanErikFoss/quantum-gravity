@@ -1,6 +1,21 @@
 # Guide for mathematical review
 
-Start with the measurement order on page 1, Theorems A and B on page 2 and the two simpler scattering theorems on page 3. Section 14 gives a scope table. The paper proves implications of named estimates. It leaves open whether one explicit refining family satisfies the joint hypotheses.
+Start on pages 1–5. Page 2 maps the three branches of the argument, page 3 fixes the shared normalization and page 4 states Theorems A and B. For a focused review read Theorem C on page 40, D on page 45 or E on page 51 alongside the scope table on page 53. The paper proves implications of named estimates. Joint realization on one explicit family remains open.
+
+## What would change the main conclusions?
+
+| Target | Input to challenge | Independent test |
+| --- | --- | --- |
+| Section 13.1 | Additive regional projection in a periodic late band | Check both detector bounds on opposite sides of a split and uniformity down to a strip one cell thick. A norm on one strip cannot be reused as a norm on the union. |
+| Theorem C | Estimate F for real phase histories | Trace all four settings with one empty norm. Verify the factor 4/γ, contact subtraction only at disjoint supports, both time orderings and the two one-flip signs. A real symmetric covariance alone cannot give the gate. |
+| Section 14.2 | Conserved extension of F and a common static background | Check the switching flux and support of the balancing terms. Expand the complete nine-pair kernel both at small and at large separation. |
+| Section 14.3 | F for every finite list before the bin limit | Check the two operator orderings, the overlap-area estimate and the orientation of the free clock. A change of the gap convention interchanges excitation and decay. |
+| Theorem D | Estimate G on the filtered mass column | Check the power of the determinant filter, the source Hessian sign, both ramp errors and the displacement trial space. Evaluate the conformal cubic and the ADM flux independently. Holding the displacement fixed tests another matter law. |
+| Section 15.3 | Mixed contraction on a common mass background | Test the positive 1/32 coefficient with a transverse mode. Verify the shrinking odd-sign probability before converting the delay rate to mass units. |
+| Section 16 | Estimate H for a direct source or a separate difference-column hypothesis for two materials | Check the first period correction and the four-norm bound. In the contrast experiment the identical gravitational cubic must cancel before division by the small scale. |
+| Theorem E | F, the joint shifted expansion of G and H for the direct mass | Apply the sixth difference to the full finite-mesh exponent. The mixed degree-five term is much too large to ignore. Check integrability of the switching kernel, both time endpoints and the log branch. Only the derivative of the limiting statistic is taken. |
+
+The latter experiment uses a programmed clock and a family of overlap ratios. The direct and filtered currents need different inverse estimates. Neither matching their cubic nor passing the [finite tests](README.md) gives a bound on repeated-copy visibility, a physical success probability or a dynamical Hamiltonian.
 
 ## Which implications can be checked independently?
 
@@ -50,7 +65,7 @@ Use the [fixed version of the preceding paper](https://github.com/JanErikFoss/qu
 
 ## Provenance of the argument
 
-The references below identify derivations in research revision `551814b22b85d5a6291a10305ec12b051562409c`. The manuscript and the finite replay are designed for readers without access to the research register. The numbered estimates in the PDF define the conditional inputs.
+The original wave arguments use research revision `551814b22b85d5a6291a10305ec12b051562409c`. The extended draft includes selected results through `82a2b5f5614360350594af82cf2ed9b4bc2a2398`. The [archive guide](README.md) records the source of each group. The manuscript and the finite replay are designed for readers without access to the research register. The numbered estimates in the PDF define the conditional inputs.
 
 | Sections | Research records | Scope |
 | --- | --- | --- |
@@ -62,6 +77,11 @@ The references below identify derivations in research revision `551814b22b85d5a6
 | 8 | R2532–R2538 | Strong displacement release, detector separation, both cap estimates and the singular transverse endpoint. The argument uses the whole-ball alternative. Intermediate stronger placement results have their own assumptions. |
 | 9–10 | R2339, R2342, R2347–R2348, R2384, R2389–R2394, R2396–R2397, R2399–R2400 | Local force, reflected tests, derivative trace, phase and common exit |
 | 11–13 | R2407–R2411 | Independent costs, assembly, placement fractions and the intermediate state |
+| 3rd page and 13.1 | R2567–R2568, R2582–R2583 | The opening mixture is an elementary illustration. Section 13.1 states sufficient uniform estimates and retains their verification as an obligation. |
+| 14 | R2501, R2587–R2590, R2592–R2593 | Finite phases, controlled probes, conserved settings, resonant channel |
+| 15 | R2596, R2600, R2604–R2605, R2614–R2619 | Filtered source, relaxed energy, independent flux identity, TT exception and its delay measurement |
+| 16 | R2616, R2620–R2622 | Direct lapse under additional boundary estimates and coherent tidal difference |
+| 17 | R2618–R2619, R2622–R2623 | Joint delay, finite differences and translated endpoints |
 | Appendix A | R2414, R2421, R2433–R2440 | Recorded positions, limits of reconstruction and recovery after classical feedback |
 
 The earlier [incoming-state draft at its original Git revision](https://github.com/JanErikFoss/quantum-gravity/tree/d73cda89f36a140a52d60a46bfb16cd2cf7079b0/papers/einstein-four-wave-scattering) remains available for comparison. The fixed-mean preprint is a separate paper.
