@@ -17,20 +17,20 @@ Theorem~\ref{th:position} & The strength of a late position measurement & The ex
 
 In particular $K_4$ in \eqref{eq:moment} uses negative late marks on the ket. The algebraic $K(0)$ in Section~\ref{sec:measurement} uses real marks averaged between histories. The comparison identifies their leading coefficients by frequency support. It does not identify their finite-mesh values. The calculation neither selects a vacuum dynamically nor determines Newton's constant.
 
-The most consequential test is to verify the hypotheses jointly on an explicit repeated family. Four checks would change the status of the conclusions.
+Joint verification on an explicit repeated family is the priority.
 \begin{enumerate}
 \item Verify loss, phase and parity exclusions on the rounded grids. The stationary tree requires relative control of this signed sum.
 \item Test the entrance flux and both transmitted equations on the templates used for the volume estimate. Without $L^{-21}$, the common line in \eqref{eq:obstruction} can matter.
 \item Check uniformity of exterior transport, chart acceleration and the internal inverse under the layer metrics. The single-region limit does not need this extension.
-\item Check the retarded lift \eqref{eq:patchres} and the signed comparison with pointer loss. Both enter Theorem~\ref{th:position} only.
+\item Check the retarded lift \eqref{eq:patchres} and the signed comparison with pointer loss. The feedback bound also requires uniform code moments and an invertible Gram with bounded inverse.
 \end{enumerate}
 
 The interaction theorems exclude exceptional placements, overlapping directions, cuts through the collision and unrestricted apertures. We do not compare absolute empty returns across products. Scattering means a separated response at tree order with prescribed free radiation density and boundary data. A physical scattering matrix, unitarity and an interacting continuum theory remain open.
 
 \paragraph{Reproducibility.}
-The \href{https://github.com/JanErikFoss/quantum-gravity/tree/f88a2331ecfccb29fc512b4d434a46046aebf007/papers/einstein-four-wave-scattering/supplement}{companion archive and replay guide} are fixed at Git revision\par\noindent
-\texttt{f88a2331ecfccb29fc512b4d434a46046aebf007}.
-Extract \texttt{supplement/controls.zip} and follow the guide from the extracted \texttt{113-bulk-tensors} directory. The 32 programs passed 24,049 assertions in single-threaded Julia 1.12.3. They check finite identities, geometric margins and scale arithmetic. The uniform estimates still require proof.
+The \href{https://github.com/JanErikFoss/quantum-gravity/tree/feb7ebf6ed076d722cf95f18f1212813ff9d1b8b/papers/einstein-four-wave-scattering/supplement}{companion archive and replay guide} are fixed at Git revision\par\noindent
+\texttt{feb7ebf6ed076d722cf95f18f1212813ff9d1b8b}.
+Extract \texttt{supplement/controls.zip} and follow the guide from the extracted \texttt{113-bulk-tensors} directory. The 33 programs passed 24,621 assertions in single-threaded Julia 1.12.3. They check finite identities, geometric margins and scale arithmetic. The uniform estimates still require proof.
 
 \paragraph{Authorship and review.}
 Jan Erik Sola Foss used GPT-6.3 extensively through OpenAI Codex for mathematical development, computational checks and preparation of this manuscript. The arguments await independent specialist review.
@@ -52,5 +52,6 @@ and \href{https://github.com/JanErikFoss/quantum-gravity/tree/d27dbdd91794241f70
 \bibitem{rovelli} C. Rovelli and M. Zhang, \emph{Euclidean three-point function in loop and perturbative gravity}, \AR{1105.0566}.
 \bibitem{continuum} M. Han, \emph{Einstein equation from covariant loop quantum gravity in semiclassical continuum limit}, \AR{1705.09030}.
 \bibitem{review} S. K. Asante, B. Dittrich and S. Steinhaus, \emph{Spin foams, refinement limit and renormalization}, \AR{2211.09578}.
+\bibitem{gw} M. Gregoratti and R. F. Werner, \emph{On quantum error-correction by classical feedback in discrete time}, \AR{quant-ph/0403092}, \href{https://arxiv.org/pdf/quant-ph/0403092#page=8}{Proposition 4}.
 \end{thebibliography}
 \endgroup
