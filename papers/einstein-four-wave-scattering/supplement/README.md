@@ -4,7 +4,7 @@ These controls accompany *Einstein Four-Wave Scattering from Incoming Quantum St
 
 ## Replay
 
-Extract [controls.zip](controls.zip) into a fresh directory, preserving its layout. In the extracted `113-bulk-tensors` directory start Julia 1.12.3 with `julia --startup-file=no` and paste the following. The 23 programs run in separate processes and require only Julia and its standard libraries. The archived paths resolve all local includes.
+Extract [controls.zip](controls.zip) into a fresh directory, preserving its layout. In the extracted `113-bulk-tensors` directory start Julia 1.12.3 with `julia --startup-file=no` and paste the following. The 30 programs run in separate processes and require only Julia and its standard libraries. The archived paths resolve all local includes.
 
 ~~~julia
 ENV["OPENBLAS_NUM_THREADS"] = "1"
@@ -16,7 +16,9 @@ programs = [
     "triangle_current", "signed_return", "derivative_trace",
     "pole_secant", "profile_screen", "parallel_current",
     "sheet_release", "collar_change", "pole_shell",
-    "shell_interaction", "earlier_shell",
+    "shell_interaction", "earlier_shell", "recorded_tree",
+    "terminal_calibration", "phase_probes", "stencil_probes",
+    "array_recovery", "patch_yield", "position_response",
 ]
 for program in programs
     file = program * "_check.jl"
@@ -27,12 +29,12 @@ end
 For a single check from that same directory, use
 
 ~~~sh
-julia --startup-file=no --history-file=no --compiled-modules=existing --check-bounds=yes -t1 -O1 earlier_shell_check.jl
+julia --startup-file=no --history-file=no --compiled-modules=existing --check-bounds=yes -t1 -O1 position_response_check.jl
 ~~~
 
 ## Reference replay
 
-A clean extraction on 22 December 2026 passed 16,825 assertions. Each row counts the passed assertions reported by the Julia test sets for the named entry point. The tests also cover comparisons with other parameter schedules. The manuscript uses the single choice `b = c L^(-55)`.
+A clean extraction on 22 December 2026 passed 21,620 assertions. Each row counts the passed assertions reported by the Julia test sets for the named entry point. The tests also cover comparisons with other parameter schedules. The manuscript uses the single choice `b = c L^(-55)`.
 
 | Entry point | Passed | Research record |
 | --- | ---: | --- |
@@ -59,9 +61,20 @@ A clean extraction on 22 December 2026 passed 16,825 assertions. Each row counts
 | `pole_shell_check.jl` | 945 | R2409 |
 | `shell_interaction_check.jl` | 1137 | R2410 |
 | `earlier_shell_check.jl` | 132 | R2411 |
+| `recorded_tree_check.jl` | 639 | R2414 |
+| `terminal_calibration_check.jl` | 870 | R2421 |
+| `phase_probes_check.jl` | 895 | R2433 |
+| `stencil_probes_check.jl` | 294 | R2434 |
+| `array_recovery_check.jl` | 408 | R2435 |
+| `patch_yield_check.jl` | 859 | R2436 |
+| `position_response_check.jl` | 830 | R2437 |
+
+## What to check in the position reconstruction
+
+The last seven programs exercise the recorded tree, history assignments, phase and curvature probes, Gaussian response, patch weights and polynomial extrapolation. `position_response_check.jl` includes the two-variable disturbance example and tests the interpolation degree and weights. The reference count includes setup assertions repeated across programs. The proof uses one particular patch size and no intermediate measurement. The archive also checks alternatives that are outside the stated theorems.
 
 ## Provenance
 
-The archive contains 84 Julia files copied byte for byte from research revision `3a8d97d933ad2f5b7f9b705d886c6f9f791edd86` under `Quantum gravity research/experiments/`, retaining paths relative to that directory. It contains the listed entry points and their local include dependencies. That revision is for provenance. No checkout of the research repository is needed. The SHA-256 digest of the ZIP is `71ae365a1340fcfef75600ebbddca843754a8516f24574c9afa32aa2d80937b3`.
+The archive contains 99 Julia files copied byte for byte from research revision `b3308e1d645c01c0b9b07f2cfe60b82855dd60e6` under `Quantum gravity research/experiments/`, retaining paths relative to that directory. It contains the listed entry points and their local include dependencies. That revision is for provenance. No checkout of the research repository is needed. The SHA-256 digest of the ZIP is `8df466fc91508ad172f8ef96db106759dd9b785f8b6e5d2a64ae181f222a3531`.
 
 For the original one-region comparison and controls use [the predecessor's fixed source release](https://github.com/JanErikFoss/quantum-gravity/tree/d27dbdd91794241f70cb98fcdbdf274d6ac58424/papers/einstein-four-wave-interaction/supplement). Its incident marks and removal schedule differ.
