@@ -286,3 +286,79 @@ end
         @test real(speed2) <= 2*m^2*sum(abs2,K)/(1-sum(abs2,K))^2
     end
 end
+
+@testset "Clock covariance on unequal times" begin
+    # Rational unit phases give exact rotations, without a floating tolerance.
+    T = Complex{Rational{BigInt}}
+    sigma(a,b) = imag(dot(a,b))
+    for n in 1:4, k in 1:4, s in (-1,1)
+        z = T(k+im*s)/T(k-im*s)
+        U = Diagonal([z^j for j=1:n])
+        a = T[(k+im*j)//3 for j=1:n]
+        b = T[(j+im*s)//7 for j=1:n]
+        d = T[(s*k+im*j^2)//5 for j=1:n]
+        t, u = 1, 3
+        p, q, V = U^(-t)*d, U^(-u)*d, U^(u-t)
+        @test a+p-V*(b+q) == a-V*b
+        @test sigma(p,a)-sigma(q,b)+sigma(a+p,V*(b+q)) == sigma(a,V*b)
+        @test U^(t+u) == U^t*U^u
+    end
+    # Fold an energy into a nonnegative tick spectrum. Half ticks detect
+    # an odd winding. A common upward shift preserves every ray.
+    for m=2:8, n=1:m
+        E = -n
+        @test mod(E,m)-E == m
+        @test mod(E,m) != mod(E,2m)
+        @test max(E+m,0)-max(m,0) == E
+    end
+end
+
+@testset "Energy lowering and finite-mode number" begin
+    # Work on unnormalized ladder vectors. The derivative has coefficient j.
+    for m in 1:4, n in 0:7
+        levels = [0,2,5,7]
+        occ = [mod(n+j,4) for j=1:m]
+        frequencies = [2*j+1 for j=1:m]
+        energy = levels[mod1(n+1,4)]+dot(occ,frequencies)
+        for j=1:m
+            occ[j] == 0 && continue
+            after = copy(occ)
+            after[j] -= 1
+            weight(x) = max(0, 9-x)
+            lower = levels[mod1(n+1,4)]+dot(after,frequencies)
+            @test occ[j]*weight(energy) == occ[j]*weight(lower+frequencies[j])
+            @test energy-lower >= minimum(frequencies)
+        end
+        # Direct ordered lowering, compared to the falling factorial.
+        counts = Dict(Tuple(occ)=>1)
+        for step in 1:(sum(occ)+1)
+            nxt = empty(counts)
+            for (state,mult) in counts, j=1:m
+                state[j] == 0 && continue
+                key = Base.setindex(state,state[j]-1,j)
+                nxt[key] = get(nxt,key,0)+mult*state[j]
+            end
+            counts = nxt
+            @test sum(values(counts);init=0) == factorial(step)*binomial(sum(occ),step)
+        end
+    end
+end
+
+@testset "Gaussian average of a bounded phase reading" begin
+    # The radial density after the vacuum factor is exp(-x/b). Integrate
+    # the diagonal displacement polynomial term by term, including the tilt.
+    for n=0:13, z in (big(0)//1, big(1)//4, big(3)//5, big(15)//16)
+        v = 2*(1-z)/(1+z)
+        b = v/(1+v/2)
+        val = sum((-1)^j*binomial(n,j)*b^j for j=0:n)/(1+v/2)
+        @test 2*val/(1+z) == z^n
+        @test 1-z^n <= n*(1-z)
+    end
+    # A two-sector mixture escapes with a fixed nonzero probability.
+    for m in 1:10, p in (1//7,2//3,1//1)
+        mu = p*m
+        second = p*m^2
+        @test p >= (mu/2)^2/second
+        @test (1-p)+p*(big(1)//2)^m <= 1-p/2
+    end
+end

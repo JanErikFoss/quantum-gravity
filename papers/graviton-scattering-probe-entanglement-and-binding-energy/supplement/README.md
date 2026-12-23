@@ -296,7 +296,7 @@ programs = [
 ]
 ~~~
 
-## Independent tests and preparation changes in Appendices W–Y
+## Independent tests and preparation changes in Appendices W–Z
 
 From this supplement directory run
 
@@ -304,7 +304,7 @@ From this supplement directory run
 julia --startup-file=no --threads=1 -O1 --check-bounds=yes response_checks.jl
 ```
 
-Julia 1.12.3 with the standard library gives 1,009 exact checks. The first two groups exercise the stationary cancellation, the failure of matching linear legs alone and the spin-power margins. The third computes the mixed Ricci tensor directly from the connections, checks its contracted Bianchi identity and tests the four electric components against the three possible quadratic changes. The fourth checks harmonic primitives through degree twelve in a planar family. The next checks exercise the dilation weights, the open phase convention, tilted entrance roots, power bounds and the clamped-window covariance. The cube example checks the second moment in the formal contraction. The counted window in the proof is smooth. The next 193 checks cover the profile Hessian with unequal ket and bra preparations, the determinant ratio for a delay, cancellation between quadratures, a finite translate sum and a resonance. The next 68 test the mixed occupation formula against an enlarged Gaussian inverse for unequal lists, and the separation of multiple delays. The last 72 compute the connected quadratic delay contraction on a two-history Hessian with anisotropic loss and check the speed formula and its bounds for both signs. These examples do not test convergence on a refining foam. The proofs and the hypotheses for using them appear in the manuscript.
+Julia 1.12.3 with the standard library gives 1,654 exact checks. The first two groups exercise the stationary cancellation, the failure of matching linear legs alone and the spin-power margins. The third computes the mixed Ricci tensor directly from the connections, checks its contracted Bianchi identity and tests the four electric components against the three possible quadratic changes. The fourth checks harmonic primitives through degree twelve in a planar family. The next checks exercise the dilation weights, the open phase convention, tilted entrance roots, power bounds and the clamped-window covariance. The cube example checks the second moment in the formal contraction. The counted window in the proof is smooth. The next 193 checks cover the profile Hessian with unequal ket and bra preparations, the determinant ratio for a delay, cancellation between quadratures, a finite translate sum and a resonance. The next 68 test the mixed occupation formula against an enlarged Gaussian inverse for unequal lists, and the separation of multiple delays. The next 72 compute the connected quadratic delay contraction on a two-history Hessian with anisotropic loss and check the speed formula and its bounds for both signs. The last 645 check the covariance phases, a clock with aliased energies, energy lowering with additional degrees of freedom, and the Gaussian average of the finite-mode number test. These examples do not test convergence on a refining foam. The proofs and the hypotheses for using them appear in the manuscript.
 
 ## Replay
 
