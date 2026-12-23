@@ -13,11 +13,11 @@ Let $Y_t$ denote the empty output vector with multiplier
 $\exp[-J(b\|c\|^2+t\|w\|^2)/2]$ on that history. Thus $Y_b$ uses the displacement weight of Appendix~\ref{sec:weaklimit}. In $Y_0$ only the minimum extension cost has been deleted. The row $w$ uses interior spins too.
 
 \begin{proposition}[Separation of the counted states]\label{prop:counted}
-Suppose the differential $C_{\rm out}$ of the physical exit area ratios on the reference minimum lifts obeys
+Choose the color perturbations of Appendix~\ref{sec:positive} generically in their allowed open set, as specified in the proof. The differential $C_{\rm out}$ of the physical exit area ratios on the reference minimum lifts satisfies, for large $P$,
 \begin{equation}\label{eq:capread}
- \|w\|\le P^8\|C_{\rm out}w\|.
+ \|w\|\le C M^{3/2}\|C_{\rm out}w\|\le P^8\|C_{\rm out}w\|.
 \end{equation}
-This is an additional cap condition in counting norms, with the rim fixed. Put $N_t=\|Y_t\|^2$ and $\mathcal F=|\langle Y_0,Y_b\rangle|^2/(N_0N_b)$. Then for large $P$ both norms are positive and
+Use counting norms with the rim fixed. The following conclusion also holds for any permitted palette satisfying the weaker $P^8$ bound. Put $N_t=\|Y_t\|^2$ and $\mathcal F=|\langle Y_0,Y_b\rangle|^2/(N_0N_b)$. Then for large $P$ both norms are positive and
 \begin{equation}\label{eq:exitfid}
  \log\mathcal F=\log(N_b/N_0)+r\log 2+o(r)
         \le -50r\log P+o(r).
@@ -26,9 +26,29 @@ In particular the two unit vectors become orthogonal although $b\to0$. The norm 
 \end{proposition}
 
 \begin{proof}
-Use an auxiliary precision $a=bP^{-100}$. For $t=a,b$ we need the self return of $Y_t$ and its overlap with $Y_0$. Leave the clamped precision at $b$ throughout.
+\emph{The exit inverse.}
+Work in mesh units. For cap velocities $x$ vanishing on the rim, let $Cx$ be the differential of the physical area ratios. We first prove
+\[
+ \|\nabla_\Sigma x\|_2\le C_1 M\|Cx\|_2 ,
+\]
+where $\nabla_\Sigma$ lists cap edge differences. All norms here use counting measure.
 
-\emph{Real localization.}
+Each off-rim vertex has a closed star which is the cone over a triangulated two-sphere, also at the seams of the parent tetrahedra. Use \emph{all} its triangles, adjoining zero rows for fixed rim triangles. By \cite[Proposition 6 and Lemma 20, $d=4$]{volumerigid} the Euclidean squared-area derivative on a generic such star with $n$ vertices has rank $4n-10$. Each squared area is a polynomial given by a two-edge Gram determinant divided by four. Multiplying the fourth coordinate at every vertex by $\ii$ gives the Lorentzian polynomials by an invertible complex substitution. Thus their maximal minors are not all identically zero on any open set of real positions. Positive areas allow passage to the unsquared derivative. Ten independent infinitesimal isometries remain, since restriction to a spacelike tetrahedron is injective. Indeed a Lorentz-skew map killing its tangent three-plane has rank at most one and even rank.
+
+In choosing the reference, impose these open dense rank conditions on the colors of Appendix~\ref{sec:positive}. Within a star all barycentric entries differ by at most two, so distinct vertices have different colors and their four-vector perturbations vary independently. Impose the conditions on the finite list of colored types together with the earlier exclusions, then fix a rational palette and hold the rim fixed. This order matters. In a planar patch a normal velocity supported at one interior vertex with its whole star in that plane is invisible to first order.
+
+Fit an infinitesimal isometry on each off-rim star $i$, with slope $\Omega_i$ and error at most $C_2 e_i$, where $e_i$ is the local norm of $Cx$. The constant is uniform by finiteness, and $\sum e_i^2\lesssim\|Cx\|_2^2$. At adjacent centers a common tetrahedron gives $|\Omega_i-\Omega_j|\lesssim e_i+e_j$ in local coordinates. Extend the slopes to each rim node by an incident off-rim center. Every cap tetrahedron and every interior triangular face has an off-rim vertex, since zero future barycentric coordinate puts a face on the rim. Within a node fan the incident tetrahedra are connected across faces. Hence all choices are compared along bounded paths of bounded overlap.
+
+Interpolate on the nominal spatial projection, a fixed polytope dilated by $M$ with uniformly regular tetrahedra. By Poincar\'e the slopes differ from one constant $\Omega$ by $O(M\|Cx\|_2)$ in nodal norm. Thus for the actual positions $X$, the edge differences of $x-\Omega X$ cost at most $D_1=C_3 M\|Cx\|_2$. Subtract its mean translation $t$. The residual costs $O(MD_1)$ in volume norm and $O(\sqrt M D_1)$ on the rim by the scaled trace inequality. On the rim it equals $-\Omega X-t$, of norm at least $c(M^2|\Omega|+M|t|)$ since the unit rim spans a spatial three-plane and the scaled perturbations are $O(1/M)$. Adding back $\Omega$ on $O(M^3)$ edges proves the claimed bound.
+
+For a bulk vertex with past and future barycentric integers $p,f$, put $j=p+f$. Assign $(f/j)x$ at the vertex projected to pole coordinates $(0,j)$, leaving the spatial entries fixed. Use zero at $j=0$. The extension agrees across parents and vanishes at the past. In the sorted cumulative coordinates the projection replaces the fourth entry by the third, taking edges to edges or points. There are at most $C_4(j+1)$ preimages per cap node and the weight changes by $O(1/(j+1))$ across an edge. Thus the squared bulk gradient costs at most
+\[
+ C_5 M\|\nabla_\Sigma x\|_2^2+C_5\sum_{\Sigma}|x|^2/(j+1).
+\]
+The second term obeys the same bound as the first. Within each parent, transfer units from the third spatial vertex to the future pole. Along this column $x_0=0$, so $|x_j|^2/(j+1)\le\sum_{l=1}^j|x_l-x_{l-1}|^2$. Sum over $j\le M$ and the columns. Linearized areas use bounded edge differences and the spin metric is uniformly bounded above. The minimum extension therefore has norm at most $C_6\sqrt M\|\nabla_\Sigma x\|_2$. For the trace of $w$ we have $Cx=C_{\rm out}w$. This proves \eqref{eq:capread}.
+
+\emph{One-sided localization.} Use an auxiliary precision $a=bP^{-100}$. For $t=a,b$ we need the self return of $Y_t$ and its overlap with $Y_0$. Leave the clamped precision at $b$ throughout.
+
 Follow Section~\ref{sec:singularsum} through the whole steps with $\sigma=P^{100}/\sqrt J$. On both copies test $\|c\|\le P^{111}/\sqrt J$ and on the weighted copy test $\|w_+\|\le P^{160}/\sqrt J$, up to fixed ramp factors. Indeed $aP^{320}\gg P^{201}$, and the one-slot difference bound uses only $t\le b$. For the consistent squared edge changes $l_\pm$, straightening gives $u_\pm=B_A l_\pm+O(\sigma)$. Projection and \eqref{eq:freerigid} give
 \[
  \|l_+\|\lesssim P^{160}/\sqrt J + P^{-10}\|l_+\|+M^5\sigma .
@@ -54,14 +74,23 @@ At $t=a$, Cauchy--Schwarz gives $N_0\ge C_P(4\pi/(Ja))^{r/2}\exp(o(r))$. At $t=b
 Small fidelity does not determine a fourth derivative. Here we state precisely what would have to cancel on the unweighted minimum directions. This second comparison needs further input. It is independent of the proof of Proposition~\ref{prop:counted}.
 
 \begin{inputest}[Expansion with a free common displacement]\label{in:moving}
-Fix the unrounded geometry, profile, plateau functions and mark germs at each $P$. Let $J_0=P^{4000}$, $J_0\le J\le2J_0$, $\theta=J^{-1/2}$ and let $q$ be the bounded rounding errors on the common integer rim in spin units. For the return with $Y_0$ on both sides, require a transverse expansion on the entire admitted family of flat developments at fixed $d$. Write $\pi$ for its normalized leading empty volume, including apertures, Jacobian and regular determinant. With the four sources $s$ of \eqref{eq:moment}, require the unnormalized integral, up to a source-independent factor, to have expansion
+Fix the unrounded geometry, profile, plateau functions and mark germs at each $P$. Let $J_0=P^{4000}$, $J_0\le J\le2J_0$, $\theta=J^{-1/2}$ and let $q$ be the bounded rounding errors on the common integer rim in spin units. For the return with $Y_0$ on both sides, require a transverse expansion on the entire admitted family of flat developments at fixed $d$. Write $\pi$ for its normalized leading empty volume, including apertures, Jacobian and regular determinant. Use commuting sources $s_i$ with $s_i^2=0$ for the four insertions in \eqref{eq:moment}. After removing one source-independent factor, write the \emph{unnormalized} moment polynomial as
 \[
- \int \exp\{U+\theta f+\theta^2 g\}\,\dd\pi,\qquad U=\tfrac12 s^\top B(d)s ,
+ M=M_0+\theta M_1+\theta^2 M_2+R,\qquad
+ (M_0,M_1,M_2)=\int e^U(1,f,g+f^2/2)\,\dd\pi,\quad U=\tfrac12s^\top B(d)s .
 \]
-through order two. Require absolute $o(J^{-1}h^2)$ error in the mixed log derivative after pooling, uniformly over these settings. Here $\pi,B$ are independent of $J,q$ and $f,g$ independent of $J$, of degrees at most one and two in $q$. Require $f$ odd in the sources. This input includes control at the aperture edges. The central estimates alone do not supply it.
+Here $\pi,B$ are independent of $J,q$, and $f,g$ are independent of $J$ with degrees at most one and two in $q$. Require $f$ odd and $g$ even in the sources. Uniformly for every subset $I$ of the four slots, including the empty one, require
+\[
+ P^{-130|I|}|[I]M_j|\lesssim P^{500j},\qquad
+ P^{-130|I|}|[I]R|\lesssim
+ \begin{cases}P^{-6000}& |I|\text{ even},\\ P^{-4500}& |I|\text{ odd}.\end{cases}
+\]
+Here $[I]$ takes the coefficient of $\prod_{i\in I}s_i$. These are additional estimates over the entire moving family, including the aperture edges. Central localization alone does not give them.
 \end{inputest}
 
 These are the orders obtained by inserting $\theta$ times transverse fluctuations and $\theta^2 q$ at the rim. The constant first rim phase cancels in the pair. If $A_1,A_2$ are the first two log corrections before transverse integration, then $f=\langle A_1\rangle_s$ and $g=\langle A_2\rangle_s+\operatorname{Var}_s(A_1)/2$ in the source-shifted Gaussian. Include density derivatives and keep the empty term in $g$.
+
+To see why the bounds suffice, use the sum of absolute coefficients with weights $P^{-130|I|}$. This norm is submultiplicative. The constant term of $M_0$ is one, so its inverse is bounded by the finite geometric series in the other terms. In $M_0^{-1}M-1$ the odd part is $O(P^{-1500})$ and the even part $O(P^{-3000})$. In the even part of the log, any odd remainder needs a second odd factor. Thus all terms beyond order two together cost $O(P^{-6000})$, including the convergent scalar log at the empty slot. Extracting the fourth and rescaling costs at most $O(P^{520+4010})$. Division by the empty count subtracts a scalar log and leaves the mixed derivative unchanged.
 
 Write $\langle\cdot\rangle_U$ for formal expectation tilted by $e^U$ against $\pi$, and $[1234]$ for the mixed source coefficient. Use bilinear products, including in variances. Expanding the logarithm \emph{after} the integral gives
 \begin{align}
@@ -90,6 +119,12 @@ Under Input~\ref{in:moving}, agreement to $o(1)$ uniformly over these three choi
 \]
 Thus $H(m)/h^2\to\E$ uniformly on this cube. For $\|q\|_\infty\le C$, $C\ge1$, interpolate $H(tq)$ from $t=0,\pm1/(4C)$ to $t=1$. The loss depends only on $C$, even as the rim grows. This proves sufficiency by \eqref{eq:pooled}. Necessity follows by inclusion. Neither condition has been verified on the broad count. A failure of uniformity would still leave the original nearest-integer sequence to test.
 
+\paragraph{What nearest rounding alone can hide.}
+Suppose the unrounded rim spins are $J a_i$ from a fixed finite list of ratios $a_i$, repeated with arbitrary multiplicities. Use integer $J$ in $[J_0,2J_0]$ and a fixed nearest rule per type, allowing ties to even. Under Input~\ref{in:moving}, along any subsequence with $|J_0 V/h^2|\ge c>0$, the upper limiting fraction of scales with $|S(J,q(J))-\E|\le t$ is at most $\min(1,2t/c)$ for fixed $t\ge0$. Thus agreement to vanishing error on a positive fraction forces $J_0 V/h^2\to0$. This does not decide a single prescribed scale.
+
+To prove the bound, take a rational basis $1,\alpha_1,\ldots,\alpha_b$ for the span of the list and $1$, with common denominator $d$ in the expansions of the $a_i$. Split $J=2dn+r$ into residues. Then the nearest errors are affine in $u=n\alpha\bmod 1$ on finitely many polyhedral cells. Rational ties are constant in each residue and irrational ratios cannot tie. On each residue $(J/J_0,u)$ tends in distribution to uniform product measure on $[1,2]\times[0,1]^b$. Indeed every nonconstant Fourier character in $u$ averages to zero by geometric summation on any fixed fractional subinterval in $J$. Trigonometric approximation and subdivision give the claim, including on cells with null boundaries.
+
+Divide \eqref{eq:pooled} minus $\E$ by $J_0 V/h^2$ and take real parts. Success requires $|J/J_0+p_P(u)|\le(t+o(1))/c$ for a polynomial of degree at most two on each full-dimensional cell. Along a subsequence attaining the upper limit, pass to further subsequences so each coefficient vector converges or diverges in norm with a convergent unit direction. In the first case the limiting closed strip has length at most $2t/c$ in the first coordinate at every $u$. In the second, success is confined to shrinking neighborhoods of the zero set of a nonzero polynomial, of measure zero. Both bounds follow by first using fixed closed enlargements and then shrinking them. For a moving list the conclusion can fail even algebraically. With $a=1+1/(5J_0)$, the error $q=-J/(5J_0)$ lets $5q$ cancel $J/J_0$ at every scale.
+
 \paragraph{Checks.}
-See \texttt{supplement/response\_checks.jl} for finite checks of the determinants, order-two term and integer rims at papers revision\par
-\noindent\texttt{184f43be7195dad66342bf0a7856802b42726e92}.
+The \href{https://github.com/JanErikFoss/quantum-gravity/tree/d59c59efdec7617ad7e6434ab5703ec43c09c867/papers/graviton-scattering-probe-entanglement-and-binding-energy/supplement/response_checks.jl}{companion calculations} check the local rank and a planar failure, the cap lift, mixed determinants, pooling and rim arithmetic. They do not test the uniform expansion in Input~\ref{in:moving}.
