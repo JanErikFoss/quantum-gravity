@@ -262,3 +262,27 @@ end
         end
     end
 end
+
+@testset "Infinitesimal counting visibility" begin
+    T = Complex{Rational{BigInt}}
+    for m=1:4, k=1:3, s in (-1,1)
+        J = Matrix{T}(I,m,m)
+        Z = zero(J)
+        K = T[(i+j+im*(k-i*j))//(20*m^2) for i=1:m, j=1:m]
+        omega = Diagonal(T.(1:m))
+        tangent = im*s*(omega*K+K*omega)
+        # Compute the connected contraction of the two quadratic marks.
+        E = [im*J Z; -J Z; Z -im*J; Z -J]/2
+        skew = [Z -J; J Z]/2
+        loss = Diagonal(T.(1:2m))
+        H = [loss+one(T)*I/4 -loss+im*skew/2; -loss-im*skew/2 loss+one(T)*I/4]
+        G = inv(H-E*[K Z; Z conj(K)]*transpose(E))
+        dplus = E*[tangent Z; Z Z]*transpose(E)
+        dminus = E*[Z Z; Z conj(tangent)]*transpose(E)
+        speed2 = tr(G*dminus*G*dplus)/2
+        predicted = tr(inv(J-K'*K)*tangent'*inv(J-K*K')*tangent)/2
+        @test speed2 == predicted
+        @test isreal(speed2) && real(speed2) >= 2*sum(abs2,K)
+        @test real(speed2) <= 2*m^2*sum(abs2,K)/(1-sum(abs2,K))^2
+    end
+end
