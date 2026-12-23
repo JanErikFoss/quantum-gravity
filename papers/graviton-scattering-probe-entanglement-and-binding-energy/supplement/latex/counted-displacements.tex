@@ -1,0 +1,95 @@
+\clearpage
+\renewcommand{\thesection}{AA}
+\renewcommand{\theHsection}{AA}
+\section{What changes when the terminal weight is removed?}\label{sec:counted}
+Summing every exit still leaves a choice of weights on histories. We first compare the actual output vectors. Then we give a separate test for agreement of a single connected interaction.
+
+\subsection{A bound from one weighted history}\label{sec:oneweighted}
+Use the uncut family of Propositions~\ref{prop:zeroweight} and~\ref{prop:noextra} with $Y=0$ in \eqref{eq:positive}, $z=0$ in \eqref{eq:transverse}, $b=c_0 L^{-55}$ and $J=P^{4000}$. Use the same raw spin plateaus of width $P^{-10}$, both quadratures and the parallel phase alone. On a single history write $U,W$ for $D_s$-orthonormal spin lifts of the clamped motions and their minimum energy complements. In the single-owner chart set
+\[
+ c=U^\top D_s u,\qquad w=W^\top D_s u,\qquad r=\dim w\asymp M^3 .
+\]
+Let $Y_t$ denote the empty output vector with multiplier
+$\exp[-J(b\|c\|^2+t\|w\|^2)/2]$ on that history. Thus $Y_b$ uses the displacement weight of Appendix~\ref{sec:weaklimit}. In $Y_0$ only the minimum extension cost has been deleted. The row $w$ uses interior spins too.
+
+\begin{proposition}[Separation of the counted states]\label{prop:counted}
+Suppose the differential $C_{\rm out}$ of the physical exit area ratios on the reference minimum lifts obeys
+\begin{equation}\label{eq:capread}
+ \|w\|\le P^8\|C_{\rm out}w\|.
+\end{equation}
+This is an additional cap condition in counting norms, with the rim fixed. Put $N_t=\|Y_t\|^2$ and $\mathcal F=|\langle Y_0,Y_b\rangle|^2/(N_0N_b)$. Then for large $P$ both norms are positive and
+\begin{equation}\label{eq:exitfid}
+ \log\mathcal F=\log(N_b/N_0)+r\log 2+o(r)
+        \le -50r\log P+o(r).
+\end{equation}
+In particular the two unit vectors become orthogonal although $b\to0$. The norm ratio uses fixed amplitude conventions. It has no assigned preparation probability.
+\end{proposition}
+
+\begin{proof}
+Use an auxiliary precision $a=bP^{-100}$. For $t=a,b$ we need the self return of $Y_t$ and its overlap with $Y_0$. Leave the clamped precision at $b$ throughout.
+
+\emph{Real localization.}
+Follow Section~\ref{sec:singularsum} through the whole steps with $\sigma=P^{100}/\sqrt J$. On both copies test $\|c\|\le P^{111}/\sqrt J$ and on the weighted copy test $\|w_+\|\le P^{160}/\sqrt J$, up to fixed ramp factors. Indeed $aP^{320}\gg P^{201}$, and the one-slot difference bound uses only $t\le b$. For the consistent squared edge changes $l_\pm$, straightening gives $u_\pm=B_A l_\pm+O(\sigma)$. Projection and \eqref{eq:freerigid} give
+\[
+ \|l_+\|\lesssim P^{160}/\sqrt J + P^{-10}\|l_+\|+M^5\sigma .
+\]
+Absorb the middle term. The two physical output lists match the same center within $O(\sigma)$. Thus the unweighted side has exit area changes $O(P^{160}/\sqrt J)$. Their difference from $C_{\rm out}w_-$ costs at most $C(P^{-10}\|l_-\|+M^5\sigma)$. Indeed the clamped part vanishes there, rigidity bounds the transverse part, and the Taylor error from physical areas to straightened slots costs $O(P^{-10}\|l_-\|)$ by the raw aperture. Apply \eqref{eq:capread} and project again. The coefficient for absorption is $O(P^{-2})$, giving $\|l_-\|\lesssim P^{168}/\sqrt J$. This suffices for the original chart of radius $P^{-1640}$, including the phase and angular recovery. No estimate on a displaced reference is needed.
+
+\emph{Common volume.}
+Keep the original spin variables through Poisson summation. On the zero image use the two actual clamped rows and $d=(w_++w_-)/2$ as motion coordinates. As in Section~\ref{sec:clampedwindow}, the linear lift columns are null before charging and give the identity on these readings when the terminal motion has unit single-copy coordinates on both sides. Use a fixed orthonormal complement in the kernel of the reading derivative. The inverse function theorem applies on a uniform ball since these derivatives and the normalized lifts are bounded and the owner charts have bounded second derivatives. For the mixed return replace $d$ by $w_+$. This changes the complementary columns by a shear along the nulls. The leading volume and the regular form are unchanged.
+
+With $e=(w_+-w_-)/2$ the self exponent from the terminal cost is $-Jt(\|d\|^2+\|e\|^2)$. The differential of $e$ kills all paired motions. At fixed profiles its Hessian contribution to the regular block has rank at most $r$ and norm $O(t)$. Since the uncharged inverse costs $O(M^3)$ by Section~\ref{sec:singularsum}, the log absolute determinant changes by $O(rtM^3)=o(r)$. The profile determinants each cost $O(P^{42/5}\log P)=o(r)$ in log units by the polynomial upper bound and real margin $I/4$. The mixed integral has no residual $e$ term.
+
+For the relative errors, keep the real Gaussian coordinates at fluctuation norm at most $P^{90}$. The omitted tails have $aP^{180}\gg P^{21}$. Their norm moment roots through degree $3\lceil P^{21}\rceil+4$ cost $O(P^{11}a^{-1/2})$. The regular inverse at fixed profiles fits $P^{19}$, hence the full transverse inverse fits $P^{50}$ by the mixed bound $P^4$ and profile margin. Use the polynomial completion of \prev{}, Proposition 12, with initial ball $P^{360}$ and generating radius $P^{500}$. After profile completion the sampled moment roots fit $P^{90}$ including the held slots. On the final circle $P^{1500}$ the cubic costs $O(P^{20+270+1500-2000})$. The reading Jacobian has the usual $O(P^{20})$ log derivative bound by the bounded chart inverse. These margins give relative $o(1)$ at each leading determinant. The Gaussian volumes cost only $O(P^{20}\log P)$ in log units, so \eqref{eq:pinrest} still applies.
+
+With the same positive factor $C_P$, integration of the common motion therefore gives
+\begin{equation}\label{eq:mixedvol}
+ |\langle Y_0,Y_t\rangle|=C_P(2\pi/(Jt))^{r/2}(1+o(1)),\qquad
+ N_t=C_P(\pi/(Jt))^{r/2}\exp(o(r)).
+\end{equation}
+At $t=a$, Cauchy--Schwarz gives $N_0\ge C_P(4\pi/(Ja))^{r/2}\exp(o(r))$. At $t=b$ use both formulas to obtain \eqref{eq:exitfid}.
+\end{proof}
+
+\subsection{A test for the interaction on the full count}\label{sec:pooled}
+Small fidelity does not determine a fourth derivative. Here we state precisely what would have to cancel on the unweighted minimum directions. This second comparison needs further input. It is independent of the proof of Proposition~\ref{prop:counted}.
+
+\begin{inputest}[Expansion with a free common displacement]\label{in:moving}
+Fix the unrounded geometry, profile, plateau functions and mark germs at each $P$. Let $J_0=P^{4000}$, $J_0\le J\le2J_0$, $\theta=J^{-1/2}$ and let $q$ be the bounded rounding errors on the common integer rim in spin units. For the return with $Y_0$ on both sides, require a transverse expansion on the entire admitted family of flat developments at fixed $d$. Write $\pi$ for its normalized leading empty volume, including apertures, Jacobian and regular determinant. With the four sources $s$ of \eqref{eq:moment}, require the unnormalized integral, up to a source-independent factor, to have expansion
+\[
+ \int \exp\{U+\theta f+\theta^2 g\}\,\dd\pi,\qquad U=\tfrac12 s^\top B(d)s ,
+\]
+through order two. Require absolute $o(J^{-1}h^2)$ error in the mixed log derivative after pooling, uniformly over these settings. Here $\pi,B$ are independent of $J,q$ and $f,g$ independent of $J$, of degrees at most one and two in $q$. Require $f$ odd in the sources. This input includes control at the aperture edges. The central estimates alone do not supply it.
+\end{inputest}
+
+These are the orders obtained by inserting $\theta$ times transverse fluctuations and $\theta^2 q$ at the rim. The constant first rim phase cancels in the pair. If $A_1,A_2$ are the first two log corrections before transverse integration, then $f=\langle A_1\rangle_s$ and $g=\langle A_2\rangle_s+\operatorname{Var}_s(A_1)/2$ in the source-shifted Gaussian. Include density derivatives and keep the empty term in $g$.
+
+Write $\langle\cdot\rangle_U$ for formal expectation tilted by $e^U$ against $\pi$, and $[1234]$ for the mixed source coefficient. Use bilinear products, including in variances. Expanding the logarithm \emph{after} the integral gives
+\begin{align}
+ S(J,q):=(J/h^2)K_4&=(JV+H(q))/h^2+o(1),\label{eq:pooled}\\
+ V&=\sum_{ij|kl}\operatorname{Cov}_\pi(B_{ij},B_{kl}),\nonumber\\
+ H(q)&=[1234]\big(\langle g\rangle_U+\operatorname{Var}_U(f)/2\big).\nonumber
+\end{align}
+Indeed the three splits come from the variance of $U$ in $\log\int e^U\dd\pi$. The odd term drops out. In particular $H$ is at most quadratic in $q$. One varying pair alone gives no sign test for $V$.
+
+\paragraph{Comparing integer rims.}
+At each scale let $a_i$ be the nearest-integer errors. Independently shift each integer by $n_i=-1,0,1$ with
+\[
+ \Pr(n_i=\pm1)=(v+a_i^2\mp a_i)/2,\qquad
+ \Pr(n_i=0)=1-v-a_i^2,\qquad v=1/3 .
+\]
+These probabilities are nonnegative since $|a_i|\le1/2$. The errors $a_i+n_i$ have mean zero and covariance $vI$. Average the separately normalized $S$ values at these settings, calling the result $\bar S(J)$. The expectation of $H$ is identical at both scales. Consequently
+\begin{equation}\label{eq:rimcompare}
+ \bar S(2J_0)-\bar S(J_0)=J_0 V/h^2+o(1).
+\end{equation}
+Uniform recovery of $\E$ requires this difference to vanish. Even then the order-two term must give the right value.
+
+\paragraph{Why two scales suffice for a uniform test.}
+Under Input~\ref{in:moving}, agreement to $o(1)$ uniformly over these three choices per rim slot at the two endpoints is equivalent to agreement throughout the interval for all uniformly bounded admissible rim errors. For sufficiency, \eqref{eq:rimcompare} first gives $J_0V=o(h^2)$. To recover $H$ at a real vector $m$ with $\|m\|_\infty\le1/4$, replace $a_i$ by $a_i-m_i$ in the probabilities, keeping the actual errors $a_i+n_i$. Both $v=1/3$ and $v=2/5$ work since $|a_i-m_i|\le3/4$. The errors now have mean $m$ and covariance $vI$. Write $\bar S_v(J,m)$ for these averages. Since the expectation of a quadratic at fixed mean is affine in $v$,
+\[
+ 6\bar S_{1/3}(J_0,m)-5\bar S_{2/5}(J_0,m)= H(m)/h^2+o(1).
+\]
+Thus $H(m)/h^2\to\E$ uniformly on this cube. For $\|q\|_\infty\le C$, $C\ge1$, interpolate $H(tq)$ from $t=0,\pm1/(4C)$ to $t=1$. The loss depends only on $C$, even as the rim grows. This proves sufficiency by \eqref{eq:pooled}. Necessity follows by inclusion. Neither condition has been verified on the broad count. A failure of uniformity would still leave the original nearest-integer sequence to test.
+
+\paragraph{Checks.}
+See \texttt{supplement/response\_checks.jl} for finite checks of the determinants, order-two term and integer rims at papers revision\par
+\noindent\texttt{184f43be7195dad66342bf0a7856802b42726e92}.
