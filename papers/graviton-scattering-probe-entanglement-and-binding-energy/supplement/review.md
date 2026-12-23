@@ -28,6 +28,7 @@ For the driven curvature, read Proposition 27 on pages 100–103 after Appendice
 | T, Proposition 28 | Single-owner weak cost, cropped marks and no strong rows | Check the filtered entrance gain, signed bands after the detector cutoff and translation in the triangle sum. The clamped exchange bound is now of order L^(−1/2) up to power losses. |
 | U.1–U.2, Proposition 29 | Embedded perturbed geometry, sufficiently small fixed apertures, positive total width | Audit the frame induction at large boosts. Restore all past steps before localization. Check the P^(−18) difference factor without using an inverse transverse precision. |
 | U.3, Proposition 29 | Full terminal minima, same cost across the cuts and harmonic buffers | Opposite terminal traces cancel on paired motions. Check the traction separately on each history and the lift on resolved bands. Remove the terminal cost to see the reference kernel. |
+| U.3, final extension | Allow displacement precision between c L^(−55−δ) and C L^(−55), with fixed 0 ≤ δ < 1/2 | Check raw inversion and localization before dividing by the changed precision. The common and clamped exchanges have upper powers −1+δ and −1/2+δ with arbitrarily small positive losses. No endpoint at δ=1/2 follows. |
 
 These are analytical arguments. In particular the direct metric proof applies to compact Einstein potentials. A radiating exterior pulse in Section 11.2 needs a separate column estimate.
 
@@ -135,7 +136,7 @@ The original wave arguments use research revision `551814b22b85d5a6291a10305ec12
 | Q | R2663 at `336ceee083e97cd978a6f4d7a3ec14feb811ca25` | Calibrated regular tree, moving quadratic, packet vertices, retained lines, typical internal cuts and the reduction to (Q.8) |
 | R | R2671 at `d4567ca7a6dab1de0e2a4877d073a2d8398c9f91` | Exit flux, simultaneous incident tests, weighted mass through the rim and the fourth derivative for every admissible late list |
 | S–T | R2676 at `de073352be3eddff7da724073fbbe5e3d416b4e3` | Driven curvature on either history and the filtered entrance and detector argument for complete removal of strong rows |
-| U | R1994, R2023–24, R2528, R2531, R2538 and R2679 at `52f2854429f099d470fe3ce91470737da134c6c5` | Rigidity, signed localization with the past steps restored, individual terminal tractions and the obstruction to dropping the common terminal cost |
+| U | R1994, R2023–24, R2528, R2531, R2538, R2679 at `52f2854429f099d470fe3ce91470737da134c6c5` and the wave estimate of R2682 at `338b416bd4422552add58b069dd070a2e28f6ba8` | Rigidity, signed localization with the past steps restored, individual terminal tractions and the obstruction to dropping the common terminal cost |
 | F | R2414, R2421, R2433–R2440 | Recorded positions, limits of reconstruction and recovery after classical feedback |
 
 The earlier [incoming-state draft at its original Git revision](https://github.com/JanErikFoss/quantum-gravity/tree/d73cda89f36a140a52d60a46bfb16cd2cf7079b0/papers/einstein-four-wave-scattering) remains available for comparison. The fixed-mean preprint is a separate paper.
