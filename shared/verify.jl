@@ -66,7 +66,9 @@ function assemble(dest; paper=nothing)
             # These archives preserve relative paths between research directories.
             # Their supplements give the commands to run after extraction.
             if basename(path) == "local-estimates.zip" ||
-               (owner in ("einstein-four-wave-interaction", "graviton-scattering-probe-entanglement-and-binding-energy") && basename(path) == "controls.zip")
+               (owner == "einstein-four-wave-interaction" && basename(path) == "controls.zip") ||
+               (owner == "graviton-scattering-probe-entanglement-and-binding-energy" &&
+                basename(path) in ("controls.zip", "wave-controls.zip"))
                 sevenzip = p7zip_jll.p7zip()
                 run(pipeline(`$sevenzip t $path`; stdout=devnull))
                 println("Archive integrity checked separately: ", relpath(path, ROOT))
@@ -162,7 +164,7 @@ end
 function main(args)
     if length(args) == 3 && first(args) == "--assemble"
         name, dest = args[2:3]
-        name in paper_names() || error("Unknown paper: $name")
+        name in paper_names() || error("No flat calculation set for $name. For nested archives, use the paper’s supplement.")
         ispath(dest) && error("Supply a new directory to avoid stale files.")
         mkdir(dest)
         owners = assemble(abspath(dest); paper=name)
