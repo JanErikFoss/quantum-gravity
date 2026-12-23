@@ -1,0 +1,77 @@
+\clearpage
+\section{The retarded metric and a common preparation}\label{sec:commonprep}
+
+An elastic body probes the metric representative. Recovering the response against conserved currents alone leaves a strain undetermined. We identify that strain in the section selected by the spin metric, then show why the same preparation suffices for the wave, probe and binding experiments.
+
+\begin{proposition}[Common preparation]\label{prop:commonprep}
+Use the embedded family of Proposition~\ref{prop:zeroweight} with the uncut pair for the source measurements. Require the periodic buffer, corrected metric and fixed central straight charts of Appendices~\ref{sec:compact}--\ref{sec:gridreset}. Keep the full grid, phase, positive total width, one common exit and no strong rows. Use the two copies of $bD_z$ of \eqref{eq:transverse}, including terminal displacements, with
+\[
+ 0\le z\le1,\qquad cL^{-55-\delta}\le b\le C L^{-55},
+ \qquad 0\le\delta<1/2
+\]
+for fixed $\delta$ and $0<c\le C$. Here $z$ indexes the weight only. Keep the real source germs fixed, in particular $b_0=c_0L^{-55}$ in the polynomial defining the filtered mark. Then Theorems~\ref{th:bell}, \ref{th:mass} and~\ref{th:delay}, the direct mass comparison and both exterior measurements of Section~\ref{sec:stress} hold under their stated material, support and switching conditions. The metric and integrability conditions for the material pulse follow below. The separate source settings share the empty normalization at each weight. No mixed scattering and matter coefficient is asserted.
+\end{proposition}
+
+\subsection{Linear forces and the signed comparison}\label{sec:commonloads}
+Write $H=H_c+bD_z$ with the last term supported on the spin slots. Let $Q$ project off all paired developments in $\D$, subtracting their full lifts. It uses only the spins to determine the subtraction. By $D_z V=D_s V$ on each copy, any load annihilating the paired motions has its inverse on this same section. By Lemma~\ref{lem:gridreset} and Section~\ref{sec:singularsum} the spin inverse there costs $\slO(M^3)$.
+
+For a smooth compact real symmetric conserved current $j$ in probe units let $n_\pm(j)$ be the gradients of $\ell^{-1}\int j:K'\xi$ before the bra sign. These kill motions by integration against a continuous piecewise affine strain. They are curvature readings. Indeed for a metric test $a$, center $y$, $d=x-y$ and $F(s)=\int j^{ij}(x)a_{ij}(y+sd)\dd x$, two integrations by parts give
+\[
+ -2\int j^{ij}(x)d^k d^l(\Cur a)_{ikjl}(y+sd)\dd x
+       =F''(s)+2F'(s)/s .
+\]
+The two cross derivatives each contribute $F/s^2-F'/s$ before the outer minus sign and the double divergence contributes $-2F/s^2$. Integrate with $s(1-s)$ from zero to one to obtain $F(1)-F(0)=F(1)$, since $\int j=0$ by conservation. Average the center with a smooth compact density of unit integral. Changing variables in $y$ for $s\le1/2$ and in $x$ otherwise gives a smooth compact curvature smear. This representation leaves the force unchanged. Only the test used for the estimate has larger support.
+
+The mass gradients also annihilate the paired motions, for the filtered source by the uncharged Hessian identity. All these fixed gradients have norm $O(\ell)$ by Appendix~\ref{sec:phases}. The absolute quadratic on any fixed list is at most $\slO(M^3\ell^2)=\slO(L^{81/5})$, within $P^9$. To apply Lemma~\ref{lem:phases}, restore the past spin steps first. The real sources have unit modulus before the angular exclusions. In Section~\ref{sec:singularsum} keep their analytic factors inside the whole-step differences. The $P^{26}$ germ bound on the circle of radius $P^{-27}/\sqrt J$ keeps their moduli bounded, so the derivative base $CP^{27}\sqrt J$ and the $O(P^{-18})$ difference factor persist. The raw inverse costs $O(P^{19})$. With the pin list empty the first loss test holds since the complete real loss still dominates one quarter of the squared profile norm, even on the conditional complex solution. Restore the cutoff by \eqref{eq:pinrest}. This proves the finite-strength comparison without assuming a lower bound on the transverse weight.
+
+At the auxiliary full weight $b_0\D$, Propositions~\ref{prop:chargedret} and~\ref{prop:bothcov} bound the diagonal loss of the pulse column, since $r_*/\mu\to\infty$. Its spin norm is $\slO(M^{3/2}+M^2\ell)=\slO(M^{3/2})$ by the section estimate in Lemma~\ref{lem:gridreset}, absorbing the weak perturbation. The resolvent identity preserves this bound since $M^3 L^{-55}=o(1)$. Between two such columns either contraction changes by $\slO(M^3 L^{-55})$. This transfers both $G_L$ and $W_L$, including the phase in Theorem~\ref{th:bell}.
+
+\subsection{The metric on each history}\label{sec:commonmetric}
+Let $A$ be the retarded trace-reversed field of $j$ with multiplier $4/\gamma$ in probe units. For $y=H^{-1}(n_+(j)-n_-(j))$ we claim on \emph{each} copy, locally through one derivative after the stated smoothing,
+\begin{equation}\label{eq:retmetric}
+ \mathcal M y\longrightarrow-\ii\Pi A .
+\end{equation}
+Here $\Pi$ acts on both indices by the Euclidean spacetime transverse projector. We specify its action at low frequency below.
+
+\paragraph{A test that detects the strain.}
+Use the common matched trial of Appendix~\ref{sec:chargedret} for $\ell A$ and apply $Q$ to it, obtaining $U$. This leaves the uncharged equation unchanged. For an arbitrary spin covector $m$ of norm one on the two lists put $x=H^{-1}Q^\top m$. The load remains spin only, is bounded and kills the motions. Thus $\|x_{\rm spin}\|\slk M^3$ and $p=(\operatorname{Re}x^*Hx)^{1/2}\slk M^{3/2}$ by real work. The derivation of \eqref{eq:exitwork} through the open rows applies with budget $p+\|Q^\top m\|$. Indeed the frame and shared private equations are still homogeneous. The load enters the internal spin equations and sum of the two terminal equations with its own norm. The weak force is $O(\sqrt b\,p)$ by positivity and boundedness of $D_z$. The work on the projected trial costs at most $C\sqrt b\,p$ times its original spin norm. This uses no conservation of $m$. With $r=r_*$, transpose symmetry gives
+\begin{align*}
+ |m^\top(U-\ii y)|
+ &=|x^\top(HU-\ii(n_+(j)-n_-(j)))|\\
+ &\slk (h\sqrt D\,r^{3/2}+hr+\sqrt b\,h^{-1}\sqrt{D/r})(1+p)
+ \slk L^{97/10}.
+\end{align*}
+Here $Q U=U$ and $Qy=y$. The factor before $1+p$ costs $\slO(L^{-64/5})$. Taking the supremum and converting the counting norm to metric two-norm multiplies the bound by $\ell$, leaving $\slO(L^{-47/10})$.
+
+\paragraph{Projection in the interior.}
+Put $R=\ell M$. Cut $A$ off smoothly on scale $R$ in the periodic box, leaving it unchanged on a smaller box, and write $k_R=\Pi A_R$. Every fixed derivative has two-norm $O(\sqrt R)$ by the spatial sine kernel estimate of Appendix~\ref{sec:chargedret} and Plancherel. Away from the origin the convolution kernel of $\Pi$ has derivatives of order $j$ bounded by $C_j|X|^{-4-j}$, by splitting into smooth frequency annuli of radius $u$ and summing $C_N u^{4+j}(1+u|X|)^{-N}$. Each dyadic exterior shell of radius $a$ therefore costs $O(a^{-4}a^2\sqrt a)$ on compact sets. This defines $\Pi A$ through zero by local smooth convergence with error $O(R^{-3/2})$.
+
+The complement $A_R-k_R$ is a strain, since its Fourier displacement has at most a locally integrable simple pole. Integrated strains are exact nodal developments. Thus $U_{\rm spin}-\ell S_\ell k_R$ on each inner box is a development. Its work in the spin metric on clamped motions supported there is at most $C\sqrt R$ per spin unit. Indeed the first term is orthogonal, the continuum work of $k_R$ on the piecewise affine strain is zero, and interpolation and the skew stencil in Appendix~\ref{sec:directnorm} cost $O(\ell)$ times the counting scale $\sqrt R/\ell$. Subtract the clamped projection at cost $O(\sqrt R)$ in spin norm. The harmonic remainder has spin norm $O(\sqrt R/\ell)$ and interior supremum $O(\sqrt R/(\ell M^2))$ by the period differences and scaled Sobolev bound of Proposition~\ref{prop:actualcuts}. After metric reconstruction and division by $\ell$ this last error is $O(R^{-3/2})$. The clamped subtraction and interpolation cost $O(\ell\sqrt R)$ in local two-norm. All errors decay by powers, so convolution with subpower inverse width proves \eqref{eq:retmetric}.
+
+\paragraph{The material pulse.}
+On a fixed spatial ball $A$ for the pulse of Section~\ref{sec:stress} is compact in time by the three-dimensional retarded kernel. At large positive time $t'$ its support lies in a shell of bounded thickness at radius $t'+O(1)$ with spatial one-norm $O(1+t')$. Hence at large $|t|$ the projected field and its first spatial derivatives on the body are bounded by a constant times
+\[
+ (1+|t|)^{-4}+\int_1^\infty
+ \frac{1+t'}{((t-t')^2+t'^2)^2}\dd t'=O((1+|t|)^{-2}).
+\]
+The first term covers a fixed initial time interval. At fixed spatial cutoff the projected mass field and its required spatial derivatives are uniformly bounded by Fourier one-norms under time dilation and tend pointwise to the static projection. Boundedness of the elastic form gives dominated convergence. Pairing with the divergence-free stress removes the spatial strain, which explains why the integrated Newton field suffices in Section~\ref{sec:stress}. The elliptic projection can have a tail outside the causal future. Retarded support applies to the curvature.
+
+\subsection{Both binding columns}\label{sec:commonmass}
+Let $y_0$ denote the single mass column at $b_0\D$ without strong rows, and $y$ the same load at $bD_z$. Use identical central coordinates for both and hold the source fixed. Propositions~\ref{prop:compact} and~\ref{prop:directnorm} give $\|(y_0)_{\rm spin}\|=O(\ell^{-1})$. Both gradients annihilate paired motions, so the regular inverse and $M^3 L^{-55}=o(1)$ preserve that bound. Thus
+\[
+ H_c(y-y_0)=b_0\D y_0-bD_z y,\qquad
+ \|(y-y_0)_{\rm spin}\|\slk M^3 L^{-55}/\ell\slk L^{22/5}.
+\]
+Contraction with any fixed pulse or mass force and conversion to local metric two-norm both gain $\ell$. This transfers the quadratic comparisons and smoothed material fields with power errors. In particular the diagonal argument of Appendix~\ref{sec:directnorm} is used only with the full auxiliary weight.
+
+For the geometric cubic use Appendix~\ref{sec:directcubic} with the following changes. For direct mass retain its corrected trial $A$ and motion projection $P$. The remainder $w=y-A+P$ still satisfies $\|H_cw\|\slk\ell^3+L^{-55}/\ell$. For the filtered mark take $A=y_0$, $P=0$. The tail of Appendix~\ref{sec:compact} is negligible even after division by $\ell$ and multiplication by two column norms. Its compact part is $\ell$ times a uniformly smooth metric lift with a correction of supremum $O(\ell^3)$ and two-norm $O(\ell)$. Its uncharged spin equation costs $O(\ell^3)$ per site by the angle stencil. Now $w=y-y_0$ obeys the same forcing bound. No compactness of $y$ is assumed.
+
+In either case the forcing is $\slO(L^{-40.6})$. Real work and Lemma~\ref{lem:gridreset} give the two-norm $\slO(L^{4.4})$, loss $\slO(L^{-18.1})$ and metric four-norm $\slO(L^{-10.6})$ of the decomposition used in \eqref{eq:fourcontrol}. In the filtered case all terms involving $P$ disappear. Against two errors use the same frozen constant pair for a metric error, and the acceleration identity and per-site bound for two motions. The terms with two smooth slots use the free-row estimate. This leaves the auxiliary compact cubic. In either calculation a change of local straightening in the weak cost can contribute at most
+$\slO(L^{-55}\ell^{-3}L^{4.8})=\slO(L^{-7})$
+to the divided cubic, by two spin two-norms, one supremum from the velocity bound, bounded stencil overlap and $\|D_z\|=O(1)$.
+
+Multilinearity gives the same estimates on finite lists on both copies. Apply the original reversals and delay differences at fixed windows, in their stated order of limits. In the material contrast the identical geometric cubic cancels before passage to the limit. Only the difference columns in \eqref{eq:retmetric} enter the varying material term. This proves Proposition~\ref{prop:commonprep}.
+
+\paragraph{Checks.}
+For exact tests and replay see \texttt{supplement/README.md} at commit\par
+\noindent\texttt{40d1476439fbc55943ddc8670b5f812825f19416}.

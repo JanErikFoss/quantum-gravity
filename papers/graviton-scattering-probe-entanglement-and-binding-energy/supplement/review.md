@@ -1,6 +1,6 @@
 # Guide for mathematical review
 
-Page 1 defines the shared normalization. Page 2 compares the three measurements. Theorems A and B appear on page 3, C on page 27, D on page 32 and E on page 38. The scope table on page 40 lists the preparation for each result. The three wave comparisons share a preparation in Proposition 29. Joint realization with all the matter experiments remains open.
+Page 1 defines the shared normalization. Page 2 compares the three measurements. Theorems A and B appear on page 3, C on page 27, D on page 32 and E on page 38. The scope table on page 40 lists the preparation for each result. Proposition 29 gives the three wave comparisons. Proposition 30 transfers the Bell, binding, exterior and delay measurements to the same preparation on the uncut pair. The source settings differ.
 
 ## Which assumptions can now be derived?
 
@@ -29,8 +29,11 @@ For the driven curvature, read Proposition 27 on pages 100–103 after Appendice
 | U.1–U.2, Proposition 29 | Embedded perturbed geometry, sufficiently small fixed apertures, positive total width | Audit the frame induction at large boosts. Restore all past steps before localization. Check the P^(−18) difference factor without using an inverse transverse precision. |
 | U.3, Proposition 29 | Full terminal minima, same cost across the cuts and harmonic buffers | Opposite terminal traces cancel on paired motions. Check the traction separately on each history and the lift on resolved bands. Remove the terminal cost to see the reference kernel. |
 | U.3, final extension | Allow displacement precision between c L^(−55−δ) and C L^(−55), with fixed 0 ≤ δ < 1/2 | Check raw inversion and localization before dividing by the changed precision. The common and clamped exchanges have upper powers −1+δ and −1/2+δ with arbitrarily small positive losses. No endpoint at δ=1/2 follows. |
+| V.1, Proposition 30 | Same packet, straight central charts, fixed source germs and no strong rows | Check the radial identity against a conserved current, the profile margin with all pins restored and the bound on finite real phases at zero transverse precision. |
+| V.2 | Matched retarded field, free exit and periodic interior | Test the difference against an arbitrary spin load projected by the transpose. Verify that the sum of the terminal equations controls the difference of open angles. Recover the Euclidean transverse representative before applying the material law. |
+| V.3 | Both mass columns, unchanged reference filter and ordered window limits | Use the full weight only for the auxiliary column. Check the metric four-norm of the remainder and the cubic terms containing displacements. The new filtered column can have long tails. |
 
-These are analytical arguments. In particular the direct metric proof applies to compact Einstein potentials. A radiating exterior pulse in Section 11.2 needs a separate column estimate.
+The exterior pulse of Section 11.2 need not be the Einstein image of a compact potential. Equation (V.1) gives the smoothed field for each history. Check the sign of the ket minus bra force, convergence of the projection on expanding boxes and the integrable time bound for the projected pulse on the body. The curvature has retarded support. An elliptic strain can extend beyond it.
 
 ## What would change the main conclusions?
 
@@ -44,7 +47,7 @@ These are analytical arguments. In particular the direct metric proof applies to
 | Section 9.3 | F for every finite list before the bin limit | Check the two operator orderings, the overlap-area estimate and the orientation of the free clock. A change of the gap convention interchanges excitation and decay. |
 | Theorem D | Proposition 17 or Estimate G on the filtered column | Check the power of the determinant filter, the source Hessian sign, both ramp errors and the displacement trial space. Evaluate the conformal cubic and the ADM flux independently. Holding the displacement fixed tests another matter law. |
 | Section 10.3 | Mixed contraction on a common mass background | Test the positive 1/32 coefficient with a transverse mode. Verify the shrinking odd-sign probability before converting the delay rate to mass units. |
-| Section 11 | Proposition 20 or Estimate H for direct mass. The radiating pulse in the material comparison has a separate column hypothesis. | Check the first period correction and the four-norm bound. In the contrast experiment the identical gravitational cubic must cancel before division by the small scale. |
+| Section 11 | Proposition 20 or Estimate H for direct mass. Use Proposition 30 for the radiating pulse on the calibrated family. | Check the first period correction and the four-norm bound. In the contrast experiment the identical gravitational cubic must cancel before division by the small scale. |
 | Theorem E | Proposition 21 supplies the radiation input for the specified products. Use Proposition 17 for filtered mass and Proposition 20 for direct mass. Check the joint conditions of Appendix H for general preparations. | Apply the sixth difference to the full finite-mesh exponent. The mixed degree-five term is much too large to ignore. Check integrability of the switching kernel, both time endpoints and the log branch. Only the derivative of the limiting statistic is taken. |
 
 The latter experiment uses a programmed clock and a family of overlap ratios. The two mass protocols have distinct endpoints. For filtered mass verify that the finite differential operator gives fixed ramp contributions once the ramps are disjoint. Neither matching their cubic nor passing the [finite tests](README.md) gives a bound on repeated-copy visibility, a physical success probability or a dynamical Hamiltonian.
@@ -70,7 +73,7 @@ Theorem A takes one normalization for each prescribed product, with one incoming
 
 Separate the general sufficient conditions in Theorem B and Proposition 5 from the fixed-family proofs. In Appendices T and U all three wave comparisons survive. The positive displacement coefficient tends to zero with refinement. Setting it to zero at each mesh would invalidate the Gaussian inversion. Selection of the physical width or vacuum, absolute normalization, finite coupling and unitarity remain open.
 
-The [replay instructions](README.md) cover 22 programs from the original archive and three additional programs at papers commit `5d9f0254847f976b9631a2197f896998e0d5eac4`. The 15,398 assertions include repeated tests. The limiting claims require the mathematical proofs.
+The [replay instructions](README.md) cover 22 programs from the original archive and three additional programs at papers commit `5d9f0254847f976b9631a2197f896998e0d5eac4`. The 15,398 assertions include repeated tests. For Appendix V, the guide at `40d1476439fbc55943ddc8670b5f812825f19416` supplies 286 exact checks and identifies twelve archived programs with 5,293 assertions. The lists overlap. The limiting claims require the mathematical proofs.
 
 ## Which results are reused?
 
@@ -105,7 +108,7 @@ Use the [fixed version of the preceding paper](https://github.com/JanErikFoss/qu
 
 ## Provenance of the argument
 
-The original wave arguments use research revision `551814b22b85d5a6291a10305ec12b051562409c`. The extension from research revision `82a2b5f5614360350594af82cf2ed9b4bc2a2398` incorporates the later results listed below. The [archive guide](README.md) records the source of each group. The manuscript and the finite replay are designed for readers without access to the research register. The numbered estimates specify the hypotheses for the general preparations. Appendices I–U establish a subset under the more restrictive conditions above.
+The original wave arguments use research revision `551814b22b85d5a6291a10305ec12b051562409c`. The extension from research revision `82a2b5f5614360350594af82cf2ed9b4bc2a2398` incorporates the later results listed below. The [archive guide](README.md) records the source of each group. The manuscript and the finite replay are designed for readers without access to the research register. The numbered estimates specify the hypotheses for the general preparations. Appendices I–V establish a subset under the more restrictive conditions above.
 
 | Sections | Research records | Scope |
 | --- | --- | --- |
@@ -137,6 +140,7 @@ The original wave arguments use research revision `551814b22b85d5a6291a10305ec12
 | R | R2671 at `d4567ca7a6dab1de0e2a4877d073a2d8398c9f91` | Exit flux, simultaneous incident tests, weighted mass through the rim and the fourth derivative for every admissible late list |
 | S–T | R2676 at `de073352be3eddff7da724073fbbe5e3d416b4e3` | Driven curvature on either history and the filtered entrance and detector argument for complete removal of strong rows |
 | U | R1994, R2023–24, R2528, R2531, R2538, R2679 at `52f2854429f099d470fe3ce91470737da134c6c5` and the wave estimate of R2682 at `338b416bd4422552add58b069dd070a2e28f6ba8` | Rigidity, signed localization with the past steps restored, individual terminal tractions and the obstruction to dropping the common terminal cost |
+| V | R2491, R2621, R2639, R2642, R2645–46, R2649, R2679, R2681–82 and R2686 at `e0f8c1e99dcf4bbe4d41ada9917fc2f584de1316` | The retarded metric on each history, material contrast and finite source comparisons on the common background |
 | F | R2414, R2421, R2433–R2440 | Recorded positions, limits of reconstruction and recovery after classical feedback |
 
 The earlier [incoming-state draft at its original Git revision](https://github.com/JanErikFoss/quantum-gravity/tree/d73cda89f36a140a52d60a46bfb16cd2cf7079b0/papers/einstein-four-wave-scattering) remains available for comparison. The fixed-mean preprint is a separate paper.

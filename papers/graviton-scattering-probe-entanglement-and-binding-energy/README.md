@@ -1,10 +1,10 @@
 # Graviton Scattering, Probe Entanglement and Binding Energy in Lorentzian EPRL Spin Foams
 
-Jan Erik Sola Foss · 23 December 2026 · 113 pages · Draft for mathematical review
+Jan Erik Sola Foss · 23 December 2026 · 116 pages · Draft for mathematical review
 
 **[Read the manuscript](graviton-scattering-probe-entanglement-and-binding-energy-in-lorentzian-eprl-spin-foams.pdf)** · [Review guide](supplement/review.md) · [Reproduce the checks](supplement/README.md) · [LaTeX](supplement/latex/graviton-scattering-probe-entanglement-and-binding-energy-in-lorentzian-eprl-spin-foams.tex)
 
-For specified incoming packets, the signed spin sum gives the same graviton covariance near the collision and in the last layer. It also fixes the curvature driven by two waves, including the part a free wave could change. The connected fourth derivative recovers the Einstein contact term and all three exchanges for every permitted list of late cuts. On the embedded calibrated family, one preparation gives all three results with a weak Gaussian on vertex displacements alone. Separate experiments derive a phase that can entangle two probes and the binding phase through cubic order for filtered and direct sources.
+On the embedded calibrated family, the wave, Bell and binding experiments can use the same incoming state with an added Gaussian on vertex displacements alone. Two readings give the same graviton covariance and the same curvature driven by a pair of waves. The connected fourth derivative gives the Einstein contact term and all three exchanges for every permitted list of late cuts. On the uncut pair, the retarded response fixes a phase that can entangle two probes. It also lets an exterior pulse distinguish two materials that agree in the first two binding corrections.
 
 ## Reading guide
 
@@ -35,12 +35,13 @@ For specified incoming packets, the signed spin sum gives the same graviton cova
 | 100–103 | Could an extra free wave change the curvature reading? | Proposition 27 tests the response on both histories, including probes sensitive to freely propagating waves. |
 | 104–106 | Can the strong penalty be removed everywhere? | Proposition 28 controls the incoming and detector regions together and retains all three wave measurements. |
 | 107–112 | Must every spin carry the weak weight? | Proposition 29 allows a weight on displacements alone. Dropping the terminal part leaves an exact zero direction of the reference Hessian. |
+| 113–115 | Can the source measurements use that same preparation? | Proposition 30 recovers the projected metric on each history and transfers the Bell, mass, exterior and delay comparisons to the uncut pair. |
 
 The calibrated proof requires positive total past width, the full curvature grid, phase calibration and the specified geometry and sewing. Appendix S uses the covariance tests of Appendix O on the corrected pair of Appendices P and Q. Appendix T extends the exit argument of Appendix R through the detector regions. Appendix U uses the embedded mesh, small apertures and one positive displacement coefficient at each finite refinement. The covariance and driven response have different ranges near the low-frequency threshold.
 
-The vacuum spectrum, probe couplings and material law are prescribed. The displacement-only result covers the three wave measurements. Joint realization of all the wave and matter estimates on one explicit family remains open, as do dynamical vacuum selection, physical unitarity and a finite-coupling continuum limit.
+Each experiment changes the sources on the common background. The vacuum spectrum, probe couplings, material law and clock are prescribed. The proof retains positive precision on displacements at every finite mesh, including the shared exit. It leaves dynamical vacuum selection, physical unitarity, preparation probability and a finite-coupling continuum limit open.
 
-The [fixed companion archive](https://github.com/JanErikFoss/quantum-gravity/tree/8b876023da1bb8f3e48d2dd31a744594000890bb/papers/quantum-correlations-and-nonlinear-einstein-dynamics/supplement) contains 98 Julia entry points. Three more in [wave-controls.zip](supplement/wave-controls.zip) cover Appendices S–U. The tests check finite calculations and do not certify the asymptotic hypotheses. The [incoming-state manuscript](https://github.com/JanErikFoss/quantum-gravity/tree/d73cda89f36a140a52d60a46bfb16cd2cf7079b0/papers/einstein-four-wave-scattering) is an earlier draft. The [fixed-mean preprint](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-einstein-four-wave-interactionv2) remains separate.
+The [fixed companion archive](https://github.com/JanErikFoss/quantum-gravity/tree/8b876023da1bb8f3e48d2dd31a744594000890bb/papers/quantum-correlations-and-nonlinear-einstein-dynamics/supplement) contains 98 Julia entry points. Three more in [wave-controls.zip](supplement/wave-controls.zip) cover Appendices S–U. The [replay guide](supplement/README.md) includes the exact checks for Appendix V. The tests check finite calculations and do not certify the asymptotic hypotheses. The [incoming-state manuscript](https://github.com/JanErikFoss/quantum-gravity/tree/d73cda89f36a140a52d60a46bfb16cd2cf7079b0/papers/einstein-four-wave-scattering) is an earlier draft. The [fixed-mean preprint](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-einstein-four-wave-interactionv2) remains separate.
 
 ## Rebuild the PDF
 

@@ -12,7 +12,7 @@ The collection explores how Lorentzian spin foams encode gravitational waves, qu
 
 **[PDF](papers/graviton-scattering-probe-entanglement-and-binding-energy/graviton-scattering-probe-entanglement-and-binding-energy-in-lorentzian-eprl-spin-foams.pdf)** · 23 December 2026 · Draft for mathematical review · [Supplement](papers/graviton-scattering-probe-entanglement-and-binding-energy/supplement/README.md) · [Proof guide](papers/graviton-scattering-probe-entanglement-and-binding-energy/supplement/review.md)
 
-**One prepared spin foam yields the graviton covariance, the curvature driven by two waves and the Einstein four-wave interaction.** On the calibrated family these three measurements survive when the added Gaussian acts only on vertex displacements, including those at the shared exit. The result requires the stated geometry, state and gluing conditions. Separate experiments give a retarded phase that can entangle two tidal probes and two binding corrections for an elastic body.
+**One preparation supports graviton scattering, probe entanglement and binding measurements.** The calibrated spin sum gives the graviton covariance, the curvature driven by two waves and the Einstein four-wave interaction. With the stated geometry, state and gluing conditions, the added Gaussian can act on vertex displacements alone. The same background supports a phase that can entangle two tidal probes and a comparison of elastic bodies with equal binding corrections but different tidal signals.
 
 ### [Recovering the Einstein Four-Wave Interaction in Lorentzian EPRL Spin Foams](papers/einstein-four-wave-interaction/README.md)
 
