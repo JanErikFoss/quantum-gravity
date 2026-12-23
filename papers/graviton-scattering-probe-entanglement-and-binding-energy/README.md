@@ -1,17 +1,17 @@
 # Graviton Scattering, Probe Entanglement and Binding Energy in Lorentzian EPRL Spin Foams
 
-Jan Erik Sola Foss · 23 December 2026 · 100 pages · Draft for mathematical review
+Jan Erik Sola Foss · 23 December 2026 · 113 pages · Draft for mathematical review
 
 **[Read the manuscript](graviton-scattering-probe-entanglement-and-binding-energy-in-lorentzian-eprl-spin-foams.pdf)** · [Review guide](supplement/review.md) · [Reproduce the checks](supplement/README.md) · [LaTeX](supplement/latex/graviton-scattering-probe-entanglement-and-binding-energy-in-lorentzian-eprl-spin-foams.tex)
 
-For a specified family of incoming packets, the signed spin sum gives the same graviton covariance at two locations. The response at the shared exit fixes the phase that can entangle two probes. The paper derives the binding phase through cubic order for both a filtered source and a direct source on an uncut pair of histories. Under the stated geometry and gluing conditions, the connected fourth derivative recovers the Einstein contact term and all three exchanges for every allowed list of late cuts on the fixed calibrated family. Reconstructing the curvature driven by two waves still requires a separate radiation estimate.
+For specified incoming packets, the signed spin sum gives the same graviton covariance near the collision and in the last layer. It also fixes the curvature driven by two waves, including the part a free wave could change. The connected fourth derivative recovers the Einstein contact term and all three exchanges for every permitted list of late cuts. On the embedded calibrated family, one preparation gives all three results with a weak Gaussian on vertex displacements alone. Separate experiments derive a phase that can entangle two probes and the binding phase through cubic order for filtered and direct sources.
 
 ## Reading guide
 
 | Pages | Question | Main result |
 | --- | --- | --- |
 | 1–4 | What do the experiments share? | Normalized overlap, measurements, assumptions and wave theorems |
-| 5–25 | How do waves interact? | Theorem A separates the scattering result from the driven curvature measurement. Theorem B changes the spin weight and removes the strong displacement penalty under additional hypotheses. |
+| 5–25 | How do waves interact? | Theorem A separates the driven curvature from the four-wave coefficient. Theorem B changes the cost and removes the strong displacement penalty. The general estimates and the calibrated proofs have different scopes. |
 | 25–30 | Can the field entangle two probes? | Theorem C gives a limiting Bell–CHSH expectation above 2.55 and a separable spacelike control. |
 | 30–35 | What contributes to mass? | Theorem D matches two binding corrections to the ADM energy of a relaxed elastic body. |
 | 35–38 | What can an exterior probe distinguish? | Two bodies can agree in binding energy at the tested orders and still differ in tidal response. |
@@ -32,12 +32,15 @@ For a specified family of incoming packets, the signed spin sum gives the same g
 | 83–88 | Do the exterior contact and all three exchanges cancel together? | Proposition 24 treats the actual incident fields, the moving geometry and the additional packet and weak derivatives. |
 | 88–89 | Why does the freely summed exit require special care? | Proposition 25 gives the weighted overlap test (Q.8) near the common exit. |
 | 90–99 | Can wave errors at that exit change the limit? | Proposition 26 proves (Q.8), including the remote rim, and controls all permitted late cuts without averaging over their positions. |
+| 100–103 | Could an extra free wave change the curvature reading? | Proposition 27 tests the response on both histories, including probes sensitive to freely propagating waves. |
+| 104–106 | Can the strong penalty be removed everywhere? | Proposition 28 controls the incoming and detector regions together and retains all three wave measurements. |
+| 107–112 | Must every spin carry the weak weight? | Proposition 29 allows a weight on displacements alone. Dropping the terminal part leaves an exact zero direction of the reference Hessian. |
 
-The covariance argument needs the full grid of curvature components, the phase calibration and the positive total past width of Appendix I. Theorems C and E use this comparison on the same product. Appendix P derives (7.1) on the matched geometry. Appendix Q combines the regular contact and exchange terms before estimating displacements. Appendix R bounds the wave error in successive layers at the exit and tests all released displacements together. The original entrance stays fixed and the strong penalty remains in the detector region. Theorem B needs separate estimates when that penalty is removed everywhere.
+The calibrated proof requires positive total past width, the full curvature grid, phase calibration and the specified geometry and sewing. Appendix S uses the covariance tests of Appendix O on the corrected pair of Appendices P and Q. Appendix T extends the exit argument of Appendix R through the detector regions. Appendix U uses the embedded mesh, small apertures and one positive displacement coefficient at each finite refinement. The covariance and driven response have different ranges near the low-frequency threshold.
 
-The incoming vacuum spectrum, probe couplings and material law are prescribed. Joint realization of the estimates on one explicit refining family remains open. The paper does not establish dynamical vacuum selection, physical unitarity or a finite-coupling continuum limit.
+The vacuum spectrum, probe couplings and material law are prescribed. The displacement-only result covers the three wave measurements. Joint realization of all the wave and matter estimates on one explicit family remains open, as do dynamical vacuum selection, physical unitarity and a finite-coupling continuum limit.
 
-The [fixed companion archive](https://github.com/JanErikFoss/quantum-gravity/tree/8b876023da1bb8f3e48d2dd31a744594000890bb/papers/quantum-correlations-and-nonlinear-einstein-dynamics/supplement) contains 98 Julia entry points. The tests check finite calculations and do not certify the asymptotic hypotheses. The [incoming-state manuscript](https://github.com/JanErikFoss/quantum-gravity/tree/d73cda89f36a140a52d60a46bfb16cd2cf7079b0/papers/einstein-four-wave-scattering) is an earlier draft. The [fixed-mean preprint](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-einstein-four-wave-interactionv2) remains separate.
+The [fixed companion archive](https://github.com/JanErikFoss/quantum-gravity/tree/8b876023da1bb8f3e48d2dd31a744594000890bb/papers/quantum-correlations-and-nonlinear-einstein-dynamics/supplement) contains 98 Julia entry points. Three more in [wave-controls.zip](supplement/wave-controls.zip) cover Appendices S–U. The tests check finite calculations and do not certify the asymptotic hypotheses. The [incoming-state manuscript](https://github.com/JanErikFoss/quantum-gravity/tree/d73cda89f36a140a52d60a46bfb16cd2cf7079b0/papers/einstein-four-wave-scattering) is an earlier draft. The [fixed-mean preprint](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-einstein-four-wave-interactionv2) remains separate.
 
 ## Rebuild the PDF
 

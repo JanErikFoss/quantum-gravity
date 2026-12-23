@@ -1,10 +1,12 @@
 # Guide for mathematical review
 
-Page 1 defines the shared normalization. Page 2 compares the three measurements. Theorems A and B appear on page 3, C on page 27, D on page 32 and E on page 38. The scope table on page 40 lists the preparation for each result. Joint realization of all the estimates on one explicit family remains open.
+Page 1 defines the shared normalization. Page 2 compares the three measurements. Theorems A and B appear on page 3, C on page 27, D on page 32 and E on page 38. The scope table on page 40 lists the preparation for each result. The three wave comparisons share a preparation in Proposition 29. Joint realization with all the matter experiments remains open.
 
 ## Which assumptions can now be derived?
 
-For scattering start on pages 78–99. Lemma 19 and Propositions 22–23 give the six regular pair bounds (7.1). Proposition 24 combines the contact and exchanges on those waves. Proposition 25 isolates the exit test (Q.8). Proposition 26 proves it and bounds the contribution of displacements for every allowed list of late cuts. For the shortest path to the covariance read Proposition 15, the common exit test in Appendix J, the grid bounds in Lemma 19 and then Proposition 21. For direct binding follow Propositions 18 and 20 with Lemma 19. These arguments use the fully weighted spin lists. Changing the weight to act on displacements alone takes the experiment outside this argument.
+For scattering start on pages 78–99. Lemma 19 and Propositions 22–23 give the six regular pair bounds (7.1). Proposition 24 combines the contact and exchanges on those waves. Proposition 25 isolates the exit test (Q.8). Proposition 26 proves it and bounds the contribution of displacements for every allowed list of late cuts. For the shortest path to the covariance read Proposition 15, the common exit test in Appendix J, the grid bounds in Lemma 19 and then Proposition 21. For direct binding follow Propositions 18 and 20 with Lemma 19. These proofs use fully weighted spin lists.
+
+For the driven curvature, read Proposition 27 on pages 100–103 after Appendices O and Q. Proposition 28 on pages 104–106 removes the strong rows. Proposition 29 on pages 107–112 treats the singular transverse weight. The same empty integral is used for all three wave derivatives at each choice of weight. No ratio of different empty integrals is estimated.
 
 | Proof | Dependency | Independent check |
 | --- | --- | --- |
@@ -22,6 +24,10 @@ For scattering start on pages 78–99. Lemma 19 and Propositions 22–23 give th
 | R.1–R.3, Proposition 26 | Same periodic parent through the active planes, matched rows on both histories, two independent rim normals | Check zero reciprocal work on matched variations. Recover the full mean curvature over a period before estimating the remote cells. Keep the terminal source when moving a difference off the incident field. |
 | R.4–R.5 | Fixed-data normal equation, both quadratures, common exit and conjugate transmission | Check strict flux on the admissible normal data in (R.7). Verify that (R.8) and the constraints remove the longitudinal contribution. Use both reflected tests and check where the argument fails with equal history signs. |
 | R.6 | Fixed entrance, detector buffer, late levels and retained strong rows | Verify the collar bound (R.1) on each leg. Test (R.2) on the full energy unit ball, including both omitted patches. The scaled exchange must decay like L^(−1) up to arbitrarily small power losses. |
+| S, Proposition 27 | Corrected pair, both incident labels, both histories, complete grid and test margins | Test an added homogeneous wave on both sheets. Check the projection term, entrance work including the bottom ball and the two quadratic contributions at reconstruction. The error through the threshold is absolute. |
+| T, Proposition 28 | Single-owner weak cost, cropped marks and no strong rows | Check the filtered entrance gain, signed bands after the detector cutoff and translation in the triangle sum. The clamped exchange bound is now of order L^(−1/2) up to power losses. |
+| U.1–U.2, Proposition 29 | Embedded perturbed geometry, sufficiently small fixed apertures, positive total width | Audit the frame induction at large boosts. Restore all past steps before localization. Check the P^(−18) difference factor without using an inverse transverse precision. |
+| U.3, Proposition 29 | Full terminal minima, same cost across the cuts and harmonic buffers | Opposite terminal traces cancel on paired motions. Check the traction separately on each history and the lift on resolved bands. Remove the terminal cost to see the reference kernel. |
 
 These are analytical arguments. In particular the direct metric proof applies to compact Einstein potentials. A radiating exterior pulse in Section 11.2 needs a separate column estimate.
 
@@ -48,10 +54,10 @@ The latter experiment uses a programmed clock and a family of overlap ratios. Th
 | --- | --- | --- |
 | Theorem A, equation (1.2) | Proposition 21 for the calibrated full grid, or the general comparison under Estimate A | Check the low tail with a constant independent of refinement, both frequency sheets and the full phase including cross terms. A bounded pin trace can still change the covariance by order one. |
 | Proposition 4, local Einstein equation | Estimate B and relative comparison of the mixed third | Use the privately reduced cubic. Verify the projection of the forced motion, the hinge quadrature and the sign of the negative Hessian. Test the explicit counterpropagating polarizations in Section 6.1. |
-| Theorem A, equation (1.3) | Estimates B and C and the relevant trace bounds in D | Check the norm for a unit combination of all grid profiles. Verify the through-zero Bianchi argument, the annular estimates and both quadratic terms in the late reconstruction. The local equation misses a free wave. |
+| Theorem A, equation (1.3) | Proposition 27 on the fixed family, or Estimates B and C with the relevant trace bounds in D | Check the norm for a unit combination of all grid profiles. Verify the through-zero Bianchi argument, the annular estimates and both quadratic terms in the late reconstruction. The local equation misses a free wave. |
 | Theorem A, equation (1.4) | Proposition 26 on the fixed calibrated family with Proposition 15 and the first paragraph of Input 6, or the general comparison under Estimate D and Section 4.3 | Keep both ends of the regular internal line, the cubic and quartic derivatives of the raw packet and the strong contact. For the fixed family, check that the linear metric stays unchanged as the list varies. Verify the extra hypotheses of (1.3) separately. |
-| Theorem B | Single-owner cost, the updated signed and regular comparisons, Estimate E | Check the normal curvature elimination, filtered incoming pivot, charged frequency support and orthogonality on the complete detector patches. A bound for a complementary pair need not control the square of one repeated label. |
-| Proposition 5 | Theorem B with the extra conditions in Section 8.2 | At zero transverse coefficient a full-spin positive lower bound is false. Check localization at the fixed pins, the missing meridian, free-output rigidity and the regular inverse with profiles held fixed. |
+| Theorem B | Proposition 28 on the calibrated family, or the general signed and regular comparisons with Estimate E | Check the normal curvature elimination, filtered incoming pivot, charged frequency support and orthogonality on the complete detector patches. A bound for a complementary pair need not control the square of one repeated label. |
+| Proposition 5 | General conditional route in Section 8.2. For the positive-width embedded family use Proposition 29 instead. | At zero transverse coefficient a full-spin positive lower bound is false. Check localization at the fixed pins, the missing meridian, free-output rigidity and the regular inverse with profiles held fixed. |
 | Theorems 1 and 2 | Inputs 1–5 for one return, plus Input 6 for the two-band result | At zero extra phase the original preparation has no added low-frequency grid or packet. These theorems do not predict vacuum fluctuations for that input. |
 | Appendix F | Input 7 for Theorem 11 and the additional moment and Gram conditions for Proposition 12 | Check the real recorded histories before interpolation. The feedback lower bound vanishes with refinement. |
 
@@ -61,7 +67,9 @@ For general preparations the uniform lift, propagation and localization estimate
 
 Theorem A takes one normalization for each prescribed product, with one incoming state fixed before differentiating. The last layer reconstructs the two-point covariance and the mixed tidal reading. The electric detectors for the fourth derivative stay in the original laboratory. Only the covariance range requires the inverse test scale divided by the low-frequency threshold to diverge. The third derivative has an absolute error estimate through that threshold.
 
-Theorem B changes where the spin cost is evaluated and removes the strong rows everywhere. Proposition 5 changes the weak Gaussian as well. The conclusions of both concern the separated fourth. The paper leaves open the joint covariance and tidal response after these changes, as well as selection of a physical width or vacuum, absolute normalization, finite coupling and unitarity.
+Separate the general sufficient conditions in Theorem B and Proposition 5 from the fixed-family proofs. In Appendices T and U all three wave comparisons survive. The positive displacement coefficient tends to zero with refinement. Setting it to zero at each mesh would invalidate the Gaussian inversion. Selection of the physical width or vacuum, absolute normalization, finite coupling and unitarity remain open.
+
+The [replay instructions](README.md) cover 22 programs from the original archive and three additional programs at papers commit `5d9f0254847f976b9631a2197f896998e0d5eac4`. The 15,398 assertions include repeated tests. The limiting claims require the mathematical proofs.
 
 ## Which results are reused?
 
@@ -96,7 +104,7 @@ Use the [fixed version of the preceding paper](https://github.com/JanErikFoss/qu
 
 ## Provenance of the argument
 
-The original wave arguments use research revision `551814b22b85d5a6291a10305ec12b051562409c`. The extension from research revision `82a2b5f5614360350594af82cf2ed9b4bc2a2398` incorporates the later results listed below. The [archive guide](README.md) records the source of each group. The manuscript and the finite replay are designed for readers without access to the research register. The numbered estimates specify the hypotheses for the general preparations. Appendices I–R establish a subset under the more restrictive conditions above.
+The original wave arguments use research revision `551814b22b85d5a6291a10305ec12b051562409c`. The extension from research revision `82a2b5f5614360350594af82cf2ed9b4bc2a2398` incorporates the later results listed below. The [archive guide](README.md) records the source of each group. The manuscript and the finite replay are designed for readers without access to the research register. The numbered estimates specify the hypotheses for the general preparations. Appendices I–U establish a subset under the more restrictive conditions above.
 
 | Sections | Research records | Scope |
 | --- | --- | --- |
@@ -126,6 +134,8 @@ The original wave arguments use research revision `551814b22b85d5a6291a10305ec12
 | P.1 | R2657 at `85f3104014b82bbddfabf739b778a34ea45e742e` | Transfer of the linear launch and frequency estimates on the fixed union |
 | Q | R2663 at `336ceee083e97cd978a6f4d7a3ec14feb811ca25` | Calibrated regular tree, moving quadratic, packet vertices, retained lines, typical internal cuts and the reduction to (Q.8) |
 | R | R2671 at `d4567ca7a6dab1de0e2a4877d073a2d8398c9f91` | Exit flux, simultaneous incident tests, weighted mass through the rim and the fourth derivative for every admissible late list |
+| S–T | R2676 at `de073352be3eddff7da724073fbbe5e3d416b4e3` | Driven curvature on either history and the filtered entrance and detector argument for complete removal of strong rows |
+| U | R1994, R2023–24, R2528, R2531, R2538 and R2679 at `52f2854429f099d470fe3ce91470737da134c6c5` | Rigidity, signed localization with the past steps restored, individual terminal tractions and the obstruction to dropping the common terminal cost |
 | F | R2414, R2421, R2433–R2440 | Recorded positions, limits of reconstruction and recovery after classical feedback |
 
 The earlier [incoming-state draft at its original Git revision](https://github.com/JanErikFoss/quantum-gravity/tree/d73cda89f36a140a52d60a46bfb16cd2cf7079b0/papers/einstein-four-wave-scattering) remains available for comparison. The fixed-mean preprint is a separate paper.

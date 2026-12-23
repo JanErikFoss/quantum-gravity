@@ -1,0 +1,99 @@
+\clearpage
+\section{Testing the driven curvature on the calibrated family}\label{sec:drivendual}
+
+A retarded inverse used to define an observable need not be the inverse selected by the state. We test the latter directly. The same decomposition of a detector into three currents that was used for covariance also tests the mixed response. There is one important change. At third order the term with zero free radiation can give the entire answer.
+
+\begin{proposition}[Both readings of the particular field]\label{prop:drivendual}
+Use the fixed family, signed comparison and sewing conditions of Proposition~\ref{prop:exitfit} and the grid and test margins of Proposition~\ref{prop:bothcov}. Use the original straight owners and both incident ket labels. For every permitted list, on either copy and uniformly for $\mu\le r\le1$, \eqref{eq:thirdmain} holds without Estimates~\ref{req:ann}--\ref{req:four}. This includes tests meeting either characteristic sheet. The error is absolute.
+\end{proposition}
+
+\subsection{A solution with small loss}\label{sec:drivenloss}
+Use $S,H,R,T$ of Appendix~\ref{sec:regtree}, before either weight. Write $f=T[x_1,x_2,\cdot]/h$ on retained variables. The incident legs keep both weights. A conserved linear volume reading is $n(j)^\top u=h^{-1}\int j:K'_u$ on the chosen copy. It kills every development, since the metric of a nodal displacement is the strain of a continuous piecewise affine displacement.
+
+Write $x_i=y_i+p_i$ as in Appendix~\ref{sec:regtree}. For the moment use the uncharged internal line. Remove the shared acceleration $k$, both transports $r_{12},r_{21}$ and the mixed development acceleration $d$ of that appendix, polarized on the two labels. Put
+\begin{equation}\label{eq:correctedthird}
+ c=(k+r_{12}+r_{21}+d)/h,\qquad z=R(f-Hc),\qquad
+ Hz=f-Hc-P_m^\top f .
+\end{equation}
+The complete projection matters. We claim
+\begin{equation}\label{eq:thirdloss}
+ \ell(Sz)+\|(H_0Sz)_{\rm loc}\|\slk L^{-27/200}.
+\end{equation}
+Here the local equations omit only the profile rows. The exterior part after subtraction is $Rg$ and two copies of $R\rho/h$ in the notation of Sections~\ref{sec:driveg} and~\ref{sec:movingquad}. The former has loss $E_g$ and local equations of size $\slO(q_*+hD)$. The latter cost $\slO(A_*\eta/h)=\slO(L^{-563/800})$ by \eqref{eq:rawrho}. For the stationary private lift the change from the raw solution is a bounded private inverse on the private part of $\widehat\rho/h$, of this same size. The central residual costs $L^{-6/5}$ in loss and $h$ in equations by Appendix~\ref{sec:reciprocal}.
+
+For the central main force the two-wave sum is separated from the cone. On that band the divided force has norm $O(h)$ up to slack. The smooth metric solution has counting norm $\slO(h^{-1})$ and its hard correction costs $\slO(h)$ by the two powers in the complementary lift of \prev{}, Proposition 14. Equivalently, integrate the ten smooth metric components on the edges, retaining the displacement projection. Affine cancellation makes the complementary equation on that lift $O(h^2)$ times its norm. The bounded complementary inverse then gives the stated correction including the original force. Use a cutoff inside the periodic buffer by the rapid tails of the separated inverse. The compatible lift has zero local loss and vanishes near both caps. The correction has loss $\slO(h)$ and projection removes only developments. This proves \eqref{eq:thirdloss} by linearity. No estimate of the loss of $Rf$ before subtracting $c$ is needed.
+
+For the currents used below $\|n\|\slk hD^2$ and $\|n\|_\infty\slk h^3D^2$ by cell volume and bounded ownership. Thus
+\[
+ n^\top Rf=n^\top z+n^\top c,\qquad
+ |n^\top c|\slk D^2 L^{-9/2}+h^2D^2(M K_i)^2\slk L^{-5/2}.
+\]
+Indeed $k$ has zero spins. Use \eqref{eq:onemotion} on the transports and sum the absolute products of the two velocity differences for $d$. This also works when the late shell meets an exterior transport.
+
+\subsection{A test that includes the origin}\label{sec:driventrial}
+Take $j=\Cur^* F_0$ or $\Cur^* F_L$ of \eqref{eq:window} at scale $r$. Apply \eqref{eq:currentsplit} with both signs retained. Let $a$ denote the sum of the grid and spatial TT currents, and write $j=a+G'V$. Choose
+\[
+ l=(4/\gamma)G_{\rm adv}\overline a+2V/\gamma,\qquad
+ G'l=2j/\gamma .
+\]
+Use the matched lift $U_l$ of $hl$ on history $\sigma$, zero on the other, with the profile of the advanced part. The potential has been cut before applying $G'$. The grid uses the actual translates, including their crop. All equalities with spectral cutoffs allow rapid errors. The late potential adds $-2\overline{\Cur^* B_F}$ to $V$.
+
+Here are the sizes used below. Counting on expanded slots, $\|U_l\|\slk h^{-1}D^2$, $\|U_l\|_\infty\slk hD^2$ for the local fields. The laboratory volume norms and suprema of $l$ through any fixed derivatives cost at most $\slO(D^2)$. This follows from the dyadic estimates after \eqref{eq:currentsplit}, including the absolute sine bound for the late potential. For the grid, sum its coefficients in absolute value using the rapid decay in the grid index. Both radiating pieces have slice norms $\slO(\mu^{-1/2})$ at the active past and profile norms $\slO(1)$. For the TT part use both quadratures and adjoint synthesis on the plateau, including the lower cube. The past data agree to rapid accuracy by the macroscopic margin and $\mu T\to\infty$ by a power up to logarithms. The grid needs no synthesis. The trial vanishes through a macroscopic neighborhood of the physical exit.
+
+We have
+\begin{equation}\label{eq:thirdprobe}
+ \big|U_l^\top H z-\sigma\ii n(j)^\top z\big|\slk L^{-27/200}.
+\end{equation}
+Indeed subtract the advanced reset for the profiles of $z$, of norm at most a constant times \eqref{eq:thirdloss}. On the clamped part use the flux of \prev{}, Appendix D.2, as in \eqref{eq:localwork}, with the actual open past angles. The spin mismatch and angle bounds follow from \eqref{eq:thirdloss} by the reconstruction of Appendix~\ref{sec:gridreset}. The flux error costs $\slO(hD^2)$ times that bound. On the subtracted lift use \eqref{eq:covskew}. Its uncancelled coefficient has bounded norm by the real precision, the bounded restriction of $a$ on both sheets and bounded synthesis. For the grid the slice bound or the rescaled Fourier formula gives the same bounded restriction. A change of time envelope with identical past data adds a clamped difference. The compact potential has opposite work on the two sides of the subtraction by self-adjointness. The interpolation and angle products per unit reset cost at most
+\[
+ \slO\left(h^2D^2(\sqrt D\, Q^{3/2}+1+\sqrt{Q/T})\right)=o(1).
+\]
+This proves \eqref{eq:thirdprobe}. In particular the grid term need not be small when $r=\mu$. It multiplies a small profile of the corrected response.
+
+\subsection{Work on the actual pair}\label{sec:thirdwork}
+We next evaluate the right side of \eqref{eq:correctedthird} on $U_l$. First the velocity projecting $U_l$ onto paired developments has supremum $\slO(M^{2-\beta_*}hD^2)$, with $\beta_*=2721/4000$. Indeed its gradient norm is at most a constant times $M^2 hD^2$ by the energy estimate. On balls of mesh radius $a$ the load per unit gradient costs $a^2hD^2$. These are precisely the mass and local tests of \prev{}, Appendix G, with $H_*=M^{2-\beta_*}hD^2$. On every star the two incident marks act only on profiles. The free-link identity thus bounds the work removed by
+\[
+ \slO\left(M^{2-\beta_*}hD^2(\eta^2+XF_0)/h\right)=o(L^{-4}).
+\]
+The selected link pullback is constant. Here $F_0=L^{-81/2}$ in the force estimates of this paragraph, distinct from the smoothed test in \eqref{eq:window}. The two transport remainders divided by $h$ cost at most $\slO(A_*(\eta+F_0 h^{-1}D^2)/h)$ by \eqref{eq:rawrho}. The double-motion term cancels exactly. It remains to evaluate the central pair and $g$.
+
+\paragraph{Interior.}
+On the central spin mask the residual rows of \prev{}, Proposition 18, give error at most
+\[
+ \slO\left(D^2(L^{-12}+L^{-11/2}+L^{-13}L^{3/2}+L^{2-69/5})\right)
+\]
+by the through-$L$ table, since $h\|U_l\|\slk D^2$. Higher bands have rapid test norm by arbitrary derivatives with the same $D^2$ bound. Smooth masks preserve these estimates. For the main force the sum of the two incident frequencies stays on a fixed non-null band. Insert the integrated test at the opposite sum. The cubic coefficient after scaling is $\sigma\ii\gamma I_3$ with error $O(h)$ there by Appendix~\ref{sec:flatjet}. Reciprocal translates have rapid test norm. The pushforward of the absolute incident densities under addition has bounded two-norm by the submersion and compact support. Thus the integrated error is $\slO(hD^2)$. The mask can be removed there since the two predictions have rapid product off a smaller box, also after fixed shifts. This gives the leading term $\sigma\ii\gamma I_3[l,f_1,f_2]$.
+
+\paragraph{Exterior.}
+We show $|U_l^\top g|\slk L^{-1/10}$. The shared subtraction pairs to rapid error since the test vanishes near the exit. In laboratory norms on a past layer of thickness $Ch\log^2 L$, including the actual samples, the trial divided by $h$ costs $\slO(\sqrt{h/\mu})$ in two-norm. The prediction has supremum $O(D^{-1})$ and the other incident error costs $\slO(h K_iD^{-3/10}+h^2\sqrt D)=\slO(L^{-203/10})$ by Appendix~\ref{sec:reciprocal}. The two predictions have rapid product. Consequently the one-error and two-error terms cost at most
+\begin{equation}\label{eq:pastwork}
+ \slO\left(h^{-2}D^{-1}\sqrt{h/\mu}\,L^{-203/10}
+             +h^{-2}D^2 L^{-406/10}\right)=\slO(L^{-1/10}).
+\end{equation}
+The first exponent is $28-1-34/5-203/10=-1/10$. Applying the profile transpose before the layer estimate would lose this margin.
+
+For clarity we detail the bulk estimate. Write the motion-subtracted fields as $h(v_i+u_i)$ as in Appendix~\ref{sec:reciprocal}. The smooth representatives of $u_i$ have volume bounds $DK_i,K_i,\sqrt D$ at orders zero, one and two, and final discrepancy $h^2\sqrt D$ up to slack. For two errors leave the test free in the differentiated matched gradient of \prev{}, Appendix H. The bound is
+$\slO(D^2(\sqrt D\,DK_i+K_i^2))$. Replacing either final discrepancy costs at most $\slO(h^{-2}D^2 h^2\sqrt D\,DK_i)$. With one error leave that error free. The other two slots are the smooth prediction and the integrated masked $l$, with derivative two-norms $\slO(\sqrt D)$ and suprema $\slO(D^2)$ respectively through order two. The bound is again $\slO(D^2\sqrt D\,DK_i)$. The mask commutator in replacing a masked edge integral by the integral of the masked field is $\slO(hD)$ in supremum. Leave it free with the two smooth slots at cost $\slO(hD^2)$, using the raw bound $h^{-2}$ on a final discrepancy at the same cost. All these bounds are $\slO(L^{-5/2})$ or smaller. In this use of the free slot, restrict its summation index first. Coupled slots within the logarithmic layer use the enlarged layer in \eqref{eq:pastwork}, and longer private tails are rapid. No derivative of a layer indicator occurs.
+
+Combining with \eqref{eq:thirdprobe} now gives
+\[
+ \sigma\ii n(j)^\top Rf
+  =\frac{\sigma\ii\gamma}{2}\langle l,S_{12}\rangle+\slO(L^{-1/10})
+  =\sigma\ii\langle j,M_*\rangle+\slO(L^{-1/10}).
+\]
+The second equality moves $G'$ from the Schwartz particular solution to $l$. The advanced kernel is a test construction. No choice of a Green function for the mixed field was imposed.
+
+\subsection{Restoring the weights and measuring curvature}\label{sec:thirdread}
+The linear readings kill all motion rows and the first derivatives of the strong constraints vanish on the regular external columns. Thus the strong cubic drops out. The regular weak update costs at most $\slO(b M^{3/2} L^{803/100}/h)$ by \eqref{eq:pairdual} and the spin bound for the inverse on $n$. To see the latter, use \eqref{eq:covabsorb} and its diagonal argument, also with $Y=0$. For $\mu\le r\le1$ the omitted grid term has bounded coefficient. The loss is bounded and the uncharged section estimate applies with local load $\slO(hD^2)$, whose $M^2$ multiple fits $M^{3/2}$. The weak term is absorbed by $bM^3=o(1)$. The pin update therefore costs $\slO(L^{-47/100})$ by \eqref{eq:wood}. In either inverse the three edge traces at the selected stars are bounded by \eqref{eq:threeedges} and its local reconstruction argument. The explicit packet and weak cubic terms cost at most
+$\slO((\eta^2+b L^8 M^{3/2})/h)$.
+
+In straight slots compatible data recover the squared edges linearly. A second owner derivative on two incident columns thus contains a discrepancy of two-norm $\slO(\eta)$ by local reconstruction. Its work is bounded by $\slO(h^2D^2\eta X)$ using the supremum of $n$ and the extra division by $h$. This proves both linear readings on their original owners.
+
+For the nonlinear terms the laboratory metric errors on each copy have volume two-norm $\slO(L^{-5})$ by Proposition~\ref{prop:pairtransfer}. At early smoothing width $L^{-2}$ their first derivatives cost $\slO(L^{-3})$. The all-lower curvature quadratic uses just first derivatives. Cauchy--Schwarz against the bounded $F_r$ and prediction derivative norm $O(\sqrt D)$ makes the replacement error $\slO(L^{-5/2})$. Smoothing the predictions changes their fixed-band derivatives by $O(L^{-2})$ on each slice, costing $O(D L^{-2})$ or less. The same bound covers smoothing the linear target by its rapid decay.
+
+On the unit late slab move both electric derivatives onto the kernels and spatial mask of \eqref{eq:recon}. The map from the smoothed slab two-norm to the supremum of spatial two-norms through two output derivatives costs $O(L^{3/4})$. At $k\le1$ use $k^{-3}$, and at $k\ge1$ the two input derivatives absorb the denominator, leaving at most $k^2$. This uses Plancherel after putting each differentiated spatial mask on the input. The two fixed free waves have rapid tails outside the $\sqrt D$ shell by radial integration by parts, and the window is one on their bands. The reconstruction formula and width $L^{-6}$ therefore give slice error $\slO(L^{-17/4})$. Even with the bound $O(D^2)$ on $\Cur^*B_F$, the quadratic replacement costs $\slO(D^3 L^{-17/4})$ by spatial Cauchy--Schwarz and time integration.
+
+Finally $\boxw\Cur M_*=2\Cur\overline{S_{12}}$. The late linear value minus the early one is
+\[
+ 2\langle\Cur^*B_F,\overline{G''[f_1,f_2]}\rangle .
+\] The negative quadratic in \eqref{eq:late} cancels it exactly at leading order. The half in the last term gives one mixed derivative. These are the actual jets in the signed completion of Proposition~\ref{prop:positive}. For example, per unit metric supremum the late slab costs $O(D^{3/2})$, so the quadratic integral after division by $h$ costs at most $O(h^{-1}D^3 L^{9/2})$, within $P^{26}$. At early times even two derivatives on the smoothing cost only $L^4$ before the volume and normalization. This proves Proposition~\ref{prop:drivendual}. The conclusion rules out extra radiation in the specified readings at the stated accuracy. It gives no relative error for a signal smaller than that accuracy.
