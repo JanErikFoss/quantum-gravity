@@ -362,3 +362,62 @@ end
         @test (1-p)+p*(big(1)//2)^m <= 1-p/2
     end
 end
+
+@testset "Material clock and laboratory pulses" begin
+    # Gaussian log on the two histories. The minus sign belongs to the bra
+    # source. The Gaussian uses a bilinear transpose.
+    K = Complex{Rational{BigInt}}[1 im; -im 1]
+    S = [3 1; 1 4] + im*[1 2; 2 -1]
+    Hinv = [S K; transpose(K) conj.(S)]
+    function gaussian(x, y)
+        v = [-x; y]
+        -sum(v .* (Hinv*v))/2
+    end
+    mix(f) = f(1,1)-f(1,0)-f(0,1)+f(0,0)
+    a, b = [1,2], [3,-1]
+    for weights in ([1//1], [3//5,-4//5], fill(1//3,9)), j in -3:3
+        m, n = [j,1-j], [2j+1,j-4]
+        phase(s,t) = sum(gaussian(m+w*s*a,n+w*t*b) for w in weights)
+        # A cubic bracket can include a large one-arm term. After taking
+        # the mixed difference each surviving monomial costs at least w^2.
+        correction(s,t) = sum((j+w*(s-2t))^3 for w in weights)
+        @test mix(phase) == dot(a,K*b)
+        @test mix(phase) != dot(b,K*a)
+        @test mix(correction) == -12j + 6*sum(weights.^3)
+    end
+    @test 1400 - (2000 + 24//5)/2 == 1988//5
+    @test 2800 - (2000 + 24//5) == 3976//5
+
+    # The identity and a translated ket have different real mixed exponents
+    # for each nonresonant oscillator. Use exact unit complex rotations.
+    for j in 2:9
+        z = (j^2-1+2j*im)//(j^2+1)
+        @test abs2(z) == 1
+        @test 1-real(z) == abs2(1-z)/2 > 0
+        @test real(conj(z)*z) == 1
+    end
+end
+
+@testset "Separated material terms and a singular comparison" begin
+    # After removing the common Gaussian, subtract the zero column.
+    # Use a null vector of the finite difference table and nonzero
+    # rational stand-ins for the translated diagonal entries.
+    for m in 2:8
+        row = Rational{BigInt}.(1:m)
+        A = hcat((row.^j for j in 0:m-2)...)
+        B = transpose(A) .+ 1
+        c = row[1:m-1]
+        Q = A * hcat(c, B)
+        D = Q[:,2:end] .- Q[:,1]
+        x = [(-1)^j * binomial(m-1,j) for j in 0:m-1]
+        target = Diagonal(row ./ (m+1))
+        @test D == A*(B .- c)
+        @test D*x == zeros(Int,m)
+        @test sum(abs2,(target-D)*x) >= sum(abs2,x)//(m+1)^2 > 0
+        # An O(u) unseparated contribution survives a gain of 1/u.
+        for u in (1//3, 1//100, big(1)//big(10)^25)
+            mixed = (1-u)*D + u*target
+            @test (mixed - (1-u)*D)/u == target
+        end
+    end
+end
