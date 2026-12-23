@@ -1,17 +1,17 @@
 # Graviton Scattering, Probe Entanglement and Binding Energy in Lorentzian EPRL Spin Foams
 
-Jan Erik Sola Foss · 23 December 2026 · 71 pages · Draft for mathematical review
+Jan Erik Sola Foss · 23 December 2026 · 78 pages · Draft for mathematical review
 
 **[Read the manuscript](graviton-scattering-probe-entanglement-and-binding-energy-in-lorentzian-eprl-spin-foams.pdf)** · [Review guide](supplement/review.md) · [Reproduce the checks](supplement/README.md) · [LaTeX](supplement/latex/graviton-scattering-probe-entanglement-and-binding-energy-in-lorentzian-eprl-spin-foams.tex)
 
-The connected four-wave response converges to the tree-level Einstein interaction under explicit geometric and analytic assumptions. The same prepared state yields the vacuum covariance and the second-order response of curvature. Two further experiments use controlled phases to test probe entanglement and gravitational binding.
+For a specified family of incoming packets, the signed spin sum gives the same graviton covariance at two locations. The response at the shared exit fixes the phase that can entangle two probes. The paper derives the binding phase through cubic order for both a filtered source and a direct source on an uncut pair of histories. The nonlinear wave results require additional estimates.
 
 ## Reading guide
 
 | Pages | Question | Main result |
 | --- | --- | --- |
 | 1–4 | What do the experiments share? | Normalized overlap, measurements, assumptions and wave theorems |
-| 5–25 | How do waves interact? | Theorem A recovers the contact term and three exchanges. Theorem B changes the spin weight for the fourth derivative. |
+| 5–25 | How do waves interact? | Under additional transport estimates Theorem A recovers the contact term and three exchanges. Theorem B changes the spin weight for the fourth derivative. |
 | 25–30 | Can the field entangle two probes? | Theorem C gives a limiting Bell–CHSH expectation above 2.55 and a separable spacelike control. |
 | 30–35 | What contributes to mass? | Theorem D matches two binding corrections to the ADM energy of a relaxed elastic body. |
 | 35–38 | What can an exterior probe distinguish? | Two bodies can agree in binding energy at the tested orders and still differ in tidal response. |
@@ -23,9 +23,12 @@ The connected four-wave response converges to the tree-level Einstein interactio
 | 63–65 | Which packets admit the signed comparison? | Proposition 15 restores all past spin steps under positive total width and a weak weight on every spin. |
 | 65–67 | How does the phase follow from covariance? | Proposition 16 uses the difference of the open angles at the shared exit. |
 | 67–68 | How is the filtered mass response derived? | Proposition 17 gives the compact inverse and geometric cubic independently of radiation. |
-| 69–70 | What if the source is direct? | Proposition 18 gives the quadratic phase and the metric at the body. The cubic is still conditional. |
+| 69–70 | What if the source is direct? | Proposition 18 gives the quadratic phase and the metric at the body. The cubic needs the next two steps. |
+| 70–72 | Does the incoming grid change the boundary estimate? | Lemma 19 controls all grid coefficients together and bounds the field after displacement removal. |
+| 72–74 | Can the cubic be recovered without the filter? | Proposition 20 gives the direct binding cubic on the uncut pair. |
+| 74–77 | Where does the measured vacuum covariance enter? | Proposition 21 derives the early and late readings from the calibrated state and the value grid. |
 
-For the probe result, the early covariance must hold on the very same preparation. The principal wave tests still concern transport through the physical boundaries and the low-frequency part of the spectrum. For the seven-setting measurement, the filtered version uses the early radiation covariance. The direct version needs additional control of the cubic.
+The covariance argument needs the full grid of curvature components, the phase calibration and the positive total past width of Appendix I. Theorems C and E use this comparison on the same product. The remaining nonlinear wave estimates concern transport through both physical boundaries, the solution driven by two waves and the amplitude of the pair forces on the selected past spins.
 
 The incoming vacuum spectrum, probe couplings and material law are prescribed. Joint realization of the estimates on one explicit refining family remains open. The paper does not establish dynamical vacuum selection, physical unitarity or a finite-coupling continuum limit.
 

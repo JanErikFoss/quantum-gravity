@@ -1,0 +1,88 @@
+\section{Deriving the two covariance readings on the prepared state}\label{sec:bothcov}
+The radiation comparison can be made on the actual inverse columns needed for the measurements. The key is to convert a low-frequency spacetime source into values on the existing spatial grid. The remaining low-frequency terms are in the image of the linearized Einstein operator and have negligible opposite-history pairing. Only the two-sheet algebra of Section~\ref{sec:reading} is used below.
+
+\begin{proposition}[Early and late covariance]\label{prop:bothcov}
+Use Proposition~\ref{prop:positive} with the calibrated vacuum, the full grid of \eqref{eq:grid}, $C_0\ge8$, and the crops with macroscopic margins of Appendix~\ref{sec:gridreset}. Use the uncut pair or the reassembled products of Section~\ref{sec:joint}. For fixed smooth compact real tests and $\mu\le r,r'\le1$ the error in \eqref{eq:covmain} is
+\begin{equation}\label{eq:covpower}
+ O\big((\mu/r)^3+(\mu/r')^3\big)+o(1).
+\end{equation}
+The displayed constant is independent of $L$. This also holds for unsmoothed early linear tests. Thus Estimate~\ref{req:ann} is unnecessary for \eqref{eq:covmain} on this family.
+\end{proposition}
+\begin{proof}
+Write $f=\Cur^*F_r$, allowing the reflected convolution in \eqref{eq:window} before differentiation. For a laboratory current $f$, let $n_\pm(f)$ act by $h^{-1}\int f:K'\xi_\pm$. By Proposition~\ref{prop:positive} we need only $n_-(f_i)^\top H^{-1}n_+(g_j)$ with the actual linear currents at either location. Reflected smoothing changes the free restriction by $o(1)$ in norm by rescaling. The nonlinear terms in \eqref{eq:late} have zero first derivative.
+
+\emph{Time-zero grid.}
+In frequency variables $z=(\omega,q)$ let $k=|q|$, $d=k^2-\omega^2$. Use exactly $m(z/\nu)$ of \eqref{eq:grid} on the low part. On its support write
+\[
+ \widehat F_r(\omega,q)=A(q)+\omega B(q)+d C(\omega,q).
+\]
+Take the average and first divided difference at $\pm k$ for $A,B$. In units $z/\nu$, $A,\nu B,\nu^2 C$ have all fixed smooth bounds $O(r^{-3})$ by the second divided difference formula. The divided difference is symmetric in the two nodes, so the apparent singularity at $k=0$ is removable by smooth evenness in $k$. Here $\nu/r$ stays bounded.
+
+Modulo derivatives of linearized Ricci, $\boxw\Cur=0$ and a single time derivative of any curvature component is a spatial derivative combination of curvature components. Indeed for a spatial first pair use differential Bianchi. For a pair containing time solve the contracted differential identity for that time derivative. More explicitly, with $R=\Cur H'$ and spatial indices $i,j,l$,
+\[
+ \partial_t R_{ijab}=-\partial_i R_{jtab}-\partial_j R_{tiab},
+ \qquad
+ \partial_t R_{tiab}=\sum_l\partial_l R_{liab}-\partial^\alpha R_{\alpha iab}.
+\]
+The last divergence is a difference of Ricci derivatives. Also $\boxw\Cur H'=2\Cur(\overline{G'H'})$ with the indices lowered before trace reversal, since the difference of the metric arguments is a strain. This retains the off-shell terms. By trace reversal and formal self-adjointness the low current therefore has the form
+\[
+ \Cur^*\mathcal F^{-1}[m(z/\nu) A_0(q)] +G'V_{\rm low}.
+\]
+Here $\mathcal F^{-1}$ denotes Fourier inversion, $A_0$ combines $A$ and spatial linear factors times $B$, and the potential uses $m$ times linear factors on $B$ and quadratic factors on $C$. All have the same rescaled $O(r^{-3})$ bounds.
+
+Expand $\mu^3 A_0(q)$ on the cube $|q_i|<\pi\nu/a$ of the grid spacing $a/\nu$, tapering beyond $2\nu$ in the spare margin. The Fourier coefficients satisfy
+\[
+ |e_j|\le C_N(\mu/r)^3(1+|j|)^{-N}.
+\]
+They multiply precisely the $\mu^{-3}$ translates in \eqref{eq:grid}. Points outside the box have $|j|\gtrsim\nu D$ and cost rapid tails. The list is real by frequency conjugacy. Thus $\|e\|\le C(\mu/r)^3$ without a logarithmic loss. The use of all curvature components matters in the time-derivative identity.
+
+\emph{Remaining frequencies.}
+We obtain, up to rapid errors,
+\begin{equation}\label{eq:currentsplit}
+ f_i=j_{\rm grid}(e)+G'V_i+f_{\rm T},
+\end{equation}
+where $f_{\rm T}$ is spatial TT with $k\ge2\mu$ before cropping. Indeed on each spacetime annulus of radius $u\gtrsim\nu$ the remaining current has rescaled smooth bounds $C_N u^2 r^{-3}(1+u/r)^{-N}$. Retain its spatial TT part times a smooth angular cutoff equal to one near $d=0$ and supported in $k>|z|/2$. For the remaining conserved current $J_0$, the lowered trace reversal $\overline J_0$ is a strain on the cone. In axes with $q$ along direction three, conservation determines the longitudinal entries from the time entries. Removing TT leaves zero transverse block after trace reversal. Solve the time rows for the strain generator by division by $\omega$ near the cone, and extend smoothly with an angular cutoff. Subtract this strain and divide the remainder by $d$, which is smooth in rescaled variables by vanishing on the cone. Since $2G'\overline J_0=d J_0$, twice that quotient gives the remaining potential.
+
+The potential has volume two-norm $O(1/r)$ through fixed derivatives by summing $C_N u^2 r^{-3}(1+u/r)^{-N}$ for its rescaled volume norms. Here the two inverse powers in the potential multiplier cancel the two derivatives of curvature before rescaling back to volume. The TT current has two-norm $O(r)$ and shell norm on each annulus at most $C_N(u/r)^3(1+u/r)^{-N}$. Its $L^1_t L^2_x$ norm there has the same bound times $\sqrt u$ by Fourier rescaling. Thus its advanced and retarded fields cost $O(\sqrt{D/\mu})$ through the required volume derivatives. Discard $u>L$ at rapid cost. Crop the potential before applying $G'$ and the TT term by cutting its potential before applying the polynomial in Section~\ref{sec:threshold}, dividing first by $k^4$ on each annulus. These errors are rapid since $\mu D$ grows by powers.
+
+The later reading adds only $-\boxw g_B=G'(-2\overline g_B)$ for $g_B=\Cur^* B_F$. This potential is compact through the internal shell with room to both physical ends. Even the absolute sine kernel on the $O(D)$ time interval bounds it through fixed derivatives by $O(D^2)$. Thus \eqref{eq:currentsplit} uses exactly the same grid and TT terms at both locations.
+
+\emph{The two tests.}
+Put $x=H^{-1}n_+(g_j)$ and $p^2=\operatorname{Re}(x^*Hx)$, initially allowing $p$ to grow. The forcing costs $O(hD^2)$ in counting norm. The common retarded test of \eqref{eq:exitwork} on $g_j$ and the compact minus lift of $2hV_i/\gamma$ as in \eqref{eq:localwork} give
+\begin{equation}\label{eq:covabsorb}
+ p^2\le |n_-(g_j)^\top x|+o(1)(1+p),\qquad
+ n_-(G'V_i)^\top x=o(1)(1+p).
+\end{equation}
+The common diagonal continuum work is real. The compact minus trial has zero work on the plus load by transpose symmetry. These comparisons use only the work bounds in Appendices~\ref{sec:chargedret} and~\ref{sec:directnorm}, before either diagonal is estimated. Even bounding the metric and current norms by $O(D^4)$ after a second wave inverse gives errors $O((h+\sqrt b\,h^{-1})D^4)(1+p)$. At cuts subtract the clamped projections separately. The velocities vanish on the walls and extend by zero. They change no wall triangle, so the projection energy sums over the layer metrics. They leave the uncharged work and conserved readings unchanged.
+
+For an actual coefficient vector $d'$ write $v_{d'}$ for its advanced lift and $j_{d'}$ for the current. The uncharged pairing by the definition of $\Phi$ is
+\[
+ v_{d'}^\top H_c v_e=d'^\top e/4+
+ \ii\{R(j_{d'},j_e)+R(j_e,j_{d'})\}/2 .
+\]
+For a plus advanced trial of current $a'$ with profile $e$, subtract $\ii n_+(a')$ from its equation. On the unit reset $v_{d'}$ the leading residual is
+\begin{equation}\label{eq:covskew}
+ e^\top d'/4-\Omega(a',j_{d'})/2 ,
+\end{equation}
+where $\Omega$ is the sheet form of Section~\ref{sec:reading}. Indeed the direct reading gives $R(j_{d'},a')$ by advanced reciprocity. For a different time envelope with the same full past data, add the clamped zero-profile difference. Its work on the reset cancels its direct reading by transfer of the Einstein operator as in \prev{}, Appendix D.4. Conjugate the formula on the other history and reverse the source sign.
+
+Here is the error check on $x$. Subtract its actual profile reset of coefficient norm $O(p)$. By the slice estimates in Lemma~\ref{lem:gridreset} the remaining test has past clamp, angle and matching errors $\slO(p+hD^2)$. The advanced support misses the exit. Use \prev{}, (D.3), retaining the open past rows. For the subtracted reset use (D.3) against the clamped difference and (D.6) on the conserved readings, for which the strain interpolation error vanishes. The unit reset current costs $\slO(\sqrt{Q/T}+1)$ in volume and its potential has second derivative $\slO(\sqrt D Q^{3/2})$. The TT and grid trials and their matched synthesis have bounded current norm and potential bounds $\slO(\sqrt{D/\mu})$ through two derivatives. Thus the errors in the equation on $x$, divided by $1+p$, cost at most the three terms displayed in Estimate~\ref{req:ann}, up to slack. Explicitly the clamped flux error uses the product of the two angle norms $h\sqrt{D/\mu}$ and $h\sqrt D Q^{3/2}$. The interpolation errors use $h^2$ times current and second derivative norms, and the weak work uses $\sqrt b$ times the trial spin norm. All decay by powers. The reset calculation uses only the uncharged forms before the clamped subtraction. These are operator bounds on the growing reset list.
+
+The grid shell operator is bounded independently of $L$. Its multiplier on $k\le2\nu$ costs $C\mu^{-3}k^2$, the measure density costs $C/k$ and the spatial series has squared integral at most $C\nu^3\|e\|^2$. Thus \eqref{eq:covskew} on the minus grid trial, whose work on the plus load vanishes, gives
+$|n_-(j_{\rm grid}(e))^\top x|\le C(\mu/r)^3p+o(1)(1+p)$.
+
+\emph{Close the diagonal.}
+Let $a_{\rm T}$ denote the selected sheet of $f_{\rm T}$. Synthesize $z_{\rm T}$ with pair $(a_{\rm T},0)$ as in Section~\ref{sec:reading}, using $c=\Bdy^*a_{\rm T}$. The error is rapid by the translation cutoff and the switch, since $k\ge\nu/2$, $k\le L$ and $\mu D,\mu T$ grow by powers. Put $u=f_{\rm T}-z_{\rm T}$. Its past data agree with those of $\overline z_{\rm T}$ to rapid accuracy because these are spatial TT sources before negligible crop errors. Equality just of TT projections for arbitrary metric fields would not suffice. For profile $(\bar c,-\ii\bar c)$ the residual \eqref{eq:covskew} vanishes on the two cubes since on a unit cube reset $d'$ it is
+\[
+ \tfrac14\big[c^*(d'_x-\ii d'_y)
+       -\N(a_{\rm T},\Bdy(d'_x-\ii d'_y))\big].
+\]
+The factor $1/4$ in the second term combines the real-source half with the skew half of \eqref{eq:covskew}. On the grid its skew part costs $C(\mu/r)^3$ by the shell bound restricted to $k\le2\nu$.
+
+Form $V=A_+(u)-T_r(u)-A_-(z_{\rm T})$ as in Section~\ref{sec:reading}. The plus bulk terms cancel. The common lift matches the terminal variations including the open angles. By symmetry, \eqref{eq:currentsplit} and \eqref{eq:covabsorb},
+\[
+ \ii n_-(f_i)^\top x=n_+(g_j)^\top V+O((\mu/r)^3)p+o(1)(1+p)
+ =\ii\N(a_{\rm T},a_G)+O((\mu/r)^3)p+o(1)(1+p).
+\]
+For the last equality the plus field seen by $g_j$ is $(L_{\rm adv}-L_{\rm ret})u$ with the trace-reversed kernels of Section~\ref{sec:experiment}. Interpolation costs $o(1)$ even for the late $O(D^2)$ current by the derivative bounds above. With $\gamma>0$ the opposite frequency in $u$ supplies $+\ii/(2k)$ from the sine kernel. For $\gamma<0$ the selected sheet and $4/\gamma$ both reverse sign. Thus the surviving restriction has exactly the measure \eqref{eq:norm}. Restoring the removed grid changes the shell norm by $O((\mu/r)^3)$. First take $f_i=g_j$. Equation~\eqref{eq:covabsorb} now gives $p^2\le C(1+p)$, so $p$ is bounded. Substitution gives \eqref{eq:covpower} for arbitrary pairs.
+\end{proof}

@@ -12,7 +12,7 @@ The collection explores how Lorentzian spin foams encode gravitational waves, qu
 
 **[PDF](papers/graviton-scattering-probe-entanglement-and-binding-energy/graviton-scattering-probe-entanglement-and-binding-energy-in-lorentzian-eprl-spin-foams.pdf)** · 23 December 2026 · Draft for mathematical review · [Supplement](papers/graviton-scattering-probe-entanglement-and-binding-energy/supplement/README.md) · [Proof guide](papers/graviton-scattering-probe-entanglement-and-binding-energy/supplement/review.md)
 
-**Under explicit assumptions, the four-wave response converges to the tree-level Einstein interaction.** The same incoming state yields the graviton vacuum covariance and the curvature driven by two waves. For a specified family of packets the early curvature covariance suffices to predict entanglement between tidal probes. A filtered mass source recovers the first two binding corrections for a prescribed elastic response independently of that covariance. The joint wave estimates remain open.
+**A prepared spin foam gives the same graviton covariance near the collision and in the last layer.** For the specified vacuum packets, the paper derives a retarded response that can entangle two tidal probes. It also recovers two binding corrections for an elastic body with filtered or direct sources. The Einstein four-wave interaction requires additional nonlinear transport estimates, which remain open.
 
 ### [Recovering the Einstein Four-Wave Interaction in Lorentzian EPRL Spin Foams](papers/einstein-four-wave-interaction/README.md)
 

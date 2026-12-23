@@ -95,7 +95,7 @@ For a real test $F$ let $f=\Cur^*F$ and restrict its spatial components by
  a_F(q)=\Pi_q\widehat f_{\rm spatial}(s|q|,q),\qquad
  \widehat f(\omega,q)=\int e^{\ii\omega t-\ii q\cdot x} f(x,t)\,\dd^4X .
 \end{equation}
-The adjoint is conserved and has a quadratic Fourier zero at the origin. We first give the argument with $Y=0$ at the level of the regular inverse. For the extension \eqref{eq:squeeze} put $b_F=S^{-1}a_F$.
+The adjoint is conserved and has a quadratic Fourier zero at the origin. Appendix~\ref{sec:bothcov} proves the vacuum result directly for positive total past width with the full grid. We give the general comparison here, including the changed spectrum. We first give the argument with $Y=0$ at the level of the regular inverse. For the extension \eqref{eq:squeeze} put $b_F=S^{-1}a_F$.
 
 \begin{requirement}[Radiative and dual estimates]\label{req:ann}
 Use the Hessian $H$ with the charges of \eqref{eq:add}, before the pin update. For a linear mark $n$ of $Z_i(F_r)$ assume it kills motions and $\|n\|\le C h r$. In the loss dual norm $\sup_{p(v)\le1}|n^\top v|$ on the regular section, $p(v)^2=\operatorname{Re}(v^*Hv)$, require the following bounds, or the same bounds on the inverse tests used below with bounded loss and bounded private residual.
@@ -113,7 +113,7 @@ Require the lifted readings to agree with their continuum pairings to $o(1)$, th
 
 For the matched lift statement the required residual is a weak equation. Write $A_\pm$ for the advanced lifts with the indicated profiles and $T_r$ for the common retarded lift. They are the sampled metric variations with their private stationary lifts and open angle variations. For the combination $V_f=A_+(u)-T_r(u)-A_-(z_S)$ below, require that $t^\top(HV_f-\ii n_-(F))$ after the leading coefficient work is bounded by the displayed error, for the indicated tests $t$. In particular the common exit variations must agree before applying this equation. These assumptions concern deterministic linear equations and frequency tails. In particular a bounded dual norm alone cannot fix the two-point answer. The last term in the displayed error is $O(L^{-64/5}\sqrt{1+\log L})$ and all three terms vanish.
 
-\begin{proof}[Proof of \eqref{eq:covmain}]
+\begin{proof}[Proof of \eqref{eq:covmain} under Estimate~\ref{req:ann}]
 The dyadic bound is summable at both ends for $N>3$. The continuum bound follows from the quadratic zero and rapid decay in \eqref{eq:sheet}. By the centered counting Cauchy--Schwarz inequality and the low bound we may retain a compact annulus in each test's own scale, then exhaust these annuli. On them the opposite frequency sheet must be kept.
 
 Complexify the real labels as pairs $(a,\bar a)$ with second momentum reversed. For pairs define

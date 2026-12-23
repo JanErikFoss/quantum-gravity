@@ -48,7 +48,7 @@ is a contraction for $f$ supported on a fixed ball in $C^\alpha$, $0<\alpha<1$, 
 \paragraph{A delay measurement on the same mass preparation.}
 Put the filtered mass phase on both histories. Add a real TT wave $h_0$ with smooth annular spectrum via the switched current $f=(\gamma/4)\boxw(\chi h_0)$, where $\chi$ rises from zero to one before observation and the wave sign is retarded. To obtain compact TT approximants divide by $|k|^4$ on the annulus, cut off the spatial potential, then apply the TT polynomial above. Its action on a TT tensor is $|k|^4$ times that tensor. Schwartz convergence permits removal of the cutoff after refinement. Write $f_s(t,x)=f(t-s,x)$.
 
-Use the local conditions of Appendix~\ref{sec:phases} jointly, bounded pairings, a unit limiting mass diagonal, vanishing mixed mass--wave contractions and the free radiation Gram. A spatial TT test annihilates both the scalar and longitudinal parts of the filtered column. Propositions~\ref{prop:chargedret} and~\ref{prop:compact} give these conditions at fixed cutoffs using the early covariance on that preparation. Use $L$ first, then remove the wave cutoff and take the static limits. Differentiate the resulting limiting function. With the tensor trace removed the free measure is
+Use the local conditions of Appendix~\ref{sec:phases} jointly, bounded pairings, a unit limiting mass diagonal, vanishing mixed mass--wave contractions and the free radiation Gram. A spatial TT test annihilates both the scalar and longitudinal parts of the filtered column. Propositions~\ref{prop:chargedret}, \ref{prop:compact} and~\ref{prop:bothcov} give these conditions at fixed cutoffs on their common preparation. Use $L$ first, then remove the wave cutoff and take the static limits. Differentiate the resulting limiting function. With the tensor trace removed the free measure is
 \[
  \dd\mu_f=\frac{2|\widehat f(q,\sigma |q|)|^2}{|\gamma| |q|}
  \frac{\dd^3q}{(2\pi)^3},\qquad
@@ -76,7 +76,7 @@ For time-symmetric wave data $(T_0,0)$ the unconditioned rate in mass units is
 Approximate compact TT data by smooth annular truncations in gradient norm and take this limit last. The coefficient matches \eqref{eq:threshold}, although the odd outcome has probability only $a_*^2(C(0)+o(1))$ in accepted trials. The wave and delay are supplied. This comparison uses separate measurements. Section~\ref{sec:delay} tests their sum by a single protocol.
 
 \section{What can an exterior probe distinguish?}\label{sec:stress}
-We give two tests. The first uses a stronger inverse estimate to measure binding on one body. The second cancels an unknown gravitational term by comparing two materials coherently.
+One experiment measures binding by a pulse supported outside the body. A second compares two materials coherently, cancelling the common gravitational term.
 
 \subsection{The exterior binding signal from direct metric sources}
 For each smooth compact symmetric potential $W$ put $j=G' W/2$. Instead of the determinant filter, take the real mark $\ell^{-1}\int j:K'\xi$ in the straight coordinates on each independent history before eliminating the output. This source class excludes generic radiating currents. Its inverse need not be compact.
@@ -88,15 +88,11 @@ At $b=c_0L^{-55}$ on the unpartitioned regular union, use the local conditions o
  T_3[v^3]/\ell\to-\gamma I_3[k^3],\qquad
  \mathcal M v\to-\ii k
 \]
-on the ket with conjugate log terms on the bra and vanishing mixed contributions to these orders. On the family of Proposition~\ref{prop:directnorm} the quadratic and contact follow directly. Only the geometric cubic, including mixed terms, still needs an exterior estimate.
+on the ket with conjugate log terms on the bra and vanishing mixed contributions to these orders.
 \end{requirement}
 
-\paragraph{Precision required at the outer boundary.}
-To see the precision needed in Estimate~\ref{req:exterior}, suppose an interior trial $A$ matches the uncharged source up to $O(\ell^3)$ in two-norm, including its first period correction, and the actual spin inverse column is $O(\ell^{-1})$ in that norm as in Proposition~\ref{prop:directnorm}. Remove the paired motion projection from $A$ and denote the remaining error by $w$. Its residual has norm $f\slk\ell^3+b/\ell\slk L^{-40.6}$. A regular inverse bound $O(M^3)$ gives $\|w\|_2\slk L^{4.4}$. Pairing the residual with $w$ bounds the square root of the Hermitian loss by $M^{3/2}f\slk L^{-18.1}$. If the exterior reconstruction gives a metric representative $q$ modulo a development with four-norm at most $\sqrt M$ times this loss bound, then $\|q\|_4\slk L^{-10.6}$. The summable local cubic on three such slots costs after restoration
-\[
- \ell^{-1}\|q\|_4^2\|q\|_2\slk L^{14.4-21.2+4.4}=L^{-2.4}.
-\]
-The two-norm estimate alone would fail. This calculation isolates an essential check. It leaves the first-jet match, reconstruction on the enlarged boundary samples, terms involving developments and the remaining mixed columns as hypotheses of the direct comparison.
+\paragraph{How the direct comparison is obtained.}
+On the uncut positive-width pair with the period and boundary conditions of Appendix~\ref{sec:gridreset}, Proposition~\ref{prop:directcubic} proves Estimate~\ref{req:exterior}. The two main steps control different errors. First, testing the diagonal loss recovers the smoothed metric on the body even though the projection has long tails (Proposition~\ref{prop:directnorm}). Second, a compact trial accurate through the first period correction reduces the geometric cubic to a small load on a large region. An error small in the global two-norm could still concentrate on a few simplices. Lemma~\ref{lem:gridreset} gives a four-norm bound after separating displacements. The three remaining error fields then contribute at most $\slO(L^{-2.4})$ to the scaled cubic by \eqref{eq:fourcontrol}. The moving-star identity controls terms containing displacements, including at the common exit.
 
 The quadratic comparison bounds the real part needed in Lemma~\ref{lem:phases}. Substitution in \eqref{eq:shift} yields $\ii\int j:k/2$ and $\ii(\gamma I_3[k^3]/6+\sum z_i C_i[k])$ at the two scales. For the mass take $W_m=\omega(t/T)\chi(x/S)U I_4$ with smooth compact $\omega$ equal to one on the probe window. For a unit exterior lapse use $W_p$ with only $tt$ entry $\alpha(t/T)\chi(x/R)$, where $\int\alpha=1$ and $S>4R$. The current of the latter is supported on the transition shell since $G'$ of a pure lapse uses only spatial derivatives. Use the mass on both arms and the probe on the ket. If their strengths are $z,w$ and the overlap is $P_L(z,w)$, the combination
 \[

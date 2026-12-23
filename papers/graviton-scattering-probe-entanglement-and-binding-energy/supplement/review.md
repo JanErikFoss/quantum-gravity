@@ -4,7 +4,7 @@ Page 1 defines the shared normalization. Page 2 compares the three measurements.
 
 ## Which assumptions can now be derived?
 
-Begin on pages 63–70. The four propositions use the fully weighted spin lists. Changing the weight to act on displacements alone takes the experiment outside this argument.
+Begin on pages 63–77. For the shortest path to the covariance read Proposition 15, the common exit test in Appendix J, the grid bounds in Lemma 19 and then Proposition 21. For direct binding follow Propositions 18 and 20 with Lemma 19. These arguments use the fully weighted spin lists. Changing the weight to act on displacements alone takes the experiment outside this argument.
 
 | Proof | Dependency | Independent check |
 | --- | --- | --- |
@@ -12,6 +12,9 @@ Begin on pages 63–70. The four propositions use the fully weighted spin lists.
 | J, Proposition 16 | Early part of (1.2) on this same product, including the fixed derivative tests | Verify the degree-eleven correction on the test, with replacement error of order L^(−13/5) up to logs. In (J.1) add the two exit spin rows before taking bounds. Close the loss estimate on the real diagonal before using it off the diagonal. |
 | K, Proposition 17 | The corrected period metric, matched private elimination and Proposition 13, with the filter kept at finite mesh | Multiply (K.1) by the Schur matrix. Check the four determinant factors and three adjugate factors of the weak charge. Keep the hard correction, the projection in the contact and all three factors of −i in the cubic. Substitution of the limiting filter before inversion would invalidate the error estimate. |
 | L, Proposition 18 | Uncut product, compact Einstein potential and the full spin metric | Keep the weak work when taking imaginary parts in (L.3). Check the factor V₀ in both Gram formulas and approximate off the light cone before using the loss to obtain (L.4). Test the inference to a cubic on a concentrated sequence. |
+| M, Lemma 19 | Full curvature grid, calibrated profiles, paired motions and slope conditions of the preceding paper | Bound the spatial Gram rows after rescaling the grid. Keep one derivative on the weak test before taking a trace. Confirm the uniformity in grid size and the treatment of the two open angles. |
+| N, Proposition 20 | Uncut pair with a macroscopic periodic buffer, the corrected spin metric and both straight histories | Test the fourth-order cancellation in (N.1) against the actual integrated metric. Check the mixed terms with one compact and one motion slot before applying (N.2) to the three remaining fields. A small global two-norm alone would allow concentration. |
+| O, Proposition 21 | Full calibrated vacuum, both quadratures, all curvature components and the signed comparison | Derive the time-zero reduction in (O.2) from Bianchi, including the Ricci terms. Check the minus-history sign in (O.4), the grid bound with no logarithmic loss and the order of diagonal absorption in (O.3). Use only the sheet algebra of Section 5 here. |
 
 These are analytical arguments. In particular the direct metric proof applies to compact Einstein potentials. A radiating exterior pulse in Section 11.2 needs a separate column estimate.
 
@@ -22,13 +25,13 @@ These are analytical arguments. In particular the direct metric proof applies to
 | Appendix E.1 | Additive regional projection in a periodic late band | Check both detector bounds on opposite sides of a split and uniformity down to a strip one cell thick. A norm on one strip cannot be reused as a norm on the union. |
 | Appendix G, Proposition 13 | Matched gradient, private locality and linear hinge identity at every nearby constant metric | The squared chord error is of order h². Check its cancellation against the constant metric column over a period before identifying the quadratic first-derivative terms. Keep the finite charged-column and boundary comparisons separate. |
 | Appendix H, Lemma 14 | Real exclusions with the phases, raw inverse and one of the two loss tests | Check the zero-load Schur margin jointly on pins and profiles. The second test also needs weak charge on every relevant raw spin direction. Compare 131/15 with 9, 199/20 and 10. Check coefficient bounds before differentiating at zero. |
-| Theorem C | Proposition 16, Estimate F or the separated support test (9.3) with vacuum and real self bounds | Trace all four settings with one empty norm. Verify the factor 4/γ, contact subtraction only at disjoint supports, both time orderings and the two one-flip signs. For (9.3) split the two pulses into intervals shorter than one third of their spatial gap. Check the vanishing direction for every pair before using the skew covariance for the other ordering. |
+| Theorem C | Propositions 21 and 16 on the stated family, or Estimate F or the separated support test (9.3) with vacuum and real self bounds | Trace all four settings with one empty norm. Verify the factor 4/γ, contact subtraction only at disjoint supports, both time orderings and the two one-flip signs. For (9.3) split the two pulses into intervals shorter than one third of their spatial gap. Check the vanishing direction for every pair before using the skew covariance for the other ordering. |
 | Section 9.2 | Conserved extension of F and a common static background | Check the switching flux and support of the balancing terms. Expand the complete nine-pair kernel both at small and at large separation. |
 | Section 9.3 | F for every finite list before the bin limit | Check the two operator orderings, the overlap-area estimate and the orientation of the free clock. A change of the gap convention interchanges excitation and decay. |
 | Theorem D | Proposition 17 or Estimate G on the filtered column | Check the power of the determinant filter, the source Hessian sign, both ramp errors and the displacement trial space. Evaluate the conformal cubic and the ADM flux independently. Holding the displacement fixed tests another matter law. |
 | Section 10.3 | Mixed contraction on a common mass background | Test the positive 1/32 coefficient with a transverse mode. Verify the shrinking odd-sign probability before converting the delay rate to mass units. |
-| Section 11 | The remaining geometric cubic in H, or the pulse column in the material comparison | Check the first period correction and the four-norm bound. In the contrast experiment the identical gravitational cubic must cancel before division by the small scale. |
-| Theorem E | For filtered mass, Proposition 17 and the radiation input of Proposition 16. For direct mass, F on radiation, H on mass and the joint local conditions in Appendix H | Apply the sixth difference to the full finite-mesh exponent. The mixed degree-five term is much too large to ignore. Check integrability of the switching kernel, both time endpoints and the log branch. Only the derivative of the limiting statistic is taken. |
+| Section 11 | Proposition 20 or Estimate H for direct mass. The radiating pulse in the material comparison has a separate column hypothesis. | Check the first period correction and the four-norm bound. In the contrast experiment the identical gravitational cubic must cancel before division by the small scale. |
+| Theorem E | Proposition 21 supplies the radiation input for the specified products. Use Proposition 17 for filtered mass and Proposition 20 for direct mass. Check the joint conditions of Appendix H for general preparations. | Apply the sixth difference to the full finite-mesh exponent. The mixed degree-five term is much too large to ignore. Check integrability of the switching kernel, both time endpoints and the log branch. Only the derivative of the limiting statistic is taken. |
 
 The latter experiment uses a programmed clock and a family of overlap ratios. The two mass protocols have distinct endpoints. For filtered mass verify that the finite differential operator gives fixed ramp contributions once the ramps are disjoint. Neither matching their cubic nor passing the [finite tests](README.md) gives a bound on repeated-copy visibility, a physical success probability or a dynamical Hamiltonian.
 
@@ -36,7 +39,7 @@ The latter experiment uses a programmed clock and a family of overlap ratios. Th
 
 | Conclusion | Required comparison | First place to look for failure |
 | --- | --- | --- |
-| Theorem A, equation (1.2) | Enlarged state, signed completion and Estimate A | Check the low tail with a constant independent of refinement, both frequency sheets and the full phase including cross terms. A bounded pin trace can still change the covariance by order one. |
+| Theorem A, equation (1.2) | Proposition 21 for the calibrated full grid, or the general comparison under Estimate A | Check the low tail with a constant independent of refinement, both frequency sheets and the full phase including cross terms. A bounded pin trace can still change the covariance by order one. |
 | Proposition 4, local Einstein equation | Estimate B and relative comparison of the mixed third | Use the privately reduced cubic. Verify the projection of the forced motion, the hinge quadrature and the sign of the negative Hessian. Test the explicit counterpropagating polarizations in Section 6.1. |
 | Theorem A, equation (1.3) | Estimates B and C and the relevant trace bounds in D | Check the norm for a unit combination of all grid profiles. Verify the through-zero Bianchi argument, the annular estimates and both quadratic terms in the late reconstruction. The local equation misses a free wave. |
 | Theorem A, equation (1.4) | Enlarged state, Estimate D and the common hypotheses in Section 4.3 | Keep both ends of the regular internal line, the cubic and quartic derivatives of the raw packet and the strong contact. Confirm that the same placement works for all three derivatives. |
@@ -66,6 +69,9 @@ Use the [fixed version of the preceding paper](https://github.com/JanErikFoss/qu
 | Inputs 4–5 and Appendices A–B | No direct implication from the earlier fixed-mean theorem | Complete moving stars, clamped normal flux, the two transmitted polarizations, the mixed quadratic phase and the reset volume identity |
 | Input 6 and Appendices C–E | New composition argument | The exact contraction is distinct from control of the changed stationary comparison. Verify uniformity on the reassembled geometry with altered spin metrics |
 | Input 7 and Theorem 11 | Additional measured histories | Check the real bra and ket continuations separately. Verify the patch residual including the clamped shear, the analytic comparison after the difference loss, and the bound on the inverse with sampled profile entries |
+| Lemma 19 | Lemmas 15, 21 and 23, Appendices D, F and G | Verify (D.4) for a unit combination of the enlarged profiles and (F.2) before applying the free-graph estimate (G.3). |
+| Proposition 20 | Equation (D.3), Propositions 13 and 14, Appendix H.1 | The compact load must include the additional order on metric rows. Keep the complete doubled star in (H.3)–(H.4). |
+| Proposition 21 | Equations (D.3), (D.6) and the selected sheet calculation of Appendix D.4 | Keep the grid cross terms and both real quadratures. Check the vanishing of the full incoming difference after the TT reduction. |
 | Proposition 12 | Classical feedback after position measurement | Use the finite Gram when comparing feedback channels and the original outcome matrices when computing moments. The maximizing setting can vary with the mesh |
 
 ## Where an objection would matter
@@ -80,7 +86,7 @@ Use the [fixed version of the preceding paper](https://github.com/JanErikFoss/qu
 
 ## Provenance of the argument
 
-The original wave arguments use research revision `551814b22b85d5a6291a10305ec12b051562409c`. The extended draft includes selected results through `82a2b5f5614360350594af82cf2ed9b4bc2a2398`. The [archive guide](README.md) records the source of each group. The manuscript and the finite replay are designed for readers without access to the research register. The numbered estimates specify the hypotheses for the general preparations. Appendices I–L establish a subset under the more restrictive conditions above.
+The original wave arguments use research revision `551814b22b85d5a6291a10305ec12b051562409c`. The extended draft includes selected results through `82a2b5f5614360350594af82cf2ed9b4bc2a2398`. The [archive guide](README.md) records the source of each group. The manuscript and the finite replay are designed for readers without access to the research register. The numbered estimates specify the hypotheses for the general preparations. Appendices I–O establish a subset under the more restrictive conditions above.
 
 | Sections | Research records | Scope |
 | --- | --- | --- |
@@ -103,6 +109,9 @@ The original wave arguments use research revision `551814b22b85d5a6291a10305ec12
 | J | R2639 at `f0678046cbc37bdc05c618285afa9144cb111ef3` | From early covariance to the retarded phase through the shared exit |
 | K and 12 | R2640 at `0e202972fb07bc44fbf196673b6f2af5901f83b3` | Filtered mass column, cubic and a second delay protocol |
 | L | R2642 at `dc39d37fb3cbf964f6af205c6153d5afee0457c8` | Scaled spin norm and direct metric using the diagonal loss |
+| M | R2645 at `a0cc37ab44600c527c1e5157847d3a79fa7bcc21` | Uniform incoming synthesis, finite section and exterior estimates |
+| N | R2646 at `15e88698c2319ad05b4bddb197e415731e3af1a8` | Direct binding proof with the complete motion terms |
+| O | R2649 at `051e51ad7d52b0a9aecfd1c88b07cf8f3fa189cf` | Low-frequency decomposition and direct covariance comparison |
 | F | R2414, R2421, R2433–R2440 | Recorded positions, limits of reconstruction and recovery after classical feedback |
 
 The earlier [incoming-state draft at its original Git revision](https://github.com/JanErikFoss/quantum-gravity/tree/d73cda89f36a140a52d60a46bfb16cd2cf7079b0/papers/einstein-four-wave-scattering) remains available for comparison. The fixed-mean preprint is a separate paper.

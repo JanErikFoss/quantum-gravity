@@ -1,0 +1,109 @@
+\section{The enlarged incident state at the two boundaries}\label{sec:gridreset}
+We now derive the extra control needed for the direct cubic. The first step is a bound for \emph{all} coefficients of the value grid together. We use the finite-region estimates of \prev{} with a different incoming space. We give the transfer in detail since a factor equal to the square root of the grid size would change the conclusion.
+
+Use the uncut product of Proposition~\ref{prop:positive}. Keep the geometry and the small corrected spin metric of \prev{}, Appendix A.1, with a full periodic buffer of radius comparable to $M$ in mesh units. Take the grid and translation plateaus with macroscopic clearance inside the stated crops. Use the straight spin charts on the two independent lists before eliminating the output. Write $H_c$ for the doubled negative Hessian including all packet terms before the two spin charges, $P_c=\operatorname{Re}H_c$. The regular section uses orthogonality in $\D$ to the paired developments, fixed at the past and common at the future. These are still kernel columns of $H_c$ by the endpoint phase cancellation. Korn and the bounded local lifts of \prev{}, equation (D.1), give a bounded projection $\Pi_0$ along these columns.
+
+\begin{lemma}[Charged section and exterior field]\label{lem:gridreset}
+The section inverse costs $\slO(M^3)$ at zero spin weight and at $b=c_0 L^{-55}$. Let $w$ on the section solve $H_c w=F$ with spin load $\|F\|_2=f$, allowing rapid errors. Put
+\[
+ p=\|P_c^{1/2}w\|+\sqrt M f,\qquad K_*=\sqrt M p .
+\]
+Then $w=q+r$ with $r$ a paired development and, in counting norms including expanded samples,
+\begin{equation}\label{eq:repsnew}
+ \|q\|_4\slk K_*,\qquad \|q\|_2+\|r\|_2\slk M K_* .
+\end{equation}
+On inner boxes $q$ in spin coordinates is a cellwise constant metric sampling with first mesh differences of two-norm $\slO(K_*)$ up to an error of that two-norm. The velocity of $r$ has supremum $\slO(K_* M^{1-2721/4000})$.
+\end{lemma}
+\begin{proof}
+\emph{The added profiles.}
+Write $F_g$ for any unit combination of the tests before applying $\Cur^*$ in \eqref{eq:grid}. In $\mu X$ coordinates each uncropped term is $\mu$ times a fixed Schwartz tensor. Its translates have fixed spacing. Their spatial Gram rows are absolutely summable, with arbitrary time decay, also after differentiation. Cropping changes the estimates by rapid errors since $\mu D$ grows by powers even after allowing the polynomial translate count. Thus in laboratory units
+\[
+ \|\partial^j F_g(t)\|_2\le C_{j,N}\mu^{j-1/2}(1+\mu|t|)^{-N},
+ \quad \|\partial F_g\|_{L^2_{t,x}}\lesssim1,\quad
+ \|\Cur^*F_g\|_{L^2_{t,x}}\lesssim\mu .
+\]
+The advanced metric $v$ has $\sup_t\|\partial^j v(t)\|_2\lesssim\mu^{j-1/2}$. Indeed one spatial derivative pays the inverse spatial frequency of the sine kernel. Integrate the remaining derivative in time. For two time derivatives use $\partial_t^2=\boxw+\Delta$ and retain the local term. On the tilted entrance use the two homogeneous sheets and change spatial momentum to $q\pm|q|a$ for slope $a$. The Jacobian stays bounded away from zero. Integrate over source times, all later than the reached graph. The height perturbations and star suprema are covered by local Sobolev on boxes of side $1/\mu$ as in \prev{}, Appendix D.2.
+
+Consequently the grid sample and trial norms cost $O(h^{-1/2}/\sqrt\mu)$ and $O(h^{-1}\sqrt{D/\mu})$. The private residual costs $O(h\sqrt D\,\mu^{3/2})$ by affine cancellation. Both annular syntheses obey the slice proof there down to $\mu$, since $\mu T,\mu D$ grow by powers. Together the sample, trial and residual bounds for unit input have upper powers $7.2,14.7,-2.4$ in $L$, respectively, up to slack. The full quadratic phase changes only profile equations.
+
+In the weak test of \prev{}, equation (D.4), replacing the interpolated metric by the smooth test costs $O(h\mu)$ per unit gradient by the grid current bound. Transfer one derivative of $\Cur^*$ to the test. Its mesh-to-laboratory gradient factor $h$ cancels $h^{-1}$ in the work, leaving $O(\|\partial F_g\|_2)$. The flux error costs $O(h\sqrt D\,\mu^{3/2})$ times the angle norm of the test. For the annuli the corresponding factors are $h\sqrt{Q/T}$, $(\mu T)^{-1/2}$ and $h\sqrt D Q^{3/2}$. Thus the work is bounded by gradient plus enlarged collar norm before taking a trace, and by $\slO(\sqrt M)$ on the unit scaled $H^1$ tests after the vertical trace.
+
+\emph{Finite section.}
+The additional $Y$ rows see only inactive past spins, controlled by $P_c$ by \eqref{eq:positive}. They vanish on the advanced lifts and interior tests. Subtract from an argument $z$ the advanced lifts of its actual profile entries. These coefficients cost at most twice the loss norm. Put $a_z=\|P_c^{1/2}z\|+\|(H_c z)_{\rm priv}\|$, including the separate spin rows in the private list as in \prev{}, Appendix D.2. The reset just proved preserves this bound up to slack. With zero profiles the cell reconstruction of Lemma 15 there now gives angle and matching errors $\slO(a_z)$ for the half sum below the exit and the half difference on both caps. At the exit use the common phase to obtain the open angle difference. The two independent rim conormals recover the missing rim angles. The smoothed load has dual bound $\slO(\sqrt M a_z+\mathcal N(z))$ where $\mathcal N$ is the supremum of the original work on those same tests. Thus the causal inverse and clamped lift in that lemma give
+\[
+ \|\Pi_0 z\|\slk M^{3/2}a_z+M\mathcal N(z).
+\]
+For $H_c z=\Pi_0^\top F$ on the section, $a_z\lesssim\sqrt{\|z\| f}+f$ and $\mathcal N(z)\lesssim M f$. This excludes further kernel columns and gives the inverse bound. Continue by Neumann inversion since $b M^3\to0$. The strong rows vanish on the section.
+
+\emph{Exterior estimates.}
+For $w$, keep the collar term before taking the trace. The preceding weak bound verifies \prev{}, equation (F.2), with the indicated $p$ and $d_0=O(f)$, since the remaining equation costs $O(f)$ times test mass and $\sqrt M f\le p$. Lemma 21 and the clamping construction in Appendices G.1--G.2 there give a laboratory metric with gradient and four-norm $\slO(K_*)$, mass $\slO(DK_*)$, second derivative $\slO(K_* /(h\sqrt M))$ and counting error $\slO(p)$ in its unit-smoothed lift. Multiplying the metric by $h$ cancels the four-norm counting conversion. Local star bounds on the unit smoothing give the first-difference assertion by the gradient estimate.
+
+The restored profiles have gradient $\slO(p\sqrt{DQ})$, second derivative $\slO(p\sqrt D Q^{3/2})$, supremum $\slO(pQ)$ and past strip two-norm $\slO(p\sqrt{s/\mu})$ for width $s\ge h$, by the slice estimates above. These fit the bulk bounds. At the entrance interpolate the counting sample norm with the supremum $O_{\rm sl}(hpQ)$. This proves \eqref{eq:repsnew} including the expanded lists. Finally Korn gives velocity mass $\slO(M^2K_*)$. By orthogonality of $w$ the load on its motion solves the stiffness test with cost $\slO(n K_*)$ per unit gradient in a ball of radius $n\le M$, by H\"older on $q$. These are the two sufficient bounds (G.3) of \prev{}, Lemma 23, with $H_*=K_*M^{1-2721/4000}$. We use the original shallow graphs and both motion conditions, before any exterior cutoff. The same argument with $K_*=1$ applies to the motion projection of a trial of bounded four-norm and two-norm $O(M)$.
+\end{proof}
+
+\section{The geometric cubic of a direct source}\label{sec:directcubic}
+\begin{proposition}[Direct binding on the uncut pair]\label{prop:directcubic}
+Under the conditions of Appendix~\ref{sec:gridreset}, Estimate~\ref{req:exterior} holds for every fixed finite list of smooth compact potentials on the two histories. No vacuum covariance is required.
+\end{proposition}
+\begin{proof}
+Keep the window and completion radius fixed. By Proposition~\ref{prop:directnorm} it remains to show, in its notation,
+\[
+ \ell^{-1}T_3[y,y,y]\longrightarrow -\gamma I_3[k,k,k]
+\]
+and the corresponding conjugate and mixed assertions. We use the actual two charts, with all costs quadratic. In particular the bra and ket spin coordinates have not been identified before taking derivatives.
+
+\emph{A compact approximation.}
+Let $A_s$ be the privately stationary lift of $-\ii\ell S_\ell(W/\gamma)$ on the ket. There exists a correction $e$ with compact spin part and exponentially local private lift such that
+\begin{equation}\label{eq:trialfour}
+ A=A_s+e,\quad \|e\|_\infty=O(\ell^3),\quad \|e\|_2=O(\ell),\qquad
+ \|H_c A-n_+(W)\|_2=O(\ell^3).
+\end{equation}
+To see the extra order, work on the period frame of Appendix~\ref{sec:compact}. Pair the residual of $A_s$ on a plane input with an integrated metric column at opposite mesh momentum. In the flux identity of \prev{}, equation (D.3), the volume term uses exactly the owner metric because the test is compatible. The affine discrepancy in replacing the area test is a common edge flux. Its conormals weighted by the test angles sum to zero by the linear hinge divergence. Opposite phases make the cancellation valid on each period. The remainder thus has two powers of mesh momentum $p$ on the input and two on the angles of the test. Including the prefactor gives $\ell O(|p|^4)$ in the metric rows. Reciprocity by itself would allow a third-order error.
+
+The internal motion rows vanish by conservation. In the hard rows the residual is $\ell O(|p|^2)$ by the free-row estimate and cell integration. Apply the negative hard inverse to this residual and retain the Taylor polynomial through degree three. The pivot is analytic and the mixed metric block is $O(|p|^2)$, so the error is now $\ell O(|p|^4)$ in all rows. Integrate with $p=\ell q$ against the smooth seed before sampling. The off-chart tails and private cutoff errors are rapid as in Appendix~\ref{sec:compact}. The $O(\ell^{-4})$ sites give \eqref{eq:trialfour}.
+
+\emph{Resolve the error.}
+Let $P$ here denote the projection of $A$ onto all paired motions. The source kills them by conservation, so $y$ is on the regular section by testing first the clamped and then the complementary motions. Write
+\[
+ y=A-P+w,\quad H_c w=n_+(W)-H_c A-b\D y,\qquad
+ f=\|H_c w\|\slk\ell^3+b/\ell\slk L^{-40.6}
+\]
+by \eqref{eq:weakdiag}. Lemma~\ref{lem:gridreset} gives $\|w\|_2\slk L^{4.4}$ and $\|P_c^{1/2}w\|\slk M^{3/2} f\slk L^{-18.1}$. Thus $w=q+r$ with
+\[
+ \|q\|_4\slk L^{-10.6},\qquad \|q\|_2+\|r\|_2\slk L^{4.4}.
+\]
+Both $P$ and $r$ have velocity suprema $\slO(L^{4.8})$. The field $A$ has bounded four-norm. Since $r$ is an exact motion, $q,w$ have fit errors $\slO(L^{-18.1})$ and uncharged interior equation norms $\slO(L^{-40.6})$.
+
+\emph{Projection in the interior.}
+On a smaller central box $P$ is an integrated smooth metric of size $O(\ell)$, plus a clamped motion of two-norm $\slO(1)$ and an error of power-decaying two-norm. The smooth part divided by $\ell$ tends locally with derivatives to $-\ii(W/\gamma-k)$ and zero on a missing copy.
+
+Indeed omit $e$ at cost $O(\ell)$ in two-norm and subtract the integrated longitudinal strain of $A_s$ from its projection. The difference is locally a development. Against clamped velocities on a macroscopic interior box its stiffness load costs $O(1)$ per unit spin norm. The leading pairing of $k$ with a piecewise affine strain vanishes by transversality. The interpolation and stencil errors cost $O(\ell)$ times $O(\ell^{-1})$ by the Gram calculation of Appendix~\ref{sec:directnorm}. Remove the resulting clamped projection. The remaining motion is harmonic for the local stiffness with spin norm $O(\ell^{-1})$. After subtracting a rigid field its velocity norm is $O(M/\ell)$ by Korn.
+
+Localize in nested period boxes. Testing with cutoff squared times velocity gives the interior gradient bound $C/M$ times the larger velocity norm, since symmetry leaves only squared cutoff differences. Period differences are harmonic again and cost a fixed path. Iteration gives order-$j$ spin differences of two-norm $O(M^{-j}/\ell)$. Localize smoothly and retain mesh frequencies below $M^{-1/2}$ with a smooth cutoff. The high tail is rapid by these bounds. Use larger cutoffs for the velocities, since the kernels across the gaps are rapid. Each low mode splits into an integrated strain and internal motions by subtracting the plane displacement carrying its translation coefficient. The full spin frame reads the metric coefficients without division by frequency. Internal stationarity and the corrected Gram $I+O(|p|^2)$ bound the internal correction by $O(M^{-2}/\ell)$ in two-norm using two differences. The interpolated metric coefficients are $O(M^{-2}/\ell)$ with every fixed derivative on the macro scale by scaled Sobolev. Dividing by $\ell$ still gives a vanishing field since $\ell M\to\infty$.
+
+\emph{Terms with $w$.}
+Include $\ell^{-1}$ in all following bounds. With no compact slot use the moving-star identity of \prev{}, equations (H.3)--(H.4). For a motion of velocity $V$ and other slots $B,C$ the unscaled bound is
+\[
+ |T_3[P(V),B,C]|\lesssim\|V\|_\infty
+ (d_B d_C+\|B\|_2 f_C+\|C\|_2 f_B)
+\]
+where $P(V)$ denotes a general motion, with fit errors $d$ and actual uncharged equations $f$ on the stars. Here all movable stars are retained. In a flat fit the mixed acceleration has zero link variation. Two fits give zero and one fit pairs the acceleration with the other equation. At a free end the star includes the shared phase and both copies. The remote packet sees no moving spin, and the extra profile phase is quadratic. These facts preserve the identity under the present changes.
+
+For $P,P,w$ the upper exponent is $4.8+14.4-40.6+14.4=-7$. For $P,w,w$ it is $4.8-36.2+14.4=-17$. In $w^3$ every term with $r$ has the same or better bound. For three $q$ slots use the summable local cubic and H\"older to obtain
+\begin{equation}\label{eq:fourcontrol}
+ \ell^{-1}\|q\|_4^2\|q\|_2\slk L^{14.4-21.2+4.4}=L^{-2.4}.
+\end{equation}
+
+With a compact slot and $w$, dropping $e$ there costs at most $\slO(\ell^2\ell^{-1}L^{4.4})$ by its supremum. Private locality confines the calculation to the central box. Two smooth slots and $w$ cost $\slO(\ell L^{4.4})$ by Proposition~\ref{prop:flatjet}. For a third slot $B$ of norm at most $\slO(L^{4.4})$ use
+\[
+ \ell^{-1}|T_3[A_s,q,B]|\slk (L^{-10.6}+\ell L^{4.4})\|B\|_2=o(1).
+\]
+Freeze the two metric fields of $A_s/\ell$ and $q$ at the free cell. The constant pair vanishes on every spin type by flatness. Per mesh step the changes cost $O(\ell)$ in supremum and $\slO(L^{-10.6})$ in two-norm respectively. The reconstruction error has the latter bound. Sum with the first absolute moment of the private kernels.
+
+In $A_s,P,w$ use the local decomposition of $P$ only on the $q$ part, applying the preceding bound to the errors. For $A_s,P,r$ and $A_s,r,r$ keep the motions whole. Twice differentiating the flat stationary equation pairs their mixed acceleration with $H_c A_s$. On the spin slots that acceleration has one-norm bounded by the product of the motion two-norms by the edge difference formula and Korn. The gradient costs $O(\ell^3)$ per slot, giving at most $\slO(\ell^2\ell^{-1}L^{4.4})$ after restoration.
+
+\emph{The projected cubic.}
+In $(A-P)^3$ the pure motion term vanishes exactly. Every remaining term has a compact slot. Terms from different histories reduce in the central box on each copy separately by private decay. A change $e$ or its projection against two smooth slots vanishes by the free-row bound. Against one smooth slot and an error of bounded two-norm up to slack use the $O(\ell)$ change in two-norm. With two errors use the $O(\ell^3)$ supremum of a compact $e$. A projected change is itself a motion and in a surviving term still has a compact companion. A single projection error against two smooth slots again vanishes by the free-row bound. With two projection errors against $A_s$ use absolute summation when either decays by a power and the acceleration identity for two clamped motions.
+
+Thus Proposition~\ref{prop:flatjet} gives the integrated continuum cubic on the surviving smooth terms. Restore the omitted three-strain continuum term at zero cost by cutting off the displacement potentials, which decay as $|X|^{-3}$ with differentiated decay, and applying the flat stationary identity before removing the cutoff. The sign is $\ii\gamma(-\ii)^3=-\gamma$. A missing history has zero limiting field on the tested interior, giving the mixed assertions by multilinearity.
+\end{proof}
