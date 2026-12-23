@@ -1,0 +1,161 @@
+\clearpage
+\section{What would select the vacuum?}\label{sec:visibility}
+
+Stationarity tests the readings of one state. Interference tests whether two preparations still have a common component after propagation. On a fixed frequency band these tests together can distinguish the vacuum. We vary the quadratic weight of the existing profiles. We assume the free time action on the labels and do not infer its implementation by a physical clock.
+
+\subsection{One delay for a Gaussian preparation}\label{sec:singlevisibility}
+
+Use the uncut comparison of Proposition~\ref{prop:noextra}, optionally with the window of Proposition~\ref{prop:clampedwindow}. Keep both cubes and the grid. In the space of \eqref{eq:norm} fix a band $0<r_0\le |q|\le r_1<\infty$. At each mesh take an orthonormal list $A$ of smooth packets supported in the band. For some fixed $0\le\alpha<1$ require the $L^2$ norms of derivatives of order $j$ of every unit combination to be at most $C_j L^{\alpha j}$ for each fixed $j$. The list may grow. For a complex symmetric matrix of norm at most $\kappa<1$ form the pair tensor and incident multiplier
+\begin{equation}\label{eq:pairinput}
+ K=\sum_{ij}K_{ij} A_i\otimes A_j,\qquad
+ \exp(\ell^\top K\ell/2),\qquad \ell_i=\ell_{A_i}(d).
+\end{equation}
+We use $K$ also for its matrix on this list. Invariantly it maps the conjugate space to the packet space. Multiply inside \eqref{eq:state}. Write $u_K$ for the resulting counted vector divided by its norm. Set $U_t a(q)=e^{\ii s|q|t}a(q)$ and $K_t=(U_t\otimes U_t)K$. Thus the delayed preparation uses the list $U_t A$ with unchanged matrix.
+
+Let $G_L(a,b)$ denote the centered opposite-history Gram of \eqref{eq:covmain} at fixed laboratory scale, with $a,b$ the sheet labels \eqref{eq:sheet}. Use the early linear reading. To realize a smooth band label $a$, prescribe $2a/|q|^2$ in the electric test on the selected sheet, extend smoothly in a thin frequency tube and add the reflected conjugate tube. Crop the Schwartz test inside the laboratory before taking the adjoint. The tails are rapid. Realize $\ii a$ by a second real test. The following excess is a squared norm of the corresponding sum of centered readings with coefficients $1,\ii$.
+\begin{equation}\label{eq:excess}
+ d_L(a)=G_L(a,a)+G_L(\ii a,\ii a)-2\operatorname{Im}G_L(a,\ii a).
+\end{equation}
+
+\begin{proposition}[Visibility and stationarity]\label{prop:visibility}
+Fix $0<|t|<\pi/r_1$. Suppose $d_L(U_t a)-d_L(a)\to0$ on every fixed smooth band test. If
+\[
+ \liminf_L |\langle u_K,u_{K_t}\rangle|>0,
+\]
+then the covariance converges to \eqref{eq:norm} on all fixed early and late tests of Proposition~\ref{prop:bothcov}. In particular a stationary limiting excess on this band forces vanishing visibility.
+\end{proposition}
+
+\paragraph{Unequal histories.}
+Compare a ket on list $A$ with a bra on list $B$, allowing different pair tensors $K,H$. Write $C_{ij}=\N(B_i,A_j)$, $x_i=\N(A_i,a)$ and $y_i=\N(B_i,a)$. Let $G$ be the untilted paired Gaussian inverse. Collect the ket marks $\ell_{A_i}$ and conjugate bra marks for $B_j$ in the columns of $E$. Then in operator and vector norm, respectively,
+\begin{equation}\label{eq:pairgram}
+ S=E^\top G E =
+ S_0+\slO(L^{-27/10}),\quad S_0=\begin{pmatrix}0&C^\top\\C&0\end{pmatrix},
+ \qquad E^\top G n_\pm(a)=\binom{\bar x}{y}+o(1).
+\end{equation}
+Here $n_\pm$ are the linear loads of Appendix~\ref{sec:bothcov}. Use the Gaussian representative also for the flat clamped window since these loads kill clamped motions.
+
+To prove \eqref{eq:pairgram}, test the first trial of Section~\ref{sec:experiment} for a unit combination $A v$ against $G E w$, $\|w\|\le1$, or against $G n_\pm(a)$. The former has bounded loss by real work on the profiles, the latter by the diagonal estimate of Appendix~\ref{sec:bothcov}. The solution trial has profile $\ii q_{A v}$ on both copies. The two advanced equations and the common retarded equation leave just the ket load, as in Appendix~\ref{sec:reciprocal}. Its metric is \eqref{eq:incident} on both histories. Thus $q_A^\top q_B=0$ and $q_A^*q_B=2\N(A,B)$ up to rapid errors give the first formula, and the sine kernel gives $\N(a,A v)$ on either reading. Conjugation supplies the bra columns. The wave operator term of a late reading vanishes on the free trial.
+
+For uniformity, differentiating the switched packet in momentum costs at most $O_j(L^{j\max(\alpha,1/2)})$ in two-norm. The Fourier truncation and spatial crop are rapid since $D\asymp L$. On the tilted planes $q\mapsto q\mp |q|c$ has Jacobian bounded away from zero. Outside the allowed rays, integration by parts with the travel phase gains $L^{1-\alpha}$ per step on the amplitudes. Fixed physical derivatives have bounded slice norms by Plancherel, also with star suprema by taking additional derivatives. The volume cost is $O(\sqrt D)$. Thus the calibrated flux, interpolation and weak errors of Appendices~\ref{sec:bothcov} and~\ref{sec:reciprocal} cost up to slack
+\[
+ h\sqrt D(1+h\sqrt D Q^{3/2})+
+ h^2\sqrt D(Q^{3/2}+1+\sqrt{Q/T})+\sqrt b\,h^{-1}\sqrt D.
+\]
+For a late test add $O((h+\sqrt b/h)D^4)$. These are $o(L^{-3})$. Dropping the phase costs \eqref{eq:wholephase} on the bounded profiles. We use no sharper exit estimate for growing lists.
+
+\paragraph{Relative error.}
+On real profiles $\|\ell\|\le\|d\|/2$ by adjoint synthesis. The real profile precision therefore stays above $(1-\kappa)I/4$ on each copy. At fixed profiles the localization, lattice sums and raw completion are unchanged. The solved profile graph retains this lower margin even for unequal tilts. The logarithm of the modulus of the profile determinant still costs $O(P^{42/5}\log P)$ against the $P^5$ cutoff. The inverse and sampled arguments still fit $P^{86},P^{91}$ in Section~\ref{sec:protected}. The multiplier is exactly quadratic. Thus the empty and the products through four linear marks have vanishing absolute error in units of \emph{their own mixed Gaussian empty}. This also applies conditionally in Section~\ref{sec:clampedwindow}. The first moments are $o(1)$ by parity and the first correction bounds.
+
+\paragraph{Visibility cost.}
+Put $R=\operatorname{diag}(K,\bar H)$ in the two lists. Completion gives the empty multiplier $\det(I-SR)^{-1/2}$ continued from zero. Since $\|S_0\|\le1$, the trace series for its logarithm converges. On replacing $S$ by $S_0$, the first trace error cancels in the log modulus of the normalized overlap. It is a sum of single-history contributions computed with the same untilted inverse. At degree $j\ge2$, telescope and estimate two factors of $R$ in Hilbert--Schmidt norm and the others in operator norm. With $\epsilon_L=\slO(L^{-27/10})$ bounding the error in \eqref{eq:pairgram}, the trace error is at most
+\[
+ j\epsilon_L(1+\epsilon_L)^{j-1}\kappa^{j-2}\|R\|_{\rm HS}^2.
+\]
+This avoids multiplying the inverse error by the list length.
+
+Writing $V(K,H)=|\langle u_H,u_K\rangle|$, reduction of the block determinant gives
+\begin{align}
+ -\log V(K,H)&=F(K,H)+O_\kappa\big(\epsilon_L(\|K\|_{\rm HS}^2+\|H\|_{\rm HS}^2)\big)+o(1),\label{eq:delaycost}\\
+ F(K,H)&=\tfrac14\log\frac{|\det(I-K^*H)|^2}{\det(I-K^*K)\det(I-H^*H)},\nonumber\\
+ \tfrac14\|K-H\|_{\rm HS}^2&\le F(K,H)\le \frac{\|K-H\|_{\rm HS}^2}{4(1-\kappa^2)^2}.\nonumber
+\end{align}
+Use a common finite span for these tensor determinants. The first trace of the reduced series gives the lower bound, since all later terms are nonnegative by trace H\"older on the $2j$ factors and the arithmetic-geometric mean inequality. For the upper bound use
+\[
+ (I-K^*H)(I-H^*H)^{-1}(I-H^*K)
+ = I-K^*K+(H-K)^*(I-HH^*)^{-1}(H-K)
+\]
+and $\log\det(I+X)\le\operatorname{tr}X$ on the positive relative increment.
+
+\begin{proof}[Finishing Proposition~\ref{prop:visibility}]
+A short delay gives $\|K-K_t\|_{\rm HS}\ge g\|K\|_{\rm HS}$, with $g=\min_{2r_0\le u\le2r_1}|1-e^{\ii s u t}|>0$ by the pair phase. Thus \eqref{eq:delaycost} bounds $\|K\|_{\rm HS}$ under the visibility hypothesis.
+
+On the diagonal list let $N_K=KK^*(I-KK^*)^{-1}$, $M_K=(I-KK^*)^{-1}K$. The inverse change contracts $R(I-S_0R)^{-1}$ between the two vectors of \eqref{eq:pairgram} up to $o(1)$. Writing $z_i=\N(A_i,b)$ gives
+\begin{equation}\label{eq:occupation}
+ G_L(a,b)=\N(a,b)+2\operatorname{Re}\big[x^*N_K z+x^*M_K\bar z\big]+o(1),
+ \qquad d_L(a)=4x^*N_K x+o(1).
+\end{equation}
+The anomalous terms cancel between the quadratures. For fixed smooth $a$ in the band, $C_a=\sum_{j\in\mathbb Z}|\N(a,U_t^j a)|$ is finite by radial integration by parts. The Gram of the first $m$ translates has norm at most this row sum. Thus for each fixed $m$,
+\[
+ \sum_{j=0}^{m-1} d_L(U_t^j a)
+ \le 4 C_a\operatorname{tr}N_K+o_m(1)
+ \le 4 C_a\|K\|_{\rm HS}^2/(1-\kappa^2)+o_m(1).
+\]
+Take the mesh limit superior before increasing $m$. Stationarity gives $d_L(a)\to0$. Use density and boundedness on the band, then $M_K M_K^*=N_K(I+N_K)$ in \eqref{eq:occupation}. All corrections vanish, including for fixed tests whose restrictions extend outside the band.
+\end{proof}
+
+\subsection{Two failures of a single delay}\label{sec:delayfail}
+
+Identify one smooth angular polarization channel with $L^2(\dd r)$ by absorbing the radial density. Choose two disjoint radial intervals in the band related by $r\mapsto\Omega-r$. Divide the first into $n=\lfloor\log L\rfloor$ equal bins. In each bin take a rescaled real smooth bump $\beta$ supported inside $(0,1)$ before rescaling, of unit two-norm and nonzero integral. Let $A_j$ be the resulting normalized packets and $B_j$ their reflections in the radial coordinates. For fixed $0<k<1$ use
+\[
+ K=k\sum_{j=1}^n(-1)^j(A_j\otimes B_j+B_j\otimes A_j).
+\]
+Disjoint supports give the derivative bounds. Then $KK^*$ equals $k^2$ times the packet projection. The latter converges weakly to $(\int\beta)^2 P$, where $P$ projects onto this angular channel on the two intervals, by Riemann sums of bin averages. On any two fixed smooth tests, adjacent terms of the alternating tensor cancel up to $O(n^{-2})$ per pair by smoothness of the bin averages. Extend by the uniform operator bound. Thus \eqref{eq:occupation} has stationary excess $2(\int\beta)^2 k^2\operatorname{Re}\N(a,Pb)/(1-k^2)$ since $P$ commutes with time translation.
+
+At $t=2\pi/\Omega$ the pair phase differs from one by $O(1/n)$ on the support. Hence $\|K-K_t\|_{\rm HS}^2=O(1/n)$ and \eqref{eq:delaycost} gives visibility tending to one. This explains the short-delay restriction.
+
+Alternatively, normalize $\sqrt p\,u_0+\sqrt{1-p}\,u_K$ with $0<p<1$. Its visibility against the corresponding delayed sum tends to $p$ for \emph{every} fixed sufficiently short nonzero delay. All overlaps other than the shared vacuum term vanish by \eqref{eq:delaycost}. The mixed two-reading terms vanish too, by the bound on $(I-SR)^{-1}$ from \eqref{eq:pairgram} and relative completion. The stationary excess retains the fraction $1-p$.
+
+\subsection{Coherent sums and continuity at zero delay}\label{sec:continuity}
+
+Allow any finite number of branches per mesh with the same band, regularity constants and $\kappa$. Use normalized counted vectors
+\begin{equation}\label{eq:envelope}
+ W_t=\sum_i c_i(t)u_{(K_i)_t},\qquad |c_i(t)|\le b_i,\qquad \sum_i b_i\le C.
+\end{equation}
+The same envelope covers zero and the tested delays. This permits changes of gain but excludes uncontrolled cancellations. Balancing the counted gains may require prior knowledge of them. We impose no bound on that preparation cost. No lower Gram eigenvalue is assumed.
+
+\begin{proposition}[Continuity of the counted ray]\label{prop:continuity}
+Assume the stationarity of \eqref{eq:excess} for $W_0$ under one fixed nonzero shift $t_*$, on all fixed smooth band tests. The covariance conclusion of Proposition~\ref{prop:visibility} holds if for distinct $t_j\to0$
+\begin{equation}\label{eq:continuity}
+ \lim_{j\to\infty}\liminf_{L\to\infty}|\langle W_0,W_{t_j}\rangle|=1 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+\emph{A bounded insertion.}
+Closeness of rays alone need not control unbounded readings. For a smooth band label $a$, let $Z_a u_K$ denote the counted ket with the additional multiplier $\ell_a(\ell^\top K\bar x)$, divided by the same norm as before insertion. Extend by the coefficients of the chosen sum. Four bounded linear marks give $\|Z_a u_K\|\le C_\kappa\|a\|^2+o_a(1)$ by relative completion. This is a statement about preparations, with no operator on a quotient presumed.
+
+Write $D_a$ for the uncentered pairing of the sums of readings with coefficients $1,\ii$. With the two lists of \eqref{eq:pairgram},
+\begin{align}
+ D_a(u_H,u_K)&=4\langle u_H,Z_a u_K\rangle+o_a(1),\label{eq:mixednumber}\\
+ \langle u_H,Z_a u_K\rangle
+ &=\langle u_H,u_K\rangle
+ \big[x^*K C^\top\bar H(I-C K C^\top\bar H)^{-1}y+o_a(1)\big].\nonumber
+\end{align}
+Indeed the inverse correction is symmetric in the readings. Replacing $a$ by $\ii a$ multiplies the two blocks of \eqref{eq:pairgram} by $-\ii,\ii$. The vacuum part cancels in $D_a$, and only the off-diagonal blocks of $R(I-S_0R)^{-1}$ remain. Contracting the two ket insertions gives the same upper-right block by adding the column for $\ell_a$ with zero ket pairing and bra pairing $y$. The first moments vanish in the limit. By \eqref{eq:envelope} the summed errors still tend to zero.
+
+\emph{Many delays.}
+Write $W=W_0$. For any small $e>0$ choose $p\ge2$ distinct fixed delays from \eqref{eq:continuity} with $|t_j|<\pi/(3r_1)$ such that after rephasing $\|W_{t_j}-W\|\le e$ for all sufficiently large $L$. Replace just the bra in $\langle W,Z_a W\rangle$ by their average. This costs at most $e C C_\kappa\|a\|^2+o_a(1)$.
+
+For a bra branch $\|H\|_{\rm HS}>R_*$, any two translates have distance at least $g_*\|H\|_{\rm HS}$ with $g_*>0$ the minimum pair phase gap for the nonzero delay differences. At most one lies within $g_*\|H\|_{\rm HS}/3$ of a given ket $K$. For the others the distance controls both norms by the triangle inequality. Thus \eqref{eq:delaycost} absorbs its own signed error and gives
+\[
+ p^{-1}\sum_j V(K,H_{t_j})\le 1/p+\exp(-c_p R_*^2)+o(1),
+\]
+with $c_p>0$ depending on the chosen delays. The bracket in \eqref{eq:mixednumber} is bounded by $C_\kappa\|a\|^2+o_a(1)$. The common envelope permits summation of this averaged estimate at cost $C^2$.
+
+For every remaining translated bra, now denoted by $H$, take $a_l=U_{t_*}^l a$. Move $\bar H$ through the inverse in \eqref{eq:mixednumber}. The bracket costs at most $C_\kappa\|a\|\|\bar H y_l\|+o_{a_l}(1)$ with $y_l$ the bra coordinates of $a_l$. The translate row sum gives $\sum_{l<m}\|\bar H y_l\|^2\le C_a R_*^2$. Thus averaging these terms over $m$ readings costs $O(C^2 C_\kappa\|a\|\sqrt{C_a}R_*/\sqrt m)+o_m(1)$. By stationarity the averaged deficit differs from $d_L(a)$ by $o_m(1)$. Take the mesh limit superior for fixed choices. Choose $e$ small, $p$ large, $R_*$ large for these delays, then $m$ large. This proves vanishing excess.
+
+For the covariance, the summed inverse correction is symmetric, is real by conjugation and factors through the two band restrictions with uniformly bounded norm. In any limit the measured bracket therefore agrees with the free one. Writing $v$ for the centered readings, the real correction on $a,b$ is $\operatorname{Re}\langle v(a),v(b)+\ii v(\ii b)\rangle$, bounded by $\sqrt{G(a,a)d(b)}$. It vanishes on the dense smooth band domain, hence on all fixed restrictions by the uniform bound. The same argument applies to the late readings by \eqref{eq:pairgram}.
+\end{proof}
+
+The order of limits in \eqref{eq:continuity} matters. The superposition above is continuous at each finite mesh and fails the ordered test. Neither this continuity in the limit nor the preparation class follows from sewing. The experiment selects a covariance under additional tests and leaves the dynamics of state preparation open.
+
+\subsection{A test at zero delay}\label{sec:delayspeed}
+
+For a single Gaussian branch the visibility condition of Proposition~\ref{prop:visibility} is equivalent to bounded speed of the counted ray at $t=0$. Write $\phi(t)$ for the unnormalized vector with pair tensor $K_t$. Differentiation inserts $\sum_{ij} K_{ij}\ell_{A_i}\ell_{\ii s|q| A_j}$ in the ket. The connected measurement with its conjugate in the bra is
+\begin{equation}\label{eq:delayspeed}
+ \begin{split}
+ v^2&=\frac{\|\dot\phi\|^2}{\|\phi\|^2}
+      -\frac{|\langle\phi,\dot\phi\rangle|^2}{\|\phi\|^4}\\
+ &=\tfrac12\operatorname{tr}\!\left[
+ (I-K^*K)^{-1}\dot K^*(I-KK^*)^{-1}\dot K\right]
+ +O_\kappa(\epsilon_L\|K\|_{\rm HS}^2)+o(1).
+ \end{split}
+\end{equation}
+Here $\dot K(q,q')=\ii s(|q|+|q'|)K(q,q')$ on the full band. Multiplication by $|q|$ can take a packet outside the original finite span.
+
+Indeed take the mixed derivative of $\log\langle\phi(w),\phi(z)\rangle$ in $\bar w,z$ at zero. Use independent complex discs of fixed radius $\delta$ with $\kappa e^{2r_1\delta}<1$. Only the incident coefficients change. The continued lists have synthesis norm at most $e^{r_1\delta}$ and retain all derivative bounds up to constants. The profile precision is at least $(1-\kappa e^{2r_1\delta})I/4$. Thus relative completion still holds uniformly on the discs. In the trace comparison the degree-one error has zero mixed derivative. The higher errors have the same bound as in \eqref{eq:delaycost}, with constants for these discs. Cauchy's formula on smaller circles preserves both this bound and the $o(1)$ relative remainder in the logarithm. Differentiating $-\tfrac12\log\det(I-K_w^*K_z)$ gives \eqref{eq:delayspeed}.
+
+The leading term lies between $2r_0^2\|K\|_{\rm HS}^2$ and $2r_1^2\|K\|_{\rm HS}^2/(1-\kappa^2)^2$. Together with \eqref{eq:delaycost} this proves the equivalence. For a differentiable coherent sum a uniform speed bound on a fixed interval suffices for \eqref{eq:continuity} by integrating in parallel phase. Identifying this speed with the energy spread of a physical clock would require a further argument.
+
+The finite controls for this appendix are in \texttt{supplement/response\_checks.jl} at papers commit\par
+\noindent\texttt{24824e5f2517a050f822d2f7d39a1dfc133957f5}.

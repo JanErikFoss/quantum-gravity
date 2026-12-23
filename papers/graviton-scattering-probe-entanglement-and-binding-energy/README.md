@@ -1,6 +1,6 @@
 # Graviton Scattering, Probe Entanglement and Binding Energy in Lorentzian EPRL Spin Foams
 
-Jan Erik Sola Foss · 23 December 2026 · 127 pages · Draft for mathematical review
+Jan Erik Sola Foss · 23 December 2026 · 132 pages · Draft for mathematical review
 
 **[Read the manuscript](graviton-scattering-probe-entanglement-and-binding-energy-in-lorentzian-eprl-spin-foams.pdf)** · [Review guide](supplement/review.md) · [Reproduce the checks](supplement/README.md) · [LaTeX](supplement/latex/graviton-scattering-probe-entanglement-and-binding-energy-in-lorentzian-eprl-spin-foams.tex)
 
@@ -41,12 +41,16 @@ On the embedded mesh family, a single incoming state works for the wave, Bell an
 | 120–121 | Which changes of width and phase preserve a finite list of measurements? | Proposition 34 identifies the directions to protect and lowers a sufficient spin power to $J=P^{1800}$. |
 | 122–124 | Can we prepare the state before selecting the measurements? | Proposition 35 removes the entire extra quadratic phase, including the cross terms with the low frequencies. |
 | 124–126 | Do interior motions require a Gaussian? | Proposition 36 allows a flat central window. Matching its variance exactly preserves the stationary four-wave coefficient. |
+| 127–129 | Can stationary noise survive a short delay? | Proposition 37 shows that excess radiation in a fixed-band Gaussian family forces the normalized overlap with a slightly delayed preparation to vanish. Page 129 gives two limits on the result. |
+| 130–131 | What changes for a coherent sum? | Proposition 38 requires visibility approaching one in an ordered limit. Equation (Y.9) gives an equivalent test at zero delay for a single Gaussian. |
 
 The common preparation in Appendix X retains the prescribed free spectrum, both quadratures, parallel transport, positive past width, the full curvature grid and the specified geometry and sewing. The key estimate controls the phase change against the actual exit response. The bound on the whole phase alone would be too weak. Appendix W also allows changes to the width outside a subspace chosen for a fixed list of measurements.
 
+Appendix Y tests alternatives to the prescribed vacuum. The delay changes the incoming labels. The energy experiment in Theorem E uses a separate external clock. The proof of the vacuum criterion needs both stationary fluctuations and a bound on the response to a delay. The dynamics have yet to supply those premises.
+
 The sources vary across experiments. The probe couplings, material law and clock are prescribed. The proof retains a positive Gaussian precision on terminal displacements, including the shared exit. Interior displacements remain confined to a shrinking tube in spin ratios. Dynamical vacuum selection, physical unitarity, preparation probability and a finite-coupling continuum limit remain open.
 
-The [fixed companion archive](https://github.com/JanErikFoss/quantum-gravity/tree/8b876023da1bb8f3e48d2dd31a744594000890bb/papers/quantum-correlations-and-nonlinear-einstein-dynamics/supplement) contains 98 Julia entry points. Three more in [wave-controls.zip](supplement/wave-controls.zip) cover Appendices S–U. The [replay guide](supplement/README.md) includes the exact checks for Appendices V–X. The tests check finite calculations and do not certify the asymptotic hypotheses. The [incoming-state manuscript](https://github.com/JanErikFoss/quantum-gravity/tree/d73cda89f36a140a52d60a46bfb16cd2cf7079b0/papers/einstein-four-wave-scattering) is an earlier draft. The [fixed-mean preprint](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-einstein-four-wave-interactionv2) remains separate.
+The [fixed companion archive](https://github.com/JanErikFoss/quantum-gravity/tree/8b876023da1bb8f3e48d2dd31a744594000890bb/papers/quantum-correlations-and-nonlinear-einstein-dynamics/supplement) contains 98 Julia entry points. Three more in [wave-controls.zip](supplement/wave-controls.zip) cover Appendices S–U. The [replay guide](supplement/README.md) includes the exact checks for Appendices V–Y. The tests check finite calculations and do not certify the asymptotic hypotheses. The [incoming-state manuscript](https://github.com/JanErikFoss/quantum-gravity/tree/d73cda89f36a140a52d60a46bfb16cd2cf7079b0/papers/einstein-four-wave-scattering) is an earlier draft. The [fixed-mean preprint](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-einstein-four-wave-interactionv2) remains separate.
 
 ## Rebuild the PDF
 

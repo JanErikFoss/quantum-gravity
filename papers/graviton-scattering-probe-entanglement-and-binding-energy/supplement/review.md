@@ -1,6 +1,6 @@
 # Guide for mathematical review
 
-Page 1 defines the shared normalization. Page 2 compares the three measurements. Theorems A and B appear on page 3, C on page 27, D on page 32 and E on page 38. The scope table on page 40 lists the preparation for each result. Proposition 29 gives the three wave comparisons. Proposition 30 transfers the Bell, binding, exterior and delay measurements to the same preparation on the uncut pair. The source settings differ. For the distinction between a raw collision signal and reconstruction, start with Proposition 31 on pages 116–118. Propositions 32–33 identify what the two exterior reversals measure. Proposition 34 states the finite-list result and the reduced spin power. For a preparation fixed before choosing the tests, start with Propositions 35–36 on pages 122–126.
+Page 1 defines the shared normalization. Page 2 compares the three measurements. Theorems A and B appear on page 3, C on page 27, D on page 32 and E on page 38. The scope table on page 40 lists the preparation for each result. Proposition 29 gives the three wave comparisons. Proposition 30 transfers the Bell, binding, exterior and delay measurements to the same preparation on the uncut pair. The source settings differ. For the distinction between a raw collision signal and reconstruction, start with Proposition 31 on pages 116–118. Propositions 32–33 identify what the two exterior reversals measure. Proposition 34 states the finite-list result and the reduced spin power. For a preparation fixed before choosing the tests, start with Propositions 35–36 on pages 122–126. Propositions 37–38 on pages 127–131 test changes of the incoming spectrum at fixed laboratory frequencies.
 
 ## Which assumptions can now be derived?
 
@@ -39,6 +39,9 @@ For the driven curvature, read Proposition 27 on pages 100–103 after Appendice
 | W.4, Proposition 34 | The reference responses, fixed labels and positive precision on remaining motions | Check each nonlinear owner acceleration, the terminal splitting on both histories and the two Gaussian divisions at the smaller spin power. Matching just the four linear legs can fail. |
 | X.1–X.2, Proposition 35 | Periodic past fans, both frequency cubes, full grid and positive past width | Check the parallel transport sign and the cutoff at the past plane. Separate the operator bound from the fixed annulus expansion. Use the zero-value sine wave to test the missing projections on the same complex reciprocal. |
 | X.3, Proposition 36 | Energy-orthonormal clamped coordinates, scalar window covariance and positive terminal precision | Estimate lattice images before changing coordinates. Verify the conditional inverse and the sign of the owner correction in (X.5). Compare both powers on each patch. Matching the variance fixes the stationary fourth only. |
+| Y.1, Proposition 37 | Smooth packets on a fixed band, bounded symmetric pair tensor with norm strictly below one, fixed nonresonant delay | Check (Y.3) on unit combinations. Verify the mixed empty comparison before division. The linear trace error cancels between the arms. Take the mesh limit before increasing the number of translates. |
+| Y.2–Y.3, Proposition 38 | Common summable bound on branch coefficients and continuity in the order of (Y.7) | Check the resonant bins and shared vacuum counterexamples. Verify the rectangular contractions in (Y.8) including the ket insertion. Replace only the bra by the averaged delayed states. |
+| Y.4 | One Gaussian branch, fixed positive lower and finite upper frequency | Differentiate the mixed log overlap on independent complex discs. Multiplication by frequency need not preserve the finite packet span. No physical clock Hamiltonian has been derived. |
 
 The exterior pulse of Section 11.2 need not be the Einstein image of a compact potential. Equation (V.1) gives the smoothed field for each history. Check the sign of the ket minus bra force, convergence of the projection on expanding boxes and the integrable time bound for the projected pulse on the body. The curvature has retarded support. An elliptic strain can extend beyond it.
 
@@ -154,6 +157,9 @@ The original wave arguments use research revision `551814b22b85d5a6291a10305ec12
 | W.1 | R2723 at `2846d6f219fec0b634516c3ebf376a407bbc97d8` | Dilation test for changes of the local metric convention of any fixed derivative order |
 | X.1–X.2 | R2720 at `fc448b3e691532b8be03347bd395b40adedb3415` | Common preparation through the exit, extending the earlier parallel and reciprocal comparisons of R2321 and R2399 |
 | X.3 | R2722 at `3abcbf5797d31f1b12196493081ed63aadc72b31` | Flat clamped window and the covariance formula. The matched product window follows by substitution in (X.5). |
+| Y.1 | R2780 at `b020d35251c013289f9f5f5eaa348d11e3e31358` | Unequal Gaussian preparations and single-delay visibility on the common family |
+| Y.2–Y.3 | R2782 at `d33c6c99f95a239e1c56c5b0cb66bca317d6b0ba` | Two failure examples and continuity for coherent sums |
+| Y.4 | R2783 at `4b37e94ba0c18bd9e008a176221f3c09433d6896` | Connected delay measurement at zero |
 | F | R2414, R2421, R2433–R2440 | Recorded positions, limits of reconstruction and recovery after classical feedback |
 
 The earlier [incoming-state draft at its original Git revision](https://github.com/JanErikFoss/quantum-gravity/tree/d73cda89f36a140a52d60a46bfb16cd2cf7079b0/papers/einstein-four-wave-scattering) remains available for comparison. The fixed-mean preprint is a separate paper.
