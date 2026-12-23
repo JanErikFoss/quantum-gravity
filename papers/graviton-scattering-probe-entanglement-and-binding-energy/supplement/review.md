@@ -46,6 +46,8 @@ For the driven curvature, read Proposition 27 on pages 100–103 after Appendice
 | Z.3, Proposition 40 | Short open interval of scalar comparisons and reference energy tight above a common floor | Check tightness of each marked arm, continuation of the bra on the complexified real space and the unequal-time phase. Test ticks, a drifting energy origin and squeezing on shrinking support separately. |
 | Z.4 | Linear source gates with bounded controls and no division by a vanishing amplitude | In (Z.8) move both right pulses to the left. The two phases have opposite signs. The rank bound requires all unit directions. Intrinsic time evolution is outside this cost estimate. |
 | Z.5 | Pauli contrast for random phases on an orthonormal list | In (Z.9) check the single-mode Gaussian integral and the normalization of the tag. Take the mesh limit before growing the list. These tests bound neither spatial support nor preparation cost. |
+| Z.6, pages 136–138 | Fixed laboratory band and compact material potentials in probe coordinates, unchanged pulse encoding | In (Z.10) keep the two source scales apart. In (Z.11) take mixed differences on each copy before summing errors. For the ray argument verify agreement of the unmarked paths. |
+| Z.6, amplified comparisons | Calibrated vacuum, contraction on finite sums, fixed number of separated terms and the stated gain bound | For (Z.12) verify commutation on the cyclic vacuum span. Divide by the common finite covariance before taking any amplified limits. Check the null vectors, the small component counterexample and both powers on the common preparation. |
 
 The exterior pulse of Section 11.2 need not be the Einstein image of a compact potential. Equation (V.1) gives the smoothed field for each history. Check the sign of the ket minus bra force, convergence of the projection on expanding boxes and the integrable time bound for the projected pulse on the body. The curvature has retarded support. An elliptic strain can extend beyond it.
 
@@ -168,6 +170,9 @@ The original wave arguments use research revision `551814b22b85d5a6291a10305ec12
 | Z.3 | R2817 at `6ebdbf9412b9b023c0b8f525f8c28c585d519731` | Clock comparison and failures of weaker tests |
 | Z.4 | R2820 at `8761cf9c04232a53c53d9b4816d3fcdf20a80de0` | Lower bound on integrated linear coupling |
 | Z.5 | R2818 at `a41ad95cdf019b4399daee2673461353b7db7176` | Bounded contrast for extensive occupation |
+| Z.6 | R2831 at `91f8b65c4891728589ac92b53dd1f8f5994e6192` | Two-scale comparison and many-copy wave overlap |
+| Z.6 | R2832 at `b7419438cf0c39afe4c9a85c64973338fbfff8fe` | Fixed rank test with growing gain |
+| Z.6 | R2834 at `8cd8253efab1f58ffcae6bdb42529597f6dccfb5` | Transfer to the common preparation and flat windows |
 | F | R2414, R2421, R2433–R2440 | Recorded positions, limits of reconstruction and recovery after classical feedback |
 
 The earlier [incoming-state draft at its original Git revision](https://github.com/JanErikFoss/quantum-gravity/tree/d73cda89f36a140a52d60a46bfb16cd2cf7079b0/papers/einstein-four-wave-scattering) remains available for comparison. The fixed-mean preprint is a separate paper.

@@ -145,5 +145,65 @@ By \eqref{eq:energylimit}, $1-B_m\le \tau E/(m r_0)+\Pr_\Omega(H>E)$, hence $B_m
 \]
 It remains open whether a coupled clock satisfies \eqref{eq:clocktest} and \eqref{eq:clocktight}.
 
+\subsection{Does advancing a material clock translate a wave?}\label{sec:materialtime}
+
+A clock that implements free wave evolution must rotate the wave labels in a mixed overlap. Here we return to the \emph{full} weak weight on both spin lists, the calibrated vacuum, and $J=P^{4000}$ on the uncut family of Propositions~\ref{prop:positive}, \ref{prop:directnorm} and~\ref{prop:bothcov}. We treat the common preparation at the end of this section. Keep the laboratory labels of Section~\ref{sec:pulsealgebra} fixed when changing a material history. Writing $V_t b$ into the incident source by hand would supply the translation under test.
+
+\paragraph{Two length scales.}
+Use the material gradient $n_\pm(W)$ of \eqref{eq:localwork} for a fixed smooth compact potential $W$ in probe coordinates. For a laboratory wave let $n(a)$ be the gradient of $Y_a/\sqrt J$ on either history. Then
+\begin{equation}\label{eq:clockmix}
+ |n_\pm(W)^\top H^{-1}n(a)|
+ \le C_{W,a}\left(\ell/h+\sqrt b/\ell+\ell\right)=o(1).
+\end{equation}
+Indeed for $x=H^{-1}n(a)$ the diagonal loss satisfies $p=O(1)$ by Appendix~\ref{sec:bothcov}. Repeat \eqref{eq:localwork} with $y=x$. The private equations are homogeneous and the angle bound becomes $O(p+h)$ because $\|n(a)\|=O(h)$. Thus the flux and owner errors cost $O_W(\ell(p+h))$. The weak work is $O_W(\sqrt b\,p/\ell)$. By symmetry the left side of \eqref{eq:localwork} is $n(a)^\top T_{W,\pm}$. Projected motions drop out by conservation. Before projection the metric of the lift is pointwise $O_W(\ell)$ by local interpolation. The laboratory current has bounded $L^1$ norm, giving $O_{W,a}(\ell/h)$.
+
+For the joint phase use Lemma~\ref{lem:phases} with $O(h)$ in place of $O(\ell)$ for the gradient in the second loss test. Its proof then pays $O(h^2/b)=O(P^9)$, still below the profile truncation $P^{199/20}$. Indeed for combined load $l$ and $y=H^{-1}l$ the real loss controls $b\|y_{\rm spin}\|^2$ and is at most $\|l\|\|y_{\rm spin}\|$. This also bounds $|l^\top y|$ by $O(P^9)$. The real linear addition preserves the germ bound and whole spin exclusions. The calculation before removing the transverse cost in Section~\ref{sec:pulsealgebra} gives the vacuum Gram
+\[
+ K(a,b)=\exp(-\|a\|^2/2-\|b\|^2/2+\N(a,b)).
+\]
+
+Thus for fixed material paths with these direct gradients, the joint Gram factors into the material Gram times $K$ by \eqref{eq:shift} and \eqref{eq:clockmix}. This holds before summing a fixed number of paths. For instance, switching on $W=U I_4$ instead of zero gives a relative ket phase with angle
+$\int (|\nabla_x U|^2+3(\partial_t U)^2)/(4\gamma)$
+by Proposition~\ref{prop:directnorm} and integration by parts in $\int W:G'W$. The clock can record a change even though the wave overlap is unchanged.
+
+\paragraph{Many copies.}
+One cannot simply sum the bound \eqref{eq:clockmix} over a growing apparatus. At fixed program windows take $d=O(\sqrt J/\ell)$ independent counted copies with choices from a fixed finite list of the allowed material phases on each, including the quadratic elastic contact of Section~\ref{sec:mass} where applicable. Require \eqref{eq:shift} with its stated uniform bounds. Put pulse $w_l a$ on copy $l$ for the same real list on every path, $\sum_l w_l^2=1$. Write $X_{ij}(a,b)$ for the overlap of paths $i,j$ with these markings and $N_L(a,b)=n_-(a)^\top H^{-1} n_+(b)$ before the bra sign. Then
+\begin{equation}\label{eq:fourclock}
+ \frac{X_{ij}(a,b)X_{ij}(0,0)}{X_{ij}(a,0)X_{ij}(0,b)}
+ =\exp\{\smash{N_L(a,b)}+O(\eta_L)\},
+ \qquad \eta_L=P^{-1400}+d P^{-2800}.
+\end{equation}
+The Gaussian difference cancels every term involving only one marking. The negative bra sign gives $+w_l^2N_L$ on each copy. Take logs only of the near-one brackets of \eqref{eq:shift}. Every surviving monomial of $A_1+A_3$ contains both markings and costs $O(P^{-1400}w_l^2)$ by fixed degree. The remainder costs $O(P^{-2800})$ per copy. Since $d=O(P^{2004.8}\sqrt{1+\log L})$, the total error vanishes. No lower bound uniform in $L$ on the loading probability was used.
+
+For example, suppose the unmarked output rays coincide in the limit. Normalize each vector, which leaves \eqref{eq:fourclock} unchanged. Taking $i=j$ and $b=a$ shows that the modulus against its own unmarked vector tends to $e^{-\|a\|^2/2}$. The same holds against every other unmarked path by Cauchy--Schwarz. Now \eqref{eq:fourclock} gives $e^{-\|a-b\|^2/2}$ for the limiting normalized modulus between paths. At equal labels their unit rays therefore coincide. For sums with bounded total absolute coefficients in unit-vector terms, align these rays at each label before summing. Each arm is then one wave vector times an auxiliary vector up to $o(1)$. For arms of asymptotic norm one the same exponential bounds the overlap modulus. But \eqref{eq:clocktest} at $a=V_t b$ requires the unmarked visibility. At nonzero $t$ take increasing fixed multiples of a nonresonant $b$ after the limits. This rules out any positive reference visibility for such a comparison.
+
+\paragraph{A test allowing amplification.}
+Even without agreement of unmarked rays there is a finite rank obstruction. Fix $0<t<\pi/(2r_1)$ and put $V=V_t$. Suppose the limiting comparison $F$ is contractive between the two vacuum spans, as required of a unitary comparison. Thus $|c^*F d'|^2\le(c^* K c)(d'^* K d')$ on all finite lists. At this one time the identity of \eqref{eq:clocktest} on all labels forces
+\begin{equation}\label{eq:vacclock}
+ F(a,b)=F(0,0)K(a,Vb).
+\end{equation}
+Indeed $F(a,V^{-1}b)$ defines a contraction on the vacuum space. Its kernel $e^{\ii\sigma(a,b)}F(a-b,0)$ is unchanged by simultaneous Weyl translation including the two phases. Hence the contraction commutes with all Weyl operators. By differentiating on the vacuum it maps that vector into the joint kernel of all annihilators, which consists only of degree zero in symmetric tensors. Cyclicity makes the contraction scalar.
+
+Suppose $F_L$ sums a fixed number $r$ of path pairs $X_{ij}$ with separate scalar factors for the two arms. Count terms after expanding auxiliary products and call each weighted contribution $X_\alpha$. Allow growing gain provided $\eta_L\sum_\alpha |X_\alpha(a,b)|\to0$ on each fixed pair. Divide first by $K_L$, obtained from $K$ by replacing only $\N(a,b)$ by $N_L(a,b)$. Equation~\eqref{eq:fourclock} makes each quotient an outer product up to relative $O(\eta_L)$ before weighting. Thus $Q=F/K$ has rank at most $r$ on every finite list by closedness of the minors. Here $K_L\to K$ is used only after summing.
+
+Choose $m>r$ smooth unit labels $b_j$ with disjoint frequency supports. The matrix $Q(b_i,b_j)-Q(b_i,0)$ has rank at most $r$. Under \eqref{eq:vacclock} it is diagonal with entries $F(0,0)(e^{\N(b_j,Vb_j)-1}-1)$. Their moduli are at least $c=|F(0,0)|e^{-1}\sin(\sin(t r_0))$ by taking imaginary parts. Thus for a visible reference the comparison fails. In fact a maximum absolute error $\epsilon$ against \eqref{eq:vacclock} on this list including the zero column must satisfy
+\[
+ m(e+\sqrt e)\epsilon\ge c\sqrt{m-r}.
+\]
+The left side bounds the Frobenius error after division and subtraction. Test on an orthonormal set of $m-r$ null vectors for the lower bound.
+
+The gain restriction matters. An abstract mixture $(1-u)K(a,b)+uK(a,Vb)$ has relative defect $O(u)$ from $K$ on each fixed list. Subtracting $(1-u)K$ and dividing by $u$ recovers the translation exactly. Neither this estimate nor the fixed rank test excludes intrinsic wave dynamics or a growing set of controls.
+
+\paragraph{The common preparation.}
+The rank test also applies on the uncut vacuum family of Proposition~\ref{prop:noextra}, including the windows of Proposition~\ref{prop:clampedwindow}. Write $\sqrt J=P^s$, $s=900,2000$. The full spin loss bound used above is unavailable. Instead the combined gradient kills paired motions and has norm $O(h)$. Section~\ref{sec:commonloads} bounds its absolute quadratic by $\slO(M^3h^2)=\slO(L^{17})$, within $P^9$. The whole-step argument there and the signed completion of Section~\ref{sec:protected} apply at the parallel cap. Indeed the shifted mean still fits $P^{86}$. With $\kappa'=s-310$ the sampled arguments fit $P^{91}$ and the generating circle $P^{\kappa'}$ gives exponents $20+273+\kappa'-s=-17$ for the cubic and $26+182+\kappa'-s=-102$ for the nonlinear source. Thus the first polynomial costs $O(P^{-\kappa'})$ and the remainder $O(P^{-2\kappa'})$. With the flat window take the projected Gaussian of Section~\ref{sec:clampedwindow}. Its shift and quadratic are independent of the clamped coordinates. Their $O(P^{20})$ fluctuation argument fits the same radii. The normalized even window average leaves the first polynomial of degree at most three in the strengths.
+
+The mixed estimate \eqref{eq:clockmix} persists as well. Use the Gaussian displacement comparison for the leading contraction. The weak matrix $B$ is positive semidefinite of norm $O(b)$. Hence $\|Bx\|\lesssim\sqrt b\,p$ and $|x^\top B T_{W,\pm}|\lesssim_W \sqrt b\,p/\ell$. These bounds suffice for the angle and work estimates, even with a nullspace. Section~\ref{sec:pulsealgebra} supplies the laboratory covariance and diagonal loss bound. In \eqref{eq:fourclock} replace $\eta_L$ by
+\[
+ P^{-\kappa'}+d P^{-2\kappa'}
+ =O\left(P^{624.8-s}\sqrt{1+\log L}\right),
+ \qquad d=O\left(P^{s+4.8}\sqrt{1+\log L}\right).
+\]
+This transfers the obstruction without assuming that a clock built from many copies retains its original unmarked spectrum after the change of weight.
+
 Finite controls in \texttt{supplement/response\_checks.jl} at papers commit\par
-\noindent\texttt{8d45fc39ccace19db8b2ee567891bba6f09e7ce4}.
+\noindent\texttt{ef31cb7b36dea9025ffb109df5c9144151defad4}.
