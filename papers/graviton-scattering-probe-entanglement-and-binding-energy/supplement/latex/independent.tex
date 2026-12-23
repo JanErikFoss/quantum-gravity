@@ -62,7 +62,16 @@ It has diagonal $(-1,-1,2,-3/2)$ and upper entries $(1/4,-3/2,3/4,1/2,3/4,1/2)$ 
 Choose narrow smooth densities in \eqref{eq:incident} with smooth transverse traceless projections and a compact unit-integral bump near the origin. By continuity fixed nonzero widths suffice wherever the example is admitted. More generally the symbol determinant is real analytic on the connected family of positive frequencies, distinct directions and transverse traceless polarizations. It cannot vanish on an open subset. Time reflection gives the other sign. This argument requires freedom to choose the packets within an open set.
 \end{proof}
 
-The vanishing variance and the driven limit use different normalizations. No finite-strength signal-to-noise bound follows. The test does not eliminate changes involving derivatives. For fixed compact tests the agreement of the reconstructed late value with the early value in \eqref{eq:thirdmain} depends on the explicit terms in \eqref{eq:late}. The four-wave experiment uses different late marks.
+The vanishing variance and the driven limit use different normalizations. No finite-strength signal-to-noise bound follows. For fixed compact tests the agreement in \eqref{eq:thirdmain} depends on the explicit terms in \eqref{eq:late}. The four-wave experiment uses different late marks.
+
+\paragraph{Allowing derivatives.}\label{sec:dilation}
+One can also eliminate a quadratic metric correction involving up to $m$ derivatives in total, with fixed constant coefficients. Require rotation equivariance on the undifferentiated part only. Apply this correction to a copy of the recovered metric averaged at radius $1/\log(2+L)$, keeping the linear reading unchanged. The volume errors in Section~\ref{sec:thirdread} cost $\slO(L^{-5})$ before averaging and at most an extra $O_m(\log^m(2+L))$ after differentiating. Moving the reading derivatives onto the compact test and using Cauchy--Schwarz permits replacement of both inputs by the smooth waves. The added germ costs $O_m(h^{-1}\log^m(2+L))$ on the fixed ball, within $P^{26}$.
+
+For $a$ near one set $A_{i,a}(q)=a^{-2}A_i(q/a)$ and $U_a(X)=a^4 U(aX)$. Equation~\eqref{eq:incident} gives $f_i(aX)$. The predicted metric is $M_*(aX)$ since the two source derivatives cancel the degree of the inverse in \eqref{eq:particular}. Divide the four readings for $\boxw U_a$ by $a^4$ to remove the wave operator and curvature factors. In the limit each extra derivative now contributes one power of $a$. Choose $m+1$ distinct allowed scales $a_j$ and sum the resulting vectors with weights
+\[
+ w_j=\prod_{k\ne j}\frac{a_k}{a_k-a_j}.
+\]
+Interpolation at zero removes every positive degree through $m$. Use the determinant above with the original free columns to eliminate the constant ambiguity. This argument is for fixed $m$ and fixed scales. The weights may amplify errors. A nonlocal change using the inverse Lorentz square of the summed frequency could itself subtract the particular metric on the separated bands.
 
 \subsection{What all compact exterior pulses determine}\label{sec:allpulses}
 
@@ -179,8 +188,4 @@ On the inner ball the sampled fluctuation radius is $O(P^{204})$. At generating 
 Truncate again at $\lceil P^{199/20}\rceil$ after raw division. The profile loss on the solved graph pays for extension at radius $P^5$, since the profile determinant costs $\exp(O(P^{42/5}\log P))$, the shift costs $\exp(O(P^9))$ and moment expansion costs $\exp(O(j\log P))$. In the full Gaussian the material gradients are $O(\ell)$, the mean is $O(P^{86})$ and moment roots cost $O(P^{43+11})$. Sampled arguments fit $P^{91}$. At generating radius $P^{590}$ for $a=900$ the cubic costs $O(P^{20+273+590-900})$ and the nonlinear source $O(P^{26+182+590-900})$. Homogeneous expansion gives $O(P^{100l-590j})$. By parity the first omitted connected orders for two, three and four marks are $2,3,4$. After scaling by $1,\sqrt J,Jh^{-2}$ the errors fit $O(P^{-980}),O(P^{-570}),O(P^{-150})$, respectively. The two corrections in \eqref{eq:shift} cost $O(P^{-590})$ with remainder $O(P^{-1180})$. In particular $P^{-590}/\sqrt{\delta_*}$ and $P^{-1180}/\delta_*$ vanish at $a=900$. Larger $a$ gains $P^{-(a-900)j}$ at order $j$. As in Appendix~\ref{sec:phases} differentiate discarded tails only at zero. The original truncation cost \eqref{eq:pinrest} remains negligible after both divisions.
 \end{proof}
 
-The retained subspaces can depend on the labels and the mesh. Setting the complementary motion precision to zero already leaves a clamped development orthogonal to the finite list in the Hessian kernel. Integrating a stationary family on the rounded lattice would require a different argument.
-
-\paragraph{Checks.}
-The determinant, the harmonic primitives, both owner terms and the exponent margins have exact controls in \texttt{supplement/response\_checks.jl} at papers commit\par
-\noindent\texttt{865fa09cfef1645047e5485efda5a23e9e30f202}.
+The retained subspaces can depend on the labels and the mesh. Zero complementary precision leaves a clamped development in the Hessian kernel. Appendix~\ref{sec:noextra} gives a different comparison that accommodates a singular Hessian.

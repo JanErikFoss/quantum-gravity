@@ -1,0 +1,124 @@
+\clearpage
+\section{One preparation before choosing the measurements}\label{sec:noextra}
+
+Proposition~\ref{prop:protect} starts with a calibrated response. Here the same family of experiments can be prepared without computing that response. Two changes are possible together. The first removes the extra quadratic phase. The second integrates the interior vertex displacements with an ordinary window constant near the reference.
+
+\begin{proposition}[Parallel cap alone]\label{prop:noextra}
+Use the embedded family of Proposition~\ref{prop:commonprep} with the periodic parent through the active past fans of Proposition~\ref{prop:exitfit}, both cubes, the grid, $z=0$ in \eqref{eq:transverse}, $b=c_0L^{-55}$ and no strong rows. Keep the hypotheses of each measurement, including the uncut pair for sources. Set $\lambda=0$ in \eqref{eq:state} throughout, retaining the parallel convention, open phase compensation and subtraction of the reference linear phase. The wave, probe, binding and delay limits of Propositions~\ref{prop:zeroweight} and~\ref{prop:commonprep}, including the tests of Sections~\ref{sec:bare}--\ref{sec:stiffness}, persist. This holds at $J=P^{4000}$ and $J=P^{1800}$.
+\end{proposition}
+
+\subsection{The whole phase and its fixed-frequency rows}\label{sec:phaserows}
+
+Write $l_d$ for the advanced field of a real synthesized current $j_d$ before multiplication by $h$, and $R(e,d)$ for the retarded work of $j_e$ on $d$. With the internal angle and area differentials of Section~\ref{sec:phase},
+\begin{equation}\label{eq:parallelform}
+ \Phi(d,e)=\operatorname{sym}_{d,e}
+ [-\gamma h^2\Delta(l_d)^\top A'_{\rm int}(l_e)-R(e,d)] .
+\end{equation}
+Indeed the aligned interior derivative gives the angle term. On the past variables write the connection term as $-K(d,e)$. Along the ray $sd$ the compensating integral has quadratic coefficient $K(d,d)/2$, so its Hessian adds $\operatorname{sym}K$. Averaging both orders of the symmetric Hessian cancels the remaining skew part. This is the reason for retaining parallel transport. The advanced samples miss the exit. The calculation applies also to the grid and the second cube.
+
+\paragraph{Operator bound.}
+For unit coefficients the slice and tilted-surface two-norm bounds, including star suprema, for derivatives of orders $0,1,2$ are up to slack
+\[
+ U_0=\mu^{-1/2},\qquad U_1=Q^{1/2},\qquad U_2=Q^{3/2}
+\]
+by Lemma~\ref{lem:gridreset}. Volume bounds cost another $\sqrt D$ and the volume current costs $V=1+\sqrt{Q/T}$. We claim
+\begin{equation}\label{eq:wholephase}
+ \|\Phi\|\slk h^2 D U_2^2+h^2 U_2 U_1+h U_2 U_0+h^2\sqrt D U_2 V
+           \slk L^{-27/10}.
+\end{equation}
+Replace the physical area differentials by integrated tangent traces as in \prev{}, Appendix D.2. The error is a common edge flux of size $h^3$ times a first derivative and a remainder bounded by $h^4$ times second derivatives. The interior flux cancels by linearized Bianchi. At boundary edges keep all of it. Deficits cost $h^2$ times second derivatives. Volume and surface counts give the first two terms.
+
+The resulting Einstein distribution of the interpolated metric acts on $l_e$. Insert a smooth cutoff changing from zero to one over a strip of width $Ch$ near the past plane, allowing for the $O(h)$ vertex shifts. Discarded hinges cost $O(h U_2 U_0)$. Move both derivatives onto the cutoff times $l_e$. Modulo a continuous strain the metric interpolation error is bounded by $h^2$ times second derivatives, by \prev{}, Appendix D.4. The strain drops by the differential Bianchi identity. The two cutoff terms cost $O(h U_2 U_0+h^2 U_2 U_1)$ and the bulk error costs $O(h^2\sqrt D U_2 V)$. Smooth work gives $R(e,d)$ by advanced reciprocity. This proves \eqref{eq:wholephase} without a factor counting the profiles.
+
+\paragraph{Fixed annuli.}
+For $f=q_A$ or $\bar q_A$ on bounded smooth fixed annuli, there are finitely many profiles $f_j$ of the same class, uniformly bounded on fixed annuli, such that
+\begin{equation}\label{eq:fixedphase}
+ \Phi(f,d)=h\sum_j f_j^\top d+\slO(\eta^2)\|d\|.
+\end{equation}
+First replace the fixed synthesized packet by its smooth prediction up to rapid tails. Split the second frequency above a large fixed threshold before cropping. The high part is rapid in both orders by the period differences of Section~\ref{sec:exitperiod}. In the bulk the spatial gap is comparable to the larger frequency. At the past use tangent shifts since the waves are homogeneous there and $|k-u c_p|\ge(1-|c_p|)|k|$ for $u=\pm|k|$. No alias enters since $hQ\to0$. The shifts preserve the normal cutoff. Smooth envelopes cost $O(h/T+h/D)$ per difference. The grid lies below the split up to rapid crop tails.
+
+On the bounded part the bulk errors above are $\slO(\eta^2)$ by the bounded derivative and current estimates. The remaining terms are on a fixed number of past layers. Per tangential cell each carries $h^4$ and a smooth bounded symbol on matched annuli. For discarded hinges this follows from the double zero of the angle stencil and the area factor. For the commutator use $h^2$ interpolation error after removing the strain, two cutoff derivatives and $h^4$ volume. The boundary edge error has an extra power. This also applies to integrals within each repeated cell. Extend to the whole plane using the rapid tails of the fixed packet outside the active patch. The tangent sum of Section~\ref{sec:phase} contributes $h^{-3}$ and forces the second frequency onto a fixed annulus. The lower cube and grid drop out. Equal signs give a travel phase with gradient at least $D/210$ against translations shorter than $D/500$ and hence rapid decay. Opposite signs give the smooth fixed-annulus multipliers of \eqref{eq:fixedphase} after the transverse traceless projection. In particular the fixed external trial error from changing the phase is $\slO(h)$, within $\eta$.
+
+\subsection{The stronger estimate required at the exit}\label{sec:phaseexit}
+
+\begin{proof}[Proof of Proposition~\ref{prop:noextra}]
+Fixed-profile localization, the raw inverse and real loss are unchanged. The profile Schur real part still dominates $I/4$. Apply signed completion separately at the new phase with the radii of Section~\ref{sec:protected}. In Appendix~\ref{sec:bothcov} the synthesized trial has bounded profile. By \eqref{eq:wholephase} the additional work costs $\slO(L^{-27/10})$ times the loss norm of the inverse test. Diagonal absorption and \eqref{eq:covpower} persist. The fixed external trials in Appendix~\ref{sec:reciprocal} use \eqref{eq:fixedphase}. The frequency trials there already allow the sheet norm $\sqrt{D/r}$ on the plateau and are clamped off it.
+
+The estimate $\slO(h)$ alone would miss the required $L^{-21}$ accuracy in Section~\ref{sec:exitperiod}. Let $t$ be the uncharged section reciprocal for $\Lambda^\top v$, $\|v\|\le1$, for either local loss list of Appendices~\ref{sec:exitfit} and~\ref{sec:releasefixed}. Its two profiles $d_\pm$ are bounded by real work. The incident trial and its conjugate with histories exchanged have zero applied loss work up to rapid tails, since they are matched. Their ordinary residuals just proved give
+\[
+ |q_A^\top d_+|+|\bar q_A^\top d_-|\slk\eta .
+\]
+The other projections require a separate test since $t$ need not be real. In particular, conjugating either estimate would replace the reciprocal as well as the packet.
+
+Launch a free transverse traceless wave $W$ in the past rest frame from zero value by sine evolution, prescribing one sheet with amplitude $\rho A$ as in Section~\ref{sec:phase}. The screen change adds a strain killed by conservation. The reflected packet misses the entire current crop, including the grid, by the $.009D$ separation there. Apply the difference test through the actual exit in Sections~\ref{sec:exitpivot}--\ref{sec:exitwaves} with $\phi=\sqrt h\,W$. We need only the weak bound
+\[
+ \left|h^{-1}\int (j_{d_+}-j_{d_-}):K_{\theta\phi}\,\dd^4 X\right|\slk1 .
+\]
+Indeed after the two resets the difference is clamped at both ends. Moving $G'$ onto the free test gives zero. The common lift has zero applied work also through the exit. In the fixed past transition the counting norm of the test and its first differences is bounded because $\sqrt h\,h\,h^{-3/2}=1$ and the nominal trace vanishes. Hence the transition and the two moments in \eqref{eq:exitmoments} cost $\slO(1)$ before eliminating any incident moments. Off the strip $N_j\slk h^{j-1}\sqrt M$, so $N_2\slk L^{-13/2}$. The reset flux error in Section~\ref{sec:exitwaves} is $o(1)$ since $\eta Q^{3/2}\to0$. This argument uses no improved estimate on the exit loss.
+
+Multiply by $\sqrt h$. On the currents the interpolation error after scaling costs $\slO(h^2\sqrt D V)=o(\sqrt h)$ modulo strain. The sheet pairing and its conjugate give the two difference projections $q_A^\top(d_+-d_-)/2$ and $\bar q_A^\top(d_+-d_-)/2$ up to rapid errors. Here the half comes from the real source before complex extension. Thus
+\[
+ |q_A^\top d_\pm|+|\bar q_A^\top d_\pm|\slk\sqrt h,\qquad
+ |\Phi(f,d_\pm)|\slk h\sqrt h+\eta^2\slk L^{-21}.
+\]
+This meets the final allowance in \eqref{eq:exitdual} even for the full entrance list. The direct-ray work in Section~\ref{sec:exitwaves} only needs a bounded pairing and uses \eqref{eq:wholephase}.
+
+The driven test in \eqref{eq:thirdprobe} likewise needs only a bounded coefficient on the reset. The common retarded lifts have zero profile. Higher phase jets, private equations and identities along developments are unchanged. The regular, weak and selected comparisons thus apply to the new columns, followed by the source comparisons on the uncut pair.
+\end{proof}
+
+\paragraph{Remote frequencies.}
+One may additionally change the quadratic form on the grid and at high frequencies. Let $C$ extract the grid and the real and imaginary parts of the synthesized amplitudes above $L^\alpha$ in the free norm, $0<\alpha<37/5$. Add $C^\top Z C$ to the profile precision with $Z$ bounded complex symmetric, conjugated on the other history. Keep a uniform positive lower bound on the total real precision. This change is rapid on fixed packet profiles by adjoint synthesis. In Appendix~\ref{sec:bothcov} the transverse traceless trial likewise has rapid high tail by smooth rescaling and the translation margin. The grid test already allows the coefficient norm $O((\mu/r)^3)$. The remaining reset tests need only the same sheet or coefficient norm bounds. This freedom leaves the choice of the radiative spectrum open.
+
+\subsection{Integrating the interior displacements}\label{sec:clampedwindow}
+
+On each history let $U$ now denote the full lifts of clamped motions in a basis orthonormal for the spin energy. Let $n$ be their number and form
+\[
+ a=U_{\rm spin}^\top D_s u,\qquad \zeta=\sqrt J\,a
+\]
+with the original single-owner map. Keep the Gaussian of precision $b$ on the orthogonal minimum extensions of terminal displacements. Replace the clamped Gaussian by either of the two windows
+\begin{equation}\label{eq:flatwindow}
+ \chi\left(\frac{\|\zeta\|^2}{nS^2}\right)
+ \quad\text{or}\quad
+ \prod_{\alpha=1}^n\chi\left(\frac{\zeta_\alpha^2}{S^2}\right),
+ \qquad 1\le S\le C L^{(55+\delta)/2},\quad 0\le\delta<1/2 .
+\end{equation}
+Take fixed $\delta$ and a fixed Gevrey-two function $0\le\chi\le1$ equal to one through argument one and zero from four onward. Use the same prescription on both copies and keep the whole factor across cuts.
+
+\begin{proposition}[A window constant near the reference]\label{prop:clampedwindow}
+The conclusions of Proposition~\ref{prop:noextra} persist with \eqref{eq:flatwindow}. The change of the scaled fourth is $\slO(L^{-1/2+\delta})$. The clamped log Hessian is zero. The allowed tube in the clamped coordinates still shrinks in spin ratios.
+\end{proposition}
+
+\begin{proof}
+\emph{Keep the original lattice first.}
+The support gives $\|\zeta\|\le 2\sqrt n S=O(P^{20})$ since $n=O(P^{20})$. Keep the terminal test of Section~\ref{sec:singularsum} at $P^{100}/\sqrt{Jb}$. The two projected bounds fit the same rigidity estimate. In one spin ratio a window derivative of order $k$ costs at most $(Ck^2 P^{10}\sqrt J)^k$. Indeed the argument map before scaling has bounded local analytic derivatives in two-norm. In the product case use Leibniz and pass to one-norm at cost $\sqrt n$ per derivative. For the radial window the squared norm on its transition has the same bound after normalization. This fits the $P^{27}\sqrt J$ base in the whole-step differences. During Poisson summation the additional cost per integration before division by $J|\nu|$ is at most $CP^{10}N^2\sqrt J$ with $N=\lceil P^{21}\rceil$. Thus nonzero images still have the required suppression. No division by a small window is involved.
+
+\emph{Change coordinates only on the zero image.}
+Stack the two copies and put $A=a'(0)$. Then $AU=I$ and $A$ kills the minimal terminal lifts. Use $x=y+U\lambda$, $Ay=0$, solving $a(x)=\zeta/\sqrt J$ for $\lambda$ with the actual rim offset. The lifted columns are bounded as a map by the Korn and reconstruction estimates of \prev{}, Appendix D. The derivative in $\lambda$ differs from the identity by $O(\|x\|+\text{rim offset})$ on a small fixed ball. Contraction gives a uniform analytic chart. The varying log Jacobian costs $O(P^{20})$ times the deviation by the trace bound. The rim shift is still of degree two.
+
+Write $H_*$ for the Hessian without the clamped cost. We have $H_* U=0$. On $Ay=0$ the form is the restriction of $H_*+bA^\top A$. The inverse there is the old inverse projected by $I-UA$ on solutions and its transpose on loads. This works also with profiles fixed. All linear marks and source gradients kill $U$. Hence the leading Gaussian, its shift and the linear marks are independent of $\zeta$.
+
+Apply the estimates of Section~\ref{sec:protected} conditionally on $\zeta$. The bounded linear chart leaves the raw inverse, mixed block and full inverse within $P^{38},P^4,P^{86}$ by the margins there. The spin chart leaves profiles unchanged. On the shells $\|\zeta\|/\sqrt J$ is smaller than the inner radius and there is no quadratic cross term. Both sampled radii $P^{204},P^{91}$ cover the additional argument. In generating the polynomials scale $\zeta$ with the other fluctuations inside the analytic jets, leaving the real window outside. Its integral is at least $\exp(-O(n\log P))$ and the same volume divides the uniform relative errors. Parity now inverts $\zeta$ as well. These steps justify completion without inverting a singular Hessian.
+
+\emph{Which window moments survive?}
+Normalize the window by its volume. It is independent of the leading Gaussian and has covariance $s^2 I$ by sign and permutation symmetry, with $s^2\le4S^2$. Shift the remaining Gaussian by the ordinary mark sources. At second order in $J^{-1/2}$ the logarithm contains the mean of the second correction and half the centered square of the first. In the mean a fourth-degree source term has no fluctuation left. In the square the deterministic source cubic disappears on centering. The quadratic source terms are linear in the centered variables, so only their covariance can enter degree four. Likewise the first-order cubic uses only the mean, including in the shifted real phase comparison. The linear terms cancel or vanish as before. This degree argument uses no Gaussian pairing rule for the window.
+
+Write $j^b_{ij}$ for \eqref{eq:current} with the former Gaussian, $p_{ij}=a''(0)[Y_i,Y_j]$ and $g_{ij}=U^\top j^b_{ij}+bp_{ij}$. The plus sign removes the clamped cost contribution $-bA^\top p_{ij}$ since $AY_i=0$. The chart acceleration lies in $U$, killed by $H_*$ and all mark gradients. The old Gaussian in these same coordinates has covariance $I/b$ on the clamped slots. Thus the change per split of the scaled stationary fourth is
+\begin{equation}\label{eq:windowchange}
+ h^{-2}(s^2-1/b)\,g_{ij}^\top g_{kl}.
+\end{equation}
+On the harmonic complement of the detector patches Section~\ref{sec:roughdrive} bounds each current by $\slO(L^{-167/4})$. The added $bp_{ij}$ costs $\slO(bL^8)$ by \eqref{eq:costnorms}. On each compact patch the two bounds are $\slO(L^{-71/2})$ and $\slO(L^{-197/4})$. For the latter both waves are absent, so the projected correction costs $\slO(bL^{-12})$ by their local four-norms and the finite stencil collar. The first bound tolerates the global correction. Scalar covariance respects this orthogonal splitting. The powers in \eqref{eq:windowchange} are therefore at most $-1/2+\delta$ and $-7/4+\delta$, respectively.
+\end{proof}
+
+\paragraph{Matching the coefficient exactly.}
+For the product window put
+\[
+ m_\chi=\frac{\int_{\mathbb R}x^2\chi(x^2)\,\dd x}
+              {\int_{\mathbb R}\chi(x^2)\,\dd x}.
+\]
+Then $s^2=S^2m_\chi$. Taking $S=(bm_\chi)^{-1/2}$ makes \eqref{eq:windowchange} zero for every split already at the level of the stationary coefficient. The conditional integral has a different empty factor. This choice identifies the second moment as the relevant datum even though the log weight is constant at the origin.
+
+A covariance bound alone could mix two large components on distinct patches. Even a two-dimensional matrix with unit diagonal and off-diagonal $1/2$ would allow the power $L^{55+28-71}=L^{12}$ in that estimate. The proof also leaves a positive terminal precision and a tube of radius $O(\sqrt n S/\sqrt J)$. It supplies no comparison with the full unweighted aperture.
+
+\paragraph{Checks.}
+For both Appendices~\ref{sec:independent} and~\ref{sec:noextra} see \texttt{supplement/response\_checks.jl} at papers commit\par
+\noindent\texttt{9e45f19eeb76edb73b5ca2bc1ac8832cd20ea82c}.
