@@ -2,7 +2,7 @@
 
 These controls accompany *Graviton Scattering, Probe Entanglement and Binding Energy in Lorentzian EPRL Spin Foams*. They test finite identities, signs, distances, model examples and powers in the estimates. They do not evaluate the growing signed integral, establish uniform estimates or certify a joint geometric family.
 
-The analytical proofs in Appendices G–R require no additional programs. The archived controls predate them. For Appendices G–Q, use the nineteen entries below in the loop under Replay (9,514 assertions). The [review guide](review.md) gives the independent mathematical checks.
+The proofs in Appendices G–U are analytical. The original archive predates them. For Appendices G–Q, use the nineteen entries below in the loop under Replay (9,514 assertions). The [review guide](review.md) gives the independent mathematical checks.
 
 - For boundary and binding terms run `direct_exterior`, `joint_delay`, `earlier_shell`, `stack_tides`, `shell_vacuum` and `tidal_pair`.
 - For the two frequency sheets and covariance run `soft_fluctuations`, `soft_preparation`, `soft_quadratures`, `tidal_transfer`, `tidal_window` and `radiative_test`.
@@ -154,6 +154,57 @@ end
 ```
 
 </details>
+
+## Wave checks for Appendices S–U
+
+The proofs use the signed sum and its estimates. The programs check identities, examples and margins in those estimates. They cannot establish uniform control of the growing mesh or identify a physical gauge symmetry.
+
+Extract [wave-controls.zip](wave-controls.zip) separately, preserving the two sibling folders. SHA-256 is `e74189fbc1da897849ec24eb5eafc9126e581b6fd77fef1ef51f23bd851b0594`. From its `113-bulk-tensors` directory run the following with Julia 1.12.3 and its standard libraries.
+
+~~~sh
+julia --startup-file=no --threads=1 -O1 --check-bounds=yes past_clamp_check.jl
+julia --startup-file=no --threads=1 -O1 --check-bounds=yes counting_grid_check.jl
+julia --startup-file=no --threads=1 -O1 --check-bounds=yes response_release_check.jl
+~~~
+
+| Program | Assertions | Main checks |
+| --- | ---: | --- |
+| `past_clamp` | 2,430 | One-sided clamping, frame estimates and geometry |
+| `counting_grid` | 586 | Spin lattice, phases and boundary sectors |
+| `response_release` | 198 | Mixed response, detector losses, projected weights and the free terminal direction |
+
+The first two programs and their six dependencies are from research commit `a80b15e5a8a451da20765c2e3a32c063aecac62a`. The third is included here in full. Its adverse tests distinguish a cancellation on the pair from cancellation on each history. They also exhibit a motion left uncontrolled by the clamped projection.
+
+For the related prior checks, use the original [controls.zip](controls.zip) and the loop under Replay with the following replacement list.
+
+~~~julia
+programs = [
+    "driven_legs",
+    "forced_motion",
+    "driven_compatibility",
+    "collision_einstein",
+    "driven_tides",
+    "radiative_test",
+    "radiative_slice",
+    "entrance_readout",
+    "soft_preparation",
+    "soft_dynamics",
+    "soft_quadratures",
+    "tidal_transfer",
+    "driven_readout",
+    "tidal_window",
+    "triangle_current",
+    "laboratory_release",
+    "detector_split",
+    "end_loss",
+    "band_loss",
+    "selected_scattering",
+    "harmonic_tides",
+    "motion_slice",
+]
+~~~
+
+The 22 original programs passed 12,184 assertions. The three additional programs passed 3,214. These counts from 23 December 2026 include repeated test sets called by different entry points and overlap the earlier checks. Do not add the counts to the full archive total.
 
 ## Replay
 
