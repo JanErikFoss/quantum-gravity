@@ -1,0 +1,134 @@
+\clearpage
+\section{Testing the six pair forces by reciprocity}\label{sec:reciprocal}
+
+The remote packet changes the exchange through a vector of past spins. Each component could be small while the norm of the vector stays finite. We test all components together by applying an arbitrary unit force at the past. A second choice of force controls the spin norm in the entire region. Both arguments use linear fields in the last slot of the cubic.
+
+\begin{proposition}[Bulk and past response]\label{prop:pair}
+Use the calibrated preparation of Appendix~\ref{sec:gridreset} with the full weak weight. Allow cuts that preserve the uncharged jets, paired section and additive metric on the union. Let $j$ be any of the six forces in Estimate~\ref{req:four}, evaluated on the actual legs, including the ordered detector terms. Under the linear estimates below,
+\begin{equation}\label{eq:pairdual}
+ \|B R_0 j/h\|+M^{-3/2}\|R_0 j/h\|_{\rm spin}\slk L^{-47/100}.
+\end{equation}
+Thus $\|R_0 j\|_{\rm spin}\slk L^{803/100}$. Together with Lemma~\ref{lem:gridreset} this gives all of \eqref{eq:pairhyp}.
+\end{proposition}
+
+\paragraph{Linear inputs.}
+Keep the local pivots, graph, period, clearance and separated label conditions of Inputs~\ref{in:chart}--\ref{in:wave}. Use only the following wave comparisons here.
+\begin{enumerate}
+\item Use the uncharged trials of Section~\ref{sec:experiment} with the residual and collar tests of \prev{}, Proposition 16 and Appendix G.1. On $x_i=R'm_i$ require fit and profile errors $\slO(\eta)$, counting error $\slO(M^{3/2}\eta)$ modulo developments including the exit correction, $\|x_i\|_{\rm exp}\slk L^{29/2}$ and $\|Bx_i\|\slk\eta$. The expanded norm counts actual incoming samples. Keep the incident coefficients in the prediction.
+\item Require the linear frequency table of \prev{}, Proposition 17, on those legs and the reciprocal columns $R_0(\operatorname{Re}H_0)^{1/2}u$, $\|u\|\le1$. Include the nested buffers, hard completions, cone strips and conserved fixed-band trials there with lower scale $\mu$. Keep the actual late particular solution and the affine cancellations of Proposition 18 there.
+\end{enumerate}
+We do not assume an estimate on the response to a pair, the cancellation of the exterior contact against exchanges, or a lower bound on any measured signal.
+
+\begin{proof}
+Use the notation of Section~\ref{sec:pin}, with $H_0$ before the remote multiplier and both spin costs. Write $P_0=\operatorname{Re}H_0$. All spins are retained. After stationary elimination of private nonspin variables the reduced force is the transpose lift of $j$ because each external leg solves the private equations. The remaining private inverse contributes zero spin. Use the full stationary lift before taking the loss $\|P_0^{1/2}\cdot\|$.
+
+\emph{Interior.}
+Use the central spin mask of \prev{}, Appendix E, and put the ordered detector terms on this side. On dividing by $h$, the non-null solution and the local detector solution cost $\slO(h^{-1})$ and have rapid tails at $B$ before section projection. Indeed the former uses the separated inverse of Proposition 14 there, and the latter uses the smooth complementary pivot in the proof of Proposition 18. The projection subtracts a motion killed by $B$. A change of the weak weight in the local pivot costs at most $\slO(b/h)$ in the divided force. For the remaining divided rows $F$, Proposition 18 and Lemma 19 there give
+\[
+ \|F\|\slk h,\qquad \|P_0^{1/2}R_0 F\|\slk L^{-6/5}.
+\]
+These estimates use the two linear tables, with the ordered stencil only for a late leg. The profile marks are linear. The hard correction at mesh frequency $\xi$ costs $O(|\xi|^2+b)$, with $b/|\xi|^2\slk L^{-25}$ down to $|\xi|\asymp h L^{-1+\nu'}$ for small $\nu'>0$. On the bottom ball keep all ten metric columns without division. The original Gaussian controls $B$. The finite section estimate of Appendix~\ref{sec:gridreset} gives $\|R_0 F\|\slk M^{3/2}L^{-6/5}+M^2 h$.
+
+\emph{Reciprocal field.}
+On the exterior we use the bilinear transpose. For arbitrary $u,v$ in the unit balls of the selected and spin lists take
+\begin{equation}\label{eq:dualtest}
+ t=R_0(B^\top u+M^{-3/2}v),\qquad
+ H_0t=B^\top u+M^{-3/2}\Pi_0^\top v .
+\end{equation}
+The transpose projection preserves spin loads and fixes $B^\top u$. For the first source alone the real part gives loss squared at most $\|Bt\|$, bounded by the loss. For the second use $\|R_0\|\slk M^3$ and take the real part. Hence the combined loss is $\slO(1)$ and $\|t\|_{\rm exp}\slk M^{3/2}$ by transpose symmetry and the sample bound of Lemma~\ref{lem:gridreset}.
+
+Apply \prev{}, Appendices F--G, with the collar estimate of Lemma~\ref{lem:gridreset}. Use the following loss budgets $p$, distributed equation bounds $d_0$ and gradient bounds $K$.
+\[
+\begin{array}{c|ccc}
+ & p & d_0 & K=\sqrt M\,p\\ \hline
+ \text{incident error} &\eta=h\sqrt D& F_0=L^{-81/2}&K_i\asymp L^{-6}\\
+ t&1&M^{-3/2}&K_t=\sqrt M
+\end{array}
+\]
+The external weak force is $-b\D x_i$, of size $\slO(F_0)$. Both selected loads fit the private and angle errors. They miss the interior test cut clear of the past and the common variation through the future. Thus they contribute zero to $d_0$. Including the entire first load of \eqref{eq:dualtest} in $d_0$ would violate $\sqrt M d_0\lesssim p$.
+
+\emph{Motion terms.}
+Write $x_i=y_i+p_i'$ on the exterior, with $p_i'$ the motion cut clear of the central mask and marks as in \prev{}, Appendix G.3. Its velocity satisfies
+\[
+ \|V_i\|_\infty\slk A_i=K_i M^{1-2721/4000}\asymp L^{-963/800},\qquad
+ \|\nabla_{\rm mesh}V_i\|_2+M^{-1}\|V_i\|_2\slk M K_i
+\]
+by Lemma 23 there. Use the same bounds with $K_t$ on the reciprocal motion $p_t'$. The cutoff restoration uses the same section Gram matrix, since the weak force changes the equation alone.
+
+Let $T$ denote the uncharged phase cubic. Two motions give the row $H_0 d$ by flat stationarity. The acceleration has spin norm $\slO(A_i M K_i)$ by the product of velocity differences and $Bd=0$. Its divided pairing with $t$ costs $\slO(L^{-563/800})$. For a single motion use the transport $r$ of \prev{}, Appendix H.5. Then
+\begin{align}
+ |T[p_i',y_j,t]-r^\top H_0t|&\slk A_i(\eta+F_0 M^{3/2}),\label{eq:onemotion}\\
+ \|r\|_{\rm spin}&\slk h\sqrt D M K_i+A_i(\eta+K_i)+(h^2/D)M^2 K_i
+ \slk L^{-9/2}.\nonumber
+\end{align}
+Here are details of the change to the moving equation. In the auxiliary raw chart write $A_s,L_s,G_s$ for restriction, vertical lift and reduced Hessian on the flat path. Put $\bar y=A_0 y_j$ and $e=y_j-L_0\bar y$. Let $D_0$ sum the mixed derivatives of the flat fits on the internal star entries. Differentiating $H_0(s)L_s=A_s^\top G_s$ gives, with $r=L'_0\bar y+L_0D_0$,
+\[
+ T[p_i',y_j,\cdot]-H_0r
+ = A_0^\top(-G'_0\bar y-G_0D_0)-(A'_0)^\top G_0\bar y-H'_0 e .
+\]
+The flat parts in the first bracket cancel. The two fit errors cost $A_i\eta$ since the test has bounded loss and local equations. A flat test meets the internal equations of $y_j$. These and the vertical residual cost $F_0$. The prescribed marks are fixed. The selected triangle lies on the link of any incident moving star. All three of its edges stay fixed, so the differential of the nonlinear area remainder vanishes there along the whole path. Thus the selected covector also pulls back unchanged and $Br=0$. Freeze its actual coefficient when differentiating. This leaves the cost $A_i F_0\|t\|_{\rm exp}$ in \eqref{eq:onemotion}. For the spin bound compare adjacent fits with one affine realization. Translation cancels on the constant part. Its supremum is $\slO(h\sqrt D)$, the fit and error differences cost $\slO(\eta+K_i)$ in counting norm, and prediction differences cost $O(h^2/D)$ pointwise. This gives the three terms displayed above.
+
+Remove $p_t'$ last. Two fit errors cost $h^{-1}K_t M^{1-2721/4000}\eta^2\asymp L^{-563/800}$. In the one-fit term a velocity supremum times the full incident two-norm would allow growth as $L^{237/800}$. Keep the velocity inside the star sum of \prev{}, Appendix H.1. For the internal force $f_j$ the bound is
+\begin{equation}\label{eq:localpairwork}
+ h^{-1}\sum |V_t|\,|y_i|\,|f_j|
+ \slk h^{-1}(M K_t)L^{1/2} F_0\asymp L^{-7/2}.
+\end{equation}
+Indeed apply H\"older with exponents $4,4,2$ on the enlarged stencils. Korn and Sobolev give $\|V_t\|_4\slk M K_t$. The prediction has bounded supremum and spatial mass in laboratory units. The reconstructed error costs $K_i$ in four-norm and the terminal error costs $\eta$ in counting norm, giving $\|y_i\|_4\slk L^{1/2}$ including samples.
+
+\emph{The remaining volume.}
+Use the normalized samples $y_i=h(v_i+u_i)$ with prediction $v_i$ including the exit correction. Let $N$ be the complementary spin mask, identity elsewhere. Two predictions give rapid decay by separation. Two errors cost $K_i^2K_t L^{11/4}\asymp L^{-7/4}$ by the dyadic estimate of \prev{}, Appendix H.2. The acceleration of the matched smooth lifts has zero spin component. Its pairing with \eqref{eq:dualtest} vanishes even after removing the reciprocal motion. Thus for one prediction and one error Appendix J.1 there gives
+\[
+ h^{-1}T[h v_i,h u_j,N(t-p_t')]=\mathcal C(V,U,nW)+\slO(D^{-1/2}).
+\]
+Here $\mathcal C$ is the signed Einstein cubic of that comparison, $V$ the continuum prediction, $U,W$ the reconstructed error and reciprocal before terminal smoothing, and $n$ the continuum mask. We check the bounds used in this application.
+
+First $K_iK_t=D^{3/2}$. At past depth $a=D^{-2}$ the near profile costs $\slO(\sqrt{a/(\mu M)}\,K)$ and the outer gradient costs $\slO((\sqrt{DQ/M}+1/\sqrt{\mu a M})K)$ by Lemma~\ref{lem:gridreset}. These give the same terminal and mesh errors $\slO(D^{-13/10})$ as in Appendix J.1. Keep the two-profile term. On tilted planes the grid has slice and gradient norms $\slO(\mu^{-1/2})$ and $\slO(\mu^{1/2})$ per unit coefficient ball. Their product controls the radial trace in the wave weight since $\mu D$ grows. The two-profile term costs $h^{-1}D^{-1}\eta=D^{-1/2}$.
+
+Next the extra weak loads cost $F_0/h\le\eta$ and $M^{-3/2}/h\le1$ against test mass. They fit the respective $H^1$ budgets also in the common exit test with both open angles. The strip bounds follow from Lemmas 21--22 there. For the returning annuli use Appendix J.3 on both signs. The conserved probe costs $\slO(\sqrt D)$ on $t$. Its unsheared spin norm costs $\slO(D/h)$ and its selected trace is rapid by clearance. Thus the reverse work costs at most $\slO(M^{-3/2}D/h)$ up to rapid errors. For the incident error the extra work $F_0D/h$ fits $\eta$. The grid misses the fixed band to rapid accuracy. Removing profiles costs $\slO(p\sqrt{D/\mu})$. Propagating the adjoint electric test over length $O(D)$ costs $O(D)$ in $H^4$. Including the central commutator gives $\slO(D^{17/10}p)\slk D^{-4}K$ on either line. For the potential on the mask transition use section orthogonality to compact motions and the corrected period pairing. The cost $hD K_t+\sqrt{D/\mu}$ fits $D^{-4}K_t$ as well.
+
+Consequently the ordered volume bound of \prev{}, Section 8 and Appendix I, applies before the loss identity of Appendix J. With $\rho=D^{1/100}$ it gives
+\[
+ |\mathcal C(V,U,nW)|\slk K_i K_t D^{-2}\rho^3=D^{-47/100}.
+\]
+No square root is needed. Combine the interior and motion estimates and take the supremum over complex $u,v$ in \eqref{eq:dualtest}. This proves \eqref{eq:pairdual}.
+\end{proof}
+
+\subsection{Transferring the linear tests}\label{sec:pairtransfer}
+
+\begin{proposition}[The fixed calibrated union]\label{prop:pairtransfer}
+Use the actual two cubes and value grid of Section~\ref{sec:joint}, no squeeze, $\lambda=1$ and \eqref{eq:positive}. Keep the geometry, corrected spin metric, fixed stencils, matched phases and nested buffers of \prev{}, Appendices A and C--G, on the reassembled union. Require the same fixed ray clearances for the four labels and the interior test boxes of Proposition 17 there. Then the linear tests of Proposition~\ref{prop:pair} hold. This conclusion uses only $\|Bx_i\|\slk\eta$ at the selected past.
+\end{proposition}
+
+\begin{proof}
+\emph{Launch before either weight.}
+Write $y_i=R_0m_i$. Use the two rows of Section~\ref{sec:experiment} as trials $v_i$ for $\ii y_i$. The private and zero-profile tests of \prev{}, Appendix D.4, are unchanged, with the difference clamped through the common exit for the retarded trial. The incident trial uses both advanced histories. On the ket, subtraction of the intended electric reading leaves $q_A^\top d/2$ on a synthesized test, and on the bra it leaves zero, by the skew pairing of Section~\ref{sec:experiment}. Subtracting both advanced equations from the common one thus gives $\ii m_i$ on the incident slot. On the late ket trial the opposite frequency cancels the real precision. Use the same complex-linear extension of both real quadratures on the two copies.
+
+For clarity the error estimate here is stronger than convergence of the covariance. The lower cube and grid are disjoint in frequency from the fixed waves up to rapid tails. Their cross precision with the fixed profiles vanishes. On the original cube use the switch comparison in \prev{}, Appendix D.4. On \emph{all} profiles use the full symmetric phase, which gives the calibrated symmetric retarded pairing exactly at quadratic order. Replacing the switched lift by one with the same past data uses its clamped difference against the test reset, as in \eqref{eq:covskew}. By Lemma~\ref{lem:gridreset} the flux and the two interpolation errors on the unit coefficient ball cost at most
+\[
+ \slO\big(\eta^2 Q^{3/2}
+  +h^2\sqrt D(1+\sqrt{Q/T})+h^2\sqrt D\,Q^{3/2}\big)=o(\eta).
+\]
+Here the fixed lift has second derivative norm $O(\sqrt D)$ and the unit reset has second derivative norm $\slO(\sqrt D Q^{3/2})$. The strain error drops out by conservation. Thus $r=H_0v_i-\ii m_i$ satisfies the first residual test of Input~\ref{in:wave} with $a=a_{H_0}$. Testing on $\overline{\ii y_i-v_i}$ gives loss squared bounded by $\slO(\eta)$ times loss plus $\slO(\eta^2)$, since $H_0\bar z=2P_0\bar z-\overline{H_0z}$ on the private rows. The collar test costs $\slO(\eta)$ times gradient plus collar norm by the clamped flux comparison and the reset in Appendix~\ref{sec:gridreset}. The finite section bound gives projected error $\slO(M^{3/2}\eta)$. The exit correction uses only the common predicted field and the unchanged spin pairing.
+
+\emph{Changing the external inverse.}
+Now $\|y_i\|_{\rm exp}\slk L^{29/2}$ and $\|By_i\|\slk\eta$ since the predictions miss the selected list. The weak resolvent costs $\slO(b M^3 L^{29/2})=\slO(L^{9/2})$ in spin norm and $\slO(b M^{3/2}L^{29/2})=\slO(L^{-18})$ in loss. In \eqref{eq:wood} the coefficient of $R_b B^\top$ therefore costs $\slO(\eta)$. This map costs $\slO(M^{3/2})$ in spin and $O(1)$ in loss by the original Gaussian. The private spin equations acquire a weak force of size $\slO(F_0)$ and a selected past load of size $\slO(\eta)$. Thus the fit and profile errors still cost $\slO(\eta)$. Expanded samples fit by Lemma~\ref{lem:gridreset}. The laboratory error $hM^{3/2}\eta+\sqrt{hD}$ is $\slO(L^{-5})$.
+
+\emph{Frequency tests.}
+We detail the changes in \prev{}, Proposition 17. Its unit conserved probe on a spatially comparable annulus of radius $r$ has cost
+\[
+ b_r=\sqrt{D/r}\quad\text{on the prepared plateau},\qquad
+ b_r=h^{-1/2}\sqrt D/r\quad\text{below it}.
+\]
+Keep the clamped test on the lower transition. On the plateau synthesize by the adjoints of both windows, whose squared sum is one. Use the probe only where a fixed enlargement stays inside the plateau. The omitted translation kernels have rapid tails since $\mu D$ grows by a power up to logs. A grid overlap then requires $r\asymp\mu$. By the slice estimate of Lemma~\ref{lem:gridreset} the probe current against that reset costs $\slO(\sqrt{D/\mu})$, and the reset current against the probe costs $\slO(\sqrt\mu\,\sqrt D/r)$ by time integration. Both fit $b_r$. Below the plateau the reset bound $\slO(\sqrt{D/\mu})$ also fits the larger clamped cost. The two cube estimates add with logarithmic slack. The flux and interpolation bounds use the same upper frequency $Q$ and the unit reset bounds already proved.
+
+Consequently the probe residual costs $\slO(b_r)$ against unit loss and private equations. In reverse the selected load costs at most $\slO(\eta b_r)$ since the probe loss bounds its selected list. The distributed force costs $\slO(F_0(h^{-1}D/r+b_r))\slk\eta b_r$ by the sine kernel and collar correction. This yields the intermediate incident bounds $\slO(\eta b_r)$ and the unit reciprocal bounds $\slO(b_r)$ by transpose symmetry. The reciprocal equation has unit loss budget by the real part and bounded local rows by the local principal loss block. The bottom ball uses the section bounds. The upper row uses the same hinge angles and double curl as in Proposition 17 there.
+
+Finally the past force vanishes on the periodic buffers. Include the weak force in the periodic operator itself. For $r\ge L^{-1+\nu'}$ the extra scaled perturbation is $O(b/(hr)^2)$, and through $r=L^{9+\nu'/12}$,
+\[
+ h^2 r^3+b/(h^2 r)\slk L^{-1+\nu'/4}+L^{-26}.
+\]
+This is smaller than the strip width $L^{-1+\nu'}$. Above this range $b\ll(hr)^4$ near zero mesh frequency, so the original dissipative inverse and cutoff apply. The late particular stays on its fixed band. This completes the transfer.
+\end{proof}
+
+\paragraph{Which estimate is still needed?}
+Equation~\eqref{eq:pairdual} tests a \emph{quadratic} force on two waves. The explicit cost derivatives and the released motions in Section~\ref{sec:four} also use $\slO(L^{-21})$ on \emph{individual} waves and their local fits. One cannot get this stronger rate from the trial residual alone. For the scalar example $H_0=B=Y=1$ with zero weak weight, zero trial and load $\eta$, the trial error is $\eta$ and the updated reading is $\eta/2$. Its ratio to $L^{-21}$ grows as $L^{15/2}$. Joint transport of the contact and all exchanges and the separate driven radiation test also remain open.

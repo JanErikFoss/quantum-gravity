@@ -2,10 +2,52 @@
 
 These controls accompany *Graviton Scattering, Probe Entanglement and Binding Energy in Lorentzian EPRL Spin Foams*. They test finite identities, signs, distances, model examples and powers in the estimates. They do not evaluate the growing signed integral, establish uniform estimates or certify a joint geometric family.
 
-The analytical proofs in Appendices G–O require no additional programs. The archived controls predate them. For a shorter replay, use the twelve entries below in the loop under Replay (5,438 assertions). The [review guide](review.md) gives the independent mathematical checks.
+The analytical proofs in Appendices G–P require no additional programs. The archived controls predate them. For a shorter replay, use the seventeen entries below in the loop under Replay (9,085 assertions). The [review guide](review.md) gives the independent mathematical checks.
 
 - For boundary and binding terms run `direct_exterior`, `joint_delay`, `earlier_shell`, `stack_tides`, `shell_vacuum` and `tidal_pair`.
 - For the two frequency sheets and covariance run `soft_fluctuations`, `soft_preparation`, `soft_quadratures`, `tidal_transfer`, `tidal_window` and `radiative_test`.
+- For the two reciprocal tests run `driven_legs`, `forced_motion` and `selected_scattering` (2,782 assertions). The first checks the weak force powers, the second checks the moving lift and the third checks the original exchange algebra. The additional exact test below uses the new exponents.
+- For the launch and low-frequency extension run `soft_dynamics` and `soft_scattering` (865 assertions).
+
+<details>
+<summary>Check the reciprocal identity and the exponents in Appendix P (32 assertions)</summary>
+
+Run this block in Julia 1.12.3. Powers are scaled by 800. The third coordinate in the example represents a motion. The last assertion checks that Hermitian substitution would change the complex test.
+
+```julia
+using LinearAlgebra, Test
+@testset begin
+    # Powers in units of 1/800
+    H, S, eta, K, Z, G, F = 11200, 18000, -10800, -4800, 6000, 3837, -32400
+    A = K+G
+    @test H-S+A+12000+K == H+A+eta == H+Z+G+2eta == -563
+    @test H+A+F+S == -4163
+    @test H+Z+G+11600+F == 237
+    @test H+12000+Z+400+F == -2800
+    rate = K+Z-1600+24
+    @test rate == -376
+    @test S-H+rate == 6424
+    @test -44000+S+6424+H == -8376
+    @test 2rate == -752
+    for k in 1:6
+        C = Complex{Rational{BigInt}}
+        Z0 = C[1 0; 0 1; k 1]
+        W = C[1 0; 0 1; 0 0]
+        H0 = W*C[3+im im; im 2-im]*transpose(W)
+        R = Z0*inv(transpose(Z0)*H0*Z0)*transpose(Z0)
+        P = Z0*transpose(W)
+        B = C[1 0 0]
+        a = vec(transpose(B)) + C[1,2im,-3]/125
+        j = C[1+im,k-im,im]
+        @test H0*R*a == transpose(P)*a
+        @test transpose(P)*transpose(B) == transpose(B)
+        @test transpose(a)*R*j == transpose(j)*R*a
+        @test dot(a,R*j) != transpose(j)*R*a
+    end
+end
+```
+
+</details>
 
 ## Replay
 
