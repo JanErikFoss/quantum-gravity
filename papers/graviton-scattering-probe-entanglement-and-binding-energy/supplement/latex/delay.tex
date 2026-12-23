@@ -1,18 +1,21 @@
 \section{Measuring binding and radiation energy together}\label{sec:delay}
-Extend the mass exposure and advance the radiation pulse by the same interval. A sixth difference cancels their potentially larger mixed phase before taking the limit.
-
-Take $\omega_T=\beta*\mathbf1_{[0,T]}$ for a fixed smooth compact $\beta$ of unit integral. Write $F_T$ for the mass germ including \eqref{eq:material} with that window. Choose either the filtered source of Section~\ref{sec:mass} with $\alpha_T=\omega_T$, or the direct source of Section~\ref{sec:stress}. Keep the choice fixed on both arms. Use the earlier TT current $f$ of Section~\ref{sec:threshold} with $f_{-s}(t,x)=f(t+s,x)$, both pulses before the mass turns on. Take $T>|s|$ with room for the ramps, $a_*=\lambda_{\rm g}^{3/2}/\delta_*$ and $z/\gamma>0$.
+Extend the mass exposure and advance the wave by $s$. Use $F_T$ including \eqref{eq:material} with window $\omega_T=\beta*\mathbf1_{[0,T]}$ for smooth compact $\beta$ of integral one. Use filtered mass ($\alpha_T=\omega_T$) or direct mass throughout. Both TT pulses $f,f_{-s}$ of Section~\ref{sec:threshold} precede the mass. Take $T>|s|$ with room for the ramps, $a_*=\lambda_{\rm g}^{3/2}/\delta_*$ and $z/\gamma>0$.
 
 \begin{result}[The combined energy correction from seven settings]\label{th:delay}
-Use Proposition~\ref{prop:bothcov} with Proposition~\ref{prop:compact} for filtered mass or Proposition~\ref{prop:directcubic} for direct mass on the same product. More generally use Estimate~\ref{req:small} or~\ref{req:exterior} on mass, Estimate~\ref{req:gram} on radiation and the joint conditions of Appendix~\ref{sec:phases}. For $n=0,\ldots,6$ let $\Gamma_n(s)$ be the overlap in common empty units with bra and ket phase arguments respectively
+Use Proposition~\ref{prop:bothcov} with~\ref{prop:compact} (filtered) or~\ref{prop:directcubic} (direct) on the same uncut product. More generally use Estimate~\ref{req:small} or~\ref{req:exterior} for each mass window, Estimate~\ref{req:gram} for the TT currents and Appendix~\ref{sec:phases} jointly. Write $\Gamma(x,y,r)$ for the overlap in empty units with bra and ket arguments
 \[
- \sqrt J(n^2z F_T+n^3 a_* F_f),\qquad
- \sqrt J(n^2z F_{T+s}+n^3 a_* F_{f_{-s}}).
+ \sqrt J(yz F_T+r a_* F_f),\qquad
+ \sqrt J(xz F_{T+s}+r a_* F_{f_{-s}}).
 \]
-The bra is conjugated. Set $c_n=(-1)^{6-n}\binom6n$. Take the principal logarithm after forming the product. Then
+The bra is conjugated. Choose one list of $(x,y,r)$ with weights $w$ and divisor $N$.
+\begin{itemize}
+\item \emph{Separate exposures.} Use $(j,0,\sqrt3)$ and $(0,j,-\sqrt3)$, each with weights $3,-3,1$ for $j=1,2,3$, and the empty reference with weight $-2$. Take $N=6$.
+\item \emph{Matched exposures.} Use $(n^2,n^2,n^3)$ with $w=(-1)^{6-n}\binom6n$ for $0\le n\le6$ and $N=720$. Require also bounded mass cross pairings and mixed bra--ket mass coefficients of $A_3$ in \eqref{eq:shift} of order $o(\delta_*)$, as proved in Propositions~\ref{prop:compact} and~\ref{prop:directcubic}.
+\end{itemize}
+Take the principal log after multiplication. Then
 \begin{align}
- \mathcal L_{\delta_*}(s)&=\frac1{720\delta_*}
-       \operatorname{Log}\prod_{n=0}^6\Gamma_n(s)^{c_n}
+ \mathcal L_{\delta_*}(s)&=\frac1{N\delta_*}
+       \operatorname{Log}\prod\Gamma(x,y,r)^w
        \longrightarrow\mathcal L(s),\label{eq:jointdelay}\\
  \mathcal L(s)&=-\frac{\ii s z^3 E_2}{16\gamma^2}
  +\frac{z^3}{64\gamma^3}\int(e^{-\ii\sigma|q|s}-1)\dd\mu_f(q).\nonumber
@@ -24,14 +27,14 @@ Take $L\to\infty$ at fixed experiments and fixed $s$, remove the wave cutoff, ta
 \end{equation}
 \end{result}
 \begin{proof}
-By \eqref{eq:lossgraph} and Lemma~\ref{lem:phases} the real quadratic is bounded below by $-C P^{131/15}$. The pure pairings are bounded, so sums and differences bound the real mixed entries by $O(P^{131/15})$. Thus \eqref{eq:shift} applies on the full rectangle. At strength $a_*$ the real mixed exponent is $o(1)$ and the fringes stay away from zero.
+The pure quadratic terms are bounded. Apply the lower bound $-CP^{131/15}$ from the proof of Lemma~\ref{lem:phases} to sums and differences to bound the real cross terms by $O(P^{131/15})$. Thus \eqref{eq:shift} applies and the fringes stay away from zero since $a_*P^{131/15}\to0$.
 
-The sixth difference kills degrees below six and gives $720$ on $n^6$. The Gaussian log has degrees four (mass), five (mixed) and six (radiation). Even the imaginary mixed term cancels exactly. In \eqref{eq:shift} the linear correction has degrees two and three. The cubic has degrees six to nine, with only pure mass at six. Higher degrees contain $a_*$ and have coefficients before substitution $O(P^{-1400})$ by polarization. Taking the log of the bracket adds $O(P^{-2800})$. Both errors vanish after scaling since
+In both lists $\sum w$ annihilates constants, linear terms and all quadratics except $r^2$. It gives $N$ on each of $r^2,x^3,y^3$, by the sixth difference or direct summation. Thus even the imaginary mass--wave pairing cancels. Mixed mass cubics vanish pointwise on the separate list. The matched list gives $N$ on both, hence the extra condition. Cubics involving radiation cost $O(a_*P^{-1400})$ by polarization. Taking the log of the bracket adds $O(P^{-2800})$. Both errors vanish after scaling since
 \[
  a_*^2=\frac{z^3\delta_*}{64\gamma^3},\qquad
  P^{-1400}/\sqrt{\delta_*}\to0,\qquad P^{-2800}/\delta_*\to0 .
 \]
-Combine exponentials before choosing a branch. The surviving exponent is $O(\delta_*)$. By translation invariance the radiation terms after division by $720$ give $a_*^2(C(-s)-C(0))$ in the limit to this order.
+By \eqref{eq:gramreal} and translation invariance the two wave self terms give $-C(0)$ and the cross term $C(-s)$ after removing $Na_*^2$, up to $o(1)$. The combined exponent is $O(\delta_*)$, so the principal log recovers it.
 
 Write $B_R(T)$ or $B_S(T)$ for the coefficient of $\ii\delta_*$ on a unit mass ket after refinement. We need its increment over $s$, since a time average would miss endpoint terms. For filtered mass the multiplier of Estimate~\ref{req:small} is polynomial and the contact instantaneous. Disjoint ramps give translation-independent endpoint integrals. Hence the increment is exactly $s$ times the plateau rate, tending to $-sE_2/(16\gamma^2)$ by Theorem~\ref{th:mass}.
 

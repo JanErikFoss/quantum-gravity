@@ -4,7 +4,7 @@
 \section{What changes when the terminal weight is removed?}\label{sec:counted}
 Summing every exit still leaves a choice of weights on histories. We first compare the actual output vectors. Then we give a separate test for agreement of a single connected interaction.
 
-\subsection{A bound from one weighted history}\label{sec:oneweighted}
+\subsection{Distinguishing the two states by their exit spins}\label{sec:oneweighted}
 Use the uncut family of Propositions~\ref{prop:zeroweight} and~\ref{prop:noextra} with $Y=0$ in \eqref{eq:positive}, $z=0$ in \eqref{eq:transverse}, $b=c_0 L^{-55}$ and $J=P^{4000}$. Use the same raw spin plateaus of width $P^{-10}$, both quadratures and the parallel phase alone. On a single history write $U,W$ for $D_s$-orthonormal spin lifts of the clamped motions and their minimum energy complements. In the single-owner chart set
 \[
  c=U^\top D_s u,\qquad w=W^\top D_s u,\qquad r=\dim w\asymp M^3 .
@@ -17,12 +17,16 @@ Choose the color perturbations of Appendix~\ref{sec:positive} generically in the
 \begin{equation}\label{eq:capread}
  \|w\|\le C M^{3/2}\|C_{\rm out}w\|\le P^8\|C_{\rm out}w\|.
 \end{equation}
-Use counting norms with the rim fixed. The following conclusion also holds for any permitted palette satisfying the weaker $P^8$ bound. Put $N_t=\|Y_t\|^2$ and $\mathcal F=|\langle Y_0,Y_b\rangle|^2/(N_0N_b)$. Then for large $P$ both norms are positive and
+Use counting norms with the rim fixed. The following conclusions also hold for any permitted palette satisfying the weaker $P^8$ bound. Put $N_t=\|Y_t\|^2$ and $\mathcal F=|\langle Y_0,Y_b\rangle|^2/(N_0N_b)$. Then for large $P$ both norms are positive and
 \begin{equation}\label{eq:exitfid}
  \log\mathcal F=\log(N_b/N_0)+r\log 2+o(r)
         \le -50r\log P+o(r).
 \end{equation}
-In particular the two unit vectors become orthogonal although $b\to0$. The norm ratio uses fixed amplitude conventions. It has no assigned preparation probability.
+The unit vectors thus become orthogonal although $b\to0$. In fact the measured spins alone distinguish them. For $y=j_{\rm out}/J-s_{\rm ref}$ on free exit triangles let $D$ be the event $J\|y\|^2\le P^{76}$. In the normalized spin laws,
+\[
+ \Pr_b(D^c)=O(P^{-11}),\qquad \Pr_0(D)\le P^{-13r}.
+\]
+The norm ratio has no assigned preparation probability.
 \end{proposition}
 
 \begin{proof}
@@ -68,6 +72,22 @@ With the same positive factor $C_P$, integration of the common motion therefore 
  N_t=C_P(\pi/(Jt))^{r/2}\exp(o(r)).
 \end{equation}
 At $t=a$, Cauchy--Schwarz gives $N_0\ge C_P(4\pi/(Ja))^{r/2}\exp(o(r))$. At $t=b$ use both formulas to obtain \eqref{eq:exitfid}.
+
+\emph{Measured spins.} Insert a diagonal test on the ket output before the common resolution. Integrating the common center and phase restores exactly the spin count with that test once. For $Y_b$ the two linear marks $\sqrt J y_i$ have second moment $O(P^{50})$ uniformly per slot by the full inverse bound above. Indeed their leading contraction uses unit rows, and all higher orders are $o(1)$ by the same completion (two marks cost at most $P^{260}$ on the final circle). Sum over $O(P^{15})$ slots and use Markov's inequality.
+
+For $Y_0$ use the least-squares left inverse $Z$ of $C_{\rm out}$. Insert $G=\exp(-J\tau\|Zy\|^2/2)$ on the ket, $\tau=P^{-92}$. On $D$, $G\ge e^{-1/2}$ by \eqref{eq:capread}. The one-sided proof applies with $Zy$ replacing $w_+$. Indeed $\tau P^{320}\gg P^{201}$ and $\tau\|Z\|^2\le P^{-76}$. On the tested set
+\[
+ \|Zy-w_+\|\lesssim P^8(P^{-10}\|l_+\|+M^5\sigma).
+\]
+Absorb as before, then use the common center to localize the other history.
+
+In the quadratic form $Zy$ reads the common minimum coordinate with derivative $I$ and kills the clamped motions. Its remaining row of norm $O(P^8)$ gives a unit determinant shear along the common nulls. Thus the fixed-profile inverse costs $O(P^{16}(\tau^{-1}+P^{19}))<P^{165}$. Apply \prev{}, Proposition 12 in the original coordinates. The new factor has a nonnegative quadratic cost with bounded Hessian and no higher jets. Only the leading determinant needs the shear. Hence
+\[
+ N_0\mathbb E_0 G=C_P(2\pi/(J\tau))^{r/2}(1+o(1)).
+\]
+Division by the lower bound at $a$ gives $\Pr_0(D)\le (a/(2\tau))^{r/2}\exp(o(r))\le P^{-13r}$ since $a/\tau=c_0 P^{-79/3}$.
+
+This bounds the cost of selecting outcomes from the unweighted spin count. Suppose acceptance leaves the reported spins unchanged and the conditional law approaches $\Pr_b$ in total variation. Its conditional probability of $D$ tends to one. The acceptance probability is therefore at most $(1+o(1))P^{-13r}$. The preparation probability itself is unknown.
 \end{proof}
 
 \subsection{A test for the interaction on the full count}\label{sec:pooled}
@@ -127,4 +147,4 @@ To prove the bound, take a rational basis $1,\alpha_1,\ldots,\alpha_b$ for the s
 Divide \eqref{eq:pooled} minus $\E$ by $J_0 V/h^2$ and take real parts. Success requires $|J/J_0+p_P(u)|\le(t+o(1))/c$ for a polynomial of degree at most two on each full-dimensional cell. Along a subsequence attaining the upper limit, pass to further subsequences so each coefficient vector converges or diverges in norm with a convergent unit direction. In the first case the limiting closed strip has length at most $2t/c$ in the first coordinate at every $u$. In the second, success is confined to shrinking neighborhoods of the zero set of a nonzero polynomial, of measure zero. Both bounds follow by first using fixed closed enlargements and then shrinking them. For a moving list the conclusion can fail even algebraically. With $a=1+1/(5J_0)$, the error $q=-J/(5J_0)$ lets $5q$ cancel $J/J_0$ at every scale.
 
 \paragraph{Checks.}
-The \href{https://github.com/JanErikFoss/quantum-gravity/tree/d59c59efdec7617ad7e6434ab5703ec43c09c867/papers/graviton-scattering-probe-entanglement-and-binding-energy/supplement/response_checks.jl}{companion calculations} check the local rank and a planar failure, the cap lift, mixed determinants, pooling and rim arithmetic. They do not test the uniform expansion in Input~\ref{in:moving}.
+The \href{https://github.com/JanErikFoss/quantum-gravity/blob/f026ae865e1e07f5a133da3a80b0c4f031e20acc/papers/graviton-scattering-probe-entanglement-and-binding-energy/supplement/response_checks.jl}{companion calculations} check the local rank and a planar failure, the cap lift, the measured shear, pooling and rim arithmetic. They do not test the uniform expansion in Input~\ref{in:moving}.

@@ -1,6 +1,6 @@
 # Graviton Scattering, Probe Entanglement and Binding Energy in Lorentzian EPRL Spin Foams
 
-Jan Erik Sola Foss · 23 December 2026 · 144 pages · Draft for mathematical review
+Jan Erik Sola Foss · 24 December 2026 · 145 pages · Draft for mathematical review
 
 **[Read the manuscript](graviton-scattering-probe-entanglement-and-binding-energy-in-lorentzian-eprl-spin-foams.pdf)** · [Review guide](supplement/review.md) · [Reproduce the checks](supplement/README.md) · [LaTeX](supplement/latex/graviton-scattering-probe-entanglement-and-binding-energy-in-lorentzian-eprl-spin-foams.tex)
 
@@ -15,7 +15,7 @@ On the embedded mesh family, a single incoming state works for the wave, Bell an
 | 25–30 | Can the field entangle two probes? | Theorem C gives a limiting Bell–CHSH expectation above 2.55 and a separable spacelike control. |
 | 30–35 | What contributes to mass? | Theorem D matches two binding corrections to the ADM energy of a relaxed elastic body. |
 | 35–38 | What can an exterior probe distinguish? | Two bodies can agree in binding energy at the tested orders and still differ in tidal response. |
-| 38–39 | Can we measure binding and radiation together? | Theorem E isolates the combined coefficient from seven settings of one external delay. |
+| 38–39 | Can we measure binding and radiation together? | Theorem E gives two seven-setting measurements. Separate exposures avoid an assumption about the mixed cubic. |
 | 40 | What remains open? | Scope and assumptions for each result |
 | 41–59 | How do the boundary and composition arguments work? | Appendices A–E give the separate scattering proofs. Appendix F covers position measurements and recovery. |
 | 59–60 | Why do the local vertices agree with Einstein gravity? | Proposition 13 derives the coefficients from the linearized hinge identity and changes of flat coordinates. |
@@ -46,8 +46,8 @@ On the embedded mesh family, a single incoming state works for the wave, Bell an
 | 132–134 | What does a lower bound on the wave energy imply? | Proposition 39 bounds the chance of observing many quanta. When the excess is invariant under one nonzero time shift, this forces the vacuum law on the band. |
 | 134–136 | What must a clock demonstrate? | Proposition 40 gives a short time interval test. Equations (Z.8) and (Z.9) bound the required linear drive and give a bounded occupation measurement. |
 | 136–138 | Can a material clock supply this evolution? | Section Z.6 shows how four overlaps distinguish a change of material phase from a translation of the waves, even for pulses spread over many copies. |
-| 139–141 | How much does the terminal weight change the state? | Proposition 41 derives the exit area bound for generic allowed perturbations and proves asymptotic orthogonality of the normalized outputs. |
-| 141–143 | Could the two outputs give the same interaction? | Input 8 specifies additional moment estimates. Under those estimates a surviving pair contribution cannot be hidden by nearest rounding on a positive fraction of scales with fixed rim types. A single scale can be exceptional. |
+| 139–142 | How much does the terminal weight change the state? | Proposition 41 proves that the output states become orthogonal and that a single test of the exit spins distinguishes them with vanishing error. It also bounds the chance of reproducing the weighted spin distribution by keeping selected records. |
+| 142–144 | Could the two outputs give the same interaction? | Input 8 specifies additional moment estimates. Under those estimates a surviving pair contribution cannot be hidden by nearest rounding on a positive fraction of scales with fixed rim types. A single scale can be exceptional. |
 
 The common preparation in Appendix X retains the prescribed free spectrum, both quadratures, parallel transport, positive past width, the full curvature grid and the specified geometry and sewing. The key estimate controls the phase change against the actual exit response. The bound on the whole phase alone would be too weak. Appendix W also allows changes to the width outside a subspace chosen for a fixed list of measurements.
 
@@ -55,7 +55,7 @@ Appendix Y delays the entire preparation. Appendix Z tests a time evolution on t
 
 The sources vary across experiments. The probe couplings, material law and clock are prescribed. The Einstein interaction is derived with a positive Gaussian precision on terminal displacements, including the shared exit. The comparison in Appendix AA keeps the interior precision fixed. Interior displacements remain confined to a shrinking tube in spin ratios. Dynamical vacuum selection, physical unitarity, preparation probability and a finite-coupling continuum limit remain open.
 
-The [fixed supplement](https://github.com/JanErikFoss/quantum-gravity/tree/d59c59efdec7617ad7e6434ab5703ec43c09c867/papers/graviton-scattering-probe-entanglement-and-binding-energy/supplement) contains 98 Julia entry points. Three more in [wave-controls.zip](supplement/wave-controls.zip) cover Appendices S–U. The [replay guide](supplement/README.md) includes the exact checks for Appendices V–AA. The tests check finite calculations and do not certify the asymptotic hypotheses. The [incoming-state manuscript](https://github.com/JanErikFoss/quantum-gravity/tree/d73cda89f36a140a52d60a46bfb16cd2cf7079b0/papers/einstein-four-wave-scattering) is an earlier draft. The [fixed-mean preprint](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-einstein-four-wave-interactionv2) remains separate.
+The [fixed supplement](https://github.com/JanErikFoss/quantum-gravity/tree/f026ae865e1e07f5a133da3a80b0c4f031e20acc/papers/graviton-scattering-probe-entanglement-and-binding-energy/supplement) contains 98 Julia entry points. Three more in [wave-controls.zip](supplement/wave-controls.zip) cover Appendices S–U. The [replay guide](supplement/README.md) includes the exact checks for Appendices V–AA. The tests check finite calculations and do not certify the asymptotic hypotheses. The [incoming-state manuscript](https://github.com/JanErikFoss/quantum-gravity/tree/d73cda89f36a140a52d60a46bfb16cd2cf7079b0/papers/einstein-four-wave-scattering) is an earlier draft. The [fixed-mean preprint](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-einstein-four-wave-interactionv2) remains separate.
 
 ## Rebuild the PDF
 

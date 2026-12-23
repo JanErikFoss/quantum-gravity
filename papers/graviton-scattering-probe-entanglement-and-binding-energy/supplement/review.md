@@ -189,6 +189,8 @@ The original wave arguments use research revision `551814b22b85d5a6291a10305ec12
 | Z.6 | R2831 at `91f8b65c4891728589ac92b53dd1f8f5994e6192` | Two-scale comparison and many-copy wave overlap |
 | Z.6 | R2832 at `b7419438cf0c39afe4c9a85c64973338fbfff8fe` | Fixed rank test with growing gain |
 | Z.6 | R2834 at `8cd8253efab1f58ffcae6bdb42529597f6dccfb5` | Transfer to the common preparation and flat windows |
+| 12 | R2939 at `aff1eca4efa65395b6c7f5f78285ac1516f5f94b` | Separate exposures, mixed cubic obstruction and the conditions on the matched list |
+| AA.1 | R2941 at `5140f411c22ff9e4d6b78aa59499c668bcc4308f` | Exit spin decision and acceptance bound using the reference comparison alone |
 | AA.1 | R2844 at `034f9b49de159cab52da7c3d85aa60429000acb8` and R2935 at `c3c2d7257d29200a483044debe01d6b2192f97c8` | One-sided comparison, exit rigidity and extension. The Euclidean input is [Proposition 6 and Lemma 20](https://arxiv.org/pdf/2503.01647v2) at dimension four. |
 | AA.2 | R2841 at `9c5647baa98690aaf28623d8d2fa8cb5bec5a984` and R2928 at `cc05b6fcadd0a44f34643ca6bdf58dbdb18e9bc4` | Conditional moving-family reduction, integer rim comparison and nearest-scale test |
 | F | R2414, R2421, R2433–R2440 | Recorded positions, limits of reconstruction and recovery after classical feedback |
