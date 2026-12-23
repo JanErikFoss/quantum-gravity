@@ -421,3 +421,99 @@ end
         end
     end
 end
+
+@testset "common displacement, pooled orders and integer rim settings" begin
+    # A transverse variable x and r common coordinates d have w± = d ± A*x.
+    # Integrate d by Schur elimination and compare to the full determinants.
+    for r in 1:4
+        A = Rational{BigInt}[i//(i+j) for i in 1:r, j in 1:2]
+        Id = Matrix{Rational{BigInt}}(I, r, r)
+        H = Rational{BigInt}[3 1; 1 2]
+        Hp = [zeros(eltype(A),r,r+2); zeros(eltype(A),2,r) H]
+        Wp, Wm = [Id A], [Id -A]
+        for b in (1//7,1//47)
+            mixed = Hp + b * Wp' * Wp
+            both = mixed + b * Wm' * Wm
+            @test det(mixed) == b^r * det(H)
+            @test det(both) == (2b)^r * det(H + 2b*A'*A)
+            @test det(both)/det(mixed) >= 2^r
+        end
+    end
+
+    # For zero conditional means K4 = mean(conditional K4) + three
+    # covariances. The mixing products carry no complex conjugation.
+    splits = ((1,2),(3,4),(5,6))
+    B = Complex{Rational{BigInt}}[1+im 2 3 4 0 2; 2 1-im 3+im -2 1 7; 0 1 -1 2im 3 0]
+    D = reverse(B,dims=2)
+    p = Rational{BigInt}[1,2,4] ./ 7
+    ell = Rational{BigInt}[2,-3,4]
+    Q = Rational{BigInt}[2,5,-2]
+    mean0(x) = sum(p .* x)
+    centered(x) = x .- mean0(x)
+    V = sum(mean0(centered(B[:,i]).*centered(B[:,j])) for (i,j) in splits)
+    H2 = mean0(Q) + sum(mean0(centered(D[:,i]).*centered(B[:,j]) +
+                                      centered(B[:,i]).*centered(D[:,j]) +
+                                      centered(ell).*centered(B[:,i]).*centered(B[:,j]))
+                          for (i,j) in splits)
+    @test !isreal(V)
+    # Compute the numerator of the ordinary fourth times the squared
+    # empty mass at x=1/J. Recover its linear jet by exact interpolation.
+    function numerator(x)
+        pair = B .+ x .* D
+        mass = p .* (1 .+ x .* ell)
+        avg(z) = sum(mass .* z)
+        m4 = x .* Q + sum(pair[:,i].*pair[:,j] for (i,j) in splits)
+        sum(mass)*avg(m4) - sum(avg(pair[:,i])*avg(pair[:,j]) for (i,j) in splits)
+    end
+    grid = Rational{BigInt}[0,1//31,2//31,3//31,4//31]
+    coeff = [x^k for x in grid, k in 0:4] \ numerator.(grid)
+    @test coeff[1] == V
+    @test coeff[2] - 2mean0(ell)*coeff[1] == H2
+    @test numerator(1//13) == sum(c*(1//13)^(i-1) for (i,c) in enumerate(coeff))
+
+    function rimlaw(a,m,v)
+        t = m-a
+        return ((v+t^2-t)/2,1-v-t^2,(v+t^2+t)/2)
+    end
+    for a in (-1//2,-1//7,0//1,1//2), m in (-1//4,0//1,1//4), v in (1//3,2//5)
+        law = rimlaw(a,m,v)
+        @test minimum(law) >= 0 && sum(law) == 1
+        @test sum(law[i+2]*(i+a) for i in -1:1) == m
+        @test sum(law[i+2]*(i+a-m)^2 for i in -1:1) == v
+    end
+    poly(q) = 4 + 7q[1] - 8q[2] + 9q[1]^2 + 2im*q[1]*q[2] - q[2]^2
+    a1,a2 = (1//2,-1//3), (0//1,1//3)
+    function setting(J,a,m,v)
+        u,w = rimlaw.(a,m,v)
+        sum(u[i+2]*w[j+2]*(J*V+poly(a .+ (i,j))) for i in -1:1,j in -1:1)
+    end
+    function corrected(J,a,m)
+        6setting(J,a,m,1//3)-5setting(J,a,m,2//5)
+    end
+    for m in ((0//1,0//1),(-1//4,1//4),(1//7,1//8))
+        @test corrected(14,a2,m) == 14V + poly(m)
+        @test corrected(14,a2,m) - corrected(7,a1,m) == 7V
+        @test setting(14,a2,m,1//3)-setting(7,a1,m,1//3) == 7V
+    end
+    @test 7V + poly(a2)-poly(a1) != 7V
+    @test 20 + 3*364 + 500 < 2000 && 43 + 300 + 364 + 500 < 2000
+    @test 20 + 3*90 + 1500 < 2000 && 43 + 300 + 90 + 1500 < 2000
+    @test 4010 + 4*130 < 4*1500 && 4000 + 4*130 - 2*1500 == 1520
+    @test 15 - 55//3 < 0 && 2000 - 10 - 55//6 > 0
+end
+
+@testset "one exit efficiency and the normalized fourth" begin
+    # Two possible records, only the singleton ket derivatives nonzero.
+    # The first three contractions vanish, while the fourth survives.
+    a = [1//2,-1//2]
+    K = [-6*a[i]*a[j]*a[k]*a[l] for i in 1:2,j in 1:2,k in 1:2,l in 1:2]
+    @test sum(abs,K) == 6
+    @test all(iszero,sum(K,dims=4))
+    for n in (2,7,31)
+        w = [1+1//n,1-1//n] ./ (1+1//n)
+        denom = sum(w)/2
+        @test 1 >= maximum(w) >= minimum(w) > 0
+        @test -6n^4*(sum(a.*w)/denom)^4 == -6
+        @test n^4*sum(K[I]*prod(w[i] for i in Tuple(I)) for I in CartesianIndices(K))/denom^4 == -6
+    end
+end
