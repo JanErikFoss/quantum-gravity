@@ -155,3 +155,74 @@ end
     @test dot([1,0],A*[0,1])==1//2
     @test -71+55+28==12
 end
+
+# Fixed-band selection. These are finite algebraic controls at exact precision.
+@testset "Delayed preparations on two histories" begin
+    T = Complex{Rational{BigInt}}
+    for m in 1:4
+        I1 = Matrix{T}(I,m,m)
+        I2 = Matrix{T}(I,2m,2m)
+        Z = zeros(T,m,m)
+        omega = [Z -I1; I1 Z]/2
+        q = [I1; im*I1]
+        E = [im*q zero(q); zero(q) -im*conj(q)]/2
+        Sigma = [Z I1; I1 Z]
+        for k in 1:3
+            # The positive loss on differences need not respect quadratures.
+            b = T[(i+2*j+k*i*j)//17 for i=1:2m, j=1:2m]
+            R = b'*b + k*I2/7
+            H = [I2/4+R -R+im*omega/2; -R-im*omega/2 I2/4+R]
+            @test transpose(E)*(H\E) == Sigma
+            K = T[(i+j+im*(i*j-k))//(24*m^2) for i=1:m, j=1:m]
+            D = Diagonal(T[(T(3+4im)/5)^(j+k) for j=1:m])
+            W = D*K*D
+            for A in (K,W), B in (K,W)
+                tilt = [A Z; Z conj(B)]
+                changed = H-E*tilt*transpose(E)
+                @test det(changed)/det(H) == det(I1-B'*A)
+                @test transpose(E)*(changed\E) == (I2-Sigma*tilt)\Sigma
+            end
+            gap = W-K
+            lhs = (I1-K'*W)*inv(I1-W'*W)*(I1-W'*K)
+            rhs = I1-K'*K + gap'*inv(I1-W*W')*gap
+            @test lhs == rhs
+            visibility4 = det(I1-K'*K)*det(I1-W'*W)/abs2(det(I1-K'*W))
+            @test isreal(visibility4) && 0 < real(visibility4) <= inv(1+sum(abs2,gap))
+            # Sum the excess for a pair of quarter-cycle labels, cancel the
+            # anomalous terms, then compare against the positive occupation.
+            tilt = [K Z; Z conj(K)]
+            response = tilt*inv(I2-Sigma*tilt)
+            N = K*K' * inv(I1-K*K')
+            a = T[(j+im*k)//(2*m) for j=1:m]
+            excess(x) = transpose([conj(x);x])*response*[conj(x);x]
+            @test excess(a)+excess(im*a) == 4*dot(a,N*a)
+            @test real(dot(a,N*a)) >= sum(abs2,K'*a)
+        end
+    end
+end
+
+@testset "Delay and resonance controls" begin
+    T = Complex{Rational{BigInt}}
+    # Four discrete translates. The sum is the frame operator on four bins.
+    a = T[1,2im,-3,4-im]/6
+    U = Diagonal(T[1,im,-1,-im])
+    B = hcat([U^j*a for j=0:3]...)
+    @test B*B' == 4*Diagonal(abs2.(a))
+    for n in 1:6
+        z = T(n+im)/T(n-im)
+        w = T(2*n+im)/T(2*n-im)
+        g = n//(2*n+1)
+        K = T[0 g;g 0]
+        D = Diagonal(T[z,conj(z)])
+        @test D*K*D == K
+        @test K*K' == g^2*I
+        @test sum(abs2,D*K*D-K) == 0
+        D2 = Diagonal(T[z,w])
+        @test sum(abs2,D2*K*D2-K) == abs2(z*w-1)*2*g^2 > 0
+        # A pair of alternating phases has zero coarse anomalous term.
+        pair = Diagonal(T[g,-g])
+        u = T[1,1]
+        @test dot(u,pair*u) == 0
+        @test dot(u,pair*pair'*u) == 2*g^2
+    end
+end
