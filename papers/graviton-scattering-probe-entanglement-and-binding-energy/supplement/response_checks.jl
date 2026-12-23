@@ -226,3 +226,39 @@ end
         @test dot(u,pair*pair'*u) == 2*g^2
     end
 end
+
+@testset "Coherent combinations and mixed occupation" begin
+    T = Complex{Rational{BigInt}}
+    # A and B are two different incident lists. The rectangular pairing
+    # maps A coordinates to B coordinates without a shared orthogonal basis.
+    for m=1:3, n=1:3, k=1:2
+        K = T[(i+j+im*(k-i*j))//(20*m^2) for i=1:m, j=1:m]
+        H = T[(i*j-k+im*(i+j))//(20*n^2) for i=1:n, j=1:n]
+        C = T[(i+j+im*k)//(10*m*n) for i=1:n, j=1:m]
+        x = T[(k+im*i)//(4*m) for i=1:m]
+        y = T[(i-im*k)//(5*n) for i=1:n]
+        R = [K zeros(T,m,n); zeros(T,n,m) conj(H)]
+        S = [zero(K) transpose(C); C zero(H)]
+        W = R*inv(I-S*R)
+        a,b = [conj(x);y], [-im*conj(x);im*y]
+        d = transpose(a)*W*a+transpose(b)*W*b
+        # The extra ket column creates the tested label before a second
+        # ket insertion. Direct Gaussian inversion tests the bra orientation.
+        E = hcat(C,y)
+        S1 = [zeros(T,m+1,m+1) transpose(E); E zero(H)]
+        R1 = zeros(T,m+n+1,m+n+1)
+        R1[1:m,1:m] = K
+        R1[m+2:end,m+2:end] = conj(H)
+        G = (I-S1*R1)\S1
+        @test d == 4*transpose(G[m+1,1:m])*K*conj(x)
+        @test d == 4*transpose(conj(x))*K*transpose(C)*conj(H)*((I-C*K*transpose(C)*conj(H))\y)
+    end
+    # One delayed partner can be close, while the others must be distant.
+    for n=1:8
+        phases = [T(n+im*k)/T(n-im*k) for k=0:6]
+        g2 = minimum(abs2(x-y) for x=phases, y=phases if x!=y)
+        for p in (T(0), T(1), phases[3], (phases[1]+phases[2])/2)
+            @test count(z -> 4abs2(p-z)<g2, phases) <= 1
+        end
+    end
+end
