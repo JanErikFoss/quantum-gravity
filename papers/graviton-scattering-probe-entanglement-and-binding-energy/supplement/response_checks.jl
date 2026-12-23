@@ -517,3 +517,88 @@ end
         @test n^4*sum(K[I]*prod(w[i] for i in Tuple(I)) for I in CartesianIndices(K))/denom^4 == -6
     end
 end
+
+@testset "Exit area rank and the two-pole lift" begin
+    # Squared areas on the cone over the tetrahedral sphere. Use mesh units.
+    function triangle_rows(X, signature)
+        metric = Diagonal(signature)
+        row = zeros(eltype(X),10,20)
+        r = 0
+        for i in 1:3, j in i+1:4, k in j+1:5
+            r += 1
+            a = X[:,j]-X[:,i]
+            b = X[:,k]-X[:,i]
+            u, v = metric*a, metric*b
+            # Derivatives of half the 2 by 2 Gram determinant.
+            da = dot(b,v)*u-dot(a,v)*v
+            db = dot(a,u)*v-dot(a,v)*u
+            row[r,4j-3:4j] = da
+            row[r,4k-3:4k] = db
+            row[r,4i-3:4i] = -da-db
+        end
+        row
+    end
+    Q = Rational{BigInt}
+    X = Q[0 1 0 0 1//4; 0 0 1 0 1//4; 0 0 0 1 1//4; 0 0 0 0 1//100]
+    g = [1,1,1,-1]
+    A = triangle_rows(X,g)
+    @test det(A*transpose(A)) > 0
+    for i in 1:4
+        @test iszero(A*repeat(Matrix{Int}(I,4,4)[:,i],5))
+    end
+    # The five tetrahedral facets are spacelike.
+    for i in 1:5
+        cols = setdiff(1:5,i)
+        edges = X[:,cols[2:4]] .- X[:,cols[1]]
+        H = transpose(edges)*Diagonal(g)*edges
+        @test all(det(H[1:k,1:k])>0 for k in 1:3)
+    end
+    for i in 1:3, j in i+1:4
+        K = zeros(Int,4,4)
+        K[i,j],K[j,i] = g[i],-g[j]
+        @test iszero(A*vec(K*X))
+    end
+    X[4,5] = 0
+    @test !iszero(A[:,20])
+    @test iszero(triangle_rows(X,g)[:,20])
+
+    # Cumulative-coordinate projection of the whole sorted parent onto
+    # the future facet. Check projected edges and the change of f/(p+f).
+    for M in 1:7
+        visits = Dict{NTuple{3,Int},Int}()
+        valid = true
+        for l in 0:M, k in 0:l, j in 0:k, i in 0:j
+            a = (i,j,k,l)
+            visits[(i,j,k)] = get(visits,(i,j,k),0)+1
+            w(x) = x[3]==M ? 0//1 : (M-x[4])//(M-x[3])
+            valid &= (l!=M || iszero(w(a))) && (l!=k || k==M || isone(w(a)))
+            for u in 1:15
+                b = ntuple(t->a[t]+((u>>(t-1))&1),4)
+                issorted(b) && b[4]<=M || continue
+                proj(x) = (x[1],x[2],x[3],x[3])
+                valid &= all(d->d in (0,1),proj(b).-proj(a))
+                valid &= (1+M-k)*abs(w(a)-w(b))<=2
+            end
+        end
+        @test valid
+        @test all(n==M-k+1 for ((i,j,k),n) in visits)
+    end
+    @test (3//2)*5 < 8
+end
+
+@testset "Nearest spin scales and coherent rounding errors" begin
+    # A fixed rational palette has periodic errors under ties to even.
+    a = [1//2,2//3,1//2]
+    q(j) = round.(Int,j.*a) .- j.*a
+    B(u) = 2 + 3im + 4u[1] - im*u[2]*u[3]
+    for N in (120,1000,10000)
+        s(j) = (j//N)*(3+2im)+B(q(j))
+        for j in N:N+11
+            @test q(j+12)==q(j)
+            @test s(j+12)-s(j)==(12//N)*(3+2im)
+        end
+        # Dropping the fixed-palette condition can hide the entire slope.
+        @test all(j//N + 5*(round(Int,j*(1+1//(5N)))-j*(1+1//(5N)))==0
+                  for j in N:2N)
+    end
+end
