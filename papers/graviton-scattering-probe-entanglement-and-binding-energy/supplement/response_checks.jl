@@ -602,3 +602,39 @@ end
                   for j in N:2N)
     end
 end
+
+@testset "two delay protocols" begin
+    # (ket mass, bra mass, common wave, weight). In the split list
+    # the wave column is in units of sqrt(3), kept symbolic below.
+    matched = [(n^2,n^2,n^3,(-1)^n*binomial(6,n)) for n in 0:6]
+    split = [(0,0,0,-2)]
+    for (j,w) in enumerate((3,-3,1))
+        push!(split,(j,0,1,w),(0,j,-1,w))
+    end
+    moment(plan,p,q,r) = sum(w*x^p*y^q*u^r for (x,y,u,w) in plan)
+    for (plan,N,scale2) in ((matched,720,1),(split,6,3))
+        for (p,q,r) in ((0,0,0),(1,0,0),(0,1,0),(0,0,1),
+                        (2,0,0),(0,2,0),(1,1,0),(1,0,1),(0,1,1))
+            @test moment(plan,p,q,r)==0
+        end
+        @test scale2*moment(plan,0,0,2)==N
+        @test moment(plan,3,0,0)==moment(plan,0,3,0)==N
+        for p in (1,2)
+            @test moment(plan,p,3-p,0)==(plan===matched ? N : 0)
+        end
+    end
+
+    # Coherent labels alpha(u)=d*u+i*sign*d^3*u^2, delta=d^4.
+    # Distinct mass windows with linear gains 2 and 1.
+    for d in (1//big(3),1//big(7))
+        alpha(u,s) = d*u+im*s*d^3*u^2
+        loggram(x,y,s) = conj(alpha(y,s))*alpha(x,s) -
+                         (abs2(alpha(x,s))+abs2(alpha(y,s)))/2
+        oddpart(x,y) = imag(loggram(x,y,1)-loggram(x,y,-1))/(2*d^4)
+        @test all(loggram(j,0,1)==loggram(j,0,-1) for j in 1:3)
+        @test all(loggram(0,j,1)==loggram(0,j,-1) for j in 1:3)
+        for (plan,N,target) in ((matched,720,2),(split,6,0))
+            @test sum(w*oddpart(2*x,y) for (x,y,_,w) in plan)==N*target
+        end
+    end
+end

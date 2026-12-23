@@ -2,6 +2,18 @@
 
 Page 1 defines the shared normalization. Page 2 compares the three measurements. Theorems A and B appear on page 3, C on page 27, D on page 32 and E on page 38. The scope table on page 40 lists the preparation for each result. Proposition 29 gives the three wave comparisons. Proposition 30 transfers the Bell, binding, exterior and delay measurements to the same preparation on the uncut pair. The source settings differ. For the distinction between a raw collision signal and reconstruction, start with Proposition 31 on pages 116–118. Propositions 32–33 identify what the two exterior reversals measure. Proposition 34 states the finite-list result and the reduced spin power. For a preparation fixed before choosing the tests, start with Propositions 35–36 on pages 122–126. Propositions 37–38 on pages 127–131 test changes of the incoming spectrum at fixed laboratory frequencies. Propositions 39–40 on pages 133–135 give a second criterion using a lower energy bound on the observed wave algebra. The two counterexamples on clock sampling and energy spread, and the example of unobserved preparation changes, are on page 135. For the dependence on the terminal weight, check Proposition 41 before considering the additional hypothesis in Input 8.
 
+## Why the two delay protocols have different hypotheses
+
+On pages 38–39, take the weighted sum of each monomial in the ket mass, bra mass and common wave strengths. Both lists kill the unknown Gaussian mass–wave phase exactly at finite mesh. For the separate exposures the two mixed mass cubics vanish at every setting. For the matched exposures their weights survive intact. Check both the geometric and the material parts of (H.1) on the two histories in Propositions 17 and 20. Estimate G by itself tests just one history.
+
+Positivity alone cannot fill this gap. Take normalized coherent states with labels α(u) = d u ± i d³ u² for real u and d > 0. Their log overlap for ket u and bra v is
+
+~~~text
+−d²(u−v)²/2 − d⁶(u²−v²)²/2 ± i d⁴ uv(u−v).
+~~~
+
+The two signs agree identically against an empty arm. For u = 2x and v = y the matched statistic retains ±2i after division by 720 d⁴, in the small-d limit. The separate statistic gives zero. This tests the inference from one-history data and positivity alone. It makes no claim about the microscopic Hessian. See the last test set in [response_checks.jl](response_checks.jl).
+
 ## Which assumptions can now be derived?
 
 For scattering start on pages 78–99. Lemma 19 and Propositions 22–23 give the six regular pair bounds (7.1). Proposition 24 combines the contact and exchanges on those waves. Proposition 25 isolates the exit test (Q.8). Proposition 26 proves it and bounds the contribution of displacements for every allowed list of late cuts. For the shortest path to the covariance read Proposition 15, the common exit test in Appendix J, the grid bounds in Lemma 19 and then Proposition 21. For direct binding follow Propositions 18 and 20 with Lemma 19. These proofs use fully weighted spin lists.
@@ -91,7 +103,7 @@ Theorem A takes one normalization for each prescribed product, with one incoming
 
 Separate the general sufficient conditions in Theorem B and Proposition 5 from the fixed-family proofs. In Appendices T and U all three wave comparisons survive. The positive displacement coefficient tends to zero with refinement. Setting it to zero at each mesh would invalidate the Gaussian inversion. Selection of the physical width or vacuum, absolute normalization, finite coupling and unitarity remain open.
 
-Appendix AA separates **counting every exit** from **changing the weight on each history**. A small overlap does not determine the four-wave derivative. A reviewer can test (AA.2) without assuming Input 8. For (AA.4), the unresolved estimates are the sum of the three pair covariances at order h²/J and the remaining correction at order h². In particular a nonzero pair variance by itself would be inconclusive. Run the [finite checks](README.md) at companion revision `d59c59efdec7617ad7e6434ab5703ec43c09c867`. No finite check here establishes the needed uniform estimates.
+Appendix AA separates **counting every exit** from **changing the weight on each history**. A small overlap does not determine the four-wave derivative. A reviewer can test (AA.2) without assuming Input 8. For (AA.4), the unresolved estimates are the sum of the three pair covariances at order h²/J and the remaining correction at order h². In particular a nonzero pair variance by itself would be inconclusive. Run the [finite checks](README.md) from this directory at the revision printed on page 40. No finite check here establishes the needed uniform estimates.
 
 The [replay instructions](README.md) cover 22 programs from the original archive and three additional programs at papers commit `5d9f0254847f976b9631a2197f896998e0d5eac4`. The 15,398 assertions include repeated tests. For Appendix V, the guide at `40d1476439fbc55943ddc8670b5f812825f19416` supplies 286 exact checks and identifies twelve archived programs with 5,293 assertions. The lists overlap. The limiting claims require the mathematical proofs.
 
