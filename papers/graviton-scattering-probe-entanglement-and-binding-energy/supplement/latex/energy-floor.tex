@@ -1,0 +1,149 @@
+\clearpage
+\section{An energy condition on the measured radiation}\label{sec:floor}
+
+Appendix~\ref{sec:visibility} delays the entire preparation. Here we ask whether free evolution of the measured waves alone can have energy bounded below. Stationary excess would populate arbitrarily many independent packets, each costing at least $r_0$. We need neither a ground vector nor finite mean energy.
+
+Use Appendix~\ref{sec:visibility} on the uncut pair, with the single input $W_0$ of \eqref{eq:envelope}. Only the coefficient bound at zero is needed. We retain the band, regularity and uniform $\kappa<1$ there. Orient time so that $V_t=U_{st}=\exp(\ii |q|t)$ and write $\sigma=\operatorname{Im}\N$.
+
+\subsection{The measured operators}\label{sec:pulsealgebra}
+
+For a smooth band label $a$ choose the real electric lift $f_a$ of Section~\ref{sec:singlevisibility}, linearly over the reals. Write $j_a=\Cur^*f_a$. In every ket arm insert
+\[
+ \exp\left(\ii Y_a-\ii R(a,a)/2\right),\qquad
+ Y_a=\sqrt J\,h^{-1}\int j_a:K'\xi,\qquad
+ R(a,b)=\frac4\gamma\int j_a:G_{\rm ret}\bar j_b ,
+\]
+with raw spin-ratio deviation $\xi$ and the linear owner. Denote this counted vector by $v_L(a)$, with the coefficients and division of the unmarked unit vector $\Omega_L=v_L(0)$. The scalar corrects a self phase. Along any subsequence we can extract a further limit on fixed labels with
+\begin{equation}\label{eq:pulseweyl}
+ \langle v_L(a),v_L(b)\rangle\longrightarrow
+ e^{\ii\sigma(a,b)}\chi(b-a).
+\end{equation}
+
+\paragraph{Derivation.}
+Before the pair multipliers, the opposite-history contraction tends to $\N(a,b)$ by Appendices~\ref{sec:bothcov} and~\ref{sec:noextra}. The ket contraction tends to $\N(a,b)-\ii R(b,a)$. Indeed \eqref{eq:exitwork} at laboratory scale $r=1$ costs $O((h\sqrt D+h+\sqrt b\,h^{-1}\sqrt D)(1+p))$ with $p$ bounded by \eqref{eq:covabsorb}. Here the $b$ in $\sqrt b$ is the displacement weight. Use the raw unsmoothed test. Its gradient has norm $O(h)$ and kills motions. The column bound of Section~\ref{sec:commonloads} is $\slO(M^{3/2}+M^2 h)=\slO(M^{3/2})$, so the change of either contraction on removing the transverse weight is $\slO(bM^3)$. Cropping the Schwartz lifts at radius $L^{1/8}$ before differentiation gives rapid errors in every fixed weighted norm. The slice and grid estimates use the same bounded norms, with a macroscopic margin to the caps.
+
+With unequal multipliers use \eqref{eq:pairgram}. Both histories yield the same vector $r(a)=(\bar x,y)$ in the inverse correction. The bra source has negative sign. Thus the mixed entry for ket $K$ and bra $H$ is, up to $o(1)$,
+\begin{equation}\label{eq:phasequadratic}
+ \langle u_H,u_K\rangle e^{\ii\sigma(a,b)}
+ \exp\left\{-\tfrac12\left[\N(z,z)+
+ r(z)^\top R_0(I-S_0R_0)^{-1}r(z)\right]\right\},
+\end{equation}
+where $z=b-a$, $R_0=\operatorname{diag}(K,\bar H)$ and $S_0$ is as in \eqref{eq:pairgram}. The multiplier has bounded inverse correction on fixed tests. For the signed error, use the whole steps of Section~\ref{sec:commonloads} and the shifted completion of Section~\ref{sec:protected}. The real pulses preserve the angular exclusions. The section quadratic costs at most $\slO(M^3h^2)=\slO(L^{17})$ within $P^9$. At fixed profiles the tilt is outside the raw integral. The profile loss retains its margin and the finite shift adds only the bounded correlation above to the untilted quadratic. The flat window gives the same leading source Gaussian as in Section~\ref{sec:clampedwindow}. Errors relative to the mixed empty are therefore $o(1)$ in individual normalized units by counting Cauchy--Schwarz.
+
+Summing gives \eqref{eq:pulseweyl}. More precisely, after removal of the skew phase the leading sums are entire on the complexification of the \emph{real} band with bound $C^2\exp(C_\kappa\|z\|^2)$ by polarization and \eqref{eq:envelope}. Extract on countably many dense finite spans using locally uniform convergence. The derivative bounds extend to all labels by density. Second derivatives agree with the limiting measured Gram by \eqref{eq:pairgram} and \eqref{eq:occupation} with the mixed inverse correction. This does not require differentiating a pointwise error.
+
+Write the generating vectors of this positive kernel as $W(a)\Omega$. Translating labels with the Weyl phase gives strongly continuous unitaries
+\begin{equation}\label{eq:bandweyl}
+ W(a)W(b)=e^{-\ii\sigma(a,b)}W(a+b),\qquad W(ta)=e^{\ii t\Phi(a)}.
+\end{equation}
+All fixed products of fields on $\Omega$ exist, with norm bounded by a constant at each order times the product of the label norms. Indeed inner products of iterated difference quotients of $W(t_1a_1)\cdots W(t_k a_k)\Omega$ are difference quotients of the analytic kernel. Independent steps in the two vectors give the same mixed derivative limit, proving norm convergence. Taking derivatives successively identifies the products. Cauchy bounds on unit labels give the estimate. The vector map $a\mapsto W(a)\Omega$ extends to an entire map on the complexified real band by the same argument applied to Taylor tails of the kernel. In particular, with $c(a)=(\Phi(a)+\ii\Phi(\ii a))/2$,
+\[
+ [c(a),c(b)^*]=\N(a,b),\qquad d(a)=4\|c(a)\Omega\|^2
+\]
+where $d$ is the limit of \eqref{eq:excess}. The function $\chi$ is even, so the limiting first moments vanish.
+
+\subsection{A bound uniform in the number of modes}\label{sec:numbertail}
+
+\begin{proposition}[Energy floor]\label{prop:energyfloor}
+Suppose the limiting kernel has a realization by \eqref{eq:bandweyl}, possibly on a larger space, with a strongly continuous group $T(t)=e^{\ii t H}$, $H\ge0$ after one scalar shift, such that
+\begin{equation}\label{eq:timeaction}
+ T(t)W(a)T(-t)=W(V_t a).
+\end{equation}
+For any finite orthonormal list $e$ let $N_e=\sum_j c(e_j)^*c(e_j)$ be its oscillator number. For every $E\ge0$,
+\begin{equation}\label{eq:energylimit}
+ \Pr_\Omega(N_e>\lfloor E/r_0\rfloor)\le\Pr_\Omega(H>E).
+\end{equation}
+If $d(V_{t_*}a)=d(a)$ for one fixed $t_*\ne0$ and every smooth band label, then $\chi(a)=\exp(-\|a\|^2/2)$ on the band. The fixed covariance readings have the vacuum limit if these premises hold for every subsequential kernel.
+\end{proposition}
+
+\begin{proof}
+Let $n=\lfloor E/r_0\rfloor$ and take a smooth compactly supported $0\le f\le1$ equal to one on $[0,E]$ with support below $(n+1)r_0$. Every product of $n+1$ band annihilators kills $f(H)\Omega$. Indeed write $f(H)=\int g(t)T(t)\,\dd t$. Moving the annihilators past $T(t)$ gives the product of $c(V_{-t}a_j)$ on $\Omega$. Expand each annihilator into two fields. At each step both the integrand for the shorter word and its image under the next field have integrable norm by the field bounds times $|g(t)|$. Closedness of that generator permits passage through the integral. Approximate each rotated label by spectral steps of $|q|$ with multipliers $e^{-\ii t\omega_j}$, $\omega_j\ge r_0$. The approximations are bounded and converge in label norm at each $t$. By antilinearity the integrated terms have $f(H+\sum_j\omega_j)$ on the left. All vanish, and dominated convergence proves the assertion.
+
+Use the finite-dimensional Stone--von Neumann theorem with multiplicity \cite[Theorem 4]{ccr}. In the oscillator basis the simultaneous kernel of all such products on the list has total occupation at most $n$. The squared distance of $\Omega$ to this subspace is at most $\|(1-f(H))\Omega\|^2$, proving \eqref{eq:energylimit}. No commutation between $H$ and $N_e$ was used.
+
+For smooth nonzero $a$ take $e$ to span the first $m$ translates $V_{t_*}^j a$. They are independent since a nonzero polynomial in $e^{\ii t_* |q|}$ cannot vanish throughout a radial interval. As in Proposition~\ref{prop:visibility} their Gram has norm at most $C_a=\sum_{j\in\mathbb Z}|\N(a,V_{t_*}^j a)|$. Hence
+\[
+ \sum_{j<m,\ j\ge0}d(V_{t_*}^j a)\le4C_a\langle N_e\rangle,\qquad
+ \frac{\langle N_e\rangle}{m}\le
+ \frac{E}{m r_0}+C_2\Pr_\Omega(H>E)^{1/2}.
+\]
+The second inequality uses $\|N_e\Omega\|\le C_2 m$ by the two-field bound and Cauchy--Schwarz on the high occupation tail. Take $m\to\infty$ before $E\to\infty$. Stationarity forces $c(a)\Omega=0$. Commuting $c(a)$ through $W(ta)$ now gives $(\dd/\dd t)\chi(ta)=-t\|a\|^2\chi(ta)$. Extend by density. The correction to any fixed early or late covariance factors through its band restrictions as in Proposition~\ref{prop:continuity}.
+\end{proof}
+
+Unlike the ground vectors of \cite[Definition 4.1 and Theorems 4.2, 4.4]{ground}, $\Omega$ need not be invariant. Conversely, expanding the vacuum kernel \eqref{eq:pulseweyl} in powers of $\N(a,b)$ realizes \eqref{eq:timeaction} on symmetric tensors, with energy $\sum |q_j|$ on each degree. This covers the observed algebra only.
+
+\subsection{Testing the clock at finite resolution}\label{sec:clocktest}
+
+A sufficient test uses scalar overlaps over a short interval. Allow an isometric embedding of each counted space into a clock experiment with $H_L\ge0$, measuring energy from the common lower bound at that mesh. Set $F_L(a,b;t)=\langle v_L(a),e^{\ii tH_L}v_L(b)\rangle$.
+
+\begin{proposition}[Clock comparisons]\label{prop:clocktest}
+Suppose that for all fixed smooth band labels $a,b$ and every fixed $0<t<t_0$,
+\begin{align}
+ F_L(a,b;t)-e^{\ii\sigma(a,V_t b)} F_L(a-V_t b,0;t)&\longrightarrow0,\label{eq:clocktest}\\
+ \lim_{E\to\infty}\limsup_L\Pr_{\Omega_L}(H_L>E)&=0.\label{eq:clocktight}
+\end{align}
+Then every limiting pulse kernel admits \eqref{eq:timeaction} with a nonnegative generator.
+\end{proposition}
+\begin{proof}
+Pass to a pulse limit. Splitting at fixed energy gives $\lim_{t\downarrow0}\limsup_L\|(e^{\ii tH_L}-I)\Omega_L\|=0$. Apply \eqref{eq:clocktest} with $b=a$. The phase tends to one and $v_L(a-V_t a)$ approaches $\Omega_L$ in the same ordered limits by \eqref{eq:pulseweyl}. Thus $\|v_L(a)\|^2-\operatorname{Re}F_L(a,a;t)$ tends to zero in this sense. Average this bounded nonnegative defect over $(0,\delta)$. Its limit superior vanishes as $\delta\downarrow0$ by reverse Fatou. The average integrates $1-\sin(\delta E)/(\delta E)$ against the energy measure, controlling half its mass above $2/\delta$. This proves tightness for every fixed label.
+
+Extract joint limits $F$ on countable dense sets of times and labels. Tightness gives equicontinuity in time along the tail for each label. Isometry and \eqref{eq:pulseweyl} extend convergence to all fixed labels. Form vectors $|a,u\rangle$ with inner product $F(a,b;v-u)$ against $|b,v\rangle$. This kernel is positive. Shifts of the time index give a strongly continuous group $T$. Its generator is nonnegative since correlations of every finite sum still vanish when integrated against Schwartz tests selecting negative energies, by dominated convergence.
+
+The limiting identity \eqref{eq:clocktest} extends to all times. Both sides continue holomorphically to the upper half plane, continuously to the boundary. On the left use the bounded continuation of $T$. On the right continue the bra $\langle x,0|$ from the real band by the entire kernel bound. Compose with $x=a-V_t b$ using the bounded real generator of the band flow on the complexified space. Continue the real phase functional in the same way. The difference vanishes on the open interval, hence everywhere by Schwarz reflection and uniqueness.
+
+Define $W(d)|a,u\rangle=e^{-\ii\sigma(V_{-u}d,a)}|a+V_{-u}d,u\rangle$. For $p=V_{-u}d$, $q=V_{-v}d$ and $V=V_{v-u}$ one has $p=Vq$. The difference of labels in \eqref{eq:clocktest} stays $a-Vb$, and
+\[
+ \sigma(p,a)-\sigma(q,b)+\sigma(a+p,V(b+q))=\sigma(a,Vb).
+\]
+The inverse is $W(-d)$. Continuity on each slice extends by density. Multiplication gives \eqref{eq:bandweyl} and \eqref{eq:timeaction} with $\Omega=|0,0\rangle$.
+\end{proof}
+
+\paragraph{Ticks and energy spread.}
+In Section~\ref{sec:delayfail} the occupied Gaussian limit is invariant under time translations, since the angular projector commutes with them. Thus $T(t)W(a)\Omega=W(V_t a)\Omega$ defines a group fixing $\Omega$. Its generator $H$ is unbounded below by Proposition~\ref{prop:energyfloor}. At any tick $\tau>0$ the bounded nonnegative generator $\operatorname{Arg}_{[0,2\pi)}(T(\tau))/\tau$ reproduces all integer ticks. Alternatively $(H+n)_+$ has zero variance on $\Omega$ with energy $n$. After removing the common phase $e^{\ii nt}$, its group converges strongly to $T(t)$, since the error costs at most twice the norm below $-n$. Thus \eqref{eq:clocktest} can hold while \eqref{eq:clocktight} fails.
+
+For finite meshes identify fixed lists with columns of their positive Gram square roots. These converge even for dependent lists. Extend each identification to an isometry using extra dimensions of energy zero. Grow a countable dense list slowly and extend by continuity. These embeddings are abstract.
+
+\paragraph{The unobserved part of a preparation.}
+Place $m=\lfloor\log L\rfloor$ disjoint normalized smooth bins $A_j$ of width of order $m^{-2}$ inside an interval shrinking to one interior radius, as in Section~\ref{sec:delayfail}. Use $K=k\sum_j A_j\otimes A_j$, $0<k<1$. The derivative bounds hold and every fixed label has vanishing projection by absolute continuity. Thus \eqref{eq:phasequadratic} gives the vacuum kernel, which admits the comparison embeddings above with tight reference energy. Yet $\|K\|_{\rm HS}^2=k^2m$. The overlap with the separately delayed preparation tends to zero for every fixed short nonzero delay by \eqref{eq:delaycost}. A clock also realizing that preparation change in ray norm would contradict \eqref{eq:clocktight}.
+
+\subsection{What a controlled clock must supply}\label{sec:drivecost}
+
+Could scheduled linear pulses alone implement the comparison? Work on the limiting Weyl algebra, taking the mesh limit first for each finite sequence. Replace the clock at fixed $0<t<\pi/(2r_1)$ by a contraction $C$ built from contractions commuting with the waves and gates
+\[
+ e^{\ii A_l\Phi(c_l)},\qquad S=\sum_l\|A_l\|\,\|c_l\|,
+\]
+where $A_l$ are bounded self-adjoint controls commuting with all band Weyl operators. A Pauli control chooses between opposite pulses. The cost $S$ counts absolute linear coupling, including reversed pulses. Take $F(a,b)=\langle W(a)\Omega,CW(b)\Omega\rangle$, $G(a)=F(a,0)$ and $V=V_t$. No small success amplitude is divided out.
+
+For each of $m$ orthonormal packets $b$, test \eqref{eq:clocktest} at $(b,b)$ and $(-Vb,-b)$ with this $F$. If $\epsilon$ bounds all $2m$ absolute residuals, then
+\begin{equation}\label{eq:drivecost}
+ 2S\ge\sqrt m\left(\sin(\sin(t r_0))\,|G(0)|-\epsilon\right).
+\end{equation}
+Indeed set $\delta_b=\|[C,W(b)]\|$, $y=b-Vb$ and $\theta=\sigma(b,Vb)$. Moving the right pulse past $C$ costs at most $\delta_b$ for either sign. By \eqref{eq:bandweyl} the two comparisons give
+\[
+ |G(0)-e^{\ii\theta}G(y)|,\quad
+ |e^{-\ii\theta}G(y)-G(0)|\ \le\epsilon+\delta_b .
+\]
+Thus $|G(0)|\sin\theta\le\epsilon+\delta_b$, with $\sin(t r_0)\le\theta\le1$ by spectral averaging. Conjugation by $W(b)$ shifts each field by a scalar of magnitude $2|\sigma(c_l,b)|$. Telescoping gives $\delta_b\le2\sum_l\|A_l\|\,|\sigma(c_l,b)|$. Take the Euclidean norm over the list and use Bessel's inequality.
+
+Consequently even in vacuum no bounded $S$ suffices as the residuals vanish on every fixed pair with reference visibility bounded away from zero. Take that limit before increasing $m$. If the tests pass with $\epsilon<\sin(\sin(t r_0))|G(0)|$ on the entire unit sphere of a complex $m$-plane, the real functionals $\sigma(c_l,\cdot)$ must also have rank $2m$ there. A unit vector in their common kernel would give $\delta_b=0$. For example, repeating an eight-pulse sequence $n$ times with a fixed unit label, Pauli controls and pulse strength $\sqrt{|\lambda t|/(4n)}$ costs $4\sqrt{n|\lambda t|}$ even if its net displacement vanishes. Such growing resources are allowed. The bound also leaves open a clock timing an intrinsic wave evolution.
+
+\subsection{A bounded occupation test}\label{sec:bandcontrast}
+
+Use the $m$-dimensional list $e$ of Proposition~\ref{prop:energyfloor}. Fix $\tau>0$, set $z=e^{-\tau/m}$ and draw independent circular complex Gaussian coefficients $\alpha_j$ of variance $v=2(1-z)/(1+z)$. Then
+\begin{equation}\label{eq:bandcontrast}
+ B_m=\left(\frac{2}{1+z}\right)^m
+ \mathbb E_\alpha\operatorname{Re}\chi\left(\sum_j\alpha_j e_j\right)
+ =\langle z^{N_e}\rangle .
+\end{equation}
+Indeed angular averaging in one oscillator leaves the diagonal element at level $n$. Commuting creation to the left gives $e^{-x/2}\sum_{j=0}^n\binom nj(-x)^j/j!$ with $x=|\alpha|^2$. Integration against $e^{-x/v}\dd x/v$ gives $(1+z)z^n/2$. Multiply the commuting averages without assuming independence of the state.
+
+For equal tag amplitudes on the two arms the Pauli $X$ mean is $2\operatorname{Re}\langle\Omega_L,v_L(a)\rangle/(1+\|v_L(a)\|^2)$. This bounded contrast tends to $\operatorname{Re}\chi(a)$. Take the mesh limit first at fixed $m$. The prefactor costs at most $e^{\tau/2}$, with no bound on laboratory size or preparation cost.
+
+By \eqref{eq:energylimit}, $1-B_m\le \tau E/(m r_0)+\Pr_\Omega(H>E)$, hence $B_m\to1$ under the energy condition. In contrast, stationary $d(a)>0$ gives $\langle N_e\rangle\ge mD_a$ with $D_a=d(a)/(4C_a)$. Cauchy--Schwarz above $mD_a/2$ gives
+\[
+ 1-B_m\ge (1-e^{-\tau D_a/2})D_a^2/(4C_2^2)>0 .
+\]
+It remains open whether a coupled clock satisfies \eqref{eq:clocktest} and \eqref{eq:clocktight}.
+
+Finite controls in \texttt{supplement/response\_checks.jl} at papers commit\par
+\noindent\texttt{8d45fc39ccace19db8b2ee567891bba6f09e7ce4}.
