@@ -296,6 +296,16 @@ programs = [
 ]
 ~~~
 
+## Independent tests and preparation changes in Appendix W
+
+From this supplement directory run
+
+```sh
+julia --startup-file=no --threads=1 -O1 --check-bounds=yes response_checks.jl
+```
+
+Julia 1.12.3 with the standard library gives 206 exact checks. The first two groups exercise the stationary cancellation, the failure of matching linear legs alone and the spin-power margins. The third computes the mixed Ricci tensor directly from the connections, checks its contracted Bianchi identity and tests the four electric components against the three possible quadratic changes. The last checks harmonic primitives through degree twelve in a planar family. These examples do not test convergence on a refining foam. The proofs and the hypotheses for using them appear in the manuscript.
+
 ## Replay
 
 Extract [controls.zip](controls.zip) into a fresh directory, preserving its layout. In the extracted `113-bulk-tensors` directory start Julia 1.12.3 with `julia --startup-file=no` and paste the following. The 98 programs run in separate processes and require only Julia and its standard libraries. The archived paths resolve all local includes.
