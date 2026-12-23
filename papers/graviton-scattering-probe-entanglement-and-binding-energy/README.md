@@ -1,10 +1,10 @@
 # Graviton Scattering, Probe Entanglement and Binding Energy in Lorentzian EPRL Spin Foams
 
-Jan Erik Sola Foss · 23 December 2026 · 116 pages · Draft for mathematical review
+Jan Erik Sola Foss · 23 December 2026 · 122 pages · Draft for mathematical review
 
 **[Read the manuscript](graviton-scattering-probe-entanglement-and-binding-energy-in-lorentzian-eprl-spin-foams.pdf)** · [Review guide](supplement/review.md) · [Reproduce the checks](supplement/README.md) · [LaTeX](supplement/latex/graviton-scattering-probe-entanglement-and-binding-energy-in-lorentzian-eprl-spin-foams.tex)
 
-On the embedded calibrated family, the wave, Bell and binding experiments can use the same incoming state with an added Gaussian on vertex displacements alone. Two readings give the same graviton covariance and the same curvature driven by a pair of waves. The connected fourth derivative gives the Einstein contact term and all three exchanges for every permitted list of late cuts. On the uncut pair, the retarded response fixes a phase that can entangle two probes. It also lets an exterior pulse distinguish two materials that agree in the first two binding corrections.
+On the embedded calibrated family, the wave, Bell and binding experiments can use the same incoming state with an added Gaussian on vertex displacements alone. The early measurement and late reconstruction agree on the covariance and driven curvature. Only the late reconstruction uses the nonlinear field equation. The connected fourth derivative gives the Einstein contact term and all three exchanges for every permitted list of late cuts. On the uncut pair, the retarded response fixes a phase that can entangle two probes. A contrast quadratic in the exterior pulse distinguishes materials with the same binding corrections and the same linear contrasts for all admitted pulses.
 
 ## Reading guide
 
@@ -36,8 +36,11 @@ On the embedded calibrated family, the wave, Bell and binding experiments can us
 | 104–106 | Can the strong penalty be removed everywhere? | Proposition 28 controls the incoming and detector regions together and retains all three wave measurements. |
 | 107–112 | Must every spin carry the weak weight? | Proposition 29 allows a weight on displacements alone. Dropping the terminal part leaves an exact zero direction of the reference Hessian. |
 | 113–115 | Can the source measurements use that same preparation? | Proposition 30 recovers the projected metric on each history and transfers the Bell, mass, exterior and delay comparisons to the uncut pair. |
+| 116–117 | Can a collision be detected without using the nonlinear field equation in the reading? | Proposition 31 gives four electric components and a control for which the bare late test is identically zero. |
+| 117–119 | What can an exterior pulse distinguish? | Propositions 32–33 characterize the harmonic moments seen at linear order and separate two otherwise indistinguishable bodies at quadratic order. |
+| 119–121 | Which calibration data must be retained? | Proposition 34 protects a fixed list of responses and lowers a sufficient spin power to $J=P^{1800}$. The retained subspace still uses the reference calculation. |
 
-The calibrated proof requires positive total past width, the full curvature grid, phase calibration and the specified geometry and sewing. Appendix S uses the covariance tests of Appendix O on the corrected pair of Appendices P and Q. Appendix T extends the exit argument of Appendix R through the detector regions. Appendix U uses the embedded mesh, small apertures and one positive displacement coefficient at each finite refinement. The covariance and driven response have different ranges near the low-frequency threshold.
+The calibrated proof requires positive total past width, the full curvature grid, phase calibration and the specified geometry and sewing. Appendix S uses the covariance tests of Appendix O on the corrected pair of Appendices P and Q. Appendix T extends the exit argument of Appendix R through the detector regions. Appendix U uses the embedded mesh, small apertures and one positive displacement coefficient at each finite refinement. The covariance and driven response have different ranges near the low-frequency threshold. Appendix W allows the profile precision and phase to change outside finitely many directions selected for each experiment. For one quartet the retained phase can have rank at most 56. This gives no universal state for every packet.
 
 Each experiment changes the sources on the common background. The vacuum spectrum, probe couplings, material law and clock are prescribed. The proof retains positive precision on displacements at every finite mesh, including the shared exit. It leaves dynamical vacuum selection, physical unitarity, preparation probability and a finite-coupling continuum limit open.
 

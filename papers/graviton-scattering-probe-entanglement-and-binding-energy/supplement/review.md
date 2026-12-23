@@ -1,6 +1,6 @@
 # Guide for mathematical review
 
-Page 1 defines the shared normalization. Page 2 compares the three measurements. Theorems A and B appear on page 3, C on page 27, D on page 32 and E on page 38. The scope table on page 40 lists the preparation for each result. Proposition 29 gives the three wave comparisons. Proposition 30 transfers the Bell, binding, exterior and delay measurements to the same preparation on the uncut pair. The source settings differ.
+Page 1 defines the shared normalization. Page 2 compares the three measurements. Theorems A and B appear on page 3, C on page 27, D on page 32 and E on page 38. The scope table on page 40 lists the preparation for each result. Proposition 29 gives the three wave comparisons. Proposition 30 transfers the Bell, binding, exterior and delay measurements to the same preparation on the uncut pair. The source settings differ. For the distinction between a raw collision signal and reconstruction, start with Proposition 31 on pages 116–117. Propositions 32–33 identify what the two exterior reversals measure. Proposition 34 states the finite-list result and the reduced spin power.
 
 ## Which assumptions can now be derived?
 
@@ -32,6 +32,10 @@ For the driven curvature, read Proposition 27 on pages 100–103 after Appendice
 | V.1, Proposition 30 | Same packet, straight central charts, fixed source germs and no strong rows | Check the radial identity against a conserved current, the profile margin with all pins restored and the bound on finite real phases at zero transverse precision. |
 | V.2 | Matched retarded field, free exit and periodic interior | Test the difference against an arbitrary spin load projected by the transpose. Verify that the sum of the terminal equations controls the difference of open angles. Recover the Euclidean transverse representative before applying the material law. |
 | V.3 | Both mass columns, unchanged reference filter and ordered window limits | Use the full weight only for the auxiliary column. Check the metric four-norm of the remainder and the cubic terms containing displacements. The new filtered column can have long tails. |
+| W.1, Proposition 31 | Fixed compact tests, open freedom in packet data for nonvanishing | Remove both readout corrections. Check that the bare late test is zero for a compact wave-operator test. Compute the determinant in (W.1) independently from the mixed Christoffels. |
+| W.2, Proposition 32 | External compact pulse and unchanged mass and equilibrium displacement | Integrate the vacuum equations on the ball, then test the harmonic primitive and the material with trace twice a Laplacian. |
+| W.3, Proposition 33 | Instantaneous elastic maximum, centered sphere and time-integrable projected field | Reverse the pulse twice. Check the sign and the time endpoint of the projected displacement. Vanishing shear of the integrated optimizer would force an impossible equilibrium. |
+| W.4, Proposition 34 | The reference responses, fixed labels and positive precision on remaining motions | Check each nonlinear owner acceleration, the terminal splitting on both histories and the two Gaussian divisions at the smaller spin power. Matching just the four linear legs can fail. |
 
 The exterior pulse of Section 11.2 need not be the Einstein image of a compact potential. Equation (V.1) gives the smoothed field for each history. Check the sign of the ket minus bra force, convergence of the projection on expanding boxes and the integrable time bound for the projected pulse on the body. The curvature has retarded support. An elliptic strain can extend beyond it.
 
@@ -141,6 +145,9 @@ The original wave arguments use research revision `551814b22b85d5a6291a10305ec12
 | S–T | R2676 at `de073352be3eddff7da724073fbbe5e3d416b4e3` | Driven curvature on either history and the filtered entrance and detector argument for complete removal of strong rows |
 | U | R1994, R2023–24, R2528, R2531, R2538, R2679 at `52f2854429f099d470fe3ce91470737da134c6c5` and the wave estimate of R2682 at `338b416bd4422552add58b069dd070a2e28f6ba8` | Rigidity, signed localization with the past steps restored, individual terminal tractions and the obstruction to dropping the common terminal cost |
 | V | R2491, R2621, R2639, R2642, R2645–46, R2649, R2679, R2681–82 and R2686 at `e0f8c1e99dcf4bbe4d41ada9917fc2f584de1316` | The retarded metric on each history, material contrast and finite source comparisons on the common background |
+| W.1–W.2 | R2692 at `c6af135ca9bbba739dd7c8f0c614214fcc1f62fb` | Independent collision determinant, zero late test and the static exterior kernel |
+| W.3 | R2694 at `7aa331bba1e698c7a2b00d92d468adda4b76b599` | The complementary reversal isolates a stiffness difference under the instantaneous law |
+| W.4 | R2691 at `62f6f35c35ded3807f95a2e4b65c4be5ce0bf6b7` | Response subspaces, both owner jets, positive motion weights and smaller spin power |
 | F | R2414, R2421, R2433–R2440 | Recorded positions, limits of reconstruction and recovery after classical feedback |
 
 The earlier [incoming-state draft at its original Git revision](https://github.com/JanErikFoss/quantum-gravity/tree/d73cda89f36a140a52d60a46bfb16cd2cf7079b0/papers/einstein-four-wave-scattering) remains available for comparison. The fixed-mean preprint is a separate paper.

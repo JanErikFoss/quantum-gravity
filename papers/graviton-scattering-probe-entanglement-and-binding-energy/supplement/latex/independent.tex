@@ -1,0 +1,186 @@
+\clearpage
+\section{Independent measurements and changes of preparation}\label{sec:independent}
+
+We answer three questions about the common experiment. Can the collision be detected without inserting the nonlinear Einstein tensor in the measurement? Which static differences between materials are invisible from outside? How much of the calibration is needed for a fixed list of experiments?
+
+\subsection{A collision test with no nonlinear curvature correction}\label{sec:bare}
+
+Use the calibrated embedded family of Proposition~\ref{prop:zeroweight}. Fix a smooth compact test $F$ at unit scale. On either history retain the actual recovery of $K$ from areas, and measure only
+\[
+ A_E(F)=\langle F_0,\Cur K\rangle,\qquad
+ A_L(F)=\langle F_L,\Cur K\rangle
+\]
+with \eqref{eq:window}. The nonlinear dependence of the recovered edges on the spins is unchanged. Neither reading contains $G''$ or $\Ric''$.
+
+\begin{proposition}[Separating the two measurements]\label{prop:bare}
+For the two incident derivatives of \eqref{eq:orders},
+\[
+ \mathcal D(A_E(F))=\langle F,\Cur M_*\rangle+\slO(L^{-1/10}),
+ \qquad \mathcal D(A_L(F))=\slO(L^{-1/10}).
+\]
+In particular for $F=\boxw U$ with $U$ compact the late test vanishes identically for large $L$. The early reading then has zero limiting bra--ket variance at the scale of \eqref{eq:covmain}, while its driven limit is $2\langle U,\Cur\overline{S_{12}}\rangle$. On open families of admissible packets one can detect this limit even allowing arbitrary constant rotation-equivariant, derivative-free quadratic changes of the smoothed metric with unchanged first derivative.
+\end{proposition}
+\begin{proof}
+Section~\ref{sec:thirdread} through the estimate of the second owner derivative gives the two linear targets $\langle F_i,\Cur M_*\rangle$, $i=0,L$. Early smoothing costs $O(L^{-2})$. The smooth compact Fourier density in \eqref{eq:particular} makes $M_*$ Schwartz. The late test has polynomial volume norm at times comparable with $D$, so its target decays faster than any power. For $F=\boxw U$ the retarded inverse gives $\check\rho_{L^{-2}}*U$, supported where $\chi=1$. The linear jet agrees with that of $O_E$, and $\boxw$ kills the radiative restriction \eqref{eq:sheet}. The driven limit follows by moving $\boxw$ onto $M_*$.
+
+\paragraph{Eliminating metric conventions.}
+Take four electric components in order $xx,xy,xz,yz$, where $ij$ abbreviates $itjt$. For each component use the same scalar bump in $U$. On two spatial transverse traceless fields $A,B$ the possible mixed changes of the metric are spanned by
+\[
+ AB+BA,\qquad I_{\rm space}\operatorname{tr}(AB),\qquad
+ e_te_t^\top\operatorname{tr}(AB).
+\]
+Indeed contractions with the spatial metric give these terms. The vector from a single alternating tensor is antisymmetric in $A,B$ and two such tensors reduce to metric contractions. Evaluate the four tested linear curvatures of these three tensors on the known free waves. Take the determinant with the four \emph{measured} responses as last column. This prescription uses only linear propagation to set its coefficients. The first three columns absorb any of the indicated changes by multilinearity. For the smoothed owner the replacement by free fields follows from the volume estimates in Section~\ref{sec:thirdread}, moving derivatives onto the test.
+
+\paragraph{Nonvanishing.}
+For a symbol check use $\gamma>0$, space first, and stripped modes with covectors $p=(1,0,0,-1)$, $r=(0,1,0,-1)$ and polarizations
+\[
+ A=\operatorname{diag}(0,1,-1,0),\qquad
+ B=\operatorname{diag}(1,0,-1,0)+e_x e_z^\top+e_z e_x^\top .
+\]
+Write $q=p+r$. For an amplitude $a$ at $q$ the electric symbol is
+\[
+ E_{ij}(a)=\tfrac12\{q_t^2a_{ij}+q_iq_ja_{tt}
+                         -q_t(q_i a_{tj}+q_j a_{ti})\}.
+\]
+Before the common wave operator the four columns are
+\begin{equation}\label{eq:barematrix}
+ \begin{pmatrix}
+  0&2&1/2&-5/4\\
+  0&0&1/2&5/4\\
+  -2&0&0&-5/2\\
+  0&0&0&3/2
+ \end{pmatrix}.
+\end{equation}
+For the last column remove $\ii$ from the two linear Christoffel symbols $\Gamma_A,\Gamma_B$. The mixed symbol with this factor removed is $X=-\bar g^{-1}(A\Gamma_B+B\Gamma_A)$ on the upper index. With the first-order traces zero, the mixed Ricci tensor is
+\[
+ R_{ij}=-q_c X^c_{ij}+q_j X^c_{ic}
+       +(\Gamma_A)^c_{jd}(\Gamma_B)^d_{ic}
+       +(\Gamma_B)^c_{jd}(\Gamma_A)^d_{ic}.
+\]
+It has diagonal $(-1,-1,2,-3/2)$ and upper entries $(1/4,-3/2,3/4,1/2,3/4,1/2)$ in row order. Since both waves solve the linear vacuum equation, $\overline{S_{12}}=-R$. Thus $M_*=-2R/(q^\top\bar g^{-1}q)$ at this frequency. The determinant in \eqref{eq:barematrix} is $-3$. Applying $\boxw$ multiplies each column by $-2$.
+
+Choose narrow smooth densities in \eqref{eq:incident} with smooth transverse traceless projections and a compact unit-integral bump near the origin. By continuity fixed nonzero widths suffice wherever the example is admitted. More generally the symbol determinant is real analytic on the connected family of positive frequencies, distinct directions and transverse traceless polarizations. It cannot vanish on an open subset. Time reflection gives the other sign. This argument requires freedom to choose the packets within an open set.
+\end{proof}
+
+The vanishing variance and the driven limit use different normalizations. No finite-strength signal-to-noise bound follows. The test does not eliminate changes involving derivatives. For fixed compact tests the agreement of the reconstructed late value with the early value in \eqref{eq:thirdmain} depends on the explicit terms in \eqref{eq:late}. The four-wave experiment uses different late marks.
+
+\subsection{What all compact exterior pulses determine}\label{sec:allpulses}
+
+Use the uncut experiment of Proposition~\ref{prop:commonprep} and the material contrast in Section~\ref{sec:stress}. Keep the same mass and equilibrium displacement. Write the stress difference as $t\Sigma$ in that convention, with $\Sigma$ smooth, symmetric, divergence free and supported inside a ball containing the body. Require the compact conserved pulse $j$ to stay strictly outside the ball.
+
+\begin{proposition}[Exterior information]\label{prop:allpulses}
+The collection of these limiting phase contrasts is equivalent to the harmonic moments of $\operatorname{tr}\Sigma$. Even together with the two binding corrections it leaves an infinite-dimensional family of material changes undetected.
+\end{proposition}
+\begin{proof}
+For the retarded field $A$ in \eqref{eq:retmetric} put $\psi=\gamma\int A_{tt}\dd t'$ and $s=\gamma\int A_{\rm space}\dd t'$ in pulse time $t'$. With $L$ first and the plateau duration $T$ second, the cancellation in Section~\ref{sec:stress} gives
+\[
+ \lim_{T\to\infty}\lim_{L\to\infty}\frac{\arg V_L}{4z^2w\delta_*}
+    =-\frac{t}{8\gamma^2}\int\Sigma:s
+    =-\frac{t}{8\gamma^2}\int\psi\,\operatorname{tr}\Sigma .
+\]
+Indeed the equal linear loads cancel the geometric cubic between comparisons. The projection in \eqref{eq:retmetric} contributes only spatial strains to this pairing. For the second equality integrate the linear vacuum equation on the ball. Compact support and the retarded sphere formula remove the time boundary terms. Then $\Delta\psi=0$ and
+$\operatorname{Ric}'_3(s)=-\nabla^2\psi/2=\operatorname{Ric}'_3(\psi I)$.
+In three dimensions Ricci determines curvature. A zero-curvature variation on a ball is a strain since its linear Christoffels integrate once by zero curl and again by symmetry of the lower indices. The remaining constant metric is a linear strain.
+
+Conversely every harmonic polynomial $H$ can be written $\partial_1^2 Q$ with $Q$ harmonic. Integrate $H$ twice in $x_1$. The Laplacian of the result has the form $a+x_1 b$ with $a,b$ independent of $x_1$. Subtract $a_0+x_1b_0$ where $\Delta_{23}a_0=a$ and $\Delta_{23}b_0=b$. Polynomial solutions follow by twice integrating in $x_2$ and recursively cancelling the residual of lower $x_3$ degree. In the pulse of Section~\ref{sec:stress} take $b_2=-\Delta(\chi Q)$ with $\chi$ compact and one near the ball. Then $\psi=K_N\partial_1^2 b_2=H$ there. Harmonic expansion converges uniformly on the compact stress support. Each degree is tested at fixed parameters.
+
+Finally choose a nonzero smooth bump combination $\beta$ on the annulus where $|E_0|$ is bounded below, with $\int m\beta=0$. Use $\Sigma=(I\Delta-\nabla^2)\beta$ in the same modulus perturbation $L_0$. The trace $2\Delta\beta$ is nonzero and annihilates every harmonic test. The equilibrium is unchanged and $\int U\Delta\beta=-\int m\beta=0$ in the Newton normalization. Positivity persists for sufficiently small $t$. Only one scalar constraint was imposed on $\beta$.
+\end{proof}
+
+This limitation concerns the integrated static comparison with prescribed sources. Time-dependent material response can contain other information.
+
+\subsection{The other mixed coefficient reveals stiffness}\label{sec:stiffness}
+
+The same overlaps contain more information. Use the direct mass of strength $z$ and the exterior pulse of strength $w$ on both histories, with material $\mathcal A'$ on the ket and $\mathcal A$ on the bra. For fixed nonzero real strengths form
+\[
+ W_L=\prod_{s=\pm1}p\!\left(
+  \frac{P_L(sz,w)P_L(sz,-w)}{P_L(sz,0)^2}\right)^s .
+\]
+
+\begin{proposition}[A distinction at quadratic order in the pulse]\label{prop:stiffness}
+Under \eqref{eq:material}, there are materials with different equilibrium stresses, equal binding corrections and identical linear contrasts for \emph{all} the exterior pulses of Proposition~\ref{prop:allpulses}, for which the quadrupole pulse of Section~\ref{sec:stress} gives
+\begin{equation}\label{eq:stiffness}
+ \lim_{T\to\infty}\lim_{L\to\infty}\frac{\arg W_L}{4zw^2\delta_*}
+ =\int (C_{\mathcal A'}-C_{\mathcal A})[k_p(t')]\,\dd t'<0 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Compare with equal materials, for which every setting has positive overlap. The reversal keeps only $zw^2$ through cubic order in \eqref{eq:shift}. The Gaussian and geometric cubic agree between comparisons. Both pulse legs of the ket material Hessian converge to $-\ii k_p$. Their two factors of $-\ii$ combine with $-\ii/(2\sqrt J)$ and the Hessian factor $2\ell$ to give $\ii\delta_*$. Combine the phases before taking the argument. The bracket error is $o(\delta_*)$ at fixed windows. Section~\ref{sec:commonmetric} and boundedness of the linear maximizer give the integral, with the square taken \emph{before} time integration.
+
+On the spherical body let $D(x)$ be $|x|^4$ times the orthogonal projection off $\operatorname{span}\{I,x\otimes x\}$ in symmetric tensors, extended by zero at the center. It is smooth and kills every spherical strain. First take $\mathcal A'=\mathcal A+\tau D$ for $\tau>0$. This preserves $E_0$, its stress and the binding coefficients. At each time the integrand in \eqref{eq:stiffness} is nonpositive by maximization. Equality requires the original maximizing strain $e(y)+(k_p)_s/2$ to lie in the kernel of $D$, by uniqueness modulo rigid motions.
+
+Suppose equality holds almost everywhere. The time integral of that strain must also lie in the kernel. By linearity of the maximizer, after multiplication by $\gamma$ this is the static strain for lapse component $H=x_1^2-x_2^2$ and spatial metric $H I$ modulo a strain. To justify integration of the projection, write $(I-\Pi)A$ as a spacetime strain. Its displacement is a sum of first derivatives of the four-dimensional Euclidean inverse Laplacian on $A$ and third derivatives of its square. The kernels cost $O(|X|^{-3})$, by differentiating $|X|^{-2}$ and $\log|X|$. The retarded shell estimate in Section~\ref{sec:commonmetric} now gives on the body, at large $|t|$,
+\[
+ O((1+|t|)^{-3})+
+ O\left(\int_1^\infty \frac{1+t'}{((t-t')^2+t'^2)^{3/2}}\dd t'\right)
+ =O((1+|t|)^{-1}).
+\]
+Hence the time derivative in the $tt$ correction integrates to zero. The integrated spatial correction is a strain by compatibility on the ball, using the integrable metric bound there. This correction can be absorbed in the displacement since $m\nabla H$ has zero force and torque. Write the resulting strain as $e(y)+H I/2$.
+
+With the centered representative, rotation and reflection symmetry and linearity in the trace-free matrix of $H$ give
+\[
+ y=u(r)H(n)n+v(r)\nabla_S H(n),\qquad n=x/r.
+\]
+At fixed $n$ the only scalar contraction is the $nn$ entry and the only polar tangent vector is the tangential part of the matrix applied to $n$. The trace-free tangential strain is $v/r$ times the trace-free spherical Hessian of $H(n)$, nonzero at the north pole. Hence $v=0$. The radial-tangential component $u\nabla_S H/(2r)$ then forces $u=0$. These identities hold weakly on each interior annulus. But with $\mathcal A I=\kappa I$, $\kappa>0$, stationarity at $y=0$ would give $-\kappa\nabla H=m\nabla H$ by testing compact displacements. This is impossible.
+
+Finally add a sufficiently small nonzero multiple of $L_0$ from the last construction of Proposition~\ref{prop:allpulses}. This changes the self stress while preserving the equilibrium, binding and all the linear contrasts. Coercivity and the integrable bound preserve strict negativity by continuity.
+\end{proof}
+
+The sign is for a difference of instantaneous material responses. It supplies no sign constraint on an absolute tidal coefficient.
+
+\subsection{Preparation changes preserving a finite list of results}\label{sec:protected}
+
+Take the reference family of Proposition~\ref{prop:commonprep} with $z=0$ in \eqref{eq:transverse} and $b=c_0L^{-55}$. Use the stated cut rules for waves and the uncut pair for sources. Keep the real germs fixed. The following construction takes the reference preparation as input. It does not select it dynamically.
+
+On each copy take $D_s$-orthonormal motion columns $V$, split into clamped motions and orthogonal minimal extensions of terminal motions. Stack the two copies of the profile coordinates and the two copies of $V^\top D_s u$ in a map $a$ through zero, using the single-owner maps of \eqref{eq:transverse}. Use the stationary coordinates and derivatives of \eqref{eq:current}. Set
+\begin{equation}\label{eq:protect}
+ \begin{aligned}
+ D_a&=a'(0),& p_{ij}&=a''(0)[Y_i,Y_j],& w_{ij}&=H^{-1}j_{ij},\\
+ s_i&=D_aY_i,& s_{ij}&=D_a w_{ij}+p_{ij}. &&
+ \end{aligned}
+\end{equation}
+For one quartet retain $s_1,\ldots,s_4$ and $s_{12},s_{13},s_{14}$. For any additional fixed list of covariances and source experiments include $s_i$ for each linear load on its indicated history. In each of the three single-copy spaces take the real span of the indicated components, pooling real and imaginary parts from both histories. Write $\Pi$ for its orthogonal projector and $Q=I-\Pi$ in that space. The rank is at most four times the number of entries, hence at most $28$ per space for the quartet. Hold the projectors fixed under differentiation.
+
+\begin{proposition}[Finite response data]\label{prop:protect}
+The selected fourth tree, the mixed third for the same incident pair against any admitted reading, and the selected leading covariances and source laws persist under both changes below. Each preparation uses its own empty normalization. The reference responses must be computed with the chosen labels before changing the weights.
+\begin{enumerate}
+\item On the profile complement replace $I/4$ by any precision between $I/4$ and $I$. Replace $\Phi$ by $\Phi-Q\Phi Q+QBQ$ for any real symmetric contraction $B$, with the conjugate sign on the other copy. At $B=0$ the phase rank is at most twice the profile rank retained.
+\item Keep $b$ on the two retained motion spaces. On each complement use any real symmetric precision between $P^{-36}I$ and $bI$, common to the two histories. Leave transverse precision zero.
+\end{enumerate}
+The signed conclusions also hold at $J=P^{1800}$ with the remaining scales unchanged.
+\end{proposition}
+
+\begin{proof}
+The change of stationary exponent per $J$ is $-a^\top\Delta a/2$, including both phase signs. Write tildes for the new quantities. Since $\Delta s_i=0$, $\widetilde H=H+D_a^\top\Delta D_a$ leaves all protected solutions unchanged. Hence
+\[
+ \widetilde j_{ij}=j_{ij}-D_a^\top\Delta p_{ij},\qquad
+ \widetilde H w_{ij}=\widetilde j_{ij}\quad\text{if }\Delta s_{ij}=0.
+\]
+For each split in \eqref{eq:full} the contact changes by $-p_{ij}^\top\Delta p_{kl}$. All first-by-third terms vanish. With $ij$ protected, the exchange changes by $-(D_a w_{ij})^\top\Delta p_{kl}$, cancelling the contact change. This retains both owner accelerations even when the two copies share a spin. The incident marks are linear, so a mixed third uses $w_{12}$ against the reading gradient and the reading Hessian on $Y_1,Y_2$. A cubic with all three external columns protected is unchanged directly. These are also the quadratic and cubic data used in the source comparisons. Their linear corrections cancel in the designated differences or vanish at the unscaled order. Finally $\Phi-Q\Phi Q=\Pi\Phi+Q\Phi\Pi$ proves the phase rank bound.
+
+Matching only the linear solutions would be insufficient in general. With unit quadratic legs $x_1,\ldots,x_4$, an extra independent slot $y$ of precision $t>0$ and cubic $(x_1x_2+x_3x_4)y$, all four external solutions stay fixed while the exchange is $1/t$.
+
+\paragraph{The signed sum with the changed weights.}
+We give the estimates since the tree identity alone would not control normalization. Write $\sqrt J=P^a$, $a=900$ or $2000$. Use inner radius $\rho=P^{200}/\sqrt J$ in place of $P^{-1640}$ and keep the outer $P^{-300}$ chart. At $a=2000$ increase each generating radius below by a factor $P^{a-900}$.
+
+Restore all past steps by \eqref{eq:pinrest}. The profile loss still dominates $I/4$ and the last block costs $O(P^{12})$ by the lift bounds of Appendix~\ref{sec:chargedret}. In Section~\ref{sec:singularsum} test the weighted displacement norm at $\sigma=P^{100}/\sqrt J$. Recovery of the unweighted motion projection costs $P^{18}\sigma$. The bounded operator norm preserves the one-slot circle estimate including the real phases. With $P^{22}$ differences and character gap $\sigma P^{-11}$ the step factor is $O(P^{44+27+11-100})$. The same aperture sweep and \eqref{eq:freerigid} therefore give
+\[
+ O((P^{18}+M^5)\sigma)=O(P^{125}/\sqrt J)=o(\rho).
+\]
+The final local tests at $\rho$ have $J\rho^2=P^{400}$. Target shifts $O(P^9/\sqrt J)$ and rounding $O(P^{10}/J)$ fit.
+
+With profiles fixed the section bound $O(M^3)$ is unchanged before the weight. Independent clamped motions and the diagonal terminal space span the paired motions. Equal terminal weights preserve the diagonal and its orthogonal complement. The section perturbation costs $O(b)$ with $bM^3=o(1)$, and the motion inverse costs at most $P^{36}$ in spin norm. The selected past rows kill motions. Local reconstruction and the same selected-row update as in Appendix~\ref{sec:weaklimit} give a raw inverse bounded by $P^{38}$. Substitution on the eliminated graph gives profile Schur real part at least $I/4$. With mixed block bounded by $P^4$ the full inverse fits $P^{86}$. The selected matter quadratic retains its $O(P^9)$ bound.
+
+\paragraph{Precision after division.}
+Repeat \prev{}, Proposition 12 and Appendix~\ref{sec:phases} with $N=\lceil P^{21}\rceil$ and no separate pin list. Nonzero images cost $O(P^{300}N^2/J)$ per step. On raw shells of radius $s\ge\rho$ the scaled gradient error is $O(P^{20}s+P^{26-200})$, including the real source. The integration vector costs $O(P^{38})$ on a tube of radius $cP^{-38}$. The step cost is $O(P^{20+76+42-400})$.
+
+On the inner ball the sampled fluctuation radius is $O(P^{204})$. At generating radius $P^{200}$ for $a=900$, the cubic exponent costs $O(P^{20+612+200-900})$ and the nonlinear source $O(P^{26+408+200-900})$. Density and rounded terms are smaller. Truncation at $N$ beats the raw determinant cost. Complete the polynomials of degree at most $3N+4$ with $10N$ exterior integrations as in that proposition. The conditional mean costs $O(P^{38+26})$ and Gaussian norm moment roots cost $O(P^{19+11})$. Both fit inside $P^{200}$, giving the coefficient bound $O(P^{231l-200j})$ for $l$ ordinary marks at order $j$ in raw Gaussian units.
+
+Truncate again at $\lceil P^{199/20}\rceil$ after raw division. The profile loss on the solved graph pays for extension at radius $P^5$, since the profile determinant costs $\exp(O(P^{42/5}\log P))$, the shift costs $\exp(O(P^9))$ and moment expansion costs $\exp(O(j\log P))$. In the full Gaussian the material gradients are $O(\ell)$, the mean is $O(P^{86})$ and moment roots cost $O(P^{43+11})$. Sampled arguments fit $P^{91}$. At generating radius $P^{590}$ for $a=900$ the cubic costs $O(P^{20+273+590-900})$ and the nonlinear source $O(P^{26+182+590-900})$. Homogeneous expansion gives $O(P^{100l-590j})$. By parity the first omitted connected orders for two, three and four marks are $2,3,4$. After scaling by $1,\sqrt J,Jh^{-2}$ the errors fit $O(P^{-980}),O(P^{-570}),O(P^{-150})$, respectively. The two corrections in \eqref{eq:shift} cost $O(P^{-590})$ with remainder $O(P^{-1180})$. In particular $P^{-590}/\sqrt{\delta_*}$ and $P^{-1180}/\delta_*$ vanish at $a=900$. Larger $a$ gains $P^{-(a-900)j}$ at order $j$. As in Appendix~\ref{sec:phases} differentiate discarded tails only at zero. The original truncation cost \eqref{eq:pinrest} remains negligible after both divisions.
+\end{proof}
+
+The retained subspaces can depend on the labels and the mesh. Setting the complementary motion precision to zero already leaves a clamped development orthogonal to the finite list in the Hessian kernel. Integrating a stationary family on the rounded lattice would require a different argument.
+
+\paragraph{Checks.}
+The determinant, the harmonic primitives, both owner terms and the exponent margins have exact controls in \texttt{supplement/response\_checks.jl} at papers commit\par
+\noindent\texttt{865fa09cfef1645047e5485efda5a23e9e30f202}.
