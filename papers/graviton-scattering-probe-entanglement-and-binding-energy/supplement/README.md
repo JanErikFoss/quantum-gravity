@@ -2,13 +2,65 @@
 
 These controls accompany *Graviton Scattering, Probe Entanglement and Binding Energy in Lorentzian EPRL Spin Foams*. They test finite identities, signs, distances, model examples and powers in the estimates. They do not evaluate the growing signed integral, establish uniform estimates or certify a joint geometric family.
 
-The analytical proofs in Appendices G–Q require no additional programs. The archived controls predate them. For a shorter replay, use the nineteen entries below in the loop under Replay (9,514 assertions). The [review guide](review.md) gives the independent mathematical checks.
+The analytical proofs in Appendices G–R require no additional programs. The archived controls predate them. For Appendices G–Q, use the nineteen entries below in the loop under Replay (9,514 assertions). The [review guide](review.md) gives the independent mathematical checks.
 
 - For boundary and binding terms run `direct_exterior`, `joint_delay`, `earlier_shell`, `stack_tides`, `shell_vacuum` and `tidal_pair`.
 - For the two frequency sheets and covariance run `soft_fluctuations`, `soft_preparation`, `soft_quadratures`, `tidal_transfer`, `tidal_window` and `radiative_test`.
 - For the two reciprocal tests run `driven_legs`, `forced_motion` and `selected_scattering` (2,782 assertions). The first checks the weak force powers, the second checks the moving lift and the third checks the original exchange algebra. The Appendix P block below checks the new exponents.
 - For the launch and low-frequency extension run `soft_dynamics` and `soft_scattering` (865 assertions).
-- For Appendix Q add `incident_scattering` and `collar_change` (429 assertions). These two and the preceding five wave programs give 4,076 archived assertions. The two inline blocks add 107 checks.
+- For Appendix Q add `incident_scattering` and `collar_change` (429 assertions). These two and the preceding five wave programs give 4,076 archived assertions. The P and Q blocks below add 107 checks.
+
+For Appendix R use the same loop with these thirteen entries (6,461 assertions, with some overlap with the list above). Run `terminal_slope`, `terminal_depth`, `remote_wave`, `remote_launch`, `active_pivot`, `active_channels`, `return_packets`, `signed_return`, `derivative_trace`, `soft_scattering`, `selected_scattering`, `band_loss`, `end_loss`.
+
+<details>
+<summary>Check the exit flux, paired signs, affine moments and cut powers in Appendix R (59 assertions)</summary>
+
+Run this block in Julia 1.12.3. The matrices are finite examples with positive imaginary part. The two negative controls drop a transmitted test or give the histories identical signs. Each leaves a common nonzero mode. The normal equation for the spin foam and its uniform estimates require the proof on pages 90–99.
+
+```julia
+using LinearAlgebra, Test
+@testset "Exit flux, both histories and cut powers" begin
+    # Three diagonal entries followed by xy, xz, yz. The normal is z.
+    I6 = Matrix{Int}(I, 6, 6)
+    tr = [1,1,1,0,0,0]
+    G = Diagonal([1,1,1,2,2,2]) - tr*tr'
+    T = hcat([1,-1,0,0,0,0], I6[:,4])
+    N = I6[:,3:3]
+    U = hcat(T,N)
+    @test G*U == hcat(T[:,1],2*T[:,2],[-1,-1,0,0,0,0])
+    @test N'*G*N == zeros(Int,1,1)
+    for k in 1:6
+        w = [1,k,-1,0,k+1,2]
+        S = Complex{Rational{BigInt}}.(im*(I6 + w*w') + k*tr*tr')
+        B = U - N*((N'*S*U) ./ only(N'*S*N))
+        Z = transpose(T)*S*B[:,1:2]
+        @test iszero(N'*S*B)
+        @test imag(Z) == B[:,1:2]'*imag(S)*B[:,1:2]
+        A = Matrix{Int}(I,2,2)
+        @test !iszero(det([A -A; Z -conj(Z)]))
+        @test iszero([A -A]*[A; A])
+        @test iszero([A -A; Z -Z]*[A; A])
+    end
+    # Telescoping. Affine tail with a finite initial defect.
+    for a in -2:2, b in (-1,1)
+        u(t) = t < 0 ? 0 : a+b*t+(t==1 ? 3 : 0)
+        d(t) = u(t+1)-2*u(t)+u(t-1)
+        @test sum(d(t) for t in -1:6) == b
+        @test sum(t*d(t) for t in -1:6) == -a
+    end
+    # Twice the power of L, so each equality is exact.
+    h, M, eta, weak, screen = -28, 30, -27, -110, -13
+    @test eta-M÷2 == -42
+    @test -40+screen < -42
+    @test 72+screen <= 60
+    @test weak+3M÷2+18 < -42
+    @test 2eta-M == -84
+    @test 2*(-84)-weak-2h == -2
+    @test 2*(-80)-weak-2h == 6
+end
+```
+
+</details>
 
 <details>
 <summary>Check the moving quadratic, projection and release powers in Appendix Q (75 assertions)</summary>

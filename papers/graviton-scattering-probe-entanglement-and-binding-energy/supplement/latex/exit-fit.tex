@@ -1,0 +1,207 @@
+\clearpage
+\section{Wave errors at a freely summed exit}\label{sec:exitfit}
+
+The small denominator on a released displacement is $bh^2\asymp L^{-83}$. The total fit error of one wave can be as large as $L^{-27/2}$ in norm. We need to know where that error occurs. We first set aside two regions where the displacement itself is small. Elsewhere we test the error on the actual cells, including the corners of the return.
+
+\begin{proposition}[Exit overlap and uniform late cuts]\label{prop:exitfit}
+Take the family of Proposition~\ref{prop:regtree} with the fixed periodic parent of \prev{}, Appendix A, through both active planes, including the first past fans. Use its bulk kernel, finite local inverses, graph and rim margins, and the two signed band clearances of Proposition~\ref{prop:actualcuts}. Keep the full additive metric, vacuum calibration and cut geometry of Section~\ref{sec:joint}. For every incident or late leg and $1\le r\le M$,
+\begin{equation}\label{eq:exitmass}
+ \sum_{1+d_f(v)\le r} d_i(v)^2\slk L^{-42}r,\qquad
+ \sum_v\frac{d_i(v)^2}{1+d_f(v)}\slk L^{-42}.
+\end{equation}
+In particular \eqref{eq:exitoverlap} holds. For a unit minimum displacement with common output, or a clamped displacement of unit energy harmonic off the released late levels,
+\begin{equation}\label{eq:allmotion}
+ \sum_v |V(v)|d_i(v)d_j(v)\slk L^{-42}\qquad(i\ne j).
+\end{equation}
+Use the signed comparison of Proposition~\ref{prop:positive} and the invariant contraction, absolute fixed-mesh summability, plateau and local chart conditions in the first paragraph of Input~\ref{in:layer} with the weights \eqref{eq:add}. Then \eqref{eq:fourmain} follows for \emph{every} allowed late list. We use neither the plane and volume estimates assumed in Input~\ref{in:trace} nor a distance estimate for a minimum displacement.
+\end{proposition}
+
+Here the fixed local hypotheses include the matched rows and clamped edge reconstruction of \prev{}, Appendices D and F, and the moving-star identity of Appendix H there. The last implication uses Lemma~\ref{lem:sew} for exact gluing. It does not invoke the uniform wave hypotheses in the second paragraph of Input~\ref{in:layer}. We give the proof in mesh units unless laboratory units are specified. All constants may depend on the fixed template.
+
+\subsection{Which rows to test}
+
+Take a small box of diameter comparable with $M$ in the periodic laboratory containing the detectors and collision with buffers inside the compression plateau. Take a separate past patch of small fixed fractional depth, covering the active incoming tests out to spatial radius $.04D$ in laboratory units. Use two nested choices with room for the local stencils. At collision $p/M=1/6$ and on the enlarged active past $p/M>1/4$ by \eqref{eq:level}. Both patches are clear of every late level and of the exit. Near the past the assertion refers only to the active parent. In particular the selected inactive triangles are outside both patches.
+
+Let $\Lambda$ consist of the real alignment and local Gaussian loss rows outside the smaller patches, with enough rows to cover the exterior of the larger patches. Include the selected past spin rows $B$. Omit both spin weights, the packet update and the profile precision. Work before private elimination. We will prove, for $x_i=R'm_i$,
+\begin{equation}\label{eq:exitlist}
+ \Lambda x_i=a_i+e_i,\qquad \|e_i\|_2\slk L^{-21},\qquad
+ \|a_i\|_2\slk\eta,\quad \|a_i\|_\infty\slk h^3/D .
+\end{equation}
+The list $a_i$ is a bounded local combination of smooth trial weights. It is rapid on $B$ and off the enlarged ray tubes of label $i$, and $\|a_i\|_{2,\,d_f\le r}\slk L^{-21}\sqrt{1+r}$. These properties will follow from its construction. The exclusion of the active past permits a normal equation with no applied local force there. The reciprocal may still carry arbitrary profile coefficients.
+
+\paragraph{The reciprocal field.}
+Set $y_i=R_0m_i$, $t=R_0\Lambda^\top u$, $\|u\|_2\le1$. Since $\Lambda$ kills developments, $H_0t=\Lambda^\top u$ without a projection error. The local loss is dominated in square by $C\operatorname{Re}H_0$. Thus the real part gives bounded loss, profile norm and local equations. The matched interior tests have zero work against the applied rows. The section estimate of \prev{}, Appendix D.3, gives $\|t\|\slk M^{3/2}$, also with expanded samples by Lemma~\ref{lem:gridreset}. Subtract the two matched advanced lifts of its own profiles, writing $t_0=t-\sum V_d$ with the two histories understood.
+
+Use the compatible metrics $A$ of this reset, taking the half sum free at the future and the half difference clamped at both ends. The discrepancy and angle lists have bounded two-norm. Indeed at the past use the prescribed rays, centers and phase before subtraction. At the exit the center and phase equations make the two intrinsic traces equal up to the local errors. Each spin equation retains its open angle and the common phase. Subtraction after undoing the history sign controls the angle \emph{difference}. At a rim edge recover the two missing geometric coefficients from the other incident hinges by the two independent conormals in the linearized edge Bianchi identity. No rim spin equation is inserted. The sum needs no separate free angle estimate.
+
+Write $\mathcal F=G'A$ on these extensions. Unit causal smoothing $\psi$ of mass one gives
+\begin{equation}\label{eq:exitsource}
+ \psi*\mathcal F=\operatorname{div} B_1+B_0/M+F_p+F_f,\qquad
+ \|B_1\|_2+\|B_0\|_2+\|F_p\|_2+\|F_f\|_2\slk1 ,
+\end{equation}
+with the last two terms on fixed mesh collars. Indeed use the weak estimate of \prev{}, Appendices F--G, followed by extension of the functional on the list of test gradients, scaled values and collar restrictions. The applied loss rows vanish on a compact matched metric lift even when the metric is cut before lifting. The remaining reset equation has the bounds of Lemma~\ref{lem:gridreset}. The same zero work holds on a common lift through the exit, with both open phases matched and the tuple and center included. We need this stronger fact below.
+
+\paragraph{Two reductions.}
+Let $v_i$ be the unsheared trial for $\ii y_i$, $r_i=H_0 v_i-\ii m_i$. In the rest frame of the nominal past let $I(t)$ denote the largest absolute pairing of the integrated incoming source in \eqref{eq:exitsource} with the finite families of normalized direct and reflected tests below. Use both histories, transforming tensor components and the surface density with the plane. The tests have mesh spatial norm $O_{\rm sl}(1)$. We show
+\begin{align}
+ |u^\top(\Lambda y_i-a_i)|&\slk L^{-21}+L^{-20} I(t),\label{eq:exitdual}\\
+ |t^\top\D v_i|&\slk L^{30}+L^{36} I(t),\qquad I(t)\slk L^{-13/2}.\label{eq:exitspin}
+\end{align}
+Here $a_i$ will be unchanged on restoring the weights. The proof of the last estimate occupies Sections~\ref{sec:exitpivot}--\ref{sec:exitwaves}.
+
+\subsection{The local part of the reciprocal work}\label{sec:exitperiod}
+
+By transpose symmetry $\ii u^\top\Lambda y_i=-r_i^\top t$ up to rapid tails. The matched trial has zero local loss to this accuracy on the tested slots, since metric-compatible variations have matching transported directions and the prescribed past samples. The common retarded variation agrees on both copies at the exit. We describe the cancellations before taking norms.
+
+\paragraph{Reset and frequencies.}
+The pairing of $r_i$ with the removed lifts costs $\slO(\eta^2)$. In the proof of Proposition~\ref{prop:pairtransfer} first use the exact symmetric phase on the synthesized trials. It leaves the real precision and the two continuum retarded pairings. Their leading terms cancel the mark, with the opposite phase on the bra. The common retarded trial meets an advanced reset only in the interior. For differing envelopes with the same past amplitudes their advanced difference is clamped and supported in an interior time slab up to rapid tails. The remaining local sums use the affine flux and centered interpolation errors of \prev{}, Appendix D.2--4.
+
+For this stronger accuracy split the reset at a sufficiently large \emph{fixed} spatial frequency before cropping. Below it the two angle and interpolation factors cost $\eta$ each, by the unit slice bounds of Lemma~\ref{lem:gridreset}, also on the lower cube and grid. In the interior above it the fixed test and reset have a spatial frequency gap comparable to the larger frequency. Resolve the temporal envelopes into frequencies too, with rapid tails beyond a fixed enlargement by smooth switching. Some full period then has phase gap at least a constant times $h|q|$, with no alias since $hQ\to0$. At the entrance the advanced components are homogeneous. There use a tangent period since $|q-\omega c_p|\ge(1-|c_p|)|q|$. It leaves a cutoff in normal depth unchanged. Fixed shifts and edge integrals change only amplitudes. Differences on the envelopes and crops cost $O(h/T+h/D)$ per step on these high bands. Summation by parts beats all polynomial counts. This argument also applies when a local equation of the removed lift occurs below. Estimating the entire upper band by $\eta^2 Q^{3/2}$ would fail.
+
+\paragraph{Full curvature in a period.}
+On $t_0$ the continuum terms cancel the electric readings. The remaining work pairs local linear residuals with weights $W_i$ of size $h^3$ times fixed averages of laboratory derivatives. Indeed replacing spins by consistent edge spins leaves a discrepancy times an integrated deficit of the trial. Moving the angle by mixed area-angle reciprocity leaves the affine interpolation remainder against a reconstructed angle. Centering the electric stencil leaves a second-order label error against the angles. Use the complete fluxes of \prev{}, Appendix D.2, before any cutoff, including the open terms of the clamped difference. Thus
+\[
+ \|W_i\|_2\slk\eta,\qquad
+ \|\Delta_{\rm per}W_i\|_2\slk h\eta,\qquad
+ \|W_i\|_{2,\,\text{end width }r}\slk\eta\sqrt{r/M}.
+\]
+Here the last estimate uses tilted slices, with $r\ge1$. Off the collision box the ray bound is $h^3/D$, with rapid tails off the corresponding tubes. At either end remove a sufficiently large fixed number of layers at cost $\eta/\sqrt M=L^{-21}$.
+
+We justify a finite reduction of the remaining rows. In the repeated bulk take as residuals the local errors of the geometric lift, alignment and reconstructed angles. Each is a fixed linear combination of local equations, first period differences of residuals and the full linearized Riemann mean of the reconstructed metric per period. Assign each complete hinge integral to one period. To see this, suppose the equations and differences vanish on the cover and the mean is zero. The curvature measure is periodic. Unit smoothing writes the metric as a strain, a periodic local curvature remainder and a smooth part by the causal identity of \prev{}, Appendix F. The smooth curvature is periodic of zero mean and has a periodic potential. At each nonzero Fourier frequency invert the double curl by contracting once in each skew pair with the Euclidean frequency and dividing by its fourth power, with the curvature normalization. The two differential Bianchi identities verify the inversion, also at null frequencies. A curvature-free remainder is a strain by integration of the connection on the simply connected cover.
+
+Thus the metric is a strain plus a periodic tensor. Each period difference of its generating velocity is continuous piecewise affine since its strain is constant in each simplex. Project the velocity onto affine functions on one owner simplex per vertex and interpolate the vertex values. This reproduces all those differences and commutes with periods. Subtracting the resulting development leaves a periodic raw column since the lift discrepancies are periodic too. Testing its equation on one period gives zero loss. Local reconstruction now kills every residual. This kernel implication uses arbitrary arrays. It gives a finite row identity since a finite row outside the algebraic span could be separated by a linear functional on the finitely supported rows, hence by an array.
+
+Move the differences to $W_i$ and replace period means by the smooth test on each hinge. The cost is $\slO(\eta(h+1/\sqrt M))$, including the fixed transitions. In the local equations keep
+$H_0t_0=\Lambda^\top u-\sum H_0 V_d$.
+The reset part costs $\slO(\eta^2)$ by the frequency split. The applied part is a local transpose on the weights, giving exactly $\ii u^\top a_i$ in $\ii u^\top\Lambda y_i$ with the sign of the residual included. Only bulk rows away from the fixed end layers occur in this operation. This proves all stated properties of $a_i$. In particular no norm of the full profile transpose enters it.
+
+\subsection{Why only two classes of incident tests remain}\label{sec:exitvol}
+
+\paragraph{Residual work.}
+In the rest frame of the future plane write $0$ for time. Before transferring derivatives use
+\[
+ R'_{0i0j}=\sum_{k\ {\rm spatial}}R'_{kikj}
+            -G'_{ij}+\tfrac12\delta_{ij}\operatorname{tr}_{\bar g}G'.
+\]
+This is the contraction on the first and third indices. For the Einstein terms use \eqref{eq:exitsource}. Unit smoothing changes the work by $\slO(\eta(h+1/\sqrt M))$ by moving its adjoint to the weight. Choose the original omitted layers wider than its support. The derivative, scaled mass and fixed collar norms of that weight obey the same bound. The remaining curvature components all have a tangential derivative.
+
+Use the two scales of \prev{}, Appendices F--G, writing $A=\operatorname{S}w+E+C$ with $\operatorname{S}$ twice the symmetric gradient. Here $\|E\|_2+\|\nabla^2 C\|_2\slk1$ and $\|\nabla C\|_2\slk\sqrt M$. The strain drops out. For $E$ move both derivatives to the weight. For $C$ transfer just the tangential derivative. It kills the future cutoff exactly. At the active past the fixed-collar gradient costs $\slO(1)$ by vertical integration of the second derivative from the zero side of the causal reconstruction. Thus all end costs fit $\eta/\sqrt M$. No homogeneous layer at the output is required.
+
+The remaining terms have form \eqref{eq:volume}, with $C$ in place of the metric there. For precision, at $R=\sqrt M$ the delayed curvature remainder costs $\slO(R^2)$ by integration of the unit smoothed curvature. The wave from the first two terms of \eqref{eq:exitsource} costs $\slO(M)$ in mass by transferring the divergence to the retarded kernel. Their gradient costs $\slO(\sqrt M)$ after smoothing at $R$. The two collar waves have gradient cost $\slO(\sqrt M)$ even before this smoothing, by energy through bounded strips of uniformly spacelike graphs. Thus the decomposition and derivative bounds used after \eqref{eq:volume} hold here. Broadening those cutoffs costs $\sqrt M\,\eta h\, M^{-1/4}$, and integrating by parts on the first two terms costs $M\eta h(h+(RM)^{-1/2})$. Both are $\slO(L^{-95/4})$. Transferring the smoothing on the collar waves costs $\sqrt M\,\eta h(Rh+M^{-1/4})$. Only a fixed output strip sees the outgoing source. The incoming source pairs with $\partial G_{\rm adv}(\mathbf1_\Omega g)$, including the derivative of the whole advanced solution, where $\Omega$ is the nominal return. The trace calculation following \eqref{eq:volume} gives $h^4 h^{-2}h h^{-3/2}D\asymp L^{-20}$ and collar error $\slO(h^4 D^2 M^{3/2})$. This proves \eqref{eq:exitdual} subject to the class identification below.
+
+\paragraph{Spin work.}
+By section orthogonality subtract the exit development from $v_i$ as in \prev{}, Appendix D.5. The resulting smooth metric $V$ in mesh units has size $X=L^{29/2}$ in two-norm, zero Euclidean divergence and zero nominal future traction on each copy up to rapid tails. The early fields agree and the late trials vanish there. Removing the advanced profiles from $t$ costs $\slO(L^{147/10}X)$ in this pairing, by the slice and mass estimates of Lemma~\ref{lem:gridreset}. Replacing the compatible spin product by the metric integral costs
+\[
+ \slO\left(X+M^{3/2}(h X+h^{-1/2}+\sqrt{D/h})\right)=\slO(L^{30}).
+\]
+Use the local lift discrepancy, the element interpolation error and the fixed cap slice norm respectively. Move the compressed period correction onto the smooth factor, keeping its interface slice $\sqrt{D/h}$ as in Appendix D.5 there.
+
+Use just the unit delay on $A$. Modulo strain and bounded mass error it is the retarded wave driven by twice the trace reversal of \eqref{eq:exitsource}. The primitive has zero actual past trace. Its gradient costs $\slO(M^{3/2})$ by Korn and the wave mass bound. Integrating against $V$ leaves only the bounded shift to the nominal past, at cost $\slO(M^{3/2}h^{-1/2})$. This also bounds the change of integration domain in the wave term. Use the primitive before any reclamping of the difference at the future. Move the retarded inverse to $\mathbf1_\Omega V$, taking sums and differences dual to the half sum and difference. Its advanced gradient and scaled mass cost $M X$ and its gradient on either graph costs $\sqrt M X$ by the energy flux estimate. Hence only the nominal past value matters. It costs $h^{-5/2}D\asymp L^{36}$ times a normalized test by \eqref{eq:reflected} and the trace conversion preceding \eqref{eq:work}. This gives the first part of \eqref{eq:exitspin}.
+
+In both reductions the normalized data are $h^{3/2}U(h\,\cdot)$ on fixed spatial annuli. After factoring out travel, order-$j$ amplitude derivatives cost $\slO(T^j)$ in two-norm. Indeed use \eqref{eq:reflected} on homogeneous waves and the iterated sine kernel there on advanced waves. For differentiated switched sources integrate the fixed derivatives against the same kernels. Their slice norms are time integrable uniformly, with the indicated derivative costs on the amplitudes. An affine time or position factor is moved to momentum once, at cost $O(D)$ including travel. The exponentially decreasing traction correction adds only bounded coefficients on both sheets. The direct class passes through the prepared source region. By the ray calculation after \eqref{eq:reflected} the reflected data have $|x|-|t|>.010D$ at the entrance. Their forward cones miss the entire $.002D$ source ball and reach the paired exit within radius $.030D$. These are the two classes in $I(t)$. We allow smooth tensor multipliers and fixed angular partitions. Omissions outside the indicated margins are rapid by integration by parts since $T/D$ decreases by a power.
+
+\subsection{A normal equation with a definite flux}\label{sec:exitpivot}
+
+We derive the two moments used in the plane test of Appendix~\ref{sec:plane}. Only the subspace of normal solutions that actually occurs is needed. Work on one history at a time. Take the active past in its rest frame and let $\lambda$ be normal time in units of the positive normal period $H_n$, zero on the nominal plane. Group the zero tangential character into layers $n\ge0$. Keep the finite initial block of the actual fixed-data equations, including the past Gaussian and nonrim spin equations. After the reset there are no profile variables in this half-line problem.
+
+\paragraph{Normal kernel.}
+Write $H$ for its uncharged Hessian and $L_0$ for the local loss factor. The real development map on periodic velocities clamped at the entrance becomes a finite-range matrix $W$ on using velocity differences from one anchor in each layer and the increments between successive anchors. The first increment starts from a fixed past anchor. A common translation of a whole tail changes no local data there. This parametrizes all clamped velocities. A zero-loss solution of the equations is a development. Indeed the compatible cells develop across tetrahedra, the internal hinge loops close, and the past tuples and open boosts propagate a fixed first tetrahedron throughout the clamp. A Killing field vanishing on that tetrahedron is zero. Thus a tangentially periodic such solution has a periodic clamped velocity.
+
+In the bulk $W$ has full column rank on the unit circle. Away from multiplier one the increments simply reparametrize velocities. A loss-free solution of the bulk equation at that character develops on the cover, and the generating velocity can be taken in the same character. Subtract a Killing field to remove the defect under the normal translation, which minus the nontrivial multiplier is invertible on Killing fields. Commuting translations removes the other defects. At one the four increments add precisely the four normal strains to the periodic developments, by velocities $\lambda v$. The periodic kernel of \prev{}, Appendix C, then leaves six spatial metrics.
+
+Use $K=H+WW^\top$ only to analyze the equation. Transposes of stencils reverse shifts. For multiplier $e^s$ project the integrated lift of a spatial metric times $e^{s\lambda}$ off $W$ analytically near zero, factoring out $e^{sn}$. Denote the resulting matrix by $C(s)$. Affine cancellation and the fourth-order metric symbol estimate of \prev{}, Appendix E, give
+\[
+ K(s)C(s)=O(s^2),\qquad C(-s)^\top K(s)C(s)=-\ii Gs^2+O(s^4).
+\]
+Here $G$ is a nonzero real multiple of $J_3:b\mapsto b-1\operatorname{tr} b$ on spatial tensors. It changes sign on the other history. The regular complement is invertible at zero, so eliminating it changes this quadratic symbol only at fourth order. There is at most a double pole at one and no other unit root. On the tail every solution of $KX=0$ with sufficiently small exponential growth is therefore
+\[
+ C(0)a+(nC(0)+C'(0))b_0+\text{exponentially decreasing terms}.
+\]
+Indeed extend by zero, apply the bulk Laurent matrix and invert on generating series. The right side has finite support and the allowed poles give precisely these terms. We use $b_0$ for slope to distinguish it from the weak weight.
+
+The half-line $W^\top W$ is invertible on square-summable sequences. Its full-line symbol is uniformly positive, its compression differs only by a finite block, and the clamp excludes a kernel. This persists at small exponential weights by conjugation. Thus $KX=0$ implies $W^\top X=0$ by applying $W^\top$, and $HX=0$. On such a column
+\begin{equation}\label{eq:exitflux}
+ \|L_0 X\|^2=\operatorname{Im}(b_0^* G a).
+\end{equation}
+To check the sign sum $Y^\top KX-(KY)^\top X$ to a layer $N$. On two affine tails $(c,d),(a,b_0)$ the crossing terms equal $-\ii(c^\top G b_0-d^\top G a)$ in the limit. Indeed on the two generating columns with variables $t,s$ the crossing matrix is
+\[
+ e^{(t+s)N}\frac{F(t,s)-F(s,t)^\top}{1-e^{-t-s}},
+ \qquad F(t,s)=C(t)^\top K(s) C(s).
+\]
+Sum first from minus infinity and continue the finite crossing sum. The quadratic term of $F$ is $-\ii Gs^2$ and the cubic is $(s+t)s^2 U$ for some $U$, by the two symbol identities. Hence the quotient has no mixed $st$ term. For $Y=\overline X$, the real block contributes the loss squared in the real part of the truncated equation since its factors kill the affine tails. The imaginary block contributes half the real part of the crossing sum. This proves \eqref{eq:exitflux}. Zero loss forces zero slope and intercept by the clamped development description, since the spatial mean of a periodic strain vanishes. In particular the flux is strict on nonzero data.
+
+\paragraph{Contraction before inversion.}
+Contract the reset slots against a normalized tangential test $w$ on this patch, keeping every layer and period type. Its first period differences cost $\slO(h)$. Up to depth $3N$, $N=\lceil\log^2(2+M)\rceil$, we may first subtract a clamped development leaving counting norm polynomial in $N$. Indeed the two-delay formula of \prev{}, Appendix F, at delay a sufficiently large multiple of $N$ samples zero beyond the past. Its curvature kernel is bounded by $C|x|^{-2}$ on a ball of radius $O(N)$. Integration on a bounded hinge has at worst a square-integrable logarithm in transverse distance. Polynomial overlap and the angle bound suffice. The causal velocity vanishes at the clamp. Unit Korn, trace and the nodal realization of Appendix G.2 there give the claimed representative, also for the private slots by the local lift. Extend the subtracted velocity with zero future trace. This changes neither the equation nor any fit.
+
+Truncate the contracted column at $2N$. In the norm $\|e^{-\epsilon n}\cdot\|_2$ for small fixed $\epsilon>0$ the truncation costs rapid error. Moving the tangential shifts onto $w$ costs $\slO(h)$. On these layers there is no applied loss row. The reset equations cost $\slO(h^{3/2}Q^{3/2})=\slO(L^{-99/10})$ by the tilted slice estimate on the second derivatives of the advanced lifts. Subtract $W(W^\top W)^{-1}W^\top$ of the column. The resulting $K$ equation has precisely the foregoing bound. The conjugated full-line stencil is invertible on the shifted circle. Compress its inverse to the half-line. Both products equal the identity up to finite rank by finite range and the finite initial block. Thus the range is closed, and the distance to the kernel is bounded by a constant times the equation norm. This proves approximation on every fixed initial layer with error $\slO(h+L^{-99/10})$ on the contracted loss, equation and reconstruction lists. The flux data are bounded linear functions of the kernel column. One may use the same linear projection for every $w$.
+
+\paragraph{Which moments are read.}
+For a smooth metric test $\phi$ let $N_j$ be the counting two-norm of its order-$j$ derivative suprema on enlarged stars. Extend a reset metric by zero through the past, and the difference also through the exit. For one history test clear of the exit. For the difference use a common test through it. On either domain remove a fixed past strip by multiplying the test by a smooth transition $\theta$ before lifting. Off the transition the weak Einstein work equals the equation work on that lift, up to $\slO(N_2)$. Indeed pair the Hessian with integrated test edges. Its internal gradient is the test deficit times the signed constant. Replacing spins by compatible areas costs $O(N_2)$ by affine cancellation. On a common lift both open spin rows vanish with their own compensating phase and the shared derivatives cancel. Append the open deficits with zero trace difference before applying mixed area-angle reciprocity. The remaining interpolation error is bounded by $N_2$ against the angle norm by the complete affine flux of \prev{}, Appendix D.2.
+
+Keep the whole local remainder crossing the transition and the work on $(1-\theta)\phi$. On test data $U+\tau W_1$ to $\slO(h)$ on these fixed layers, with $\tau$ rest time here, their combined value up to $\slO(h+L^{-99/10})$ is
+\begin{equation}\label{eq:exitmoments}
+ \frac{1}{2H_n}(J_3 b_0):U_{\rm sp}-\frac12(J_3 a):(W_1)_{\rm sp}.
+\end{equation}
+This notation contracts the tangential tests, including integration over the plane. Indeed transfer bounded shifts to the tests, then use the contracted kernel columns. On a kernel column a spatially constant affine time test has zero deep residual term by affine cancellation and zero equation work. One may cut it off arbitrarily far out against exponentially decreasing residuals. Its full pairing equals the transition functional. Only the spatial components of the period-averaged Einstein tensor survive, equal to $J_3$ times half the second time derivative of the mean spatial metric. The latter metric goes from zero to $a+\tau b_0/H_n$ up to exponential decay. The affine integrated lift has that mean because its quadratic generating displacement differs from nodal interpolation by a periodic field with zero mean spatial gradient. The two moments give \eqref{eq:exitmoments}. A truncation of the angle sum alone would miss the transition terms.
+
+\subsection{Eliminating incident moments}\label{sec:exitwaves}
+
+Write $\simeq$ for equality on the normalized tests up to $\slO(L^{-13/2})$. For the equation work above, the applied rows vanish on the matched test. The subtracted lift contributes, up to fixed constants,
+\[
+ h^{-1}\int j_d:K_{\theta\phi}\,\dd^4X,\qquad
+ \text{error }\slO\left(\eta Q^{3/2}(N_2+M^{-1}N_1+M^{-2}N_0)
+                       +h^{3/2}Q^{3/2}\right).
+\]
+Here $K_{\theta\phi}$ is the integrated metric of the test in mesh amplitudes. Use the reset flux of \prev{}, Appendix D.2, with Lemma~\ref{lem:gridreset}. A fixed transition costs the tilted slice term. The lift vanishes before reaching the exit, so its equation test alone can be cut after emission over length comparable to $M$. Do not cut a transmitted vacuum solution there. For tests missing the source the displayed integral vanishes up to rapid tails. The grid and both windows have the required clearance.
+
+To recover the incoming work in \eqref{eq:exitsource} extend its spatial test constantly in past rest time, cutting off on scale $cM$ before emission. Moving the unit smoothing onto it costs $\slO(h)$ on the collar. The divergence and mass terms cost $\slO(\sqrt M(h+M^{-1}))$, the remaining derivative error $\slO(\sqrt M h^2)$. Thus the incoming work is the first term of \eqref{eq:exitmoments} to the stated accuracy. It suffices to kill the slopes on both classes.
+
+\paragraph{Constraints.}
+Let $n$ now denote the unit spatial frequency direction and $N_n=n n^\top$. Apply the distributional linearized Bianchi identity separately on each copy with $\phi$ twice the symmetric gradient of a velocity. First take spatial velocity $|\nabla|^{-1}U$ constant in time near the past, cut off on scale $cM$. Next put $w=|\nabla|^{-2}U$ for a scalar test, and take lowered time and spatial components $(w,-\tau\nabla w)$ with a cutoff on scale $c/h$. Use rapid spatial cutoffs on the velocity before differentiation. The derivative budgets in parentheses above are $\slO(\sqrt M h^2)$ and $\slO(\sqrt h)$ respectively. The second test has zero time entries near the plane, zero spatial value and spatial derivative $-2\nabla^2 w$ in time. Therefore
+\[
+ (J_3 b_0)n\simeq0,\qquad N_n:J_3 a\simeq0 .
+\]
+Thus the possible slope lies in the transverse traceless screen plus the line through $N_n$.
+
+\paragraph{Direct rays.}
+Prescribe any transverse traceless screen test on the direct class by the past trace of $h^{3/2}\ell_A(f_e)$, an advanced profile field with bounded coefficients $e$. The boost acts invertibly on the physical screen since both screens represent the null orthogonal space modulo the null line. The extra spatial entries have a factor $n$ and drop against $J_3 b_0$. Undo the travel phase and the nonzero annular multiplier, then use the two quadratures and the adjoint synthesis. The omitted translations are rapid by the $T/D$ gain and the opposite switched sheet is rapid. The test has collar derivative $\slO(h)$ and $N_2\slk\sqrt M h^2$. Its reset source pairing above costs $\slO(\sqrt h)$ by the fixed-band slice bound and time integral of the current on that band. First derivative interpolation against the full current adds at most $\slO(\sqrt h\,h\sqrt D(1+\sqrt{Q/T}))$.
+
+For the continuum work itself let $V_e$ be the corresponding matched trial on that copy. Then
+\[
+ V_e^\top H_0 t_0=-V_e^\top H_0\sum V_d=\slO(1).
+\]
+The first equality uses zero applied work. The second uses the \emph{full} calibrated precision and symmetrized retarded work, bounded on either ordering by fixed annular restriction. The low grid is separated to rapid accuracy. On the zero-profile $t_0$ the same pairing is, up to a fixed nonzero constant, $h^{-1}\int j_e:A\,\dd^4 X+\slO(\eta)$ by the clamped flux on this history. Moving $G'$ onto the smooth test therefore costs $\slO(\sqrt h)$ since its mesh source is proportional to $h^{7/2}j_e$. It follows that the transverse traceless part of $b_0$ is zero to accuracy $\simeq$.
+
+\paragraph{Reflected rays.}
+Propagate both cosine and sine divided by frequency from transverse traceless data on the past plane. For compact data apply the polynomial $|q|^4\Pi_{\rm TT}(q)$ to a spatially cut inverse fourth derivative of the data. The discarded tails are rapid. The source is missed by finite propagation. Test the difference through the actual exit. Self-adjointness gives zero by moving $G'$ onto the vacuum test on the extended difference. The derivative budgets are $\slO(\sqrt M h^2)$ and $\slO(\sqrt M h)$ respectively. Hence the two histories agree to accuracy $\simeq$ on the screen parts of both $b_0$ and $a$.
+
+These weak constraints have a uniformly bounded left inverse on the possible normal data. Indeed on the exact joint kernel the direct slope is longitudinal, hence has zero flux by the second constraint. In the reflected case the two screen pairings coincide and the longitudinal terms vanish. Since $G$ has opposite signs on the two histories, their two nonnegative fluxes sum to zero. Equation~\eqref{eq:exitflux} forces all data to vanish in either case. This is a finite-dimensional injection at every direction on a fixed angular chart. Its smooth left inverse on compact subcharts may be transposed onto the packet amplitudes. Indeed the same linear projection onto the normal kernel was used on every test. Apply the constraints to the finitely many multiplied tests in that left inverse. Their derivative bounds and travel phases are unchanged. Thus the same conclusion holds with the error $\simeq$. This proves the last estimate of \eqref{eq:exitspin}. The argument does not require a solution for an arbitrarily prescribed affine tail.
+
+\subsection{From losses to all late lists}\label{sec:exitclose}
+
+For $y_b=R_b m_i$ the resolvent identity gives
+\[
+ u^\top\Lambda(y_b-y_i)=-b\,t^\top\D y_b .
+\]
+Modulo developments $\|\ii y_b-v_i\|_{\rm spin}\slk L^9$ by Section~\ref{sec:pairtransfer}. The section of $t$ removes the developments. Thus the change costs $\slO(b(L^{30}+M^{3/2}L^9))=o(L^{-21})$. Equations~\eqref{eq:exitdual}--\eqref{eq:exitspin} now give $\|B y_b\|\slk L^{-21}$ since $a_i$ is rapid on the selected list. The original Gaussian gives $\|\Lambda R_0 B^\top\|\slk1$ by the real part. Restoring $b$ costs $\slO(bM^3)$ in this bound by the two reciprocal spin estimates. The bounded update \eqref{eq:wood} proves \eqref{eq:exitlist}.
+
+Outside the larger patches the local equations of $x_i$ have only the weak force of norm $\slO(L^{-81/2})$, the selected force of norm $\slO(L^{-21})$ and rapid mark tails. The fixed star inverse of \prev{}, Appendix H.1, including the shared elimination error, thus bounds $d_i$ there by a nonnegative sum $s_i+z_i$, where
+\[
+ \|z_i\|_2\slk L^{-21},\qquad
+ \|s_i\|_4\slk(\eta h^3/D)^{1/2}\slk h^2,\qquad
+ \|s_i\|_{2,\,d_f\le r}\slk L^{-21}\sqrt{1+r}.
+\]
+Use bounded stencil enlargements of $|a_i|$ for $s_i$. Distinct $s_i$ have rapid product by the tube margins. This argument includes all remote corners. For depths beyond a small fixed fraction of $M$ use $\|d_i\|_2\slk\eta$ everywhere. This proves the first bound of \eqref{eq:exitmass}, and dyadic summation proves the second. In particular the left side of \eqref{eq:exitoverlap} costs $\slO(L^{-42})$ by Cauchy--Schwarz.
+
+For \eqref{eq:allmotion} take a unit motion as specified in Proposition~\ref{prop:exitfit}. Korn and four-dimensional Sobolev give bounded mesh gradient in two-norm and bounded velocity in four-norm, hence also bounded point values. Outside the two patches the product $z_i z_j$ therefore costs $L^{-42}$, and a mixed product costs $h^2 L^{-21}$ by H\"older with exponents $4,4,2$. It remains to bound the velocity on the two patches.
+
+In the laboratory $\|V\|_\infty\slk M^{-1}$ by the interior period argument of Proposition~\ref{prop:actualcuts}. Near the original past use just three tangent periods. The velocity is clamped there and harmonic on the entire enlarged patch on each copy. The direct past block vanishes on clamped variations, the compression interface is outside, and no late level enters the patch. Testing each tangential difference with its square-cutoff multiple and using Korn gives
+\[
+ \|\nabla_{\rm mesh}\Delta_{\rm tan}^j V\|_{2,\rm inner}
+       \slk M^{-j},\qquad 0\le j\le2.
+\]
+Indeed each difference is harmonic on a smaller patch and its two-norm is bounded by the preceding gradient along fixed period paths. The cutoff commutator costs $M^{-1}$ in norm by symmetry and finite range. On the tangent lattice apply scaled three-dimensional Sobolev to the path increments with values in the two-norm over normal layers. This gives $\slO(M^{-3/2})$ for that layer norm at each tangent site, since two derivatives suffice. Use a repeating path to the clamp of length $O(M)$ with bounded lateral offsets in period coordinates. Cauchy--Schwarz gives $\slO(M^{-1})$ on the past patch too. The total fit product in both patches is now bounded by $\slO(\eta^2/M)$. This proves \eqref{eq:allmotion}.
+
+Every released internal motion in the orthogonal decomposition of Appendix~\ref{sec:release} is harmonic off the released levels. Thus the estimate applies to their \emph{whole} energy unit ball, without summing over cuts. In the one-fit drive of Proposition~\ref{prop:actualcuts} the two smooth factors meet only in the laboratory, where the same $M^{-1}$ bound applies. Its detector estimate uses only that harmonic buffer. Each common or released motion row therefore costs $\slO(L^{-42})$. Per split the scaled exchange costs $\slO(L^{-84}/(bh^2))=\slO(L^{-1})$. Projecting out these motions changes the divided clamped bound by at most $\slO(ML^{-42}/h)$, as follows by Poincar\'e on the original clamped space. The retained strong block still costs $\slO(L^{-1/4})$. This proves Proposition~\ref{prop:exitfit} by the regular tree and the signed fourth derivative reduction of Section~\ref{sec:four}.
+
+The placement restriction matters. Releasing the entire interior would destroy the harmonic test in the detector box and at the active past. The separate hypotheses of Theorem~\ref{th:whole} still apply to that experiment.

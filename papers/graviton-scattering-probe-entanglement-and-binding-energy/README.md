@@ -1,17 +1,17 @@
 # Graviton Scattering, Probe Entanglement and Binding Energy in Lorentzian EPRL Spin Foams
 
-Jan Erik Sola Foss · 23 December 2026 · 90 pages · Draft for mathematical review
+Jan Erik Sola Foss · 23 December 2026 · 100 pages · Draft for mathematical review
 
 **[Read the manuscript](graviton-scattering-probe-entanglement-and-binding-energy-in-lorentzian-eprl-spin-foams.pdf)** · [Review guide](supplement/review.md) · [Reproduce the checks](supplement/README.md) · [LaTeX](supplement/latex/graviton-scattering-probe-entanglement-and-binding-energy-in-lorentzian-eprl-spin-foams.tex)
 
-For a specified family of incoming packets, the signed spin sum gives the same graviton covariance at two locations. The response at the shared exit fixes the phase that can entangle two probes. The paper derives the binding phase through cubic order for both a filtered source and a direct source on an uncut pair of histories. The regular part of the fourth derivative gives the Einstein interaction on the fixed calibrated family. The full scattering and driven curvature results remain conditional.
+For a specified family of incoming packets, the signed spin sum gives the same graviton covariance at two locations. The response at the shared exit fixes the phase that can entangle two probes. The paper derives the binding phase through cubic order for both a filtered source and a direct source on an uncut pair of histories. Under the stated geometry and gluing conditions, the connected fourth derivative recovers the Einstein contact term and all three exchanges for every allowed list of late cuts on the fixed calibrated family. Reconstructing the curvature driven by two waves still requires a separate radiation estimate.
 
 ## Reading guide
 
 | Pages | Question | Main result |
 | --- | --- | --- |
 | 1–4 | What do the experiments share? | Normalized overlap, measurements, assumptions and wave theorems |
-| 5–25 | How do waves interact? | Under additional transport estimates Theorem A recovers the contact term and three exchanges. Theorem B changes the spin weight for the fourth derivative. |
+| 5–25 | How do waves interact? | Theorem A separates the scattering result from the driven curvature measurement. Theorem B changes the spin weight and removes the strong displacement penalty under additional hypotheses. |
 | 25–30 | Can the field entangle two probes? | Theorem C gives a limiting Bell–CHSH expectation above 2.55 and a separable spacelike control. |
 | 30–35 | What contributes to mass? | Theorem D matches two binding corrections to the ADM energy of a relaxed elastic body. |
 | 35–38 | What can an exterior probe distinguish? | Two bodies can agree in binding energy at the tested orders and still differ in tidal response. |
@@ -30,9 +30,10 @@ For a specified family of incoming packets, the signed spin sum gives the same g
 | 78–80 | How large can the six regular pair responses be? | Proposition 22 tests the whole selected past and the bulk by reciprocity. |
 | 81–82 | Which linear estimates suffice? | Proposition 23 transfers the linear tests on the fixed calibrated union. |
 | 83–88 | Do the exterior contact and all three exchanges cancel together? | Proposition 24 treats the actual incident fields, the moving geometry and the additional packet and weak derivatives. |
-| 88–89 | Which displacement can still change the measured interaction? | Proposition 25 gives the weighted overlap test (Q.8) near the common exit. |
+| 88–89 | Why does the freely summed exit require special care? | Proposition 25 gives the weighted overlap test (Q.8) near the common exit. |
+| 90–99 | Can wave errors at that exit change the limit? | Proposition 26 proves (Q.8), including the remote rim, and controls all permitted late cuts without averaging over their positions. |
 
-The covariance argument needs the full grid of curvature components, the phase calibration and the positive total past width of Appendix I. Theorems C and E use this comparison on the same product. Appendix P derives (7.1) on the matched geometry. Appendix Q uses the ordinary incident error for the regular tree and averages over internal cuts with the packet held fixed. The common exit cannot be averaged in this way. Its overlap test remains open. Driven curvature has a separate free radiation condition.
+The covariance argument needs the full grid of curvature components, the phase calibration and the positive total past width of Appendix I. Theorems C and E use this comparison on the same product. Appendix P derives (7.1) on the matched geometry. Appendix Q combines the regular contact and exchange terms before estimating displacements. Appendix R bounds the wave error in successive layers at the exit and tests all released displacements together. The original entrance stays fixed and the strong penalty remains in the detector region. Theorem B needs separate estimates when that penalty is removed everywhere.
 
 The incoming vacuum spectrum, probe couplings and material law are prescribed. Joint realization of the estimates on one explicit refining family remains open. The paper does not establish dynamical vacuum selection, physical unitarity or a finite-coupling continuum limit.
 
