@@ -603,6 +603,35 @@ end
     end
 end
 
+@testset "distinguishing the two exit spin laws" begin
+    # Left inversion acts on observed rows only. The derivative on
+    # regular coordinates can be arbitrary, including a component
+    # outside the image of the common displacement.
+    for r in 1:4
+        T = Rational{BigInt}
+        d = Matrix{T}(I,r,r)
+        C = [d; ones(T,1,r)]
+        Z = inv(C'*C)*C'
+        D = T[i//(i+k) for i in 1:r+1, k in 1:2]
+        W = Z*[C D]
+        @test Z*C == d
+        @test C*Z*D != D
+        @test W == [d Z*D]
+        H = Complex{T}[2+im 1-im; 1-im 3-im]
+        raw = [zeros(T,r,r+2); zeros(T,2,r) H]
+        for t in (1//7,1//113)
+            measured = raw+t*W'*W
+            @test det(measured) == t^r * det(H)
+            @test inv(measured)[r+1:end,r+1:end] == inv(H)
+        end
+    end
+    @test 2*8-92 == -76
+    @test 320-92 > 201
+    @test 92+2*8 < 165
+    @test (55//3+100-92)/2 == 79//6
+    @test 15+50-76 == -11
+end
+
 @testset "two delay protocols" begin
     # (ket mass, bra mass, common wave, weight). In the split list
     # the wave column is in units of sqrt(3), kept symbolic below.
