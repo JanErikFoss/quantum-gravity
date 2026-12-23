@@ -73,3 +73,85 @@ end
         end
     end
 end
+
+@testset "Removing fixed derivative orders" begin
+    for m in 0:10
+        t = [1+big(i)//(20*(m+1)) for i in 1:m+1]
+        w = [prod((t[j]/(t[j]-t[i]) for j in eachindex(t) if i!=j); init=big(1)//1)
+             for i in eachindex(t)]
+        for d in 0:m
+            @test sum(w .* t.^d) == (d==0)
+        end
+        @test sum(w .* t.^(m+1)) != 0
+        @test sum(w .* (t.^4 .* (3 .+ t.^m)) ./ t.^4) == 3 + (m==0)
+    end
+end
+
+@testset "Cap phases and growing spectra" begin
+    # The open one-form has derivative K. Parallel transport adds sym K.
+    for n in 1:7
+        K = [i^2 - 2i*j + j for i=1:n,j=1:n]
+        S = [i*j + (i==j) for i=1:n,j=1:n]
+        B = S + (K-K') .// 2
+        @test B-K+(K+K') .// 2 == (B+B') .// 2 == S
+    end
+    h, D, Q, mu = -14, 1, 37//5, -2//5
+    eta = h+D//2
+    @test maximum([2h+D+3Q, 2h+2Q, h+3Q/2-mu/2,
+                   2h+D//2+3Q/2+Q/2-1//4]) == -27//10
+    @test 2h+D+3Q/2 < eta
+    @test h-mu/2 < eta
+    @test h+3Q/2-mu/2 > eta
+    @test eta > -21
+    @test h+h//2 == -21
+    @test 2h+D < -21
+    @test 2h+D//2+Q/2-1//4 < h//2
+    @test (h+D)//2 == -13//2
+end
+@testset "Tangent roots and reflected travel" begin
+    # Positive time frequencies and a rational family of incident directions.
+    c = fill(big(1)//210,3)
+    for k in big(-20):big(20)
+        p = [(1-k*k)//(1+k*k), 2k//(1+k*k), 0//1]
+        y = p-c
+        @test dot(p,p) == 1
+        a = 1-dot(c,c)
+        other = -dot(y,y)/a
+        v = y+other*c
+        @test dot(v,v) == other^2
+        @test v-other*c == y
+        @test other < 0
+        @test sum(abs2,p+v/other) < (1//20)^2
+        @test (1-other)//210 > 1//500
+    end
+end
+
+# Leading fourth coefficient after the change to exact motion coordinates.
+@testset "Nonlinear owner on a free interior displacement" begin
+    for n=1:8, k=1:7
+        a = [(i-3)//7 for i=1:n]
+        c = [(k+i)//5 for i=1:n]
+        p = [(k-i)//3 for i=1:n]
+        q = [(i+1)//3 for i=1:n]
+        b = 1//(k+3)
+        # a,c are currents before adding a clamped cost, p,q the owner jets.
+        gauss = dot(a-b*p,c-b*q)/b-b*dot(p,q)
+        offset = -dot(a,q)-dot(c,p)
+        @test gauss == offset + dot(a,c)/b
+        # Uniform motion in a cube of half-width k, using exact second moments.
+        flat = offset + (k^2//3)*dot(a,c)
+        @test flat-gauss == (k^2//3-inv(b))*dot(a,c)
+    end
+end
+@testset "Powers and an adverse change of covariance" begin
+    @test (55+1//2)/6 + 10 < 20
+    @test 2*(-167//4)+55+28 == -1//2
+    @test -71//2-197//4+55+28 == -7//4
+    @test -55+8 < -167//4
+    @test -55-2*6 < -197//4
+    # An orthogonal pair can acquire a large contraction by cross mixing.
+    A=[1//1 1//2; 1//2 1//1]
+    @test det(A)>0
+    @test dot([1,0],A*[0,1])==1//2
+    @test -71+55+28==12
+end

@@ -296,7 +296,7 @@ programs = [
 ]
 ~~~
 
-## Independent tests and preparation changes in Appendix W
+## Independent tests and preparation changes in Appendices W and X
 
 From this supplement directory run
 
@@ -304,7 +304,7 @@ From this supplement directory run
 julia --startup-file=no --threads=1 -O1 --check-bounds=yes response_checks.jl
 ```
 
-Julia 1.12.3 with the standard library gives 206 exact checks. The first two groups exercise the stationary cancellation, the failure of matching linear legs alone and the spin-power margins. The third computes the mixed Ricci tensor directly from the connections, checks its contracted Bianchi identity and tests the four electric components against the three possible quadratic changes. The last checks harmonic primitives through degree twelve in a planar family. These examples do not test convergence on a refining foam. The proofs and the hypotheses for using them appear in the manuscript.
+Julia 1.12.3 with the standard library gives 676 exact checks. The first two groups exercise the stationary cancellation, the failure of matching linear legs alone and the spin-power margins. The third computes the mixed Ricci tensor directly from the connections, checks its contracted Bianchi identity and tests the four electric components against the three possible quadratic changes. The fourth checks harmonic primitives through degree twelve in a planar family. The remaining checks exercise the dilation weights, the open phase convention, tilted entrance roots, power bounds and the clamped-window covariance. The cube example checks the second moment in the formal contraction. The counted window in the proof is smooth. These examples do not test convergence on a refining foam. The proofs and the hypotheses for using them appear in the manuscript.
 
 ## Replay
 
