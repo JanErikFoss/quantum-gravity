@@ -22,7 +22,7 @@ $\|B x_i\|+\|L_e x_i\|\slk L^{-21}$. Require the incoming and exit loss estimate
 \end{enumerate}
 \end{requirement}
 
-These are stronger requirements than testing the pair $12$ against one compact row. They do not assume smallness of the full exchange with the weak inverse.
+These conditions suffice in the general comparison. On the fixed calibrated union Proposition~\ref{prop:regtree} proves the regular comparison of Input~\ref{in:wave} including the explicit weak and packet corrections. Proposition~\ref{prop:actualcuts} replaces items 2--3 above for the fourth derivative by the geometric and local hypotheses there and \eqref{eq:exitoverlap}. We give both routes below.
 
 \subsection{Regular exchange and contact}
 Using \eqref{eq:resolvent} and $b M^3=o(1)$ first absorbs the regular spin perturbation. The change of a scaled exchange is bounded by $b h^{-2}L^{87/5}=L^{-48/5}$ up to slack. In the second bound of \eqref{eq:pairhyp} restoration costs at most $bM^{3/2}L^{87/10}/h=L^{-49/5}$. Thus \eqref{eq:wood} changes each scaled exchange by
@@ -31,7 +31,7 @@ Using \eqref{eq:resolvent} and $b M^3=o(1)$ first absorbs the regular spin pertu
 \]
 The additional spin solution has norm at most $\slO(M^{3/2}hL^{-27/200})$. Under \eqref{eq:pairdual} the packet exchange costs $\slO(L^{-94/100})$ and the spin norm stays $\slO(L^{803/100})$.
 
-A quadratic function of raw spins need not be quadratic in the straight chart. For a zero-centered map $a$ and a symmetric weight, the fourth derivative of $a^\top Y a/2$ contains three second-by-second and four first-by-third products. The three wave jets of the straight weak cost map are bounded by $L^{29/2},L^3,L^{-3}$ up to slack by the two four-norms and one supremum. On the selected raw list the corresponding bounds are $L^{-21},L^{-42},L^{-18}$. For the second bound the area remainder starts with two linear edge owners. For the third, one second owner costs $L^3$ and the other linear owner costs $L^{-21}$. This gives the scaled contact bound
+For the general route, a quadratic function of raw spins need not be quadratic in the straight chart. For a zero-centered map $a$ and a symmetric weight, the fourth derivative of $a^\top Y a/2$ contains three second-by-second and four first-by-third products. The three wave jets of the straight weak cost map are bounded by $L^{29/2},L^3,L^{-3}$ up to slack by the two four-norms and one supremum. On the selected raw list the corresponding bounds are $L^{-21},L^{-42},L^{-18}$. For the second bound the area remainder starts with two linear edge owners. For the third, one second owner costs $L^3$ and the other linear owner costs $L^{-21}$. This gives the scaled contact bound
 \[
  h^{-2}\big[b(L^6+L^{23/2})+L^{-39}\big]=o(1).
 \]
@@ -42,25 +42,25 @@ The cubic has three orderings. A unit test on the first derivative of the select
 up to slack. Motion tests still require the marked Hessians in \eqref{eq:current}. A selected past triangle has fixed edge lengths along an interior displacement, so its area remainder and its first differential vanish along that flat path. This prevents an extra raw past force from appearing in a mixed motion derivative.
 
 \subsection{One list of cuts for all three measurements}
-For a unit common exit motion the depth estimate gives a bound $C_{\rm sl}/(1+d_f)$ at distance $d_f$ from the exit. The squared fit mass in the bulk is $\slO(\eta^2)$ and on the active plane through depth $r_0$ it is $\slO(\eta^2 r_0/M)$. Dyadic summation gives $\slO(\eta^2/M)=\slO(L^{-42})$, including the logarithm. The remote squared mass and the squared error from the changed packet each cost $\slO(L^{-42})$. Apply $2|ab|\le |a|^2+|b|^2$ to the enlarged majorants. The common exchange is therefore $\slO(L^{-84}/(bh^2))=\slO(L^{-1})$.
+For a unit common exit motion the depth estimate gives a bound $C_{\rm sl}/(1+d_f)$ at distance $d_f$ from the exit. The squared fit mass in the bulk is $\slO(\eta^2)$ and on the active plane through depth $r_0$ it is $\slO(\eta^2 r_0/M)$. Dyadic summation gives $\slO(\eta^2/M)=\slO(L^{-42})$, including the logarithm. The remote squared mass and the squared error from the changed packet each cost $\slO(L^{-42})$. Apply $2|ab|\le |a|^2+|b|^2$ to the enlarged majorants. The common exchange is therefore $\slO(L^{-84}/(bh^2))=\slO(L^{-1})$. In the alternative of Proposition~\ref{prop:actualcuts}, \eqref{eq:exitoverlap} directly gives $o(h\sqrt b)$ on this motion, hence $o(1)$ in the scaled exchange.
 
-For internal releases fix the four columns before changing the list. This is possible because their first marks kill motions and the additive metric is unchanged. For the columns before the packet change take a fixed positive squared fit sum $B_v$ with $\sum_v B_v\slk\eta^2$. Put
+For internal releases fix the four columns before changing the list. Their first marks kill motions and the additive metric is unchanged. On the \emph{actual} columns after the packet change take $B_v=\sum_i d_i(v)^2$ on the fixed enlarged stencils. Either route gives $\sum_v B_v\slk\eta^2$. Put
 \[
  t_a=\sum_v\frac{B_v}{1+|p(v)-a|}.
 \]
-For an energy-unit motion released on a list $I$ the distance bound and the Lipschitz bound on $p$ give a pair norm $\lesssim_{\rm sl} L^{-42}+\sum_{a\in I}t_a$. In particular a global change of fit norm $L^{-21}$ suffices even if concentrated at one cut. Summing the kernel over levels costs $O(\log M)$ per vertex. The average of $\sum_{a\in I}t_a$ over $m_0$-subsets is therefore $\slO(m_0\eta^2/M)$. Discard lists where this sum exceeds $L^{-83/2-\xi_0}$, $0<\xi_0<1/2-\theta$. Including the close pairs, the discarded fraction among all subsets is
+For an energy-unit motion released on a list $I$ the distance bound and the Lipschitz bound on $p$ give a pair norm $\lesssim_{\rm sl} L^{-42}+\sum_{a\in I}t_a$. Summing the kernel over levels costs $O(\log M)$ per vertex. The average of $\sum_{a\in I}t_a$ over $m_0$-subsets is therefore $\slO(m_0\eta^2/M)$. Discard lists where this sum exceeds $L^{-83/2-\xi_0}$, $0<\xi_0<1/2-\theta$. Including the close pairs, the discarded fraction among all subsets is
 \[
  \slO(L^{\theta+\xi_0-1/2}+L^{2\theta-10}).
 \]
 On the remaining lists the scaled released exchange is $\slO(L^{-2\xi_0})$.
 
-Projection off these motions adds at most $\slO(ML^{-83/2-\xi_0}/h)$ to the divided retained displacement. The additional force $q$ costs $\slO(ML^{-42}/h)$. Thus the retained divided displacement $d_0$ is still $\slO(L^{-1/2})$. For retained Gram $A_0$ and divided second chart derivative $\Delta_0$, the combined scaled strong exchange and contact on a split is
+Projection off these motions adds at most $\slO(ML^{-83/2-\xi_0}/h)$ to the divided retained displacement. The additional weak force costs at most $\slO(ML^{-42}/h)$ on either route and the packet force kills motions. Thus the retained divided displacement $d_0$ is still $\slO(L^{-1/2})$. For retained Gram $A_0$ and divided second chart derivative $\Delta_0$, the combined scaled strong exchange and contact on a split is
 \[
  (d_0-\tau\Delta_0)^\top(\tau 1+b A_0^{-1})^{-1}
         (\widetilde d_0-\tau\widetilde\Delta_0)
        -\tau\Delta_0^\top\widetilde\Delta_0 .
 \]
-This follows by differentiating the squared strong row and completing its block in \eqref{eq:inv}. The inverse is bounded by $1/\tau$, so the expression is $\slO(L^{-1/4})$. Substituting in Lemma~\ref{lem:fourth} proves \eqref{eq:fourmain}. The estimates of the lower derivatives apply on every retained list and the packet and denominator have not been changed. This completes the proof of Theorem~\ref{th:joint}.
+This follows by differentiating the squared strong row and completing its block in \eqref{eq:inv}. The inverse is bounded by $1/\tau$. Even the weaker bound $\|\Delta_0\|\slk L^{-563/800}$ of Proposition~\ref{prop:actualcuts} gives $\slO(L^{-1/4})$ for the expression. Substituting in Lemma~\ref{lem:fourth} proves \eqref{eq:fourmain}. The estimates of the lower derivatives apply on every retained list and the packet and denominator have not been changed. This completes the proof of Theorem~\ref{th:joint}.
 
 \section{Scattering without strong interior penalties}\label{sec:whole}
 

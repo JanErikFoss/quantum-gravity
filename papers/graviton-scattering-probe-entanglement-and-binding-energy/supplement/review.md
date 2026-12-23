@@ -4,7 +4,7 @@ Page 1 defines the shared normalization. Page 2 compares the three measurements.
 
 ## Which assumptions can now be derived?
 
-Begin on pages 63–82. For the regular pair estimate (7.1) read Lemma 19 and Propositions 22–23. The linear launch and the stronger boundary condition for released motions have separate roles. For the shortest path to the covariance read Proposition 15, the common exit test in Appendix J, the grid bounds in Lemma 19 and then Proposition 21. For direct binding follow Propositions 18 and 20 with Lemma 19. These arguments use the fully weighted spin lists. Changing the weight to act on displacements alone takes the experiment outside this argument.
+For scattering start on pages 78–89. Lemma 19 and Propositions 22–23 give the six regular pair bounds (7.1). Proposition 24 combines the contact and exchanges on those waves. Proposition 25 identifies the common exit test (Q.8). For the shortest path to the covariance read Proposition 15, the common exit test in Appendix J, the grid bounds in Lemma 19 and then Proposition 21. For direct binding follow Propositions 18 and 20 with Lemma 19. These arguments use the fully weighted spin lists. Changing the weight to act on displacements alone takes the experiment outside this argument.
 
 | Proof | Dependency | Independent check |
 | --- | --- | --- |
@@ -17,6 +17,8 @@ Begin on pages 63–82. For the regular pair estimate (7.1) read Lemma 19 and Pr
 | O, Proposition 21 | Full calibrated vacuum, both quadratures, all curvature components and the signed comparison | Derive the time-zero reduction in (O.2) from Bianchi, including the Ricci terms. Check the minus-history sign in (O.4), the grid bound with no logarithmic loss and the order of diagonal absorption in (O.3). Use only the sheet algebra of Section 5 here. |
 | P, Proposition 22 | Six separated pairs and the two linear tables | Test (P.2) with an arbitrary complex vector on the entire past list. Confirm the transpose projection and the exclusion of the fixed past source from the bulk load. Recompute (P.3) with both lift derivatives and (P.4) with local four-norms. |
 | P.1, Proposition 23 | Calibrated unsqueezed union with the same geometry, stencils and period as the first paper | Check the ket and bra signs before the pin update. At the lower transition use the clamped probe. Verify the extra grid terms on the unit ball, then include the weak force inside the periodic operator at high frequencies. |
+| Q.1–Q.5, Proposition 24 | Fixed union of Proposition 23, unchanged metric, bounded local owner chains and paired exit | Recompute the projected charge off the past layer and the two ordered volume tests. Differentiate (Q.5) on a moving star before eliminating the vertical variables. Retain the projection correction in replacing the transport by the inverse. Use all three edge owners in (Q.6). |
+| Q.6, Proposition 25 | Signed band separation, full harmonic buffer, depth and distance bounds, star identity and unchanged metric | Check the clamped estimate and the low frequencies of the harmonic velocity on the actual waves. Average the actual fit masses over the internal cuts only. Test (Q.8) on a sequence of shallower exit collars including the remote rim. |
 
 These are analytical arguments. In particular the direct metric proof applies to compact Einstein potentials. A radiating exterior pulse in Section 11.2 needs a separate column estimate.
 
@@ -44,7 +46,7 @@ The latter experiment uses a programmed clock and a family of overlap ratios. Th
 | Theorem A, equation (1.2) | Proposition 21 for the calibrated full grid, or the general comparison under Estimate A | Check the low tail with a constant independent of refinement, both frequency sheets and the full phase including cross terms. A bounded pin trace can still change the covariance by order one. |
 | Proposition 4, local Einstein equation | Estimate B and relative comparison of the mixed third | Use the privately reduced cubic. Verify the projection of the forced motion, the hinge quadrature and the sign of the negative Hessian. Test the explicit counterpropagating polarizations in Section 6.1. |
 | Theorem A, equation (1.3) | Estimates B and C and the relevant trace bounds in D | Check the norm for a unit combination of all grid profiles. Verify the through-zero Bianchi argument, the annular estimates and both quadratic terms in the late reconstruction. The local equation misses a free wave. |
-| Theorem A, equation (1.4) | Enlarged state, Estimate D and the common hypotheses in Section 4.3 | Keep both ends of the regular internal line, the cubic and quartic derivatives of the raw packet and the strong contact. Confirm that the same placement works for all three derivatives. |
+| Theorem A, equation (1.4) | Estimate D and Section 4.3, or Proposition 25 with (Q.8) and the signed gluing and completion hypotheses | Keep both ends of the regular internal line, the cubic and quartic derivatives of the raw packet and the strong contact. Confirm that the same placement works for all three derivatives. |
 | Theorem B | Single-owner cost, the updated signed and regular comparisons, Estimate E | Check the normal curvature elimination, filtered incoming pivot, charged frequency support and orthogonality on the complete detector patches. A bound for a complementary pair need not control the square of one repeated label. |
 | Proposition 5 | Theorem B with the extra conditions in Section 8.2 | At zero transverse coefficient a full-spin positive lower bound is false. Check localization at the fixed pins, the missing meridian, free-output rigidity and the regular inverse with profiles held fixed. |
 | Theorems 1 and 2 | Inputs 1–5 for one return, plus Input 6 for the two-band result | At zero extra phase the original preparation has no added low-frequency grid or packet. These theorems do not predict vacuum fluctuations for that input. |
@@ -74,13 +76,14 @@ Use the [fixed version of the preceding paper](https://github.com/JanErikFoss/qu
 | Lemma 19 | Lemmas 15, 21 and 23, Appendices D, F and G | Verify (D.4) for a unit combination of the enlarged profiles and (F.2) before applying the free-graph estimate (G.3). |
 | Proposition 20 | Equation (D.3), Propositions 13 and 14, Appendix H.1 | The compact load must include the additional order on metric rows. Keep the complete doubled star in (H.3)–(H.4). |
 | Proposition 21 | Equations (D.3), (D.6) and the selected sheet calculation of Appendix D.4 | Keep the grid cross terms and both real quadratures. Check the vanishing of the full incoming difference after the TT reduction. |
+| Propositions 24–25 | Appendices E–K, especially H.1–H.5, J.3 and K.2–K.3 | Separate the fixed link force from the bulk force. Check the joint polynomial, the projected spin contribution and both signed bands on the detector stencils. |
 | Propositions 22–23 | Propositions 16–18, Lemmas 19 and 21–23, Appendices H–J and the ordered cubic bound in Section 8 | Check that the unit past load has zero bulk work. Test both open angles on the other end. Transfer the ordered estimate before the square-root step. |
 | Proposition 12 | Classical feedback after position measurement | Use the finite Gram when comparing feedback channels and the original outcome matrices when computing moments. The maximizing setting can vary with the mesh |
 
 ## Where an objection would matter
 
 - If the signed comparison fails, the stationary calculation alone gives no claim on the real sum. Each product uses its own empty division.
-- The regular pair estimates in Appendix P control one force at a time. Check the joint contact and exchanges in Input 3 independently. The scalar test on page 82 explains why release still needs finer control of individual waves.
+- The scalar example on page 82 rules out inferring a stronger individual rate from the trial residual alone. In the fixed calibrated family, check the weighted product of distinct errors in (Q.8). Coincident concentration could spoil that sufficient bound. Failure of an absolute bound would still leave the signed exchange undecided.
 - A bound on a unit incident profile does not suffice for the mixed phase. Check the two independent projections of the reciprocal before using its remote estimate. The bound of order `L^(-20)` in isolation is too weak.
 - When moving the weak metric in Appendix D, project out the complete motion before estimating the fit. Keep the strong fourth contact and both mark Hessians. Check that the auxiliary estimates hold for all the well-spaced placements, since a sparse subfamily can lie entirely in the exceptional set.
 - Rank at a cut may be carried by scalar rim sectors. The interaction limit does not establish information transfer within a fixed rim sector, unitarity or physical vacuum selection.
@@ -117,6 +120,7 @@ The original wave arguments use research revision `551814b22b85d5a6291a10305ec12
 | O | R2649 at `051e51ad7d52b0a9aecfd1c88b07cf8f3fa189cf` | Low-frequency decomposition and direct covariance comparison |
 | P | R2654 at `b35dde25650801abdbb792b2195898d8b1162c20` | Dual estimates for all six regular pairs, improving the earlier R2531 rates |
 | P.1 | R2657 at `85f3104014b82bbddfabf739b778a34ea45e742e` | Transfer of the linear launch and frequency estimates on the fixed union |
+| Q | R2663 at `336ceee083e97cd978a6f4d7a3ec14feb811ca25` | Calibrated regular tree, moving quadratic, packet vertices, retained lines, typical internal cuts and the unresolved common exit overlap |
 | F | R2414, R2421, R2433–R2440 | Recorded positions, limits of reconstruction and recovery after classical feedback |
 
 The earlier [incoming-state draft at its original Git revision](https://github.com/JanErikFoss/quantum-gravity/tree/d73cda89f36a140a52d60a46bfb16cd2cf7079b0/papers/einstein-four-wave-scattering) remains available for comparison. The fixed-mean preprint is a separate paper.

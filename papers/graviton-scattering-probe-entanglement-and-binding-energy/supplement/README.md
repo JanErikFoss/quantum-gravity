@@ -2,12 +2,66 @@
 
 These controls accompany *Graviton Scattering, Probe Entanglement and Binding Energy in Lorentzian EPRL Spin Foams*. They test finite identities, signs, distances, model examples and powers in the estimates. They do not evaluate the growing signed integral, establish uniform estimates or certify a joint geometric family.
 
-The analytical proofs in Appendices G–P require no additional programs. The archived controls predate them. For a shorter replay, use the seventeen entries below in the loop under Replay (9,085 assertions). The [review guide](review.md) gives the independent mathematical checks.
+The analytical proofs in Appendices G–Q require no additional programs. The archived controls predate them. For a shorter replay, use the nineteen entries below in the loop under Replay (9,514 assertions). The [review guide](review.md) gives the independent mathematical checks.
 
 - For boundary and binding terms run `direct_exterior`, `joint_delay`, `earlier_shell`, `stack_tides`, `shell_vacuum` and `tidal_pair`.
 - For the two frequency sheets and covariance run `soft_fluctuations`, `soft_preparation`, `soft_quadratures`, `tidal_transfer`, `tidal_window` and `radiative_test`.
-- For the two reciprocal tests run `driven_legs`, `forced_motion` and `selected_scattering` (2,782 assertions). The first checks the weak force powers, the second checks the moving lift and the third checks the original exchange algebra. The additional exact test below uses the new exponents.
+- For the two reciprocal tests run `driven_legs`, `forced_motion` and `selected_scattering` (2,782 assertions). The first checks the weak force powers, the second checks the moving lift and the third checks the original exchange algebra. The Appendix P block below checks the new exponents.
 - For the launch and low-frequency extension run `soft_dynamics` and `soft_scattering` (865 assertions).
+- For Appendix Q add `incident_scattering` and `collar_change` (429 assertions). These two and the preceding five wave programs give 4,076 archived assertions. The two inline blocks add 107 checks.
+
+<details>
+<summary>Check the moving quadratic, projection and release powers in Appendix Q (75 assertions)</summary>
+
+Run this block in Julia 1.12.3. The first example varies a rank-one quadratic along a trial tangent as in (Q.5). The second has a nonzero projection correction. Omitting that term changes the result. The powers use the enlarged velocity bound of Appendix P.
+
+```julia
+using LinearAlgebra, Test
+@testset "Moving quadratic and release" begin
+    # G = lambda * n * transpose(n), n = (-s-c*s^2,1).
+    # b(s) = (a,e+s*a), D(s) = (0,(1+2c*s)*a).
+    for c in (-3,2), a in (2,-1), e in (-2,3), s in (-1//3,0//1,2//5)
+        t = s+c*s^2
+        lam = 1+s+s^2
+        u = e-c*s^2*a
+        G = lam * [-t,1] * transpose([-t,1])
+        b = [a,e+s*a]
+        @test transpose(b)*G*b == lam*u^2
+        @test (1+2s)*u^2 - 4c*s*a*lam*u ==
+              2*transpose([0,-2c*s*a])*G*b + (1+2s)*u^2
+        if s == 0
+            @test 2*(e^2-2c*a*e) == 2e^2 - 2*transpose([0,2c*a])*G*b
+        end
+    end
+    # A tilted section. Test the nonzero projection defect by ordinary transpose.
+    for k in (-2,1,3)
+        E = [1 0; 0 1; k 1]
+        H = Diagonal([2,3,0])
+        R = E*Diagonal([1//2,1//3])*transpose(E)
+        C, r = [2,5,-1], [1,k,4]
+        P = I-R*H
+        d = C-H*r
+        @test H*R*H == H
+        @test transpose(C)*P*r != 0
+        @test 2*transpose(C)*R*C - (4*dot(C,r)-2*dot(r,H*r)) ==
+              2*transpose(d)*R*d - 4*transpose(C)*P*r
+    end
+    # Powers of L in units of 1/800. Hinv denotes 1/h.
+    Hinv, eta, A, X, F, M, b = 11200, -10800, -963, 11600, -32400, 12000, -44000
+    @test 2Hinv+2A+X+F == -326
+    @test 2Hinv+2A+2eta == -1126
+    @test Hinv+2eta+7600 == -2800
+    @test Hinv+A+eta == -563
+    @test Hinv+2M÷5+X+F == -4800
+    @test b+7200+3200 == -33600
+    @test -Hinv-M-10400-200 == -33800
+    @test 2eta-M == -33600
+    @test 2eta+Hinv-b÷2 == 11600
+    @test 2*(2eta-M)+2Hinv-b == -800
+end
+```
+
+</details>
 
 <details>
 <summary>Check the reciprocal identity and the exponents in Appendix P (32 assertions)</summary>
