@@ -2,7 +2,7 @@
 
 These controls accompany *Graviton Scattering, Probe Entanglement and Binding Energy in Lorentzian EPRL Spin Foams*. They test finite identities, signs, distances, model examples and powers in the estimates. They do not evaluate the growing signed integral, establish uniform estimates or certify a joint geometric family.
 
-The proofs in Appendices G–U are analytical. The original archive predates them. For Appendices G–Q, use the nineteen entries below in the loop under Replay (9,514 assertions). The [review guide](review.md) gives the independent mathematical checks.
+The proofs in Appendices G–V are analytical. The original archive predates them. For Appendices G–Q, use the nineteen entries below in the loop under Replay (9,514 assertions). The [review guide](review.md) gives the independent mathematical checks.
 
 - For boundary and binding terms run `direct_exterior`, `joint_delay`, `earlier_shell`, `stack_tides`, `shell_vacuum` and `tidal_pair`.
 - For the two frequency sheets and covariance run `soft_fluctuations`, `soft_preparation`, `soft_quadratures`, `tidal_transfer`, `tidal_window` and `radiative_test`.
@@ -206,6 +206,96 @@ programs = [
 
 The 22 original programs passed 12,184 assertions. The three additional programs passed 3,214. These counts from 23 December 2026 include repeated test sets called by different entry points and overlap the earlier checks. Do not add the counts to the full archive total.
 
+## Common preparation checks for Appendix V
+
+In an empty Julia 1.12.3 session with standard libraries, paste the block below or save it as `common_preparation_check.jl` and run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes common_preparation_check.jl`. All 286 assertions passed on 23 December 2026.
+
+The first test uses two copies with a shared end, unequal spin weights and an exactly singular uncharged matrix. It compares the correct transpose identity with a conjugated product, tests a load that excites the zero modes and drops the projection on a trial. The second checks the radial integral on homogeneous terms. The last checks the powers for projection, loss and the cubic. The mesh estimates and the sign of the continuum response require the analytical argument.
+
+~~~julia
+using LinearAlgebra, Test
+
+@testset "A common preparation for the probe and binding measurements" begin
+    R = Rational{BigInt}
+    # V has two clamped columns and one common terminal extension.
+    # S also admits independent terminal traces. A charge on S
+    # need not be diagonal on the regular section of the pair.
+    for d in 2:6
+        u = R[1,1,0]
+        v = R[1,-1,1]
+        o = zero(u)
+        V = [[u;o] [o;u] [v;v]]
+        S = [[u;o] [o;u] [v;o] [o;v]]
+        D = Diagonal(repeat(R[1,d,d+2],2))
+        proj(B) = B*((B'*D*B)\(B'*D))
+        Q = I-proj(V)
+        C = D*proj(S)
+        @test Q*Q == Q
+        @test Q'*D == D*Q
+        @test !iszero(C*Q)
+        @test iszero((D-C)*V)
+        K = transpose(Q)*Diagonal(Complex{R}[2+im,3-im,1+im,2-im,3+im,1-im])*Q
+        @test iszero(K*V)
+        charge = R[1,-1,-2,0,0,0]
+        @test iszero(V'*charge)
+        load = R[2,1,0,1,0,1]
+        b0 = 1//big(8)
+        H0 = K+b0*D
+        x0 = H0\charge
+        for b in (b0,b0/4), z in R[0,1//3,1]
+            Dz = C+z*(D-C)
+            H = K+b*Dz
+            x = H\charge
+            @test Q*x == x
+            @test H*(x-x0) == (b0*D-b*Dz)*x0
+            @test transpose(x)*(b0*D-b*Dz)*x0 == transpose(charge)*(x-x0)
+            @test (b == b0 && z == 1) == iszero(dot(x,(b0*D-b*Dz)*x0)-transpose(charge)*(x-x0))
+            trial = Complex{R}[1,2,3,4,1,im]
+            dual = H\(Q'*load)
+            @test transpose(load)*(Q*trial-im*x) == transpose(dual)*(H*trial-im*charge)
+            @test !iszero(transpose(load)*(trial-im*x)-transpose(dual)*(H*trial-im*charge))
+            @test !iszero(H\load-Q*(H\load))
+        end
+    end
+
+    # The two integrations by parts give F'' + 2F'/s
+    # for the current paired with a dilated metric F(s).
+    for n in 1:16
+        @test (n*(n-1)+2*n)*(1//n-1//(n+1)) == 1
+        @test n*(n-1)*(1//n-1//(n+1)) != 1
+    end
+
+    h,r,m,d,e = -14//1,-2//5,15//1,1//1,-72//5
+    eta = max(h+d/2+3*r/2, h+r, -55//2-h+(d-r)/2)
+    @test eta isa Rational
+    @test eta == -64//5
+    @test eta+3*m/2 == 97//10
+    @test e+eta+3*m/2 == -47//10
+    @test -3*(e+m)/2 == -9//10
+    @test 2*e+3*m < 27
+    @test 2*e+12*(r-2)+56 < 0
+    f = max(3*e,-55-e)
+    @test f == -203//5
+    @test f+3*m == 22//5
+    @test f+2*m == -53//5
+    @test 2*(f+2*m)+f+3*m-e == -12//5
+    @test -55 - 3*e + 24//5 == -7
+    @test e+f+3*m == -10
+    @test -e+24//5-e+f == -7
+end
+~~~
+
+To repeat the 5,293 related assertions in the original archive, use the loop under Replay with this list. The count overlaps the reference replay.
+
+~~~julia
+programs = [
+    "tidal_material", "direct_exterior", "elastic_adm",
+    "joint_delay", "tidal_transfer", "tidal_window",
+    "critical_radiation", "filtered_lapse", "exterior_virial",
+    "reversed_phase", "phase_probes", "static_third",
+]
+~~~
+
 ## Replay
 
 Extract [controls.zip](controls.zip) into a fresh directory, preserving its layout. In the extracted `113-bulk-tensors` directory start Julia 1.12.3 with `julia --startup-file=no` and paste the following. The 98 programs run in separate processes and require only Julia and its standard libraries. The archived paths resolve all local includes.
@@ -262,7 +352,7 @@ julia --startup-file=no --history-file=no --compiled-modules=existing --check-bo
 ## Where to start
 
 - For the controlled probes, start with `tidal_pair`. Then compare `tidal_dynamics` and `resonant_return`. The Bell values are analytical consequences of the assumed limiting correlations.
-- For the mass comparison, start with `static_third`, `exterior_virial` and `elastic_adm`. Follow `reversed_phase` and `critical_radiation` for the two shrinking signals. Compare `tidal_material` and `direct_exterior` for different exterior tests. Use `joint_delay` for the combined coefficient. Only the latter requires the extended global inverse estimate.
+- For the mass comparison, start with `static_third`, `exterior_virial` and `elastic_adm`. Follow `reversed_phase` and `critical_radiation` for the two shrinking signals. Compare `tidal_material` and `direct_exterior` for different exterior tests. Use `joint_delay` for the combined coefficient. For the common preparation, the retarded field in the material comparison and the mass cubic both use the regular inverse estimate.
 - For sensitivity to preparation and subdivision, use `correlated_clamp`, `local_aperture`, `plain_interaction` and `layer_pivot`. These test intermediate estimates and examples. Neither these programs nor the paper verify uniform estimates for arbitrary fillings.
 
 - For the local equation and its sign run `collision_einstein`. For passage from early to late curvature and the separate covariance range run `driven_readout`, `shell_vacuum`, `remote_tides` and `tidal_window`.
