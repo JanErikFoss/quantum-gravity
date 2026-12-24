@@ -1338,11 +1338,13 @@ end
 Page 183 compares two outputs with different late phases at one fixed source. Divide the overlap by the two overlaps through the reference. At every mesh this cancels any individual phase convention. For labels A and iA, in this order, the remaining phase tends to N(A,A)/4 modulo 2π.
 
 <details>
-<summary>Replay the common exit calculation (57 checks)</summary>
+<summary>Replay the two common exit calculations (583 checks)</summary>
 
-Save as `late_interference.jl` and run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes late_interference.jl` using Julia 1.12.3 with the standard libraries. The same check appears in research R3110 at `34bd22f3c0033d1f0451d059383d5fdd0ff862bc`.
+Save as `late_interference.jl` and run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes late_interference.jl` using Julia 1.12.3 with the standard libraries. The first 57 checks appeared in R3110. The complete file with 526 further checks is at research R3114, `94b0d1b09a4b25727d6466dba4e8339956ef1392`.
 
 The example has a ket kernel exp(−(x²+y²)/8 − ixy/4 + ip(r−x)). The two histories share the coordinate r. Insert exp(i Re X(A)) with X(A) = conj(A)(p−ir/2). For A = a+ic Fourier inversion sets x = r+a. Integrating y then leaves exp(−(r+a)²/4 − icr/2) up to a common scalar. Its overlap gives the formula on page 183 with N(A,D) = conj(A)D after fixing the phase against the reference. The program solves the full Hessian instead, allowing an extra source common to both arms. All calculations are exact. The example tests the sign, the two factors of one half and the use of a singular real part. It cannot test uniform estimates on the spin sum.
+
+The second calculation tests the additional hypothesis on pages 186–187. In the first example the two histories share only r. Their profile difference fails the estimate on page 186, and the incident contribution from the conjugate mark vanishes. Next use two Fourier constraints so that both histories share x = r and y = s. The ten-variable inverse gives the extra conjugate term and the normalized modulus for all 256 choices tested. For an incident setting alone, compare the squared difference divided by four in the exponent with the late result, where the divisor is eight. The 2,217 checks in `band_phase.jl` above apply to the calibration after verifying the four directions on each copy.
 
 ~~~julia
 using LinearAlgebra, Test
@@ -1372,6 +1374,11 @@ using LinearAlgebra, Test
     @test 2*K*n == [im,-1,im,-1]
     @test 2*K*conj(m) == [0,0,im,-1]
     @test (G*m)[[3,4,6,7]] == zeros(4)
+    # This example has the late and incident trials but fails profile matching.
+    @test G[1:2,1:4] != G[3:4,1:4]
+    @test (G*conj(n))[1:4] != (G*S*conj(n))[1:4]
+    @test transpose(conj(n))*G*S*n == 0
+    @test transpose(real(n))*G*S*real(n) == 1//4
     # Compare the full Gaussian to the reduced one-variable overlap.
     t(a) = real(conj(a)*m)
     source = E[:,5]+3*E[:,7]
@@ -1386,6 +1393,39 @@ using LinearAlgebra, Test
         @test dot(t(a),real(G)*t(d)) == real(conj(a)*d)/4
     end
     @test exponent(1,im)-exponent(1,0)-exponent(0,im)+exponent(0,0) == im//4
+end
+
+@testset "The two incoming quadratures at a shared exit" begin
+    # x+,y+,x-,y-, two Fourier variables per history, shared r and s.
+    T = Complex{Rational{BigInt}}
+    E = Matrix{T}(I,10,10)
+    S = E[[3,4,1,2,7,8,5,6,9,10],:]
+    H = E[:,1:4]*E[1:4,:]/4
+    for (j,p,r,s) in ((1,5,9,1),(2,6,10,1),(3,7,9,-1),(4,8,10,-1))
+        H[j,p] = H[p,j] = s*im
+        H[p,r] = H[r,p] = -s*im
+    end
+    G = inv(H)
+    n = (im*E[:,1]-E[:,2])/2
+    m = E[:,5]-im*E[:,6]-im*(E[:,9]-im*E[:,10])/4
+    @test S*G*S == conj(G)
+    @test G[1:2,1:4] == G[3:4,1:4]
+    @test (G*m)[[3,4,7,8,9,10]] == zeros(6)
+    @test (G*m)[1:4] == [-im,-1,0,0]
+    @test (G*conj(m))[1:4] == [0,0,im,-1]
+    @test (G*n)[1:4] == [im,-1,im,-1]
+    for j in (n,conj(n))
+        @test (G*j)[1:4] == (G*S*j)[1:4]
+        @test (G*j)[1:4] == 2*j[1:4] + 2*(S*j)[1:4]
+    end
+    phase(a,c) = real(a*n+conj(c)*m)
+    marks = T[0,1,im,2-im]
+    for a in marks, b in marks, c in marks, d in marks
+        cross = transpose(phase(b,d))*G*S*phase(a,c)
+        @test 4*cross == conj(a+c)*(b+d) + conj(b)*a
+        diff = phase(b,d)-S*phase(a,c)
+        @test 4*real(transpose(diff)*G*diff) == abs2(a+c-b-d)+abs2(a-b)
+    end
 end
 ~~~
 
