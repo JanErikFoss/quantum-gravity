@@ -78,3 +78,42 @@ On the switch, $\ii Cm$ in spin variables equals the $h$-scaled advanced trial u
 Split coefficients before analytic continuation. The phases retain unit modulus on real histories, the one-spin bounds and the $P^{26}z$ bound at chart radius $z$ after division by $\sqrt J$. The profile phase is constant at fixed $d$. The gradients kill clamped lifts and fit the shift bounds above, including Section~\ref{sec:plateau}. Thus the same completed log polynomial applies at real strengths zero and one with relative return error $O(R^{-3})$. The loss bound applies also to the diagonal entries, so the common trace in empty units and each required normalized modulus stay bounded above and away from zero.
 
 The trace cancels in the product. The alternating difference kills every term missing a variable. Through degree four only the product of all four strengths survives. Its coefficient is $O(R^{-2})$ since it first occurs at order two. Hence the product tends to one even if individual phases wind. Its log gives that mixed derivative up to $O(R^{-3})$ by the ordinary mark estimate above. The phase factors give $\ii^4=1$ and multilinearity restores the complex marks. The additional error after division by $\varepsilon$ is $O(P^{-50})$, and absolute entry errors $o(\varepsilon)$ suffice. A degree-five term repeating one variable can survive the difference.
+
+\clearpage
+\subsection{Two coherent arms and the accuracy of phase controls}\label{sec:revfour}
+
+One need only maintain coherence within a single pair at a time. The following variant also cancels unknown gains unchanged by reversing the first incident phase.
+
+\paragraph{Two arms.}
+Use equal coefficients on the original vectors, with one normalization per comparison. Arm zero is the reference at $u$ with all wave phases off. In arm one use $v$, apply $\exp(s\ii X_1^{c_1})$ inside the synthesis for $s=\pm1$ and activate $T\subseteq\{2,3,4\}$ as above. Each normalized two-arm density gives $y_s^c(T)=\rho_{10}/\rho_{00}$, the overlap divided by the squared reference norm. Both entries stay bounded away from zero by Section~\ref{sec:phasefour}. With $4\cdot3^3=108$ comparisons per source pair put
+\[
+ D_c=\prod_{T\subseteq\{2,3,4\}}
+ \left(\frac{y_+^c(T)}{y_-^c(T)}\right)^{(-1)^{3-|T|}},
+ \qquad
+ \tfrac12\sum_c\ii^{|c|}\operatorname{Log} D_c
+ =\kappa_4(u,v)+O(R^{-3}).
+\]
+Indeed the difference from $-1$ to $1$ doubles the only surviving monomial through degree four. Each $D_c$ still tends to one. The accuracy requirement $o(\varepsilon)$ is unchanged.
+
+\paragraph{Correlated phase errors.}
+Fix $c$. Index the sixteen vertices by $b$, switching the first slot from minus to plus and the others from off to on. A multiplicative gain on $y$ independent of any one slot cancels from $D_c$. For a mixture of local phase rotations independent of the histories, allow arbitrary correlations under one joint law. The gain is then
+\[
+ g(b)=\mathbb E\,V\prod_j Z_j^{b_j},\qquad
+ |V|=|Z_j|=1,\qquad \sigma_j^2=1-|\mathbb E Z_j|^2.
+\]
+Here $V$ includes the baseline phase and $Z_j$ is the phase ratio between the two choices. Assume the gain moduli stay bounded below. It suffices for each $c$ that \emph{some two} slots satisfy $\sigma_i\sigma_j=o(\varepsilon)$.
+
+Indeed fix the other choices and absorb their phases into $W$ of modulus one, so $g_{ab}=\mathbb E(WZ_i^aZ_j^b)$ on this face. For $d_k=Z_k-\mathbb E Z_k$,
+\[
+ |g_{11}g_{00}-g_{10}g_{01}|
+ =| \mathbb E(Wd_i d_j)\mathbb E W-\mathbb E(Wd_i)\mathbb E(Wd_j)|
+ \le 2\sigma_i\sigma_j.
+\]
+Divide by $g_{10}g_{01}$ and combine the four face ratios with alternating exponents. The gain changes $D_c$ by $o(\varepsilon)$.
+
+\paragraph{A sharp boundary.}
+With probability $p=\varepsilon$ draw signs $q_j$ with probabilities $(1+\xi\prod_j q_j)/16$, $0<\xi<1$, and otherwise do nothing. Rotate only active real choices by $\alpha q_j$, multiplying the first angle by $s$, with $0<\alpha<\pi/2$. All proper sign marginals agree with those for $\xi=0$. The two channels agree on every coherence differing in fewer than four slots. Yet for all four real choices active the gain is
+\[
+ 1-p+p\cos^4\alpha+s p\xi\sin^4\alpha .
+\]
+Every other gain cancels by reversal. Half the log of the positive to negative gain ratio divided by $\varepsilon$ tends to $\xi\sin^4\alpha$, a false contribution to the scaled fourth. The four contrast means are $1-p+p\cos(2\alpha)$ for the first and $1-p+p\cos\alpha$ for the others. Thus all four variances are of order $\varepsilon$. This example concerns readout errors alone.
