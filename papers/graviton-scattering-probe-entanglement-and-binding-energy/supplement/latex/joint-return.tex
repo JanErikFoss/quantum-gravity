@@ -184,3 +184,37 @@ For fixed bra and ket sources divide each entry by its known control amplitude p
 \end{aligned}
 \]
 Indeed differencing cancels terms missing any slot. Through degree $l$ it leaves only the multilinear coefficient, with phase factors $(-\ii s)(\ii s)$ and $\ii^2(-\ii s)$ respectively. The log through orders zero and one has degrees at most two and three, with respective remainders $O(R^{-1})$ and $O(R^{-2})$. By \eqref{eq:activesource} and the choice of $s$, the first exponent stays in the principal strip. The second tends to zero. The bra reading avoids adding combined incident and curvature labels. Its driven limit is the same by \eqref{eq:thirdmain}. Use Section~\ref{sec:phasefour} for the fourth. After rescaling, the last two truncation errors cost $O(P^{-1435})$ and $O(P^{-1150})$. Absolute entry errors $o(\varepsilon)$ suffice throughout.
+
+\clearpage
+\paragraph{Discarding the wave labels without a calibration run.}
+Keep the hypotheses above. Three independent returns conditional on one shared wave label suffice for binding precision.
+
+Include the simultaneous negative of each nonzero setting, giving $161+2n$ wave labels $b$ of equal amplitude. Use one normalization and fixed nonzero arm and source amplitudes. In each branch take the tensor product of the unnormalized returns, scaling the whole source and wave phases on copy $i$ to $t_i v,l_i b$ at fixed trajectories and windows. Use
+\[
+\begin{array}{c|cc}
+ &t&l\\ \hline
+ A &(1/3,-1/3,1)&(-1/2,1,1/2)\\
+ B &(1/3,-1/3,0)&(1/2,1/2,1).
+\end{array}
+\]
+After tracing out the wave register, take the ket $v$, bra $u$ entry within arm $a$, divided by the known ket and conjugate bra amplitude product, and call it $T_a(u,v)$. Then
+\[
+ \frac{T_A(u,v)T_B(0,0)}{T_A(0,0)T_B(u,v)}
+ =Z_{uv}(0)\,[1+O(R^{-2})].
+\]
+Entry errors $o(\delta_*)$ suffice without phase unwrapping.
+
+\emph{Why the trace works.}
+Denote the overlap with $b$ on both histories in empty units by $Z^b_{uv}$. The trace sums $\prod_i Z^{l_i b}_{t_i u,t_i v}$ over $b$. Factor out $\prod_i Z_{t_i u,t_i v}(0)Z^{l_i b}_{00}$. Through relative error $O(R^{-2})$ only mixed terms of degree two or three remain in the exponent by Theorem~\ref{th:jointreturn} and Section~\ref{sec:phasefour}. In each arm
+\[
+ \sum_i t_i l_i=\sum_i t_i l_i^2=0.
+\]
+The remaining term, quadratic in source and linear in wave, is odd in $b$ and $O(R^{-1})$. The wave-only product is positive, bounded above and below, with even leading Gaussian and relative error $O(R^{-1})$. Averaging over opposite labels therefore leaves relative error $O(R^{-2})$. Dividing by the zero-source trace leaves $\prod_i Z_{t_i u,t_i v}(0)$ to this accuracy. The two fractional factors cancel between arms. All denominators stay away from zero by the modulus estimates. With independent wave signs even a scalar phase $e^{\ii v b}$ with $b=\pm1$ equally likely would give $\cos(1/3)\cos(1/2)/\cos(1/6)$ instead of one against zero at $v=1$.
+
+For the trace alone allow bounded real $l_i$ fixed across labels, keeping $t$ exact. Write $x=P^{107}|\sum t_i l_i|\le1$ and $y=|\sum t_i l_i^2|$ in either arm. The mixed Gaussian costs $O(x)$ by the $P^{30}$ load and $P^{47}$ inverse bounds. The odd exponent now costs $O(x+R^{-1})$, the even part $O(y/R+R^{-2})$. Pairing as above gives relative error $O(x^2+y/R+R^{-2})$. A common wave gain leaves both sums zero.
+
+\emph{Which state violates the Bell bound?}
+The entrywise quotient need not give a state. In arm $A$ take the four equal probe amplitudes of Theorem~\ref{th:bell}, scaling those source phases by $3/\sqrt{11}$ before applying $t$. Normalize this reduced block by its trace. Under the full probe test its leading source exponent is the one in \eqref{eq:gramreal} since $(9/11)\sum_i t_i^2=1$. Thus the block itself tends to \eqref{eq:twospins} with the same Bell expectation above $2.55$.
+
+\emph{Reading the waves.}
+With the stated factors retain the original positive settings in arm $A$ on further copies. Add exponents across copies before taking the principal log. By \eqref{eq:activesource} each order $k=2,3,4$ has the same zero-source leading derivative, multiplied in total by $\sum_i l_i^k=3/2,1,9/8$ respectively. Divide by these factors. Require $(3/2)s^2\max_j\|a_j\|^2<\pi/2$ for the covariance branch. The others tend to zero. Precision $o(\varepsilon)$ still suffices.
