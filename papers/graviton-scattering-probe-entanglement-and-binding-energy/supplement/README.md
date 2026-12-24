@@ -1842,6 +1842,159 @@ end
 end
 ~~~
 
+## One phase strength with movable arguments in Appendix AG.10
+
+Save as `phase_offsets.jl` and run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes phase_offsets.jl` with Julia 1.12.3. The first 726 assertions use exact complex rationals. A stationary solver works directly in square-free variables with a nonlinear incoming coordinate map and nonlinear readings. It computes mixed derivatives from one envelope derivative. Compare against independent solves with the phase absent. The cases include a singular incoming covariance, a missing contraction if only the first offsets are applied, and a fixed quartic with raw bias 3i/2. Removing one of its four legs makes the test blind. The final 14 assertions check sign cancellation, an alias from rounding the combined offset and the error powers. These controls cannot establish the ability to move the phase arguments separately.
+
+~~~julia
+# One strength of the extra phase, with offsets on its own arguments.
+# The coefficient of a square-free monomial is a mixed derivative.
+using Test, LinearAlgebra
+const Q = Complex{Rational{BigInt}}
+const axes4 = [Q[i == j for i in 1:4] for j in 1:4]
+const axes2 = [Q[i == j for i in 1:2] for j in 1:2]
+const t0, w0 = zeros(Q,4), zeros(Q,2)
+const tdir = [(t,w0,w0) for t in axes4]
+const qdir = [(t0,w,w0) for w in axes2]
+const ddir = [(t0,w0,w) for w in axes2]
+const splits = ((1,2,3,4),(1,3,2,4),(1,4,2,3))
+
+# Subset convolution. The first entry corresponds to the empty set.
+function mul(u,v)
+    r = zero(u)
+    for k in 0:length(r)-1
+        j = k
+        while true
+            r[k+1] += u[j+1]*v[1+(k⊻j)]
+            j == 0 && break
+            j = (j-1)&k
+        end
+    end
+    r
+end
+
+# Stationary value with nonlinear marks, a nonlinear pair w and an
+# extra phase polynomial in w+d. The bare action is independent of d.
+function tree(H,A,c,g,dirs...)
+    n = 1 << length(dirs)
+    function src(b,i)
+        y = zeros(Q,n)
+        for (k,dir) in enumerate(dirs)
+            y[1+(1<<(k-1))] = dir[b][i]
+        end
+        y
+    end
+    t = [src(1,j) for j in 1:4]
+    q = [src(2,j) for j in 1:2]
+    d = [src(3,j) for j in 1:2]
+    x,y,z = ntuple(_ -> zeros(Q,n),3)
+    K = copy(H)
+    K[1:2,1:2] -= im*A
+    G = inv(K)
+    for k in 1:n
+        w = (x+mul(x,y),y+mul(x,z))
+        u,v = w[1]+d[1],w[2]+d[2]
+        p = im*(A[1,1]*u+A[1,2]*v+2c*mul(u,v)+4g*mul(mul(u,u),u))
+        r = im*(A[2,1]*u+A[2,2]*v+c*mul(u,u))
+        if k == n
+            marks = (x+mul(y,z),y+x,x+z+mul(x,x),x+y+im*z)
+            # Envelope derivative along the first direction, taking
+            # the coefficient of the other variables only.
+            a,b,e = first(dirs)
+            return sum(a[i]*marks[i][n-1] for i in 1:4) +
+                   sum(b[i]*w[i][n-1] for i in 1:2) + e[1]*p[n-1]+e[2]*r[n-1]
+        end
+        # Bare interactions x²z + xy² + y³z. Solve each coefficient
+        # once, since every proper subset precedes it in integer order.
+        p += q[1]
+        r += q[2]
+        fx = 2mul(x,z)+mul(y,y)+p+mul(p,y)+mul(r,z)+
+             t[1]+t[2]+t[3]+2mul(t[3],x)+t[4]
+        fy = 2mul(x,y)+3mul(mul(y,y),z)+r+mul(p,x)+
+             mul(t[1],z)+t[2]+t[4]
+        fz = mul(x,x)+mul(mul(y,y),y)+mul(r,x)+mul(t[1],y)+t[3]+im*t[4]
+        x[k+1],y[k+1],z[k+1] = G*[fx[k+1],fy[k+1],fz[k+1]]
+    end
+    error("no derivative")
+end
+
+function offset_test(singular,A,c,g)
+    H = Q[2 0 0; 0 1 im; 0 im !singular]
+    f(ds...) = tree(H,A,c,g,ds...)
+    bare(ds...) = tree(H,zero(A),0,0,ds...)
+    M = I+[f(q,d) for q in qdir,d in ddir]
+    S = [f(q,h) for q in qdir,h in qdir]
+    S0 = [bare(q,h) for q in qdir,h in qdir]
+    @test iszero(det(S)) == singular
+    @test M == I+im*S*A
+    @test inv(M) == I-im*S0*A
+    a = map(tdir) do t
+        p = -(M\[f(q,t) for q in qdir])
+        @test p == -[bare(q,t) for q in qdir]
+        dir = (t[1],w0,p)
+        @test all(iszero(f(d,dir)) for d in ddir)
+        # Program a real offset and an imaginary mark load together.
+        U = (im*real(t[1]),w0,-imag(p))
+        V = (im*imag(t[1]),w0,real(p))
+        @test all(U[i]+im*V[i] == im*dir[i] for i in 1:3)
+        dir
+    end
+    acc(i,j) = -(M\[f(q,a[i],a[j]) for q in qdir])
+    b(i,j) = [f(d,a[i],a[j]) for d in ddir]
+    for i in 1:3, j in i+1:4
+        @test acc(i,j) == -[bare(q,tdir[i],tdir[j]) for q in qdir]
+        @test b(i,j) == -[f(d,h) for d in ddir,h in ddir]*acc(i,j)
+        @test f(a[i],a[j]) == bare(tdir[i],tdir[j])
+    end
+    for (i,j,k,l) in splits
+        @test transpose(b(i,j))*acc(k,l) == transpose(b(k,l))*acc(i,j)
+        @test f(a[i],a[j],a[k]) == bare(tdir[i],tdir[j],tdir[k])
+        @test f(a[i],a[j],a[k],a[l]) == f(a[l],a[k],a[j],a[i])
+    end
+    correction = sum(transpose(b(i,j))*acc(k,l) for (i,j,k,l) in splits)
+    @test f(a...)+correction == bare(tdir...)
+    @test iszero(correction) == iszero(A)
+    @test f(tdir...) != bare(tdir...)
+    f(tdir...) - bare(tdir...)
+end
+
+@testset "One phase, including a common unscaled quartic" begin
+    for singular in (false,true)
+        for A in (Q[1 2; 2 -1],Q[1 0; 0 0]), (c,g) in ((0,0),(3,-2),(0,5))
+            offset_test(singular,A,c,g)
+        end
+        bias = offset_test(singular,zeros(Q,2,2),0,1)
+        @test 2bias-bias == (3//2)*im
+        # Cancel the first-coordinate gradient on leg three only.
+        flat = (axes4[3]-axes4[1],w0,w0)
+        ds = (tdir[1],tdir[2],flat,tdir[4])
+        @test tree(Q[2 0 0; 0 1 im; 0 im !singular],zeros(Q,2,2),0,1,ds...) ==
+              tree(Q[2 0 0; 0 1 im; 0 im !singular],zeros(Q,2,2),0,0,ds...)
+        @test offset_test(singular,zeros(Q,2,2),0,3) == 3bias
+    end
+end
+
+@testset "Separate rounding keeps the lower signs absent" begin
+    signs = collect(Iterators.product(ntuple(_ -> (-1,1),4)...))
+    scale = 37
+    v = [2//3,-1//5,1//7,3//4]
+    rounded = round.(Int,scale*v)
+    comb(s) = sum(s[i]*rounded[i] for i in 1:4)
+    bad(s) = round(Int,scale*sum(s[i]*v[i] for i in 1:4))
+    for k in 0:3
+        @test iszero(sum(prod(s)*comb(s)^k for s in signs))
+    end
+    @test sum(prod(s)*comb(s)^4 for s in signs) == 16*24*prod(rounded)
+    @test !iszero(sum(prod(s)*bad(s)^2 for s in signs))
+    for a in (900,2000)
+        @test 60+15//2-a < -730
+        @test -730+8+12+8 <= -700
+        @test -400+8 <= -390
+        @test -390+280 < -28//3
+    end
+end
+~~~
+
 ## Cubic phases on the physical past data in Appendix AG
 
 Save as `cubic_cap_transfer.jl`. Run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes cubic_cap_transfer.jl` with Julia 1.12.3. The 312 checks match research revision `9550c12099a2b68ff8e134f764294e9b24df09f3`. The first 111 cover local changes and the last 201 test the translated pair forces. Check all three ways to fix one site and the three ways to divide four rays into pairs. A single centered exchange survives in the finite example. This tests the averaging argument without establishing a sharp cubic threshold. The polynomial test extracts the fourth coefficient by inclusion and exclusion, with both choices of sign. The second test includes the part of the variation lost by restriction. The rational power checks assume the analytical estimates in the paper.
@@ -3113,7 +3266,7 @@ julia --startup-file=no --history-file=no --compiled-modules=existing --check-bo
 
 ## Reference replay
 
-The replay on 24 December 2026 with Julia 1.12.3 passed 91,751 assertions, counting 91,158 on unchanged code from previous replays and 593 from the local spin projection and real controls. The 98 programs in the table accounted for 52,095. The three wave programs, five exterior programs, four companion files and 34 inline checks accounted for the remaining 39,656. Each count includes any repeated test sets run by that entry point. The two shorter program lists are subsets of the 98 and add no separate runs. Research record numbers identify provenance only. All programs and their local dependencies are in the archive.
+The replay on 24 December 2026 with Julia 1.12.3 passed 92,491 assertions, counting 91,751 on unchanged code from previous replays and 740 from the argument offsets. The 98 programs in the table accounted for 52,095. The three wave programs, five exterior programs, four companion files and 35 inline checks accounted for the remaining 40,396. Each count includes any repeated test sets run by that entry point. The two shorter program lists are subsets of the 98 and add no separate runs. Research record numbers identify provenance only. All programs and their local dependencies are in the archive.
 
 | Entry point | Passed | Research record |
 | --- | ---: | --- |

@@ -25,6 +25,14 @@ Page 207 uses three coherent arms for each comparison. All arms include the same
 
 The precision assumption covers every entry used, including data-dependent programs. A systematic arm phase involving all four signs at order ε can defeat this particular readout. The number of phase strengths, the number of programmed comparisons, the sample count and the cost of preparation are distinct.
 
+## Can the strength stay fixed?
+
+Proposition 56 on page 208 requires independent offsets of the arguments of the same extra phase, including its quartic part. Hold the packet, spin weights and marks fixed. This operation would be unavailable for an uncontrolled phase intrinsic to propagation. Treat a residual fixed quartic outside the offset as a counterexample to unconditional recovery.
+
+1. Keep the reference program unshifted at the same strength. In the stationary value impose the offset equation on the full incoming coordinates, including synthesized profiles. Verify its Jacobian by the resolvent identity even when the incoming covariance is singular.
+2. Differentiate the stationary graph. Retaining only its tangent can miss all three terms involving the second derivative of the offset. Each product uses a bilinear transpose. In the variant with supplied nominal derivatives, normalize each second derivative direction before resolving its two quadratures. No fourth derivative of the nominal model enters.
+3. Check the two programs together. Multiplication by i rotates the offset as well as the mark. Reverse the phase of the bra mark before conjugation but evaluate the bra phase itself at its prescribed real offset. Apply the extra factor of i for each pure offset derivative. Round before summing the signed directions. The [finite tests](README.md) include an example where rounding afterward leaks a quadratic into the fourth.
+
 ## Which boundary phases are harmless?
 
 For a phase starting at cubic order, check Proposition 51 on pages 198–199. A single triple must miss every pair of distinct neighborhoods. Test the force on the full profile and the spin error separately. Then follow the old pair response back to the physical spins. In particular, differentiate the vertical lift before estimating the transport. Omitting the second derivative of the coordinate change breaks that cancellation. The bound uses the actual loss of the corrected drive. Its larger auxiliary budget alone would be insufficient. For phases that change the Gaussian see the separate reconstruction on page 204.
@@ -333,7 +341,7 @@ Finally aggregate the whole-step errors before using (U.1). There are O(P²⁰) 
 
 ## The order of the rotations
 
-Read Appendix AH on page 208 with the sweep on page 119 and Lemma 11 of the fixed predecessor. There are two compact limits. First keep both frame choices and rule out any missing central triangles. Then test the change of a bit against the prescribed past. The argument uses the restored whole steps on each history. Deleting a step would allow a corner rotation about the known axis.
+Read Appendix AH on page 209 with the sweep on page 119 and Lemma 11 of the fixed predecessor. There are two compact limits. First keep both frame choices and rule out any missing central triangles. Then test the change of a bit against the prescribed past. The argument uses the restored whole steps on each history. Deleting a step would allow a corner rotation about the known axis.
 
 To check the first limit, start with a single triangle on a disk. The extra cap sides are parallel to the three central sides. Keep them distinct. The corner walks have two sides each. When the central triangle is omitted, the cap alone remains and its circuit would have to be identity. In general verify connectivity through shared midpoints, choose a tree there first and only then extend it. For each face start after the parent edge. List the faces in reverse order of first visit, retaining the orientation of each walk. In traversal order later matrices act on the left. The [companion check](README.md) expands the tree paths back into directed symbols and cancels inverse neighbors before assigning matrices. Without connectivity an unknown conjugation may remain.
 
@@ -386,6 +394,7 @@ The original wave arguments use research revision `551814b22b85d5a6291a10305ec12
 | 10, 12, AE | R3054 at `e9d824f7bd0451919c8ce7990750f581c15b260b` and R3056 at `5286084f8ca09f684156e1f5c0dddd6cb60bca56` | Elastic motion from rest including free translation and rotation on the common mass columns |
 | AG, AG.1 | R3119 at `f47fe006ce471e79833853c9840c1710e3a9ca75` | Physical quartic calibration on both placements of the conjugate marks |
 | AG.4 | R3121 at `2188f4ee4368c4232f7532cafdd7a9bbaf5e737a` | Cancellation by a common incoming spin unitary |
+| AG.10 | Offset reconstruction on p. 208 | The [one-strength checks](README.md) compare a mixed derivative reconstruction against the unmodified stationary solution. |
 | AG.7, AG.9 | Local rank proof on p. 205 and real phase comparison on p. 207 | The [finite tests](README.md) include a singular incoming block, an unresolved phase winding and a phase error at the signal scale. |
 | AG.8 | R3131 at `ff008952d5668fe61843db90c1bf938bc291dcce` | Two strengths of the full analytic phase and a norm-constrained fit at singular covariance |
 | AG.7 | R3129 at `f3921beba79b162b19800e7f978cc32db55f4d79` | Calibrating a change of the inverse with second derivatives and correcting the fourth with products of thirds |
