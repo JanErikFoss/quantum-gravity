@@ -131,7 +131,7 @@ For example, let a latent variable take two values with equal probabilities. Giv
 \clearpage
 \subsection{Fitting the weight from empty exit spins}\label{sec:emptyfit}
 
-The weight $W_*$ requires 85 derivatives of a density containing a large determinant. Can the empty experiment itself supply the weight? Under the estimates below, one fit from its moments through degree 560 suffices at a single $J$ and the original rim. No eigenvalue bound on the moment matrix is needed. The pair and triple functions in \eqref{eq:calreturn} still require model data.
+The weight $W_*$ requires 85 derivatives of a density containing a large determinant. Can the empty experiment itself supply the weight? Under the estimates below, one fit from its moments through degree 560 suffices at a single $J$ and the original rim. No eigenvalue bound on the moment matrix is needed. Section~\ref{sec:markedfit} fits the pair and triple functions from lower marked returns.
 
 \paragraph{A sharper bound for dilation.}
 Write $D=u\cdot\partial_u$ and $S=r+D\log f$. Assume the smooth density and flat edges of Input~\ref{in:calibrate}, with the following radial bounds on its positive interior for each fixed moment order $m$,
@@ -449,3 +449,63 @@ On the $P^{60}$ profile and clamp ball the $O(P^{74})$ profile slope of the mean
 Assume the real reduction and local germ bounds above uniformly in $J,q$ of Input~\ref{in:moving} for every subset of marks. Omit the gate and multipliers and retain $d$. Neither the enlarged reader domain nor the score bounds enter. Restore aperture derivatives through order two before local division, absorbing fixed poles by the discarded exponentials. The canceled rim phase leaves $\pi,B$ independent of $J,q$. Reversing $\theta$ and the fluctuations reverses each mark. The $\theta^2q$ shifts give rim degree at most $j$ for $j=1,2$.
 
 The complex ball of Section~\ref{sec:emptyfit} bounds order $j$ on $\ell$ marks by $O(P^{80\ell-1820j})$ including $\theta^j$. In the norm of Section~\ref{sec:pooled} with $80$ replacing $130$, odd and even tails cost $O(P^{-5460})$ and $O(P^{-7000})$ including reduction error. This proves Input~\ref{in:moving}. The even log retains the latter error since the odd tail needs another odd factor. Thus $|H(q)|=O(P^{320+360})$ and the error in \eqref{eq:pooled} is $O(P^{320+4010-7000})$. Hence $P^{3320}|V|\to\infty$ would force divergence at any nearest rim. This lower bound is open.
+
+\clearpage
+\subsection{Fitting the responses from the same exit data}\label{sec:markedfit}
+
+The slope of a triple matters in Section~\ref{sec:slicetransfer}. We can determine it from the variation across exit outcomes at a single scale. This also determines the pair and triple subtractions in \eqref{eq:calreturn}. No fourth response enters these fits.
+
+Write $M_I(v)=\langle\chi v(p(y))\prod_{i\in I}X_i\rangle_0$ and $\nu=M_\varnothing$. Keep the original ungated denominator even on a signed row of zero empty mass. For a complex polynomial put $v^*(u)=\overline{v(\bar u)}$. Fit a functional $D$ by minimizing
+\[
+ \nu(v^*v)-2\Re D(v^*)
+\]
+over polynomials of degree at most 700. As in Section~\ref{sec:emptyfit}, constrain each real and imaginary coefficient vector $c$ by $\|Nc\|_\infty\le P^\alpha$ with a finite norming matrix for this degree on $A$. Minima exist by compactness, even for a singular Gram matrix. First fit $D=M_{ij}$ at $\alpha=100$ to get $\widehat B_{ij}$. Then fit at $\alpha=240$ for each triple to get $\widehat T_{ijk}$ using
+\[
+ D(v)=\theta^{-1}\left(M_{ijk}(v)-\sum_{ij|k}M_k(v\widehat B_{ij})\right).
+\]
+Use the three pair choices within that triple. Conjugation enters only the real loss.
+
+\begin{proposition}[Calibration from lower marked returns]\label{prop:markedfit}
+Use Sections~\ref{sec:emptyfit}--\ref{sec:broadtube} jointly at the original rim and $J=P^{4000}$. Use the local charts and bounds below, with the signed reduction uniform on every subset of marks and unit analytic tests on $A$. Take any weight $w$ from \eqref{eq:fitcert} and any minimizing fits. In $C[w]$ and $\Delta$ replace $B,T$ by the fits. Differentiate their compositions with the reader for $\Delta$, using $\widehat f_{ij}=j_{ij}-(\widehat B_{ij}\circ p\circ y)'$. Then
+\[
+ (\widehat C[w]/\theta^2-\widehat\Delta)/h^2\longrightarrow\E .
+\]
+The correction still uses the central inverse, first legs and $j_{ij}$, hence phase derivatives through order three and mark derivatives through order two. No mixed fourth derivative need be supplied. Bounds on higher derivatives remain hypotheses.
+\end{proposition}
+
+For zero through four marks, moments in $p$ through degrees $1680$, $1400$, $980$, $700$ and $280$ suffice, respectively. For example $w\widehat B_{ij}\widehat B_{kl}$ has degree at most $280+2\cdot700$. These are exact expectations. The number and precision of the required measurements may be prohibitive.
+
+\begin{proof}
+\emph{Holding the measured coordinate.}
+Let $D_0=1+O(P^{-3640})$ be the actual empty denominator in leading units. For $\|v\|_A\le1$ we use
+\[
+\begin{aligned}
+ D_0\nu(v)&=\pi(v(1+\theta^2 a))+O(P^{-7000}),\\
+ D_0M_{ij}(v)&=\pi(v(B_{ij}+\theta^2 K_{ij}))+O(P^{-7000}),\\
+ D_0M_i(v)/\theta&=\pi(v L_i)+O(P^{-3380}),\\
+ D_0M_{ijk}(v)/\theta&=\pi\big(v(T_{ijk}+\textstyle\sum_{ij|k}B_{ij}L_k)\big)+O(P^{-3220}),
+\end{aligned}
+\]
+with $a,K_{ij},L_i$ bounded by $O(P^{540}),O(P^{760}),O(P^{380})$. These are integrated estimates. Unit tests on $A$ obey the same tube bounds as the polynomials of Section~\ref{sec:emptyfit}. Products use just one gate. Bound tails first at fixed $d$ by $P^{80|I|-1820j}$ at order $j$, starting at four for even slots and three for odd slots, plus the reduction error before division by $\theta$.
+
+For the retained coefficients parametrize the graph by $u$ in the fixed-$d$ chart. At fixed transverse slots $z=\theta X$ change the base coordinate from $u$ to $p(y(u,z))$, retaining the Jacobian. This preserves the integrated coefficients. Indeed interpolate by $u+t(p-u)$. The derivative of the transported density is minus the divergence of the density times the coordinate velocity, by the chain rule. Gaussian integration commutes with base derivatives by positive damping and continuation at a nonsingular form. Each integrated divergence vanishes by the flat edges. Use the true aperture jets first, then make the exponentially accurate edge replacements of Section~\ref{sec:broadtube}. The transverse quadratic is unchanged since graph tangents are null. Now $v$ is constant transversely. The tree rule of Proposition~\ref{prop:calibrated} gives $B,T$, and the remaining triple terms come from one pair and one singleton.
+
+\emph{Low orders.}
+Use the local analytic energy charts with bounded raw derivatives before sampling, obtained by inversion of the near-identity readings on motion lifts. Take $\|X\|\le P^{47}$ and $|\theta|\le P^{-270}$ in the germs. On base balls of radius $P^{-100}$ the increment at fixed base is $O(P^{51}|\theta|+P^{11}|\theta|^2)$. The reader equals $u$ at zero, so its change is $O(P^{77}|\theta|)$ by the $P^{26}$ derivative bound. On half balls the derivative change is $O(P^{177}|\theta|)$ by Cauchy. Thus the inverse exists with extra log Jacobian $o(1)$ even in $O(P^{15})$ dimensions. Allowing another $P^4$ for sampling gives total increment $O(P^{81}|\theta|)$. The quadratic after recentering is the same, and $20+3\cdot81<270$ controls the cubic. Rim terms are smaller after constant phase cancellation. The aperture changes fit $20+46+10+81<270$. Each divided mark costs $O(P^{110})$. Cauchy and the Gaussian norm estimate now give $O(P^{110|I|+270j})$ before the powers of $\theta$, proving the stated bounds.
+
+\emph{Accuracy of the fits.}
+Write $\|\cdot\|_2$ for the norm under $\pi$. Up to a constant independent of $v$, the loss times $D_0$ for target $t$ is
+\[
+ \pi((1+\theta^2\Re a)|v-t|^2)-2\Re\pi(v^*g)+O(\eta).
+\]
+For $t=B_{ij}$ take $g=\theta^2(K_{ij}-t\Re a)$ and $\eta=P^{-6800}$. Compare to the degree-700 Taylor polynomial of $t$. By radial Cauchy it is feasible with error $O(P^{90-4.99\cdot701})$ on $K$ since $\|B_{ij}\|_A=O(P^{90})$. Compare the losses using $1+\theta^2\Re a\ge1/2$ and Cauchy--Schwarz on the linear difference. The fit error in two-norm costs at most a constant times the approximation error plus $\|g\|_2+\sqrt\eta$. This gives $\|e\|_2=O(P^{-3240})$ for $e=\widehat B-B$. For $t=T_{ijk}$ use the bound $O(P^{231})$ on $A$. Now $g=-\sum e_{ij}L_k-\theta^2t\Re a$ costs $O(P^{-2860})$ in two-norm and $\eta=P^{240-3220}$ suffices. Thus $\|l\|_2=O(P^{-1490})$ for $l=\widehat T-T$.
+
+In the count the linear pair error multiplies $X_kX_l-B_{kl}$. After division by $\theta^2$ its leading cost is $O(P^{2341+760-3240})$. The pair product error costs $O(P^{2341+4000-6480})$. The triple error costs $O(P^{961+380-1490})$ using $\|w\|_2=O(P^{961})$. Remainders fit $O(P^{2341+200+4000-7000}+P^{2341+240-3380})$. All are $o(h^2)$.
+
+\emph{Derivatives at zero.}
+For $b=e,l$ use unit real directions and $k=1,2$. Off the outer layers $v_{\rm edge}\ge1-2P^{-23}$ of Section~\ref{sec:emptyfit}, translation by $70P^{-100}$ or less changes the density by a factor at most two either way. Indeed the aperture log slope costs $O(P^{20+46+10})$ and the remaining slope $O(P^{31})$ by the harmonic estimate on the spare $P^{-10}$ balls. The layers have exponentially small mass by the outer pole and the lower bound in Section~\ref{sec:broadtube}. Interpolate on 70 equally spaced points with step $P^{-100}$. Cauchy on radius $P^{-45}$ bounds the Taylor tail from degree 70 and controls derivatives on the omitted layers. Thus
+\[
+ \|\partial^k b\|_2\lesssim P^{100k}(\|b\|_2+P^{\alpha-55\cdot70}).
+\]
+Apply the dilation identity with $\|W_*\|_2\le P^{960}$ to this derivative. On the radial circle its bound is $O(P^{\alpha+45k})$ by the thickness of $A$, so the tail costs $O(P^{\alpha+45k-4.99\cdot86})$. At zero this gives $e',e'',l'$ of orders $P^{-284},P^{-239},P^{-144}$ in operator norm by polarization. The composed reader derivatives cost $O(P^8),O(P^{24})$ by $p'(0)=Z$ and the formula for $p''(0)$. Thus the exchange error fits $O(P^{-284+8+70+167})$ and the remaining errors fit $O(P^{-239+16+128}+P^{-284+24+128}+P^{-144+8+64})$. This proves the claim by \eqref{eq:sliceanswer}.
+\end{proof}
