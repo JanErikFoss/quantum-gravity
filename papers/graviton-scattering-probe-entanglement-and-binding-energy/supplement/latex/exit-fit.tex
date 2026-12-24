@@ -205,3 +205,27 @@ Indeed each difference is harmonic on a smaller patch and its two-norm is bounde
 Every released internal motion in the orthogonal decomposition of Appendix~\ref{sec:release} is harmonic off the released levels. Thus the estimate applies to their \emph{whole} energy unit ball, without summing over cuts. In the one-fit drive of Proposition~\ref{prop:actualcuts} the two smooth factors meet only in the laboratory, where the same $M^{-1}$ bound applies. Its detector estimate uses only that harmonic buffer. Each common or released motion row therefore costs $\slO(L^{-42})$. Per split the scaled exchange costs $\slO(L^{-84}/(bh^2))=\slO(L^{-1})$. Projecting out these motions changes the divided clamped bound by at most $\slO(ML^{-42}/h)$, as follows by Poincar\'e on the original clamped space. The retained strong block still costs $\slO(L^{-1/4})$. This proves Proposition~\ref{prop:exitfit} by the regular tree and the signed fourth derivative reduction of Section~\ref{sec:four}.
 
 The placement restriction matters. Releasing the entire interior would destroy the harmonic test in the detector box and at the active past. Appendix~\ref{sec:releasefixed} treats that experiment by a separate argument.
+
+\subsection{One outgoing vector at two times}\label{sec:shellnorm}
+
+On the family of Proposition~\ref{prop:bothcov} fix a cut list, possibly empty. Let $v_i$ be the ket marked by $Z(O_i(F_r))$, divided by the empty output norm and projected off the empty ray. For real $F$ and $\mu\le r\le1$,
+\begin{equation}\label{eq:shellnorm}
+ \|v_L-v_E\|\lesssim L^{-13}/\sqrt r .
+\end{equation}
+This holds also under Proposition~\ref{prop:zeroweight} at $J=P^{4000}$. The absolute bound reaches the grid scale without identifying the spectrum there.
+
+Allow $T_0=\alpha D$ in \eqref{eq:window}--\eqref{eq:late}. The estimate is uniform on compact subintervals of
+\[
+ \frac{1/6-1/32}{29-\sqrt3/6}<\alpha<\frac{1/6}{29+\sqrt3/6}.
+\]
+Here $p/M$ on the limiting sphere has extrema $1/6-(29\pm\sqrt3/6)\alpha$. Both lie strictly between $0$ and $1/32$, leaving room for the $o(D)$ thickening. The cone to the switch lies inside the parent and clear of both caps. Its backward reach on the past is at most $D(2\alpha+1/210)/.99+o(D)<.019D$.
+
+Put $g=\Cur^*B_F$, $j=-\boxw g$, $V=-4\overline g/\gamma$, using trace reversal. Then $G'V=2j/\gamma$ by conservation. At derivative order $a$ the slice norm of $G_{\rm ret}F_0$ costs $O(r^{a-5/2})$ by rescaling the sine kernel ($|q|^{-1}$ is locally square integrable). Thus $\|\partial^a V\|_2\lesssim\sqrt D\,r^{a-1/2}$ in volume and $\|j\|_2\lesssim r$ by the two switch derivatives and the original source.
+
+Write $m=n_+(j)$, $x=H^{-1}m$, $p^2=\operatorname{Re}(x^*Hx)=\operatorname{Re}(m^\top x)$. Use the real matched spin lifts $U_\pm$ of $hV$ separately, removing clamped projections as in \eqref{eq:covabsorb}. The compact work estimate \eqref{eq:localwork} in laboratory units gives
+\[
+ |m^\top U_\pm\mp\ii n_\pm(j)^\top x|
+ \lesssim h\sqrt D\,r^{3/2}(p+hr)+hrp+
+ \sqrt b\,h^{-1}\sqrt{D/r}\,p .
+\]
+The load $\|m\|\lesssim hr$ enters the angle bound. Two derivatives control the flux error. The owner error costs $O(hrp)$. All crossed fans are internal by Lemma~\ref{lem:sew}. Weak work uses only loss and $0\le D_z\le D_s$. Put $e=L^{-13}/\sqrt r$. Since $m^\top U_+$ is real, imaginary parts give $p^2\lesssim e(p+hr)$, hence $p\lesssim e$. Since $m^\top U_-=0$, $|n_-(j)^\top x|\lesssim e^2$. Projection makes the squared norm the connected opposite-history contraction. Its linear current is $j$, so \prev{}, Proposition 12 gives $\|v_L-v_E\|^2=n_-(j)^\top x+\slO(P^{-2160})$. A same-copy contact can survive.
