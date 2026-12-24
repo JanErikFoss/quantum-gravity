@@ -834,3 +834,41 @@ end
     @test 28+2A+X+F==-163//400
     @test 28+2A+15+K+F==-2363//400
 end
+
+@testset "Pooling the same terminal centre on the two histories" begin
+    # Rational quadrature exact on the first two moments of the uniform part.
+    for S in 2:6, B in (1//1, 3//2, 7//3)
+        b = B/S^2
+        p = inv(B)
+        weights = [(1-p)/6+p/2, 2*(1-p)/3, (1-p)/6+p/2]
+        centres = [-S,0,S]
+        avg(f) = sum(w*f(u) for (w,u) in zip(weights,centres))
+        @test sum(weights)==1 && all(>=(0),weights)
+        @test avg(identity)==0
+        v = avg(abs2)
+        @test v==S^2//3 + 2/(3b)
+        # Factor out the endpoint Gaussian in the integrated second derivative.
+        @test -(1-p)*b + p*b*(B-1)==0
+        for x in (-2//3,1//5,1//1), y in (-2//1,3//2)
+            # Numerators in common and difference coordinates, before sqrt(2).
+            u = S//3
+            @test (x-u)^2+(y-u)^2 == ((x+y-2u)^2+(x-y)^2)/2
+            # Two square-free pair sources. The conditional response is
+            # exp((g*t+h*s)*u + (g*t+h*s)^2/(2b)), t²=s²=0.
+            g,h = x+im*y,y+im*x
+            mixed(z) = g*h*(z^2+inv(b))
+            pooled = avg(mixed)-avg(z->g*z)*avg(z->h*z)
+            separate = avg(z->mixed(z)-(g*z)*(h*z))
+            @test separate==g*h/b
+            @test pooled-separate==v*g*h != 0
+            # Nonlinear common row. The Gaussian current includes -b*row''.
+            c,d = 2x-y,x+3y
+            old = (g-b*c)*(h-b*d)/b-b*c*d
+            @test pooled-g*d-h*c-old==v*g*h
+        end
+    end
+    @test 15//2+56//6<20
+    @test 2*20-55//3>21
+    @test -55+8 < -42
+    @test 28+55-2*42 == -1
+end
