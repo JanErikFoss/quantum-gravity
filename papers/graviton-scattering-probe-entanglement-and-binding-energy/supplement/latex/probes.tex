@@ -41,7 +41,7 @@ Let $\rho>0$ be the spatial gap. Retain the local conditions, the vacuum compari
 \begin{equation}\label{eq:forbidden}
  G_L(a,b)-W_L(a,b)=o(1)
 \end{equation}
-when $b$ misses the causal future of $a$, for cross pairs in a fixed smooth partition of the two pulses into time intervals of length $<\rho/3$. No self phase or nonzero retarded pairing is required. Indeed if the intervals overlap the pieces are spacelike. Otherwise the earlier receiver misses the later source's future. In either case one ordering in \eqref{eq:forbidden} fixes the symmetric $W_L$ on that pair. The other follows by Hermitian symmetry of $G_L$. The continuum skew identity and retarded support give precisely the same difference in both orders. Summing the finite partition proves the two cross formulas. The support condition is substantive. Adding an imaginary symmetric bilinear form to $W$ keeps $G_0$ and the diagonal norms unchanged while changing the entangling phase.
+on cross pairs in a fixed smooth time partition of width $<\rho/3$ whenever $b$ misses the causal future of $a$. Overlapping intervals give spacelike pairs. For disjoint intervals the earlier receiver misses the later source's future. Thus one ordering in \eqref{eq:forbidden} fixes the symmetric $W_L$ on each pair. Hermitian symmetry of $G_L$, the continuum skew identity and retarded support give the other ordering. Sum over the partition. Support matters since adding an imaginary symmetric form to $W$ preserves $G_0$ and diagonal norms but changes the entangling phase.
 
 For the electric component $R^{(1)}_{0z0z}$ the symbol of the current is $aa^t/2$ up to a common sign, $a=(0,0,\omega,-q_z)$ with time last. Contraction with trace reversal gives $(\omega^2-q_z^2)^2/8$. With $k=|q|$, $q_\perp=(q_x,q_y)$ and the unnormalized Fourier transform this gives
 \begin{align}
@@ -51,18 +51,14 @@ For the electric component $R^{(1)}_{0z0z}$ the symbol of the current is $aa^t/2
  \Delta_\perp^2\frac{\delta(t-s-|x-y|)}{4\pi |x-y|}\,\dd^3x\,\dd^3y\,\dd t\,\dd s .
  \label{eq:proberet}
 \end{align}
-The second identity is for disjoint spatial supports. The difference of the two numerator polynomials $(\omega^2-q_z^2)^2$ and $|q_\perp|^4$ is divisible by $k^2-\omega^2$. Applying the retarded inverse therefore leaves a local distribution in the difference. This argument cannot discard the self contacts.
+The second identity requires disjoint spatial supports. The two numerators $(\omega^2-q_z^2)^2$ and $|q_\perp|^4$ differ by a multiple of $k^2-\omega^2$. The retarded inverse thus leaves a local difference, which matters for self contacts.
 
 \begin{result}[Entangling pulse and spacelike control]\label{th:bell}
-On the family of Proposition~\ref{prop:bothcov}, or more generally under Estimate~\ref{req:gram} or its separated version for each pulse pair used, two initially independent Pauli probes coupled diagonally to electric curvature in disjoint balls admit fixed smooth pulses with limiting CHSH expectation above $2.55$. Compressing the pulses to spacelike separation gives a separable limiting state for this input.
+On the family of Proposition~\ref{prop:bothcov}, or more generally under Estimate~\ref{req:gram} or its separated version for each pulse pair used, two initially independent Pauli probes coupled diagonally to electric curvature in disjoint balls admit fixed smooth pulses with limiting CHSH expectation above $2.55$. At fixed spacelike compression the probe map admits product Kraus operators for all sufficiently large $L$.
 \end{result}
 \begin{proof}
-In the first case apply Proposition~\ref{prop:chargedret} at $r_*/\mu=\sqrt{1+\log L}$. Take nonnegative smooth unit radial densities $F,H$ in balls of radii $<d/8$ about $0,d e_z$ respectively. Put
-\[
- f=\lambda_1 F(x)T^{-1/2}a(t/T),\qquad
- g=\lambda_2 H(x)T^{-1/2}b_1(t/T).
-\]
-Convolve four centered unit-integral boxes of width $1/5$ with a smooth probability bump supported in $(-1/20,1/20)$ to obtain $a$. Put $b_1={\bf1}_{[-2,2]}*a$. Then $a$ is supported in $[-1/2,1/2]$ and $b_1=1$ on $[-3/2,3/2]$. For $T>5d/4$, both integrals $\int a(u)b_1(u\pm |x-y|/T)\dd u$ are identically one in an open neighborhood of the spatial supports. We can therefore differentiate the time-integrated kernel. Off the diagonal $\Delta_\perp^2 |x-y|^{-1}=\partial_z^4 |x-y|^{-1}$. This function is harmonic in each ball. The two spherical means reduce the derivative to $24/d^5$ at the centers, giving
+In the first case apply Proposition~\ref{prop:chargedret} at $r_*/\mu=\sqrt{1+\log L}$. Take smooth radial probability densities $F,H$ in balls of radii $<d/8$ about $0,d e_z$ respectively. Put $f=\lambda_1 F(x)T^{-1/2}a(t/T)$ and $g=\lambda_2 H(x)T^{-1/2}b_1(t/T)$.
+Convolve four centered unit-integral boxes of width $1/5$ with a smooth probability bump in $(-1/20,1/20)$ to obtain $a$. Put $b_1={\bf1}_{[-2,2]}*a$. Then $\operatorname{supp}a\subset[-1/2,1/2]$ and $b_1=1$ on $[-3/2,3/2]$. For $T>5d/4$ both integrals $\int a(u)b_1(u\pm |x-y|/T)\dd u$ equal one near the spatial supports. Differentiate the time-integrated kernel. Off the diagonal $\Delta_\perp^2 |x-y|^{-1}=\partial_z^4 |x-y|^{-1}$ is harmonic in each ball. Spherical averaging gives $24/d^5$ at the centers, hence
 \[
  R(g,f)=R(f,g)=\theta=\frac{3\lambda_1\lambda_2}{\pi\gamma d^5}.
 \]
@@ -76,21 +72,27 @@ Let $V=\operatorname{Re}G_0$ on the two smears, $v_i=V_{ii}$. The angular mean o
 \]
 The last inequality follows by Cauchy--Schwarz and Plancherel. Differentiate distinct box factors. Each differentiated box has variation $10$ and a remaining box has norm $\sqrt5$, hence $\|a^{(j)}\|_2\le10^j\sqrt5$ for $j\le3$. Also $\|b_1^{(j)}\|_2\le2\|a^{(j-1)}\|_2$ for $j\ge1$. Thus $v_1\le\pi/36$ and $v_2\le\pi/900$.
 
-Start each probe in the positive $X$ eigenstate. In the $Z$ basis the output is $\frac12\sum_s|s\rangle V_L(s_1f+s_2g)$ over $s_i=\pm1$. For the full test the squared norm tends to one. For the separated version apply \eqref{eq:shift} before normalizing. The cross formulas bound the real quadratic together with the two self bounds. Since $s_i^2=1$, all self phases cancel and the remaining self factors are common to the four branches and bounded away from zero. The diagonal cross terms cancel because $\operatorname{Re}W(f,g)=\operatorname{Re}G_0(f,g)$. Dividing by the total count and tracing it out therefore gives in either case
+For $s_i=\pm1$ put $U_s=V_L(s_1f+s_2g)$ and $D_{L,st}=\langle U_t,U_s\rangle/(\frac14\sum_r\|U_r\|^2)$. The controlled output sends $|s\rangle$ to $|s\rangle U_s$. Tracing out the count gives entrywise multiplication by $D_L$ up to one positive scalar. Thus the two positive $X$ eigenstates give normalized output $D_L/4$. In \eqref{eq:shift} the self phases cancel and the bounded real self terms factor out since $s_i^2=1$. The diagonal cross terms cancel in the limit since $\operatorname{Re}W(f,g)=\operatorname{Re}G_0(f,g)$. Thus under either test $D_L/4$ tends to
 \begin{equation}\label{eq:twospins}
  \rho_{st}=\tfrac14\exp\{\ii\theta(s_1s_2-t_1t_2)-(s-t)^tV(s-t)/2\}.
 \end{equation}
-For the choices $-Y,-Z$ and $(Z+Y)/\sqrt2,(Z-Y)/\sqrt2$, the Bell operator is $-\sqrt2(Y\otimes Z+Z\otimes Y)$. Each term flips just one sign. Its expectation in the indicated combination is
+For settings $-Y,-Z$ and $(Z+Y)/\sqrt2,(Z-Y)/\sqrt2$ the Bell operator $-\sqrt2(Y\otimes Z+Z\otimes Y)$ flips one sign per term, giving
 \[
  \sqrt2\sin(2\theta)(e^{-2v_1}+e^{-2v_2})
  \ \ge\ \sqrt2(2-\pi/18-\pi/450)>2.55 .
 \]
 Every separable state has absolute expectation at most two by $|b+b'|+|b-b'|\le2$ for local means in $[-1,1]$. Appendix~\ref{sec:bothcov} gives the full channel error.
 
-For $T<d/4$ the largest time difference is $\le3T$ while the spatial gap exceeds $3d/4$. Both cross responses vanish. Equation~\eqref{eq:twospins} with $\theta=0$ is an average of local $Z$ rotations with joint Gaussian angle covariance $V$. The input product consequently stays separable.
+Fix $0<T<d/4$. The maximum delay $3T$ is below the spatial gap, so $\theta=0$. Also $V>0$ by \eqref{eq:probevar}. On every sufficiently small nonzero frequency sphere both time transforms and both centered radial transforms are nonzero. Only the second smear has a varying translation phase. Thus the two transforms are linearly independent in the weighted integral.
+
+Put $\nu=\lambda_{\min}(V)$ and $b=e^{-2\nu}$. In \eqref{eq:twospins} independent Gaussian $Z$ rotations of variance $\nu$ give the multiplier $[(1-b)I+b{\bf1}{\bf1}^t]^{\otimes2}$. Average the remaining local rotations with covariance $V-\nu I$. This preserves separability and fixes the identity. Thus $D=4\rho$ stays separable after subtracting $(1-b)^2 I$.
+
+Expand $D_L-D$ in Pauli products $P$ including identities. By orthogonality the absolute coefficients sum to at most $2\|D_L-D\|_F$, eventually below $(1-b)^2$. Each $I\pm P$ is separable in a product eigenbasis. Hence $D_L$ is separable. Each summand $(aa^*)\otimes(cc^*)$ gives a Kraus operator $\operatorname{diag}(a)\otimes\operatorname{diag}(c)$ for entrywise multiplication. These preserve separability across the laboratories even with local ancillas. Final normalization preserves it too, since all four diagonal entries tend to one.
 \end{proof}
 
-The entangling pulses allow causal contact. The control concerns this commuting interaction only. Gravitational entanglement proposals \cite{bose,marletto}, local phase mediation \cite{local}, fluctuation and radiation constraints \cite{wald} and vacuum harvesting with different couplings \cite{harvest} address related questions. Here we combine \eqref{eq:proberet} with a finite noise budget on one normalized count. The probes and clock are external. This calculation on selected outputs does not constitute a loophole-free Bell experiment.
+The strict noise margin matters for this argument. At $V=0$, arbitrarily small phases $\exp(\ii\theta Z\otimes Z)$ entangle the positive $X$ product since its coefficient determinant becomes $\ii\sin(2\theta)/2$. We give no uniform mesh threshold as the pulses vary. A product Kraus decomposition alone implies neither trace preservation nor absence of signalling after selection.
+
+The entangling pulses from \eqref{eq:proberet} allow causal contact. The control concerns only this commuting coupling. Compare gravitational entanglement proposals \cite{bose,marletto}, phase mediation \cite{local}, radiation and fluctuations \cite{wald} and vacuum harvesting \cite{harvest}. The probes and clock are external. These selected outputs do not constitute a loophole-free Bell test.
 
 \subsection{A Newtonian phase with conserved settings}\label{sec:balance}
 The diagonal control has a useful variant. A difference of positive-energy histories need not itself be positive. Let $F_s(x)=F(x-se)$ translate a radial probability bump of radius $<d/8$ along a unit vector perpendicular to the line of centers. Set

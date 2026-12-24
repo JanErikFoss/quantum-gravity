@@ -30,7 +30,7 @@ On the embedded mesh family, one incoming state can be fixed before choosing the
 | --- | --- | --- |
 | 1–4 | What do the experiments share? | Normalized overlap, measurements, assumptions and wave theorems |
 | 5–25 | How do waves interact? | Theorem A separates the driven curvature from the four-wave coefficient. Theorem B changes the cost and removes the strong displacement penalty. The general estimates and the calibrated proofs have different scopes. |
-| 25–30 | Can the field entangle two probes? | Theorem C gives a limiting Bell–CHSH expectation above 2.55 and a separable spacelike control. After refinement, the error of the entangling operation falls as the fifth power of separation over duration. |
+| 25–30 | Can the field entangle two probes? | Theorem C gives a limiting Bell–CHSH expectation above 2.55 and, at fixed spacelike compression, a probe map preserving separability on all sufficiently fine meshes. After refinement, the error of the entangling operation falls as the fifth power of separation over duration. |
 | 31–35 | What contributes to mass? | Theorem D matches the sharp lower bound through second order on a class of time-symmetric data. Equation (10.9) separates elastic strain and free radiation. |
 | 35–38 | What can an exterior probe distinguish? | Two bodies can agree in binding energy at the tested orders and still differ in tidal response. |
 | 38–39 | Can we measure binding and radiation together? | Theorem E gives two seven-setting measurements. Separate exposures avoid an assumption about the mixed cubic. |
