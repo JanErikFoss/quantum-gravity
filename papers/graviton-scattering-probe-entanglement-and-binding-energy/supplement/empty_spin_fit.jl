@@ -2,7 +2,7 @@ module EmptySpinFit
 
 using LinearAlgebra, Test
 
-export empty_gram, certified_weight, certify_response, triple_targets
+export empty_gram, certified_weight, certify_response, triple_targets, check_moment_fit
 
 """
     empty_gram(V, empty, gate)
@@ -458,5 +458,87 @@ end
     @test 100+45-499//100*86+8+70+167 < -38
     @test 100+2*45-499//100*86+16+128 < -94
     @test 240+45-499//100*86+8+64 < -71
+end
+
+"""
+    check_moment_fit(G, rhs, N, c, dual, limit; weight=false)
+
+Check one real component of the noisy certificate in Appendix AB.7.
+Supply the measured moment matrix and the target column (evaluation
+at zero for a weight). With weight=true return the residual budget.
+Otherwise return an upper bound on the first-order gap. Compare it
+to the budget in the paper. No positivity of G is imposed.
+"""
+function check_moment_fit(G, rhs, N, c, dual, limit; weight=false)
+    n = length(c)
+    size(G) == (n,n) && size(rhs) == size(c) == (n,) &&
+        size(N) == (length(dual),n) && ndims(dual) == 1 ||
+        throw(DimensionMismatch("moment certificate"))
+    limit isa Q && isfinite(limit) && limit > 0 || throw(ArgumentError("positive bound"))
+    for data in (G,rhs,N,c,dual)
+        eltype(data) == Q && all(isfinite,data) ||
+            throw(ArgumentError("finite Rational{BigInt} data required"))
+    end
+    issymmetric(G) || throw(ArgumentError("symmetric measured Gram required"))
+    values = N*c
+    all(x -> abs(x) <= limit, values) || throw(ArgumentError("fit outside constraints"))
+    G*c + transpose(N)*dual == rhs || throw(ArgumentError("invalid residual"))
+    cost = sum(abs,dual)
+    weight ? cost : 2*(limit*cost-dot(dual,values))
+end
+
+@testset "Noisy signed moments with an indefinite measured Gram" begin
+    # Exact gated measure at zero. A negative second moment models roundoff.
+    N = Q[1 1; 1 -1; 1 0]
+    G = Q[1 0; 0 0]
+    R = Q(2)
+    corners = (Q[R,0],Q[-R,0],Q[0,R],Q[0,-R])
+    for k in 1:6, s in (-1,1)
+        noise = Q(1,10^k)
+        b = s*Q(k,7)
+        H = G - Q[0 0; 0 noise]
+        c = Q[1,b]
+        d = Q[noise*b/2,-noise*b/2,0]
+        rhs = Q[1,0]
+        @test det(H) < 0 && det(G) == 0
+        @test check_moment_fit(H,rhs,N,c,d,R; weight=true) == noise*abs(b)
+        gap = check_moment_fit(H,rhs,N,c,d,R)
+        @test gap == maximum(2*dot(H*c-rhs,c-z) for z in corners)
+        @test gap == 2noise*abs(b)*(R-abs(b))
+        @test_throws ArgumentError check_moment_fit(H,rhs,N,c,-d,R)
+        @test_throws ArgumentError check_moment_fit(H,rhs,N,c,d,Q(1))
+        # A stationary point may fail to minimize the measured loss.
+        @test check_moment_fit(H,rhs,N,rhs,zero(d),R) == 0
+        loss(A,z) = dot(z,A*z)-2*dot(rhs,z)
+        @test loss(H,rhs) > loss(H,c)
+        @test loss(G,rhs) == loss(G,c)
+        # Uniform gradient error implies a bound on exact excess loss.
+        for z in corners
+            @test loss(G,c)-loss(G,z) <= gap + 4noise*R^2
+        end
+        # A nonoptimal dual is still a valid upper bound.
+        @test check_moment_fit(H,rhs,N,c,d+Q[1,1,-2],R) > gap
+        # On the unit disk the extremum of 1+bz is at z=sign(b).
+        scale = Q(1,10^(k+2))
+        @test dot(Q[1,s],c) == 1+abs(b)
+        @test dot(scale*rhs,c)/scale == 1
+    end
+    @test_throws ArgumentError check_moment_fit(Q[1 0; 1 0],Q[1,0],N,Q[1,0],zeros(Q,3),R)
+    @test_throws ArgumentError check_moment_fit(G,Q[1,0],N,Q[1,0],zeros(3),R)
+    # Powers for moment degrees, gradient errors and final normalization.
+    dB,dT,dw = 700,700,280
+    @test [max(2dB,2dT,dw+2dB),max(dT+dB,dw+dT),dw+dB,dT,dw] ==
+          [1680,1400,980,700,280]
+    a0,a1,a2,a3,a4 = 6700,5400,6600,5300,6400
+    @test 2341-a0 < -420
+    @test 2*2341-a0 < 0
+    pair = max(200-a0,100-a2)
+    triple = max(480-a0,2240-a3,2340-a1)
+    @test pair == -6500
+    @test triple == -3060
+    @test max(760-4000,pair//2) == -3240
+    @test max(380-3240,(-3220+240)//2,triple//2) == -1490
+    @test 2341+4010+max(200-a0,240-2000-a1,100-a2,-a4) == -49
+    @test 4010+2341-a4 < 0
 end
 end
