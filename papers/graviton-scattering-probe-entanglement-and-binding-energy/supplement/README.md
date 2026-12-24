@@ -352,6 +352,86 @@ The [calibration file](calibration_checks.jl) extracts the two relevant test set
 
 For Appendix AC start with `shell_cut.jl` and `transverse_cut.jl` for the cut and the seven controls. Follow `length_cut.jl` for the quotient by length variations. Use `exterior_separation.jl` and `stationary_exterior_jets.jl` for the fifteen exterior phases, in the order used by the tests. Use `exterior_filter.jl` for the continuous support test. Its polynomial examples check the action of the operator. The required support inequality for a physical placement integral is open. The last test uses `placement_boundary.jl` to distinguish the projected inverse from the weight of the full determinant. The modular calculations work at both signs of 37/100 and prime 1000003. They test algebraic nonvanishing on the indicated chart under valid specialization. They do not determine a real integration cycle, choose determinant phases or exclude other placements. The calibration tests check finite identities. The uniform signed estimates and common preparation hypotheses in AB.4 require analytical control.
 
+## Upper edge stars in the manuscript order in Section U.2
+
+Extract [controls.zip](controls.zip) as under Replay. In the extracted `113-bulk-tensors` directory save this block as `lexical_sweep_check.jl` and run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes lexical_sweep_check.jl` with Julia 1.12.3. The 3,673 checks match research R3077 at `5821ed8fd3b250986138638cdb0134f90ed83932`. The program uses the archive’s grid constructor, sorting the nominal spatial vertices in the order of Section 2. The [review guide](review.md) explains why subdivision sizes one through five cover the required incidences and which geometric questions remain separate.
+
+~~~julia
+# Run in 113-bulk-tensors beside the archived 111-flat-refinement directory.
+using Test
+include("../111-flat-refinement/flat_mesh_check.jl")
+
+# Original mesh construction with the *spatial* parent vertices relabelled.
+function sweep(m, rank)
+    faces = [Tuple(sort(rank[collect(f)])) for f in last(FlatMesh.polyhedron())]
+    cells, ids = FlatMesh.simplices(m,faces; withids=true)
+    x = Vector{NTuple{14,Int}}(undef,length(ids))
+    for (v,i) in ids
+        x[i] = v
+    end
+    weight(j) = j == 13 ? 0 : j == 14 ? 13 : 13-j
+    h = [-sum(weight(j)*v[j] for j in 1:14) for v in x]
+    chains = [sort(collect(c); by=i -> h[i]) for c in cells]
+    @test length(Set(cells)) == length(cells) == 20*m^4
+    @test all(c -> allunique(h[c]), chains)
+    # Reducing all positive entries of the top vertex to one preserves its star.
+    targets = Set((c[4],c[5]) for c in chains if maximum(x[c[5]]) == 1)
+    fans = Dict(edge => Int[] for edge in targets)
+    for (i,c) in enumerate(chains), j in 1:4, k in j+1:5
+        pair = (c[j],c[k])
+        haskey(fans,pair) && push!(fans[pair],i)
+    end
+    capped = 0
+    for ((a,b),star) in fans
+        @test x[b][13] > 0
+        # Each tetrahedron through the edge gives an adjacency or past contact.
+        neighbors = Dict(i => Int[] for i in [0;star])
+        sides = Dict{NTuple{4,Int},Vector{Int}}()
+        for i in star, t in FlatMesh.subs(cells[i])
+            a in t && b in t && push!(get!(sides,t,Int[]),i)
+        end
+        @test all(v -> 1 <= length(v) <= 2, values(sides))
+        @test all((length(v) == 1) == all(j -> x[j][14] == 0,t) for (t,v) in sides)
+        for owners in values(sides)
+            i = first(owners)
+            j = length(owners) == 1 ? 0 : last(owners)
+            push!(neighbors[i],j)
+            push!(neighbors[j],i)
+        end
+        upper = Set(i for i in star if h[last(chains[i])] > h[b])
+        if !isempty(neighbors[0])
+            capped += 1
+            push!(upper,0)
+        end
+        @test !isempty(upper)
+        @test all(i -> i in upper || any(in(upper),neighbors[i]),star)
+        queue = [first(upper)]
+        seen = Set(queue)
+        while !isempty(queue)
+            for i in neighbors[pop!(queue)]
+                if i in upper && !(i in seen)
+                    push!(seen,i)
+                    push!(queue,i)
+                end
+            end
+        end
+        @test seen == upper
+    end
+    (length(targets),capped)
+end
+
+@testset "Upper cells in the manuscript order" begin
+    points = Tuple.(first(FlatMesh.polyhedron()))
+    rank = invperm(sortperm(points))
+    @test sort(points)[rank] == points
+    @test rank != 1:12
+    println("lexicographic ranks ",rank)
+    counts = [sweep(m,rank) for m in 1:5]
+    println("reduced stars and stars meeting the past ",counts)
+    @test counts == [(10,10),(83,63),(215,113),(222,60),(80,0)]
+end
+~~~
+
 ## Real spin differences in Section X.4
 
 Save as `spin_germ_return.jl` and run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes spin_germ_return.jl` with Julia 1.12.3. The 342 checks match research R3075 at `1c6f2ae9018dc4081ecae0ae6a5462ea444c2dee`. They test whole steps including the ends of a finite list, the shifted product rule, a cancellation example and the exponents in the proof. The [review guide](review.md) explains the example and which estimates require proof on the real spin sum.
