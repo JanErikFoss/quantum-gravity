@@ -361,3 +361,32 @@ It retains both inverse bounds by the estimates on $D_0 R$. Transport costs at m
 
 \paragraph{Bounding the tree.}
 In the fixed-$d$ chart require the phase and mark derivatives of orders two through four used in the stationary formulas to fit $P^{38}$ and the exit derivatives through order two to be bounded. The pair costs at most $P^{90}$ up to constants. Cauchy on nested balls of radius comparable to the spare $P^{-10}$ gives bounds $P^{101},P^{111}$ on its first two derivatives. Composition with the reader and exit fits $P^{110},P^{129}$. Thus the triple including the pair subtractions fits $P^{231}$, its composed derivative $P^{251}$ by a further Cauchy estimate. Each $f_{ij}$ fits $P^{167}$, giving $O(P^{404})$ for the exchanges. All contact and subtraction terms are smaller. This proves the bound $P^{405}$ through $A$ and both multiplier bounds of Section~\ref{sec:emptyfit} under the stated conditions.
+
+\clearpage
+\paragraph{How to test both transport equations locally.}
+Suppress the path parameter and write $D=(B,PG)$ for the alignment rows $B$ and the selected interior equations, with $P$ a row selector. Resolve the derivative into individual vertex displacements of sizes $a_j$, writing $G'=\sum_j S_j$ and $B'=\sum_j H_j$. Use bounded local enlargements with bounded overlap, and require $S_j,H_j=O(a_j)$ there. Do the local tests with independent link samples before incoming synthesis. Include any chain terms from nonlinear sampling or verify that they vanish. At the exit combine the two histories before testing the reaction on a link.
+
+Let $J_j$ include the interior slots available to the displacement acceleration. Include the full columns $GJ_j,BJ_j$ in the local calculation. Take local rows $D_j$ of $D$ including $J_j^\top G$, a projection $Q_j$ onto $\ker D_j$ and $I-Q_j=E_jD_j$ with bounded $E_j$. A bounded inverse on a rank minor gives such maps while the rank persists. A sufficient test along the family is the single system
+\[
+ \begin{pmatrix}GJ_j\\ BJ_j\end{pmatrix}A_j
+       =-\begin{pmatrix}S_j\\ H_j\end{pmatrix}Q_j,\qquad
+       \|A_j\|\lesssim a_j .
+\]
+One can solve on independent columns with a uniformly invertible maximal minor, then check \emph{every} remaining row. Use analytic choices for the complex paths.
+
+For instance, suppose the kernel is spanned by tangents to a local flat family. Let $v_j$ be the vertex lift fixing the link. Require $Gv_j=0$ including link rows and $Bv_j=0$ on the family. Differentiate in a fit direction $q$. By symmetry of phase derivatives, $S_j q+G\partial_qv_j=0$. Likewise $H_j q+B\partial_qv_j=0$ for alignments obtained by differentiating matching functions. Thus the mixed derivative provides $J_jA_j q$ if it has the stated support and bound. The ordinary link reaction of $q$ itself can be nonzero.
+
+\emph{Proof of sufficiency.}
+Set $K=\sum J_j A_j$. Since $J_j^\top G Q_j=0$, the system gives $Q_j^\top S_j Q_j=0$. Therefore
+\[
+ \begin{split}
+ G'+GK+K^\top G
+   &=\sum_j (I-Q_j)^\top S_j(I-Q_j)=D^\top L D,\\
+ B'+BK&=\sum_j H_j(I-Q_j),\\
+ (PG)'+PGK&=P D^\top L D-PK^\top G .
+ \end{split}
+\]
+The first two lines factor through the indicated local residuals with bounds $O(\max_j a_j)$ by bounded overlap. In the last line $P D^\top$ is bounded by the raw-column estimate. Also $KP^\top=P^\top V$ with $\|V\|\lesssim\max_j a_j$ since $K$ takes values in the selected interior slots. Use one copy of each repeated slot. Thus the last line factors through $D$ too.
+
+\emph{Why central ranks are insufficient.}
+Take the Hessian of $((r-tx)^2+(1+t^2)x^2)/2$ on $r=x=0$, with motion $t$, interior slots $t,r$, link $x$ and alignment the derivative of $r-tx$. The Hessian has rank two and the residual list rank one throughout. For the fit $(0,t,1)$ the alignment equation fixes the $r$ acceleration at one. The Hessian equation then leaves $2t$ in the link row. The entire system passes at zero but fails at every neighboring nonzero $t$. Removing $t^2x^2/2$ restores it everywhere. This example tests the inference from ranks. Verifying the local identities on the actual mesh remains necessary for this route.
