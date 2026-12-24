@@ -908,3 +908,34 @@ end
     # The factor r/4 is dictated by the vector norm, not its square.
     @test 1//4 > (3//4)/4
 end
+
+@testset "Joint residues on the physical exit spins" begin
+    # On j=n+p/2 a whole step advances n by one even at p=1.
+    # Pairing two spin lists eliminates one common circle. A twist
+    # belongs on just one side. Use exact fourth roots of unity.
+    for p in 0:1, u in 0:3, k in 0:3
+        twist(n) = im^(k*fld(2n+p,2))
+        left = im^u*twist(2)*conj(twist(1))
+        right = conj(im^u)
+        @test left*right == im^k
+        @test (left*right==1)==(k==0)
+        @test left*conj(left)==1
+    end
+    # A toy pair with arbitrary signed insertions and both translated grids.
+    # Reconstruct every sector by Fourier inversion.
+    Cq = Complex{Rational{Int}}
+    for p in 0:1, q in 0:1
+        z = [Cq(i+2j+p,j-3i-q) for i=0:3,j=0:3]
+        H = [sum(z[i+1,j+1]*im^(k*i+l*j) for i=0:3,j=0:3)
+             for k=0:3,l=0:3]
+        for i in 0:3,j in 0:3
+            single = sum(H[k+1,l+1]*conj(im^(k*i+l*j)) for k=0:3,l=0:3)*(1//16)
+            @test single==z[i+1,j+1]
+            @test fld(2i+p,2)==i && fld(2j+q,2)==j
+        end
+    end
+    @test 44+27+11-100 == -18
+    @test 125 < 200 < 900
+    @test 15 < 20 < 41//2
+    @test 2*900-400>0
+end
