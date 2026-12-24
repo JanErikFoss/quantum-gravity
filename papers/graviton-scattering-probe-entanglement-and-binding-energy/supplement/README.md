@@ -312,6 +312,7 @@ Run from this directory with Julia 1.12.3 and its standard libraries. Expand [ex
 
 ~~~powershell
 julia --startup-file=no --threads=1 -O1 --check-bounds=yes calibration_checks.jl
+julia --startup-file=no --threads=1 -O1 --check-bounds=yes empty_spin_fit.jl
 Expand-Archive -LiteralPath exterior-controls.zip -DestinationPath exterior
 Set-Location exterior/experiments/113-bulk-tensors
 julia --startup-file=no --threads=1 -O1 --check-bounds=yes length_cut_check.jl
@@ -321,16 +322,19 @@ julia --startup-file=no --threads=1 -O1 --check-bounds=yes exterior_filter_check
 julia --startup-file=no --threads=1 -O1 --check-bounds=yes placement_boundary_check.jl
 ~~~
 
-All six passed on 24 December 2026. The five programs in the archive share their geometry, labeling and finite-field routines. The archive contains all 30 source files needed for these entry points. No saved solutions or data downloads are needed.
+All seven passed on 24 December 2026. The five programs in the archive share their geometry, labeling and finite-field routines. The archive contains all 30 source files needed for these entry points. No saved solutions or data downloads are needed.
 
 | Program | Assertions | What to inspect |
 | --- | ---: | --- |
 | `calibration_checks.jl` | 796 | Radial extrapolation and subtraction of lower responses (604), changes of local quadratic probes at the reference (192) |
+| `empty_spin_fit.jl` | 350 | Dilation score, singular empty moment matrix, certificate checks and scaled error bounds |
 | `length_cut_check.jl` | 284 | Fixed exterior area derivatives, residuals with and without the old edge, signed covariance and the constrained quadratic response |
 | `exterior_separation_check.jl` | 83 | First derivatives of the exterior phase matrix and rank of the degree-twelve minor evaluation |
 | `stationary_exterior_jets_check.jl` | 100 | Second derivatives, stationary quadrics and the lifted Jacobian, including control with repeated columns |
 | `exterior_filter_check.jl` | 163 | Scaled exterior derivatives, Gaussian contractions and examples with tied phase values |
 | `placement_boundary_check.jl` | 289 | Packet matrix bound, near-singular private mode, changed precision and suppression of divergent boundary weights |
+
+The [empty count fit](empty_spin_fit.jl) is supplied from research revision `4feb37d594694a611d4fbafe5a1afaf3ae09dcc2` (R2986). For the linear feasibility test in Appendix AB.3, form `G = empty_gram(V, empty, gate)` with one polynomial basis row per spin reading. Check a proposed solution using `certified_weight(V, empty, gate, N, origin, c, d, delta, limit)`. Use exact `Rational{BigInt}` inputs for these controls. Pass the resulting vector as the last argument of `calibrated_return`, retaining rows with zero empty mass. The example demonstrates why exact interpolation can fail even though an approximate certificate exists. The file checks proposed certificates. A physical application still needs the geometric domain, a set of evaluations controlling the polynomial norm, and the required spin moments.
 
 The [calibration file](calibration_checks.jl) extracts the two relevant test sets from `broad_pair_check.jl` and helpers from `empty_exit_recovery.jl` at research revision `10da8fb54c5474c9e2474818bb170d8b3b1e1093` (R2958 and R2961). The archive preserves sources from `experiments/113-bulk-tensors` at research revision `5c6aa6a78fd3576881f7fa73594f5c69fddcd322` (R2980–R2984). Both are supplied here independently of that checkout.
 
