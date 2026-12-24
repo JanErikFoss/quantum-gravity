@@ -306,6 +306,32 @@ julia --startup-file=no --threads=1 -O1 --check-bounds=yes response_checks.jl
 
 Julia 1.12.3 with the standard library gives 2,085 exact checks. The first two groups exercise the stationary cancellation, the failure of matching linear legs alone and the spin-power margins. The third computes the mixed Ricci tensor directly from the connections, checks its contracted Bianchi identity and tests the four electric components against the three possible quadratic changes. The fourth checks harmonic primitives through degree twelve in a planar family. The next checks exercise the dilation weights, the open phase convention, tilted entrance roots, power bounds and the clamped-window covariance. The cube example checks the second moment in the formal contraction. The counted window in the proof is smooth. The next 193 checks cover the profile Hessian with unequal ket and bra preparations, the determinant ratio for a delay, cancellation between quadratures, a finite translate sum and a resonance. The next 68 test the mixed occupation formula against an enlarged Gaussian inverse for unequal lists, and the separation of multiple delays. The next 72 compute the connected quadratic delay contraction on a two-history Hessian with anisotropic loss and check the speed formula and its bounds for both signs. The next 645 check the covariance phases, a clock with aliased energies, energy lowering with additional degrees of freedom, and the Gaussian average of the finite-mode number test. The next 131 check the signed Gaussian mixed difference, the distributed pulse weights, a nonresonant rotation and a rank obstruction with a counterexample at singular gain. Another 114 check the one-sided and two-sided displacement determinants, the order-two correction after pooling, the integer rim comparison and its power margins. The following 11 give a two-outcome example where a change of efficiency approaching zero changes the scaled fourth by a constant. Another 108 check an exact spacelike star and its planar failure, the sorted extension to both poles, the periodic nearest errors of a rational list and a moving-area counterexample. Another 33 check the shear for an observed spin row, its determinant and the separation powers. The final 34 check both lists of delay weights and a pair of coherent-state kernels with the same empty-arm overlaps. These tests cover finite identities. The signed asymptotics and the comparison with a physical clock require the analytical arguments. The proofs and the hypotheses for using them appear in the manuscript.
 
+## Calibration and exterior tests in Appendices AB and AC
+
+Run from this directory with Julia 1.12.3 and its standard libraries. Expand [exterior-controls.zip](exterior-controls.zip) into a fresh directory, preserving paths. In PowerShell the complete additional replay is
+
+~~~powershell
+julia --startup-file=no --threads=1 -O1 --check-bounds=yes calibration_checks.jl
+Expand-Archive -LiteralPath exterior-controls.zip -DestinationPath exterior
+Set-Location exterior/experiments/113-bulk-tensors
+julia --startup-file=no --threads=1 -O1 --check-bounds=yes length_cut_check.jl
+julia --startup-file=no --threads=1 -O1 --check-bounds=yes exterior_separation_check.jl
+julia --startup-file=no --threads=1 -O1 --check-bounds=yes stationary_exterior_jets_check.jl
+~~~
+
+All four passed on 24 December 2026. The three programs in the archive share their geometry, labeling and finite-field routines. The archive contains all 26 source files needed for these entry points. No saved solutions or data downloads are needed.
+
+| Program | Assertions | What to inspect |
+| --- | ---: | --- |
+| `calibration_checks.jl` | 796 | Radial extrapolation and subtraction of lower responses (604), changes of local quadratic probes at the reference (192) |
+| `length_cut_check.jl` | 284 | Fixed exterior area derivatives, residuals with and without the old edge, signed covariance and the constrained quadratic response |
+| `exterior_separation_check.jl` | 83 | First derivatives of the exterior phase matrix and rank of the degree-twelve minor evaluation |
+| `stationary_exterior_jets_check.jl` | 100 | Second derivatives, stationary quadrics and the lifted Jacobian, including control with repeated columns |
+
+The [calibration file](calibration_checks.jl) extracts the two relevant test sets from `broad_pair_check.jl` and helpers from `empty_exit_recovery.jl` at research revision `10da8fb54c5474c9e2474818bb170d8b3b1e1093` (R2958 and R2961). The archive preserves sources from `experiments/113-bulk-tensors` at research revision `cc3621adef56da57d1c064850ca0bd79098db2da` (R2980–R2982). Both are supplied here independently of that checkout.
+
+For Appendix AC start with `shell_cut.jl` and `transverse_cut.jl` for the cut and the seven controls. Follow `length_cut.jl` for the quotient by length variations. Use `exterior_separation.jl` and `stationary_exterior_jets.jl` for the fifteen exterior phases, in the order used by the tests. The modular calculations work at both signs of 37/100 and prime 1000003. They test algebraic nonvanishing on the indicated chart under valid specialization. They do not determine a real integration cycle, choose determinant phases or exclude other placements. The calibration tests do not prove the required uniform estimates or the identification of the reference tree.
+
 ## Replay
 
 Extract [controls.zip](controls.zip) into a fresh directory, preserving its layout. In the extracted `113-bulk-tensors` directory start Julia 1.12.3 with `julia --startup-file=no` and paste the following. The 98 programs run in separate processes and require only Julia and its standard libraries. The archived paths resolve all local includes.
