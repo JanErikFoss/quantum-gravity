@@ -3615,6 +3615,63 @@ end
 end
 ~~~
 
+## Testing concentration at the entrance
+
+Run this in a fresh Julia session in the extracted `controls.zip` directory `113-bulk-tensors`. The previous frequency cutoff in `end_loss.jl` remains a sufficient check for Estimate E. Section 8 now tests arbitrary loss rows directly. The examples verify the phase in the dual test, clipping on a proper subset, the clamped path inequality and a concentration threshold for abstract lists. They make no assertion that an EPRL solution realizes the concentrated example.
+
+~~~julia
+module EntranceDualityCheck
+using LinearAlgebra, Test
+include("end_loss.jl")
+const R = Rational{BigInt}
+const Z = Complex{R}
+sq(x) = sum(abs2,x)
+
+@testset "Localized clipping of a complex loss" begin
+    for n in 3:18, j in 1:n-1
+        s = 1:j
+        cap = R(3)/n
+        # Exact phases and nonnegative magnitudes, including zero.
+        phase = Z[im^k*Z(3+4im)/5 for k in 1:n]
+        mag = R[mod(k+j,7)//n for k in 1:n]
+        e = mag.*phase
+        c = zero(e)
+        c[s] = min.(cap,mag[s]).*phase[s]
+        b = e-c
+        @test all(abs2.(c[s]) .<= cap^2)
+        @test iszero(c[j+1:end])
+        @test sq(c) <= sq(e)
+        # Testing with conj(b) cancels the entire restricted one-norm term.
+        @test transpose(conj.(b))*e == sq(b)+cap*sum(max.(mag[s].-cap,0))
+        @test sq(b) <= sq(e-c/2)
+    end
+end
+
+@testset "Clamped paths and concentration on one layer" begin
+    p = EndLoss.powers()
+    @test p.full == -19 && p.filtered == -21
+    @test p.full-3*7//2 < p.full-4   # old tangential low band also suffices
+    @test p.full-3*14//2 == -40
+    @test max(p.filtered, p.full-13//2) == -21
+    for m in 1:18
+        d = Z[k%3+im*(k%5) for k in 1:m]
+        @test sq(cumsum(d)) <= m^2*sq(d)
+    end
+    for L in R[2,3,5,7], a in 2:6
+        n = L^a
+        k = n^2
+        v = inv(n)
+        c = L^(-19)/n
+        @test k*v^2 == 1 && k*v^4 <= 1
+        @test k*c^2 == L^(-38)
+        @test k*v*c^2 == L^(-38-a)
+        @test (k*v*c^2 <= L^(-42)) == (a>=4)
+        @test k <= L^45
+    end
+end
+end
+~~~
+
 ## Replay
 
 Extract [controls.zip](controls.zip) into a fresh directory, preserving its layout. In the extracted `113-bulk-tensors` directory start Julia 1.12.3 with `julia --startup-file=no` and paste the following. The 98 programs run in separate processes and require only Julia and its standard libraries. The archived paths resolve all local includes.
@@ -3681,7 +3738,7 @@ julia --startup-file=no --history-file=no --compiled-modules=existing --check-bo
 
 ## Reference replay
 
-The replay on 24 December 2026 with Julia 1.12.3 passed 94,929 assertions, counting 94,326 on unchanged code and 603 for the finite collar in R.4. The 98 programs in the table accounted for 52,095. The three wave programs, five exterior programs, four companion files and 40 inline checks accounted for the remaining 42,834. Each count includes any repeated test sets run by that entry point. The two shorter program lists are subsets of the 98 and add no separate runs. Research record numbers identify provenance only. All programs and their local dependencies are in the archive.
+The replay on 24 December 2026 with Julia 1.12.3 passed 95,811 assertions, counting 94,929 on unchanged code and 882 for the concentration estimate in Section 8. The 98 programs in the table accounted for 52,095. The three wave programs, five exterior programs, four companion files and 41 inline checks accounted for the remaining 43,716. Each count includes any repeated test sets run by that entry point. The two shorter program lists are subsets of the 98 and add no separate runs. Research record numbers identify provenance only. All programs and their local dependencies are in the archive.
 
 | Entry point | Passed | Research record |
 | --- | ---: | --- |
