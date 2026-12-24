@@ -29,7 +29,7 @@ Let $f(u)\,\dd u=\dd\pi$ be the normalized positive leading empty volume includi
  +\sum_{ij|kl}Q_{ij}Q_{kl}-\theta\sum_{ijk|l}Q_{ijk}X_l
  \right]\right\rangle_0 .
 \end{equation}
-The three sums have six, three and four terms respectively. The empty spin histogram alone would be insufficient.
+The three sums have six, three and four terms respectively. The empty histogram alone cannot identify the interaction (Section~\ref{sec:ordinarycontrast}).
 
 \begin{inputest}[Uniform calibration estimates]\label{in:calibrate}
 The following are sufficient margins for this reduction. They are additional to the opening wave hypotheses. In particular Input~\ref{in:moving} for unweighted moments does not imply them.
@@ -585,3 +585,32 @@ In a local example use a smooth density $\pi$ on $[-1,1]$ for $u$, a smooth even
  \exp\!\left[J\left(-|z|^2/2\pm h^2u^2z_1z_2z_3z_4\right)\right].
 \]
 Flipping any missing coordinate identifies all lower marginals, even jointly with $u$. Flipping one included and one omitted coordinate shows each proper mixed moment of positive order vanishes. Both have $F(0)=0$. Yet $S\to\pm\pi(u^2)$ by scaling $z=\theta X$ and taking the first perturbation of the Gaussian. The Gaussian has unit variances and $|\prod z_i|\le|z|^2/4$ controls the remainder. This obstruction concerns the local model. No spin foam realization is assumed.
+
+\clearpage
+\subsection{The ordinary fourth from the empty law and model derivatives}\label{sec:emptyordinary}
+
+At one $J,q$ the empty exit law suffices to calculate $S$ to vanishing absolute error if supplied with phase derivatives through order four, marks through three and log density (including volume), exit and reader through two along the flat family. The quartic interaction is input. The limit remains open.
+
+Use Section~\ref{sec:broadtube} with its reader and gate. Require the analytic germ, inverse and reader bounds of Sections~\ref{sec:emptyfit} and~\ref{sec:aperturecheck} within complex distance $P^{-46}$ of $K$, before apertures, and $\|v'(u)\|\le P^{11}$ for each central transition argument. This fits the mesh since the edge gradient is $O(P^{-9.994})$ by the quadratic defect estimate, its derivative bounded and the aperture width $P^{-10}$.
+
+\paragraph{Calculation.}
+At $u$ hold $d$ fixed. Let $L_{I,j}a$ be the order-$j$ coefficient in $\tau$ of the Gaussian average of $a(p(y_\tau))\prod_{i\in I}(m_{i,\tau}/\tau)$ times the remaining exponential and density ratio of Section~\ref{sec:emptyfit}. Use fluctuations $\tau X$, shift $\tau^2q$ and the full bilinear Wick rule including clamps and profiles, with leading volume in $\pi$. Set $B_I=L_{I,0}1$ and
+\[
+ a_I=\begin{cases}
+ B_I+\theta^2(L_{I,2}1-L_{\varnothing,2}B_I),& |I|\ \text{even},\\
+ \theta L_{I,1}1,& |I|\ \text{odd}.
+ \end{cases}
+\]
+Apply $L_{\varnothing,2}$ to the \emph{varying} Wick product to include exit drift and spread. Two derivatives of the inverse Hessian need only four phase derivatives. For evaluation only, taper $g',g''$ in $v$ smoothly from full at $1-P^{-23}$ to zero at $1-P^{-23}/2$ with a fixed rescaled cutoff. Leave the actual apertures unchanged.
+
+\paragraph{Proof.}
+For the estimates smooth these two tapered functions by convolution at width $P^{-30}$ with a Gaussian times a polynomial of mass one and vanishing moments of orders 1 through 999. Solve against the positive Gaussian moment matrix. Derivatives of order $k$ cost $O_k(P^{69+23k})$, so Taylor gives uniform real error $O(P^{69-7000})$. On the complex strip of this width the shifted kernel has bounded absolute integral, retaining bounds $O(P^{46}),O(P^{69})$ respectively. The slope condition puts the central arguments in this strip.
+
+On nested neighborhoods the ball estimate of Section~\ref{sec:emptyfit} gives
+$\|L_{I,j}a\|\lesssim P^{80|I|+180j}\|a\|$ for $j\le2$ and analytic tests, in supremum norm. Indeed $p(y_\tau)-u=O(P^{77}|\tau|)$ and the aperture log increment through degree two stays $o(1)$ even with smoothed derivatives. Undoing smoothing in these coefficients on real centers costs $O(P^{-6000})$ by the same bound with one derivative factor replaced by its error. Tapering in integrated coefficients costs exponentially little by Section~\ref{sec:broadtube}.
+
+Since $4P^{26-75}\ll P^{-46}$, these tests on the gate retain the $P^{75}$ exit derivative base. Section~\ref{sec:broadtube} and parity give, with $D_0$ as in Section~\ref{sec:markedfit},
+\[
+ D_0\nu(a)=\pi(a+\theta^2 L_{\varnothing,2}a)+O(P^{-6000}\|a\|).
+\]
+Substitute the smoothed $a_I$. The reader term cancels, leaving exactly the ordinary coefficients through order two. Odd tails start at $O(P^{240-5460})$. Thus even after undoing smoothing, $\nu(a_I)=U_I+O(P^{-5100})$. Pool before taking the log, using $1$ for the empty slot. The scaled fourth error is $O(P^{320+4010-5100})$ by disjoint indices. With exact model data, $C P^{8700}/\eta$ independent empty samples suffice for error $O(P^{-20})$ except with probability $\eta$, by Chebyshev at precision $P^{-4350}$ on each bounded $\chi a_I/P^{80|I|}$.
