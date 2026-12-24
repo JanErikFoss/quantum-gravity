@@ -372,3 +372,42 @@ Indeed for unit $e$ put $x=G_sW^\top e$, $z=\|Vx\|$. The equation holds also on 
 With $R=P^{a-280}$, Appendix~\ref{sec:jointreturn} and parity give errors $O(R^{-2}),O(R^{-3}),O(R^{-3})$ for seconds through fourths on unit directions and marks with $O(P^4)$ linear additions. Require total errors in assembled norms $O(P^{-730}),O(P^{-a-400}),o(\varepsilon)$ respectively. Each measured least-squares inverse times the true block differs from identity by $O(P^{-697})$. Thus errors in $\Delta,T$ cost $O(P^{-664}),O(P^{-648})$. At tree order $r_i=\Delta WG_0m_i=O(P^4)$ by nominal loss, so $y_i=O(P^{12})$ by the resolvent. Hence $r_i$ errors cost $O(P^{-636})$. By multilinearity and the third and fourth bounds $O(R^{-1}),O(R^{-2})$, numerator errors beyond the measured fourth cost
 $O(P^{-628}R^{-2}+P^8R^{-1}P^{-a-400})=o(\varepsilon)$.
 Apply Theorem~\ref{th:jointreturn}.
+
+\clearpage
+\subsection{Two strengths of the entire phase}\label{sec:analyticphase}
+
+The quadratic correction lets us handle higher orders even if we do not know their coefficients. Use the data of Section~\ref{sec:quadraticphase}. At strengths $s=1,2$ multiply the ket by
+$\exp(\ii s J\phi(w_+/\sqrt J))$ and conjugate on the bra. Require a real phase with analytic extension satisfying $|\phi(z)|\le C\|z\|^2$ on a fixed complex ball, uniformly in the mesh. The \emph{entire} extra phase must scale with $s$. A common unscaled quartic as in Section~\ref{sec:spinphase} could still cancel the signal.
+
+\begin{proposition}[Two nonzero settings]\label{prop:analyticphase}
+Write $\Phi(w)=\ii(\phi(w_+)-\phi(w_-))$. Infer $\Delta=\Phi''(0)$ from the auxiliary second derivatives at the two strengths as before. At each strength use Proposition~\ref{prop:quadraticphase} with $s\Delta$ and the derivatives at $s$. Write $S_s,T_s,F_{s,i},D_{s,ij}$ for the resulting quantities. Put
+\[
+ \begin{aligned}
+ N_s&=\kappa_s(F_{s,1},F_{s,2},F_{s,3},F_{s,4})
+       -\sum_{ij|kl\in\PP} D_{s,ij}^\top T_s D_{s,kl},\\
+ L_{s,ij}&=(I-S_s T_s)D_{s,ij},\quad
+ S=S_1-S_1T_1 S_1,\quad d_{ij}=\sqrt J(L_{2,ij}-L_{1,ij}).
+ \end{aligned}
+\]
+Minimize $\|Sa_{ij}-d_{ij}\|$ subject to $\|a_{ij}\|\le P^9$ for each pair. Then
+\[
+ \frac{2N_1-N_2+(2/J)\sum_{ij|kl\in\PP}a_{ij}^\top S a_{kl}}{\varepsilon}
+ \longrightarrow \E .
+\]
+\end{proposition}
+
+\begin{proof}
+At zero probe and mass strengths the quadratic part uses the preceding proof. The rest costs $O(P^{300}/\sqrt J)$ on the center ramp and difference stencils. The three remaining analytic radii use the cubic bounds in Section~\ref{sec:cubiccap}. No support condition enters the expansion. The leading second derivatives still depend only on the Hessian. Thus the same auxiliary data determine $\Delta$ at the precision of Section~\ref{sec:quadraticphase}. If $\Delta$ is known, the extra spin list $v$ is unnecessary.
+
+Work first at tree order. The previous calculation removes the quadratic part at each setting. It gives $S=WG_0W^\top$ and the corrected third with a boundary argument is $L_{s,ij}$, since the boundary mark must itself change to $(I-S_s T_s)w$. Put $z_{ij}=\Phi'''(0)[WG_0m_i,WG_0m_j,\cdot]$. Thus $\|z_{ij}\|=O(P^8)$ and
+\[
+ d_{ij}=Sz_{ij},\qquad N_s=N_0+s b_*+\frac{s^2}{J}
+          \sum_{ij|kl\in\PP}z_{ij}^\top S z_{kl}.
+\]
+Here $N_0$ is the nominal stationary fourth and $b_*$ need not have a separate limit. A third takes one cubic vertex. Only two new cubic vertices can give the square of $s$ in a fourth. Each contributes the force $W^\top z_{ij}/\sqrt J$, killing motions. The quartic, coordinate accelerations and mixed exchanges all enter linearly. Thus $2N_1-N_2$ removes $b_*$ and leaves minus twice the squared coefficient.
+
+At the previous precisions $N_s$ has error $o(\varepsilon)$, $S$ has error $O(P^{-600})$ and $d_{ij}$ has error $O(P^{-300})$. For the last estimate use $\|S_s\|+\|T_s\|=O(P^8)$, the $O(P^{-636})$ direction error and the $O(R^{-1})$ third bound before multiplying by $\sqrt J$. The true $z_{ij}$ fits the ball and achieves residual $O(P^{-300})$. Hence $S(a_{ij}-z_{ij})=O(P^{-300})$ even for exact $S$. By symmetry move $S$ onto each difference. The product error $O(P^{9-300}+P^{18-600})$ is $o(h^2)$ even at singular covariance. Apply Theorem~\ref{th:jointreturn} to $N_0$.
+\end{proof}
+
+\paragraph{What the fit determines.}
+No inverse of $S$ occurs. In exact data two solutions of $Sa_{ij}=d_{ij}$ differ by a null vector, so the pairing with $Sa_{kl}$ is identical. At finite precision it is the constraint on both norms that protects this pairing. The number of auxiliary measurements can grow with refinement. Two strengths refer only to the applied phase.
