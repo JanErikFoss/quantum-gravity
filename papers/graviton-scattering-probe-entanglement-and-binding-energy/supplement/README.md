@@ -1086,6 +1086,164 @@ end
 end
 ~~~
 
+## Keeping source ratios and checking the wave settings in Appendix AF
+
+Page 184 uses extra settings to retain the source signal after discarding the wave register. First estimate the ratios with sources at zero, one third and two thirds of each target phase. Multiply the full source phase by those fractions with its shape fixed. Use a common normalization and the same slots in every calibration and measurement. All slots off gives the reference. The 64 other calibration choices have at most two slots active. For the main measurement use all 161 signed choices with the amplitude factors in the manuscript. The gains must factor across single slots and pairs for the alternating products to cancel them exactly.
+
+Pages 183 and 185 treat uncertainty in the two real readings. Reuse the sixteen products after taking their principal logarithms. For each subset S replace the factor i by −i for imaginary choices at slots in S only. This gives T_S without taking any new readings. Multiply its magnitude by the product of the inverse calibration radii on S. The largest of the fifteen nonempty results bounds the worst change from below after multiplying by the absolute common gain. Fifteen times that bound suffices from above. Compare both with the scattering scale. This test assumes independent disks of possible corrections and a calibrated common gain. The lower bound need not hold for a restricted set of errors.
+
+<details>
+<summary>Replay the calibrated trace and quadrature tests (202 checks)</summary>
+
+Save as `phase_setting_trace.jl` and run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes phase_setting_trace.jl` with Julia 1.12.3 and its standard libraries. Research R3105 and R3107 at `d801d9d4643d8d544e1bab59b49fd080a934edf2` give the same file. The 133 trace checks use rational monomials and a 256-bit Gram example with winding, an imposed fourth and a separate false binding shift. The 69 additional checks use exact arithmetic. They test a quarter turn before a linear response, a setting mismatch and both error bounds over the disks. None measures physical control drift.
+
+~~~julia
+using Test
+
+# One signed selector per active slot.  Calibration uses at most two.
+function wave_gain(D,s)
+    m = findall(!iszero, collect(s))
+    at(i,k) = D(ntuple(j -> (j==i || j==k) ? s[j] : 0,4))
+    g = one(D((0,0,0,0)))
+    for i in m
+        g *= at(i,i)
+        for k in m
+            i<k && (g *= at(i,k)/(at(i,i)*at(k,k)))
+        end
+    end
+    g
+end
+
+@testset "Tracing out calibrated real phases" begin
+    # Exponents of both source variables, then the four wave strengths.
+    # Bra conjugation is evaluated by swapping u and v before calibration.
+    for p in Iterators.product(ntuple(_->0:3,6)...)
+        sum(p)<=3 && sum(p[3:6])>0 || continue
+        f(u,v,s) = u^p[1]*v^p[2]*prod(s.^p[3:6])
+        function residual(r)
+            x = (r,2r,-3r,r)
+            function D(s)
+                f(0,0,s)*(-1//1) +
+                  3*(f(0,1//3,s)-f(0,2//3,s)+f(1//3,0,s)-f(2//3,0,s))
+            end
+            at(i,k) = D(ntuple(j -> (j==i || j==k) ? x[j] : 0,4))
+            f(1,1,x)+sum(at(i,k) for i=1:4 for k=i+1:4)-2sum(at(i,i) for i=1:4)
+        end
+        @test residual(1)+residual(-1)==0
+        sum(p)<=2 && @test residual(1)==0
+    end
+    plus = vec(collect(Iterators.product(ntuple(_->0:2,4)...)))
+    both = unique([plus;map(s -> .-s,plus)])
+    @test length(both)==161
+    @test count(s -> 1<=count(!iszero,s)<=2,both)==64
+
+    setprecision(256) do
+        # A Gram family with nonconstant norms, phase winding, a cubic
+        # mixing both sources and an independent true fourth phase.
+        q = big"1e-16"
+        w(s) = sum(s)/8
+        a(v,s) = v*(1+q*w(s))
+        h(v,s) = 1801v*w(s)+q*(v^2*w(s)+v*w(s)^2)+q^3*prod(s)
+        normlog(v,s) = -big"0.125"*w(s)^2+q*(w(s)^3+v*w(s)^2)
+        zero4 = (0,0,0,0)
+        function Z(u,v,b,c)
+            exp(normlog(u,b)+normlog(v,c)-(a(u,b)-a(v,c))^2/2+
+                im*(h(v,c)-h(u,b)))
+        end
+        M(u,v,b) = Z(u,v,b,b)/Z(u,v,zero4,zero4)
+        function D(v,b)
+            count(!iszero,b)<=2 || error("too many pilot slots")
+            (M(0,v/3,b)/M(0,2v/3,b))^3 / sqrt(real(M(0,0,b)))
+        end
+        src = BigFloat[-1,0,2]
+        g = Dict((v,b)=>wave_gain(s->D(v,s),b) for v in src for b in both)
+        for u in src, v in src
+            ratio(b) = conj(g[u,b])*g[v,b]*M(u,v,b)
+            @test abs(sum(ratio,both)/161-1) < 500q^2
+            @test all(b -> abs(ratio(b)+ratio(.-b)-2)<1000q^2,plus)
+        end
+        # All pair gains disappear from the fourth even with pilot errors.
+        for c in Iterators.product(ntuple(_->1:2,4)...)
+            result = one(Complex{BigFloat})
+            for mask in 0:15
+                b = ntuple(i -> isodd(mask >> (i-1)) ? c[i] : 0,4)
+                bad = wave_gain(s -> D(src[3],s)*cis(q*sum(abs2,s)^2),b)
+                y = bad*Z(src[1],src[3],zero4,b)
+                result *= iseven(count_ones(mask)) ? y : inv(y)
+            end
+            @test abs(log(result)/q^3-im*prod(c)) < big"1e-21"
+        end
+        # Before correction a quadratic phase can imitate binding.
+        f(t) = (2+cis(q*t))/3
+        shift = angle(f(2)*f(-1)^2/(f(-2)*f(1)^2))/(12q^3)
+        @test abs(shift+1//81)<big"1e-24"
+    end
+end
+
+@testset "One real response on two inputs" begin
+    Q = Rational{BigInt}
+    for x in Q[-3,1//2], y in Q[1,2//3], a in Q[-1,0,2//3], b in Q[1//7,2]
+        f(s,t) = a*s+b*t
+        @test f(x,y)+im*f(y,-x)==(a-im*b)*(x+im*y)
+    end
+    # Coefficients of a four-linear form in the real components.
+    A = Q[1 2; 3 0; -2 1; 0 1]
+    g = prod(A[:,1]-im*A[:,2])
+    for index in Iterators.product(ntuple(_->1:2,4)...)
+        q = zero(Complex{Q})
+        for c in Iterators.product(ntuple(_->1:2,4)...)
+            term(j) = c[j]==1 ? A[j,index[j]] :
+                      (index[j]==1 ? -A[j,2] : A[j,1])
+            q += im^count(==(2),c)*prod(term,1:4)
+        end
+        @test q/g==im^count(==(2),index)
+    end
+
+    # Only the all-real selector and the selector with the first two
+    # imaginary have nonzero fourths. Their reconstruction signs oppose.
+    for R in Q[19,1000,70001]
+        eps = R^(-4)
+        mismatch = eps*R^2
+        coefficient(d) = im*((1+d)-1)/R^2
+        @test iszero(coefficient(Q(0)))
+        @test coefficient(mismatch)/eps == im
+        @test coefficient(mismatch/R)/eps == im/R
+    end
+end
+
+@testset "All inverse corrections from the same sixteen combinations" begin
+    Q = Rational{BigInt}
+    C = Complex{Q}
+    bit(n,j) = isodd(n >> (j-1))
+    masks = 0:15
+    eta = Q[1//7,1//3,1//2,2//3]
+    signs(n,j) = bit(n,j) ? -1 : 1
+    chi(n,k) = (-1)^count_ones(n & k)
+    mon(z,k) = prod(bit(k,j) ? z[j] : one(z[j]) for j=1:4)
+    # The measured real-selector fourths can themselves be complex.
+    raw = [C(3n-5,2-n) for n in masks]
+    T = [sum(raw[n+1]*im^count_ones(n)*chi(n,k) for n in masks) for k in masks]
+    F(z) = sum(T[k+1]*mon(z,k) for k in masks)
+    z = C[1//10,im*(1//5),-1//3,-im*(1//2)]
+    @test F(z)==sum(raw[n+1]*prod(bit(n,j) ? im*(1-z[j]) : 1+z[j] for j=1:4)
+                     for n in masks)
+    vertices = [eta.*[signs(n,j) for j=1:4] for n in masks]
+    changes = F.(vertices) .- T[1]
+    for k=1:15
+        @test sum(chi(n,k)*changes[n+1] for n in masks)/16==T[k+1]*mon(eta,k)
+    end
+    m2 = maximum(abs2(T[k+1]*mon(eta,k)) for k=1:15)
+    @test m2 <= maximum(abs2,changes) <= 225m2
+    @test abs2(F(z)-T[1]) <= 225m2
+    for active in (1:1,1:15)
+        vals = [sum(mon(v,k)/mon(eta,k) for k in active) for v in vertices]
+        @test maximum(abs,vals)==length(active)
+    end
+end
+~~~
+
+</details>
+
 ## Two coherent arms and the phase error test in Appendix AF
 
 Save as `reversed_fourth.jl` and run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes reversed_fourth.jl` with Julia 1.12.3. Research R3063 at `d3f1b0410d289cd39e8681038097910fc93ef0ac` gives the same 11,427 checks. The function takes the measured ratio of the off-diagonal entry to the reference diagonal, with the test arm in the row. This normalization is separate for each comparison. Most assertions verify exactly which control coherences are insensitive to the parity bias. The 256-bit examples use a signal and error probability of 2⁻⁶⁷. They check the formula with known synthetic data. They supply no measurement of actual apparatus errors.
