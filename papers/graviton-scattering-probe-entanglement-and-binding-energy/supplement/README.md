@@ -350,6 +350,34 @@ The [calibration file](calibration_checks.jl) extracts the two relevant test set
 
 For Appendix AC start with `shell_cut.jl` and `transverse_cut.jl` for the cut and the seven controls. Follow `length_cut.jl` for the quotient by length variations. Use `exterior_separation.jl` and `stationary_exterior_jets.jl` for the fifteen exterior phases, in the order used by the tests. Use `exterior_filter.jl` for the continuous support test. Its polynomial examples check the action of the operator. The required support inequality for a physical placement integral is open. The last test uses `placement_boundary.jl` to distinguish the projected inverse from the weight of the full determinant. The modular calculations work at both signs of 37/100 and prime 1000003. They test algebraic nonvanishing on the indicated chart under valid specialization. They do not determine a real integration cycle, choose determinant phases or exclude other placements. The calibration tests check finite identities. The uniform signed estimates and common preparation hypotheses in AB.4 require analytical control.
 
+## Boundary suppression in Appendix AC.5
+
+For an additional check of Proposition 49, save this block as `boundary_decay.jl` and run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes boundary_decay.jl`. These 150 exact integer tests are from R3044 at `fe9ca1670a71854c0470adcee67ba92d621a4e0d`. They compare iterated differentiation with the exponential generating function for the full polynomial. Here the Gaussian has precision 1+s. For s equal to a positive power of r the degree bound gives a filter for every desired order at the boundary. If s instead equals 1/log(1/r), no finite positive power of s gives that decay. The general argument uses the leading symbol in AC.5.
+
+~~~julia
+using Test
+
+@testset "Power decay for a Gaussian approaching a constant block" begin
+    # After conjugation, (d/dx + x) becomes (d/dx - s*x).
+    # Entry j+1 multiplies s^j x^(m+2j-n) after n applications.
+    for m in 0:4
+        c = BigInt[1]
+        for n in 0:14
+            @test findfirst(!iszero,c)-1 == max(0,cld(n-m,2))
+            # Independently expand (x+t)^m exp(-s*x*t-s*t^2/2).
+            expected = zeros(BigInt,n+1)
+            for a in 0:min(m,n), b in 0:div(n-a,2)
+                k = n-a-2b
+                multiplicity = factorial(big(n)) ÷ (2^b*factorial(b)*factorial(k))
+                expected[b+k+1] += (-1)^(b+k)*binomial(m,a)*multiplicity
+            end
+            @test c == expected
+            c = [c .* (m .+ 2 .* (0:n) .- n); 0] - [0; c]
+        end
+    end
+end
+~~~
+
 ## Scattering angle check for Appendix G.1
 
 Extract [controls.zip](controls.zip) as under Replay. In its `113-bulk-tensors` directory save the following as `scattering_angles_check.jl` and run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes scattering_angles_check.jl` in a fresh process. The 150 rational checks compare the unreduced four-dimensional action with the scalar calculation for three angles, two frames and each sign of γ. The two calculations share the total. The contact can change. The archive contains the original vertex code used here. The block is R3014 at research revision `1719514ee59ea17c41152365f0de539d234795dc`.
