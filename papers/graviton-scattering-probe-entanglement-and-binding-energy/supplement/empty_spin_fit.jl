@@ -272,4 +272,44 @@ end
         @test !iszero((2dE+E*K)*proj)
     end
 end
+
+# At a shared exit, align the first tetrahedron. Three length rows on
+# the remaining vertex leave a boost, which the common spin row detects.
+@testset "Shared triangle, endpoint signs and stationary output pivot" begin
+    Q = Rational{BigInt}
+    Z = Complex{Q}
+    g = Diagonal(Q[1,1,1,-1])
+    for t in (1//5,-1//7,2//3), axis in 1:3
+        S = Matrix{Q}(I,4,4)
+        S[axis,axis] = S[4,4] = (1+t^2)/(1-t^2)
+        S[axis,4] = S[4,axis] = 2t/(1-t^2)
+        @test transpose(S)*g*S == g
+        a,b,c,n = eachcol(S)
+        v = 2a-b+3c
+        lengths = transpose(hcat(v,v-a,v-b))*g
+        @test iszero(lengths*n)
+        @test !iszero(det(lengths*S[:,1:3]))
+        for gamma in Q[0,37//100,-2]
+            spin = -im*gamma*transpose(n)*g/3
+            @test iszero(det(vcat(lengths,spin))) == iszero(gamma)
+            @test (spin*(3n)) == im*gamma
+        end
+        # The common endpoint term is differentiated at a shared spin.
+        # The two fixed endpoint derivatives need not coincide.
+        common = transpose(v)*g
+        ket, bra = common-transpose(a)*g, transpose(b)*g-common
+        @test (ket+bra)*c == 0 && ket*c != 0
+        @test (ket+bra)*a != 0 && (ket-bra)*c != 0
+    end
+    # Keep the mean u as a variable. The center tracks u, while the
+    # half-difference vanishes for any regular cell coupling to that slot.
+    for B in Q[1//4,1,3], sign in (-1,1), h in Z[0,3+im,-2im]
+        pivot = Z[2B 0 0; 0 2B+h sign*2im; 0 sign*2im 0]
+        cross = Z[-2B 0; 3im 1-im; 0 0]
+        lift = -(pivot \ cross)
+        @test det(pivot) == 8B
+        @test lift[1:2,:] == Z[1 0; 0 0]
+        @test iszero(Z[2B 0; 0 0]+transpose(cross)*lift)
+    end
+end
 end
