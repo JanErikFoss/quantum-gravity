@@ -109,26 +109,31 @@ Write $H$ for its uncharged Hessian and $L_0$ for the local loss factor. The rea
 
 In the bulk $W$ has full column rank on the unit circle. Away from multiplier one the increments simply reparametrize velocities. A loss-free solution of the bulk equation at that character develops on the cover, and the generating velocity can be taken in the same character. Subtract a Killing field to remove the defect under the normal translation, which minus the nontrivial multiplier is invertible on Killing fields. Commuting translations removes the other defects. At one the four increments add precisely the four normal strains to the periodic developments, by velocities $\lambda v$. The periodic kernel of \prev{}, Appendix C, then leaves six spatial metrics.
 
-Use $K=H+WW^\top$ only to analyze the equation. Transposes of stencils reverse shifts. For multiplier $e^s$ project the integrated lift of a spatial metric times $e^{s\lambda}$ off $W$ analytically near zero, factoring out $e^{sn}$. Denote the resulting matrix by $C(s)$. Affine cancellation and the fourth-order metric symbol estimate of \prev{}, Appendix E, give
+Set $K=H+WW^\top$ for analysis. Transposes reverse shifts. Project the integrated lift of a spatial tensor times $e^{s\lambda}$ analytically off $W$ near zero to get $e^{sn}C(s)$ with $W(-s)^\top C(s)=0$. Every affine metric is a quadratic displacement's strain, so its integrated edges come from nodal motions. Thus $K(s)C(s)=O(s^2)$ with real bulk solutions
 \[
- K(s)C(s)=O(s^2),\qquad C(-s)^\top K(s)C(s)=-\ii Gs^2+O(s^4).
+ P_n(a,b_0)=C(0)a+(nC(0)+C'(0))b_0 .
 \]
-Here $G$ is a nonzero real multiple of $J_3:b\mapsto b-1\operatorname{tr} b$ on spatial tensors. It changes sign on the other history. The regular complement is invertible at zero, so eliminating it changes this quadratic symbol only at fourth order. There is at most a double pole at one and no other unit root. On the tail every solution of $KX=0$ with sufficiently small exponential growth is therefore
-\[
- C(0)a+(nC(0)+C'(0))b_0+\text{exponentially decreasing terms}.
-\]
-Indeed extend by zero, apply the bulk Laurent matrix and invert on generating series. The right side has finite support and the allowed poles give precisely these terms. We use $b_0$ for slope to distinguish it from the weak weight.
 
-The half-line $W^\top W$ is invertible on square-summable sequences. Its full-line symbol is uniformly positive, its compression differs only by a finite block, and the clamp excludes a kernel. This persists at small exponential weights by conjugation. Thus $KX=0$ implies $W^\top X=0$ by applying $W^\top$, and $HX=0$. On such a column
+\paragraph{Flux through a cut.}
+For $Y=P(c,d)$ and $X=P(a,b_0)$ sum over one tangential period of rest volume $V_\parallel$. With $\sigma=+1$ on the ket and $-1$ on the bra we claim
+\[
+ \sum_{n\le N<m}(Y_n^\top K_{nm}X_m-Y_m^\top K_{mn}X_n)
+ =-\ii(c^\top G b_0-d^\top G a),\qquad
+ G=-\frac{\sigma\gamma V_\parallel}{4H_n}J_3 ,
+\]
+where $J_3 b=b-I\operatorname{tr}b$. On the full cover lift $\chi(\tau)(a+\tau b_0/H_n)$ compatibly, $\tau=H_n\lambda$, switching from zero to one well below $N$. Taper the projection correction in increment coordinates too, giving $Z=X$ near and above the cut. The sum is $\sum Y^\top KZ$ by symmetry and $KY=0$. Since $W^\top Z,HZ$ have finite support, $W^\top Y=0$ removes the penalty and $HW=W^\top H=0$ permits unprojected lifts.
+
+In mesh units only spin rows $-\sigma\ii\gamma$ times the linearized deficits remain. Against the affine test the area variation may be replaced exactly by half the integrated tangential trace. Chord errors cancel by edge balance since each incident face uses the same displacement error on the edge (\prev{}, Appendices D.2 and F.1). Hence the sum is $\sigma\ii\gamma/2$ times the Einstein pairing of the reconstructed metric with $c+\tau d/H_n$. Only the spatial block survives period averaging, equal to $J_3 B''/2$ for mean spatial metric $B$. Above the switch $B=a+\tau b_0/H_n$ even on tilted cells. The quadratic displacement has affine translation increments, so its nodal interpolation error is periodic with zero mean spatial gradient. Below, $B=0$. Thus $\int B''=b_0/H_n$ and $\int\tau B''=-a$ distributionally, proving the claim including absence of a term pairing the slopes.
+
+With $d=0$, replace the right column by $e^{sn}C(s)b_0$. Summation from $-\infty$ for $s>0$ gives $e^{sN}c^\top C(0)^\top K(s)C(s)b_0/(1-e^{-s})$. Differentiate the finite cut sum at zero. Since $K(s)C(s)=O(s^2)$,
+$C(-s)^\top K(s)C(s)=-\ii Gs^2+O(s^3)$.
+The complement of the six real null columns is invertible at zero and both couplings are $O(s^2)$. Thus the inverse has at most a double pole at one and no other unit pole. Every solution of sufficiently small exponential growth equals $P(a,b_0)$ plus exponential decay on the tail. Indeed extend by zero and invert on generating series with finitely supported forcing. Substitution fixes the affine part as above.
+
+On the half-line $W^\top W$ is invertible in $\ell^2$ by bulk positivity, finite boundary correction and clamp injectivity. This persists at small exponential weights by conjugation. Thus $KX=0$ implies $W^\top X=0$ and $HX=0$. Then
 \begin{equation}\label{eq:exitflux}
  \|L_0 X\|^2=\operatorname{Im}(b_0^* G a).
 \end{equation}
-To check the sign sum $Y^\top KX-(KY)^\top X$ to a layer $N$. On two affine tails $(c,d),(a,b_0)$ the crossing terms equal $-\ii(c^\top G b_0-d^\top G a)$ in the limit. Indeed on the two generating columns with variables $t,s$ the crossing matrix is
-\[
- e^{(t+s)N}\frac{F(t,s)-F(s,t)^\top}{1-e^{-t-s}},
- \qquad F(t,s)=C(t)^\top K(s) C(s).
-\]
-Sum first from minus infinity and continue the finite crossing sum. The quadratic term of $F$ is $-\ii Gs^2$ and the cubic is $(s+t)s^2 U$ for some $U$, by the two symbol identities. Hence the quotient has no mixed $st$ term. For $Y=\overline X$, the real block contributes the loss squared in the real part of the truncated equation since its factors kill the affine tails. The imaginary block contributes half the real part of the crossing sum. This proves \eqref{eq:exitflux}. Zero loss forces zero slope and intercept by the clamped development description, since the spatial mean of a periodic strain vanishes. In particular the flux is strict on nonzero data.
+Indeed take the real part of $\sum_{n\le N} X_n^*(KX)_n$. The real block gives the loss squared in the limit since its factors kill the affine tails. By symmetry the imaginary block gives half the real cut sum with $Y=\overline X$, hence $-\operatorname{Im}(b_0^* G a)$. At zero loss both data vanish since a periodic development has zero mean spatial strain. Thus flux is strict on realized data.
 
 \paragraph{Contraction before inversion.}
 Contract the reset slots against a normalized tangential test $w$ on this patch, keeping every layer and period type. Its first period differences cost $\slO(h)$. Up to depth $3N$, $N=\lceil\log^2(2+M)\rceil$, we may first subtract a clamped development leaving counting norm polynomial in $N$. Indeed the two-delay formula of \prev{}, Appendix F, at delay a sufficiently large multiple of $N$ samples zero beyond the past. Its curvature kernel is bounded by $C|x|^{-2}$ on a ball of radius $O(N)$. Integration on a bounded hinge has at worst a square-integrable logarithm in transverse distance. Polynomial overlap and the angle bound suffice. The causal velocity vanishes at the clamp. Unit Korn, trace and the nodal realization of Appendix G.2 there give the claimed representative, also for the private slots by the local lift. Extend the subtracted velocity with zero future trace. This changes neither the equation nor any fit.
@@ -142,7 +147,7 @@ Keep the whole local remainder crossing the transition and the work on $(1-\thet
 \begin{equation}\label{eq:exitmoments}
  \frac{1}{2H_n}(J_3 b_0):U_{\rm sp}-\frac12(J_3 a):(W_1)_{\rm sp}.
 \end{equation}
-This notation contracts the tangential tests, including integration over the plane. Indeed transfer bounded shifts to the tests, then use the contracted kernel columns. On a kernel column a spatially constant affine time test has zero deep residual term by affine cancellation and zero equation work. One may cut it off arbitrarily far out against exponentially decreasing residuals. Its full pairing equals the transition functional. Only the spatial components of the period-averaged Einstein tensor survive, equal to $J_3$ times half the second time derivative of the mean spatial metric. The latter metric goes from zero to $a+\tau b_0/H_n$ up to exponential decay. The affine integrated lift has that mean because its quadratic generating displacement differs from nodal interpolation by a periodic field with zero mean spatial gradient. The two moments give \eqref{eq:exitmoments}. A truncation of the angle sum alone would miss the transition terms.
+Here we integrate the period mean against the plane tests. Transfer bounded shifts to the tests and use the contracted kernel columns. On each such column the affine test has zero deep residual by affine cancellation and zero equation work. A distant cutoff costs exponentially little against the residuals. Thus the collar reads the full Einstein pairing on the actual zero extension, including open hinges. The preceding mean calculation applies with exponentially decreasing tail errors. Its two moments give \eqref{eq:exitmoments}. Truncating the angles alone would omit the transition terms.
 
 \subsection{Eliminating incident moments}\label{sec:exitwaves}
 
