@@ -124,7 +124,7 @@ The entry sweep in \prev{}, Lemma~11, uses no future step. Rigidity and local re
 On the broad count of Proposition~\ref{prop:counted}, conditioning on the same residues on disjoint triangles with free vertices preserves the \emph{ordinary} scaled fourth of \eqref{eq:moment} to exponentially small error for $2\le q\le J/P^{1001}$. Its value remains unknown. For the selector $S$ put $B=SC_{\rm out}$. The one-vertex construction on disjoint faces gives a bounded simultaneous right inverse by bounded incidence. Use $Z=(BB^\top)^{-1/2}S$. For centered integer frequencies $k\ne0$, put $t=2\pi J(BB^\top)^{1/2}k/q$. Then $\|t\|\gtrsim J/q$ and $\|Z^\top t\|_\infty\le\pi J$. On each parity translate the integer-part character differs by a constant phase from the character estimated above. The bound holds on each translate before summation with the full empty denominator. Fourier inversion, empty division in the selected sector and products of four moments cost at most $\exp(O(P^{20}\log P))$, absorbed by the error. This comparison leaves the low frequencies uncontrolled.
 
 \subsection{A test for the interaction on the full count}\label{sec:pooled}
-The ordinary fourth depends on cancellations across the free motions. The \href{https://github.com/JanErikFoss/quantum-gravity/blob/fc8fab614ab7ebcb1661fc6b44e1cb34bbc6c590/papers/graviton-scattering-probe-entanglement-and-binding-energy/supplement/response_checks.jl}{companion calculations} check finite identities in this appendix. Section~\ref{sec:broadtube} gives sufficient conditions for the next input.
+The ordinary fourth depends on cancellations across the free motions. The \href{https://github.com/JanErikFoss/quantum-gravity/blob/3c93fcdbda8e5d957955b60d6178ab2c7ede10f1/papers/graviton-scattering-probe-entanglement-and-binding-energy/supplement/response_checks.jl}{companion calculations} check finite identities in this appendix. Section~\ref{sec:broadtube} gives sufficient conditions for the next input.
 
 \begin{inputest}[Expansion with a free common displacement]\label{in:moving}
 Fix the unrounded geometry, profile, plateau functions and mark germs at each $P$. Let $J_0=P^{4000}$, $J_0\le J\le2J_0$, $\theta=J^{-1/2}$ and let $q$ be the bounded rounding errors on the common integer rim in spin units. For the return with $Y_0$ on both sides, require a transverse expansion on the entire admitted family of flat developments at fixed $d$. Write $\pi$ for its normalized leading empty volume, including apertures, Jacobian and regular determinant. Use commuting sources $s_i$ with $s_i^2=0$ for the four insertions in \eqref{eq:moment}. After removing one source-independent factor, write the \emph{unnormalized} moment polynomial as
@@ -178,3 +178,31 @@ Suppose the unrounded rim spins are $J a_i$ from a fixed finite list of ratios $
 To prove the bound, take a rational basis $1,\alpha_1,\ldots,\alpha_b$ for the span of the list and $1$, with common denominator $d$ in the expansions of the $a_i$. Split $J=2dn+r$ into residues. Then the nearest errors are affine in $u=n\alpha\bmod 1$ on finitely many polyhedral cells. Rational ties are constant in each residue and irrational ratios cannot tie. On each residue $(J/J_0,u)$ tends in distribution to uniform product measure on $[1,2]\times[0,1]^b$. Indeed every nonconstant Fourier character in $u$ averages to zero by geometric summation on any fixed fractional subinterval in $J$. Trigonometric approximation and subdivision give the claim, including on cells with null boundaries.
 
 Divide \eqref{eq:pooled} minus $\E$ by $J_0 V/h^2$ and take real parts. Success requires $|J/J_0+p_P(u)|\le(t+o(1))/c$ for a polynomial of degree at most two on each full-dimensional cell. Along a subsequence attaining the upper limit, pass to further subsequences so each coefficient vector converges or diverges in norm with a convergent unit direction. In the first case the limiting closed strip has length at most $2t/c$ in the first coordinate at every $u$. In the second, success is confined to shrinking neighborhoods of the zero set of a nonzero polynomial, of measure zero. Both bounds follow by first using fixed closed enlargements and then shrinking them. For a moving list the conclusion can fail even algebraically. With $a=1+1/(5J_0)$, the error $q=-J/(5J_0)$ lets $5q$ cancel $J/J_0$ at every scale.
+
+\clearpage
+\subsection{Testing the interaction with nearest spins alone}\label{sec:nearestpalette}
+
+Group rim triangles by unordered color triples in Appendix~\ref{sec:positive}. For a fixed list of $r$ types put $N=J_0$, $d=\binom{r+2}{2}$. Keep the unrounded data fixed for $N\le J\le2N$.
+
+\paragraph{Finite test.}
+Within the open geometric margins one can choose rational perturbations making these tests of $S=\E+o(1)$ equivalent under uniform Input~\ref{in:moving}.
+\begin{enumerate}
+\item Agreement at $d+1$ selected integer scales with nearest rounding, including $N,2N$.
+\item Agreement on some uniformly positive fraction of integers with nearest rounding.
+\item Uniform agreement on the interval for all bounded admissible errors shared by type.
+\end{enumerate}
+The first list uses only the areas and $N$. The test can miss independent errors within a type since $q_f-q_g$ on two copies vanishes at every nearest setting. The analytical hypotheses still require verification.
+
+\paragraph{Choosing the areas.}
+The ratios $a_i$ are mesh areas. Edge differences of barycentric entries are $0,\pm1$, hence determined by the colors. Each $4a_i^2$ is a rational Gram determinant polynomial in the perturbations of three distinct colors. For each type separately prescribe edges $(1,0,0,0)$ and $(0,1,0,1)$ with time last. Its determinant vanishes simply. Every other triple has a free color and can have nonzero determinant. Even for a shared null edge take a second edge pairing nontrivially with it. Choose rational values off these finitely many proper zero sets.
+
+Give each assignment a distinct odd prime avoiding denominators, a nonzero derivative and the other determinants. Vary that coordinate by the prime to attain valuation one on the target if needed. Combine the residues modulo the prime squares by the Chinese remainder theorem. They allow rational perturbations in any open box by taking large denominators congruent to one modulo the product of the prime squares. Thus no nonempty product of the $a_i^2$ is a rational square. Inductively the roots admit independent sign flips. Any earlier nonzero element with rational square is an eigenvector of each flip, hence a rational multiple of a single radical monomial. The next root thus doubles the degree. In particular $1,a_1,\ldots,a_r$ are rationally independent.
+
+\paragraph{Proof of the test.}
+By the Fourier argument above, $(J/N,q(J))$ tends to uniform product measure on $[1,2]\times[-1/2,1/2]^r$. By \eqref{eq:pooled} the error up to uniform $o(1)$ is
+\[
+ x A+Q(q),\qquad x=J/N,\quad A=NV/h^2,\quad Q=H/h^2-\E .
+\]
+If the coefficient norm stays above a positive constant on a subsequence, divide by it and extract a nonzero limiting polynomial. Its zeros have measure zero, ruling out test two by the closed strip argument above.
+
+For test one form rows $(x,1,(q_i),(q_iq_j)_{i\le j})$. The nodes $0,\pm e_i/4,(e_i+e_j)/4$ for $i<j$ determine every quadratic. A bounded block starting at $N$ hits small fixed neighborhoods of all nodes by the uniform geometric sum estimate. Express the quadratic row at $N$ in this nearby basis. Replace the row of largest absolute coefficient by it. The determinant retains a factor at least $1/d$ since the coefficients sum to one. Adding $2N$ separates the slope since the lower $x$ values are $1+O(N^{-1})$. The full inverse is uniformly bounded. Thus test one also forces vanishing coefficients, giving test three and hence both others. Under Section~\ref{sec:ordinarycontrast}, solving on $JV_2/h^2$ instead recovers $A$ alone to $O(P^{-10})$.
