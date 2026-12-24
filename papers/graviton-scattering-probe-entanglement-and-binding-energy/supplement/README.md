@@ -155,6 +155,60 @@ end
 
 </details>
 
+## A late shell on the same return in Appendix R.7
+
+Run this block with Julia 1.12.3. The first tests use 192-bit floating point at the extremal slopes of the sphere. The last tests use exact arithmetic on two conjugate histories. Both compact tests are needed. A purely imaginary same-copy term survives even with zero opposite-copy contraction. For the underlying cut, flux and sign controls also run `earlier_shell`, `forced_motion`, `soft_fluctuations`, `tidal_transfer`, `late_tides`, `driven_readout`, `stack_tides` and `shell_vacuum` under Replay.
+
+~~~julia
+using LinearAlgebra, Test
+
+@testset "Late shells and the centered output" begin
+    # Extremal p/M at fixed t/D, with and without a thickened shell.
+    setprecision(BigFloat, 192) do
+        slope = sqrt(big(3)) / 6
+        left = (1//6 - 1//32) / (29 - slope)
+        right = (1//6) / (29 + slope)
+        levels(t, width) = (1//6 - 29t) .+ (-1, 1) .* slope .* (t + width)
+        @test left < 1//200 < right
+        @test levels(left, 1//1000000)[2] > 1//32
+        @test levels(right, 1//1000000)[1] < 0
+        for t in (48//10000, 1//200, 56//10000)
+            lo, hi = levels(t, 1//1000000)
+            @test 0 < lo < hi < 1//32
+            @test (2t + 1//210) / (1 - 1//100) < 19//1000
+        end
+    end
+
+    # Three powers at fixed r and at the lower endpoint, ignoring logs.
+    for a in (0, 2//5)
+        errors = (-14 + 1//2 - 3a/2, -14 - a, -55//2 + 14 + (1+a)/2)
+        @test maximum(errors) == -13 + a/2
+        @test maximum(errors) + 15//2 < 0
+    end
+
+    # Exact conjugate histories. t measures leakage into the common output.
+    for a in (-3, -1, 1, 3), b in (0//1, 1//100), t in (0//1, 1//81, 1//10)
+        R = Rational{BigInt}[b+t -t; -t b+t]
+        H = R + im * Diagonal([a, -a])
+        m = [1, 0]
+        x = H \ m
+        p2 = real(dot(x, R*x))
+        @test p2 == real(x[1])
+        @test x[2] == t / (a^2 + b*(b+2t))
+        @test 0 <= real(x[2]) <= p2 <= (b+t)/a^2
+        for (u, sign) in (([1//a, 0], 1), ([0, 1//a], -1))
+            target = sign == 1 ? m : reverse(m)
+            @test H*u - sign*im*target == R*u
+            @test transpose(u)*H*x == dot(m, u)
+            @test abs2(transpose(u)*R*x) <= dot(u, R*u)*p2
+        end
+        if t == b == 0
+            @test x[2] == 0 && x[1] == -im*(1//a)
+        end
+    end
+end
+~~~
+
 ## Wave checks for Appendices S–U
 
 The proofs use the signed sum and its estimates. The programs check identities, examples and margins in those estimates. They cannot establish uniform control of the growing mesh or identify a physical gauge symmetry.

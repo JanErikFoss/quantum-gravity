@@ -98,6 +98,12 @@ Positivity alone cannot fill this gap. Take normalized coherent states with labe
 
 The two signs agree identically against an empty arm. For u = 2x and v = y the matched statistic retains ±2i after division by 720 d⁴, in the small-d limit. The separate statistic gives zero. This tests the inference from one-history data and positivity alone. It makes no claim about the microscopic Hessian. See the `two delay protocols` test set in [response_checks.jl](response_checks.jl).
 
+## Do early and late insertions give the same outgoing state?
+
+Read Appendix R.7 on page 101 with the compact work estimate in Appendix L and the signed comparison in Appendix I. Use one cut list, the same empty vector and the two marks at the same scale. Project off the empty ray before squaring the difference. The result is a connected opposite-history contraction. Check the sharp open time interval by pointing the ray along both diagonals of the spatial cube. At an endpoint the limiting sphere touches a cut or the exit. The uniform claim uses a compact subinterval.
+
+Check that the spin load costs O(hr) and enters the angle estimate together with the square root of the loss. Keeping the real same-copy work before taking imaginary parts gives a bound even for singular transverse weight. Check the other history separately. At r = μ this proves agreement of the two centered vectors without fixing their common norm. Products can retain a same-copy contact and the driven experiment needs the correction in Appendix S.
+
 ## Which assumptions can now be derived?
 
 For scattering start on pages 80–101. Lemma 19 and Propositions 22–23 give the six regular pair bounds (7.1). Proposition 24 combines the contact and exchanges on those waves. Proposition 25 isolates the exit test (Q.8). Proposition 26 proves it and bounds the contribution of displacements for every allowed list of late cuts. For the shortest path to the covariance read Proposition 15, the common exit test in Appendix J, the grid bounds in Lemma 19 and then Proposition 21. For direct binding follow Propositions 18 and 20 with Lemma 19. These proofs use fully weighted spin lists.
