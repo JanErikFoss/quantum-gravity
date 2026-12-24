@@ -352,6 +352,91 @@ The [calibration file](calibration_checks.jl) extracts the two relevant test set
 
 For Appendix AC start with `shell_cut.jl` and `transverse_cut.jl` for the cut and the seven controls. Follow `length_cut.jl` for the quotient by length variations. Use `exterior_separation.jl` and `stationary_exterior_jets.jl` for the fifteen exterior phases, in the order used by the tests. Use `exterior_filter.jl` for the continuous support test. Its polynomial examples check the action of the operator. The required support inequality for a physical placement integral is open. The last test uses `placement_boundary.jl` to distinguish the projected inverse from the weight of the full determinant. The modular calculations work at both signs of 37/100 and prime 1000003. They test algebraic nonvanishing on the indicated chart under valid specialization. They do not determine a real integration cycle, choose determinant phases or exclude other placements. The calibration tests check finite identities. The uniform signed estimates and common preparation hypotheses in AB.4 require analytical control.
 
+## Cubic phases on the physical past data in Appendix AG
+
+Save as `cubic_cap_transfer.jl`. Run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes cubic_cap_transfer.jl` with Julia 1.12.3. The 111 checks match research R3070 at `431f3894085f86b60586632f466038e138dd6d23`. The polynomial test extracts the fourth coefficient by inclusion and exclusion, with both choices of sign. The second test includes the part of the variation lost by restriction. The rational power checks assume the analytical estimates in the paper.
+
+~~~julia
+# Julia 1.12.3, standard libraries. No input data or random draws.
+using LinearAlgebra, Test
+
+# A cubic in two physical coordinates pulled back through a nonlinear chart.
+# Contract bilinearly, including for a complex symmetric inverse.
+U = [2 1; -1 3]
+B(x,y) = [x[1]*y[1]+x[2]*y[2], x[1]*y[2]+x[2]*y[1]]
+function cubic(x,y)
+    a,b = x
+    c,d = y
+    [2a*c+a*d+b*c-3b*d, a*c-3a*d-3b*c+4b*d]
+end
+bil(x,y) = transpose(x)*y
+G = Complex{Int}[3+im 1-2im; 1-2im 4+im]
+old(x,y) = [x[1]*y[1]-x[2]*y[2], 2x[2]*y[2]+x[1]*y[2]+x[2]*y[1]]
+splits = ((1,2,3,4),(1,3,2,4),(1,4,2,3))
+
+# Homogeneous degree four. The pullback contributes 3/6/2 and the
+# half-square of the gradient contributes 1/2/2^2.
+function fourth(x,s)
+    w = U*x
+    f = s*cubic(w,w)
+    j = old(x,x)
+    k = j+transpose(U)*f
+    (2bil(f,B(x,x))+bil(k,G*k)-bil(j,G*j))//8
+end
+function mixed(t,s)
+    sum(0:15) do mask
+        v = sum(i -> ((mask >> (i-1)) & 1)*t[i], 1:4)
+        (-1)^count_ones(mask)*fourth(v,s)
+    end
+end
+function pairs(t,s)
+    d(i,j) = s*cubic(U*t[i],U*t[j])
+    q(i,j) = transpose(U)*d(i,j)
+    cross(i,j,k,l) = bil(d(i,j),U*G*old(t[k],t[l])+B(t[k],t[l]))
+    sum(cross(i,j,k,l)+cross(k,l,i,j)+bil(q(i,j),G*q(k,l))
+        for (i,j,k,l) in splits)
+end
+
+@testset "Cubic phase on the past data" begin
+    for a in -2:2, b in -2:2, s in (im,-im)
+        t = ([1,a], [b,1+im], [2-im,a+b], [a-b,3])
+        @test mixed(t,s) == pairs(t,s)
+    end
+    # The link is row 1. Differentiate A(s)L(s)=I with a vertical residual.
+    A = [1 0 0; 0 1 0]
+    V = [0 0 0; 0 0 0; 1 -1 2]
+    L = [1 0; 0 1; 2 -1]
+    for a in -2:2, b in -2:2
+        Ap = [a 1 b; 2 b -1]
+        Lp = -L*Ap*L+V*L
+        @test Ap*L+A*Lp == zeros(Int,2,2)
+        y = [1,b,a]
+        r = Lp*A*y+L*[0,3]
+        @test (A*r+Ap*y)[1] == (Ap*(y-L*A*y))[1]
+    end
+    # Exponents in L, up to the slack of the manuscript.
+    h = -14
+    eta = h+1//2
+    sample2 = 36//5
+    sampleinf = h+3//2*(37//5)+1//5
+    es = eta+sample2
+    d = maximum((h-1+es, sampleinf+eta+es, 2eta))-h
+    @test d == -73//10
+    q = d+sample2
+    @test q == -1//10
+    @test 2q == -1//5
+    @test max(-6//5,-27//200,-963//800+eta-h,-55+45//2+803//100-h) == -27//200
+    spin = 2max((h-1+7)//2,-6)-h
+    @test spin == 6
+    @test max(q-27//200,d+spin) < 2q
+    @test 3*(-181//10+sample2)+72//5 == -183//10
+    for a in (900,2000)
+        @test maximum((300-a,612+200-a,255-280,273-310)) < 0
+        @test -3*(a-280)+2a+10 <= -50
+    end
+end
+~~~
+
 ## The four past ray regions in Appendix AG
 
 Save as `four_ray_phase.jl` and run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes four_ray_phase.jl` with Julia 1.12.3. Research R3068 at `60b8d14810da73a45eccaaa8cacb91310c9d8b4d` gives the same 282 checks. They enumerate error placements, distinguish support on one through four sites and check the powers in the analytic estimates. The program assumes the cap sampling and transfer bounds proved in the manuscript.
