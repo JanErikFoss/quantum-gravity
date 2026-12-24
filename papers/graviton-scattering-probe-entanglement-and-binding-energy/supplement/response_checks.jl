@@ -703,3 +703,88 @@ end
         @test (u-v)^2 == 2*(1-(u+v)^2/2)
     end
 end
+
+# Histories with common output interfere. Each column is one history.
+@testset "A coherent reference for the four-wave coefficient" begin
+    Qr = Rational{BigInt}
+    Cr = Complex{Qr}
+    for n in 1:5
+        w = Cr[1 -1+im*(1//n) 2im; im 1 -im]
+        # Two incident tags and two complex controls inside the unit disk.
+        D = Qr(11+n)
+        x = Cr[1 im -2; 3 -im n] ./ D
+        a = Cr[3//5 0 (4//5)*im; -(4//5)*im 3//5 -9//41]
+        b = Qr[4//5 1 3//5; 3//5 4//5 40//41]
+        @test abs2.(a)+b.^2 == ones(Qr,2,3)
+        v = vcat(x,a)
+        # Both probes start with equal reference and active amplitudes.
+        # Omit their common 1/2 from all output vectors.
+        gate = (i,r,h) -> r==0 ? one(Cr) : r==1 ? a[i,h] : b[i,h]
+        Y = hcat((w * [prod(x[i,h] for i in 1:2 if !iszero(t & (1<<(i-1))); init=one(Cr)) *
+                        gate(1,r,h)*gate(2,s,h) for h in 1:3]
+                  for s in 0:2 for r in 0:2 for t in 0:3)...)
+        Z = sum(abs2,Y)
+        rho = transpose(Y' * Y) / Z
+        @test tr(rho)==1 && ishermitian(rho)
+        @test size(rho)==(36,36)
+        ref = w*ones(Cr,3)
+        @test rho[1,1] == sum(abs2,ref)/Z
+        W = (h,k) -> prod(1+x[i,h]*conj(x[i,k]) for i in 1:2) *
+                     prod(1+a[i,h]*conj(a[i,k])+b[i,h]*b[i,k] for i in 1:2)/4
+        @test Z/4 == sum(dot(w[:,k],w[:,h])*W(h,k) for h in 1:3, k in 1:3)
+        # Reference-column data versus unscaled insertions before summation.
+        direct = Cr[]
+        observed = Cr[]
+        for mask in 0:15
+            row = 1+(mask & 7)+12*(mask>>3)
+            m = [prod(D*v[i,h] for i in 1:4 if !iszero(mask & (1<<(i-1))); init=one(Cr)) for h in 1:3]
+            push!(direct, dot(ref,w*m)/sum(abs2,ref))
+            push!(observed, rho[row,1]/rho[1,1])
+            @test direct[end] == D^count_ones(mask)*observed[end]
+        end
+        # Cumulants from the block containing the first label, compared
+        # with the alternating logarithm in four square-zero variables.
+        connected = Cr[0]
+        for m in 1:15
+            part = sum(connected[k+1]*direct[1+m-k] for k in 1:m-1
+                       if (k&m)==k && !iszero(k&(m & -m)); init=zero(Cr))
+            push!(connected,direct[m+1]-part)
+        end
+        @test !iszero(imag(connected[16]))
+        u = copy(observed)
+        u[1] = 0
+        power = copy(u)
+        fourth = zero(Cr)
+        for j in 1:4
+            fourth += (-1)^(j+1)*power[16]/j
+            power = [sum(power[1+k]*u[1+m-k] for k in 0:m if (k&m)==k) for m in 0:15]
+        end
+        @test D^4*fourth == connected[16]
+        # Bounded history controls alone allow the reference probability
+        # to vanish. Two opposite signals and nearly cancelling amplitudes.
+        d = Qr(1,n+1)
+        r = [d, (2-d)*3/5, d*4/5]
+        @test r[1]^2/sum(abs2,r) <= 2*d^2
+    end
+end
+
+@testset "Incident loss and the position interpolation tail" begin
+    mu = 93//4
+    for n in 9:13, line in 0:1, a in 0:2, b in 0:2
+        # a incident and b late legs changed, with an optional internal line.
+        base = 193-(2+line)*mu
+        power = base-(n-a-b-line)*mu-a*mu/2
+        @test power <= 193-(n-1)*mu
+        @test (power==193-(n-1)*mu) == (a==b==2)
+    end
+    @test 193-9mu == -65//4 && 193-8mu==7
+    # Extrapolate on rational nodes independently of the extrema formula.
+    nodes = Rational{BigInt}.(1:10)
+    weights = [prod(y/(y-x) for y in nodes if y!=x) for x in nodes]
+    for j in 0:9
+        @test sum(weights .* nodes.^j)==(j==0)
+    end
+    @test sum(weights .* nodes.^10) == -prod(nodes)
+    c = (big(10)//9)^9
+    @test (c+inv(c))/2 < 149//100
+end
