@@ -32,19 +32,29 @@ Choose eight pivot rows $I$ and write that image as a graph $\sigma_{\rm rest}=g
 $\rho=\sigma_{\rm rest}-g(\sigma_I)=O(\tau)+o(\delta)$ by \eqref{eq:cutgram}. No row uses $PQ$.
 \end{proof}
 
+\paragraph{Do the areas determine a common placement?}
+Fix the developed coordinates, $\eta=\operatorname{diag}(1,1,1,-1)$ and $W=\tau r$. Read $Px_j,Qx_j,x_jx_{j+1}$ for $j=0,\ldots,4$ in that order, omitting $x_4x_0$. For the geometric readings with $d=b-a$, $L=d^2$, $m=d\cdot a$ on edge $ab$,
+\[
+ \sigma_{ab}^2-\tau^2(La^2-m^2)
+ =d^\top B_W d +2(md-La)^\top\eta\tau W,\qquad
+ B_W=W^2\eta-(\eta W)(\eta W)^\top .
+\]
+The rows on the upper entries of $B_W$ (doubled off-diagonals, row order) and $\eta\tau W$ have determinant $-16$ at
+$(P,Q,x_0,\ldots,x_4)=(0,e_1,e_2,e_3,e_4,e_4-e_3,e_1+e_2-e_4)$.
+This polynomial witness need not be physical. For generic old data we recover $\tau W$ and $WW^\top=\operatorname{tr}(\eta B_W)\eta/3-\eta B_W\eta$. At $\tau=0$ only $W\leftrightarrow-W$ remains. For fixed $W\ne0$ the two squared lists differ by order $\tau=o(\delta)$ since the last four columns are independent. The inverse gives no signed weights.
+
 \subsection{Curvature measured away from compatible assignments}
 
-The next input states precisely what is needed from a signed stationary calculation. Remove the auxiliary regulators at fixed $J$ on the real Lorentzian contours with the admissible spin lattices, face factors, integer packet on the sphere and rounding retained. Select a small smooth shell in the cut ratios. The two opposite distant placements projecting to the same readings are called the two sheets. Take seven independent remote squared-edge changes $\delta u$ preserving the split star and the pole lengths, with one further edge adjusted to keep the old interior length stationary. Require the differential of the old deficits on these changes to have rank seven. Write $z=\gamma u/2$ at fixed real $\gamma\ne0$. No observation of the placement sign is made.
+Remove the auxiliary regulators at fixed $J$ on the real Lorentzian contours with the admissible spin lattices, face factors, integer packet on the sphere and rounding retained. Select a small smooth shell in the cut ratios. Call the two opposite limits the sheets. Take seven independent remote squared-edge changes $\delta u$ preserving the split star and the pole lengths, with one further edge adjusted to keep the old interior length stationary. Require the differential of the old deficits on these changes to have rank seven. Write $z=\gamma u/2$ at fixed real $\gamma\ne0$. No observation of the placement sign is made.
 
 \begin{inputest}[Signed shell response]\label{in:cutprofile}
 After common scalar and exterior phase removal, assume the weak limit in $y=\rho/\delta$ against fixed smooth compact tests has density
 \begin{equation}\label{eq:cutdensity}
  (2\pi)^{-9/2}\int\sum_{\pm} b_\pm
  \exp\!\left[-\tfrac12 z^\top E_\pm z
- -\tfrac12(y-\ii C_\pm z)^\top V_\pm^{-1}(y-\ii C_\pm z)\right]\dd\mu ,
- \qquad b_\pm=a_\pm(\det V_\pm)^{-1/2}.
+ -\tfrac12(y-\ii C_\pm z)^\top V_\pm^{-1}(y-\ii C_\pm z)\right]\dd\mu .
 \end{equation}
-Here $\mu$ includes the common smooth shell test on the angular chart. All matrices vary smoothly there, $V,E$ are symmetric, $V$ is invertible and roots follow the damped real integral. Separately assume the released leading profile is $\int\sum_\pm a_\pm e^{-z^\top E_\pm z/2}\dd\mu$. For either weight $d=a,b$ require a nonzero total and write $\langle\cdot\rangle_d$ for its normalized integral summing both sheets. Require rank seven for both
+Here $b_\pm=a_\pm(\det V_\pm)^{-1/2}$ and $\mu$ includes the common smooth shell test on the angular chart. All matrices vary smoothly there, $V,E$ are symmetric, $V$ is invertible and roots follow the damped real integral. Separately assume the released leading profile is $\int\sum_\pm a_\pm e^{-z^\top E_\pm z/2}\dd\mu$. For either weight $d=a,b$ require a nonzero total and write $\langle\cdot\rangle_d$ for its normalized integral summing both sheets. Require rank seven for both
 \begin{equation}\label{eq:cutranks}
  H=\langle V^{-1}C\rangle_b,\qquad
  \Delta=\langle E\rangle_a-\langle E-C^\top V^{-1}C\rangle_b .
@@ -190,11 +200,10 @@ Add a common sufficiently large positive scalar matrix $A_0$ on a compact ball c
 \[
  p(Bz)=(1-S)(1-3S)=\frac{t^\top\partial_t a}{2S}\quad(S>0).
 \]
-This proves the required ideal identity directly away from the center. The finite filter isolates the central density for smooth compact weights. This example tests the argument without any hypothesis about a spin foam.
+Thus the ideal identity holds away from the center. The filter isolates the central density for smooth compact weights.
 
-\clearpage
 \paragraph{A test allowing some smaller real parts.}
-There is also a sufficient criterion using derivatives of increasing order. On the other supports one now needs only compact matrix sets and finite complex coefficient measures of bounded polynomial degree. Keep the local stationary direction and Hessian, choose $\Lambda>0$ bounding $\|B\|$, and put $D=|t-s|^2$ locally and $D=1$ elsewhere. Suppose a polynomial $p(u)=1+O(|u|^3)$, a positive rational $\epsilon$ and $c>0$ satisfy, on these sets for every complex $u$,
+With increasing derivative order the other supports need only compact matrix sets and finite complex coefficient measures of bounded polynomial degree. Keep the local stationary direction and Hessian, choose $\Lambda>0$ bounding $\|B\|$, and put $D=|t-s|^2$ locally and $D=1$ elsewhere. Suppose a polynomial $p(u)=1+O(|u|^3)$, a positive rational $\epsilon$ and $c>0$ satisfy, on these sets for every complex $u$,
 \begin{equation}\label{eq:globalfilter}
  \Re a+\frac{|u-Bz|^2}{\Lambda}-2\epsilon\log|p(u)|
  \ \ge\ c\big(D+|u-Bz|^2\big).
@@ -212,8 +221,7 @@ Suppose initially $\Re a\ge0$ on the other compact supports. It suffices that th
 
 For example, if the compact tie vectors are real and avoid zero, take $q(u)=1-\alpha\sum u_i^2$ with small $\alpha>0$. Avoidance alone is insufficient over $\mathbb C$. On a complex circle about zero the average of any polynomial equals its central value. Likewise averaging $e^{-x^\top(A_0+\zeta D)x/2}$ over $|\zeta|=1$ gives $e^{-x^\top A_0x/2}$ for any symmetric $D$. This is an obstruction to a general mixture argument. It does not identify such a circle on the physical contour.
 
-\paragraph{Scope.}
-The operator tests concern leading functions with exact phase information. A second copy of the same matrix can contribute the opposite coefficient. The supporting inequality, multiplicities, singular sectors and the representation of the whole real support require independent control. No assertion about the unmodified amplitude at zero source or a continuum refinement law follows.
+These tests require exact leading phases. Identical matrices can cancel. Global support, multiplicities, singular contributions and nonvanishing at zero source remain open.
 
 \clearpage
 \subsection{The incident packet bounds the exterior response}\label{sec:packetbound}
