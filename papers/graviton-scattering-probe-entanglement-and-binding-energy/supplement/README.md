@@ -328,6 +328,67 @@ using LinearAlgebra, Test
 end
 ~~~
 
+### Can mixing soft and hard profiles remove the excess?
+
+Run this block independently in Julia 1.12.3 with `--startup-file=no --check-bounds=yes --threads=1 -O1` for 405 assertions in exact rational arithmetic. The soft synthesis has squared gain proportional to k³ for k = r⁻². The grid and hard pair may couple through the real and imaginary parts of the precision. The checks compare the measured diagonal with real loss and test the lower bound on every real direction by all principal minors. The last example weakens the real precision in the soft pair in proportion to k³. It recovers unit covariance in this finite system, outside the uniform lower bound of X.2. It provides no estimate for the actual prepared spin sum.
+
+~~~julia
+using LinearAlgebra, Test
+
+# Soft and hard two-dimensional real screens, with a redundant profile.
+# B, J and Q act on the incoming profiles as in the R.8 control.
+function check_loss(B, J, Q, lower)
+    n, m = size(B)
+    T = eltype(B)
+    P = B' * J * B
+    S = real(Q)
+    Z = zeros(T, m, m)
+    rows = [Q+im*P Z im*B'
+            Z conj(Q)-im*P -im*B'
+            B -B zeros(T,n,n)]
+    rhs = [2B'*J
+           zeros(T,m,n)
+           -im*Matrix{T}(I,n,n)]
+    sol = rows \ rhs
+    @test rows * sol == rhs
+    a, b, K = sol[1:m,:], sol[m+1:2m,:], sol[2m+1:end,:]
+    @test K == K'
+    @test imag(K) == -J
+    @test real(K) == real(a'*S*a + b'*S*b)
+    # Test all real directions by the principal minor criterion in
+    # four dimensions, including semidefinite limits.
+    floor = real(K) - 2lower * inv(4B*B')
+    for mask in 1:(2^n-1)
+        inds = [j for j in 1:n if !iszero(mask & (1 << (j-1)))]
+        @test det(floor[inds,inds]) >= 0
+    end
+    return real(K)
+end
+
+@testset "Mixed profile costs and the soft variance bound" begin
+    T = Rational{BigInt}
+    J = T[0 -1 0 0; 1 0 0 0; 0 0 0 -1; 0 0 1 0]
+    v = T[1, 2, -1, 0, 1]
+    W = T[0 1 2 0 1; 1 0 -2 1 2; 2 -2 1 1 0; 0 1 1 -1 2; 1 2 0 2 -1]
+    for r in (1, 2, 4, 16, 64)
+        t = inv(T(r)^3)
+        S = Diagonal(T[t, t, 1, 1])
+        B = hcat(S, zeros(T,4))/2
+        for z in (-1, 0, 1)
+            Q = Matrix{T}(I,5,5)/4 + (z^2*(v*v') + im*z*W)/8
+            K = check_loss(B, J, Q, 1//4)
+            @test K[1,1]*t^2 <= 8
+            if z == 0
+                @test K == (S^2 + inv(S)^2)/2
+            end
+        end
+        # Let the precision on the two soft coordinates tend to zero.
+        Q = Diagonal(T[t^2, t^2, 1, 1, 1])/4
+        @test check_loss(B, J, Q, t^2/4) == I
+    end
+end
+~~~
+
 ## Wave checks for Appendices S–U
 
 The proofs use the signed sum and its estimates. The programs check identities, examples and margins in those estimates. They cannot establish uniform control of the growing mesh or identify a physical gauge symmetry.
