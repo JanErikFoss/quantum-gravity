@@ -49,10 +49,10 @@ On the embedded mesh family, one incoming state can be fixed before choosing the
 | 75–77 | Can the cubic be recovered without the filter? | Proposition 20 gives the direct binding cubic on the uncut pair. |
 | 77–80 | Where does the measured vacuum covariance enter? | Proposition 21 derives the early and late readings from the calibrated state and the value grid. Page 80 gives the exact worst-case error of the two-probe operation. |
 | 81–83 | How large can the six regular pair responses be? | Proposition 22 tests the whole selected past and the bulk by reciprocity. |
-| 84–85 | Which linear estimates suffice? | Proposition 23 transfers the linear tests on the fixed calibrated union. |
+| 84–85 | Which linear estimates suffice? | Proposition 23 transfers the linear tests on the fixed calibrated union. Page 85 tracks the change of spin coordinates in the pair force. |
 | 86–91 | Do the exterior contact and all three exchanges cancel together? | Proposition 24 treats the actual incident fields, the moving geometry and the additional packet and weak derivatives. |
 | 91–92 | Why does the freely summed exit require special care? | Proposition 25 gives the weighted overlap test (Q.8) near the common exit. |
-| 93–102 | Can wave errors at that exit change the limit? | Proposition 26 proves (Q.8), including the remote rim, and controls all permitted late cuts without averaging over their positions. |
+| 93–102 | Can wave errors at that exit change the limit? | Proposition 26 proves (Q.8), including the remote rim, and controls all permitted late cuts without averaging over their positions. Pages 101–102 derive the local force identity for Proposition 25. |
 | 102–104 | What happens at the grid scale? | Appendix R.7 bounds the centered vector difference. R.8 gives the full covariance and the coefficient of cubic variance growth. |
 | 105–106 | Can we recover the prescribed covariance at the grid scale? | R.9 gives the finite matrix, checks the signed expansion and locates the new transition. |
 | 107 | What does vacuum recovery require? | R.10 proves the threshold for real precision and gives a construction using Ricci components. |

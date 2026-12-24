@@ -132,3 +132,13 @@ This is smaller than the strip width $L^{-1+\nu'}$. Above this range $b\ll(hr)^4
 
 \paragraph{Which estimate is still needed?}
 Equation~\eqref{eq:pairdual} tests a \emph{quadratic} force on two waves. A stronger estimate of $\slO(L^{-21})$ on individual remote errors would help with displacements. It does not follow from the trial residual alone. For the scalar example $H_0=B=Y=1$ with zero weak weight, zero trial and load $\eta$, the trial error is $\eta$ and the updated reading is $\eta/2$. Its ratio to $L^{-21}$ grows as $L^{15/2}$. Appendix~\ref{sec:regtree} avoids this inference by testing the packet derivatives on the three edge owners and averaging cuts on the actual waves.
+
+\paragraph{The pair force under a change of coordinates.}\phantomsection\label{par:chartforce}
+On the fixed family use the full legs $H_0 x_i=m_i+B^\top c_i+\rho_i$ with $c_i=-Y_d Bx_i$, $\rho_i=-b\D x_i$. In \eqref{eq:current} use the uncharged cubic, before adding explicit cost jets. Let $C$ be the second derivative of the map from straight to raw variables, with identity differential. For a nodal motion $P$ on one copy or jointly at the exit,
+\[
+ j^{\rm straight}_{ij}(P)-j^{\rm raw}_{ij}(P)
+ =-\sum_{(a,d)=(i,j),(j,i)} \rho_a^\top C(P,x_d).
+\]
+Indeed stationarity removes the third chart derivative. The cubic contributes three negative Hessian pairings, one for each choice of the two slots fed to $C$. The one against $H_0 P$ vanishes and the two mark Hessians supply $m_a^\top C(P,x_d)$, leaving the negative of each extra load. On a selected face $BC(P,x_d)=0$. By \prev{}, Appendix C.1, the quadratic correction is the area Hessian on two linear edge reconstructions. The first reconstructs zero on all three past edges even if the second uses interior spins.
+
+At the output the step phase and center rows are unforced. Thus the raw spin tangents and center agree. With raw mean $s$, half-difference $d$, center $z$ and phase $t$, the joining terms are $-\kappa[(s-z)^2+d^2]\pm2\ii td$ with $\kappa>0$. Even a force on $d$ shifts only the eliminated $t$ at fixed retained data. On $d=0,z=s$ these terms vanish identically for arbitrary $t$. Hence the raw cubic on the actual lifts is exactly the restricted cubic, and the common spin equation adds the two loads. This uses the stationary equations only. Keep both raw lists until the common phase is integrated.
