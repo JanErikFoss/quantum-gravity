@@ -884,9 +884,9 @@ end
 end
 ~~~
 
-## Quadratic changes of the incoming state in Appendix AG
+## Calibrating the incoming state in Appendix AG
 
-Save as `quadratic_calibration.jl` and run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes quadratic_calibration.jl` on Julia 1.12.3. The 497 exact assertions reproduce R3129 at research revision `f3921beba79b162b19800e7f978cc32db55f4d79`. The test computes the nominal coefficient directly from a stationary equation and reconstructs it from the changed derivatives. It includes a singular phase, an invertible change invisible in a smaller measurement and two failure controls for the exchange. The simple examples test the algebra. The rank and signed estimates for the growing model require the analytical proof.
+Save as `quadratic_calibration.jl` and run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes quadratic_calibration.jl` on Julia 1.12.3. The 754 exact assertions reproduce R3131 at research revision `ff008952d5668fe61843db90c1bf938bc291dcce`. The original 497 cover the quadratic reconstruction. Another 257 check a cubic and a quartic together with a change of the inverse. Test the contraction with several representatives of the same singular system. The zero-strength case is a control used to check the result, never a required setting of the reconstruction. The test computes the nominal coefficient directly from a stationary equation and reconstructs it from the changed derivatives. It includes a singular phase, an invertible change invisible in a smaller measurement and two failure controls for the exchange. The simple examples test the algebra. The rank and signed estimates for the growing model require the analytical proof.
 
 ~~~julia
 # Julia 1.12.3, standard libraries only. All contractions are bilinear.
@@ -1003,6 +1003,62 @@ end
         @test inverse-2R < eps
         @test -a-400-R+8 < eps
     end
+end
+
+# Two nonzero settings with a singular boundary covariance. The new cubic
+# changes the source of every internal line. A fourth derivative is linear in s.
+@testset "Two strengths of one analytic phase" begin
+    W = C[1 0 0; 0 1 0]
+    H = C[2+im 0 im; 0 3-im 2im; im 2im 0]
+    M = C[1 0 1 im; 2 1 im 1; 1 im 0 2]
+    S0 = W*(H\transpose(W))
+    @test iszero(det(S0))
+    @test S0*[1,2] == zeros(2)
+    for a in (-1,0,1), b in (0,1,3), c in (-2,1)
+        D = im*C[a 1; 1 a]
+        function reading(s)
+            G = inv(H-s*transpose(W)*D*W)
+            S = W*G*transpose(W)
+            T = (s*D)*inv(I+S*(s*D))
+            R = T*W*G*M
+            y = G*(M-transpose(W)*R)
+            z = W*y
+            current(i,j) = y[:,i].*y[:,j]+s*im*b*transpose(W)*(z[:,i].*z[:,j])
+            d(i,j) = W*G*current(i,j)
+            # For a third response the boundary direction must also be corrected.
+            L = [(I-S*T)*d(i,j) for i in 1:4, j in 1:4]
+            q = sum(prod(y,dims=2))+s*im*c*sum(prod(z,dims=2))
+            p = q+sum(bil(current(i,j),G*current(k,l))-bil(d(i,j),T*d(k,l))
+                      for (i,j,k,l) in pairings)
+            @test S-S*T*S == S0
+            p,L
+        end
+        p0,l0 = reading(0)
+        p1,l1 = reading(1)
+        p2,l2 = reading(2)
+        @test 2l1-l2 == l0
+        diff = l2-l1
+        # Use any solution. Perturb by an arbitrary null direction.
+        for v in (-1,0,2)
+            fit(i,j) = C[diff[i,j][1]/S0[1,1],0]+v*C[1,2]
+            @test all(S0*fit(i,j) == diff[i,j] for i in 1:4 for j in 1:4)
+            q2 = sum(bil(fit(i,j),S0*fit(k,l)) for (i,j,k,l) in pairings)
+            @test 2p1-p2+2q2 == p0
+            @test iszero(q2) == iszero(b)
+        end
+    end
+    # A small singular value can destroy a fitted coefficient without
+    # destroying its contracted prediction. Keep a radius constraint.
+    for n in 2:10
+        S = Diagonal([1//1,1//n^4])
+        z = [1,n]
+        approx = [1,-n]
+        @test sum(abs,z-approx) == 2n
+        @test abs(bil(z,S*approx)-bil(z,S*z)) == 2//n^2
+    end
+    @test -648+2*8 < -600
+    @test -400+2*8 < -300
+    @test 9-300+28//3 < 0
 end
 ~~~
 
