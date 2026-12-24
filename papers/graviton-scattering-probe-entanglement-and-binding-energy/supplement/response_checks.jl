@@ -872,3 +872,39 @@ end
     @test -55+8 < -42
     @test 28+55-2*42 == -1
 end
+
+@testset "Deterministic terminal plateau and signed Gaussian comparison" begin
+    # First r coordinates are common null lifts. The difference is a
+    # nonorthogonal reading of the regular variables. No conjugation in H.
+    Rw = Rational{BigInt}
+    Cw = Complex{Rw}
+    for r in 1:4, b in (1//5,2//7), λ in (1//2,2//1), t in (-9,0,1,13)
+        n = r+1
+        D = Rw[(2i-j)//5 for i=1:r,j=1:n]
+        H = Diagonal(Cw[i+im*(-1)^i for i=1:n])
+        V = Rw[i+j for i=1:n,j=1:n]
+        B = H+im*V
+        T = Matrix{Rw}(I,r,r)
+        plus = hcat(T,D)
+        minus = hcat(T,-D)
+        M = [zeros(Cw,r,r) zeros(Cw,r,n); zeros(Cw,n,r) B]
+        M += b/2*((λ+im*t)*transpose(plus)*plus+(λ-im*t)*transpose(minus)*minus)
+        base = B+λ*b*transpose(D)*D
+        S = B+b*(λ+t^2/λ)*transpose(D)*D
+        @test det(M)==(λ*b)^r*det(S)
+        @test abs2(det(S))>=abs2(det(base))
+        z = Cw[im-j for j=1:n]
+        @test real(dot(z,S\z))>=0
+        @test M[r+1:end,r+1:end]-M[r+1:end,1:r]*(M[1:r,1:r]\M[1:r,r+1:end])==S
+    end
+    # The lower and upper rate tests bracket log(2) by 2/3 and 3/4.
+    @test 2*(9//64)-1//8 < (2//3)/4
+    @test -(1//2)*(1//2)+(3//4)/4 < 0
+    @test (15+9)*8//9>21
+    @test 18-55//3 < 0
+    @test 55//3+18<38
+    @test 15-55//3 < 0
+    @test 2*(38+4)<86
+    # The factor r/4 is dictated by the vector norm, not its square.
+    @test 1//4 > (3//4)/4
+end
