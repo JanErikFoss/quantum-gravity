@@ -1,0 +1,130 @@
+\clearpage
+\renewcommand{\thesection}{AB}
+\renewcommand{\theHsection}{AB}
+\section{Recovering a reference interaction from a broad exit count}\label{sec:calibrated}
+
+Appendix~\ref{sec:counted} leaves a practical distinction. Removing the terminal weight changes the state. Must one restore that weight to extract the reference interaction? We give a sufficient criterion for a signed measurement on the broader state. The ordinary fourth cumulant remains a separate question.
+
+Use $Y_0$ on both histories as in Appendix~\ref{sec:oneweighted}, keeping the clamped weights, raw apertures, parallel phase, common count, admissible grids and rounded rim. Take $P=L^3$, $h=L^{-14}$, $P^{4000}\le J\le2P^{4000}$ and $\theta=J^{-1/2}$. The four ket insertions $X_i=m_i/\theta$ are the two incident derivatives and two bare late deficit readings of the wave experiment. Use the same external normalizations. All four germs vanish on the family of flat developments. Write $\langle\cdot\rangle_0$ for marked returns divided by the \emph{same unweighted empty return}. We use joint insertions resolved by the free ket exit spin ratios $y$ relative to the reference.
+
+\subsection{Calibrating the lower orders}
+
+Let $u\in\mathbb R^r$ be linear minimum-extension coordinates of the exit velocity on a flat development, with $y_0(0)=0$ and measured image $y_0(u)$. Assume a smooth left inverse $p_0$ there and choose a reference reader $Z$ with $Zy_0'(0)=I$. Put
+\[
+ p_{j+1}(y)=p_j(y)+Z(y-y_0(p_j(y))),\quad j=0,1,\qquad p=p_2 .
+\]
+Both steps return $u$ on the graph. Differentiation gives $p'(0)=Z$ and $p''(0)[a,b]=-Zy_0''(0)[Za,Zb]$. In particular $p=0$ has the tangent and normal acceleration of the linear constraint $Zy=0$ at the reference.
+
+Complete $p(y)$ to local coordinates $(u,z)$ with $z=0$ the flat graph. Hold the \emph{measured} coordinate fixed throughout each transverse differentiation. Let $\phi$ be the log phase per $J$ including both clamped penalties, constant and stationary along the graph. Set $G=-\phi''$, assumed invertible in $z$, and $v_i=G^{-1}m_i'$. Transposes are bilinear. For commuting sources $t_i^2=0$, take the critical value in $z$ of $\phi+\sum_i t_i m_i$. Its pair and triple coefficients are
+\[
+ B_{ij}=m_i'{}^\top v_j,\qquad
+ T_{ijk}=\phi'''[v_i,v_j,v_k]+\sum_{i|jk}m_i''[v_j,v_k] .
+\]
+These follow by solving the linear stationary equation and cancelling the second-order displacements against it. Denote the coefficient of $t_1t_2t_3t_4$ by $F(u)$. Only $Q_{ij}(y)=B_{ij}(p(y))$ and $Q_{ijk}(y)=T_{ijk}(p(y))$ enter the measurement. Freezing an unrelated displacement while taking these derivatives can change the answer.
+
+Let $f(u)\,\dd u=\dd\pi$ be the normalized positive leading empty volume including Jacobian, aperture and determinant. With a signed weight $W$ specified below, form
+\begin{equation}\label{eq:calreturn}
+ C=\left\langle W(p(y))\left[
+ X_1X_2X_3X_4-\sum_{ij}Q_{ij}X_kX_l
+ +\sum_{ij|kl}Q_{ij}Q_{kl}-\theta\sum_{ijk|l}Q_{ijk}X_l
+ \right]\right\rangle_0 .
+\end{equation}
+The three sums have six, three and four terms respectively. The empty spin histogram alone would be insufficient.
+
+\begin{inputest}[Uniform calibration estimates]\label{in:calibrate}
+The following are sufficient margins for this reduction. They are additional to the opening wave hypotheses. In particular Input~\ref{in:moving} for unweighted moments does not imply them.
+\begin{enumerate}
+\item Take $f$ smooth, compactly supported with flat edges and positive in the interior. For $u$ in its support require $F(\lambda u)$ holomorphic through $|\lambda|\le P^{4.99}$ with bound $P^{405}$. For every fixed positive integer $m$ require $\|W_*\|_{L^m(\pi)}\lesssim_m P^{1290}$, where
+\[
+ W_*(u)=\frac1{f(u)}\sum_{j=0}^{85}[s^j]\,(1-s)^{-r}f(u/(1-s)).
+\]
+Use a smooth cutoff $W=W_*\psi(W_*/P^{1320})$ with $0\le\psi\le1$, equal to one on $[-1/2,1/2]$ and supported in $[-1,1]$. Extend the multipliers off the admitted chart with the tail bounds below.
+\item After one common scalar removal require the signed transverse stationary expansion at fixed $p$ through order $\theta^2$, integrated against $\pi$, for every term of \eqref{eq:calreturn}. Use the ordinary Gaussian expansion with rim shifts of order $\theta^2$ in ratios and smooth density factors. For $l$ original marks and multipliers of total assigned power $d$ require absolute remainders
+\[
+ O(P^{130l+d-6000})\quad(l\ {\rm even}),\qquad
+ O(P^{130l+d-4500})\quad(l\ {\rm odd}).
+\]
+Assign $1320,231,801$ to $W,Q_{ij},Q_{ijk}$ respectively before the explicit $\theta$. Include all aperture edges, lattice errors and discarded branches in these remainders. The unweighted empty return after scalar removal must be $1+O(P^{-3000})$.
+\end{enumerate}
+\end{inputest}
+
+\begin{proposition}[Signed recovery]\label{prop:calibrated}
+Under Input~\ref{in:calibrate},
+\[
+ C/(\theta^2 h^2)=F(0)/h^2+o(1).
+\]
+If the reference constraint has $F(0)/h^2\to\E$, the measured limit is the Einstein contact and exchange sum. No fourth response is used for calibration.
+\end{proposition}
+\begin{proof}
+Use commuting $s_i^2=0$. The bracket in \eqref{eq:calreturn} is the mixed fourth coefficient of
+\[
+ \exp\!\left(\sum s_i X_i-\sum_{ij}s_i s_j Q_{ij}
+       -\theta\sum_{ijk}s_i s_j s_k Q_{ijk}\right).
+\]
+At fixed $p$ the subtractions are constant in $z$. For clarity, in the logarithm of the transverse Gaussian expansion a connected term of order $\theta^j$ has at most $j+2$ sources. Indeed a phase vertex of order $a$ has at most $a+2$ fluctuation legs, counting a source as one leg. Density vertices and rim corrections lose at least two. Connecting $n$ vertices uses at least $2(n-1)$ legs. Equality requires a tree, whose coefficients follow by stationary substitution with $t_i=\theta s_i$ and division by $\theta^2$. Equivalently, shifting to the formal critical point leaves the determinant and fluctuations with at most $j$ sources at order $j$.
+
+Thus the pair at order zero and triple at order one cancel at every $u$. The order-one log correction now has degree at most one, so its square cannot supply four sources. The surviving fourth at order two is $F(u)$. The largest remainder exponent after division by $\theta^2 h^2$ is bounded by
+\[
+ 1320+4010+\max\{520-6000,\ 491-6000,\ 462-6000,\
+ -2000+931-4500\}=-150 .
+\]
+The empty normalization error is negligible even with the stated bounds for $W,F$. This leaves $h^{-2}\int W F\,\dd\pi$ up to $o(1)$.
+
+The moment estimate permits replacing $W$ by $W_*$ at arbitrary inverse power cost by taking $m$ large. Differentiate the dilated density under the integral and substitute $u=(1-s)v$. Flat edges give
+\[
+ \int W_* F\,\dd\pi=\sum_{j=0}^{85}[s^j]\int F((1-s)v)\,\dd\pi(v).
+\]
+The multiplier on radial degree $n$ is $1$ at zero, vanishes for $1\le n\le85$ and is $(-1)^{85}\binom{n-1}{85}$ thereafter. Cauchy's estimate bounds the total tail by
+\[
+ P^{405}\sum_{n\ge86}\binom{n-1}{85}P^{-4.99n}
+ =O(P^{405-4.99\cdot86})=o(h^2).
+\]
+Applying the dilation identity before estimating the tail avoids a large factor from the signed weight.
+\end{proof}
+
+\paragraph{When is the reference the Einstein tree?}
+A sufficient comparison uses the same clamped covariance on both sides. At zero the first constrained multipliers vanish because the marks annihilate every flat motion. In the fourth stationary value the third-order leg corrections therefore cancel by the linear equations, and the second-order legs require only the tangent and acceleration of the constraint. The reader construction gives those of $Zy=0$, including the acceleration of $y$ itself. Suppose the prepared reference adds a centered Gaussian coordinate $Zy/\theta$ of covariance $\Gamma$ and the linear slopes of its pairs in this coordinate are $\theta d_{ij}$. Integrating the linear pair terms by Gaussian completion adds
+$\sum_{ij|kl}d_{ij}^\top\Gamma d_{kl}$ to the fourth tree. Indeed the only tree connecting two moving clusters on this coordinate has two pairs, since the stationary singleton vanishes along the family. If this addition is $o(h^2)$ and the prepared tree has the claimed limit, the identification follows. Checking this comparison and the moving bounds on the \emph{same} family is essential. The potentially large signed weights give no sampling efficiency estimate.
+
+\paragraph{Why the held coordinate matters.}
+One can instead start in the fixed-$d$ chart of Input~\ref{in:moving}. There the actual cap $y=y(d,z)$ also moves transversely. Write $P_I=Q_I(y(d,z))$ and now take primes, $G$ and first legs in that chart. At fixed $d$ the cubic subtraction must include $-\sum_{i|jk}P_{jk}'[v_i]$ in addition to the three mark terms and the phase term. To see the equivalence, subtract $\sum t_i t_j P_{ij}+\sum t_i t_j t_k P_{ijk}$ from the sourced phase and first solve its transverse equations at fixed $p$. The reduced value has no terms of degrees one through three, identically along the graph. Its remaining derivative in $p$ starts at degree four. Since the two graph coordinates are locally invertible, reparametrize the solution as a formal series to hold $d$ fixed. It still solves the transverse equations through degree three, and the positive-degree change of graph coordinate cannot change the first surviving fourth. Direct substitution at fixed $d$ consequently gives
+\[
+ \begin{split}
+ f_{ij}&=\phi'''[v_i,v_j,\cdot]+m_i''v_j+m_j''v_i-P_{ij}',\\
+ F&=\phi^{(4)}[v_1,v_2,v_3,v_4]+\sum_{i|jkl}m_i'''[v_j,v_k,v_l]\\
+ &\quad-\sum_{ij}P_{ij}''[v_k,v_l]-\sum_{ijk|l}P_{ijk}'[v_l]
+       +\sum_{ij|kl} f_{ij}^\top G^{-1}f_{kl}.
+ \end{split}
+\]
+Indeed the second stationary legs are $G^{-1}f_{ij}$, and their quadratic cost cancels one of the two cross terms for each pairing. This identity explains why an extension of the pair response away from the graph matters even though it is only sampled as a spin function.
+
+\clearpage
+\subsection{Sensitivity to local changes of the late detectors}
+
+Here is a stability criterion for that comparison. On bounded-overlap patches of bounded size add to either late germ a sum of local spin functions with coefficients $O(h L^{-a})$, $a>1/2$. Require uniformly bounded derivatives through third order and vanishing value and gradient on every nearby local flat fit. Keep Input~\ref{in:calibrate} for the changed germs. The pairs and $W$ are unchanged. Recompute the triple terms with the new Hessians.
+
+At the reference let $S(z)$ be the spin readings, $N$ the stack of patch restrictions projected orthogonally off the tangent spaces of the local fits, and put
+\[
+ \begin{split}
+ j_{ij}&=\phi'''[v_i,v_j,\cdot]+m_i''v_j+m_j''v_i,\qquad K=S'G^{-1}S'{}^\top,\\
+ a_i&=S'v_i,\qquad a_{ij}=S'G^{-1}j_{ij}+S''[v_i,v_j].
+ \end{split}
+\]
+Use counting norms. Suppose $\|Na_i\|_2\lesssim\eta=h\sqrt L$,
+$\|a_i\|_4\lesssim1$, $\|Na_{ij}\|_2\lesssim1$ and $\|NKN^\top\|\lesssim1$.
+
+\begin{proposition}[Local quadratic changes]\label{prop:calstable}
+Under these bounds the change in $F(0)/h^2$ is $O(L^{1/2-a}+L^{-2a}\eta^2)$.
+\end{proposition}
+\begin{proof}
+Let $d_i$ denote the added function in spin coordinates, zero for unchanged slots. Its Hessian kills every fit tangent by differentiation of the zero gradient. Differentiating again along a fit shows that $d_i'''$ vanishes on three tangents. Thus $b_{ij}=d_i''a_j+d_j''a_i=N^\top e_{ij}$ with $\|e_{ij}\|_2\lesssim h L^{-a}\eta$. The first legs are unchanged. Substitution of the second legs in the stationary value gives the change
+\[
+ \sum_{i|jkl} d_i'''[a_j,a_k,a_l]
+ +\sum_{ij} b_{ij}^\top a_{kl}
+ +\sum_{ij|kl} b_{ij}^\top K b_{kl}.
+\]
+Indeed the exchange uses $j_{ij}+S'{}^\top b_{ij}$ in place of $j_{ij}$, and differentiating $d_i\circ S$ supplies the $S''$ term of $a_{kl}$. After decomposing each leg into tangent and normal parts, every surviving contact term has at least one normal factor, so H\"older with exponents $2,4,4$ and bounded overlap gives $O(h L^{-a}\eta)$. The same bound holds for the middle sum. The last costs $O((h L^{-a}\eta)^2)$. Division by $h^2$ gives the claim.
+\end{proof}
+
+\paragraph{Why the uncalibrated question survives.}
+For example, let a latent variable take two values with equal probabilities. Given that variable suppose the four readings are centered Gaussian, with only the pair correlations $B_{12}=B_{34}=\pm c$ nonzero off the unit diagonal, for $0<c<1$ and the same sign on both pairs. The conditional fourth cumulant vanishes on both components. Yet the pooled fourth cumulant is $c^2$ since the pair means vanish. The pair terms in \eqref{eq:calreturn} cancel it exactly. This example is a check on the logic of inference. Determining the actual covariances in \eqref{eq:pooled} still requires the moving geometry.

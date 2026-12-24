@@ -19,16 +19,18 @@ Appendix~\ref{sec:measurement} & Simpler input with additional position probes &
 \end{tabular}
 \end{center}
 
-\paragraph{What remains open for waves.} Proposition~\ref{prop:bare} separates direct detection from late reconstruction. Appendix~\ref{sec:noextra} removes the extra phase on the embedded family. The spectrum, grid and shrinking displacement windows remain. Appendix~\ref{sec:counted} detects the terminal weight in the exit spin distribution. Its effect on scattering remains open. Appendices~\ref{sec:visibility} and~\ref{sec:floor} distinguish two tests of stationary fluctuations. A small delay can make complete preparations orthogonal even when all fixed wave readings have the vacuum limit. Proposition~\ref{prop:energyfloor} tests a common free evolution bounded below in energy. Section~\ref{sec:materialtime} shows why an advancing material phase need not translate the waves.
+\paragraph{Open questions for waves.} Appendices~\ref{sec:visibility}--\ref{sec:floor} test the prescribed spectrum. Exit spins detect the terminal weight (Appendix~\ref{sec:counted}). Signed calibration can recover the reference tree under Input~\ref{in:calibrate}. The ordinary unweighted fourth remains open.
 
-\paragraph{Limits of the energy measurement.} The early covariance suffices for the retarded test. Both binding proofs are independent of it. Direct mass uses the uncut pair and the global boundary estimates. Theorem~\ref{th:delay} uses a prescribed clock. Its coefficients give no visibility bound under repetition. For instance, if a normalized fringe has modulus $1-d_L$, a common control on $N$ independent copies gives modulus $(1-d_L)^N\le e^{-N d_L}$. Even $d_L=o(1)$ permits complete loss when $N$ grows.
+\paragraph{A separate subdivision.} Appendix~\ref{sec:onecut} tests length compatibility and separates exterior phase responses. The global support condition for continuous placements remains open.
+
+\paragraph{Limits of the energy measurement.} Neither binding proof uses the early covariance. Theorem~\ref{th:delay} uses a prescribed clock. A fringe of modulus $1-d_L$ has modulus $(1-d_L)^N\le e^{-N d_L}$ under common control of $N$ independent copies. Visibility can vanish even for $d_L=o(1)$.
 
 We prescribe the spectrum, material law, frame and controls. Preparation probability, choice of weight, physical unitarity and the finite-coupling limit remain open.
 
 \paragraph{Reproducibility.}
-The \href{https://github.com/JanErikFoss/quantum-gravity/tree/f026ae865e1e07f5a133da3a80b0c4f031e20acc/papers/graviton-scattering-probe-entanglement-and-binding-energy/supplement}{companion calculations and replay guide} are fixed at revision\par\noindent
-\texttt{f026ae865e1e07f5a133da3a80b0c4f031e20acc}.
-The two archives, four inline test blocks and \texttt{response\_checks.jl} give 57,846 assertions with Julia 1.12.3, counting repeated checks. They test identities, signs, examples and powers. The uniform estimates require the mathematical arguments.
+The \href{https://github.com/JanErikFoss/quantum-gravity/tree/450dbee46fc3160e7ace6d8f5960d74b7cdad404/papers/graviton-scattering-probe-entanglement-and-binding-energy/supplement}{companion calculations and replay guide} are fixed at revision\par\noindent
+\texttt{450dbee46fc3160e7ace6d8f5960d74b7cdad404}.
+Three archives, four inline test blocks and two Julia files give 59,272 assertions with Julia 1.12.3, counting repeats. They check finite identities, ranks and examples. Uniform estimates require separate proofs.
 
 \paragraph{Authorship and review.}
 Jan Erik Sola Foss used GPT-6.3 extensively through OpenAI Codex for mathematics, checks and writing. Independent specialist review is pending.

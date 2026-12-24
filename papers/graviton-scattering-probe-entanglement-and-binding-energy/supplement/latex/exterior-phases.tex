@@ -1,0 +1,216 @@
+\clearpage
+\renewcommand{\thesection}{AC}
+\renewcommand{\theHsection}{AC}
+\section{What a single subdivision reveals at the boundary}\label{sec:onecut}
+
+Could one replace a sum over areas by a sum over edge lengths and keep the same measurements? Could distant placements of the new vertex cancel the response of a finite placement? These are distinct questions. The first admits a local test using one internal cut. For the second we use only exterior phases. Both concern complex amplitudes on a single subdivision. Neither supplies a sewing or uniformity estimate for Theorems~\ref{th:joint}--\ref{th:delay}.
+
+\subsection{A test independent of the new edge lengths}
+Join the edge $PQ$ to a triangulated icosahedral sphere. Subdivide the internal triangle $PQX$ at a new vertex $r$, with $X$ a rim vertex and $x_0,\ldots,x_4$ its cyclic neighbours. The new filling cones the boundary of the old star from $r$. Take the three-ball of old tetrahedra
+\[
+ PQx_jx_{j+1}\quad(0\le j\le3),\qquad PXx_0x_1 .
+\]
+Read the areas of the triangles $rab$ over its 18 edges $ab$. Other new areas are summed. On a distant shell of relative radius $R$, put $\delta=J^{-1/2}$, $\tau=R^{-1}=o(\delta)$ with $R$ at most polynomial in $J$, and $\sigma_{ab}=2j_{rab}/(JR)$. Work on strict spacelike triangles, with areas in units of $J$. Let $L_{ab}$ and $S_a$ be squared intervals on $ab$ and $ra$. Put $B=S_X/R^2$, $v_a=(S_a-S_X)/(2R)$, so $v_X=0$. For a common length assignment the two-vector Gram determinant gives
+\begin{equation}\label{eq:cutgram}
+ \sigma_{ab}^2=B L_{ab}-(v_a-v_b)^2+
+ \tau L_{ab}(v_a+v_b)-\tfrac14\tau^2 L_{ab}^2 .
+\end{equation}
+This identity uses twice the area. It requires no common flat embedding.
+
+Keep the old exterior on its prepared local branch. Its 30 sphere edges and 24 pole edges are determined locally by the 60 fixed areas $Pij,Qij$ for sphere edges $ij$, provided their Jacobian has rank 54. The 20 fluctuating sphere areas play no role here. Indeed $16A^2=4ab-(a+b-c)^2$ for squared edges $a,b,c$. In lexical order remove rows $50,52,54,56,58,60$ of this derivative. The two developed examples in \texttt{length\_cut\_check.jl} give determinants $401422,114185$ modulo $1000003$. This polynomial test gives generic rank on the parametrized chart. The inverse function theorem now transfers $O(J^{-1})$ area errors to $O(J^{-1})$ length-square errors. Allow $PQ$ to vary freely.
+
+\begin{proposition}[Nine length constraints]\label{prop:cutlength}
+Omit the reading over $PQ$. Near a strict limiting image with nonzero potential differences on the shared edges below, eight of the remaining seventeen readings predict the other nine up to $o(\delta)$ for every compatible assignment with exterior errors $o(\delta)$. The estimate is uniform in the new spacelike lengths.
+\end{proposition}
+\begin{proof}
+The graph is connected. Triangle inequalities give
+$|\sqrt{S_a}-\sqrt{S_b}|\le\sqrt{L_{ab}}$, hence $v=O(1+\sqrt B)$. If $B$ diverges, divide \eqref{eq:cutgram} by $B$ and pass to a subsequence of $v/\sqrt B$. Three sides of a strict old triangle would be distances on a line. Positive readings exclude $B\to0$. Thus all limits solve the $\tau=0$ equations with bounded parameters.
+
+On an old triangle the three squared readings determine a bilinear form by polarization in its Euclidean plane. In orthonormal coordinates it is $BI-ww^\top$, where $w$ represents the potential differences. Its larger eigenvalue gives $B$ and its rank-one remainder gives $w$ up to sign. Use the triangles $Px_jx_{j+1},Qx_jx_{j+1}$ for $0\le j\le3$, then $Xx_0x_1,PXx_0$. Signs agree across every shared edge with nonzero difference. All eight potentials are recovered up to the common sign and the fixed origin. The reconstruction is smooth on either sign chart, so the limiting map has rank eight. Both charts have the same image.
+
+Choose eight pivot rows $I$ and write that image as a graph $\sigma_{\rm rest}=g(\sigma_I)$. Compactness excludes additional branches approaching the center. Bounded parameters and strict roots give
+$\rho=\sigma_{\rm rest}-g(\sigma_I)=O(\tau)+o(\delta)$ by \eqref{eq:cutgram}. No row uses $PQ$.
+\end{proof}
+
+\subsection{Curvature measured away from compatible assignments}
+
+The next input states precisely what is needed from a signed stationary calculation. Remove the auxiliary regulators at fixed $J$ on the real Lorentzian contours with the admissible spin lattices, face factors, integer packet on the sphere and rounding retained. Select a small smooth shell in the cut ratios. The two opposite distant placements projecting to the same readings are called the two sheets. Take seven independent remote squared-edge changes $\delta u$ preserving the split star and the pole lengths, with one further edge adjusted to keep the old interior length stationary. Require the differential of the old deficits on these changes to have rank seven. Write $z=\gamma u/2$ at fixed real $\gamma\ne0$. No observation of the placement sign is made.
+
+\begin{inputest}[Signed shell response]\label{in:cutprofile}
+After common scalar and exterior phase removal, assume the weak limit in $y=\rho/\delta$ against fixed smooth compact tests has density
+\begin{equation}\label{eq:cutdensity}
+ (2\pi)^{-9/2}\int\sum_{\pm} b_\pm
+ \exp\!\left[-\tfrac12 z^\top E_\pm z
+ -\tfrac12(y-\ii C_\pm z)^\top V_\pm^{-1}(y-\ii C_\pm z)\right]\dd\mu ,
+ \qquad b_\pm=a_\pm(\det V_\pm)^{-1/2}.
+\end{equation}
+Here $\mu$ includes the common smooth shell test on the angular chart. All matrices vary smoothly there, $V,E$ are symmetric, $V$ is invertible and roots follow the damped real integral. Separately assume the released leading profile is $\int\sum_\pm a_\pm e^{-z^\top E_\pm z/2}\dd\mu$. For either weight $d=a,b$ require a nonzero total and write $\langle\cdot\rangle_d$ for its normalized integral summing both sheets. Require rank seven for both
+\begin{equation}\label{eq:cutranks}
+ H=\langle V^{-1}C\rangle_b,\qquad
+ \Delta=\langle E\rangle_a-\langle E-C^\top V^{-1}C\rangle_b .
+\end{equation}
+\end{inputest}
+
+In a transverse Gaussian calculation with negative log Hessian $G$, let $N$ differentiate the residuals and $D$ be the columns of the linear phase for $z$. Then $V=NG^{-1}N^\top$, $C=NG^{-1}D$ and the induced part of $E$ is $D^\top G^{-1}D$. Completing the square in the Fourier variables for $y$ gives \eqref{eq:cutdensity} at positive damping. The input includes passage to zero damping and exclusion of other contributions at this order. The released limit needs its own justification since the density need not be absolutely integrable.
+
+\begin{proposition}[Seven remote directions]\label{prop:cutseven}
+Under Input~\ref{in:cutprofile} all seven variations are locally distinguishable using only tests separated from every compatible assignment of Proposition~\ref{prop:cutlength}. Even if the nine fluctuations are left unread, imposing a thin compatibility constraint changes the logarithmic quadratic response in all seven directions.
+\end{proposition}
+\begin{proof}
+For each coordinate take reflected smooth unit-mass bumps of radius less than $\epsilon/3$ about $\pm\epsilon e_i$, scaled from one even bump. Divide the difference of the two limiting amplitudes by $\epsilon$ times their sum. As $\epsilon\downarrow0$ these ratios converge with one control derivative to the logarithmic $y$ derivatives at zero. Both first derivatives of the density vanish at $(0,0)$ and its normalized mixed derivative there is $\ii H$. A nonsingular minor persists for small \emph{fixed} $\epsilon$, with nonzero denominators. A left inverse and the inverse function theorem recover the seven changes locally from these complex responses. The supports have $|\rho|\ge2\epsilon\delta/3$. Compatible histories miss them regardless of their signed weights.
+
+Next use a smooth unit-mass approximate identity of width $\eta$ in $y$, first taking $J\to\infty$ and then $\eta\downarrow0$. Evaluating \eqref{eq:cutdensity} at zero gives the second average in \eqref{eq:cutranks} as the negative log Hessian. The released profile gives the first. This proves the second assertion. The constraint is necessary for compatibility. It need not parametrize a length integral.
+\end{proof}
+
+\paragraph{How much of the input can be checked algebraically?}
+The companion calculation uses remote columns $1,2,5,6,7,8,11$ after deleting the pivot, and cut rows $1,2,3,4,6,7,10,11$ for the eight pivots. In the quadratic extension of the field of order $1000003$ the first seven rows of $V^{-1}C$ have determinant $(36148,922946)$ at $\gamma=37/100$ and $(984160,392658)$ at $-37/100$. The sheets agree at these reductions and $(b_-/b_+)^2=-1$. For a $k$-row square minor the product for the two possible relative signs, before division by the sum and after removing $b_+^k$, is therefore $2^k$ times the square of that minor. The corresponding test for $\Delta$ uses the determinant of $C^\top V^{-1}C$ when the reduced sheet matrices agree. Its values are $(375934,162810)$ and $(956319,845975)$ respectively. Both squared weight ratios reduce to $-1$, so clearing denominators and multiplying over the independent sign choices again gives a nonzero value. These are nonvanishing tests under regular specialization of the algebraic data. They justify neither equality of real sheets nor an arbitrary choice of phase. Nonzero central minors persist on sufficiently small nonnegative shell tests by continuity. A different old boundary spread at order $\delta$ would require a new comparison.
+
+\subsection{Separating finite placements using only exterior phases}
+
+Here the cut is unread. Order the twenty sphere triangles lexically within each of two groups, those avoiding $X$ first. Take the first ten from this group and all five containing $X$. On these fifteen labels multiply the normalized packet by $\exp(\ii x^\top 2(\ell-Ja)/\sqrt J)$ at peak $Ja$. The issue is equality on an open set of real $x$, with phase information retained.
+
+Suppose a regular finite placement contributes, after common factors are removed,
+\begin{equation}\label{eq:placed}
+ F(x)=\int_{\mathbb R^4} w(t)\exp[-x^\top A(t)x/2]\,\dd^4t .
+\end{equation}
+Here $t$ is the new vertex position, $w$ smooth, complex and compactly supported, and $A$ the symmetric inverse block of the negative log Hessian on these phase columns. Assume a regular algebraic branch over the four placement coordinates with the real chart Zariski dense. For distant placements $r=RW$ a released leading block independent of the choice $(R,W)\mapsto(R/c,cW)$, $c>0$, depends on three angular ratios. If algebraic over these ratios, its graph family has algebraic dimension at most three. This is the feature of regular folded shells used below. Applying the comparison requires a common phase convention and the indicated leading forms.
+
+\begin{proposition}[Exterior separation]\label{prop:extsep}
+Write $D_i=\partial_i A$, $D_{ij}=\partial_i\partial_j A$. At generic placements suppose
+\begin{enumerate}
+\item $D_1$ is invertible and every nonzero complex combination of the four $D_i$ has rank at least twelve.
+\item The quadrics $z^\top D_i z=0$ have a common complex solution where the fourteen columns $D_i z,D_{ij}z$ ($i\le j$ for the latter) are independent.
+\end{enumerate}
+Fix a reduced projective algebraic family $Y$ of Lagrangian planes in $\mathbb C^{15}\times\mathbb C^{15}$ of dimension at most three. Allow compact mixtures (with integrable coefficients) of $p(x)e^{-x^\top Bx/2}$ with finite complex measures, bounded polynomial degree and graph $\xi=-Bx$ in $Y$, with $B$ symmetric. Take finitely many generic centers with pairwise distinct $A$ matrices. There are neighborhoods of these centers such that a sum of contributions \eqref{eq:placed} supported there, one per center with at least one nonzero density, cannot equal such a mixture on a real open set.
+\end{proposition}
+
+\begin{proof}
+\emph{A stationary direction outside the competing planes.}
+Their union $Z$ is a closed cone by projectivity of the incidence projection. At fixed $t$ the quadrics have a smooth local zero set of dimension eleven at the stated point. On it $z\mapsto(z^\top D_{ij}z)_{i\le j}$ has surjective derivative there by the fourteen-column condition. Its image contains a Zariski open set by constructibility \cite{stacks}. Hence we can choose the symmetric matrix of these values with positive definite real part, retaining full rank.
+
+We show that $(z,-A(t)z)$ can also avoid $Z$. Stratify the pairs $(t,L)$ for $L\in Y$ by the codimension $r$ of
+$K=\{z:(z,-A(t)z)\in L\}$, working on a regular finite algebraic cover. We may discard strata whose projections are not dense in the placement chart. Along a variation at fixed $L$ and constant rank, differentiate a local section of the intersection and pair it symplectically with any other vector in the intersection. The derivative stays in the fixed plane. Symmetry cancels the derivative of the section coordinate, leaving $\dot A|_{K\times K}=0$. Thus $\operatorname{rank}\dot A\le2r$.
+
+For $r\le5$ the generic fibers over $L$ are zero dimensional by condition 1, so the stratum has dimension at most three and was discarded. For $r=6$ the fiber over $L$ has dimension at most three since all four coordinate variations would contradict invertibility of $D_1$. Thus at generic $t$ at most two parameters of $L$ remain. On the nine-space $K$ the restriction of $D_1$ has rank at least three, leaving at most eight dimensions of zeros. For $r=7$ the eight-space cannot be totally isotropic for $D_1$, leaving at most seven dimensions plus three for $L$. For $r\ge8$ the same bound holds before imposing any equation. The bad incidence therefore covers at most ten dimensions. It misses a relatively open part of our eleven-dimensional set. The stationary direction with positive real Hessian and outside $Z$ continues locally by the implicit function theorem.
+
+\emph{An operator removing the competing family.}
+Choose a homogeneous polynomial $q$ of degree $d$ vanishing on $Z$ but nonzero at the chosen point. We need an operator with highest total degree symbol $q^n$ for some $n$, counting both $x$ and $\partial_x$ with degree one. Simple substitution can leave lower terms.
+
+Let $\mathcal D$ be the polynomial Weyl algebra. Over each plane quotient it by the left ideal generated by the linear equations of the plane with $\xi$ replaced by $\partial_x$. These generators commute by the Lagrangian condition. Order a complementary set of linear coordinates first and the generators last. Commuting two factors costs only a scalar. Ordered monomials form a basis by passage to symbols, and those ending in a generator span exactly the ideal. Consequently the filtered pieces are vector bundles in local frames over $Y$ with graded pieces the homogeneous polynomial functions on the planes. On a graph the class of $1$ acts on $e^{-x^\top Bx/2}$ since $\partial_x+Bx$ kills it.
+
+The associated graded of the filtered global sections injects into the sum of the sections of these graded pieces by left exactness. This sum is the ring of regular functions on the plane incidence, finite as a module over $\mathbb C[x,\xi]$ by proper direct image \cite{stacks}. The degree is bounded on a finite chart cover. In a finite direct sum take the tuple $u$ of classes of every monomial $x^\alpha$ up to the allowed degree $m$. The cyclic module $\mathcal D u$ with the induced filtration thus has finitely generated associated graded, killed by $q$ since the incidence is reduced. Lifting homogeneous generators to $P_j u$ and subtracting top symbols successively expresses each element of filtered degree $l$ as $Q u$ with $\deg Q\le l+c$, where $c$ bounds the degree excess of the finitely many lifts.
+
+An ordered lift $Q_0$ of $q$ raises induced degree by at most $d-1$. Hence $Q_0^n u=Qu$ with $\deg Q\le m+n(d-1)+c<nd$ for $n>m+c$. The difference annihilates all the polynomial Gaussians and passes under the compact integral. Project onto the parity of its leading symbol under simultaneous reflection of $x,\partial_x$, and if odd multiply on the left by a linear coordinate nonzero at $z$. We obtain an even operator $P$ of degree $2k$ with nonzero leading symbol at $(z,-A(t)z)$. For an empty competing family use the identity.
+
+\emph{Detecting a local density.}
+Choose a point $s$ with $w(s)\ne0$, its continued direction $z$, and the operator there. The patch can be fixed small enough in advance that for $a_z(t)=z^\top A(t)z$,
+$\Re(a_z(t)-a_z(s))\ge c_0|t-s|^2$ throughout, uniformly for such $s$. Entire continuation and $t=s+v/\sqrt\lambda$ give
+\[
+ \lambda^{2-k} e^{\lambda a_z(s)}(PF)(\sqrt{2\lambda}\,z)
+ \ \longrightarrow\
+ 2^k w(s)\,\operatorname{symb}_{2k}P(z,-A(s)z)
+ \int_{\mathbb R^4} e^{-v^\top a_z''(s)v/2}\,\dd^4v\ne0 .
+\]
+The positive real part gives domination and a nonzero Gaussian integral. Lower degrees vanish in this scaling.
+
+\emph{Separating the patches.}
+Before choosing weights, take a real open ball of $v$ separating the finitely many central quadratic values. Shrink the patches and ball so the ranges of $a_v$ lie in disjoint closed discs. If equality held, applying $P$ would give a zero sum of entire functions. On $x=\sqrt{2\lambda}\,v$ each term has polynomial multiplier $\sum_l\lambda^l p_l(t,v)$ by parity. Integrate against $e^{\lambda\zeta}$ on the positive half-line for $\Re\zeta$ sufficiently negative. Each transform
+\[
+ \int\sum_l\frac{l!\,p_l(t,v)}{(a_v(t)-\zeta)^{l+1}}\,\dd^4t
+\]
+is holomorphic off its disc and vanishes at infinity. Their sum vanishes on the connected complement. Each therefore extends across its disc by the negative sum of the others and vanishes by Liouville's theorem. Expansion at infinity gives all Taylor coefficients of each original term at $\lambda=0$ up to nonzero factors. Thus each $PF$ vanishes on a real open set, contradicting the complex-direction test.
+\end{proof}
+
+\paragraph{Checks on the exterior block.}
+These rank conditions have finite algebraic tests. For condition 1 evaluate all 455 principal minors of size twelve of $\sum u_i D_i$ at $(a,b,c,1)$ with nonnegative integers $a+b+c\le12$. Invertibility of the square evaluation matrix proves that the minors span the homogeneous forms of degree twelve. This excludes every nonzero complex direction, including those at infinity, under valid specialization.
+
+For condition 2 solve $H X=L$ for the phase columns $L$ in the truncated ring modulo $\epsilon^3$ for the Hessian along each coordinate and pair sum. The second coefficient solves $H_0 X_2=-H_1 X_1-H_2 X_0$. Polarization gives the mixed derivatives. Restrict $z$ to its first five components. Four homogeneous quadrics in five variables have a nonzero common complex zero by projective dimension. Products of the quadrics and the first four-column Jacobian minor by complementary monomials span all 495 forms of degree eight in the replay. Thus this minor is nonzero at every such point and Euler's identity permits $z_5=1$.
+
+Multiply the four affine equations by all monomials through degree three. Among the 126 monomials through degree five the replay selects 110 pivots, leaving 16 including $1$. Reduce the products of these 16 by each coordinate to matrices $W_j$, with $W_5=I$. At any common zero the nonzero row of monomial evaluations is a left eigenvector with eigenvalues $z_j$. Replace each entry of the first fourteen rows of the fourteen columns in condition 2 by its linear expression in $W_j$. A scalar left null row tensored with the evaluation row would kill this $224$-square block. Its determinants at the two reductions above are $(77250,515068)$ and $(640199,543859)$. This argument needs only the selected invertible subsystem. Transfer to a physical chart requires regular denominators and a consistent algebraic branch.
+
+\subsection{When a continuum has the same phase value}\label{sec:contfilter}
+
+The disjoint discs in Proposition~\ref{prop:extsep} are sufficient for finite patches. A different test uses derivatives in the fifteen exterior phases. It allows infinitely many other stationary points at the same scalar value. The support inequality below concerns \emph{all} remaining matrices and is open for the unmodified subdivision.
+
+Keep a regular patch with $w(s)\ne0$ and $A_0=A(s)$. After the operator $P$ of Proposition~\ref{prop:extsep} removes the competing family, suppose the remainder consists of this patch and finitely many smooth compactly supported charts of the smooth affine part of one irreducible four-dimensional graph variety $\mathcal X$. Require full complex tangent rank on the charts, no untreated integration boundary and bounded polynomial degree in the sources. On the selected patch the original prefactor is just $w$. Include the cutoff transition in the other supports, none containing another copy of $A_0$.
+
+\begin{proposition}[A supporting direction with ties]\label{prop:tied}
+Choose $z$ with nonzero leading symbol of $P$ at $(z,-A_0 z)$. Write $B=A-A_0$, $a=z^\top Bz$. Assume
+\begin{enumerate}
+\item $a$ is stationary at $s$ with $\Re a''(s)>0$ and $\Re a\ge0$ on all other supports.
+\item In the projective closure of $\mathcal X$ the only plane containing $(z,-A_0 z)$ is the graph of $A_0$.
+\end{enumerate}
+Then a fixed finite order of exterior differentiation suffices to recover a nonzero multiple of $w(s)$ from the exact leading function. No isolation of the other critical values is required.
+\end{proposition}
+\begin{proof}
+The invertible Hessian isolates $A_0$ in the algebraic critical set of $a$ on the smooth graph chart. Let $\mathcal C$ be the projective closure of the other critical components. It misses $A_0$ by the local isolation and finiteness of the components. The set of $u$ with $(z,-A_0z-u)$ on some plane in $\mathcal C$ is closed by proper projection and misses zero. Choose a polynomial $p$ vanishing there with $p(0)=1$. Then $p(Bz)$ vanishes at every other critical point.
+
+On the remaining compact supports there exist smooth $c_i$ and an integer $L\ge1$ with
+\[
+ p(Bz)^L=\sum_i c_i\,\partial_i a .
+\]
+Indeed on affine opens of the smooth chart away from $A_0$ take four regular tangent fields spanning the tangent space. The Nullstellensatz puts a power in the ideal of their derivatives of $a$. Convert to the chart derivatives by the invertible complex tangent map, take a common exponent on a finite cover and use a smooth partition of unity.
+
+Let $F_{\rm all}$ be the complete profile in this comparison and $d$ the total degree of $P$. Form
+\[
+ G_n(y)=n^{-d/2} e^{n y^\top A_0 y/2}(P F_{\rm all})(\sqrt n\,y),\qquad
+ T_n=[p(-\partial_y/n)^m G_n](z) .
+\]
+The residual integrands are $r_n(t,y)e^{-n y^\top B y/2}$ with fixed polynomial degree and every fixed derivative of $r_n$ bounded on compact sets by $O(n^b)$ for some common $b\ge0$. On the selected patch $b=0$ suffices and the limit of $r_n$ is $w(t)\operatorname{symb}_d P(y,-A(t)y)$.
+
+To retain all derivative contractions, apply $p(\partial_u)^m$ at $u=0$ to
+\[
+ e^{u^\top Bz-u^\top B u/(2n)}r_n(t,z-u/n).
+\]
+This is the translation formula after removing $e^{-na/2}$. A term of order $n^{-l}$ relative to the prefactor uses at most $2l$ derivatives of $p^m$ at $Bz$. Choose an integer $N>b+2$ and $m\ge(L+3)N$. Terms with $l\ge N$ give $O(n^{b-N})$ on the other supports. For $l<N$ at least $m-2l$ powers remain. Integrate by parts $N$ times using the ideal identity above against $e^{-na/2}$. Each step gains $2/n$ and costs at most $L+1$ powers, including a possible derivative of the remaining power. Compact support and $\Re a\ge0$ again give $O(n^{b-N})$.
+
+At $s$ the leading multiplier is one. Quadratic domination and $t=s+v/\sqrt n$ give
+\[
+ \lim n^2 T_n=w(s)\operatorname{symb}_d P(z,-A_0z)
+ \int_{\mathbb R^4}\exp[-v^\top a''(s)v/4]\,\dd^4v\ne0 .
+\]
+Entire continuation of the residual compact profiles justifies this use of a complex direction from exact real data.
+\end{proof}
+
+\paragraph{Checking the uniqueness of the plane.}
+Condition 2 can be arranged at generic centers along with the local Hessian condition if the projective plane curve $\det(u_1D_1+u_2D_2+u_3D_3)=0$ is smooth. The exterior checks multiply its three degree-fourteen partials by all degree-26 monomials. The span has the full dimension 861 in degree 40 at both reductions. This excludes a common projective zero under valid transfer. It supplies no global supporting inequality.
+
+Here are the extra details of the incidence count. Replace $Y$ in Proposition~\ref{prop:extsep} by the four-dimensional projective graph closure and omit the identical plane $r=0$. For $1\le r\le5$ only finitely many $K$ occur at generic $t$. No proper $K$ contains an open part of the smooth eleven-dimensional cone. Otherwise a fixed nonzero covector annihilating $K$ would lie in the span of the $D_i z$ throughout that part. For any chosen coefficients producing this covector the solution space has dimension at most three by the rank bound. Allowing four coefficients reaches at most seven.
+
+For $r=6,7$ the fiber over a plane has dimension at most three by invertibility of $D_1$. Thus at generic $t$ at most three parameters of planes occur. For $r=7$ the previous bound suffices. For $r=6$ the restriction of $D_1$ has rank at least three, giving an irreducible quadratic. Some other restriction is independent. Otherwise a three-dimensional space of combinations vanishes on $K\times K$ and has rank at most twelve. Its intersection with the first three directions contains a projective line, impossible in a smooth plane curve of degree fifteen by intersection with the residual factor. Two equations now leave at most seven dimensions.
+
+For $r=8$ a seven-space $K$ cannot be totally isotropic for all first three forms. Otherwise the matrices in a basis starting with $K$ have zero leading block and a $7$ by $8$ off-diagonal block. Some nonzero combination has this rectangular block of rank at most six. Indeed either the linear map to rectangles has a kernel, or its projective plane meets the rank-at-most-six locus of codimension $(7-6)(8-6)=2$ by projective dimension. The resulting symmetric matrix has a kernel vector in $K$. Its adjugate is zero or proportional to the square of this vector, making all three determinant derivatives zero. Thus one quadratic cuts the dimension to at most six, plus four for the planes. For $r\ge9$ the same count holds directly. This proves the uniqueness claim by excluding at most ten dimensions in each case. It concerns planes, so distinct placements with the same matrix still require a multiplicity check.
+
+\paragraph{A continuous tie in a polynomial example.}
+For a direct check of the argument use five source coordinates, $z=e_1$, $s=0$, $t\in\mathbb R^4$, $S=t^\top t$ and
+\[
+ B(t)=\begin{pmatrix} S(1-S)^2&t^\top\\ t&t_1^2 I_4\end{pmatrix}.
+\]
+Add a common sufficiently large positive scalar matrix $A_0$ on a compact ball containing $S=1$. The central Hessian of $a$ is $2I_4$, yet a whole three-sphere has both $a=0$ and $\dd a=0$. With $U(u)=\sum_{i=2}^5u_i^2$ the polynomial $p=1-4U+3U^2$ obeys $p(0)=1$ and
+\[
+ p(Bz)=(1-S)(1-3S)=\frac{t^\top\partial_t a}{2S}\quad(S>0).
+\]
+This proves the required ideal identity directly away from the center. The finite filter isolates the central density for smooth compact weights. This example tests the argument without any hypothesis about a spin foam.
+
+\clearpage
+\paragraph{A test allowing some smaller real parts.}
+There is also a sufficient criterion using derivatives of increasing order. On the other supports one now needs only compact matrix sets and finite complex coefficient measures of bounded polynomial degree. Keep the local stationary direction and Hessian, choose $\Lambda>0$ bounding $\|B\|$, and put $D=|t-s|^2$ locally and $D=1$ elsewhere. Suppose a polynomial $p(u)=1+O(|u|^3)$, a positive rational $\epsilon$ and $c>0$ satisfy, on these sets for every complex $u$,
+\begin{equation}\label{eq:globalfilter}
+ \Re a+\frac{|u-Bz|^2}{\Lambda}-2\epsilon\log|p(u)|
+ \ \ge\ c\big(D+|u-Bz|^2\big).
+\end{equation}
+Use $+\infty$ on the left at a zero of $p$. This replaces both support conditions of Proposition~\ref{prop:tied}. Take $m=\epsilon n$ integral. The same limit follows by an exact integral for the translated prefactor above,
+\[
+ \int_{\mathbb C^{15}} p(Bz-\sqrt{\Lambda/n}\,\bar h)^m
+ r_n(t,z+h/\sqrt{\Lambda n})\,
+ e^{-h^\top B h/(2\Lambda)} e^{-|h|^2}\,\frac{\dd^{30}h}{\pi^{15}} .
+\]
+Indeed normalized complex Gaussian moments of $h^\alpha\bar h^\beta$ equal $\delta_{\alpha\beta}\alpha!$. Pairing equal powers in the generating translation gives the formula, with angular coefficient extraction justified by the bound $e^{-|h|^2/2}$ times a polynomial for fixed $n$. Restoring $e^{-na/2}$ and using \eqref{eq:globalfilter} bounds the modulus by $O(n^b)(1+|h|)^k e^{-cnD/2-c\Lambda|h|^2/2}$ for fixed $k$. This suppresses the rest. Locally at scale $n^{-1/2}$ the polynomial power tends to one because the first two derivatives vanish. Dominated convergence gives the stated limit.
+
+\paragraph{A simpler sufficient condition.}
+Suppose initially $\Re a\ge0$ on the other compact supports. It suffices that the vectors $Bz$ there with $\Re a=0$ admit a polynomial $q$ with $q(0)=1$ and $\sup|q|<1$ on this set. Indeed $p=1-(1-q^k)^3$ has the prescribed flatness at the origin and modulus strictly below one near these vectors for large fixed $k$. For no ties use $p=1$. Locally $\Re a\ge c_0|t-s|^2$, $|Bz|\lesssim|t-s|$ and $\log^+|p(u)|\lesssim|u|^2$, so small $\epsilon$ suffices. Elsewhere the logarithm gives strict slack near the ties at $u=Bz$. Off that neighborhood the unperturbed left side is uniformly positive on bounded sets and grows quadratically at infinity. This proves \eqref{eq:globalfilter}, with slack on the other supports persisting under small matrix perturbations even into $\Re a<0$.
+
+For example, if the compact tie vectors are real and avoid zero, take $q(u)=1-\alpha\sum u_i^2$ with small $\alpha>0$. Avoidance alone is insufficient over $\mathbb C$. On a complex circle about zero the average of any polynomial equals its central value. Likewise averaging $e^{-x^\top(A_0+\zeta D)x/2}$ over $|\zeta|=1$ gives $e^{-x^\top A_0x/2}$ for any symmetric $D$. This is an obstruction to a general mixture argument. It does not identify such a circle on the physical contour.
+
+\paragraph{Scope.}
+The operator tests concern leading functions with exact phase information. A second copy of the same matrix can contribute the opposite coefficient. The supporting inequality, multiplicities, singular sectors and the representation of the whole real support require independent control. No assertion about the unmodified amplitude at zero source or a continuum refinement law follows.
