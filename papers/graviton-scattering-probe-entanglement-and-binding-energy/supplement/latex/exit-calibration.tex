@@ -82,9 +82,8 @@ The multiplier on radial degree $n$ is $1$ at zero, vanishes for $1\le n\le85$ a
 Applying the dilation identity before estimating the tail avoids a large factor from the signed weight.
 \end{proof}
 
-\paragraph{When is the reference the Einstein tree?}
-A sufficient comparison uses the same clamped covariance on both sides. At zero the first constrained multipliers vanish because the marks annihilate every flat motion. In the fourth stationary value the third-order leg corrections therefore cancel by the linear equations, and the second-order legs require only the tangent and acceleration of the constraint. The reader construction gives those of $Zy=0$, including the acceleration of $y$ itself. Suppose the prepared reference adds a centered Gaussian coordinate $Zy/\theta$ of covariance $\Gamma$ and the linear slopes of its pairs in this coordinate are $\theta d_{ij}$. Integrating the linear pair terms by Gaussian completion adds
-$\sum_{ij|kl}d_{ij}^\top\Gamma d_{kl}$ to the fourth tree. Indeed the only tree connecting two moving clusters on this coordinate has two pairs, since the stationary singleton vanishes along the family. If this addition is $o(h^2)$ and the prepared tree has the claimed limit, the identification follows. Checking this comparison and the moving bounds on the \emph{same} family is essential. The potentially large signed weights give no sampling efficiency estimate.
+\paragraph{Which reference is recovered?}
+The count fixes an exit reading. The positive preparation of Appendix~\ref{sec:weaklimit} charges minimum extensions using interior spins too. Section~\ref{sec:slicetransfer} derives the correction between these two comparisons. We first give the identity needed to evaluate it.
 
 \paragraph{Why the held coordinate matters.}
 One can instead start in the fixed-$d$ chart of Input~\ref{in:moving}. There the actual cap $y=y(d,z)$ also moves transversely. Write $P_I=Q_I(y(d,z))$ and now take primes, $G$ and first legs in that chart. At fixed $d$ the cubic subtraction must include $-\sum_{i|jk}P_{jk}'[v_i]$ in addition to the three mark terms and the phase term. To see the equivalence, subtract $\sum t_i t_j P_{ij}+\sum t_i t_j t_k P_{ijk}$ from the sourced phase and first solve its transverse equations at fixed $p$. The reduced value has no terms of degrees one through three, identically along the graph. Its remaining derivative in $p$ starts at degree four. Since the two graph coordinates are locally invertible, reparametrize the solution as a formal series to hold $d$ fixed. It still solves the transverse equations through degree three, and the positive-degree change of graph coordinate cannot change the first surviving fourth. Direct substitution at fixed $d$ consequently gives
@@ -101,7 +100,7 @@ Indeed the second stationary legs are $G^{-1}f_{ij}$, and their quadratic cost c
 \clearpage
 \subsection{Sensitivity to local changes of the late detectors}
 
-Here is a stability criterion for that comparison. On bounded-overlap patches of bounded size add to either late germ a sum of local spin functions with coefficients $O(h L^{-a})$, $a>1/2$. Require uniformly bounded derivatives through third order and vanishing value and gradient on every nearby local flat fit. Keep Input~\ref{in:calibrate} for the changed germs. The pairs and $W$ are unchanged. Recompute the triple terms with the new Hessians.
+We first test the stability of the fixed-reader value $F(0)$. On bounded-overlap patches of bounded size add to either late germ a sum of local spin functions with coefficients $O(h L^{-a})$, $a>1/2$. Require uniformly bounded derivatives through third order and vanishing value and gradient on every nearby local flat fit. Keep Input~\ref{in:calibrate} for the changed germs. The pairs and $W$ are unchanged. Recompute the triple terms with the new Hessians.
 
 At the reference let $S(z)$ be the spin readings, $N$ the stack of patch restrictions projected orthogonally off the tangent spaces of the local fits, and put
 \[
@@ -232,4 +231,59 @@ Each order costs at most $P^{160}$ with an extra $P^{80}$ per mark and $P^d$ for
 \paragraph{Constructing the evaluation list.}
 One explicit choice uses $m=280$, $\rho=P^{-45}$ and $R=P^{4.99}$. Take nets in $K$ and in the closed complex $\rho$-ball, each of radius $\rho/(128m)$, and a net of radius $R/(128m)$ on the circle $|\lambda|=R$. Form the products $\lambda(u+w)$ and take both real and imaginary evaluations. To verify the norm bound, normalize $\|v\|_A=1$ and take a maximizer with $|\lambda|=R$. At fixed $\lambda,u$, the polynomial in $w$ has modulus at most $(1+2/m)^m\le e^2$ on the ball of radius $(1+2/m)\rho$. This follows along each complex line by the maximum principle applied to the reversed polynomial. Rounding $u,w$ changes their sum by at most $\rho/(64m)$. Along this segment Cauchy's estimate on discs of radius $\rho/m$ bounds the change of value by $e^2/64$. At the rounded point apply the same estimate in $\lambda$, for a further change of at most $e^2/128$. The modulus remains greater than $1/\sqrt2$, proving the required factor two for the real rows.
 
-The fit uses geometry and empty moments, with no density derivatives in the measurement. Its dimension can be enormous. The uniform signed estimates, the thickened analytic chart and identification of the reference interaction still need verification on a common family.
+The fit uses geometry and empty moments, with no density derivatives in the measurement. Its dimension can be enormous. Its use requires the uniform signed estimates and the enlarged analytic domain on the same geometry. Neither method gives a sampling efficiency bound.
+
+\clearpage
+\subsection{Matching the prepared Einstein interaction}\label{sec:slicetransfer}
+
+The measured spin coordinate $p$ and the common displacement $d$ agree up to reparametrization on the flat graph. Off it they can give different stationary fourths. We now identify the tree at fixed $d$ by varying the positive preparation. This will also give a formula for correcting the measured result.
+
+\paragraph{Comparison on one family.}
+Take $J=P^{4000}$ and the separated fourth of Propositions~\ref{prop:zeroweight} and~\ref{prop:noextra} on the uncut pair. At each mesh keep all data except the displacement cost fixed, including the packet, phases and four bare germs. Use the prepared stationary comparison and the current and inverse bounds below for each fixed cost $sb$ in place of $b$, $1\le s\le2$, as in Appendix~\ref{sec:weaklimit}. For the broader state require Proposition~\ref{prop:calibrated} or the estimates of Section~\ref{sec:emptyfit} on this same family. Write $C_*$ for the corresponding normalized signed count, $C$ or the fitted version. Then
+\begin{equation}\label{eq:sliceanswer}
+ \frac{C_*/\theta^2-\Delta}{h^2}\ \longrightarrow\ \E .
+\end{equation}
+The correction $\Delta$ below uses derivatives of the calibration functions. No interior displacement is measured. The two sets of estimates must still hold together.
+
+\paragraph{The two motion terms.}
+Use the actual clamped readings $c$ of both copies and $d=(w_++w_-)/2$ of Appendix~\ref{sec:counted}, completed by the linear projection $x$ onto the kernel of their differential along the paired motion lifts. Put $e=(w_+-w_-)/2$. In log phase per $J$ the cost is
+\[
+ -sb(c^\top c/2+d^\top d+e^\top e).
+\]
+The uncharged Hessian, the mark gradients and $e'$ kill the lifts. Thus with $E=e'_x$ and $H$ the uncharged regular negative Hessian, the negative Hessian has blocks
+\[
+ H+2sbE^\top E,\qquad sbI,\qquad 2sbI .
+\]
+All first legs $Y_i$ lie in $x$. Let $R_s$ invert the first block. Form the currents $j_{ij}=\phi_s'''[Y_i,Y_j,\cdot]+m_i''Y_j+m_j''Y_i$ with the charged phase in this chart. Write $D_c,D_d$ for the sums over the three pairings of bilinear products of the respective current components. Let $A$ be the fourth contact including mark terms plus the three regular exchanges using $R_s$. The full prepared stationary coefficient and the bare coefficient at fixed $d=0$ with only the clamp at $b$ are respectively
+\[
+ T_s=A(s)+\frac{D_c(s)}{sb}+\frac{D_d(s)}{2sb},\qquad
+ \mathcal F_d=A(0)+\frac{D_c(0)}b .
+\]
+Indeed the clamp is exactly quadratic in $c$, and holding $d$ fixed in the broad state leaves $e$ uncharged too.
+
+\paragraph{Control at positive cost.}
+Changing from straight coordinates to these readings adds $sb\,c''[Y_i,Y_j]$ and $2sb\,d''[Y_i,Y_j]$ to the two motion currents, with reading derivatives in straight coordinates. Terms accelerating a test leg cancel by the first-leg equations. The remaining term pairs minus the negative Hessian with the inverse chart acceleration, which is minus the reading acceleration lifted along motions. This explains both plus signs.
+
+The finite owner stencils and \eqref{eq:costnorms} give $\slO(b L^8)$ globally and $\slO(b L^{-12})$ on a detector patch missing both waves, including its collar. These fit the bounds of Appendix~\ref{sec:weaklimit} and \eqref{eq:windowchange}. The common current costs $\slO(L^{-42})$ and the clamped component off the compact patches costs $\slO(L^{-167/4})$. On each compact patch the complementary currents cost $\slO(L^{-71/2})$ and $\slO(L^{-197/4})$ in either order. The scalar covariance preserves the orthogonal splitting. Hence
+\[
+ |D_c|+|D_d|\slk L^{-167/2}+L^{-339/4}=o(bh^2),\qquad bh^2=c_0L^{-83}.
+\]
+The prepared comparison \eqref{eq:fourmain} gives $T_s/h^2\to\E$, so $A(s)/h^2\to\E$ and $D_c(s)/(bh^2)\to0$ for each such $s$.
+
+\paragraph{Continuing the regular coefficients.}
+The regular spin inverse with the packet in Appendix~\ref{sec:weaklimit} gives $\|ER_0E^\top\|\slk M^3$ since $E$ uses bounded spin rows. The full regular inverse and the jets through fourth order have fixed polynomial bounds. Use
+\[
+ R_s=R_0-2sbR_0E^\top(I+2sbER_0E^\top)^{-1}ER_0 .
+\]
+For $|s|\le L^5$ the middle perturbation is $\slO(L^{-5})$. Thus $A(s)/h^2$ and $D_c(s)/(bh^2)$ are holomorphic there with bound $L^B$ for some fixed $B$, by finite contractions in polynomial dimension with phase jets affine in $s$. Choose a fixed $n$ with $5(n+1)>B$. Cauchy's estimate makes the error of Taylor truncation at degree $n$ uniformly $o(1)$ on $|s|\le2$. Interpolate the polynomials at $n+1$ distinct fixed points of $[1,2]$. The weights for evaluation at zero are fixed and sum to one. Both limits therefore hold at zero, proving $\mathcal F_d/h^2\to\E$. Only regular coefficients were continued. Positive pointwise limits alone would fail for $1/(1+Ls)$.
+
+\paragraph{From the measured slice to the internal one.}
+Return to the fixed-$d$ formula following Proposition~\ref{prop:calibrated} at the reference with $R=G^{-1}$ including the clamp. Set $j_{ij}=f_{ij}+P_{ij}'$. Subtracting the same expansion with all $P_I=0$ cancels the direct fourth contact and gives
+\[
+ \begin{split}
+ \Delta=F(0)-\mathcal F_d
+ &=-\sum_{ij} P_{ij}''[v_k,v_l]-\sum_{ijk|l}P_{ijk}'[v_l]\\
+ &\quad+\sum_{ij|kl}\big(f_{ij}^\top Rf_{kl}-j_{ij}^\top Rj_{kl}\big).
+ \end{split}
+\]
+Now $C_*/\theta^2=F(0)+o(h^2)$ proves \eqref{eq:sliceanswer}. There is no fourth measured input to $\Delta$, though differentiating the triple can require a mixed fourth derivative of the phase. The uncorrected signed count has the same limit exactly when $\Delta=o(h^2)$. Neither its smallness nor the ordinary pooled cumulant follows from this argument.
