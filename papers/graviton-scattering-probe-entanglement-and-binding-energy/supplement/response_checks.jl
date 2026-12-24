@@ -560,6 +560,50 @@ end
     @test 15 - 55//3 < 0 && 2000 - 10 - 55//6 > 0
 end
 
+# Independent face shifts. Inputs are separately normalized S, not amplitudes.
+function rim_prediction(x, q, a, b, lower, upper, shifted)
+    axes(q) == axes(a) == axes(b) == axes(shifted) || throw(DimensionMismatch())
+    y = 2-x
+    z = x-1
+    correction = sum((q[i]-y*a[i]-z*b[i])*(shifted[i]-lower) for i in eachindex(q))
+    y*lower + z*upper + correction
+end
+
+@testset "Unrestricted rim types from one extra shift per face" begin
+    T = Rational{BigInt}
+    for n in 1:6
+        e = Matrix{T}(I,n,n)
+        a = T[(-1)^i*i//(2n) for i in 1:n]
+        b = 2a-round.(Int,2a)
+        # A bilinear polynomial with complex mixed and diagonal terms.
+        L = [(1+im*i)*(big(1)//(n+i)) for i in 1:n]
+        H = [(i+j+im*i*j)*(big(1)//(n+i+j)) for i in 1:n,j in 1:n]
+        Q(v) = transpose(v)*H*v
+        affine(x,v) = 4im + x*(2-im) + transpose(L)*v
+        S(x,v) = affine(x,v) + Q(v)
+        D = [S(1,a+e[:,i])-S(1,a) for i in 1:n]
+        @test D-L == 2H*a+diag(H)
+        @test 2S(1,a)-S(2,2a) == 4im-2Q(a)
+        signs = [T[s...] for s in Iterators.product(ntuple(_->(-1,1),n)...)]
+        for v in signs
+            # Extract the full weighted diagonal without summing n error bounds.
+            cross = sum(transpose(u.*v)*H*u for u in signs)/length(signs)
+            @test cross == transpose(v)*diag(H)
+            @test transpose(v)*(D-L) == (Q(a+v)-Q(a-v))/2+cross
+            x = 7//5
+            q = v+a/3
+            predict(f) = rim_prediction(x,q,a,b,f(1,a),f(2,b),[f(1,a+e[:,i]) for i in 1:n])
+            @test predict(affine) == affine(x,q)
+            r = q-(2-x)*a-(x-1)*b
+            @test predict(S)-S(x,q) == (2-x)*Q(a)+(x-1)*Q(b)+transpose(r)*(D-L)-Q(q)
+        end
+        # Each shift tends to zero, yet the simultaneous shift has unit effect.
+        @test sum(fill(1//n,n)) == 1
+    end
+    @test 4010+520-6000+10 == -1460
+    @test_throws DimensionMismatch rim_prediction(1,[1],[1],[1],0,0,[1,2])
+end
+
 @testset "one exit efficiency and the normalized fourth" begin
     # Two possible records, only the singleton ket derivatives nonzero.
     # The first three contractions vanish, while the fourth survives.
