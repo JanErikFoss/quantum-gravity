@@ -764,3 +764,66 @@ Indeed $O(M^2)$ errors still sum to $o(1)$. Align signs on the real or imaginary
 
 \emph{Why cubic data matter.}
 Take $u\sim\pi$ uniform on $[-1,1]$ and four independent standard normals $x_i$, independent of $u$. Read $u$, mark $x_i$ and weight by $\exp[\ii\theta u(\pm h^2 x_1x_2x_3+q x_4)]$. Integrating $x_1,x_4$ gives the same positive empty law for either sign. Proper mixed moments vanish after averaging by symmetry. The first surviving term gives $S=\mp q\,\pi(u^2)+o(1)$ by Gaussian moments. This example concerns local integrals only.
+
+\clearpage
+\paragraph{Which detector changes can affect rounding?}
+Under the joint wave hypotheses of Sections~\ref{sec:nearestpalette} and~\ref{sec:pairorders} the following estimates hold uniformly for bounded errors:
+\[
+ H_2(q)/h^2=\slO(P^{-41/3}),\qquad
+ (\widetilde H_1(q)-H_1(q))/h^2=\slO(P^{-23/6}).
+\]
+Here we may add to either or both late raw marks sums of uniformly bounded analytic germs on fixed interior spin patches of bounded overlap, for instance products of two deficits. Each germ and its first derivative must vanish on every nearby local flat fit. Use a uniform analytic radius and the same local residual minors, bounded extensions and signed reduction, with fixed weights of maximum $\slO(h)$ and two-norm $\slO(P^{55/12})$. Keep the preparation and the empty normalization fixed. Such changes leave $V,H_2$ exactly unchanged. Thus all differences between scales and rounding choices agree to $o(1)$. This is a statement about differences in \eqref{eq:pooled}. The common offset and the original linear slope remain open.
+
+\emph{The oscillation of the rim rows.}
+Use the notation of Section~\ref{sec:nearestpalette}, $\eta=P^{-9/2}$, and subscript zero for reference. On the physical support $\|DRK^\top\|\lesssim1$ by the missing-angle proof since the interior equations of $RK^\top$ have bounded force. In the transport of Section~\ref{sec:aperturecheck},
+\[
+ KT=K_0+E D_0,\qquad \|E\|\slk P^{-5}.
+\]
+Free the rim spins as link data in the star calculation. The mixed link reaction gives $(K'_s+K_s T'_s T_s^{-1})Q_j=0$ for the contribution of vertex $j$ on its local fits. Here $K_s$ denotes the rim row, with $T'_sT_s^{-1}$ the transport generator. Indeed the rim reaction on the moving lift vanishes throughout the local family, by fixed ends or cancellation of a common end. Differentiate it along a fit and interchange the two phase derivatives. The derivative of the lift supplies the interior acceleration in the generator. Factor the complement through $D_s$, with norm bounded by the maximum velocity by bounded overlap. Integrate using $D_s T_s=U_sD_0$.
+
+Write $u_i=(I+NA)^{-1}(b_i+Na_i)$ as in Section~\ref{sec:pairorders}. Pullback gives
+\[
+ Ky_i-K_0y_i(0)=K_0R_0D_0^\top(a_i-Au_i)+E u_i .
+\]
+Here $u_i=\slO(\eta)$ and $A=\slO(P^{-5})$. The incident $a_i$ vanish. For a late $a_i$ its linear radial coefficient costs $\slO(P^{-5})$ and is localized, with remaining sum $\slO(P^{-10})$ by Cauchy. On a localized unit row $a$ write $D_0^\top a=G_0z+F$ as there. The particular $z$ misses the rim, $R_0F$ has loss norm $\slO(\eta)$ and its collar force is negligible. Hence $\|K_0R_0D_0^\top a\|\slk\eta$ by the same missing angles.
+
+Thus $a_i^q=q^\top K y_i$ varies by $\slO(\eta)$ since $\|q\|=O(M)$. Also $KRK^\top$ varies by $\slO(P^{-5})$ by inserting the transported row twice in the inverse formula, using bounded $N$ and $D_0R_0K_0^\top$. Hence $c$ varies by $\slO(P^5)$. Both centered sums for $H_2$ now cost $\slO(P^{-23})$ since a centered pair costs $\slO(P^{-14})$.
+
+\emph{Which terms matter?}
+Write $\Delta$ for the change and set $x=RK^\top q$. Denote the added Hessian by $\mathcal A_i$. At fixed internal motion put
+\[
+ l_i=\tfrac12\operatorname{tr}(\mathcal A_iR),\quad
+ t_{i;jk}=\mathcal A_i[y_j,y_k],\quad r_{i;j}=\mathcal A_i[x,y_j].
+\]
+Then, summing over the changed slot $i$, the other slot $j$ and the remaining unordered pair $\{k,l\}$,
+\[
+ \Delta H_1=\sum_{i,j}\big\{[l_i,a_j^q,B_{kl}]
+ +\operatorname{Cov}_\pi(t_{i;kl},a_j^q)
+ +\operatorname{Cov}_\pi(r_{i;j},B_{kl})\big\}.
+\]
+At order $\theta$ the quadratic insertion $s_i \mathcal A_i[X,X]/2$ under Gaussian translation by $\sum_j s_j y_j$ adds the singleton $l_i$ and triples $t_{i;jk}$. The additional translation $\theta x$ gives the only new rim term at order two, a pair $r_{i;j}$. Indeed the insertion is interior and its Hessian kills null lifts. Two quadratic changes together leave no room for a rim factor at this order. Expand \eqref{eq:pooled} to obtain the three terms.
+
+\clearpage
+\paragraph{Controlling the linear change.}
+Write $\mathcal A_i=D^\top Z_i D$. Its tangent slots vanish by differentiation along fits. The local minors therefore give $\|Z_i\|\slk h$ by bounded overlap. On the straight segment to a real center $\|Z_i'\|\slk hP^{-10}$ since only relative edges enter, with increments $\slO(P^{-10})$ by Section~\ref{sec:broadtube}. With $\mathcal N=DRD^\top$ we claim
+\[
+ l_i=\tfrac12\operatorname{tr}(Z_i\mathcal N),\qquad
+ |l_i-l_i(0)|\slk hP^{10}.
+\]
+
+\emph{Trace estimate.}
+First fix profiles and take a fixed real section. Then $\|R\|_*\slk M^4$ in trace norm. To see this, on the right singular subspace $F$ for $[a,2a)$, $a\ge1$, take $W=R|_F/\sqrt a$. Its norm is $\slO(M^{3/2})$, its full force bounded by the dual projection and its loss norm bounded by testing. Reconstruct as in \prev{}, Appendix D, with the same uniform local inverses on the small real deformation. The profile samples stay fixed throughout this step. The two consistent metric maps have norm $\slO(M^{3/2})$ and bounded angle maps, for the sum below the free future and the difference extended by zero across both caps.
+
+Use the causal second difference of \prev{}, Appendix F, at radius $cM$. Modulo strain each metric is the sum of its smoothing and the convolution of its hinge curvature with a kernel bounded by $C|x|^{-2}$ out to $CM$. Indeed average the second difference along timelike $v$ against a scaled smooth bump. Integrating the two $v$ factors against $\min(t,2-t)$ on $[0,2]$ gives this bound. More explicitly the curvature kernel costs at most
+$CM^{-4}\int_0^2 t^{-3}1_{\{|x|\le CMt\}}\,\dd t$.
+The strain potential is $H^1$ for each mesh by the same integrated bump estimate. Shifts stay below the free future. Smoothing from a box of volume $O(M^4)$ has bounded Hilbert--Schmidt norm by scaling. Each unit triangle costs $O(\log(2M))$ in squared $L^2$ after the curvature convolution, by the locally square integrable logarithm at the plane and constant cost per outer dyadic shell. Sum over $O(M^4)$ triangles before composing with the bounded angle map. Apply the exterior Korn correction for the difference and the nodal fit of \prev{}, Appendix D, columnwise. The local reconstruction errors have bounded operator norm in dimension $O(M^4)$. Thus $a\dim F\le\|W\|_{\rm HS}^2\slk M^4$. Sum dyadically, counting smaller values by dimension.
+
+Now $\|DR\|_{\rm HS}^2\slk M^4$ by loss testing on the coordinate columns and bounded projected forces. Since $R'=-RG'R$ and $\|D'\|+\|G'\|\slk P^{-10}$ by locality, $\|\mathcal N'\|_*\slk P^{10}$. Restoring profiles adds bounded operators of rank $O(P^{42/5})$ by block inversion and the two residual bounds. Indeed the difference factors through the profile slots and both $\mathcal N$ have bounded norm. Thus $\|\mathcal N-\mathcal N(0)\|_*\slk P^{10}$, while $\|\mathcal N(0)\|_*\lesssim P^{20}$ by dimension. This proves the claim.
+
+\emph{Pooling.}
+Since $\|Dx\|\lesssim M$ and $\|Dy_i\|\slk\eta$, we have $|r_{i;j}|\slk hM\eta$ and $|t_{i;kl}|\slk h\eta^2$. Thus
+\[
+ h^{-2}|\Delta H_1|\slk h^{-1}\big(P^{10}\eta P^{-14}+\eta^3+M\eta P^{-14}\big)
+ \lesssim P^{-23/6}.
+\]
+Centering the singleton and the rim response before estimating their product is essential to this bound.
