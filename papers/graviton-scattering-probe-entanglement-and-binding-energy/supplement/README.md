@@ -812,6 +812,115 @@ The [calibration file](calibration_checks.jl) extracts the two relevant test set
 
 For Appendix AC start with `shell_cut.jl` and `transverse_cut.jl` for the cut and the seven controls. Follow `length_cut.jl` for the quotient by length variations. Use `exterior_separation.jl` and `stationary_exterior_jets.jl` for the fifteen exterior phases, in the order used by the tests. Use `exterior_filter.jl` for the continuous support test. Its polynomial examples check the action of the operator. The required support inequality for a physical placement integral is open. The last test uses `placement_boundary.jl` to distinguish the projected inverse from the weight of the full determinant. The modular calculations work at both signs of 37/100 and prime 1000003. They test algebraic nonvanishing on the indicated chart under valid specialization. They do not determine a real integration cycle, choose determinant phases or exclude other placements. The calibration tests check finite identities. The uniform signed estimates and common preparation hypotheses in AB.4 require analytical control.
 
+## The ordinary fourth from the empty exit law in AB.9
+
+Paste this block into a fresh Julia 1.12.3 session with `julia --startup-file=no --check-bounds=yes -t1 -O1`. The 279 assertions compare exact Gaussian integration with reconstruction at a noisy exit. Use this as an algebra test. The example has three possible centers and a complex mark. It has no spin foam geometry. The test uses the quartic model data explicitly.
+
+For each center u observe y = u + t x + t² q with x a standard normal in the leading law. The raw density ratio is 1 + t f + t² g. In the paper's notation `B` is the leading Wick product, `T` the order-two numerator, `A` the order-one numerator and `C` the correction after allowing the leading product to fluctuate. Each raw moment uses the same empty normalization. Recompute the marks at u for the direct integral. In the reconstructed columns use only y and the supplied model formulas. Omitting the derivative terms shifts the connected answer at every tested rim.
+
+The integration rows are exact through degree 18 in x. The direct numerator reaches degree 10 in t. Substituting y for u can raise the degree to 16 before expansion. Using an interpolation rule of degree 10 there can corrupt the quadratic coefficient. The test uses signed interpolation weights only to integrate polynomials. The bounds in AB.9 concern independent samples from the positive empty law.
+
+~~~julia
+using Test, LinearAlgebra
+
+@testset "Ordinary fourth from the empty exit law and model derivatives" begin
+    Q = Rational{BigInt}
+    # Exact normal moments. Integer-node quadrature is just an algebra check.
+    normal(n) = isodd(n) ? zero(Q) : Q(prod(big.(1:2:n-1); init=big(1)))
+    nodes = Q.(-9:9)
+    weights = [x^j for j in 0:18, x in nodes] \ normal.(0:18)
+    @test all(sum(weights .* nodes.^j) == normal(j) for j in 0:18)
+    # A Gaussian times an even polynomial can preserve constants and kill low moments.
+    coeff = [normal(2i+2j) for i in 0:3, j in 0:3] \ Q[1,0,0,0]
+    for k in 0:7
+        @test sum(coeff[j+1]*normal(k+2j) for j in 0:3) == (k == 0)
+    end
+    # Extract t^0, t^1 and t^2 from independent full polynomial evaluations.
+    ts = Q.(-8:8)
+    rows = inv([t^j for t in ts, j in 0:16])[1:3, :]
+    centers = ((Q(-1),Q(1//4)), (Q(0),Q(1//2)), (Q(2),Q(1//4)))
+    slots(mask) = [j for j in 1:4 if !iszero(mask & (1 << (j-1)))]
+    a(j,u) = j+u+(j==3 ? im : 0)
+    c(j) = (-1)^j*(j+1)
+    b(j) = 2-j
+    f(x,u,q) = (1+q)*x+(2+u)*x^3
+    g(x,u,q) = f(x,u,q)^2/4+(u+3)*x^4+x^2+q^2
+    mark(j,t,x,u,q) = a(j,u)*x+t*c(j)*(x^2+q)+t^2*b(j)*(x^3-q*x)
+    product(I,u) = prod((a(j,u) for j in I); init=one(Q))
+    B(I,u) = normal(length(I))*product(I,u)
+    # Independent Wick contractions at the true center.
+    function inputs(I,u,q)
+        l = length(I)
+        e(n) = normal(n)
+        F(n) = (1+q)*e(n+1)+(2+u)*e(n+3)
+        G(n) = ((1+q)^2*e(n+2)+2*(1+q)*(2+u)*e(n+4)+(2+u)^2*e(n+6))/4 +
+               (u+3)*e(n+4)+e(n+2)+q^2*e(n)
+        A = product(I,u)*F(l)
+        T = product(I,u)*G(l)
+        bias = zero(Complex{Q})
+        for i in I
+            p = product(setdiff(I,[i]),u)
+            A += p*c(i)*(e(l+1)+q*e(l-1))
+            T += p*(b(i)*(e(l+2)-q*e(l))+c(i)*(F(l+1)+q*F(l-1)))
+            bias += e(l)*p*(q+F(1))  # drift and the cross with the odd weight
+            for j in I
+                j > i || continue
+                r = product(setdiff(I,[i,j]),u)
+                T += r*c(i)*c(j)*(e(l+2)+2*q*e(l)+q^2*e(l-2))
+                bias += e(l)*r  # half the second derivative
+            end
+        end
+        (; A, T, drift=bias, C=T-B(I,u)*G(0)-bias)
+    end
+    # Connected coefficient through order two after common empty division.
+    function connected(raw)
+        den = raw[0][3]
+        m = Dict(k => (x,y,z-x*den) for (k,(x,y,z)) in raw)
+        value = m[15][3]
+        for i in (1,2,4,8)
+            value -= m[i][2]*m[15-i][2]
+            for j in (1,2,4,8)
+                i < j || continue
+                value += 2*m[i][2]*m[j][2]*m[15-i-j][1]
+                value -= m[i+j][3]*m[15-i-j][1]
+            end
+        end
+        value
+    end
+    for q in Q[-1,0,1//3,1]
+        direct, fixed, naive = (Dict{Int,Vector{Complex{Q}}}() for _ in 1:3)
+        for k in 0:15
+            I = slots(k)
+            vals = zeros(Complex{Q}, length(ts), 3)
+            for (u,p) in centers
+                r = inputs(I,u,q)
+                @test isodd(length(I)) ? iszero(r.T) : iszero(r.A)
+                for (s,t) in enumerate(ts), (x,mass) in zip(nodes,weights)
+                    w = p*mass*(1+t*f(x,u,q)+t^2*g(x,u,q))
+                    y = u+t*x+t^2*q
+                    vals[s,1] += w*prod((mark(j,t,x,u,q) for j in I); init=one(Q))
+                    z = inputs(I,y,q)
+                    vals[s,2] += w*(isodd(length(I)) ? t*z.A : B(I,y)+t^2*z.C)
+                    vals[s,3] += w*t^2*z.drift
+                end
+            end
+            direct[k] = rows*vals[:,1]
+            fixed[k] = rows*vals[:,2]
+            naive[k] = fixed[k]+rows*vals[:,3]
+            @test direct[k] == fixed[k]
+        end
+        @test connected(direct) == connected(fixed)
+        @test connected(direct) != connected(naive)
+    end
+    @test 69-7*1000 < -6900
+    @test 77-180 < -46 && 11-46 < -30
+    @test 4*(80-1820) <= -6900
+    @test 3*(80-1820) <= -5100
+    @test 320+4010-5100 <= -700
+    @test 320+4010-4350 == -20
+end
+~~~
+
 ## Reference leakage in AB.7 and placement in AC.1
 
 Save the following two blocks together as `readout_checks.jl` and run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes readout_checks.jl`. They use Julia 1.12.3 and its standard libraries.
@@ -876,7 +985,7 @@ using Test, LinearAlgebra
 end
 ~~~
 
-The next 28 checks reproduce the determinant on page 178 and invert the squared readings, including a null test vector. The determinant proves generic rank, so the witness need not satisfy the spacelike inequalities. The inverse assumes fixed developed coordinates. The nine length constraints also apply without a common embedding. The calculation does not test the signed limit in Input 10.
+The next 28 checks reproduce the determinant on page 179 and invert the squared readings, including a null test vector. The determinant proves generic rank, so the witness need not satisfy the spacelike inequalities. The inverse assumes fixed developed coordinates. The nine length constraints also apply without a common embedding. The calculation does not test the signed limit in Input 10.
 
 ~~~julia
 using LinearAlgebra, Test
@@ -1897,9 +2006,9 @@ end
 
 ## Keeping source ratios and checking the wave settings in Appendix AF
 
-Page 191 uses extra settings to retain the source signal after discarding the wave register. First estimate the ratios with sources at zero, one third and two thirds of each target phase. Multiply the full source phase by those fractions with its shape fixed. Use a common normalization and the same slots in every calibration and measurement. All slots off gives the reference. The 64 other calibration choices have at most two slots active. For the main measurement use all 161 signed choices with the amplitude factors in the manuscript. The gains must factor across single slots and pairs for the alternating products to cancel them exactly.
+Page 192 uses extra settings to retain the source signal after discarding the wave register. First estimate the ratios with sources at zero, one third and two thirds of each target phase. Multiply the full source phase by those fractions with its shape fixed. Use a common normalization and the same slots in every calibration and measurement. All slots off gives the reference. The 64 other calibration choices have at most two slots active. For the main measurement use all 161 signed choices with the amplitude factors in the manuscript. The gains must factor across single slots and pairs for the alternating products to cancel them exactly.
 
-Page 192 treats uncertainty in the two real readings. Reuse the sixteen products after taking their principal logarithms. For each subset S replace the factor i by −i for imaginary choices at slots in S only. This gives T_S without taking any new readings. Multiply its magnitude by the product of the inverse calibration radii on S. The largest of the fifteen nonempty results bounds the worst change from below after multiplying by the absolute common gain. Fifteen times that bound suffices from above. Compare both with the scattering scale. This test assumes independent disks of possible corrections and a calibrated common gain. The lower bound need not hold for a restricted set of errors.
+Page 193 treats uncertainty in the two real readings. Reuse the sixteen products after taking their principal logarithms. For each subset S replace the factor i by −i for imaginary choices at slots in S only. This gives T_S without taking any new readings. Multiply its magnitude by the product of the inverse calibration radii on S. The largest of the fifteen nonempty results bounds the worst change from below after multiplying by the absolute common gain. Fifteen times that bound suffices from above. Compare both with the scattering scale. This test assumes independent disks of possible corrections and a calibrated common gain. The lower bound need not hold for a restricted set of errors.
 
 <details>
 <summary>Replay the calibrated trace and quadrature tests (202 checks)</summary>
@@ -2144,16 +2253,16 @@ end
 
 ## Interference between late readings in Appendix AF
 
-Page 190 compares two outputs with different late phases at one fixed source. Divide the overlap by the two overlaps through the reference. At every mesh this cancels any individual phase convention. For labels A and iA, in this order, the remaining phase tends to N(A,A)/4 modulo 2π.
+Page 191 compares two outputs with different late phases at one fixed source. Divide the overlap by the two overlaps through the reference. At every mesh this cancels any individual phase convention. For labels A and iA, in this order, the remaining phase tends to N(A,A)/4 modulo 2π.
 
 <details>
 <summary>Replay the two common exit calculations (583 checks)</summary>
 
 Save as `late_interference.jl` and run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes late_interference.jl` using Julia 1.12.3 with the standard libraries. The first 57 checks appeared in R3110. The complete file with 526 further checks is at research R3114, `94b0d1b09a4b25727d6466dba4e8339956ef1392`.
 
-The example has a ket kernel exp(−(x²+y²)/8 − ixy/4 + ip(r−x)). The two histories share the coordinate r. Insert exp(i Re X(A)) with X(A) = conj(A)(p−ir/2). For A = a+ic Fourier inversion sets x = r+a. Integrating y then leaves exp(−(r+a)²/4 − icr/2) up to a common scalar. Its overlap gives the formula on page 190 with N(A,D) = conj(A)D after fixing the phase against the reference. The program solves the full Hessian instead, allowing an extra source common to both arms. All calculations are exact. The example tests the sign, the two factors of one half and the use of a singular real part. It cannot test uniform estimates on the spin sum.
+The example has a ket kernel exp(−(x²+y²)/8 − ixy/4 + ip(r−x)). The two histories share the coordinate r. Insert exp(i Re X(A)) with X(A) = conj(A)(p−ir/2). For A = a+ic Fourier inversion sets x = r+a. Integrating y then leaves exp(−(r+a)²/4 − icr/2) up to a common scalar. Its overlap gives the formula on page 191 with N(A,D) = conj(A)D after fixing the phase against the reference. The program solves the full Hessian instead, allowing an extra source common to both arms. All calculations are exact. The example tests the sign, the two factors of one half and the use of a singular real part. It cannot test uniform estimates on the spin sum.
 
-The second calculation tests the additional hypothesis on pages 194–195. In the first example the two histories share only r. Their profile difference fails the estimate on page 194, and the incident contribution from the conjugate mark vanishes. Next use two Fourier constraints so that both histories share x = r and y = s. The ten-variable inverse gives the extra conjugate term and the normalized modulus for all 256 choices tested. For an incident setting alone, compare the squared difference divided by four in the exponent with the late result, where the divisor is eight. The 2,217 checks in `band_phase.jl` above apply to the calibration after verifying the four directions on each copy.
+The second calculation tests the additional hypothesis on pages 195–196. In the first example the two histories share only r. Their profile difference fails the estimate on page 195, and the incident contribution from the conjugate mark vanishes. Next use two Fourier constraints so that both histories share x = r and y = s. The ten-variable inverse gives the extra conjugate term and the normalized modulus for all 256 choices tested. For an incident setting alone, compare the squared difference divided by four in the exponent with the late result, where the divisor is eight. The 2,217 checks in `band_phase.jl` above apply to the calibration after verifying the four directions on each copy.
 
 ~~~julia
 using LinearAlgebra, Test
@@ -2789,7 +2898,7 @@ julia --startup-file=no --history-file=no --compiled-modules=existing --check-bo
 
 ## Reference replay
 
-The replay on 24 December 2026 with Julia 1.12.3 passed 90,850 assertions, counting 89,581 on unchanged code from the previous replay, 909 from the precision and phase control and 360 from the expanded real phase measurement control. The 98 programs in the table accounted for 52,095. The three wave programs, five exterior programs, four companion files and 32 inline checks accounted for the remaining 38,755. Each count includes any repeated test sets run by that entry point. The two shorter program lists are subsets of the 98 and add no separate runs. Research record numbers identify provenance only. All programs and their local dependencies are in the archive.
+The replay on 24 December 2026 with Julia 1.12.3 passed 91,129 assertions, counting 90,850 on unchanged code from the previous replay and 279 from the empty exit reconstruction. The 98 programs in the table accounted for 52,095. The three wave programs, five exterior programs, four companion files and 33 inline checks accounted for the remaining 39,034. Each count includes any repeated test sets run by that entry point. The two shorter program lists are subsets of the 98 and add no separate runs. Research record numbers identify provenance only. All programs and their local dependencies are in the archive.
 
 | Entry point | Passed | Research record |
 | --- | ---: | --- |
