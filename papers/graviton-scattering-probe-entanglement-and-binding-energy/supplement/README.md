@@ -3314,6 +3314,91 @@ end
 end
 ~~~
 
+## Projecting the incident waves in Appendix AI
+
+Extract [controls.zip](controls.zip) and save this block as `all_widths.jl` beside `layer_pivot.jl` in `113-bulk-tensors`. Run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes all_widths.jl` with Julia 1.12.3. The 224 numerical assertions use perturbed four-dimensional periodic slabs. They compare both phase conventions, differentiate the projection in two ways and test the derivative of the orthogonality equation. The 44 exact checks cover the interior mean, division into pieces of comparable depth and the powers of the estimates. The finite slabs illustrate the proof. They cannot establish uniformity or the continuum limit.
+
+~~~julia
+module AllWidths
+using LinearAlgebra, Test
+include("layer_pivot.jl")
+
+# Independent tangential unit cells in the periodic slab have 48 simplices.
+# The output reference can be the center of the step, not a mesh vertex.
+function phased(d, k, h, warp, sheet)
+    raw = LayerPivot.strip(d, k, h, warp).raw
+    omega = sheet * norm(k)
+    z = repeat(collect(0:d), inner=8)
+    s = repeat(collect(0.5:d), inner=16*48)
+    nodes = cis.(h * omega .* z)
+    cells = cis.(-h * omega .* s)
+    F = cells .* raw .* transpose(nodes)
+    (; raw, cells, F)
+end
+
+function compare(d, k, h, sheet)
+    warp = [0.01*sin(7i+3j) for i=1:4, j=1:2(d+1)]
+    at(v) = phased(d, v, h, warp, sheet)
+    a = at(k)
+    x = [complex(sin(j/39), cos(j/73)) for j=1:size(a.F,1)]
+    x ./= norm(x)
+    project(F, y) = F*(F\y)
+    P(y) = project(a.F, y)
+    @test P(x) ≈ a.cells .* project(a.raw, conj.(a.cells).*x)
+    @test norm(a.F'*(x-P(x))) < 1e-11
+    # Differentiate both the range and the orthogonality equation.
+    v = normalize([1., -2., 0.5])
+    step = 1e-5
+    plus, minus = at(k+step*v).F, at(k-step*v).F
+    B = (plus-minus)/(2step)
+    @test opnorm(B) < 10h/sqrt(d)
+    c = a.F\x
+    Q = qr(a.F)
+    normal = Q.R' \ (B'*(x-a.F*c))
+    tangent = B*c
+    dp = tangent-P(tangent) + a.F*(Q.R\normal)
+    @test norm(dp-(project(plus,x)-project(minus,x))/(2step)) < 1e-6
+    @test norm(dp) < 5
+    @test norm((dp-B*c)-P(dp-B*c)) < 1e-9
+    @test norm(a.F'*dp-B'*(x-P(x))) < 1e-10
+end
+
+@testset "Two sheets with small and large phase changes across a slab" begin
+    for d in (1, 2, 4, 7), k in ([0.3, 0.9, -0.2], [-1.1, 0.2, 0.4]),
+        h in (0.04, 0.32), sheet in (-1,1)
+        compare(d, k, h, sheet)
+    end
+end
+
+@testset "Interior mean, subdivision and exchange powers" begin
+    # On the middle third the mean of the square is 1/108 of depth squared.
+    @test ((1//6)^3 - (-1//6)^3) / (3*(1//3)) == 1//108
+    for n in (2,3,13,32,1001), d in (n,n+1,2n-1,2n,2n+1,101n+5)
+        # n corresponds to floor(delta/h). Split into ceil(d/n) pieces.
+        pieces = cld(d,n)
+        lo, remainder = divrem(d,pieces)
+        @test n//3 <= lo <= lo+(remainder>0) <= n
+    end
+    X, Y, M, b = 29//2, 9, 15, -55
+    peak = -14+M//2
+    four = (X+peak)/2
+    @test four == 4
+    @test X+M == 59//2 < 30
+    @test 1//2+3M//2 < 30
+    @test 147//10+X < 30
+    @test 36-13//2 <= 30
+    @test b+max(36,3M//2+Y) == -19
+    @test b+max(30,3M//2+Y) <= -21
+    @test b+Y+four == -42
+    @test b+Y-6 == -52
+    @test max(2four, Y-963//800) == 8
+    @test 28-b-2*(167//4) == -1//2
+    @test 28-b-71//2-197//4 == -7//4
+    @test 28+b+87//5 == -48//5
+end
+end
+~~~
+
 ## Replay
 
 Extract [controls.zip](controls.zip) into a fresh directory, preserving its layout. In the extracted `113-bulk-tensors` directory start Julia 1.12.3 with `julia --startup-file=no` and paste the following. The 98 programs run in separate processes and require only Julia and its standard libraries. The archived paths resolve all local includes.
@@ -3380,7 +3465,7 @@ julia --startup-file=no --history-file=no --compiled-modules=existing --check-bo
 
 ## Reference replay
 
-The replay on 24 December 2026 with Julia 1.12.3 passed 93,018 assertions, counting 92,491 on unchanged code from previous replays and 527 for Appendix AI. The 98 programs in the table accounted for 52,095. The three wave programs, five exterior programs, four companion files and 36 inline checks accounted for the remaining 40,923. Each count includes any repeated test sets run by that entry point. The two shorter program lists are subsets of the 98 and add no separate runs. Research record numbers identify provenance only. All programs and their local dependencies are in the archive.
+The replay on 24 December 2026 with Julia 1.12.3 passed 93,286 assertions, counting 93,018 on unchanged code from previous replays and 268 for the strain and exchange estimates in Appendix AI. The 98 programs in the table accounted for 52,095. The three wave programs, five exterior programs, four companion files and 37 inline checks accounted for the remaining 41,191. Each count includes any repeated test sets run by that entry point. The two shorter program lists are subsets of the 98 and add no separate runs. Research record numbers identify provenance only. All programs and their local dependencies are in the archive.
 
 | Entry point | Passed | Research record |
 | --- | ---: | --- |
