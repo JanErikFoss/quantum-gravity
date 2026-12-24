@@ -352,6 +352,52 @@ The [calibration file](calibration_checks.jl) extracts the two relevant test set
 
 For Appendix AC start with `shell_cut.jl` and `transverse_cut.jl` for the cut and the seven controls. Follow `length_cut.jl` for the quotient by length variations. Use `exterior_separation.jl` and `stationary_exterior_jets.jl` for the fifteen exterior phases, in the order used by the tests. Use `exterior_filter.jl` for the continuous support test. Its polynomial examples check the action of the operator. The required support inequality for a physical placement integral is open. The last test uses `placement_boundary.jl` to distinguish the projected inverse from the weight of the full determinant. The modular calculations work at both signs of 37/100 and prime 1000003. They test algebraic nonvanishing on the indicated chart under valid specialization. They do not determine a real integration cycle, choose determinant phases or exclude other placements. The calibration tests check finite identities. The uniform signed estimates and common preparation hypotheses in AB.4 require analytical control.
 
+## Error of the tidal probe channel in Appendix O
+
+Save this block as `tidal_error.jl` and run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes tidal_error.jl`. The 110 checks are from R3049 at `720cbedf3a1cdf425d0a400842471f4e433010c1`. Supply the positive semidefinite Gaussian damping matrix after removing the coherent phase, in sign order ++, +−, −+, −−. The function presumes positivity. It returns the full diamond error and an input probability vector realizing it. The tests use exact rational damping coefficients, with a separate Float64 eigenvalue comparison in 18 cases at absolute tolerance 10⁻¹². The matrix calculations check the optimization given the covariance. They do not establish the covariance or a rate of convergence with mesh size.
+
+~~~julia
+using Test, LinearAlgebra
+
+# Minimize p' D p after averaging over simultaneous sign reversal.
+# Input order is ++,+-,-+,--. The full norm has no factor of 1/2.
+function tidal_error(D)
+    size(D) == (4,4) && issymmetric(D) && D == D[4:-1:1,4:-1:1] ||
+        throw(ArgumentError("symmetric, reversal-invariant four-state kernel required"))
+    all(isone,diag(D)) && all(t -> 0 <= t <= 1,D) ||
+        throw(ArgumentError("invalid damping entries"))
+    a,b = (1+D[1,4])/2,(1+D[2,3])/2
+    c = (D[1,2]+D[1,3])/2
+    k = a+b-2c
+    k >= 0 || throw(ArgumentError("nonconvex quadratic"))
+    x = k == 0 ? (a <= b ? one(k) : zero(k)) : clamp((b-c)/k,zero(k),one(k))
+    p = [x,1-x,1-x,x]/2
+    (; error=2*(1-dot(p,D*p)), p)
+end
+
+@testset "Tidal channel and the worst probe input" begin
+    # Independent and common Gaussian rotations, with rational damping.
+    for a in (1//3,3//4,1//1), b in (1//2,1//1), c in (1//5,4//5,1//1)
+        states = ((1,1),(1,-1),(-1,1),(-1,-1))
+        entry(x,y) = a^((x[1]-y[1])^2÷4) * b^((x[2]-y[2])^2÷4) *
+                     c^((sum(x)-sum(y))^2÷4)
+        D = [entry(x,y) for x in states, y in states]
+        e,p = tidal_error(D)
+        @test sum(p)==1 && minimum(p)>=0
+        @test all(t -> t >= dot(p,D*p),D*p)
+        @test e == 2*sum(p[i]*p[j]*(1-D[i,j]) for i in 1:4,j in 1:4)
+        @test 1-minimum(D) <= e <= 2
+        # Direct trace norm on a probe with a reference label for each sign.
+        A = sqrt.(Float64.(p))
+        Q = Diagonal(A)*(ones(4,4)-Float64.(D))*Diagonal(A)
+        @test sum(abs,eigvals(Symmetric(Q))) ≈ Float64(e) atol=1e-12
+        @test tidal_error(D[[2,1,4,3],[2,1,4,3]]).error == e
+    end
+    @test tidal_error(ones(Rational{Int},4,4)).error == 0
+    @test tidal_error(Matrix{Rational{Int}}(I,4,4)).error == 3//2
+end
+~~~
+
 ## Boundary suppression in Appendix AC.5
 
 For an additional check of Proposition 49, save this block as `boundary_decay.jl` and run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes boundary_decay.jl`. These 150 exact integer tests are from R3044 at `fe9ca1670a71854c0470adcee67ba92d621a4e0d`. They compare iterated differentiation with the exponential generating function for the full polynomial. Here the Gaussian has precision 1+s. For s equal to a positive power of r the degree bound gives a filter for every desired order at the boundary. If s instead equals 1/log(1/r), no finite positive power of s gives that decay. The general argument uses the leading symbol in AC.5.
