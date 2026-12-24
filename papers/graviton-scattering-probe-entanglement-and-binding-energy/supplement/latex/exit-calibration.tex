@@ -266,14 +266,14 @@ The finite owner stencils and \eqref{eq:costnorms} give $\slO(b L^8)$ globally a
 The prepared comparison \eqref{eq:fourmain} gives $T_s/h^2\to\E$, so $A(s)/h^2\to\E$ and $D_c(s)/(bh^2)\to0$ for each such $s$.
 
 \paragraph{Continuing the regular coefficients.}
-The regular spin inverse with the packet in Appendix~\ref{sec:weaklimit} gives $\|ER_0E^\top\|\slk M^3$ since $E$ uses bounded spin rows. The full regular inverse and the jets through fourth order have fixed polynomial bounds. Use
+With the packet, Appendix~\ref{sec:weaklimit} gives $\|ER_0E^\top\|\slk M^3$ by boundedness of $E$. The full regular inverse and jets through order four are polynomially bounded. Use
 \[
  R_s=R_0-2sbR_0E^\top(I+2sbER_0E^\top)^{-1}ER_0 .
 \]
 For $|s|\le L^5$ the middle perturbation is $\slO(L^{-5})$. Thus $A(s)/h^2$ and $D_c(s)/(bh^2)$ are holomorphic there with bound $L^B$ for some fixed $B$, by finite contractions in polynomial dimension with phase jets affine in $s$. Choose a fixed $n$ with $5(n+1)>B$. Cauchy's estimate makes the error of Taylor truncation at degree $n$ uniformly $o(1)$ on $|s|\le2$. Interpolate the polynomials at $n+1$ distinct fixed points of $[1,2]$. The weights for evaluation at zero are fixed and sum to one. Both limits therefore hold at zero, proving $\mathcal F_d/h^2\to\E$. Only regular coefficients were continued. Positive pointwise limits alone would fail for $1/(1+Ls)$.
 
 \paragraph{From the measured slice to the internal one.}
-Return to the fixed-$d$ formula following Proposition~\ref{prop:calibrated} at the reference with $R=G^{-1}$ including the clamp. Set $j_{ij}=f_{ij}+P_{ij}'$. Subtracting the same expansion with all $P_I=0$ cancels the direct fourth contact and gives
+At the reference in the fixed-$d$ formula after Proposition~\ref{prop:calibrated}, set $R=G^{-1}$ including the clamp and $j_{ij}=f_{ij}+P_{ij}'$. Subtract the case $P_I=0$ to cancel the direct contact.
 \[
  \begin{split}
  \Delta=F(0)-\mathcal F_d
@@ -281,16 +281,14 @@ Return to the fixed-$d$ formula following Proposition~\ref{prop:calibrated} at t
  &\quad+\sum_{ij|kl}\big(f_{ij}^\top Rf_{kl}-j_{ij}^\top Rj_{kl}\big).
  \end{split}
 \]
-Now $C_*/\theta^2=F(0)+o(h^2)$ proves \eqref{eq:sliceanswer}. There is no fourth measured input to $\Delta$, though differentiating the triple can require a mixed fourth derivative of the phase. The uncorrected signed count has the same limit exactly when $\Delta=o(h^2)$. Neither its smallness nor the ordinary pooled cumulant follows from this argument.
+Now $C_*/\theta^2=F(0)+o(h^2)$ proves \eqref{eq:sliceanswer}. The uncorrected signed count has the same limit exactly when $\Delta=o(h^2)$, still open. The triple slope can involve a mixed fourth derivative. Section~\ref{sec:markedfit} fits it.
 
 \paragraph{Does the correction already use the contact?}
-Let $N$ lift tangents to the flat graph with $p'N=I$. The first legs at fixed $p$ are $\widetilde v_i=v_i-Np'v_i$ since the subtracted vectors are Hessian nulls and the marks vanish on the graph. Keep lower jets, marks and charts fixed. Changing the fourth phase derivative by $H$ while preserving the graph changes $\Delta$ by
-\[
- H[\widetilde v_1,\widetilde v_2,\widetilde v_3,\widetilde v_4]-H[v_1,v_2,v_3,v_4].
-\]
-Indeed the exchange terms on each slice use only lower jets. Every surviving term has a tangent argument. A purely transverse fourth contact therefore drops out.
+Lift graph tangents by $N$ with $p'N=I$. The first legs at fixed $p$ are $\widetilde v_i=v_i-Np'v_i$ since the subtracted vectors are null and marks vanish on the graph. Holding lower jets, marks, charts and graph fixed, a change $H$ of the fourth phase derivative changes $\Delta$ by $H[\widetilde v_1,\ldots,\widetilde v_4]-H[v_1,\ldots,v_4]$ since exchanges use lower jets. Every surviving term has a tangent argument, so a purely transverse contact cancels.
 
-In a local example take $p=d+a x$, four marks equal to $x$ and phase $-x^2/2+\kappa x^4/24+\mu d x^3/6$. Substitution of $d=p-a x$ gives pair one, triple $\mu p$ and measured fourth $\kappa-4a\mu$ at zero. Keeping that fourth fixed while varying $\mu$ at $a\ne0$ preserves all central pairs and triples but changes the target $\kappa$. The slope of the triple in $p$ detects the change.
+For $p=d+a x$, four marks $x$ and phase $-x^2/2+\kappa x^4/24+\mu d x^3/6$, substitution gives pair one, triple $\mu p$ and fourth $\kappa-4a\mu$ at zero. At $a\ne0$, fixing that fourth leaves the target $\kappa$ free. The triple slope resolves it.
+
+Even the full measured law can miss a cubic current. Take $p=d+z$, four marks $x$ and $2\phi_t=(d-tx^2-1)x^2-(z+tx^2)^2$. Integrate $e^{J\phi_t}$ over $\mathbb R^3$ with a smooth cutoff in $(p,x)$ near zero. The shear $(d,z)\mapsto(d-tx^2,z+tx^2)$ has unit Jacobian and reduces the integral to $t=0$ with $p,x$ fixed. All their returns agree and the central Hessian is unchanged. Eliminating $z$ at $p=0$ or $d=0$ gives quartic coefficients $1/8$ and $-t/2$, hence fourths $3$ and $-12t$. The cubic current $(0,-2t)$ distinguishes them. This example concerns general stationary integrals.
 
 \clearpage
 \subsection{Checking the calibration domain on a mesh}\label{sec:aperturecheck}
