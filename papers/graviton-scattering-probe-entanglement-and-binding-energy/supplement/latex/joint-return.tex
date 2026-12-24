@@ -218,3 +218,31 @@ The entrywise quotient need not give a state. In arm $A$ take the four equal pro
 
 \emph{Reading the waves.}
 With the stated factors retain the original positive settings in arm $A$ on further copies. Add exponents across copies before taking the principal log. By \eqref{eq:activesource} each order $k=2,3,4$ has the same zero-source leading derivative, multiplied in total by $\sum_i l_i^k=3/2,1,9/8$ respectively. Divide by these factors. Require $(3/2)s^2\max_j\|a_j\|^2<\pi/2$ for the covariance branch. The others tend to zero. Precision $o(\varepsilon)$ still suffices.
+
+\clearpage
+\paragraph{A common disturbance across copies.}
+Use one arm with four conditionally independent copies and the preceding signed settings. On copy $i$ command $z_i=(t_i v,l_i b)$ with
+\[
+ t=(2,-1,0,-1),\qquad l=(-1,-1,3,-1)/\sqrt{12}.
+\]
+Both sums vanish. Appending any unit environment vector $\psi(\sum z_i)$ preserves all overlaps. Its phase must agree too. This cancels a common random linear phase realization by realization with no variance bound. We require exact commands and unchanged spin integrals.
+
+Even a shared memory with Weyl law $U(x)U(y)=e^{-\ii\Omega(x,y)/2}U(x+y)$ for an alternating real form returns exactly. Since $z_4=z_2$, the ordered product is $U(z_1)U(2z_2+z_3)=I$. Exchanging the last two factors leaves $e^{\ii\Omega(z_3,z_4)}$. For the standard area form and unit scalar returns, averaging $b=\pm1$ against zero source at $v=1$ then gives $\cos(3/\sqrt{12})$.
+
+\emph{Recovering the signals.}
+Since $\sum t_i l_i=\sum t_i l_i^2=0$, the preceding trace argument gives $\prod_i Z_{t_i u,t_i v}(0)$ to relative error $O(R^{-2})$ after amplitude correction and division by the zero-source entry. Take $A_1,A_3$ from \eqref{eq:shift} and $A_2$ its Gaussian exponent. The product exponent is
+\[
+ 6(A_2+A_3)+o(\delta_*)\qquad
+ \text{since}\quad \sum t_i^2=\sum t_i^3=6,\quad P^{-2800}+R^{-2}=o(\delta_*).
+\]
+The linear phase is lost. Both lists in Theorem~\ref{th:delay} kill it, and the radiation quadratic and mass cubic acquire the same factor. Divide the principal log of the contrast in \eqref{eq:jointdelay} by six before scaling. Its exponent is still $O(\delta_*)$. Do likewise for the mass cubic after \eqref{eq:binding}. For the quadratic multiply entries at $z,-z$ against zero and divide the log by $12z^2$, keeping $z$ small at fixed cutoffs to avoid winding. Scaling probes by $1/\sqrt6$ restores the normalized Bell limit. With labels retained divide wave readings by $\sum l_i^k=1,1/\sqrt3,7/12$ for $k=2,3,4$ in the original strip.
+
+\emph{Residual noise.}
+An additional centered Gaussian random phase linear in the individual commands multiplies entries by $\exp[-\|D(v-u)+E(b-b')\|^2/2]$ for bounded real maps including copy factors. On tracing, $b=b'$. Binding phases and the energy from the imaginary part in \eqref{eq:jointenergy} survive. In the Bell expectation replace $v_j$ by $v_j+\|Df_j\|^2$ with probe rescaling included in $D$. Violation can fail. The quadratic log drops out of all third and fourth differences. Gaussianity matters. A random sign gives $\cos x$ and fourth log difference $-2a^4+O(a^6)$ at zero with step $a$.
+
+\emph{Can noise imitate covariance?}
+Use a separate source-free block with off and $3n$ labels $s w_a\otimes e_i$ for the real curvature tests. Let $2w_a$ be the three balanced sign rows of length four starting with $+$. Write $F_{ai}$ for the real noise load on $w_a\otimes e_i$. For the opposite-history log contrast divided by $s^2$, orthonormality and the Gaussian multiplier give
+\[
+ C_{ai,cj}=\delta_{ac}\kappa_{2,ij}+\langle F_{ai},F_{cj}\rangle+O(R^{-1}).
+\]
+For real $x$ contract $\Re C$ against $x_i x_j$. The matrix is $(x^\top\Re\kappa_2 x)I_3$ plus the Gram matrix of $\sum_i x_i F_{ai}$ up to the same error. If these three vectors are dependent, its lowest eigenvalue gives the variance to this accuracy by the Rayleigh quotient. Polarize on coordinate vectors and pairwise sums. Dependence must hold for each, as with at most two noise components. Read $\Im\kappa_2$ within any pattern. Three components can add $cI_3$ for one test, indistinguishable here from extra variance $c$.
