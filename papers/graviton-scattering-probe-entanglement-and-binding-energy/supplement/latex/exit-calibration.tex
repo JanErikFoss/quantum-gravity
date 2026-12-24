@@ -282,3 +282,82 @@ Return to the fixed-$d$ formula following Proposition~\ref{prop:calibrated} at t
  \end{split}
 \]
 Now $C_*/\theta^2=F(0)+o(h^2)$ proves \eqref{eq:sliceanswer}. There is no fourth measured input to $\Delta$, though differentiating the triple can require a mixed fourth derivative of the phase. The uncorrected signed count has the same limit exactly when $\Delta=o(h^2)$. Neither its smallness nor the ordinary pooled cumulant follows from this argument.
+
+\clearpage
+\subsection{Checking the calibration domain on a mesh}\label{sec:aperturecheck}
+
+We give sufficient conditions for the enlarged domain $A$, score bounds and analytic multipliers in Section~\ref{sec:emptyfit}. The main point is that a large linear extension can have a small quadratic defect. We need one energy estimate for that defect and a stronger point estimate only at the physical aperture. The signed reduction to a Gaussian polynomial and the positive preparations of Section~\ref{sec:slicetransfer} remain separate requirements.
+
+\paragraph{Geometry.}
+Use the embedded region of Appendix~\ref{sec:weaklimit} and the cap estimate proved in Appendix~\ref{sec:counted}. Set $\epsilon=P^{-10}$. Use the fixed-range additive metric and the linear spin energy norm $\|\cdot\|_E$ on velocities fixing the past, equivalent to the counting two-norm of edge differences by anchored Korn. Take the stationary support on the small flat branch with $\|\nabla V\|_\infty\slk\epsilon$ and no further boundary inside the apertures. Require the analytic regular estimates specified below on the nearby small complex developments.
+
+Write $W(u)$ for the linear minimum extension of cap velocity $x=B^{-1}u$, so $\|W(u)\|_E=\|u\|$. Here $B$ denotes the map to energy coordinates. The exact clamped solve on the flat graph is
+\[
+ V=W(u)-\mathcal B(V,V),\qquad
+ \|\mathcal B(V,H)\|_E\lesssim\|\nabla V\|_\infty\|H\|_E .
+\]
+Indeed the straightened reading on consistent lengths applies the initial area derivative to squared-edge changes. Their nonlinear part is exactly quadratic in edge differences. Project that bilinear term onto the clamped spin lifts and invert the energy isometry. This defines the symmetric $\mathcal B$ with zero boundary trace and gives the bound by bounded incidence.
+
+There are $O(P^{20})$ slots, hence $\|V\|_E\slk1$ and $\|V-W(u)\|_E\slk\epsilon$ on the support. We may therefore take
+\[
+ K=\{u\in\mathbb R^r:\ \|u\|\le P^{0.003},\
+                              \|\nabla W(u)\|_\infty\le P^{-9.997}\}.
+\]
+At $a=\lambda(u+w)+z$ as in $A$ with an extra complex $\|z\|\le4P^{-10}$, the energy of $W(a)$ is $O(P^{4.993})$ and its maximum edge change is $O(P^{-5.007})$. Thus its quadratic defect costs $O(P^{-0.014})$ in energy. The equation for the correction contracts on a ball of a sufficiently large constant times this radius, since the Lipschitz bound is $O(P^{-5.007}+P^{-0.014})$. Iteration gives a holomorphic solution. Its supremum is $o(1)$ by paths of $O(M)$ edges for $W$ and the clamped point bound below for the correction. The small-gradient difference estimate gives uniqueness. On actual rays $\lambda u$ the same proof works through $|\lambda|\le P^{5-\eta}$ for any fixed small $\eta>0$ by taking the slow losses sufficiently small.
+
+\paragraph{A reader on inconsistent data.}
+Write the cap increment as $Cx+r(x)$. With $C^+$ the real pseudoinverse, choose $Z=BC^+$ and solve
+\[
+ x=C^+(y-r(x)),\qquad p_0(y)=Bx .
+\]
+Both reader updates leave this solution fixed. Appendix~\ref{sec:counted} gives $\|\nabla_\Sigma C^+\|=O(M)$ and $\|Z\|=O(M^{3/2})$. The cap retains the linear trace, so the iteration in cap gradient two-norm has derivative $O(M P^{-5.007})=o(1)$ there. An input change at most $P^{-30}$ gives a contraction on a gradient ball of radius $O(MP^{-30})$. Small-gradient uniqueness gives agreement on overlaps. Thus $\|\nabla_\Sigma x'\|=O(M)$, and $p'=Z(I-r'x')$ costs $O(M^{3/2})$. A second differentiation costs $O(M^{7/2})$ by bounded local second derivatives on gradients. These fit $P^8,P^{18}$ and cover the gate.
+
+\clearpage
+\paragraph{Why the aperture edges are controlled.}
+At a physical center the same contraction for $|\lambda|\le2$ gives $V(\lambda u)=\lambda W(u)+\slO(\epsilon)$ in energy. Thus $D^j t_i=\slO(1)$ for each fixed $j$ by Cauchy on the normalized raw arguments. To integrate logarithmic slopes we need $Dt_i=t_i+o(1)$. The energy error alone is comparable to the aperture.
+
+Let $K_c$ be the stiffness matrix of squared linear spin energy on velocities clamped at both ends. Choose an interior point column $G=K_c^{-1}\delta_z$ in one component. At nodes set $\rho_i=1+|X_i-X_z|$, $w_i=\rho_i^\alpha$, $U=wG$. For a clamped field,
+\[
+ \|U/\rho\|_2\lesssim \|\nabla U\|_2 .
+\]
+Indeed extend its affine interpolant by zero. In four dimensions integrate against the divergence of $(X-X_z)/|X-X_z|^2$, which is $2/|X-X_z|^2$, and apply Cauchy--Schwarz. Local mass equivalence gives the nodal bound, hence also uniform point evaluation. By symmetry,
+\[
+ U^\top K_c U-G^\top K_c(w^2G)
+   =-\tfrac12\sum_{ij}G_i^\top(K_c)_{ij}G_j(w_i-w_j)^2 .
+\]
+Fixed range and bounded blocks bound the absolute value by $C\alpha^2\|U/\rho\|_2^2$. Choose fixed $0<\alpha<1$ small enough to absorb this by coercivity. The second term on the left is the chosen component of $U_z$. The discrete product rule now gives $\|\rho^\alpha\nabla G\|_2=O(1)$.
+
+Test the clamped equation for $\mathcal B(V,V)$ against this column. Its local load on edge differences has slot maximum $\slO(\epsilon^2)$. The square root of the sum of $\rho^{-2\alpha}$ is $O(M^{2-\alpha})$ by counting dyadic shells. Consequently
+\[
+ \|\mathcal B(V,V)\|_\infty\slk\epsilon^2 M^{2-\alpha}=o(\epsilon).
+\]
+Since $(I+2\mathcal B(V,\cdot))(DV-V)=-\mathcal B(V,V)$, omitting the inverse here costs $\slO(\epsilon^2)$ in energy. Local area Taylor expansion proves the required slope estimate, uniformly in the raw slots.
+
+\paragraph{Moments of the density.}
+Use the transitions of Section~\ref{sec:emptyfit} and write $\rho_0$ for the nonaperture factor including the change of coordinates. Assume nonvanishing analytic local factors with total log modulus $O(P^{20}\log P)$ on the continued branch. The same bound for determinants follows from polynomial matrix and inverse norms in dimension $O(P^{20})$. In particular $d'(u)=I+o(1)$ throughout the extension, by differentiating the clamped solve and projecting the quadratic changes onto the minima. Continue the oriented Jacobian and conjugate Taylor coefficients where needed. Harmonic estimates on the real part of the log on the actual rays above give $D^j\log\rho_0=\slO(P^{15})$ for each fixed $j\ge1$, since $\eta$ is arbitrary.
+
+Where $g_i'$ is active, $|t_i|$ is bounded below, so $\sum g_i'Dt_i\ge T/2$. The pole estimates in Section~\ref{sec:emptyfit} give $|DT|\slk1+T^{3/2}$. Integrate $\operatorname{div}(uf T^{m-1})$ for integers $m\ge1$. For $m=1$ this gives $\pi(T)\slk P^{15}$. For $m\ge2$,
+\[
+ \pi(T^m)\slk 1+P^{15}\pi(T^{m-1})+\pi(T^{m-1/2}).
+\]
+Absorb the final term by Young's inequality and induct. This gives $\|T\|_{L^m(\pi)}\slk P^{15}$ as required. All boundary fluxes vanish since at fixed mesh the outer exponential kills every fixed pole.
+
+\clearpage
+\paragraph{Which regular estimates suffice?}
+Here is one test of the moving inverse and first legs. It specifies the local input still needed from the model. For stationary coefficients eliminate the output center, spin half-difference and common phase. The phase equation sets the difference to zero, the centered Gaussian equation then sets the center to the shared spin, and the difference equation fixes the phase. This leaves both cell exponents with one shared raw spin. The original sum still uses both spin lists. Along the segment to each small complex displacement, recenter motion readings and let $G_s$ be the uncharged negative Hessian, $D_s$ the list of linearized alignments and interior equations. Here $D_s$ is a residual map. Require the two identities
+\[
+ G'_s+G_s K_s+K_s^\top G_s=D_s^\top L_s D_s,\qquad
+ D'_s+D_s K_s=C_s D_s .
+\]
+Require $K_s$ to have zero profile output and all three coefficient norms to be bounded by a constant times the displacement supremum, scaling profile coordinates by $P^4$ and leaving residuals unscaled. These are substantive checks at the matched exit and on stars touching the past. Use bounded projections along the full moving nulls, which have zero residual and no profile component. Require the interior equations in $D_s$ to be actual raw rows, with bounded repetition.
+
+At zero take a real section modulo motions with the fixed-profile, mixed and profile Schur bounds $O(P^{19}),O(P^4),O(1)$ of Appendix~\ref{sec:counted}, the first and last for inverses. Thus the section inverse $R$ costs $O(P^{46})$ and $O(P^{23})$ on profile loads. Assume the positive real part controls the real alignment rows in squared norm with bounded raw principal block, and the raw columns of $D_0$ are bounded in operator norm. Then $\|D_0 R\|=O(P^{23})$, and $O(1)$ on profile loads, by the loss on each solution and its interior equations. Moreover $\|D_0 R D_0^\top\|=O(1)$. Indeed for $x=R D_0^\top q$, $\|q\|=1$, its raw equations cost $O(1)$. Put $a^2=\Re(x^*G_0x)$. The alignments on $\bar x$ cost $O(a)$, and its raw equations cost $O(1+a)$ by $G_0\bar x=2(\Re G_0)\bar x-\overline{G_0x}$ and positivity. Thus $a^2\le\|D_0\bar x\|=O(1+a)$.
+
+Solve $T'=K_sT$, $U'=C_sU$ from identity. These maps and their inverses are bounded in the indicated norms. Integration gives $D_sT=UD_0$ and $T^\top G_sT=G_0+D_0^\top A_s D_0$, with $A_s=\int_0^s U^\top L U\,\dd t=o(1)$. The inverse on the transported section before pushing forward is
+\[
+ R-RD_0^\top A_s(I+D_0 R D_0^\top A_s)^{-1}D_0R .
+\]
+It retains both inverse bounds by the estimates on $D_0 R$. Transport costs at most $O(P^4)$ per side in unscaled norms. Require the same for restoring the local vertical pivot, with bounded inverse pivot and no inward cost for the four marks. Including the clamped inverse $1/b$ now fits $P^{70}$. For interior late loads of norm $\slO(P^{55/12})$ the first legs cost $\slO(P^{46+8+4+55/12})$. Profile-only incident loads of norm $O(P^{26})$ are unchanged on pullback, giving $O(P^{23+26+4+4})$. Both fit $P^{64}$.
+
+\paragraph{Bounding the tree.}
+In the fixed-$d$ chart require the phase and mark derivatives of orders two through four used in the stationary formulas to fit $P^{38}$ and the exit derivatives through order two to be bounded. The pair costs at most $P^{90}$ up to constants. Cauchy on nested balls of radius comparable to the spare $P^{-10}$ gives bounds $P^{101},P^{111}$ on its first two derivatives. Composition with the reader and exit fits $P^{110},P^{129}$. Thus the triple including the pair subtractions fits $P^{231}$, its composed derivative $P^{251}$ by a further Cauchy estimate. Each $f_{ij}$ fits $P^{167}$, giving $O(P^{404})$ for the exchanges. All contact and subtraction terms are smaller. This proves the bound $P^{405}$ through $A$ and both multiplier bounds of Section~\ref{sec:emptyfit} under the stated conditions.
