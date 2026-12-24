@@ -2,7 +2,7 @@ module EmptySpinFit
 
 using LinearAlgebra, Test
 
-export empty_gram, certified_weight, certify_response, triple_targets, check_moment_fit
+export empty_gram, certified_weight, certify_response, triple_targets, check_moment_fit, ordinary_contrast
 
 """
     empty_gram(V, empty, gate)
@@ -540,5 +540,130 @@ end
     @test max(380-3240,(-3220+240)//2,triple//2) == -1490
     @test 2341+4010+max(200-a0,240-2000-a1,100-a2,-a4) == -49
     @test 4010+2341-a4 < 0
+end
+
+"""
+    ordinary_contrast(theta, h2, empty, gate, single, pair, B, T)
+
+Predict the ordinary scaled fourth up to a common additive term.
+Subtract the score at a reference setting. Keep theta=1/sqrt(J) local
+to each setting and h2=h^2 fixed. Supply raw row sums in common units
+and the fitted values B,T on those rows. Columns are 12,34,13,24,14,23
+for pairs and indexed by the omitted index for triples. Never divide
+by a single row. The estimates require the same fits at all settings.
+"""
+function ordinary_contrast(theta,h2,empty,gate,single,pair,B,T)
+    n = length(empty)
+    size(empty) == size(gate) == (n,) && size(single) == size(T) == (n,4) &&
+        size(pair) == size(B) == (n,6) || throw(DimensionMismatch("contrast columns"))
+    all(x -> x isa Real && isfinite(x) && x > 0,(theta,h2)) ||
+        throw(ArgumentError("positive scales required"))
+    all(x -> x isa Real && isfinite(x) && x >= 0,empty) &&
+        all(x -> x isa Real && 0 <= x <= 1,gate) &&
+        all(a -> all(isfinite,a),(single,pair,B,T)) || throw(ArgumentError("invalid rows"))
+    mass = sum(empty)
+    isfinite(mass) && mass > 0 || throw(ArgumentError("empty division"))
+    pairs = ((1,2),(3,4),(1,3),(2,4),(1,4),(2,3))
+    mate = (2,1,4,3,6,5)
+    one = vec(sum(single,dims=1))/mass
+    two = vec(sum(pair,dims=1))/mass
+    function triple(r,i)
+        mixed = sum(B[r,a]*single[r,10-i-j-k]
+                    for (a,(j,k)) in enumerate(pairs) if i != j && i != k)
+        mixed + theta*empty[r]*T[r,i]
+    end
+    function fourth(r)
+        sum(B[r,a]*pair[r,mate[a]] for a in 1:6) -
+        empty[r]*sum(B[r,a]*B[r,a+1] for a in (1,3,5)) +
+        theta*sum(T[r,i]*single[r,i] for i in 1:4)
+    end
+    t = [sum(gate[r]*triple(r,i) for r in 1:n)/mass for i in 1:4]
+    f = sum(gate[r]*fourth(r) for r in 1:n)/mass
+    k = f - sum(t .* one) - sum(two[a]*two[a+1] for a in (1,3,5)) +
+        2*sum(two[mate[a]]*one[i]*one[j] for (a,(i,j)) in enumerate(pairs)) -
+        6*prod(one)
+    (; score=k/(theta^2*h2), triples=t, fourth=f)
+end
+
+@testset "Ordinary fourth contrasts with fixed response fits" begin
+    # Disjoint bit masks implement commuting square-zero sources.
+    function multiply(x,y)
+        z = zero(x)
+        for i in 0:15, j in 0:15
+            iszero(i & j) && (z[1+i+j] += x[1+i]*y[1+j])
+        end
+        z
+    end
+    function series(x,logarithm)
+        term = zero(x)
+        term[1] = 1
+        result = logarithm ? zero(x) : copy(term)
+        for j in 1:4
+            term = multiply(term,x)
+            result += term*(logarithm ? (-1)^(j-1)//j : 1//factorial(j))
+        end
+        result
+    end
+    C = Complex{Q}
+    singles = [1,2,4,8]
+    pairs = [3,12,5,10,9,6]
+    triples = 15 .- singles
+    h2 = Q(1,7)
+    B = C[1 im 2 3 -im 2; im 3 1 4 2 -1]
+    T = C[1 im 0 -2; 1+im -3 4 2im]
+    F = C[5+im,1-3im]
+    for p in (Q(1,5),Q(1,2),Q(2,3)), q in -2:2
+        weights = Q[p,1-p]
+        diffs = C[]
+        for theta in (Q(1,3),Q(1,6),Q(1,12))
+            moments = zeros(C,2,16)
+            for r in 1:2
+                k = zeros(C,16)
+                k[1 .+ singles] = theta*C[1+q*im,2r,3-q,im*r+q]
+                k[1 .+ pairs] = B[r,:] + theta^2*C[r+q,1,im,q^2,-r,2]
+                k[1 .+ triples] = theta*T[r,:]
+                k[16] = theta^2*F[r]
+                moments[r,:] = weights[r]*series(k,false)
+            end
+            u = vec(sum(moments,dims=1))
+            u[1] -= 1
+            s = moments[:,1 .+ singles]
+            b = moments[:,1 .+ pairs]
+            fit = ordinary_contrast(theta,h2,weights,ones(Q,2),s,b,B,T)
+            raw = series(u,true)[16]/(theta^2*h2)
+            push!(diffs,raw-fit.score)
+            u[1 .+ triples] = fit.triples
+            u[16] = fit.fourth
+            @test fit.score == series(u,true)[16]/(theta^2*h2)
+            @test ordinary_contrast(theta,h2,3weights,ones(Q,2),3s,3b,B,T) == fit
+        end
+        # All omitted terms are a constant plus theta^2 times a constant.
+        @test 4diffs[2]-diffs[1] == 3*sum(weights .* F)/h2
+        @test 4diffs[3]-diffs[2] == 3*sum(weights .* F)/h2
+    end
+    s = zeros(C,2,4)
+    b = zeros(C,2,6)
+    b[2,2] = 2
+    fit(g) = ordinary_contrast(Q(1),h2,Q[2,0],g,s,b,B,T)
+    @test fit(Q[0,1]).fourth == B[2,1]
+    @test fit(Q[0,1//2]).fourth == B[2,1]/2
+    @test fit(Q[0,0]).fourth == 0
+    @test_throws ArgumentError fit(Q[1,2])
+    @test_throws DimensionMismatch fit(Q[1])
+    @test_throws ArgumentError ordinary_contrast(Q(1),h2,zeros(Q,2),ones(Q,2),s,b,B,T)
+    # Omitting one variable removes any dependence on the parity coupling.
+    for omitted in 0:3, i in 0:15
+        j = xor(i,1<<omitted)
+        @test iseven(count_ones(i)) != iseven(count_ones(j))
+    end
+    a0,a1,a2,a3 = 4220,3160,4120,3060
+    @test max(90-499//100*421,(200-a0)//2,(100-a2)//2) == -2010
+    @test max(231-499//100*129,(480-a0)//2,(2240-a3)//2,(2340-a1)//2) == -410
+    @test max(760-2010,4000-2*2010,380-410,10-2010) == -20
+    @test 4010+max(200-a0,100-a2,240-2000-a1) == -10
+    @test 2010+380+max(100-a1,240-2000-a0,-a3) < -10
+    @test 4010+max(90-a2,470-2000-a1,90+380-2000-a1) <= -20
+    @test 10+380-410 == -20
+    @test [2*420,420+128,420,128] == [840,548,420,128]
 end
 end
