@@ -660,6 +660,37 @@ Take a smooth density $\pi$ on $[-1,1]$ for $u$, a smooth even product cutoff on
 Flipping a missing coordinate identifies all lower marginals jointly with $u$. Flipping one included and one omitted coordinate kills each proper mixed moment. Both have $F(0)=0$. Yet $S\to\pm\pi(u^2)$ by the first perturbation after $z=\theta X$. The Gaussian has unit variances and $|\prod z_i|\le|z|^2/4$ controls the remainder. This example concerns local integrals only.
 
 \clearpage
+\paragraph{A test with centered exit moments.}
+Under the additional hypotheses of Section~\ref{sec:pairorders}, even a linear fit gives a test at one prescribed rim. It uses the empty moments of the reader through degree two and each pair through degree one. Under uniform signed estimates at the settings below, degrees $798$ and $399$ respectively recover $V$ to $o(h^2/J_0)$. Neither test requires triples or the central forces. Both leave $H$ in \eqref{eq:pooled} to be checked.
+
+\emph{Center within each setting.}
+For polynomials in the measured coordinate put $v_c=v-\nu(v)/\nu(1)$,
+\[
+ G(v,w)=\nu(v_c w_c),\qquad D_I(v)=M_I(v_c).
+\]
+Use one gate per product. Adding any constant multiple of $\nu$ to $M_I$ cancels exactly, even if the constant changes with the setting. An exit-dependent multiple can change the result.
+
+Use either these two forms directly or the same weighted sum of each over settings. In the latter case require bounded total absolute weight, sum one and $\sum_s c_s Q(q_s)/J_s=0$ for all polynomials $Q$ of degree at most two. Twice the upper average minus the lower in \eqref{eq:rimcompare} works. For any fixed area list as in Section~\ref{sec:pooled}, nearest rounding alone suffices. On the support of the limiting error law choose a basis $\psi$ of the restricted polynomials, including the constant. The rows $(1,\psi(q)/x)$ span at $x=1,2$ by subtraction. Choose a square invertible set of rows. Approximate each $(x,q)$ by $(J/J_0,q(J))$ using the product limit there. All actual errors at large $J$ belong to the support by the residue and open cell description. Solve for the row $(1,0)$ with bounded coefficients by continuity of inversion.
+
+\emph{Fit and evaluate.}
+For $1\le m\le399$ use the pair constraints of Section~\ref{sec:markedfit} at degree $m$. For each pair $I$ put $L_I(v)=G(v^*,v)-2\Re D_I(v^*)$. Take feasible $f_I$ with $L_I'(f_I)[f_I-z]\le\delta$ for every feasible $z$. A global minimum works even for an indefinite contrast. With $I,K$ complementary set
+\[
+ V_m=\sum_{I|K}\big[D_K(f_I)+D_I(f_K)-G(f_I,f_K)\big].
+\]
+With $\slO$ allowing arbitrarily small power losses, the error satisfies
+\[
+ |V_m-V|\le\slO(P^{-28-10m})+O(\delta+E),\qquad
+ E=\begin{cases}P^{-3380}&\text{one setting},\\ P^{-6800}&\text{weighted contrast}.\end{cases}
+\] Thus at $\delta=0$ $|V_1|\ge P^{-38+\tau}$ along a subsequence for fixed $\tau>0$ forces $|S|\to\infty$ there. At $m=399$ the contrast error after $J_0/h^2$ is $\slO(P^{-26/3})$.
+
+Indeed on feasible tests the forms equal $\operatorname{Cov}_\pi(v,w)$ and $\operatorname{Cov}_\pi(v,B_I)$ up to $O(E)$. The order-two bounds on the preceding page apply also to centering since $\nu(1)=1+O(P^{-3640})$. The $J^{-1}$ coefficient remains at most quadratic in $q$. The uniform even remainder costs $O(P^{200-7000})$ including the two tests, and products of two corrections cost at most $O(P^{620+360-8000})$. Extra errors $\le\epsilon$ in the final forms on feasible arguments add $O(\epsilon)$ to the error bound.
+
+The stationary loss is $\|v-B_I-\pi(v-B_I)\|_2^2$ up to a constant. Compare with the radial Taylor polynomial through $m$, feasible by Cauchy on $A$ as in Section~\ref{sec:markedfit}. Its uniform error on the support is $\slO(P^{-9-5(m+1)})$ by Section~\ref{sec:pairorders}. The variation toward this competitor transfers with error $O(E)$ by bilinearity. Convexity of the stationary loss therefore bounds each residual variance by the claimed order. The displayed sum leaves just the negative bilinear covariances of complementary residuals, bounded by Cauchy--Schwarz.
+
+\emph{Loss of information.}
+In the abstract moment problem take a fixed smooth positive probability density inside $[-1,1]$ and its real orthonormal polynomial $g$ of degree $m+1$. Set $B_{12}=\pm B_{34}=P^{-9-5(m+1)}g$ and the other pairs zero. Both signs obey the radial powers and give identical pair data through $m$, yet $V=\pm P^{-28-10m}$. Already at $m=398$ this ambiguity grows after rescaling. This is no lower bound for the physical family.
+
+\clearpage
 \subsection{The ordinary fourth from the empty law and model derivatives}\label{sec:emptyordinary}
 
 At one $J,q$ the empty exit law suffices to calculate $S$ to vanishing absolute error if supplied with phase derivatives through order four, marks through three and log density (including volume), exit and reader through two along the flat family. The quartic interaction is input. The limit remains open.
