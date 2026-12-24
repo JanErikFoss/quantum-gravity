@@ -1090,7 +1090,7 @@ end
 
 Page 184 uses extra settings to retain the source signal after discarding the wave register. First estimate the ratios with sources at zero, one third and two thirds of each target phase. Multiply the full source phase by those fractions with its shape fixed. Use a common normalization and the same slots in every calibration and measurement. All slots off gives the reference. The 64 other calibration choices have at most two slots active. For the main measurement use all 161 signed choices with the amplitude factors in the manuscript. The gains must factor across single slots and pairs for the alternating products to cancel them exactly.
 
-Pages 183 and 185 treat uncertainty in the two real readings. Reuse the sixteen products after taking their principal logarithms. For each subset S replace the factor i by −i for imaginary choices at slots in S only. This gives T_S without taking any new readings. Multiply its magnitude by the product of the inverse calibration radii on S. The largest of the fifteen nonempty results bounds the worst change from below after multiplying by the absolute common gain. Fifteen times that bound suffices from above. Compare both with the scattering scale. This test assumes independent disks of possible corrections and a calibrated common gain. The lower bound need not hold for a restricted set of errors.
+Page 185 treats uncertainty in the two real readings. Reuse the sixteen products after taking their principal logarithms. For each subset S replace the factor i by −i for imaginary choices at slots in S only. This gives T_S without taking any new readings. Multiply its magnitude by the product of the inverse calibration radii on S. The largest of the fifteen nonempty results bounds the worst change from below after multiplying by the absolute common gain. Fifteen times that bound suffices from above. Compare both with the scattering scale. This test assumes independent disks of possible corrections and a calibrated common gain. The lower bound need not hold for a restricted set of errors.
 
 <details>
 <summary>Replay the calibrated trace and quadrature tests (202 checks)</summary>
@@ -1332,6 +1332,64 @@ end
     @test_throws ArgumentError reversed_fourth(a->a[1]<0 ? 0im : 1im)
 end
 ~~~
+
+## Interference between late readings in Appendix AF
+
+Page 183 compares two outputs with different late phases at one fixed source. Divide the overlap by the two overlaps through the reference. At every mesh this cancels any individual phase convention. For labels A and iA, in this order, the remaining phase tends to N(A,A)/4 modulo 2π.
+
+<details>
+<summary>Replay the common exit calculation (57 checks)</summary>
+
+Save as `late_interference.jl` and run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes late_interference.jl` using Julia 1.12.3 with the standard libraries. The same check appears in research R3110 at `34bd22f3c0033d1f0451d059383d5fdd0ff862bc`.
+
+The example has a ket kernel exp(−(x²+y²)/8 − ixy/4 + ip(r−x)). The two histories share the coordinate r. Insert exp(i Re X(A)) with X(A) = conj(A)(p−ir/2). For A = a+ic Fourier inversion sets x = r+a. Integrating y then leaves exp(−(r+a)²/4 − icr/2) up to a common scalar. Its overlap gives the formula on page 183 with N(A,D) = conj(A)D after fixing the phase against the reference. The program solves the full Hessian instead, allowing an extra source common to both arms. All calculations are exact. The example tests the sign, the two factors of one half and the use of a singular real part. It cannot test uniform estimates on the spin sum.
+
+~~~julia
+using LinearAlgebra, Test
+
+@testset "Late phase and the common exit" begin
+    # Real profiles x+,y+,x-,y- and momenta p+,p- share one exit r.
+    T = Complex{Rational{BigInt}}
+    E = Matrix{T}(I,7,7)
+    B = E[1:4,:] / 2
+    S = E[[3,4,1,2,6,5,7],:]
+    H = transpose(B)*B
+    for (x,y,p,s) in ((1,2,5,1),(3,4,6,-1))
+        H[x,y] = H[y,x] = s*im//4
+        H[x,p] = H[p,x] = s*im
+        H[p,7] = H[7,p] = -s*im
+    end
+    G = inv(H)
+    K = B*G
+    U = 2*K*transpose(B)-I
+    @test S*G*S == conj(G)
+    @test K'*K == real(G)
+    @test U'*U == I
+    @test K == U*conj(K)
+    m = E[:,5]-im*E[:,7]/2
+    n = (im*E[:,1]-E[:,2])/2
+    @test 2*K*m == [-im,-1,0,0]
+    @test 2*K*n == [im,-1,im,-1]
+    @test 2*K*conj(m) == [0,0,im,-1]
+    @test (G*m)[[3,4,6,7]] == zeros(4)
+    # Compare the full Gaussian to the reduced one-variable overlap.
+    t(a) = real(conj(a)*m)
+    source = E[:,5]+3*E[:,7]
+    function exponent(a,d)
+        j = source+t(d)-S*(source+t(a))
+        -transpose(j)*G*j/2
+    end
+    for a in T[0,1,im,2-im], d in T[0,1,im,1+2im]
+        z = exponent(a,d)-exponent(a,0)-exponent(0,d)+exponent(0,0)
+        @test z == conj(a)*d/4
+        @test real(exponent(a,d)) == -abs2(a-d)/8
+        @test dot(t(a),real(G)*t(d)) == real(conj(a)*d)/4
+    end
+    @test exponent(1,im)-exponent(1,0)-exponent(0,im)+exponent(0,0) == im//4
+end
+~~~
+
+</details>
 
 ## The complex fourth from fixed real phases in Appendix AF
 

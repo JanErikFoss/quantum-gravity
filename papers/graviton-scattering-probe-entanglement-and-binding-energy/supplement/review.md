@@ -24,7 +24,11 @@ Page 185 trades a larger setting list for coherence within one pair at a time. I
 
 ## Fixed real phases
 
-Page 183 gives a second coherent experiment under Theorem F. Apply the incident phases inside the integral over profiles. In the loss bound use the conjugate transpose of the actual complex load against its own column. Check that the switch norm has no growing slack on its leading term. This avoids requiring a scattering theorem for each real selector. Multiply the sixteen entries with alternating exponents before taking the principal logarithm. The individual phases can wind. The error estimate needs bounded moduli and the order-three remainder of page 182. The 81 choices can share one register. Use the all-off block for the source ratios. A trace over these choices alone can introduce a false binding correction. Also check that the quarter turn precedes the same real response in both settings. An error in a common gain has a different precision requirement from an error in their relative response.
+Page 183 gives a second coherent experiment under Theorem F. Apply the incident phases inside the integral over profiles. Work in real coordinates before eliminating private variables. In the loss proof check all the rows of B, including the weak costs on the two copies. The two profile rows carry half the trial value. Check the sign by dividing the trials in Section 2 by i. Apply the unitary matrix to the conjugate of the loss vector. Conjugating the inverse itself would change histories.
+
+For the interference formula fix the same source throughout. The opposite spin field of the negative ket column pairs to zero in the limit against both late quadratures. In the sole surviving term replace G by twice its real part minus its conjugate. Exchange kills the conjugate contribution and the real part gives twice the inner product of the loss vectors. Test A against iA to check the phase sign. The product of overlaps around 0, A, iA, 0 has limiting phase N(A,A)/4 modulo 2π. The comparison is at leading order and gives no permission to substitute the incident vector for a late reading in an interaction measurement.
+
+For reconstruction use the original complex marks. Multiply the sixteen entries with alternating exponents before taking the principal logarithm. The individual phases can wind. The error estimate needs bounded moduli and the order-three remainder of page 182. The 81 choices can share one register. Use the all-off block for the source ratios. A trace over these choices alone can introduce a false binding correction. On page 185 also check that the quarter turn precedes the same real response in both settings. An error in a common gain has a different precision requirement from an error in their relative response.
 
 ## Keeping the source readings after discarding the wave register
 
@@ -287,7 +291,8 @@ The original wave arguments use research revision `551814b22b85d5a6291a10305ec12
 | AG | R3070 at `431f3894085f86b60586632f466038e138dd6d23` | Cubic phases on the past data, the driven pair response and the mixed coordinate acceleration |
 | AG | R3068 at `60b8d14810da73a45eccaaa8cacb91310c9d8b4d` | Stability under a phase on the past data that starts at fourth order and misses the four ray regions jointly |
 | AG | R3065 at `0755508367a09270981e17c4bcab98ccd0512832` | Phase of the prepared state, four-patch obstruction and comparison on the counted return |
-| AF.1, AF.3 | R3107 at `d801d9d4643d8d544e1bab59b49fd080a934edf2` | Repeated quadrature responses and the uncertainty test from the same data |
+| AF.1 | R3110 at `34bd22f3c0033d1f0451d059383d5fdd0ff862bc` | Loss of both quadratures and the phase of the normalized late overlaps |
+| AF.3 | R3107 at `d801d9d4643d8d544e1bab59b49fd080a934edf2` | Repeated quadrature responses and the uncertainty test from the same data |
 | AF.2 | R3105 at `a6290ef776e9635b15142b61c67434e2e8bddcd3` | False binding from a raw average and sign reversal with calibrated pair factors |
 | AF.3 | R3063 at `d3f1b0410d289cd39e8681038097910fc93ef0ac` | Sign reversal, the bound on correlated phase errors and a rare disturbance invisible to smaller tests |
 | AF | R3061 at `d42a13f0f07583dd37129d38430a6a679c433bb7` | Real quadrature phases, logarithm branches and error in extracting the scaled complex fourth |
