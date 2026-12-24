@@ -39,41 +39,40 @@
 \newcommand{\Bdy}{\mathcal B}
 \newcommand{\boxw}{\Box_{\!+}}
 \begin{document}
+\pdfbookmark[0]{The common experiment and its predictions}{guide1}
 \begin{center}
 {\LARGE\bfseries Graviton Scattering, Probe Entanglement and\\[4pt]
 Binding Energy in Lorentzian EPRL Spin Foams\par}
 \vspace{10pt}
 {\large Jan Erik Sola Foss}\\[3pt]
-24 December 2026
+25 December 2026
 \end{center}
 
 \begin{abstract}
-For prepared Lorentzian EPRL spin foams at fixed nonzero Barbero--Immirzi parameter, the scaled connected four-wave response converges to the Einstein tree amplitude, including the quartic contact and all three exchanges. This weak-field limit holds on a growing periodic region under stated geometric and sewing hypotheses, even with probe or mass phases active.
+On a growing family of Lorentzian EPRL spin foams, the scaled connected response to two incident graviton wave packets and two late curvature measurements converges to the Einstein four-wave tree, including the quartic contact and all three exchanges. We prove this weak-field result at fixed admissible nonzero Barbero--Immirzi parameter for a prescribed state under geometric, signed integration and sewing hypotheses.
 
-In our Gaussian family no change of fixed rank restores graviton vacuum covariance at the grid scale. With bounded precision and a fixed wave block, real couplings can replace a grid phase. Both curvature tests detect the second-order Einstein response.
+Two further predictions follow from the same preparation. Smooth tidal pulses entangle two initially independent probes, with a limiting Bell--CHSH expectation above $2.55$. A fixed spacelike control preserves separability on sufficiently fine meshes. For a prescribed elastic body, two coefficients of the overlap phase reproduce the binding terms in a sharp lower bound on the Arnowitt--Deser--Misner energy of time-symmetric data.
 
-A nonlocal spin phase can cancel scattering across four patches even as its unitary tends to the identity. Translation averaging recovers it at a sharp quartic threshold. With probes and masses off, real controls correct an unknown analytic phase starting at quadratic order by varying its strength or shifting its arguments.
+The link between these results is a joint measurement. On the uncut region, each overlap in a fixed finite list of probe or mass settings retains the four-wave limit. The same control matrix gives the free graviton covariance above the infrared transition and the curvature generated at second order. Discarding the wave records preserves the source state to the precision required for binding.
 
-A retarded phase gives two probes a limiting Bell--CHSH expectation above $2.55$. On a periodic patch, regional motion projections at every level of a late band preserve this signal and separated scattering. The fixed spacelike control preserves separability on sufficiently fine meshes. At fixed separation after refinement, the diamond distance to the ideal phase falls as $T^{-5}$ with pulse duration $T$. For our time-symmetric data two binding coefficients match a sharp ADM lower bound. Excess energy splits into elastic and radiative terms. A controlled delay resolves added wave energy even as the overlap tends to one. Binding and delay persist with prescribed elastic motion from rest under slow switching.
-
-One exit spin generically detects removal of the terminal Gaussian with vanishing error. Under joint estimates the Bell signal survives for deficit pulses and a signed fourth recovers the Einstein tree with lower responses and central phase data through cubic order. Quartic data and the empty exit law give the ordinary fourth but its limit is open. A separate subdivision test conditionally detects seven curvature directions beyond length variations.
+A nonlocal spin phase can cancel scattering even as its unitary tends to the identity. Removing the terminal displacement weight can produce asymptotically orthogonal outputs. Whether the ordinary connected fourth derivative still gives the Einstein tree after that removal remains open.
 \end{abstract}
 
 \section{Three measurements of a gravitational amplitude}\label{sec:intro}
-In the Lorentzian Engle--Pereira--Rovelli--Livine (EPRL) model we use one overlap to measure wave interactions, determine a probe density matrix and resolve a gravitational energy correction.
+Does a spin foam that reproduces a free graviton covariance also give the nonlinear interaction and its effects on matter? A two-point function alone cannot decide this. We test all three predictions on a common preparation of the Lorentzian Engle--Pereira--Rovelli--Livine (EPRL) model.
 
-Let $Y_L(j)$ be the outgoing vector on a region refined at scale $L$, with source $j$. We pair the bra and ket by summing over their common spin output and write
+Let $Y_L(j)$ be the outgoing vector at refinement scale $L$ and source setting $j$. We sum over the same exit spins on the bra and ket and form
 \[
  \mathcal Z_L(j,k)=
  \frac{\langle Y_L(j),Y_L(k)\rangle}{\langle Y_L(0),Y_L(0)\rangle}.
 \]
-One empty denominator per preparation preserves the relative amplitudes of the probe branches.
+One empty denominator per preparation preserves the relative amplitudes of the probe branches. For scattering we take the logarithm of each entry before combining settings. Mixing settings first can produce a connected fourth even if every individual fourth vanishes.
 
 \begin{center}
 \small
 \setlength{\unitlength}{1pt}
 \begin{picture}(445,94)
-\put(222,86){\makebox(0,0){\textbf{Normalized overlap} \ $\mathcal Z_L(j,k)$}}
+\put(222,86){\makebox(0,0){\textbf{Normalized overlap} \ $\mathcal Z_L(j,k)$\quad (joint test, Theorem~\ref{th:jointreturn})}}
 \put(222,76){\line(0,-1){5}}\put(71,71){\line(1,0){301}}
 \put(71,71){\makebox(0,-13){$\downarrow$}}\put(222,71){\makebox(0,-13){$\downarrow$}}\put(372,71){\makebox(0,-13){$\downarrow$}}
 \put(71,48){\makebox(0,0){Connected derivatives}}
@@ -90,14 +89,14 @@ One empty denominator per preparation preserves the relative amplitudes of the p
 \end{center}
 \newpage
 
-\subsection{Predictions and assumptions}
-Proposition~\ref{prop:commonprep} puts the three experiments on one prepared background. Propositions~\ref{prop:noextra} and~\ref{prop:clampedwindow} remove the extra phase and allow a flat interior window, also at $J=P^{1800}$. At the exit we can pool over shared centres or use a fixed window constant near the reference on each history (Sections~\ref{sec:centres}--\ref{sec:plateau}). The latter preserves the normalized vectors to exponential accuracy but still confines the displacements. Section~\ref{sec:scope} distinguishes their hypotheses.
+\subsection{What the three measurements share}
+We refine a growing region about a flat reference with a periodic laboratory. We fix the incident spectrum, the past boundary prescription and the displacement weights before choosing the measurements. The sum includes every admitted exit. The displacement weights act on each history before this sum.
 
-\paragraph{Joint measurement.}
-Each source overlap retains scattering (Theorem~\ref{th:jointreturn}). One matrix gives all three wave orders (Section~\ref{sec:allreadings}). Binding survives a calibrated trace (Section~\ref{sec:wavetrace}) or a shared label on three copies. Four copies cancel common linear phases. Two arms suffice for scattering (Section~\ref{sec:revfour}). A reference tests the incoming phase (Theorem~\ref{th:bandphase}). Propositions~\ref{prop:fourray}--\ref{prop:cubiccap} bound local changes. Reflection controls an error before synthesis (Proposition~\ref{prop:reflection}). A later spin phase can cancel the signal. Sections~\ref{sec:spinphase}--\ref{sec:translatedcubic} give a translation test. Sections~\ref{sec:quadraticphase}--\ref{sec:phaseoffsets} recover scattering with real controls by varying the strength or shifting only the extra phase.
+\paragraph{The joint test.}
+Proposition~\ref{prop:commonprep} identifies a common preparation. Theorem~\ref{th:jointreturn} on page~\pageref{th:jointreturn} tests it with the sources active. On the uncut pair fix finitely many probe or mass settings, including zero. Insert the same wave marks into each overlap. The second, third and fourth log derivatives retain their limiting values after their respective rescalings. A single control matrix gives all three readings. Tracing out the wave registers preserves the source ratios through the second binding correction. The argument keeps each label until the connected subtraction and takes refinement before the long exposure limit.
 
 \paragraph{Waves.}
-Theorem~\ref{th:joint} compares covariance and driven curvature near the collision and in the last layer. Two late laboratory detectors measure the fourth derivative. Theorem~\ref{th:whole} gives a version without the strong interior displacement penalty.
+Theorem~\ref{th:joint} compares a direct curvature reading near the collision with a reconstruction in the last layer. Two late electric readings in the laboratory measure scattering. Theorem~\ref{th:whole} removes the strong interior displacement penalty.
 
 \begin{center}
 \setlength{\unitlength}{1pt}
@@ -139,7 +138,7 @@ Equation~\eqref{eq:adm} gives the excess for other data. A transverse, trace-fre
 \[
  E_2+\frac1{32}\int|\nabla T_0|^2
 \]
-from seven settings of one external delay. This is a coefficient comparison as the effective coupling tends to zero. It neither determines Newton's constant nor establishes a finite-coupling continuum limit.
+from seven settings of one external delay. The comparison concerns coefficients as the effective coupling tends to zero. The value of Newton's constant and a finite-coupling continuum limit remain open.
 \newpage
 
 \subsection{The wave measurements}
@@ -205,10 +204,10 @@ In all estimates $X\slk Y$ means $|X|\le C_\delta L^\delta Y$ for each sufficien
 \paragraph{Relation to earlier work.}
 The Lorentzian vertex, geometric phase and spinor representation follow \cite{eprl,barrett,han}. Bianchi and Ding \cite{bianchi} compared the Lorentzian two-point function with Regge calculus at large spin and small Immirzi parameter. Rovelli and Zhang \cite{rovelli} examined a Euclidean three-point function. Here $\gamma$ stays fixed. We test a complex curvature covariance together with a mixed nonlinear response on a growing Lorentzian region. For the semiclassical Einstein equations and refinement of spin foams see \cite{continuum,review}.
 
-The earlier calculation \prev{} held specified record means fixed or combined readings on two histories. Here the two incident derivatives act on the state. Both late electric marks act on the ket, and we sum over the entire admitted exit. The new weight schedule therefore requires a separate comparison.
+We use the geometry, local reconstruction and signed integration estimates of \prev{}. That paper fixed record means or combined readings on two histories. Here two derivatives act on the incident state and both late electric readings act on the ket. The exit sum and the changed weights require a new comparison.
 
-\paragraph{Reading guide.}
-Sections~\ref{sec:experiment}--\ref{sec:whole} develop the wave results. The probe, binding and delay arguments begin in Sections~\ref{sec:probes}, \ref{sec:mass} and~\ref{sec:delay}. Appendices~\ref{sec:trace}--\ref{sec:state} give the boundary and composition proofs for the simpler preparation. Appendix~\ref{sec:measurement} treats both measurements of the fourth. Appendices~\ref{sec:flatjet}--\ref{sec:commonprep} treat vertices, signed comparisons, wave interactions and the common preparation.
+\paragraph{Guide to the proofs.}
+The main argument ends on page~\pageref{sec:scope}. For the common experiment, follow the waves in Sections~\ref{sec:experiment}--\ref{sec:whole}, the probes in Section~\ref{sec:probes} and the energy measurements in Sections~\ref{sec:mass}--\ref{sec:delay}. Appendix~\ref{sec:commonprep} identifies the same metric for these tests. Appendix~\ref{sec:noextra} fixes the preparation and Appendix~\ref{sec:jointreturn} proves the joint measurement. The simpler state above has a separate proof in Appendices~\ref{sec:trace}--\ref{sec:state}.
 \newpage
 \input{experiment}
 \input{joint}
@@ -221,13 +220,17 @@ Sections~\ref{sec:experiment}--\ref{sec:whole} develop the wave results. The pro
 \input{discussion}
 \clearpage
 \appendix
+\clearpage
+\pdfbookmark[0]{Boundary conditions, composition and readout (A-F)}{guide41}
 \input{boundary}
 \input{composition}
 \input{measurement}
+\pdfbookmark[0]{Local dynamics, signed sums and source fields (G-N)}{guide61}
 \input{flat-vertices}
 \input{finite-phases}
 \input{charged-return}
 \input{direct-cubic}
+\pdfbookmark[0]{Wave estimates and the common preparation (O-X)}{guide77}
 \input{prepared-covariance}
 \input{reciprocal-pairs}
 \input{regular-tree}
@@ -238,17 +241,27 @@ Sections~\ref{sec:experiment}--\ref{sec:whole} develop the wave results. The pro
 \input{common-preparation}
 \input{independent}
 \input{common-cap}
+\clearpage
+\pdfbookmark[0]{Vacuum selection and the terminal weight (Y-AB)}{guide140}
 \input{visibility}
 \input{energy-floor}
 \input{counted-displacements}
 \input{exit-calibration}
+\clearpage
+\pdfbookmark[0]{A separate test on one subdivision (AC)}{guide189}
 \input{exterior-phases}
+\clearpage
+\pdfbookmark[0]{Energy and the joint measurement (AD-AF)}{guide198}
 \input{adm-excess}
 \input{elastic-delay}
 \input{joint-return}
+\clearpage
+\pdfbookmark[0]{Preparation phases, geometry and regional weights (AG-AJ)}{guide209}
 \input{incident-calibration}
 \input{link-order}
 \input{regional-weights}
 \input{free-pulses}
+\clearpage
+\pdfbookmark[0]{References}{guide235}
 \input{references}
 \end{document}

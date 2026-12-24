@@ -1,6 +1,6 @@
 \clearpage
 \section{What the comparisons establish}\label{sec:scope}
-Proposition~\ref{prop:commonprep} gives Theorems~\ref{th:joint}--\ref{th:delay} a common preparation. Section~\ref{sec:allreadings} combines the wave orders on the uncut source pair, including the modified grid preparations.
+The central comparison uses the uncut pair of Proposition~\ref{prop:noextra}. Theorem~\ref{th:jointreturn} keeps the wave signal in each source overlap. The rows below state which choices matter.
 \begin{center}
 \small\renewcommand{\arraystretch}{1.04}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{.21\linewidth}>{\raggedright\arraybackslash}p{.35\linewidth}>{\raggedright\arraybackslash}p{.36\linewidth}@{}}
@@ -8,9 +8,10 @@ Proposition~\ref{prop:commonprep} gives Theorems~\ref{th:joint}--\ref{th:delay} 
 Result & Preparation & Controlled quantity\\
 \midrule
 Theorem~\ref{th:joint} & Both quadratures, full phase, grid and remote packet & Covariance, driven curvature and four-wave response on common cuts\\[3pt]
-\shortstack[l]{Theorem~\ref{th:whole} and\\Proposition~\ref{prop:zeroweight}} & No strong penalty & Same three readings with only displacement weights on the embedded family\\[3pt]
-Theorems~\ref{th:one}--\ref{th:many} & Simpler input, including $\lambda=0$ & Scattering with a freely summed exit and composition in two bands\\[3pt]
-Theorem~\ref{th:bell}, Section~\ref{sec:allcuts} and Proposition~\ref{prop:sewnprobe} & Regional motion projections on the periodic patch & Separated scattering and Bell signal at unit level spacing\\[3pt]
+Theorem~\ref{th:whole} and Proposition~\ref{prop:zeroweight} & Embedded family, displacement weights only & Same three readings without a strong penalty\\[3pt]
+Theorems~\ref{th:one}--\ref{th:many} & Simpler input, including $\lambda=0$ & Scattering and composition across cuts in two bands\\[3pt]
+Theorem~\ref{th:bell} & Spatially disjoint tidal pulses & Bell test and spacelike control\\[3pt]
+Section~\ref{sec:allcuts} and Proposition~\ref{prop:sewnprobe} & Regional motion projections on the periodic patch & Separated scattering and Bell signal at unit level spacing\\[3pt]
 Theorem~\ref{th:mass} & Filtered mass and prescribed elasticity on the periodic interior & First two binding corrections\\[3pt]
 Section~\ref{sec:stress} & Direct mass with an exterior pulse or two material choices & Binding or a relative tidal response\\[3pt]
 Theorem~\ref{th:delay} & Filtered or direct mass and an early wave on both arms & Combined energy coefficient from seven overlaps\\[3pt]
@@ -20,18 +21,18 @@ Appendix~\ref{sec:bandphase} & Incident phase on coefficients or past data & Rec
 \end{tabular}
 \end{center}
 
-\paragraph{The terminal weight.} One exit spin generically detects its removal (Appendix~\ref{sec:counted}). Deficit pulses retain the Bell signal and a time shift can leave a phase (Propositions~\ref{prop:freepulses}--\ref{prop:pulsetime}). A signed count recovers the Einstein tree under Sections~\ref{sec:slicetransfer}--\ref{sec:markedfit}. Sections~\ref{sec:ordinarycontrast}--\ref{sec:emptyordinary} recover changes in the ordinary fourth from lower responses or two empty laws with cubic data. The absolute calculation uses quartic data. Does it converge to the same tree?
+\paragraph{The terminal weight.} One exit spin generically detects its removal (Appendix~\ref{sec:counted}). Deficit pulses retain the Bell signal and a time shift can leave a phase (Propositions~\ref{prop:freepulses}--\ref{prop:pulsetime}). A signed count recovers the Einstein tree under Sections~\ref{sec:slicetransfer}--\ref{sec:markedfit}. Sections~\ref{sec:ordinarycontrast}--\ref{sec:emptyordinary} recover changes in the ordinary fourth from lower responses or two empty laws with cubic data. The absolute calculation uses quartic data. Convergence of the ordinary fourth to the same tree remains open.
 
-\paragraph{A separate subdivision.} Appendix~\ref{sec:onecut} tests length compatibility and exterior phases. The ranks in \eqref{eq:cutranks} and global placement support need more than normal invertibility.
+Appendix~\ref{sec:onecut} tests one subdivision separately. Its rank and support conditions play no role in the joint measurement.
 
-\paragraph{Limits of the energy measurement.} Neither binding proof uses the early covariance. Theorem~\ref{th:delay} uses a prescribed clock. A fringe of modulus $1-d_L$ has modulus $(1-d_L)^N\le e^{-N d_L}$ under common control of $N$ independent copies. Visibility can vanish even for $d_L=o(1)$.
+\paragraph{Limits of the energy measurement.} A fringe of modulus $1-d_L$ falls to $(1-d_L)^N\le e^{-Nd_L}$ under common control of $N$ independent copies. Even $d_L=o(1)$ allows vanishing visibility.
 
-We prescribe the spectrum (Appendices~\ref{sec:visibility}--\ref{sec:floor}), material law, frame and controls. Preparation probability, choice of weight, physical unitarity and the finite-coupling limit remain open.
+We prescribe the spectrum (Appendices~\ref{sec:visibility}--\ref{sec:floor}), material law, frame, clock and controls. Preparation probability, choice of weight, physical unitarity and the finite-coupling limit remain open.
 
 \paragraph{Reproducibility.}
 The \href{https://github.com/JanErikFoss/quantum-gravity/tree/5376c108e1d3897970b8304ff330c1b46492330f/papers/graviton-scattering-probe-entanglement-and-binding-energy/supplement}{companion calculations and replay guide} are fixed at revision\par\noindent
 \texttt{5376c108e1d3897970b8304ff330c1b46492330f}.
-Julia 1.12.3 gives 102,940 assertions including repeats across three archives, forty-seven inline blocks and four files. These test finite examples and identities. Uniform estimates require proof.
+Julia 1.12.3 gives 102,940 assertions including repeats. These check finite identities and examples. Uniform estimates require proof.
 
 \paragraph{Authorship and review.}
 Jan Erik Sola Foss used GPT-6.3 extensively through OpenAI Codex for mathematics, checks and writing. Independent specialist review is pending.
