@@ -352,6 +352,77 @@ The [calibration file](calibration_checks.jl) extracts the two relevant test set
 
 For Appendix AC start with `shell_cut.jl` and `transverse_cut.jl` for the cut and the seven controls. Follow `length_cut.jl` for the quotient by length variations. Use `exterior_separation.jl` and `stationary_exterior_jets.jl` for the fifteen exterior phases, in the order used by the tests. Use `exterior_filter.jl` for the continuous support test. Its polynomial examples check the action of the operator. The required support inequality for a physical placement integral is open. The last test uses `placement_boundary.jl` to distinguish the projected inverse from the weight of the full determinant. The modular calculations work at both signs of 37/100 and prime 1000003. They test algebraic nonvanishing on the indicated chart under valid specialization. They do not determine a real integration cycle, choose determinant phases or exclude other placements. The calibration tests check finite identities. The uniform signed estimates and common preparation hypotheses in AB.4 require analytical control.
 
+## Calibrating the incoming phase in Appendix AG
+
+Save as `band_phase.jl` and run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes band_phase.jl` with Julia 1.12.3. Research R3065 at `0755508367a09270981e17c4bcab98ccd0512832` gives the same 2,217 exact checks. The first loop compares direct permutations and differences for all 495 monomials up to degree four in eight variables. The offsets stand for translated coordinates. The second calculation tests an arbitrary complex tensor on four disjoint two-dimensional spaces, including the conjugate term of the imaginary polynomial. The final checks concern the Jacobian and powers of the refinement parameter. The signed comparison, profile propagation and continuum estimates require the analytical proof.
+
+~~~julia
+using Test
+
+# Independent finite algebra for Appendix AG. Two quadratures per mode.
+incoming(j,n) = [k==j ? im : k==n+j ? -1 : 0 for k in 1:2n]
+outgoing(j,n) = conj.(incoming(j,n))
+function fourth(f,base,dirs)
+    sum((-1)^count(iszero,s)*f(base+sum(map(*,s,dirs)))
+        for s in Iterators.product(ntuple(_->0:1,4)...))
+end
+
+@testset "Input phase and one-sided calibration" begin
+    # All monomials through degree four, including nonzero offsets.
+    n = 4
+    cols = (incoming(1,n),incoming(2,n),outgoing(3,n),outgoing(4,n))
+    bra = (cols[1],cols[2],zero(cols[3]),zero(cols[4]))
+    x = [j+im*(j+1) for j in 1:2n]
+    y = [1-j*im for j in 1:2n]
+    for a in 0:8, b in a:8, c in b:8, d in c:8
+        idx = (a,b,c,d)
+        mon(z) = im*prod(j==0 ? one(z[1]) : z[j] for j in idx)
+        t = fourth(mon,x,cols)
+        # Polarize directly, independently of the subset differences.
+        ref = sum(im*prod(idx[j]==0 ? 0 : cols[k[j]][idx[j]] for j in 1:4)
+                  for k in Iterators.product(ntuple(_->1:4,4)...)
+                  if allunique(k))
+        @test t == ref
+        @test fourth(mon,y,bra)==0
+        @test fourth(mon,y,cols)==t
+        signal = 3t - 3*fourth(mon,y,bra)
+        mixed = 3t - 2*fourth(mon,y,cols)
+        common = 3t - 3*fourth(mon,y,cols)
+        @test signal - (mixed-common) == 2ref
+    end
+    # Four disjoint two-dimensional spaces. One tensor acts on every test.
+    T(i,j,k,l) = (i*j+k*l) + im*(2i-j*k+l)
+    function tensor(a,b,c,d)
+        sum(T(i,j,k,l)*a[i]*b[j]*c[k]*d[l]
+            for i in 1:2,j in 1:2,k in 1:2,l in 1:2)
+    end
+    U(z) = (z[1:8] - im*z[9:16]) .* (-im//2)
+    form(z) = tensor(U(z)[1:2],U(z)[3:4],conj.(U(conj.(z)))[5:6],
+                    conj.(U(conj.(z)))[7:8])
+    for gain in (2-im,-1,im)
+        phase(z) = gain*form(z)-conj(gain*form(conj.(z)))
+        @test real(phase(collect(1:16)))==0
+        for a in 1:2,b in 1:2,c in 1:2,d in 1:2
+            dirs=(incoming(a,8),incoming(2+b,8),outgoing(4+c,8),outgoing(6+d,8))
+            @test fourth(phase,[j+im for j in 1:16],dirs)==gain*T(a,b,c,d)
+        end
+    end
+    # Radial coarea identity on exact rational noncollinear momenta.
+    for r in 1:6, t in 1:5, u in (-3//5,0//1,4//5)
+        E=r+t
+        p2=r^2+t^2+2r*t*u
+        np=r+t*u
+        @test (E^2-p2)/(2*(E-np))==r
+        @test (r//t)/(1-u)==r/(E-np)
+    end
+    for a in (900,2000)
+        @test 4*85-2*280 < 0
+        @test -3*(a-280)+2a+28//3 < -50
+        @test -2*(a-280)+a+24//5 < 0
+    end
+end
+~~~
+
 ## Two coherent arms and the phase error test in Appendix AF
 
 Save as `reversed_fourth.jl` and run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes reversed_fourth.jl` with Julia 1.12.3. Research R3063 at `d3f1b0410d289cd39e8681038097910fc93ef0ac` gives the same 11,427 checks. The function takes the measured ratio of the off-diagonal entry to the reference diagonal, with the test arm in the row. This normalization is separate for each comparison. Most assertions verify exactly which control coherences are insensitive to the parity bias. The 256-bit examples use a signal and error probability of 2⁻⁶⁷. They check the formula with known synthetic data. They supply no measurement of actual apparatus errors.

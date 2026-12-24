@@ -4,6 +4,12 @@ Page 1 defines the shared normalization. Page 2 compares the three measurements.
 
 The coherent measurement on page 54 is independent of Input 7. Its finite identity uses the exact ket moments. The real position measurement on pages 55–60 reconstructs a limit under the extra hypotheses of Input 7. Keep the two normalizations separate.
 
+## Preparation or propagation?
+
+Theorem G on pages 185–186 tests the preparation in Theorem F. Change only the phase of the coefficients in the synthesis integral. Keep the empty norm fixed when comparing vectors. Check that the exponent first enters at order two, even for a growing profile space. In the norm squared all terms through order three cancel between the four overlaps. For the fourth derivative the two negative-frequency ket marks shift just the ket profile. Replacing them by incident marks on the bra shifts both profiles.
+
+Use the original late measurement on the test preparation. For each of the two calibration returns omit both late readings and keep that same ket, including its incident marks. Insert the two conjugated profile marks on the bra. Change only the bra preparation from the test to the reference. Subtract the difference of the two connected fourths from the original measurement before taking the scaled limit. A phase error common to test and reference survives. The constructed phase uses a nonlocal functional of the target kernel on four separated patches. Check the angular Jacobian and the absence of any extra permutation factor. The construction makes no claim about typical experimental errors.
+
 ## Two coherent arms and calibration
 
 Page 184 trades a larger setting list for coherence within one pair at a time. In each pair use equal coefficients on the original vectors and one common normalization. Reverse the first phase within the synthesis. The alternating difference of the logarithms is implemented by a product before taking the principal log. For the error bound assume a common joint distribution of local phase rotations independent of the returned histories. The relevant first contrast compares opposite signs. In the counterexample compare the biased signs with the unbiased signs under the same rare event. The two channels agree on every proper subset. The normalized scattering estimates differ by a finite amount in the limit.
@@ -194,6 +200,7 @@ The original wave arguments use research revision `551814b22b85d5a6291a10305ec12
 | 7 and E.1 | R2567–R2568, R2582–R2583 | The Gaussian mixture is an elementary illustration. Appendix E.1 states sufficient uniform estimates and retains their verification as an obligation. |
 | 9, O | R3049 at `720cbedf3a1cdf425d0a400842471f4e433010c1` | Full channel error from the four sign branches, with the mesh limit taken before the pulse duration grows |
 | 10, 12, AE | R3054 at `e9d824f7bd0451919c8ce7990750f581c15b260b` and R3056 at `5286084f8ca09f684156e1f5c0dddd6cb60bca56` | Elastic motion from rest including free translation and rotation on the common mass columns |
+| AG | R3065 at `0755508367a09270981e17c4bcab98ccd0512832` | Phase of the prepared state, four-patch obstruction and comparison on the counted return |
 | AF | R3063 at `d3f1b0410d289cd39e8681038097910fc93ef0ac` | Sign reversal, the bound on correlated phase errors and a rare disturbance invisible to smaller tests |
 | AF | R3061 at `d42a13f0f07583dd37129d38430a6a679c433bb7` | Real quadrature phases, logarithm branches and error in extracting the scaled complex fourth |
 | 1, F, AF | R3059 at `2445f5fa11f536135fb44005f1b7b15e4da3683d` | Connected wave derivatives in individual control entries and the effect of tracing out the wave registers |
