@@ -986,3 +986,51 @@ end
     @test 1800-1000 > 790 > 780
     @test 15 < 41//2
 end
+
+@testset "Finite separability margin for the commuting probes" begin
+    R = Rational{BigInt}
+    C = Complex{R}
+    I2 = Matrix{C}(I,2,2)
+    ops = (I2,C[0 1;1 0],C[0 -im;im 0],C[1 0;0 -1])
+    I4 = kron(I2,I2)
+    outer(z) = z*z'
+    # A correlated average of local phase rotations after stripping
+    # the independent part. Its entrywise action fixes the identity.
+    phase = C(3+4im)/5
+    z = C[phase,conj(phase)]
+    residual = (outer(kron(z,z)) + outer(kron(conj(z),z)))/2
+    @test residual .* I4 == I4
+    for b in R[0,1//3,3//4,99//100]
+        d = (1-b)*I2+b*ones(C,2,2)
+        w = (1-b)^2
+        rest = b*kron(d,ones(C,2,2))+b*(1-b)*kron(ones(C,2,2),I2)
+        @test kron(d,d).*residual == w*I4 + rest.*residual
+        # A Hermitian error with complex entries and unequal diagonals.
+        E = w*(outer(C[1,im,-1,2im])-outer(C[0,1,im,-1]))/128
+        total = zero(R)
+        assembled = zero(I4)
+        for A in ops, B in ops
+            S = kron(A,B)
+            c = tr(E*S)/4
+            @test isreal(c)
+            t = real(c) < 0 ? -1 : 1
+            product_sum = sum(kron(I2+u*A,I2+t*u*B) for u in (-1,1))/2
+            @test product_sum == I4+t*S
+            total += abs(real(c))
+            assembled += abs(real(c))*product_sum
+        end
+        @test total^2 <= 4sum(abs2,E) < w^2
+        @test (w-total)*I4+assembled == w*I4+E
+        # A product outer factor is a product diagonal filtering operation.
+        a = C[1,1+im]
+        K = kron(Diagonal(a),Diagonal(z))
+        @test outer(kron(a,z)).*E == K*E*K'
+    end
+    # With no independent noise the ideal identity sits at the boundary.
+    # Arbitrarily small nonlocal phases entangle the positive X product.
+    for n in BigInt[2,17,1000,10^6]
+        u = C(n+im)/C(n-im)
+        @test abs2(u)==1 && abs2(u-1) <= 4//n^2
+        @test !iszero(det(C[u conj(u); conj(u) u]))
+    end
+end
