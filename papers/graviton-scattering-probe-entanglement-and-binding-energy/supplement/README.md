@@ -884,6 +884,128 @@ end
 end
 ~~~
 
+## Quadratic changes of the incoming state in Appendix AG
+
+Save as `quadratic_calibration.jl` and run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes quadratic_calibration.jl` on Julia 1.12.3. The 497 exact assertions reproduce R3129 at research revision `f3921beba79b162b19800e7f978cc32db55f4d79`. The test computes the nominal coefficient directly from a stationary equation and reconstructs it from the changed derivatives. It includes a singular phase, an invertible change invisible in a smaller measurement and two failure controls for the exchange. The simple examples test the algebra. The rank and signed estimates for the growing model require the analytical proof.
+
+~~~julia
+# Julia 1.12.3, standard libraries only. All contractions are bilinear.
+using LinearAlgebra, Test
+const C = Complex{Rational{BigInt}}
+bil(x,y) = transpose(x)*y
+const pairings = ((1,2,3,4),(1,3,2,4),(1,4,2,3))
+
+# The variable x has stationary exponent -x'Hx/2 + sum(x_i^3/6 + x_i^4/24)
+# with source m'x. Here x is a column, and ' in this comment is transpose.
+# Boundary coordinates are w = W*x + a*(W*x).^2/2 + c*(W*x).^3/6.
+function test_tree(H,W,D,M,a,c)
+    G = inv(H)
+    G1 = inv(H-transpose(W)*D*W)
+    G2 = inv(H-2transpose(W)*D*W)
+    # Independent covariance observations. Include an extra measured row.
+    V = [W; C[1 0 1 0 0]]
+    B(X) = V*X*transpose(W)
+    left(b) = (adjoint(b)*b) \ adjoint(b)
+    recovered = left(B(G1))*V*(G2-G1)*transpose(V)*transpose(left(B(G2)))
+    @test recovered == D
+    S = W*G1*transpose(W)
+    T = recovered*inv(I+S*recovered)
+    @test T == transpose(T)
+    @test G == G1-G1*transpose(W)*T*W*G1
+    r = T*W*G1*M
+    Y = G1*(M-transpose(W)*r)
+    @test Y == G*M
+    @test r == D*W*Y
+
+    @test transpose(Y)*(H-transpose(W)*D*W)*Y+transpose(r)*W*Y == transpose(M)*G*M
+
+    # Direct derivatives on the changed model, including the higher
+    # derivatives of w in both the phase and the corrected marks.
+    z = W*Y
+    pair(i,j) = a*z[:,i].*z[:,j]
+    triple(i,j,k) = c*z[:,i].*z[:,j].*z[:,k]
+    function current(i,j)
+        b = D*pair(i,j) + a*(z[:,i].*(D*z[:,j])+z[:,j].*(D*z[:,i]))
+        b -= a*(r[:,i].*z[:,j]+r[:,j].*z[:,i])
+        Y[:,i].*Y[:,j]+transpose(W)*b
+    end
+    third(i,j) = W*G1*current(i,j)+pair(i,j)
+    Q = sum(prod(Y,dims=2))
+    for i in 1:4
+        t = triple(setdiff(1:4,i)...)
+        Q += bil(t,D*z[:,i])-bil(t,r[:,i])
+    end
+    changed = Q + sum(bil(pair(i,j),D*pair(k,l))+bil(current(i,j),G1*current(k,l))
+                      for (i,j,k,l) in pairings)
+    correction = sum(bil(third(i,j),T*third(k,l)) for (i,j,k,l) in pairings)
+
+    # Independent nominal calculation. Solve Hx=m+x^2/2+x^3/6 through
+    # the multilinear coefficient of the first three sources and read the fourth.
+    x = [H\M[:,i] for i in 1:3]
+    rhs = x[1].*x[2].*x[3]
+    for (i,j,k) in ((1,2,3),(1,3,2),(2,3,1))
+        rhs += (H\(x[i].*x[j])).*x[k]
+    end
+    nominal = bil(M[:,4],H\rhs)
+    @test changed-correction == nominal
+    if !iszero(D)
+        @test !iszero(correction)
+        @test changed+correction != nominal
+        if a != 0
+            incomplete(i,j) = W*G1*current(i,j)
+            @test sum(bil(incomplete(i,j),T*incomplete(k,l))
+                      for (i,j,k,l) in pairings) != correction
+        end
+    end
+end
+
+@testset "Quadratic entrance calibration" begin
+    W = C[1 0 0 0 0; 0 1 0 0 0; 0 0 1 0 0; 0 0 0 1 0]
+    M = C[1 2 0 im; im 0 1 2; 0 im 2 1; 0 2 1 -1; 1 0 im 1]
+    for k in 1:3
+        H = 3I+im*C[k 1 0 0 1;1 2 0 0 0;0 0 -k -1 -1;0 0 -1 -2 0;1 0 -1 0 0]
+        for A in (zeros(Int,2,2), [1 2;2 4], [3 -1;-1 -2]), a in 0:1, c in -1:1
+            D = im*k*kron([1 0;0 -1],A)
+            test_tree(H,W,D,M,a,c)
+        end
+    end
+    # Bare leg agreement need not imply agreement of exchange.
+    H = [2 0;0 1]
+    G1 = inv(C.(H-im*[0 0;0 1]))
+    @test G1[:,1] == inv(H)[:,1]
+    @test G1[2,2] != inv(H)[2,2]
+    # A singular projected covariance can conceal an invertible response.
+    Hs = C[1 im; im 0]
+    @test inv(Hs)[1,1] == 0
+    @test !iszero(inv(Hs)[:,1])
+
+    for k in 1:4
+        A = C[im*k 0; 0 0]
+        first = inv(Hs-A)
+        second = inv(Hs-2A)
+        @test first[1,1] == second[1,1] == 0
+        @test (second-first)[2,2] == first[2,1]*A[1,1]*second[1,2]
+        @test !iszero((second-first)[2,2])
+    end
+
+    # Coarse powers in P. Errors refer to norms after assembling inputs.
+    phase = -730+2*33
+    inverse = phase+2*8
+    leg = inverse+12
+    @test phase == -664 && inverse == -648 && leg == -636
+    for a in (900,2000)
+        R = a-280
+        eps = -2a-28//3
+        @test -2R < -730
+        @test -3R < -a-400
+        @test -3R < eps
+        @test leg-2R < eps
+        @test inverse-2R < eps
+        @test -a-400-R+8 < eps
+    end
+end
+~~~
+
 ## Cubic phases on the physical past data in Appendix AG
 
 Save as `cubic_cap_transfer.jl`. Run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes cubic_cap_transfer.jl` with Julia 1.12.3. The 312 checks match research revision `9550c12099a2b68ff8e134f764294e9b24df09f3`. The first 111 cover local changes and the last 201 test the translated pair forces. Check all three ways to fix one site and the three ways to divide four rays into pairs. A single centered exchange survives in the finite example. This tests the averaging argument without establishing a sharp cubic threshold. The polynomial test extracts the fourth coefficient by inclusion and exclusion, with both choices of sign. The second test includes the part of the variation lost by restriction. The rational power checks assume the analytical estimates in the paper.

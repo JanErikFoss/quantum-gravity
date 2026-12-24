@@ -4,9 +4,18 @@ Page 1 defines the shared normalization. Page 2 compares the three measurements.
 
 The coherent measurement on page 54 is independent of Input 7. Its finite identity uses the exact ket moments. The real position measurement on pages 55–60 reconstructs a limit under the extra hypotheses of Input 7. Keep the two normalizations separate.
 
+## When a quadratic phase changes the inverse
+
+Read pages 195–196 at zero probe and mass strengths. The measured derivatives are connected within each setting and use that setting’s own empty division. The phase acts on the independent incoming spins and real synthesis coefficients, with opposite signs on the two histories. It has no other terms. No unmodified scattering run enters the reconstruction.
+
+1. Check the spin circle by absorbing the extra growth in the entrance Gaussian. At fixed profiles, verify the resolvent expansion with past selectors on both sides of the changed inverse. Keep the changed determinant.
+2. Differentiate the critical value with the auxiliary variable. The second derivative includes a subtraction. The third is evaluated on the three corrected directions. The fourth contains a product of two thirds for each pairing. Include the higher derivatives of physical spin marks in any nonlinear chart.
+3. For an unknown matrix compare the two strengths. Observe the growing list of projected spin and profile directions with the common exit counted once. Check why a left inverse exists for the rectangular matrix even if the small covariance is singular. Use the adjoint in least squares and the transpose in the reconstruction.
+4. Bound errors after assembling each matrix or vector. Check the powers at both choices of spin scale. A few limiting free covariances or ordinary spin probabilities do not supply these data.
+
 ## Which boundary phases are harmless?
 
-For a phase starting at cubic order, check Proposition 51 on pages 189–190. A single triple must miss every pair of distinct neighborhoods. Test the force on the full profile and the spin error separately. Then follow the old pair response back to the physical spins. In particular, differentiate the vertical lift before estimating the transport. Omitting the second derivative of the coordinate change breaks that cancellation. The bound uses the actual loss of the corrected drive. Its larger auxiliary budget alone would be insufficient. The result leaves open the effect of a quadratic phase that changes the Gaussian.
+For a phase starting at cubic order, check Proposition 51 on pages 189–190. A single triple must miss every pair of distinct neighborhoods. Test the force on the full profile and the spin error separately. Then follow the old pair response back to the physical spins. In particular, differentiate the vertical lift before estimating the transport. Omitting the second derivative of the coordinate change breaks that cancellation. The bound uses the actual loss of the corrected drive. Its larger auxiliary budget alone would be insufficient. For phases that change the Gaussian see the separate reconstruction on page 195.
 
 Page 188 considers a phase on the past spins and linear boundary data. Check the absence of all terms through degree three and the absolute coefficient sums holding any one index fixed. The initial Gaussian test must precede the spin differences. In the four linear columns, estimate the error relative to the spin center separately from the error in the synthesized profile. One error and three predictions give the largest bound. This argument covers phases starting at fourth order. The counterexample on page 186 acts on the synthesis coefficients and assumes no spatial locality.
 
@@ -248,7 +257,7 @@ Finally aggregate the whole-step errors before using (U.1). There are O(P²⁰) 
 
 ## The order of the rotations
 
-Read Appendix AH on page 195 with the sweep on page 112 and Lemma 11 of the fixed predecessor. There are two compact limits. First keep both frame choices and rule out any missing central triangles. Then test the change of a bit against the prescribed past. The argument uses the restored whole steps on each history. Deleting a step would allow a corner rotation about the known axis.
+Read Appendix AH on page 197 with the sweep on page 112 and Lemma 11 of the fixed predecessor. There are two compact limits. First keep both frame choices and rule out any missing central triangles. Then test the change of a bit against the prescribed past. The argument uses the restored whole steps on each history. Deleting a step would allow a corner rotation about the known axis.
 
 To check the first limit, start with a single triangle on a disk. The extra cap sides are parallel to the three central sides. Keep them distinct. The corner walks have two sides each. When the central triangle is omitted, the cap alone remains and its circuit would have to be identity. In general verify connectivity through shared midpoints, choose a tree there first and only then extend it. For each face start after the parent edge. List the faces in reverse order of first visit, retaining the orientation of each walk. In traversal order later matrices act on the left. The [companion check](README.md) expands the tree paths back into directed symbols and cancels inverse neighbors before assigning matrices. Without connectivity an unknown conjugation may remain.
 
@@ -301,6 +310,7 @@ The original wave arguments use research revision `551814b22b85d5a6291a10305ec12
 | 10, 12, AE | R3054 at `e9d824f7bd0451919c8ce7990750f581c15b260b` and R3056 at `5286084f8ca09f684156e1f5c0dddd6cb60bca56` | Elastic motion from rest including free translation and rotation on the common mass columns |
 | AG, AG.1 | R3119 at `f47fe006ce471e79833853c9840c1710e3a9ca75` | Physical quartic calibration on both placements of the conjugate marks |
 | AG.4 | R3121 at `2188f4ee4368c4232f7532cafdd7a9bbaf5e737a` | Cancellation by a common incoming spin unitary |
+| AG.7 | R3129 at `f3921beba79b162b19800e7f978cc32db55f4d79` | Calibrating a change of the inverse with second derivatives and correcting the fourth with products of thirds |
 | AG.6 | R3126 at `9550c12099a2b68ff8e134f764294e9b24df09f3` | Sufficient bound for translation recovery in the presence of cubic exchanges |
 | AG.5 | R3123 at `ab4be4e873862b1a3e2185069c119267704b8141` | Absolute sums on four regions, common translations and sharpness |
 | AG | R3072 at `47ebc30ba162112b179269e5ffa40c3a9a1588ad` | Controlling a repeatable phase without a clean reference by reflecting a single packet patch |
