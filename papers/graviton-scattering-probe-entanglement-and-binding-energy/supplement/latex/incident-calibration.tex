@@ -92,4 +92,70 @@ Indeed the two angular stationary points are nondegenerate. The sample factor is
 \[
  \|e_i\|_2\slk L^{-63/10},\qquad \|e_i\|_\infty\slk L^{-27/2}.
 \]
-The pure prediction term is absent. Cauchy--Schwarz with weights $|T_{ijkl}|$ bounds each term by two chosen two-norms and two suprema times a constant. With one error take its two-norm and one prediction two-norm. After division by $h^2$ this costs $\slO(L^{-63/10+7-2})$. With two or more errors use two error two-norms, giving $\slO(L^{-58/5})$. A cubic change would also affect the exchanges and is outside this proof.
+The pure prediction term is absent. Cauchy--Schwarz with weights $|T_{ijkl}|$ bounds each term by two chosen two-norms and two suprema times a constant. With one error take its two-norm and one prediction two-norm. After division by $h^2$ this costs $\slO(L^{-63/10+7-2})$. With two or more errors use two error two-norms, giving $\slO(L^{-58/5})$. The cubic case needs the response to a pair of waves.
+
+\clearpage
+\subsection{Can a cubic phase act through an intermediate wave?}\label{sec:cubiccap}
+
+A local cubic interaction can feed the fourth derivative twice, or once in combination with an interaction in the interior. The second possibility requires the response in the original boundary coordinates.
+
+\begin{proposition}[Cubic boundary phases]\label{prop:cubiccap}
+Keep the experiment and quartic coefficient conditions of Proposition~\ref{prop:fourray}, but allow $|\phi(z)|\le C\|z\|^3$ on the same ball. Require the same absolute summability for $\phi'''(0)$ and suppose no nonzero triple visits two distinct ray neighborhoods. Then the change in $K_4/\varepsilon$ is $\slO(L^{-1/5})$, also in each fixed control overlap of Theorem~\ref{th:jointreturn}. In particular this allows range $o(D)$ in laboratory units at both orders.
+\end{proposition}
+
+\paragraph{The six mixed terms.}
+Repeat the spin test above. At the ramps, raw expansion, completion and terminal comparison the cubic costs at most
+\[
+ O(P^{300-a}),\quad O(P^{612+200-a}),\quad O(P^{255-280}),\quad O(P^{273-310})
+\]
+respectively. The degree count is unchanged. By Appendix~\ref{sec:jointreturn} the scaled tail costs $O(R^{-3}/\varepsilon)=O(P^{-50})$. Four derivatives remove all control offsets through order two.
+
+In straight coordinates let $\mathcal W$ be the map to $w/\sqrt J$ in ratio units. Take its jets at flat data. Write $C_3,T$ for the third and fourth differentials of the added phase including $\ii$ on the ket and $-\ii$ on the bra. Use $Y_i,j_{ij}$ of \eqref{eq:current}, including the ordered marks and weak cost, and write $G$ for the regular section inverse in \eqref{eq:inv}. Put
+\[
+ w_i=\mathcal W'Y_i,\qquad d_{ij}=C_3[w_i,w_j,\cdot]/h,\qquad q_{ij}=(\mathcal W')^\top d_{ij}.
+\]
+Since $\mathcal W'$ kills all developments, the added force has no motion component. The clamped chart acceleration also drops out, so \eqref{eq:windowchange} is unchanged. Replacing $j$ by $j+hq$ in Lemma~\ref{lem:fourth} and differentiating the composition gives the scaled change through order two
+\[
+ \frac{T[w_1,w_2,w_3,w_4]}{h^2}
+ +\sum_{ij|kl}^{6}d_{ij}^\top
+ \frac{\mathcal W'G j_{kl}+\mathcal W''[Y_k,Y_l]}h
+ +\sum_{ij|kl\in\PP}q_{ij}^\top G q_{kl}.
+\]
+The middle sum distinguishes the two pairs. Its acceleration comes from the contact.
+
+\paragraph{Force bound.}
+Let $p(t)$ sum the profile and spin center error norms on both copies. It is bounded by a constant times the uncharged loss square root. Thus $\|\mathcal W't\|\slk L^{36/5}p(t)$. In the preceding ray estimates the sampled error has supremum $\slO(L^{-81/5})$ since $h Q^{3/2}/\sqrt\mu\slk L^{-27/10}$. Center errors cost $\slO(L^{-27/2})$ in either norm. The term in $d_{ij}$ with two predictions vanishes by the condition on triples. Use one supremum and one two-norm by weighted Cauchy--Schwarz. With two errors put a sampled error in supremum if present. One prediction and one error cost the most, giving
+\[
+ \|d_{ij}\|\slk L^{14-15-63/10}=L^{-73/10},\qquad
+ |q_{ij}^\top t|\slk L^{-1/10}p(t).
+\]
+For $t=Gq_{ij}$, the real part gives $p(t)^2\lesssim\operatorname{Re}(\bar t^\top q_{ij})\slk L^{-1/10}p(t)$ since $p$ respects conjugation. The last sum costs $\slO(L^{-1/5})$.
+
+\clearpage
+\paragraph{Returning to the physical spins.}
+For distinct labels we claim
+\[
+ \frac{\mathcal W'G j_{kl}+\mathcal W''[Y_k,Y_l]}h
+ =\mathcal W' Z+(r_s,0),\qquad p(Z)\slk L^{-27/200},\quad \|r_s\|_2\slk L^6 .
+\]
+First use $R_0$ internally with the actual external legs, omitting the explicit weak row. Private elimination preserves spins and profiles. Section projections remove motions only. The central non-null and local detector solutions are rapid at the past with zero profiles before projection. The divided remainder has loss square root $\slO(L^{-6/5})$ by the proof of Proposition~\ref{prop:pair}.
+
+On the exterior write $Y=y+p'$ with the cutoff development. Polarize the retained response in the proof of \eqref{eq:threeedges} on the two labels,
+\[
+ Rg+h^{-1}(k+2\Pi r+2R\rho+\Pi d).
+\]
+The shared correction $k$ has zero spin and profile. Use $E_g\slk L^{-27/200}$ from Section~\ref{sec:driveg} for the first term. The lift $z$ for $R\rho$ in \eqref{eq:rawrho}--\eqref{eq:rhoexchange} has loss square root $\slO(A_*\eta)$, giving $\slO(L^{-563/800})$ after division.
+
+Since the past is fixed along the development, $\mathcal W'd+\mathcal W''[p',p']=0$. For the mixed transport use the restriction $A_s$, lift $L_s$, $\bar y=A_0y$, $e=y-L_0\bar y$ and $\widehat r=L'_0\bar y+L_0D_0$ of \eqref{eq:onemotion}. Let $P_{\rm in}$ extract raw past spins. Differentiating $A_sL_s=I$ gives
+\[
+ (\mathcal W'\widehat r+\mathcal W''[p',y])_{\rm spin}
+ =P_{\rm in}(A_0\widehat r+A'_0 y)=P_{\rm in}(D_0+A'_0e)=P_{\rm in}A'_0e .
+\]
+The internal mixed acceleration $D_0$ vanishes on the links and no past triangle contains a moving vertex. The vertical residual $e$ costs $\slO(F_0)$, so the right side costs $\slO(A_*F_0)$ by the velocity bound. Profiles stay fixed. This accounts for both mixed terms after polarization.
+
+Only the spin entries of $\mathcal W''[y,y]/h$ remain. On the fixed enlargement of the past layer the spin prediction has supremum $\slO(h/D)$ and counting norm $\slO(L^7)$. The error costs $\slO(K_i)=\slO(L^{-6})$ in counting four-norm as before \eqref{eq:costnorms}, since the exterior cutoff is one there. The bounded local second jets thus cost $\slO((L^{-15+7}+L^{-12})/h)=\slO(L^6)$.
+
+Restore $b$ using \eqref{eq:pairdual}, the weak force bound after \eqref{eq:costnorms} and $bM^3=o(1)$. The divided loss square root changes by at most $\slO(bM^{3/2}(L^{803/100}+L^8)/h)=\slO(L^{-10.47})$. This proves the claim. Each mixed term costs $\slO(L^{-47/200}+L^{-13/10})$. Proposition~\ref{prop:fourray} bounds the direct term, completing the proof.
+
+\paragraph{Lower measurements.}
+The Gaussian and limiting Bell phases are unchanged. The driven reading gains $q_{12}^\top Gn=o(1)$ by the bounded loss for the linear reading $n$ in Section~\ref{sec:thirdread}. For either mass column the compact trial has negligible past and the projection fixes it. The remainder has $p\slk L^{-18.1}$ by Section~\ref{sec:commonmass}. Thus the data norm costs $\slO(L^{-10.9})$ and every added mass cubic divided by $\ell$ costs $\slO(L^{-18.3})$. The binding extraction and both delay lists remove linear terms. In the delay lists, $a_*=O(\sqrt{\delta_*})$ makes cubics with radiation $O(a_*R^{-1})=o(\delta_*)$ and $R^{-2}=o(\delta_*)$. These estimates give no vector comparison at precision $\delta_*$ for a cubic.
