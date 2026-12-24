@@ -159,3 +159,37 @@ Restore $b$ using \eqref{eq:pairdual}, the weak force bound after \eqref{eq:cost
 
 \paragraph{Lower measurements.}
 The Gaussian and limiting Bell phases are unchanged. The driven reading gains $q_{12}^\top Gn=o(1)$ by the bounded loss for the linear reading $n$ in Section~\ref{sec:thirdread}. For either mass column the compact trial has negligible past and the projection fixes it. The remainder has $p\slk L^{-18.1}$ by Section~\ref{sec:commonmass}. Thus the data norm costs $\slO(L^{-10.9})$ and every added mass cubic divided by $\ell$ costs $\slO(L^{-18.3})$. The binding extraction and both delay lists remove linear terms. In the delay lists, $a_*=O(\sqrt{\delta_*})$ makes cubics with radiation $O(a_*R^{-1})=o(\delta_*)$ and $R^{-2}=o(\delta_*)$. These estimates give no vector comparison at precision $\delta_*$ for a cubic.
+
+\clearpage
+\subsection{Calibration without a known reference phase}\label{sec:reflection}
+
+Suppose the same unknown phase acts on the coefficients each time we prepare the state. If we can mix those coefficients \emph{after} the phase and \emph{before} forming the packets, we can reverse its contribution to the measured fourth. Reversing all four directions would leave the quartic unchanged. We reverse just one.
+
+\begin{proposition}[Reflecting one packet patch]\label{prop:reflection}
+Use Theorem~\ref{th:bandphase} on the four disjoint patches. In both settings apply the unknown multiplier $\exp(\varepsilon D(d))$ of that theorem. In setting $p$ use $d$ unchanged. In setting $r$ send $Od$ to the remaining preparation, including all profile marks, with the conjugate prescription on the bra. There is a real orthogonal involution $O$ at each mesh, independent of $D$ and of the smooth tests within the patches, such that
+\[
+ \frac{S_{pp}+S_{rr}}{2\varepsilon}\ \longrightarrow\ \E,\qquad
+ \frac{S_{pp}-(B_{pr}-B_{pp})/2}{\varepsilon}\ \longrightarrow\ \E .
+\]
+The first procedure uses two scattering measurements. The second replaces one of them by a comparison with the late detectors off. Both combine connected derivatives taken separately at finite mesh.
+\end{proposition}
+
+\begin{proof}
+In setting $r$ change variables to $Od$ in \eqref{eq:state}. This preserves the real ball, measure and Gaussian exactly. All nominal factors now agree and we have $D_p=D$, $D_r=D\circ O$ with the original coefficient bounds.
+
+Take $0\le\chi\le1$ equal to one on the first patch and zero on the other three. On the complex coefficients of the two Fourier cubes form
+\[
+ M_\chi=\Bdy^*\chi\Bdy,\qquad \Pi=\mathbf1_{[1/2,1]}(M_\chi),\qquad V=I-2\Pi.
+\]
+By Section~\ref{sec:joint}, $0\le M_\chi\le I$. Spectral projection makes $V$ an exact unitary involution even when $M_\chi$ is far from a projection. For $c_X=\Bdy^* X$,
+\[
+ \|(V+I)c_{A_1}\|\le4\|(I-M_\chi)c_{A_1}\|,\qquad
+ \|(V-I)c_X\|\le4\|M_\chi c_X\|,\quad X=A_2,C_3,C_4 .
+\]
+These inequalities hold on each half of the scalar spectrum, including the tie. The right sides are rapid since $\Bdy\Bdy^* X-X$ is rapid on each fixed smooth packet.
+
+Act by $V$ on $d_x-\ii d_y$ and leave the grid fixed. This defines $O$. Its complex linear extension sends $(c,\ii c)$ to $(Vc,\ii Vc)$ and respects conjugation. Exactly one of the four arguments of $\Gamma$ therefore changes sign up to rapid error. Even errors $o(L^{-1})$ on these directions suffice by the coefficient bound. Hence $\Gamma(D_r)=-\Gamma(D_p)+o(1)$. Apply \eqref{eq:bandphase} to each setting against zero for the proof, then to their difference. No measurement at zero error is needed.
+\end{proof}
+
+\paragraph{Where the phase acts matters.}
+If an additional unknown phase $H$ of the same class follows the reflection, the effective polynomials are $H+D$ and $H+D\circ O$. Both readings retain $\Gamma(H)$ up to $o(1)$ in interaction units. The phase constructed for Theorem~\ref{th:bandphase} with $z=-1$ can still cancel the signal. This control presupposes access to the coefficients at the stated stage and accuracy $o(\varepsilon)$ in the connected fourths.
