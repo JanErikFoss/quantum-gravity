@@ -1718,7 +1718,7 @@ end
 
 Save as `collar_readout.jl` and run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes collar_readout.jl` with Julia 1.12.3. The 338 exact tests use one incoming slot, two nearby spins, one remote spin and a private variable. The incoming covariance is singular. The extra local combination recovers the unknown quadratic change even though the weak spin term reaches the distant slot. Its force must be bounded before subtracting a displacement. The example illustrates the rank argument. It does not check the cell equations of the physical mesh.
 
-For each real component of a requested derivative, use `phase_contrast(rho, order, t)`. Supply a function of the sign tuple returning the three-by-three density matrix in reference, ket and bra order. The three arms have equal amplitudes. Reverse the signs of the bra terms before conjugation. The reference must use the same strength of the unknown phase. Program the real or imaginary part of each corrected mark before recombining with factors of i for the imaginary choices. At each strength use t = P⁻⁶⁰ for orders two and three and t = 1 for order four. Pass the reconstructed derivatives to the formulas on pages 208–210. The controls needed for the last two orders depend on the second derivatives measured first.
+For each real component of a requested derivative, use `phase_contrast(rho, order, t)`. Supply a function of the sign tuple returning the three-by-three density matrix in reference, ket and bra order. The three arms have equal amplitudes. Reverse the signs of the bra terms before conjugation. The reference must use the same strength of the unknown phase. Program the real or imaginary part of each corrected mark before recombining with factors of i for the imaginary choices. At each strength use t = P⁻⁶⁰ for orders two and three and t = 1 for order four. Pass the reconstructed derivatives to the formulas on pages 209–211. The controls needed for the last two orders depend on the second derivatives measured first.
 
 The 255 other checks cover the signed differences, error powers and a normalized positive matrix with known mixed responses. The trace varies before normalization. The example uses 512-bit arithmetic and an exact polynomial exponent with phases that wind. Taking the logarithm of each entry separately can lose the branch. A second example crosses the principal strip even after forming the product. The final phase disturbance changes every entry by at most ε. It leaves a unit imaginary error after scaling if all four signs enter the phase and cancels if a sign is absent. These examples test extraction from supplied overlaps and give no bound on the cost of producing them.
 
@@ -2640,7 +2640,7 @@ Save as `late_interference.jl` and run `julia --startup-file=no --threads=1 -O1 
 
 The example has a ket kernel exp(−(x²+y²)/8 − ixy/4 + ip(r−x)). The two histories share the coordinate r. Insert exp(i Re X(A)) with X(A) = conj(A)(p−ir/2). For A = a+ic Fourier inversion sets x = r+a. Integrating y then leaves exp(−(r+a)²/4 − icr/2) up to a common scalar. Its overlap gives the formula on page 195 with N(A,D) = conj(A)D after fixing the phase against the reference. The program solves the full Hessian instead, allowing an extra source common to both arms. All calculations are exact. The example tests the sign, the two factors of one half and the use of a singular real part. It cannot test uniform estimates on the spin sum.
 
-The second calculation tests the additional hypothesis on pages 199–200. In the first example the two histories share only r. Their profile difference fails the estimate on page 199, and the incident contribution from the conjugate mark vanishes. Next use two Fourier constraints so that both histories share x = r and y = s. The ten-variable inverse gives the extra conjugate term and the normalized modulus for all 256 choices tested. For an incident setting alone, compare the squared difference divided by four in the exponent with the late result, where the divisor is eight. The 2,217 checks in `band_phase.jl` above apply to the calibration after verifying the four directions on each copy.
+The second calculation tests the additional hypothesis on pages 200–201. In the first example the two histories share only r. Their profile difference fails the estimate on page 200, and the incident contribution from the conjugate mark vanishes. Next use two Fourier constraints so that both histories share x = r and y = s. The ten-variable inverse gives the extra conjugate term and the normalized modulus for all 256 choices tested. For an incident setting alone, compare the squared difference divided by four in the exponent with the late result, where the divisor is eight. The 2,217 checks in `band_phase.jl` above apply to the calibration after verifying the four directions on each copy.
 
 ~~~julia
 using LinearAlgebra, Test
@@ -2730,6 +2730,12 @@ end
 ## Three wave orders from fixed real phases in Appendices AF.1 and AF.4
 
 Save as `phase_fourth.jl` and run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes phase_fourth.jl` with Julia 1.12.3. Research R3061 at `d42a13f0f07583dd37129d38430a6a679c433bb7` gives the original 77 checks. The additional 283 checks for AF.4 include three curvature labels and three source settings in one coherent-state Gram matrix, a branch alias and the error powers. Supply complex ket-row entries divided by the known control amplitudes. The 81 entries may share an arbitrary nonzero complex multiplier. The four winding tests use 256-bit arithmetic, with signals much larger than those in the spin limit. For actual data the absolute input and arithmetic errors must be controlled against the target signal. The repeated-label example shows why the formula only estimates the derivative asymptotically.
+
+The final 96 checks cover the three-copy construction on page 199. Use `three_returns(:A)` and `three_returns(:B)` to get the three real multipliers of the source phase and of the wave phase, respectively. Apply them to the entire phases at fixed source trajectories and fixed windows. Within an arm use the same wave label on all three copies and include the simultaneous negative of every nonzero choice. Trace by summing over that **one shared label**. If the wave signs are averaged independently, even the leading source coherence can change.
+
+For each arm let `T(arm,u,v)` return the reduced matrix entry on ket v and bra u after dividing by their known amplitude product, using 0 for the all-off source. Then `traced_source(T,u,v)` estimates the original empty-normalized source overlap. This quotient need not define a state. For the physical Bell test use arm A with the four equal amplitudes and the source phase multiplied by 3/√11 before applying the arm factors. Normalize the resulting block by its own trace.
+
+For the readings with the register retained use arm A and multiply the outputs of `phase_covariance`, `phase_driven` and `phase_fourth` by 2/3, 1 and 8/9 respectively. Keep (3/2)s² times the largest squared shell norm below π/2. The two numerical tests use a positive Gaussian probe block and a coherent-state Gram family, respectively. The latter includes source phases that wind and a trace error of quadratic order. These controls test the algebra under conditional independence, with no physical success or precision guarantee.
 
 For the joint experiment use `entry(bra,ket)` for one fixed pair of source settings. Read the ket row and bra column, dividing by the ket amplitude times the conjugate bra amplitude. Label a real curvature phase by a positive integer. The all-off label is `(0,0,0,0)`. Use `phase_covariance(entry,i,j,s)`, `phase_driven(entry,i,s)` and `phase_fourth(label -> entry((0,0,0,0),label))` for the unscaled derivatives. Use the common real strength s of AF.4 for the added labels. The third derivative uses a bra reading. Multiply it by √J/h and the fourth by J/h². Keep the same normalization for the entire matrix. The finite model tests signs and logarithm branches. It does not test the uniform spin estimates.
 
@@ -2880,6 +2886,130 @@ end
     @test 2*(a-280) - a - 14//3 > 1435
     @test 3*(a-280) - 2a - 28//3 > 1150
     @test 2*(19+4) < 47
+end
+
+# The three outputs in an arm are independent conditional on the SAME
+# source and wave labels. Use the common physical controls before tracing.
+function three_returns(arm)
+    arm === :A && return ((1//3,-1//3,1),(-1//2,1,1//2))
+    arm === :B && return ((1//3,-1//3,0),( 1//2,1//2,1))
+    throw(ArgumentError("unknown arm"))
+end
+
+# T(arm,u,v) is the measured ket-row, bra-column entry after division
+# by the known ket and conjugate bra amplitudes. No logarithms.
+function traced_source(T,u,v)
+    a,b = T(:A,0,0),T(:B,u,v)
+    (iszero(a) || iszero(b)) && throw(ArgumentError("zero denominator"))
+    (T(:A,u,v)/a)*(T(:B,0,0)/b)
+end
+
+@testset "Mixed terms and the probe block" begin
+    for arm in (:A,:B)
+        t,l=three_returns(arm)
+        @test all(!iszero,l)
+        for j in 1:2, k in 1:(3-j)
+            mixed=sum(t.^j .* l.^k)
+            @test j==2 || iszero(mixed)
+            @test mixed+sum(t.^j .* (-1 .* l).^k)==0
+        end
+    end
+    t,l=three_returns(:A)
+    @test sum(t.^2 .* l)==5//9
+    @test sum(t.^2)*9//11==1
+    @test map(k->sum(l.^k),(2,3,4))==(3//2,1,9//8)
+    @test_throws ArgumentError three_returns(:C)
+    @test_throws ArgumentError traced_source((args...)->0,1,1)
+    # Averaging wave signs independently in the copies fails already
+    # for a unit scalar return exp(i * source * wave).
+    independent(arm)=prod(cos.(Float64.(prodrows(arm))))
+    function prodrows(arm)
+        u,w=three_returns(arm)
+        u .* w
+    end
+    @test independent(:A)/independent(:B) ≈ cos(1/3)*cos(1/2)/cos(1/6)
+    @test independent(:A)/independent(:B)<0.9
+    # A surviving odd term enters linearly before pairing.
+    for d in (1e-3,1e-5)
+        odd=prod(cis.(Float64.(d .* t.^2 .* l)))
+        @test abs(odd-1)>d/2
+        @test abs(real(odd)-1)<d^2
+    end
+    # Actual reduced two-probe entries from a Gaussian dephasing law.
+    signs=vec(collect(Iterators.product((-1,1),(-1,1))))
+    expo(u,v)=im*pi/4*(prod(v)-prod(u))-
+              (pi/36*(u[1]-v[1])^2+pi/900*(u[2]-v[2])^2)/2
+    for u in signs, v in signs
+        expected=exp(expo(u,v))/4
+        branch(b)=prod(exp((9/11)*t[k]^2*expo(u,v)+
+                            8im*b*l[k]*t[k]*(sum(v)-sum(u))) for k in 1:3)
+        @test (branch(1)+branch(-1))/8 ≈ expected
+    end
+end
+
+@testset "One common wave label, three conditional returns" begin
+    setprecision(BigFloat,256) do
+        off=(0,0,0,0)
+        zs=Complex{BigFloat}[1+im, -1+2im]
+        strength=big"0.125"
+        waves=vec(collect(Iterators.product(ntuple(_->0:2,4)...)))
+        labels=Any[waves;collect(eachindex(zs))]
+        paired=[(label,sgn) for label in labels for sgn in (-1,1)
+                if label!=off || sgn==1]
+        @test length(paired)==161+2length(zs)
+        parts=((0,1,2),(0,3,-1),(0,-1,1),(0,2,3))
+        target=prod(p[2]+im*p[3] for p in parts)
+        for delta in (big"1e-6",big"1e-14")
+            # Exact positive Gram family. The log has quadratic, cubic
+            # and quartic terms with winding and unequal diagonal weights.
+            function field(v,b,label)
+                x=BigFloat(v)
+                r=BigFloat(b)
+                y=(1+im)*x/7
+                if label isa Int
+                    z=r*strength*zs[label]
+                    return y+z, 41x^2+delta*x^3+91r*x, -r^2/20
+                end
+                f=ntuple(k->r*parts[k][label[k]+1],4)
+                w=sum(f)
+                y+=(f[1]+im*f[2])/9+delta*f[1]*f[2]
+                phase=41x^2+delta*x^3+67x*w+137w^2+
+                      delta*(x^2*w+x*w^2)+delta^2*prod(f)
+                y,phase,-w^2/100
+            end
+            function gram(u,i,a,v,j,b)
+                q,p,g=field(u,a,i)
+                r,s,h=field(v,b,j)
+                exp(conj(q)*r-(abs2(q)+abs2(r))/2+im*(s-p)+g+h)
+            end
+            function joint(arm,u,i,v,j,sgn=1)
+                t,l=three_returns(arm)
+                prod(gram(t[k]*u,i,sgn*l[k],t[k]*v,j,sgn*l[k]) for k in 1:3)
+            end
+            function traced(arm,u,v)
+                sum(joint(arm,u,b,v,b,sgn) for (b,sgn) in paired)/length(paired)
+            end
+            # Arbitrary fixed normalization of each arm cancels.
+            T(arm,u,v)=traced(arm,u,v)/(arm===:A ? 7 : 23)
+            for (u,v) in ((0,1),(1,-2),(-1,0))
+                exact=gram(u,off,0,v,off,0)
+                recovered=traced_source(T,u,v)
+                @test abs(recovered/exact-1)<1000delta^2
+                @test abs(recovered/exact-1)>delta^2/100
+                entry(i,j)=joint(:A,u,i,v,j)
+                fourth=phase_fourth(j->entry(off,j))
+                @test abs(8fourth/(9delta^2)-im*target)<big"1e-38"
+                for i in eachindex(zs)
+                    d=phase_driven(entry,i,strength)
+                    @test abs(d/delta+im*conj(zs[i])*(1+2im)*(3-im))<big"1e-45"
+                    for j in eachindex(zs)
+                        c=phase_covariance(entry,i,j,strength)
+                        @test abs(2c/3-conj(zs[i])*zs[j])<big"1e-52"
+                    end
+                end
+            end
+        end
+    end
 end
 ~~~
 
@@ -3212,7 +3342,7 @@ end
 
 ## Measuring covariance and probe phases after subdivision in Appendix AI
 
-Save the next block as `sewn_weights.jl`. Run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes sewn_weights.jl` with Julia 1.12.3. There are 527 assertions in three sets. The first checks the two level intervals and conservative bounds on the reflected rays, using all twenty support normals. The second tests every partition of a seven-edge chain with a shared spin at each join, including the case of one edge per region. It assembles the actual regional Gram projections before testing the inverse. The third checks a singular cost mixing the motion with a transverse mode, and the stationary example on page 53. The examples are algebraic controls. The arguments for the EPRL integral and the growing mesh are on pages 214–215.
+Save the next block as `sewn_weights.jl`. Run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes sewn_weights.jl` with Julia 1.12.3. There are 527 assertions in three sets. The first checks the two level intervals and conservative bounds on the reflected rays, using all twenty support normals. The second tests every partition of a seven-edge chain with a shared spin at each join, including the case of one edge per region. It assembles the actual regional Gram projections before testing the inverse. The third checks a singular cost mixing the motion with a transverse mode, and the stationary example on page 53. The examples are algebraic controls. The arguments for the EPRL integral and the growing mesh are on pages 215–216.
 
 ~~~julia
 # Separate pole intervals, regional contractions and the fourth derivative.
@@ -4329,7 +4459,7 @@ julia --startup-file=no --history-file=no --compiled-modules=existing --check-bo
 
 ## Reference replay
 
-The replay on 24 December 2026 with Julia 1.12.3 passed 101,839 assertions across 157 entries in separate processes. The 98 programs in the table accounted for 52,095. The three wave programs, five exterior programs, four companion files and 47 inline checks accounted for the remaining 49,744. Each count includes any repeated test sets run by that entry point. The two shorter program lists are subsets of the 98 and add no separate runs. Research record numbers identify provenance only. All programs and their local dependencies are in the archive.
+The replay on 24 December 2026 with Julia 1.12.3 passed 101,935 assertions across 157 entries in separate processes. The 98 programs in the table accounted for 52,095. The three wave programs, five exterior programs, four companion files and 47 inline checks accounted for the remaining 49,840. Each count includes any repeated test sets run by that entry point. The two shorter program lists are subsets of the 98 and add no separate runs. Research record numbers identify provenance only. All programs and their local dependencies are in the archive.
 
 | Entry point | Passed | Research record |
 | --- | ---: | --- |
