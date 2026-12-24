@@ -352,6 +352,54 @@ The [calibration file](calibration_checks.jl) extracts the two relevant test set
 
 For Appendix AC start with `shell_cut.jl` and `transverse_cut.jl` for the cut and the seven controls. Follow `length_cut.jl` for the quotient by length variations. Use `exterior_separation.jl` and `stationary_exterior_jets.jl` for the fifteen exterior phases, in the order used by the tests. Use `exterior_filter.jl` for the continuous support test. Its polynomial examples check the action of the operator. The required support inequality for a physical placement integral is open. The last test uses `placement_boundary.jl` to distinguish the projected inverse from the weight of the full determinant. The modular calculations work at both signs of 37/100 and prime 1000003. They test algebraic nonvanishing on the indicated chart under valid specialization. They do not determine a real integration cycle, choose determinant phases or exclude other placements. The calibration tests check finite identities. The uniform signed estimates and common preparation hypotheses in AB.4 require analytical control.
 
+## Real spin differences in Section X.4
+
+Save as `spin_germ_return.jl` and run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes spin_germ_return.jl` with Julia 1.12.3. The 342 checks match research R3075 at `1c6f2ae9018dc4081ecae0ae6a5462ea444c2dee`. They test whole steps including the ends of a finite list, the shifted product rule, a cancellation example and the exponents in the proof. The [review guide](review.md) explains the example and which estimates require proof on the real spin sum.
+
+~~~julia
+# Julia 1.12.3, standard library. Exact signed sums on translated grids.
+using Test
+const Cq = Complex{Rational{BigInt}}
+# Backward differences on the zero extension of a finite array.
+back(a) = [a; zero(eltype(a))] - [zero(eltype(a)); a]
+diffk(a,k) = foldl((v,_) -> back(v), 1:k; init=a)
+at(a,m) = 0 <= m < length(a) ? a[m+1] : zero(eltype(a))
+transform(a,z) = sum(a[i]*z^(i-1) for i in eachindex(a))
+@testset "Real lattice before completion" begin
+    for parity in (0,1), k in 0:9
+        # j=m+parity/2. The character here advances by z at each whole step.
+        a = Cq[(2m+parity)^2+im*m for m in 0:6]
+        b = Cq[(1-m)^3-im*parity for m in 0:6]
+        v = diffk(a.*b,k)
+        for z in Cq[-1,im,-im,(3+4im)//5]
+            @test transform(v,z) == (1-z)^k*transform(a.*b,z)
+        end
+        for m in 0:6+k
+            @test at(v,m) == sum(binomial(k,r)*at(diffk(a,r),m)*
+                at(diffk(b,k-r),m-r) for r in 0:k)
+        end
+    end
+    # A unit phase on an equal and opposite pair, outside the local chart.
+    for n in (1,2,5,20,100,512)
+        beta = big(1)//(big(2)^n)
+        t = beta/2
+        phase = (1+im*t)^2/(1+t^2)
+        @test abs2(phase) == 1
+        @test (beta+(phase-conj(phase))/2)/beta == 1+im/(1+t^2)
+        @test imag(phase)/beta > 9//10
+    end
+    for a in (900,2000)
+        @test 44+27-a-(100-11-a) == -18
+        @test 22-2a < 126-a < 200-a < -300
+        @test 20 < 41//2 < 22
+        @test (15-55//3)/2 < 0
+        @test 10+(55+1//2)/6 < 20
+        @test 20+3*85-280 < 0
+        @test -3*(a-280)+2a+28//3 < -50
+    end
+end
+~~~
+
 ## Reflecting one patch before synthesis in Appendix AG
 
 Save as `profile_reflection.jl`. Run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes profile_reflection.jl` with Julia 1.12.3. The 346 checks match research R3072 at `47ebc30ba162112b179269e5ffa40c3a9a1588ad`. They exercise the complex coefficient convention on two real quadratures, the spectral threshold and both combinations of readings. They include three failure cases. The proof for all smooth tests uses the analytical synthesis estimate.
