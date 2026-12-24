@@ -129,13 +129,40 @@ Indeed the exchange uses $j_{ij}+S'{}^\top b_{ij}$ in place of $j_{ij}$, and dif
 \end{proof}
 
 \paragraph{How small is the ordinary fourth?}
-Use the original ket marks and the joint wave and count hypotheses of Sections~\ref{sec:slicetransfer}--\ref{sec:broadtube}. Then $|K_4|/h^2\slk P^{-11/2}$ before spin rescaling. On the physical support set $b_{ij,n}=[s^n]B_{ij}(d(su))$ in the cap coordinates of Section~\ref{sec:aperturecheck}. Keep the real law $\pi$ fixed.
-
-On $|s|\le P^{5-\xi}$ for any small fixed $\xi>0$ put $c_1=c_2=P^{-9/2}$, $c_3=c_4=P^{55/12}$. Transport fixes the profile loads $m_i'$ and $\|D_0Rm_i'\|\slk c_i$. Indeed their interior forcing vanishes and the matched trials leave only $\slO(\eta)$ alignment error by Sections~\ref{sec:pairtransfer} and~\ref{sec:phaseexit}. Late rows pull back to $D_0^\top a_i$, $\|a_i\|\slk c_i$, by the full fan argument of Proposition~\ref{prop:freepulses} with the switched coefficients of Section~\ref{sec:aperturecheck}. The marks kill motions, so the clamp and section do not affect pairs. The inverse formula there and $\|D_0RD_0^\top\|\lesssim1$ thus bound each pair minus its constant by $\slO(c_ic_j)$. Cauchy gives $|b_{ij,n}|\slk c_ic_jP^{-5n}$ for fixed $n\ge1$. Therefore
+Use the original ket marks and the joint wave and count hypotheses of Sections~\ref{sec:slicetransfer}--\ref{sec:broadtube}. With the centered periodic late stencils and the four central residual bounds specified below,
 \[
- V=\sum_{ij|kl}\ \sum_{r,t\ge1,\ r+t\le801}\operatorname{Cov}_\pi(b_{ij,r},b_{kl,t})+\slO(P^{1/6-4010}).
+ |K_4|/h^2\slk P^{-89/6}
+ \qquad\text{before multiplication by } J .
 \]
-Sum $3(n-1)$ products at degree $n$ with $\prod c_i=P^{1/6}$ before taking slack. Also $|b_{ij,1}|\slk P^{-14}$ by Section~\ref{sec:slicetransfer}. Indeed $d'(0)=I$. Differentiating $m_i'{}^\top Rm_j'$ gives both mark Hessians and the phase cubic, hence $J_{ij}$ on the common lift of $u$ of energy $\slO(1)$. Thus degree two costs $\slO(P^{-28})$, three at most $\slO(P^{-14-5/6})$ and higher degrees $\slO(P^{-119/6})$. Now use $h^{-2}=P^{28/3}$ and $H(q)=O(P^{680})$ in \eqref{eq:pooled}. Even after $J/h^2$ the omitted tail costs $\slO(P^{-1/2})$. The retained sum is unresolved.
+On the physical support put $b_{ij,n}=[s^n]B_{ij}(d(su))$ in the cap coordinates of Section~\ref{sec:aperturecheck}. Keep the real law $\pi$ fixed. We prove
+\[
+ V=\sum_{ij|kl}\ \sum_{r,t\ge1,\ r+t\le800}\operatorname{Cov}_\pi(b_{ij,r},b_{kl,t})+\slO(P^{-55/6-4005}).
+\]
+Thus even after $J/h^2$ the tail costs $\slO(P^{-29/6})$. The retained sum is unresolved.
+
+The largest term allowed by our estimates is $\operatorname{Cov}_\pi(b_{12,1},b_{34,2})$. The other terms together cost $\slO(P^{-28})$. A lower bound $P^{-28+\delta}$ on its modulus along a subsequence, for fixed $\delta>0$, would therefore force divergence on that subsequence by \eqref{eq:pooled}, since $H(q)=O(P^{680})$. No such lower bound is known. Cancellation at this order leaves all three pairings to test.
+
+We use the uncharged regular inverse $R$ and residuals $D_0$ of Section~\ref{sec:aperturecheck}. Use $\|D_0Rm_i'(0)\|\slk\eta=P^{-9/2}$ for the four original columns, keeping the alignment and interior equation estimates of Sections~\ref{sec:pairtransfer} and~\ref{sec:phaseexit}. Profile forcing has no interior rows. The centered late force costs $\slO(h/\sqrt T)$ by \prev{}, Appendix K. No uniform trial estimate over new labels is needed.
+
+\clearpage
+\paragraph{Transport of a late detector.}
+We prove the bounds without a frequency division for perturbed labels. Work on $|s|\le P^{5-\xi}$ for any small fixed $\xi>0$. By Section~\ref{sec:aperturecheck} the complex vertex displacement $v=sW(u)+z$ has $\|v\|_\infty=o(1)$, $\|s\nabla W\|_\infty\slk P^{-5}$ and $\|\nabla z\|_2\lesssim1$. Along the straight segment to $v$ use the transport $T_t,U_t$ of that section. Use fixed enlarged interior balls containing the stencils and period shifts below. On each ball a local row killing developments factors through $D_t$ with bounded coefficients by the full fan reconstruction of Proposition~\ref{prop:freepulses}. Choose the velocity fit at each vertex once on this enlargement, using fixed analytic minors. This is allowed in the transport equations since restriction to the smaller star still gives a development and the interior equations are retained.
+
+Write the late differential as a sum of site rows $l_{n,t}$ with weights $g_n=h f_n$ componentwise. The switched samples satisfy $\|g\|_2\slk P^{55/12}$, $\|g\|_\infty\slk h$ and each period difference costs $\slO(hP^{55/12})$ in two-norm by \prev{}, Appendix K. Fixed offsets within a period may be grouped at one site with this last error. The reference row kills constant spin arrays of each period type after summation. Indeed a single spin variation gives compact reconstructed edges whose linear curvature is a distributional second derivative, and the hinge weights integrate constants exactly.
+
+Let $r_{n,t}(v)=\partial_v l_{n,t}+l_{n,t}K_t(v)$, using the mixed accelerations in the transport. Each vertex contribution kills developments by twice differentiating the flat value. For constant translation by a period vector $p$ at the reference,
+\[
+ r_{n,0}(p)x=\Delta_p(l_{\cdot,0}x)_n+l_{n,0}e_p(x)
+\]
+with $\Delta_p$ the forward period difference and one common spin error list vanishing on local fits. To see this, the summed motion vanishes in spin coordinates. Define $e_p$ by writing the summed mixed spin acceleration as $\Delta_p x_{\rm spin}$ minus the spin lift of $c_j=\Delta_p q_j(j)$ plus $e_p(x)$. Use the same fitted velocity $q_j$ at both sites of the difference. On a development the fits differ from its velocity by Killing fields with linear parts $\Omega_j$. On edge $ab$ the mixed squared length is $2\langle p,(q_b-q_a)(b)-(q_b-q_a)(a)\rangle$. This and the difference less the lift both give $-2\langle X_b-X_a,(\Omega_b-\Omega_a)p\rangle$. The area Hessian terms sum to zero since the first edge changes sum to zero and the second ones agree. This proves the identity since $l_{n,0}$ kills the lift.
+
+Continue $e_p$ by composing each slot with the complement of its moving fit. Subtract $\Delta_p(l_{\cdot,t}x)_n+l_{n,0}e_{p,t}(x)$ from $r_{n,t}(p)x$. The difference kills moving developments and has coefficients $O(\max_{\rm local}|\nabla v|)$ by the reference identity and smooth dependence on relative edges. Subtracting the anchor velocity $v_n$ also costs local increments. For the constant part expand $v_n$ in period vectors. Transfer the difference and the centered reference row onto $g_nv_n$ by summation. Both cost one difference since the centered row has zero sum on each type. A difference of $v$ times a shifted label costs at most $\|\nabla(sW)\|_\infty\|g\|_2+\|\nabla z\|_2\|g\|_\infty$ up to fixed factors. Thus on $D_t$ the coefficient norm is bounded up to slack by
+\[
+ hP^{55/12}+P^{-5}P^{55/12}+h\|\nabla z\|_2\lesssim P^{-1/12}.
+\]
+Integrating with $D_tT_t=U_tD_0$ gives $T_1^\top m_i'(v)=m_i'(0)+D_0^\top a_i$ with this bound on $a_i$. Profile loads are fixed.
+
+Since the marks kill motions, the clamp and section drop out. The transported inverse and $\|D_0RD_0^\top\|\lesssim1$ give $|B_{ij}-B_{ij}(0)|\slk c_ic_j$ with $c_{1,2}=P^{-9/2}$, $c_{3,4}=P^{-1/12}$. Indeed each changed row enters through $D_0^\top$ and every inverse change has $D_0R$ on both legs up to transpose. Cauchy gains $P^{-5n}$ up to slack at fixed degree $n$. Sum $3(n-1)$ products at degree $n$ with $\prod c_i=P^{-55/6}$ before taking slack, bounding the tail geometrically at radius $P^{5-\xi}$. Also $|b_{ij,1}|\slk P^{-14}$ since differentiation gives $J_{ij}$ on the common lift of $u$ by Section~\ref{sec:slicetransfer}. Thus degree two costs $\slO(P^{-28})$, degree three at most $\slO(P^{-14-61/6})$ and higher degrees $\slO(P^{-175/6})$. Use $h^{-2}=P^{28/3}$ and $H(q)=O(P^{680})$ in \eqref{eq:pooled}.
 
 \clearpage
 \subsection{Fitting the weight from empty exit spins}\label{sec:emptyfit}
