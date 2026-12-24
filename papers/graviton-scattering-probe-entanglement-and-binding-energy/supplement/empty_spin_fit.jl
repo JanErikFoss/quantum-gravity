@@ -2,7 +2,7 @@ module EmptySpinFit
 
 using LinearAlgebra, Test
 
-export empty_gram, certified_weight, certify_response, triple_targets, check_moment_fit, ordinary_contrast, exit_moments
+export empty_gram, certified_weight, certify_response, triple_targets, check_moment_fit, ordinary_contrast, exit_moments, nearest_design
 
 """
     empty_gram(V, empty, gate)
@@ -808,5 +808,107 @@ end
     @test max(360+2*100,520+100,520+90) == 620
     @test 620-4000 == -3380 < 680-4000
     @test 4010+max(200-4220,100-4120,-4020) == -10
+end
+
+"""
+    nearest_design(N, scales, offsets, tol)
+
+Check one square interpolation matrix for AA.3. Each row of offsets
+approximates the certified nearest errors (one per type) to within tol.
+Use rational inputs. The first row of transform isolates N*V/h².
+Column order of the design is J/N, 1, linear terms, then q_i*q_j
+for i ≤ j with i outermost. gain bounds the true inverse infinity norm.
+"""
+function nearest_design(N::Integer, scales::AbstractVector{<:Integer},
+                        offsets::AbstractMatrix{<:Union{Integer,Rational}},
+                        tol::Union{Integer,Rational})
+    n,r = size(offsets)
+    length(scales)==n==1+binomial(r+2,2) || throw(DimensionMismatch("quadratic design"))
+    base = big(N)
+    base >= 1 && all(j -> base <= j <= 2base, scales) && 0 <= tol <= 1 ||
+        throw(ArgumentError("scale or error tolerance"))
+    q = Q.(offsets)
+    all(x -> abs(x) <= 1//2, q) || throw(ArgumentError("nearest error outside cube"))
+    rows = hcat(BigInt.(scales) .// base, ones(Q,n), q,
+                (q[:,i].*q[:,j] for i in 1:r for j in i:r)...)
+    iszero(det(rows)) && throw(ArgumentError("singular design"))
+    transform = inv(rows)
+    c = maximum(sum(abs, transform; dims=2))
+    margin = 1 - c*(n-2)*Q(tol)
+    margin > 0 || throw(ArgumentError("refine the offsets or change scales"))
+    (; transform, gain=c/margin)
+end
+
+@testset "Nearest rounding on a fixed area palette" begin
+    # A four-colour example with every triple present. In the modular
+    # prescription, the requested triangle alone has a simple area zero.
+    primes = BigInt[101,103,107,109]
+    moduli = primes.^2
+    period = prod(moduli)
+    ref = BigInt[0 0 0 0; 1 0 0 0; 0 1 0 0; 0 0 1 0]
+    residues = zero(ref)
+    for (i,p) in enumerate(primes)
+        m = p^2
+        a = period ÷ m
+        row = BigInt[0 0 0 0; 1 0 0 0; 0 1 0 1+p; 2 3 4 0]
+        residues[vcat(setdiff(1:4,i),i),:] .+= a*invmod(a,m).*row
+    end
+    den = 10000period+1
+    points = ref + mod.(residues-ref,period) .// den
+    @test maximum(abs,points-ref) < 1//10000
+    lor(x,y) = sum(x[1:3].*y[1:3])-x[4]*y[4]
+    function area2(i)
+        a,b,c = setdiff(1:4,i)
+        x = points[b,:]-points[a,:]
+        y = points[c,:]-points[a,:]
+        (lor(x,x)*lor(y,y)-lor(x,y)^2)/4
+    end
+    for i in 1:4
+        t = area2(i)
+        @test t > 0
+        for (j,p) in enumerate(primes)
+            @test !iszero(denominator(t)%p)
+            @test iszero(numerator(t)%p) == (i==j)
+            @test !iszero(numerator(t)%p^2)
+        end
+    end
+
+    # Use two actual area ratios above. Certify nearest spins by squaring.
+    N = big(10)^24+11
+    js = vcat(N .+ [0,1,2,3,4,5],2N)
+    function offsets(bits)
+        D = big(2)^bits
+        [begin
+            y = J^2*area2(i)
+            a = isqrt(fld(numerator(y)*D^2,denominator(y)))//D
+            k = round(BigInt,a)
+            @test (2k-1)^2 < 4y < (2k+1)^2
+            k-a
+        end for J in js, i in 1:2]
+    end
+    q = offsets(100)
+    z = offsets(160)
+    tol = Q(1,big(2)^100)
+    @test maximum(abs,q-z) < tol
+    fit = nearest_design(N,js,q,tol)
+    x = js .// N
+    @test fit.transform*x == Q[1,0,0,0,0,0,0]
+    @test fit.gain >= 1
+    for v in (q,z)
+        a,b = eachcol(v)
+        for m in (1,7,big(10)^9)
+            slope = m^2*(3+2im)
+            scores = slope*x .+ m .* (4 .+ a .- im.*b .+ a.^2 .+ (2-im).*a.*b .- b.^2)
+            c = fit.transform*scores
+            oracle = [slope,4m,m,-im*m,m,(2-im)*m,-m]
+            err = v === q ? zero(Q) : 15m*fit.gain*tol
+            @test maximum(abs2,c-oracle) <= err^2
+        end
+    end
+    @test_throws ArgumentError nearest_design(N,js,hcat(q[:,1],q[:,1]),tol)
+    @test_throws ArgumentError nearest_design(N,js,hcat(-x/5,q[:,1]),tol)
+    @test_throws ArgumentError nearest_design(N,js,q,1)
+    @test_throws ArgumentError nearest_design(N,js,q .+ 1,tol)
+    @test_throws DimensionMismatch nearest_design(N,js[2:end],q,tol)
 end
 end
