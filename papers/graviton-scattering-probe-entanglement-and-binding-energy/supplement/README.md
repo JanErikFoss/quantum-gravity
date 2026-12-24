@@ -2737,11 +2737,15 @@ For each arm let `T(arm,u,v)` return the reduced matrix entry on ket v and bra u
 
 For the readings with the register retained use arm A and multiply the outputs of `phase_covariance`, `phase_driven` and `phase_fourth` by 2/3, 1 and 8/9 respectively. Keep (3/2)s² times the largest squared shell norm below π/2. The two numerical tests use a positive Gaussian probe block and a coherent-state Gram family, respectively. The latter includes source phases that wind and a trace error of quadratic order. These controls test the algebra under conditional independence, with no physical success or precision guarantee.
 
-The last 58 checks concern the four returns on page 200. Use `balanced_four(BigFloat)` for the source factors t and wave factors l. Give all four copies one common setting, including the overall sign, and keep the order 1, 2, 3, 4 if they act on a shared Weyl memory. The functions assume exact command relationships. At finite precision check the sum of the actual commands and the phase left by their ordered product. Unbounded common noise need not tolerate even a small residual.
+The next 58 checks concern the four returns on page 200. Use `balanced_four(BigFloat)` for the source factors t and wave factors l. Give all four copies one common setting, including the overall sign, and keep the order 1, 2, 3, 4 if they act on a shared Weyl memory. The functions assume exact command relationships. At finite precision check the sum of the actual commands and the phase left by their ordered product. Unbounded common noise need not tolerate even a small residual.
 
 After tracing out the wave settings take each source entry divided by its known amplitude product and normalize by the corresponding zero-source entry. Pass these values and the integer exponents of the chosen contrast to `source_contrast(values,weights)`. It returns the principal log divided by six. Use only contrasts that cancel the constant and linear terms and stay inside the principal branch. For the mass cubic use strengths (2z, −z, −2z, z) and weights (1, 2, −1, −2). Divide its imaginary part by 12z³Tδ★. For the delay divide the result by Nδ★ with N = 6 or 720 as in Theorem E. For the mass quadratic keep z small enough at the fixed cutoffs to avoid winding even after multiplication by six. For the Bell state multiply the probe strengths by 1/√6 before applying t and normalize the block by its trace.
 
-With the register retained, divide the outputs for wave orders two, three and four by the entries of `balanced_four(BigFloat).waves` before scaling. In the test with additional Gaussian noise the covariance changes from 2 to 4 while the other two connected derivatives are unchanged. The last test computes the Bell expectation from matrix entries. It shows why the protected phase alone cannot certify a violation. These are finite controls for the specified noise models.
+With the register retained, divide the outputs for wave orders two, three and four by the entries of `balanced_four(BigFloat).waves` before scaling. In the test with additional Gaussian noise the covariance changes from 2 to 4 while the other two connected derivatives are unchanged. The Bell test computes the expectation from matrix entries. It shows why the protected phase alone cannot certify a violation. These are finite controls for the specified noise models.
+
+The final 38 checks use a separate block with sources off. Use the three rows of `W` below as copy strengths. Keep all cross entries between the 3n labels (pattern first, then curvature test) and their common off state. Fill `C[i,j]` with `phase_covariance(entry,i,j,s)`. The same four copies and the same linear noise map must serve the entire block. Apply `quiet_variance(C,x)` to each real unit vector and each pairwise sum. Subtract the two diagonal values from the sum reading and halve the result for the real cross term. Read the imaginary part directly within one pattern. The function uses the standard library's smallest symmetric eigenvalue for the Float64 example. For other precisions supply a compatible solver with `lowest=`. Resolve small contrasts before rounding.
+
+This estimates the clean covariance only if each tested direction has a null noise direction among the three patterns. Supply evidence for this separately. Otherwise the smallest eigenvalue gives an upper bound on the clean variance up to errors. The last example shows why the observed contrasts cannot establish this condition.
 
 For the joint experiment use `entry(bra,ket)` for one fixed pair of source settings. Read the ket row and bra column, dividing by the ket amplitude times the conjugate bra amplitude. Label a real curvature phase by a positive integer. The all-off label is `(0,0,0,0)`. Use `phase_covariance(entry,i,j,s)`, `phase_driven(entry,i,s)` and `phase_fourth(label -> entry((0,0,0,0),label))` for the unscaled derivatives. Use the common real strength s of AF.4 for the added labels. The third derivative uses a bra reading. Multiply it by √J/h and the fourth by J/h². Keep the same normalization for the entire matrix. The finite model tests signs and logarithm branches. It does not test the uniform spin estimates.
 
@@ -3160,6 +3164,68 @@ end
     end
     @test bell((0,0))>2.55
     @test bell((1,1))<2
+end
+
+using LinearAlgebra
+
+# C is the matrix of opposite-history log contrasts in pattern-major
+# order. Work on the finite data, after resolving the log branches.
+# Return a real variance along x, conditional on a null noise direction.
+function quiet_variance(C::AbstractMatrix, x::AbstractVector; lowest=eigmin)
+    n=length(x)
+    n>0 && size(C)==(3n,3n) || throw(DimensionMismatch())
+    isreal(x) || throw(ArgumentError("use a real test"))
+    B=kron(Matrix{Int}(I,3,3),reshape(real.(x),n,1))
+    H=real.(B'*C*B)
+    lowest(Symmetric((H+H')/2))
+end
+
+@testset "Covariance from three balanced patterns" begin
+    W=[1 1 -1 -1; 1 -1 1 -1; 1 -1 -1 1]/2
+    @test W*W'==I && iszero(sum(W,dims=2))
+    # For two real test labels, a coherent overlap gives a complex Gram.
+    A=ComplexF64[1 0.25+0.5im; -0.5im 1+im]
+    K=A'*A
+    S=kron(Matrix{Int}(I,3,3),K)
+    s=0.25
+    function contrast(F)
+        # F maps the individual commands, before restricting to W.
+        function feature(k)
+            if k isa Int
+                a,i=fldmod1(k,2)
+                return s*kron(W[a,:],A[:,i]),s*F*kron(W[a,:],Float64[i==1,i==2])
+            end
+            zeros(ComplexF64,8),zeros(size(F,1))
+        end
+        function entry(i,j)
+            a,x=feature(i)
+            b,y=feature(j)
+            exp(dot(a,b)-(sum(abs2,a)+sum(abs2,b)+sum(abs2,x-y))/2)
+        end
+        [phase_covariance(entry,i,j,s) for i in 1:6,j in 1:6]
+    end
+    F=[1 0 3 -1 0 0 2 0; 0 2 0 2 1 0 0 -1]/3
+    for f in (zeros(1,8),F[1:1,:],F)
+        C=contrast(f)
+        G=f*kron(W',Matrix{Int}(I,2,2))
+        @test C≈S+G'*G
+        @test imag.(C[1:2,1:2])≈imag.(K)
+        q(x)=quiet_variance(C,x)
+        @test (q([1,1])-q([1,0])-q([0,1]))/2 ≈ real(K[1,2]) atol=1e-13
+        for x in ([1,0],[0,1],[1,1],[2,-1])
+            truth=real(dot(x,K*x))
+            @test q(x)≈truth
+            H=C+1e-5*Diagonal([1,-1,0,0,1,-1])
+            @test abs(quiet_variance(H,x)-truth)<=1.001e-5*sum(abs2,x)
+        end
+    end
+    # Three real noise components on the first test can look exactly
+    # like one extra clean quadrature on each copy.
+    C=contrast(kron(W,[1.0 0.0]))
+    @test C≈kron(Matrix{Int}(I,3,3),K+[1 0;0 0])
+    @test quiet_variance(C,[1,0])≈real(K[1,1])+1
+    @test_throws DimensionMismatch quiet_variance(C,[1])
+    @test_throws ArgumentError quiet_variance(C,[1,im])
 end
 ~~~
 
@@ -4609,7 +4675,7 @@ julia --startup-file=no --history-file=no --compiled-modules=existing --check-bo
 
 ## Reference replay
 
-The replay on 24 December 2026 with Julia 1.12.3 passed 101,993 assertions across 157 entries in separate processes. The 98 programs in the table accounted for 52,095. The three wave programs, five exterior programs, four companion files and 47 inline checks accounted for the remaining 49,898. Each count includes any repeated test sets run by that entry point. The two shorter program lists are subsets of the 98 and add no separate runs. Research record numbers identify provenance only. All programs and their local dependencies are in the archive.
+The replay on 24 December 2026 with Julia 1.12.3 passed 102,031 assertions across 157 entries in separate processes. The 98 programs in the table accounted for 52,095. The three wave programs, five exterior programs, four companion files and 47 inline checks accounted for the remaining 49,936. Each count includes any repeated test sets run by that entry point. The two shorter program lists are subsets of the 98 and add no separate runs. Research record numbers identify provenance only. All programs and their local dependencies are in the archive.
 
 | Entry point | Passed | Research record |
 | --- | ---: | --- |
