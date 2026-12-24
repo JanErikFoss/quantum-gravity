@@ -90,6 +90,18 @@ Division by the lower bound at $a$ gives $\Pr_0(D)\le (a/(2\tau))^{r/2}\exp(o(r)
 This bounds the cost of selecting outcomes from the unweighted spin count. Suppose acceptance leaves the reported spins unchanged and the conditional law approaches $\Pr_b$ in total variation. Its conditional probability of $D$ tends to one. The acceptance probability is therefore at most $(1+o(1))P^{-13r}$. The preparation probability itself is unknown.
 \end{proof}
 
+\paragraph{Orthogonal outputs with the same measurements.}
+Here is a control using the prepared count alone. Use the uncut outputs $Y(F)$ of Section~\ref{sec:onegate}, also allowing the window of Section~\ref{sec:plateau}. No exit rank hypothesis is needed. On $n$ distinct free exit triangles let $\Pi_a$ project onto the joint residues $a_f=\lfloor j_f\rfloor\bmod q$, for any integer $2\le q\le\sqrt J/P^{200}$. Uniformly in $a$,
+\[
+ \frac{q^n\langle Y(G),\Pi_aY(F)\rangle-\langle Y(G),Y(F)\rangle}
+      {\|Y(0)\|^2}=O(\exp(-cP^{41/2})).
+\]
+Thus even and odd integer parts on one triangle give two orthogonal sectors of asymptotically equal probability. Within either sector divide all overlaps by its own empty count. The limits of Proposition~\ref{prop:noextra} persist since even the inverse fringe costs only $\exp(O(P^9))$. The parity of $2j_f$ remains constrained.
+
+Insert a Fourier character once on the ket before resolving the output. The common phase integral forces equal spins on each parity translate. A whole ket step acquires $\omega_f=\exp(2\pi\ii k_f/q)$ since the integer part advances by one. Keep the characters outside the differences of Section~\ref{sec:singularsum} and test the modified step phases. All real bounds persist, including the $P^{-18}$ step factor and the pin error \eqref{eq:pinrest}. For $K$ in Section~\ref{sec:plateau}, support gives $s\le Dr$. On the one-slot circle the change of $s$ is $O(P^{-27}\sqrt{br}+bP^{-54})$. Thus the exponential used only at $s\ge Ar$ and the real Gevrey ramps fit the same derivative bounds.
+
+The entry sweep in \prev{}, Lemma~11, uses no future step. Rigidity and local reconstruction therefore still give $O(P^{125}/\sqrt J)$ errors before solving for the output circles. Apart from $\omega_f$, the two unit step factors multiply to $1+O(P^{125}/\sqrt J)$ by bounded star derivatives and conjugacy at the reference. The shared circle cancels. Hence passing both tests requires $|1-\omega_f|\lesssim P^{125}/\sqrt J$. For a nonzero frequency on that face the left side is at least $4/q$, a contradiction. Only discarded errors remain. Fourier inversion costs at most $q^n=\exp(O(P^{15}\log P))$, absorbed even after empty division.
+
 \subsection{A test for the interaction on the full count}\label{sec:pooled}
 Small fidelity does not determine a fourth derivative. Here we state precisely what would have to cancel on the unweighted minimum directions. This second comparison needs further input. It is independent of the proof of Proposition~\ref{prop:counted}.
 
@@ -147,4 +159,4 @@ To prove the bound, take a rational basis $1,\alpha_1,\ldots,\alpha_b$ for the s
 Divide \eqref{eq:pooled} minus $\E$ by $J_0 V/h^2$ and take real parts. Success requires $|J/J_0+p_P(u)|\le(t+o(1))/c$ for a polynomial of degree at most two on each full-dimensional cell. Along a subsequence attaining the upper limit, pass to further subsequences so each coefficient vector converges or diverges in norm with a convergent unit direction. In the first case the limiting closed strip has length at most $2t/c$ in the first coordinate at every $u$. In the second, success is confined to shrinking neighborhoods of the zero set of a nonzero polynomial, of measure zero. Both bounds follow by first using fixed closed enlargements and then shrinking them. For a moving list the conclusion can fail even algebraically. With $a=1+1/(5J_0)$, the error $q=-J/(5J_0)$ lets $5q$ cancel $J/J_0$ at every scale.
 
 \paragraph{Checks.}
-The \href{https://github.com/JanErikFoss/quantum-gravity/blob/a743a60ba3ca7af53bbee03a77f74530ae9b2f0e/papers/graviton-scattering-probe-entanglement-and-binding-energy/supplement/response_checks.jl}{companion calculations} check the local rank and a planar failure, the cap lift, the measured shear, pooling and rim arithmetic. They do not test the uniform expansion in Input~\ref{in:moving}.
+The \href{https://github.com/JanErikFoss/quantum-gravity/blob/b6e5101eb0214977fb29c331b7a1ae275857cb01/papers/graviton-scattering-probe-entanglement-and-binding-energy/supplement/response_checks.jl}{companion calculations} check the local rank and a planar failure, the cap lift, the measured shear, joint residues, pooling and rim arithmetic. They do not test the uniform expansion in Input~\ref{in:moving}.
