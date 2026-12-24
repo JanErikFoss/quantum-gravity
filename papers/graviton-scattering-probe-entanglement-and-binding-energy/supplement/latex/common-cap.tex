@@ -80,12 +80,12 @@ with the original single-owner map. Keep the Gaussian of precision $b$ on the or
  \chi\left(\frac{\|\zeta\|^2}{nS^2}\right)
  \quad\text{or}\quad
  \prod_{\alpha=1}^n\chi\left(\frac{\zeta_\alpha^2}{S^2}\right),
- \qquad 1\le S\le C L^{(55+\delta)/2},\quad 0\le\delta<1/2 .
+ \qquad 1\le S\le C L^{(55+\delta)/2},\quad 0\le\delta<1 .
 \end{equation}
 Take fixed $\delta$ and a fixed Gevrey-two function $0\le\chi\le1$ equal to one through argument one and zero from four onward. Use the same prescription on both copies and keep the whole factor across cuts.
 
 \begin{proposition}[A window constant near the reference]\label{prop:clampedwindow}
-The conclusions of Proposition~\ref{prop:noextra} persist with \eqref{eq:flatwindow}. The change of the scaled fourth is $\slO(L^{-1/2+\delta})$. The clamped log Hessian is zero. The allowed tube in the clamped coordinates still shrinks in spin ratios.
+The conclusions of Proposition~\ref{prop:noextra} persist with \eqref{eq:flatwindow}. The change of the scaled fourth is $\slO(L^{-1+\delta})$. The clamped log Hessian is zero. The allowed tube in the clamped coordinates still shrinks in spin ratios.
 \end{proposition}
 
 \begin{proof}
@@ -106,7 +106,7 @@ Write $j^b_{ij}$ for \eqref{eq:current} with the former Gaussian, $p_{ij}=a''(0)
 \begin{equation}\label{eq:windowchange}
  h^{-2}(s^2-1/b)\,g_{ij}^\top g_{kl}.
 \end{equation}
-On the harmonic complement of the detector patches Section~\ref{sec:roughdrive} bounds each current by $\slO(L^{-167/4})$. The added $bp_{ij}$ costs $\slO(bL^8)$ by \eqref{eq:costnorms}. On each compact patch the two bounds are $\slO(L^{-71/2})$ and $\slO(L^{-197/4})$. For the latter both waves are absent, so the projected correction costs $\slO(bL^{-12})$ by their local four-norms and the finite stencil collar. The first bound tolerates the global correction. Scalar covariance respects this orthogonal splitting. The powers in \eqref{eq:windowchange} are therefore at most $-1/2+\delta$ and $-7/4+\delta$, respectively.
+On the harmonic complement of the detector patches Section~\ref{sec:roughdrive} bounds each current by $\slO(L^{-42})$. The added $bp_{ij}$ costs $\slO(bL^8)$ by \eqref{eq:costnorms}. On each compact patch the two bounds are $\slO(L^{-71/2})$ and $\slO(L^{-197/4})$. For the latter both waves are absent, so the projected correction costs $\slO(bL^{-12})$ by their local four-norms and the finite stencil collar. The first bound tolerates the global correction. Scalar covariance respects this orthogonal splitting. The powers in \eqref{eq:windowchange} are therefore at most $-1+\delta$ and $-7/4+\delta$, respectively.
 \end{proof}
 
 \paragraph{Matching the coefficient exactly.}
