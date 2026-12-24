@@ -752,4 +752,61 @@ end
     @test maximum(costs) == 152228//5
     @test maximum(costs) < 30446
 end
+
+@testset "Empty and pair measurements at one and two scales" begin
+    # An asymmetric law with complex bilinear products, imperfect fits
+    # and a quadratic rounding correction. No single or triple data.
+    C = Complex{Q}
+    w = Q[1,2,4]/7
+    B = C[1 im 2 3 -im 2; im 3 1 4 2 -1; 2 1-im im 1 -1 1+im]
+    E = C[1 im -2 1 1 -3; -1 2 1-im 3 1 2; im 1 -1 2 -im 1]
+    avg(X) = vec(transpose(w)*X)
+    product(x,y) = sum(x[k]*y[k+1] for k in (1,3,5))
+    pooled(X) = sum(w[i]*product(X[i,:],X[i,:]) for i in 1:3)
+    V = pooled(B)-product(avg(B),avg(B))
+    @test !isreal(V) && !iszero(pooled(E))
+    missing = zeros(C,3,4)
+    for d in (Q(0),Q(1,100),Q(-1,20))
+        F = B+d*E
+        base = V-d^2*pooled(E)
+        function model(J,q)
+            # Perturb the already normalized rows. The exact empty
+            # denominator below changes at both scales and every rim.
+            t = 1/J
+            a = (1+q^2)*Q[1,-3,2]/19
+            K = ((1+im)*q+2q^2)*E
+            empty = w+t*a
+            pairs = w.*B+t*K
+            mass = 17+q+J
+            # theta=1, h2=1 leaves the unscaled V2 numerator.
+            num = ordinary_contrast(Q(1),Q(1),mass*empty,ones(Q,3),
+                                    missing,mass*pairs,F,missing).score
+            u = avg(B)
+            v = vec(sum(K,dims=1))
+            lin = sum(product(F[i,:],K[i,:])+product(K[i,:],F[i,:])-
+                      a[i]*product(F[i,:],F[i,:]) for i in 1:3) -
+                  product(u,v)-product(v,u)
+            @test num == base+t*lin-t^2*product(v,v)
+            (;num,lin,tail=-t^2*product(v,v))
+        end
+        function balanced(J,a)
+            var = Q(1,3)
+            weights = [(var+a^2+a)/2,1-var-a^2,(var+a^2-a)/2]
+            rows = [model(J,a+k) for k in -1:1]
+            [sum(weights.*getproperty.(rows,l)) for l in (:num,:lin,:tail)]
+        end
+        for J in Q[49,144], a in Q[-1//2,-1//7,0,1//3,1//2]
+            b = a > 0 ? Q(-1,5) : Q(2,5)
+            x = balanced(J,a)
+            y = balanced(2J,b)
+            @test y[2] == x[2]
+            @test 2y[1]-x[1] == base+2y[3]-x[3]
+            @test model(J,a).lin != model(2J,b).lin
+        end
+    end
+    @test 2*2010 == 4020
+    @test max(360+2*100,520+100,520+90) == 620
+    @test 620-4000 == -3380 < 680-4000
+    @test 4010+max(200-4220,100-4120,-4020) == -10
+end
 end
