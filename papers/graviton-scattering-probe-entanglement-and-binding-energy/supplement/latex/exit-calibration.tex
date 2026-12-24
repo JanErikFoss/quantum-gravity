@@ -525,31 +525,16 @@ Keep the reader and central model data fixed in Proposition~\ref{prop:markedfit}
  |(\widetilde M_I-M_I)(v)|\lesssim P^{-a_\ell}\|v\|_A,\qquad
  \ell=|I|,\quad (a_0,a_1,a_2,a_3,a_4)=(6700,5400,6600,5300,6400).
 \]
-Use the measured moments throughout with two changes.
-
 \emph{Empty weight.}
 Double $\delta$ in \eqref{eq:fitcert}. For admissible $w$ the pairing error is $O(P^{2341-6700})\|v\|_A$. Extend this functional on real tests from the range of $N$ in the supremum norm. Thus it is a row combination of $\ell^1$ cost $o(\delta)$. A true certificate gives a measured one and conversely every measured certificate works on true data with budget $3\delta$, preserving both conclusions of Section~\ref{sec:emptyfit}.
 
 \emph{Response fits.}
-At each stage accept any feasible $v$ for the measured loss $\widetilde L$ with
-\[
- \max_{z\ {\rm feasible}}\widetilde L'(v)[v-z]\le
- \begin{cases}P^{-6500}&\text{for a pair},\\P^{-3060}&\text{for a triple}.\end{cases}
-\]
-A minimum on the compact set passes by differentiation along segments. The test is linear in $z$. For one real component with matrix $H$, target column $b$, bound $R=P^\alpha$ and coefficients $c$, any $N^\top\lambda=b-Hc$ gives the upper bound $2(R\|\lambda\|_1-\lambda^\top Nc)$. Add the two component bounds.
+For measured loss $\widetilde L$ accept feasible $v$ with $\widetilde L'(v)[v-z]\le P^{-6500}$ for pairs or $\le P^{-3060}$ for triples, for every feasible $z$. A minimum passes by differentiation along segments. For one real component with matrix $H$, target column $b$, bound $R=P^\alpha$ and coefficients $c$, any $N^\top\lambda=b-Hc$ gives the upper bound $2(R\|\lambda\|_1-\lambda^\top Nc)$. Add the two component bounds.
 
-Pass to the true derivative, holding the fitted pairs fixed in the triple target. The costs for feasible differences are respectively
-\[
- O(P^{200-a_0}+P^{100-a_2}),\qquad
- O(P^{480-a_0}+P^{2240-a_3}+P^{2340-a_1}).
-\]
-The true loss is convex, so the resulting first variation bounds its excess over the Taylor comparison. The extra square-root errors $O(P^{-3250}),O(P^{-1530})$ preserve both fit rates and all derivative estimates above. The direct errors below order four in the scaled count cost
-\[
- O\big(P^{2341+4010}(P^{200-a_0}+P^{100-a_2}+P^{240-2000-a_1})\big)=o(1).
-\]
+Holding the fitted pairs fixed in the triple target, replacing the derivative by the true one costs $O(P^{200-a_0}+P^{100-a_2})$ and $O(P^{480-a_0}+P^{2240-a_3}+P^{2340-a_1})$ respectively. Convexity of the true loss bounds its excess over the Taylor comparison by this first variation. The extra square-root errors $O(P^{-3250}),O(P^{-1530})$ preserve both rates. Direct errors below order four cost $O(P^{2341+4010}(P^{200-a_0}+P^{100-a_2}+P^{240-2000-a_1}))=o(1)$ after scaling.
 
 \emph{Sharp final amplification.}
-For fixed lower data the worst fourth error on a dual ball of radius $\epsilon$ is $\epsilon\|w\|_A/(\theta^2h^2)$. Only $M_{1234}(w)$ changes and evaluation at a maximizer on $A$ attains this bound, here $O(P^{-49})$. Adding $c\,\theta^2h^2\pi$ shifts the answer by $c+o(1)$ since $\nu(w)=1+O(\delta)$ and \eqref{eq:fitcompare} gives $\pi(w)=1+o(1)$. These data perturbations need not be physical.
+For fixed lower data the worst fourth error on a dual ball of radius $\epsilon$ is $\epsilon\|w\|_A/(\theta^2h^2)$. Only $M_{1234}(w)$ changes and evaluation at a maximizer on $A$ attains this bound, here $O(P^{-49})$.
 
 \paragraph{Sampling normalized outputs.}
 Assume independent copies and the coherent controls of Section~\ref{sec:cohref} with meter range $S=P^{2030}$. Record the exit spins jointly. Let $\rho_y$ be the register block at $y$ in common trace units and $q=\sum_y\rho_y[0,0]\to1/4$. Then
@@ -559,6 +544,9 @@ Assume independent copies and the coherent controls of Section~\ref{sec:cohref} 
 Measure real and imaginary parts of $|0\rangle\langle I|$ and use one ungated reference frequency for $q$. For degree limit $m=m_\ell$ put $D_m=\sum_{j=0}^m\binom{r+j-1}j P^{-9.98j}$. For failure probability $\eta$, $C\eta^{-1}\max_\ell P^{2a_\ell}S^{2\ell}D_{m_\ell}$ copies per setting suffice for the simultaneous errors above.
 
 Indeed $P^{4.99}p(y)\in A$ on the gate. For unit tests radial Cauchy bounds each homogeneous part of degree $j$ at $p(y)$ by $P^{-4.99j}$. Multiply by the gate and the bounded register reading. In the joint $L^2$ these functions span at most $\binom{r+j-1}j$ dimensions. Each orthonormal basis element has sample mean variance $\le1/n$ for $n$ copies. Thus Cauchy--Schwarz bounds the expected squared supremum error before scaling by $(m+1)D_m/n$, even for singular laws. Apply Markov over the fixed settings including the reference indicator. The estimated denominator stays bounded below on this event. The polynomial bound is prohibitive and excludes preparation costs.
+
+\emph{Reference leakage.}
+At each size fix a bounded vector $a$ on nonempty signal labels and put $K=(I+|a\rangle\langle0|)/(1+\|a\|)$. This contraction gives a channel $\rho\mapsto K\rho K^\dagger+\operatorname{tr}((I-K^\dagger K)\rho)|s\rangle\langle s|$ with spare label $s$. The common attenuation cancels in the ratios, adding $S^\ell a_I\nu(v)$ to $M_I(v)$ for $I\ne\varnothing$. With only $a_{1234}=c\theta^2h^2/S^4$ nonzero, all lower fits persist but the scaled interaction shifts by $c\nu(w)=c+o(1)$ by \eqref{eq:fitcert}. For each nonempty $I$, flip the sign of level one on any member of $I$ before the same channel. Half the difference of the two ratios cancels this bias exactly. If the leakage changes between settings, the residual is $S^\ell(a_I^+-a_I^-)\nu(v)/2$ using each setting's own reference.
 
 \clearpage
 \subsection{Changes in the ordinary fourth from lower measurements}\label{sec:ordinarycontrast}
