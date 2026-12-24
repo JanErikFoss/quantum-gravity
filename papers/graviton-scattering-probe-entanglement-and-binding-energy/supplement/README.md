@@ -352,6 +352,69 @@ The [calibration file](calibration_checks.jl) extracts the two relevant test set
 
 For Appendix AC start with `shell_cut.jl` and `transverse_cut.jl` for the cut and the seven controls. Follow `length_cut.jl` for the quotient by length variations. Use `exterior_separation.jl` and `stationary_exterior_jets.jl` for the fifteen exterior phases, in the order used by the tests. Use `exterior_filter.jl` for the continuous support test. Its polynomial examples check the action of the operator. The required support inequality for a physical placement integral is open. The last test uses `placement_boundary.jl` to distinguish the projected inverse from the weight of the full determinant. The modular calculations work at both signs of 37/100 and prime 1000003. They test algebraic nonvanishing on the indicated chart under valid specialization. They do not determine a real integration cycle, choose determinant phases or exclude other placements. The calibration tests check finite identities. The uniform signed estimates and common preparation hypotheses in AB.4 require analytical control.
 
+## The Gaussian sign in Appendix AB.6
+
+Save this block as `paired_density_sign.jl` and run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes paired_density_sign.jl` using Julia 1.12.3. No external files are needed. These 46 exact checks match research R3087 at `d3b911c129a857b950137e08517cd2f4c0a69ccc`. They include a singular real loss, a shared variable, the profile Schur complement, the coordinate Jacobian and an example where the determinant gives the wrong sign if its scalar square root is used without checking the branch.
+
+~~~julia
+# Exact controls for the real chart and the damped Gaussian in AB.6.
+using Test, LinearAlgebra
+const Rat = Rational{BigInt}
+eye(n) = Matrix{Rat}(I,n,n)
+positive(M) = issymmetric(M) && all(det(M[1:k,1:k])>0 for k in axes(M,1))
+
+@testset "History exchange and the common reading" begin
+    A = Rat[1 0 0; 0 0 0; 0 0 2]
+    D = Rat[3 0; 0 0]
+    B = Rat[1 -2; 0 1; 3 1]
+    J = Diagonal([1,1,1,-1,-1])
+    Q = [A im*B; im*transpose(B) D]
+    @test J*Q*J == conj(Q)
+    @test iszero(det(real(Q))) && isreal(det(Q)) && real(det(Q))>0
+    # One exchange-even variable is shared. The two profiles are
+    # in their sum and difference coordinates. Coupling is bilinear.
+    R = im*Rat[0 1; 0 -1; 0 1; 1 0; 1 0]
+    S = Diagonal([1,-1])
+    G = eye(2)/4
+    @test J*R*S == conj(R)
+    for h in Rat[1,1//8,1//1024,0]
+        M = Q + h*eye(5)
+        if h>0
+            E = D + h*eye(2)
+            C = A + h*eye(3) + B*inv(E)*transpose(B)
+            @test positive(C) && positive(E)
+            @test det(M) == det(E)*det(C)
+        end
+        T = G - transpose(R)*inv(M)*R
+        @test S*T*S == conj(T)
+        @test positive(real(T))
+        @test det([M R; transpose(R) G]) == det(M)*det(T)
+        @test isreal(det(T)) && real(det(T))>0
+        @test T != G - R'*inv(M)*R
+    end
+
+    # Three null directions, two clamped and one common.
+    K = [zeros(Rat,3,5); eye(5)]
+    for s in Rat[0,1//100,-1//100]
+        Z = s*Rat[1 0 1; 2 0 0; 0 0 1; 0 1 0; 0 -2 0]
+        N = [eye(3); Z]
+        L = [eye(3) transpose(Z)]
+        W = N*inv(L*N)
+        V = K - W*L*K
+        P = [-Z eye(5)]
+        H = transpose(P)*Q*P
+        @test iszero(H*N)
+        @test L*W == eye(3) && iszero(L*V)
+        @test transpose(V)*H*V == Q
+        @test det([W V]) == det([N K])/det(L*N)
+        @test det([W V]) > 0
+    end
+    # det(iI_4)=1, but the damped inverse root tends to -1.
+    @test det(im*eye(4)) == 1
+    @test inv((zero(Rat)+im)^2) == -1
+end
+~~~
+
 ## Ordered rotations on a link in Appendix AH
 
 Save the block as `link_face_order.jl` and run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes link_face_order.jl` with Julia 1.12.3. No data files are needed. The program matches research R3080 at `697d41593f2efa7ab22d75cac4ba39d101c52142`. The first 607 checks include 91 rooted choices on three disks and one sphere, the failure of connectivity on a second sphere, a forbidden reordering and endpoint terms in the signed boosts. The remaining 120 expand the polar decomposition in exact rational complex arithmetic. Zero Immirzi parameter here tests only the curvature coefficient.
