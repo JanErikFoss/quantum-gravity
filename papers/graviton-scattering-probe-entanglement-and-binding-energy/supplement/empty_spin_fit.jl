@@ -2,7 +2,7 @@ module EmptySpinFit
 
 using LinearAlgebra, Test
 
-export empty_gram, certified_weight, certify_response, triple_targets, check_moment_fit, ordinary_contrast
+export empty_gram, certified_weight, certify_response, triple_targets, check_moment_fit, ordinary_contrast, exit_moments
 
 """
     empty_gram(V, empty, gate)
@@ -665,5 +665,91 @@ end
     @test 4010+max(90-a2,470-2000-a1,90+380-2000-a1) <= -20
     @test 10+380-410 == -20
     @test [2*420,420+128,420,128] == [840,548,420,128]
+end
+
+"""
+    exit_moments(V, gate, signal, reference, meter, order)
+
+Return the gated moments for one marked subset in Appendix AB.7. Columns
+of V are polynomial tests at the exits. Each entry of signal estimates a
+joint reference-column entry at that exit, without conditioning on it.
+Normalize each quadrature by all copies at its setting. Use the same
+ungated all-zero probability reference for every subset. For order zero
+use the joint all-zero frequencies as signal. Enter zero test values off
+the gate if the reader is undefined there.
+"""
+function exit_moments(V::AbstractMatrix, gate::AbstractVector, signal::AbstractVector,
+                      reference::Real, meter::Real, order::Integer)
+    size(V,1) == length(gate) == length(signal) || throw(DimensionMismatch("exit rows"))
+    0 < reference <= 1 && isfinite(meter) && meter > 0 && 0 <= order <= 4 ||
+        throw(ArgumentError("reference probability, meter or order"))
+    all(isfinite,V) && all(isfinite,signal) && all(x -> x isa Real && 0 <= x <= 1,gate) ||
+        throw(ArgumentError("invalid exit data"))
+    scale = meter isa Integer ? big(meter) : meter
+    factor = scale isa Integer && reference isa Integer ? scale^order//reference : scale^order/reference
+    (transpose(V)*(gate .* signal)) .* factor
+end
+
+@testset "Joint exit records and uniform polynomial tests" begin
+    Qr = Rational{BigInt}
+    Cr = Complex{Qr}
+    # Three histories at each exit, including one with zero reference.
+    w = Cr[1 -1+im 2im; im 1 -im; 1 -1 0]
+    gate = Qr[1//3,1,1//2]
+    V = Cr[1 im; 1 1-im; 1 -2]
+    for meter in Qr[13,17]
+        x = Cr[1 im -2; 3 -im 1] ./ meter
+        a = Cr[3//5 0 (4//5)*im; -(4//5)*im 3//5 -9//41]
+        b = Qr[4//5 1 3//5; 3//5 4//5 40//41]
+        arm(j,r,h) = r == 0 ? one(Cr) : r == 1 ? a[j,h] : b[j,h]
+        # Keep both spare levels in Z, dropping only the common scalar 1/2.
+        Y = hcat((w * [prod(x[i,h] for i in 1:2 if !iszero(t & (1<<(i-1))); init=one(Cr)) *
+                       arm(1,r,h)*arm(2,s,h) for h in 1:3]
+                  for s in 0:2 for r in 0:2 for t in 0:3)...)
+        Z = sum(abs2,Y)
+        ref = Y[:,1]
+        freq = abs2.(ref) / Z
+        q = sum(freq)
+        @test 0 < q < 1 && iszero(freq[3])
+        @test sum(gate .* freq) < q
+        @test exit_moments(V,gate,freq,q,meter,0)[1] == sum(gate .* freq)/q
+        @test sum(abs2,Y[:,[1+(t&7)+12*(t>>3) for t in 0:15]]) < Z
+        for mask in 1:15
+            column = Y[:,1+(mask&7)+12*(mask>>3)]
+            # Difference of probabilities times the eigenvalue 1/2.
+            readout(phase) = (abs2.(ref .+ phase*column) .- abs2.(ref .- phase*column))/(4Z)
+            signal = readout(1) + im*readout(-im)
+            @test signal == conj.(ref).*column/Z
+            @test iszero(signal[3])
+            m = vcat(x,a) .* meter
+            bare = w * [prod(m[i,h] for i in 1:4 if !iszero(mask & (1<<(i-1)))) for h in 1:3]
+            exact = [sum(V[r,j]*gate[r]*conj(ref[r])*bare[r] for r in 1:3)/sum(abs2,ref)
+                     for j in axes(V,2)]
+            @test exit_moments(V,gate,signal,q,meter,count_ones(mask)) == exact
+        end
+    end
+    @test_throws ArgumentError exit_moments(V,gate,zeros(Cr,3),0,1,1)
+    @test_throws ArgumentError exit_moments(V,gate,zeros(Cr,3),1,1,5)
+    @test_throws DimensionMismatch exit_moments(V,gate[1:2],zeros(Cr,3),1,1,0)
+
+    # Linear tests on two collinear coordinates have rank one. Enumerate
+    # sampling exactly, including correlations between value and outcome.
+    p = Qr[1//2,1//4,1//4]
+    y = Qr[-1,1,1]
+    Z = Cr[1,im,-im]
+    @test !iszero(y) && iszero(det(transpose(hcat(y,2y))*hcat(y,2y)))
+    mu = sum(p .* Z .* y)
+    for n in 1:4
+        error = sum(prod(p[i] for i in draw)*abs2(sum(Z[i]*y[i] for i in draw)/n-mu)
+                    for draw in Iterators.product(ntuple(_ -> 1:3,n)...))
+        @test error == (1-abs2(mu))/n
+        @test error <= 1//n
+    end
+    # Fixed degrees and r = O(P^15). Powers for N=P^2030 in the text.
+    degrees = [1680,1400,980,700,280]
+    powers = [6700,5400,6600,5300,6400]
+    costs = 2 .* (powers .+ 2030 .* (0:4)) .+ (15-2*499//100) .* degrees
+    @test maximum(costs) == 152228//5
+    @test maximum(costs) < 30446
 end
 end
