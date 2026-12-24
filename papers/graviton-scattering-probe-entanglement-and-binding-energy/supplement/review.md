@@ -181,6 +181,16 @@ Use the [fixed version of the preceding paper](https://github.com/JanErikFoss/qu
 | Propositions 22–23 | Propositions 16–18, Lemmas 19 and 21–23, Appendices H–J and the ordered cubic bound in Section 8 | Check that the unit past load has zero bulk work. Test both open angles on the other end. Transfer the ordered estimate before the square-root step. |
 | Proposition 12 | Classical feedback after position measurement | Derive the measured Gram from the incident profiles. Keep its finite value in the channel. Test the row bound on zero-probability vacuum outcomes and check the spectral midpoint in the polar decoder. The maximizing setting can vary with the mesh. |
 
+## Why apply rigidity twice?
+
+Page 164 compares two histories which share an output but have independent interior labels. The first fit leaves an error of order P⁻¹⁰, far larger than the radius P⁻¹⁶⁴⁰. For the second fit, keep the map S from squared lengths to the full list of linear displacement readings fixed throughout. In the spin energy norm SE is an isometry onto the readings. On consistent data the measured straight slots use the exact squared lengths, so the map on velocities has only a quadratic correction. Its derivative costs the maximum velocity gradient.
+
+Check the residual e after solving the projected equation. Then Se=0, and applying S to the strain derivative at the new mesh still gives a map bounded below. For any velocity z, the distance from e to its new strain controls the norm of z. By the triangle inequality it therefore controls the norm of e itself. Apply (U.1) on the displaced mesh to this residual. The map fixes the past and extends by the identity across the collar. The open signed rapidities telescope between the same two end tetrahedra. No new equilibrium or rank assumptions at an unrelated mesh are needed.
+
+For the common fit use the physical output areas at the two developments. Their linear part kills clamped motions. At the reference use (AA.1) with the weaker P⁸ bound, allowing every palette admitted there. The remainder costs a constant times the small gradient supremum times the full velocity difference in energy. Absorb P⁻² log(2M). The target d is the mean of the two actual minimum readings. Correct both histories to it and zero clamped readings by the same contraction. The largest power is 8 + 5·9/2 + 100 = 130.5. The weaker P¹⁵⁰ bound suffices in AA.1. This step controls only the real geometry before the stationary expansion.
+
+For (AA.1) check Proposition 6 and Lemma 20 of reference [Cruickshank, Jackson and Tanigawa](https://arxiv.org/pdf/2503.01647v2) on pages 6 and 18. At dimension four the local cone has one apex. Its area rows include the base triangles. Apply the complex time substitution also to the derivative columns. The global cap estimate additionally uses propagation between overlapping stars, control on the rim and extension of the boundary velocities.
+
 ## At what scale does a jump control a gradient?
 
 Read pages 109–111 in mesh units. Equation (U.2) is used on the images of grid cubes, with side l at least one in parameter space. Pull back each row as a one-form. Tangential continuity of the derivative of the chart means that a change of affine coordinates alone produces no extra curl. Each Fourier test for a curl component has a sine in both differentiated coordinates. Thus there is no free-boundary term.
@@ -290,6 +300,7 @@ The original wave arguments use research revision `551814b22b85d5a6291a10305ec12
 | W.1 | R2723 at `2846d6f219fec0b634516c3ebf376a407bbc97d8` | Dilation test for changes of the local metric convention of any fixed derivative order |
 | X.1–X.2 | R2720 at `fc448b3e691532b8be03347bd395b40adedb3415` | Common preparation through the exit, extending the earlier parallel and reciprocal comparisons of R2321 and R2399 |
 | X.3 | R2722 at `3abcbf5797d31f1b12196493081ed63aadc72b31` | Flat clamped window and the covariance formula. The matched product window follows by substitution in (X.5). |
+| AA.1, AB.6 | R3085 at `d582b62f4db2676295cdd40b31e5442e5a4d0692` | Strain comparison on the displaced mesh and common real fit |
 | U.1 | R3083 at `54277b69e783c58827db71a39c371f0af3460375` | Trace scales, a rotation jump and the two inductions for free-end rigidity |
 | U.2 | R3081 at `c0f82329dc0c0a9ebb6bebd83e8536298c349063` | Past reset, costs in one simplex per triangle and an equal-area counterexample |
 | U.2, AH | R3080 at `697d41593f2efa7ab22d75cac4ba39d101c52142` | Ordered link rotations, mixed heights and changes at a past endpoint |
