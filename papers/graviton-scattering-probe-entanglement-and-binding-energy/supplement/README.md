@@ -464,6 +464,98 @@ end
 end
 ~~~
 
+## The cost of recovering the vacuum in Appendix R.10
+
+Save this block as `grid_precision.jl` and run `julia --startup-file=no --history-file=no --threads=1 --check-bounds=yes -O1 grid_precision.jl` with Julia 1.12.3. The 360 rational checks for the construction on page 106 test the Ricci map, both radiative polarizations, signed elimination, the variance and the real cost after minimizing over wave coefficients. In a finite model with the retarded contact already canceled, deleting the Ricci components before solving gives the wrong variance. The final example recovers the vacuum at decreasing scales. These controls test the algebra. The annular estimates and the necessity for all fixed shapes require the proof in R.10.
+
+~~~julia
+using LinearAlgebra, Test
+
+function screen_solve(B, Q, J)
+    n, m = size(B)
+    T = eltype(B)
+    I0 = Matrix{T}(I, n, n)
+    W = im*(B'*J*B)
+    Z = zeros(T, m, m)
+    rows = [Q+W Z im*B'
+            Z conj(Q)-W -im*B'
+            B -B zeros(T,n,n)]
+    data = [2B'*J; zeros(T,m,n); -im*I0]
+    x = rows \ data
+    @test eltype(x) == Complex{T}
+    @test rows*x == data
+    return x[1:m,:], x[m+1:2m,:], x[2m+1:end,:]
+end
+
+function curvature_product(A, H)
+    [A[i,k]*H[j,l] - A[i,l]*H[j,k] - A[j,k]*H[i,l] + A[j,l]*H[i,k]
+     for i in 1:4, j in 1:4, k in 1:4, l in 1:4]
+end
+
+@testset "Real margin and Ricci components" begin
+    T = Rational{BigInt}
+    eta = Diagonal(T[1,1,1,-1])
+    ric(R) = [sum(eta[i,i]*R[i,j,i,l] for i in 1:4) for j in 1:4, l in 1:4]
+    # Ten independent Ricci components and their preimages in four dimensions.
+    for j in 1:4, l in j:4
+        H = zeros(T,4,4)
+        H[j,l] = H[l,j] = 1
+        Y = (H - tr(eta*H)*eta/6)/2
+        @test ric(curvature_product(eta,Y)) == H
+    end
+    for (a,b) in ((1,0),(3//5,4//5)), s in (-1,1)
+        p = T[a,b,0,-s]
+        u, v = T[-b,a,0,0], T[0,0,1,0]
+        for H in (u*u'-v*v', u*v'+v*u')
+            R = curvature_product(p*p', H)
+            @test !iszero(R) && iszero(ric(R))
+        end
+    end
+
+    J = T[0 -1; 1 0]
+    I2 = Matrix{T}(I,2,2)
+    Z = zeros(T,2,2)
+    for r in T[2,4,32], w in T[0,3//5,1], U in (I2/r, T[1 2; 2 -1]/r, T[1 1; 1 1]/r)
+        beta = r^-6
+        # One wave pair, two active directions and two Ricci directions.
+        B = hcat((w/2)*I2, I2/r^3, Z)
+        Q = [I2/4 Z Z; Z beta*I2 im*U; Z im*U beta*I2]
+        a, b, K = screen_solve(B,Q,J)
+        @test iszero((Q*a)[5:6,:])
+        @test iszero((conj(Q)*b)[5:6,:])
+        @test !iszero(a[5:6,:]) || !iszero(b[5:6,:])
+        D = beta*I2 + U^2/beta
+        E = [I2/4 Z; Z D]
+        aa, bb, K0 = screen_solve(B[:,1:4],E,J)
+        @test a[1:4,:] == aa && b[1:4,:] == bb
+        @test K == K0
+        C = w^2*I2 + inv(D)/r^6
+        @test K == (inv(C)+J'*C*J)/2-im*J
+        @test real(K) == real(a'*real(Q)*a + b'*real(Q)*b)
+        # Dropping the Ricci coupling before eliminating it gives a wrong answer.
+        @test K != ((w^2+1)+inv(w^2+1))*I2/2-im*J
+    end
+
+    for r in T[2,4,32]
+        # A soft pair with squared normalized gain sigma^3. Recover
+        # exactly the vacuum by taking beta/sigma^3 to zero.
+        sigma = r^-2
+        beta = sigma^3/(4*(1+r^2))
+        U = r*beta*I2
+        B = hcat(I2/(2r^3), Z)
+        Q = [beta*I2 im*U; im*U beta*I2]
+        a, b, K = screen_solve(B,Q,J)
+        @test K == I2-im*J
+        @test beta*I2 + U^2/beta == (sigma^3/4)*I2
+        @test beta*(sum(abs2,a[:,1])+sum(abs2,b[:,1])) == 1
+        # Even though the principal grid block is I, the cost after
+        # minimization over wave coefficients can approach zero.
+        S = [(1+beta)*I2 I2; I2 I2]
+        @test inv(inv(S)[3:4,3:4]) == beta*I2/(1+beta)
+    end
+end
+~~~
+
 ## Wave checks for Appendices S–U
 
 The proofs use the signed sum and its estimates. The programs check identities, examples and margins in those estimates. They cannot establish uniform control of the growing mesh or identify a physical gauge symmetry.
@@ -649,7 +741,7 @@ The [empty count fit](empty_spin_fit.jl) uses research revision `64bc3d9758a6abb
 
 The ninth test set covers the lower marked fits of AB.7 (R3038 at `995bced819576f7897457aef214a11d398aeecea`). Use `certify_response(V, empty, gate, marked, N, c, dual, limit)` on each real or imaginary column with exact rational entries. The constraint is `abs.(N*c) .<= limit` and `dual` is the vector of upper multipliers minus lower multipliers. The routine checks feasibility, stationarity and complementary slackness. Supply raw signed returns at every row, even when its empty mass is zero. Combine the two real fits as one complex polynomial. Pass the six pair columns in order 12, 34, 13, 24, 14, 23 to `triple_targets(theta, singles, triples, pairfit)`. Triple column i omits i. Apply the same fit to each output column. Pass the fitted values to `calibrated_return` and differentiate the polynomials composed with the reader for the correction in AB.4. The tests also cover a moving coordinate and the derivative estimates. No optimizer or physical count data are supplied.
 
-The tenth test set covers deterministic moment errors (R3042 at `b968fb6150c9560a613ab3a9a8b610dab9fe0d4d`). Work after the common ungated division. For each real component use `check_moment_fit(G, rhs, N, c, dual, limit)` with exact rational arrays. Supply the measured symmetric matrix, the measured target column, the constraint rows, the proposed coefficients and the signed dual in that order. The last input bounds the absolute value of each row applied to the coefficients. For the empty weight set `weight=true`, use evaluation at zero as the target and check the returned cost against twice the budget in AB.3. For the responses add the two component bounds and check the first-order tolerances on page 172. The tests include a stationary point that fails to minimize the measured loss. They do not verify the moment errors or the norming property. The sharp final amplification concerns unrestricted errors in a moment functional. The independent-copy guarantee below uses the additional controls of Appendix F.1.
+The tenth test set covers deterministic moment errors (R3042 at `b968fb6150c9560a613ab3a9a8b610dab9fe0d4d`). Work after the common ungated division. For each real component use `check_moment_fit(G, rhs, N, c, dual, limit)` with exact rational arrays. Supply the measured symmetric matrix, the measured target column, the constraint rows, the proposed coefficients and the signed dual in that order. The last input bounds the absolute value of each row applied to the coefficients. For the empty weight set `weight=true`, use evaluation at zero as the target and check the returned cost against twice the budget in AB.3. For the responses add the two component bounds and check the first-order tolerances on page 173. The tests include a stationary point that fails to minimize the measured loss. They do not verify the moment errors or the norming property. The sharp final amplification concerns unrestricted errors in a moment functional. The independent-copy guarantee below uses the additional controls of Appendix F.1.
 
 The [common preparation tests](slice_transfer.jl) in Appendix X.4 use research revision `61c843d68ba4bdfb5021c105fc010e46214f451a` (R2997). Compare a direct invariant sum with the contraction retaining the full weight, then replace that weight by two independent factors. The norm test keeps the mixed terms on the union of the two supports. The checks of star multiplicities and scale exponents leave the signed estimates to the proof.
 
@@ -657,7 +749,7 @@ The eleventh set tests the ordinary fourth in AB.8 (R3046 at `5b9601231a4e4c8a10
 
 The twelfth set tests joint exit and register observations (R3096 at `6dd9abeac830ebea8e712c36766e6644d38ddcfd`). In `exit_moments(V, gate, signal, reference, meter, order)`, each row is an exit and each column of `V` evaluates one polynomial. The joint register entry on each row is measured in units of the full trace. For a nonempty subset, take half the difference of the two joint projection frequencies in its reference plane for each quadrature, with the sign convention in the test. Divide each frequency by the total copies at that setting, including zero readings and outcomes outside the plane. For the empty subset use the joint all-zero frequencies. In both cases `reference` is the sum of those all-zero frequencies before gating. If it is zero, report a failed estimate. The function uses the gate once, even for a product, and returns linear complex moments. The checks compare with direct amplitudes for all 15 nonempty subsets.
 
-The bound on page 172 assumes ideal independent normalized copies. For degree limit m, define D as the sum of binom(r+j−1,j) P^(−9.98j) from j=0 to m. For order ℓ, n copies at each setting give expected squared supremum error at most (m+1)D/n per unscaled quadrature before division. For failure probability η, take n at least C/η times the maximum of P^(2aℓ) N^(2ℓ) D over the five orders, with C larger than one plus the sum of (m+1) over the reference projector and the 30 quadrature settings. This also controls the common denominator for large P. For N=P^2030 and r of order P^15 the largest power is 30445.6. This bound is impractical. It excludes state preparation, execution errors and the cost of solving the polynomial fits.
+The bound on page 173 assumes ideal independent normalized copies. For degree limit m, define D as the sum of binom(r+j−1,j) P^(−9.98j) from j=0 to m. For order ℓ, n copies at each setting give expected squared supremum error at most (m+1)D/n per unscaled quadrature before division. For failure probability η, take n at least C/η times the maximum of P^(2aℓ) N^(2ℓ) D over the five orders, with C larger than one plus the sum of (m+1) over the reference projector and the 30 quadrature settings. This also controls the common denominator for large P. For N=P^2030 and r of order P^15 the largest power is 30445.6. This bound is impractical. It excludes state preparation, execution errors and the cost of solving the polynomial fits.
 
 The [change of constraint](slice_transfer.jl) in Appendix AB.4 uses research revision `b3f0dbc459bcc30cd34c34406dcbcfe32b815d29` (R2989 and R3004). Use `SliceTransfer.slice_correction(R, currents, pair_gradient, pair_hessian, triple_gradient)` at fixed common displacement, including the clamped inverse in R. Order the six pair columns as 12, 34, 13, 24, 14, 23. Evaluate each pair Hessian on the remaining legs and enter the triple gradient omitting i on leg i. Subtract the result from the normalized signed count divided by θ², then divide by h². The independent path calculation uses complex rationals. Vary the transverse quartic alone to see it cancel from the correction. Vary it together with the mixed term to keep the measured fourth constant while the target changes. Appendix AB.7 gives a second route to the response derivatives, including the derivative of the triple. The remaining central cubic input matters. The final 108 tests use a volume preserving change of variables that fixes all observed data in an example but changes that input (R3039 at `a8bc9be5c668c4d625e273439acbd426cb85154d`). Check both stationary fourths independently by interpolation. The example has no claim to be a spin foam.
 
@@ -729,7 +821,7 @@ using Test, LinearAlgebra
 end
 ~~~
 
-The next 28 checks reproduce the determinant on page 175 and invert the squared readings, including a null test vector. The determinant proves generic rank, so the witness need not satisfy the spacelike inequalities. The inverse assumes fixed developed coordinates. The nine length constraints also apply without a common embedding. The calculation does not test the signed limit in Input 10.
+The next 28 checks reproduce the determinant on page 176 and invert the squared readings, including a null test vector. The determinant proves generic rank, so the witness need not satisfy the spacelike inequalities. The inverse assumes fixed developed coordinates. The nine length constraints also apply without a common embedding. The calculation does not test the signed limit in Input 10.
 
 ~~~julia
 using LinearAlgebra, Test
@@ -1750,9 +1842,9 @@ end
 
 ## Keeping source ratios and checking the wave settings in Appendix AF
 
-Page 188 uses extra settings to retain the source signal after discarding the wave register. First estimate the ratios with sources at zero, one third and two thirds of each target phase. Multiply the full source phase by those fractions with its shape fixed. Use a common normalization and the same slots in every calibration and measurement. All slots off gives the reference. The 64 other calibration choices have at most two slots active. For the main measurement use all 161 signed choices with the amplitude factors in the manuscript. The gains must factor across single slots and pairs for the alternating products to cancel them exactly.
+Page 189 uses extra settings to retain the source signal after discarding the wave register. First estimate the ratios with sources at zero, one third and two thirds of each target phase. Multiply the full source phase by those fractions with its shape fixed. Use a common normalization and the same slots in every calibration and measurement. All slots off gives the reference. The 64 other calibration choices have at most two slots active. For the main measurement use all 161 signed choices with the amplitude factors in the manuscript. The gains must factor across single slots and pairs for the alternating products to cancel them exactly.
 
-Page 189 treats uncertainty in the two real readings. Reuse the sixteen products after taking their principal logarithms. For each subset S replace the factor i by −i for imaginary choices at slots in S only. This gives T_S without taking any new readings. Multiply its magnitude by the product of the inverse calibration radii on S. The largest of the fifteen nonempty results bounds the worst change from below after multiplying by the absolute common gain. Fifteen times that bound suffices from above. Compare both with the scattering scale. This test assumes independent disks of possible corrections and a calibrated common gain. The lower bound need not hold for a restricted set of errors.
+Page 190 treats uncertainty in the two real readings. Reuse the sixteen products after taking their principal logarithms. For each subset S replace the factor i by −i for imaginary choices at slots in S only. This gives T_S without taking any new readings. Multiply its magnitude by the product of the inverse calibration radii on S. The largest of the fifteen nonempty results bounds the worst change from below after multiplying by the absolute common gain. Fifteen times that bound suffices from above. Compare both with the scattering scale. This test assumes independent disks of possible corrections and a calibrated common gain. The lower bound need not hold for a restricted set of errors.
 
 <details>
 <summary>Replay the calibrated trace and quadrature tests (202 checks)</summary>
@@ -1997,16 +2089,16 @@ end
 
 ## Interference between late readings in Appendix AF
 
-Page 187 compares two outputs with different late phases at one fixed source. Divide the overlap by the two overlaps through the reference. At every mesh this cancels any individual phase convention. For labels A and iA, in this order, the remaining phase tends to N(A,A)/4 modulo 2π.
+Page 188 compares two outputs with different late phases at one fixed source. Divide the overlap by the two overlaps through the reference. At every mesh this cancels any individual phase convention. For labels A and iA, in this order, the remaining phase tends to N(A,A)/4 modulo 2π.
 
 <details>
 <summary>Replay the two common exit calculations (583 checks)</summary>
 
 Save as `late_interference.jl` and run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes late_interference.jl` using Julia 1.12.3 with the standard libraries. The first 57 checks appeared in R3110. The complete file with 526 further checks is at research R3114, `94b0d1b09a4b25727d6466dba4e8339956ef1392`.
 
-The example has a ket kernel exp(−(x²+y²)/8 − ixy/4 + ip(r−x)). The two histories share the coordinate r. Insert exp(i Re X(A)) with X(A) = conj(A)(p−ir/2). For A = a+ic Fourier inversion sets x = r+a. Integrating y then leaves exp(−(r+a)²/4 − icr/2) up to a common scalar. Its overlap gives the formula on page 187 with N(A,D) = conj(A)D after fixing the phase against the reference. The program solves the full Hessian instead, allowing an extra source common to both arms. All calculations are exact. The example tests the sign, the two factors of one half and the use of a singular real part. It cannot test uniform estimates on the spin sum.
+The example has a ket kernel exp(−(x²+y²)/8 − ixy/4 + ip(r−x)). The two histories share the coordinate r. Insert exp(i Re X(A)) with X(A) = conj(A)(p−ir/2). For A = a+ic Fourier inversion sets x = r+a. Integrating y then leaves exp(−(r+a)²/4 − icr/2) up to a common scalar. Its overlap gives the formula on page 188 with N(A,D) = conj(A)D after fixing the phase against the reference. The program solves the full Hessian instead, allowing an extra source common to both arms. All calculations are exact. The example tests the sign, the two factors of one half and the use of a singular real part. It cannot test uniform estimates on the spin sum.
 
-The second calculation tests the additional hypothesis on pages 190–191. In the first example the two histories share only r. Their profile difference fails the estimate on page 190, and the incident contribution from the conjugate mark vanishes. Next use two Fourier constraints so that both histories share x = r and y = s. The ten-variable inverse gives the extra conjugate term and the normalized modulus for all 256 choices tested. For an incident setting alone, compare the squared difference divided by four in the exponent with the late result, where the divisor is eight. The 2,217 checks in `band_phase.jl` above apply to the calibration after verifying the four directions on each copy.
+The second calculation tests the additional hypothesis on pages 191–192. In the first example the two histories share only r. Their profile difference fails the estimate on page 191, and the incident contribution from the conjugate mark vanishes. Next use two Fourier constraints so that both histories share x = r and y = s. The ten-variable inverse gives the extra conjugate term and the normalized modulus for all 256 choices tested. For an incident setting alone, compare the squared difference divided by four in the exponent with the late result, where the divisor is eight. The 2,217 checks in `band_phase.jl` above apply to the calibration after verifying the four directions on each copy.
 
 ~~~julia
 using LinearAlgebra, Test
@@ -2542,7 +2634,7 @@ julia --startup-file=no --history-file=no --compiled-modules=existing --check-bo
 
 ## Reference replay
 
-The full replay on 24 December 2026 used Julia 1.12.3 and passed 89,658 assertions. The 98 programs in the table accounted for 52,095. The three wave programs, five exterior programs, four companion files and 31 inline checks accounted for the remaining 37,563. Each count includes any repeated test sets run by that entry point. The two shorter program lists are subsets of the 98 and add no separate runs. Research record numbers identify provenance only. All programs and their local dependencies are in the archive.
+The replay on 24 December 2026 with Julia 1.12.3 passed 90,018 assertions, counting the 89,658 previously replayed on unchanged code and 360 from the new Ricci control. The 98 programs in the table accounted for 52,095. The three wave programs, five exterior programs, four companion files and 32 inline checks accounted for the remaining 37,923. Each count includes any repeated test sets run by that entry point. The two shorter program lists are subsets of the 98 and add no separate runs. Research record numbers identify provenance only. All programs and their local dependencies are in the archive.
 
 | Entry point | Passed | Research record |
 | --- | ---: | --- |
