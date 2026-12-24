@@ -112,5 +112,31 @@ $c L^{-55-\delta}\le b\le C L^{-55}$ with fixed $0\le\delta<1$ and $0<c\le C$. I
 At the flat reference move an interior vertex of the future face, fixing the rim. The minimum extensions $w$ in $D_s$ lift to a paired development killed by the uncharged Hessian by endpoint phase cancellation. Each clamped displacement $u$ satisfies $u^\top D_s w=0$. Thus a clamped weight, even with the transverse term restored, leaves a kernel. At $b=0$ without strong rows the entire motion block is lost. Annihilation by linear readings cannot justify Gaussian completion in a null direction. This proves neither divergence of the sum nor a gauge quotient.
 
 \paragraph{Checks.}
-For the projection example and Appendices~\ref{sec:drivendual}--\ref{sec:weaklimit} use \texttt{wave-controls.zip} and the replay guide in \texttt{supplement} at commit\par
+For the projection example and Sections~\ref{sec:drivendual}--\ref{sec:singulardrive} use \texttt{wave-controls.zip} and the replay guide in \texttt{supplement} at commit\par
 \noindent\texttt{5d9f0254847f976b9631a2197f896998e0d5eac4}.
+
+\clearpage
+\subsection{Which displacement weights give the same signals?}\label{sec:matrixcost}
+
+The clamped and terminal modes may have different precisions. On one copy write $U$ for the clamped spin lift in nodal coordinates, $A=U^\top D_sU$ and $W$ for the $D_s$-orthonormal minimum lifts. In the single-owner slots $u$ put $a=A^{-1}U^\top D_s u$, $w=W^\top D_s u$. Keep $Jbz\,u^\top(D_s-C)u/2$ and replace the motion cost by
+\[
+ \tfrac{Jb}{2}(a^\top G a+w^\top S w),\qquad
+ c_* A\le G\le C_* A,\qquad c_* I\le S\le C_* I.
+\]
+Use real symmetric matrices fixed before differentiation, identical on both histories, with uniform positive margins. In enlarged detector patches require the rows of $G$ to have bounded range and the laboratory periodicity. Outside them $G$ may couple distant sites. There is no locality requirement on $S$.
+
+\emph{Claim.} The limits of Propositions~\ref{prop:zeroweight} and~\ref{prop:commonprep} persist in their stated experiments and weight ranges including Section~\ref{sec:singulardrive}, as do Proposition~\ref{prop:noextra} and the Gaussian case of Theorem~\ref{th:jointreturn}. Keep the whole quadratic across cuts. Normalize each preparation separately.
+
+\emph{The common extension.} The new form is uniformly comparable to \eqref{eq:transverse}, including at $z=0$. The paired section is unchanged since independent clamped components vanish there and the two $w$ components sum to zero. In particular the same $S$ on both histories preserves this cancellation. On this section replace $(1-z)P_W$ in Section~\ref{sec:singulardrive} by $D_s W(S-zI)W^\top D_s$. For a trial $v$ projected onto the section, the remaining terminal coordinates are $\pm W^\top D_s(v_+-v_-)/2$ since the clamped shear is invisible and the common coordinate is subtracted. For the incident prediction the difference vanishes. For the late prediction it is advanced with zero future traction. Thus \eqref{eq:onecap} holds before applying $S$, and the added force is still the metric times a harmonic lift. The same period bounds and weak jet estimates apply. The common inverse costs $O(1/b)$ in energy.
+
+\emph{The clamped exchange.} First use $G=A$. For a compact motion on a patch missing both waves, the metric acts on the motion as the local $D_s$. That placement of the cubic costs $\slO(bL^{-12})$ against the second derivative by the two local four-norms. The other placements cost $\slO(bL^9 L^{-6})$. Thus the opposite pair bound persists.
+
+Changing $G$ leaves the regular legs $x_i$ unchanged since $a'x_i=0$. Put $p_{ij}=a''[x_i,x_j]$ in the stationary chart and let $\ell_{ij}$ be the clamped pair force omitting the $a$ cost. For each split its clamped exchange and that cost's contact give, before division by $h^2$,
+\[
+ (\ell_{ij}-bGp_{ij})^\top (bG)^{-1}(\ell_{kl}-bGp_{kl})-b p_{ij}^\top Gp_{kl}.
+\]
+Only $\ell_{ij}^\top G^{-1}\ell_{kl}/b$ depends on $G$. Indeed $a'U=I$ and $a'$ kills regular and common directions. The correction $bAp_{ij}$ at $G=A$ costs $\slO(bL^8)$ in dual energy, improving to $\slO(bL^{-12})$ on an opposite patch by the same local test.
+
+Split in the \emph{new} energy into the two compact patches and their orthogonal complement. The patches are orthogonal by range. On the complement the velocities solve the homogeneous $G$ equation there. The cutoff identity on page~\pageref{sec:motiondepth} uses only rows touching the cutoff. Coercivity controls gradients. Each period difference is again harmonic inside, with two-norm controlled by the preceding gradient along fixed paths. Thus on radius $R\asymp T/h$ velocity and edge increments cost $O(R^{-1})$ and $O(R^{-2})$ as in Section~\ref{sec:roughdrive}. Hence $\ell$ costs $\slO(L^{-42})$ there and the compact pairs still cost $\slO(L^{-71/2})$ and $\slO(L^{-197/4})$. The change costs $\slO((L^{-84}+2L^{-339/4})/(bh^2))=\slO(L^{-1+\delta})$.
+
+The signed localization uses norm equivalence on motions and boundedness on spins. In Appendix~\ref{sec:commonprep} and the Gaussian proofs of Appendices~\ref{sec:noextra} and~\ref{sec:jointreturn} the regular projection, positivity, raw inverse bounds and source germs are unchanged. The $O(b)$ perturbation on the uncharged section preserves the $O(1/b)$ full raw bound. The local charts preserve the jet bounds. This does not cover arbitrary mixing of the compact patches.
