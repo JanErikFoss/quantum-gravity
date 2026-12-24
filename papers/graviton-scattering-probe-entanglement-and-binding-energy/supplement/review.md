@@ -181,6 +181,14 @@ Use the [fixed version of the preceding paper](https://github.com/JanErikFoss/qu
 | Propositions 22–23 | Propositions 16–18, Lemmas 19 and 21–23, Appendices H–J and the ordered cubic bound in Section 8 | Check that the unit past load has zero bulk work. Test both open angles on the other end. Transfer the ordered estimate before the square-root step. |
 | Proposition 12 | Classical feedback after position measurement | Derive the measured Gram from the incident profiles. Keep its finite value in the channel. Test the row bound on zero-probability vacuum outcomes and check the spectral midpoint in the polar decoder. The maximizing setting can vary with the mesh. |
 
+## The order of the rotations
+
+Read Appendix AH on page 191 with the sweep on page 112 and Lemma 11 of the fixed predecessor. There are two compact limits. First keep both frame choices and rule out any missing central triangles. Then test the change of a bit against the prescribed past. The argument uses the restored whole steps on each history. Deleting a step would allow a corner rotation about the known axis.
+
+To check the first limit, start with a single triangle on a disk. The extra cap sides are parallel to the three central sides. Keep them distinct. The corner walks have two sides each. When the central triangle is omitted, the cap alone remains and its circuit would have to be identity. In general verify connectivity through shared midpoints, choose a tree there first and only then extend it. For each face start after the parent edge. List the faces in reverse order of first visit, retaining the orientation of each walk. In traversal order later matrices act on the left. The [companion check](README.md) expands the tree paths back into directed symbols and cancels inverse neighbors before assigning matrices. Without connectivity an unknown conjugation may remain.
+
+For the analytic test develop the entire cap comparison, even along a missing patch. At zero height all known stems are identity. The commutators from multiplying the linear terms add to the polar term. Use a boundary edge of the omitted subchain to isolate one mixed coefficient. The open dense conclusion uses independent vertex displacements on each star and a finite simultaneous choice. It supplies no margin for arbitrary perturbation lists. For the second limit vary the vertex opposite the test triangle after dividing out the developed open phase. Keep the exterior bit zero when collecting the endpoint terms.
+
 ## The vertex order in the geometric sweep
 
 For Input 1, check Lemma 11 of the cited four-wave paper against Section U.2. The nominal spatial order in Section 2 is lexicographic. The archived grid generator starts with cyclic shifts and signs, so first assign the spatial ranks 5, 6, 7, 8, 1, 11, 2, 12, 3, 4, 9, 10 to its list and sort the three ranks of each supporting face. Perturb positions only after fixing the incidence data. The order used to sweep the resulting cells begins with the past pole, continues through the spatial list in reverse and ends with the future pole. This is reversal and cyclic permutation of the parent order. It preserves the walls at integer consecutive sums by complementation.
@@ -262,6 +270,7 @@ The original wave arguments use research revision `551814b22b85d5a6291a10305ec12
 | W.1 | R2723 at `2846d6f219fec0b634516c3ebf376a407bbc97d8` | Dilation test for changes of the local metric convention of any fixed derivative order |
 | X.1–X.2 | R2720 at `fc448b3e691532b8be03347bd395b40adedb3415` | Common preparation through the exit, extending the earlier parallel and reciprocal comparisons of R2321 and R2399 |
 | X.3 | R2722 at `3abcbf5797d31f1b12196493081ed63aadc72b31` | Flat clamped window and the covariance formula. The matched product window follows by substitution in (X.5). |
+| U.2, AH | R3080 at `697d41593f2efa7ab22d75cac4ba39d101c52142` | Ordered link rotations, mixed heights and changes at a past endpoint |
 | U.2 | R3077 at `5821ed8fd3b250986138638cdb0134f90ed83932` | Upper cells and available angle rows in the nominal lexicographic order |
 | X.4 | R3075 at `1c6f2ae9018dc4081ecae0ae6a5462ea444c2dee` | Whole-step estimates and the range of allowable changes to a reading away from the chart |
 | X.4 | R2997 at `61c843d68ba4bdfb5021c105fc010e46214f451a` | Exact sewing at prescribed owners and direct signed comparison of the outgoing vectors |

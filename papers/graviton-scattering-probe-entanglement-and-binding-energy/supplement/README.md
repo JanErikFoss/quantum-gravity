@@ -352,6 +352,176 @@ The [calibration file](calibration_checks.jl) extracts the two relevant test set
 
 For Appendix AC start with `shell_cut.jl` and `transverse_cut.jl` for the cut and the seven controls. Follow `length_cut.jl` for the quotient by length variations. Use `exterior_separation.jl` and `stationary_exterior_jets.jl` for the fifteen exterior phases, in the order used by the tests. Use `exterior_filter.jl` for the continuous support test. Its polynomial examples check the action of the operator. The required support inequality for a physical placement integral is open. The last test uses `placement_boundary.jl` to distinguish the projected inverse from the weight of the full determinant. The modular calculations work at both signs of 37/100 and prime 1000003. They test algebraic nonvanishing on the indicated chart under valid specialization. They do not determine a real integration cycle, choose determinant phases or exclude other placements. The calibration tests check finite identities. The uniform signed estimates and common preparation hypotheses in AB.4 require analytical control.
 
+## Ordered rotations on a link in Appendix AH
+
+Save the block as `link_face_order.jl` and run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes link_face_order.jl` with Julia 1.12.3. No data files are needed. The program matches research R3080 at `697d41593f2efa7ab22d75cac4ba39d101c52142`. The first 607 checks include 91 rooted choices on three disks and one sphere, the failure of connectivity on a second sphere, a forbidden reordering and endpoint terms in the signed boosts. The remaining 120 expand the polar decomposition in exact rational complex arithmetic. Zero Immirzi parameter here tests only the curvature coefficient.
+
+~~~julia
+# Julia 1.12.3. Edge words are written in traversal order.
+using Test
+back(w) = -reverse(w)
+function reducepath(w)
+    stack = Int[]
+    for e in w
+        !isempty(stack) && last(stack) == -e ? pop!(stack) : push!(stack, e)
+    end
+    stack
+end
+
+# Each triangle supplies three distinct sides. Keep parallel cap sides.
+function medial(triangles)
+    nodes = Dict{Tuple{Int,Int},Int}()
+    mid(i,j) = get!(nodes, minmax(i,j), length(nodes)+1)
+    edges, owner = Tuple{Int,Int}[], Int[]
+    for (a,b,c) in triangles, (i,j,k) in ((a,b,c),(b,c,a),(c,a,b))
+        push!(edges,(mid(i,j),mid(j,k)))
+        push!(owner,j)
+    end
+    tail(e) = edges[abs(e)][e>0 ? 1 : 2]
+    head(e) = tail(-e)
+    function cycle(w)
+        s = Dict(tail(e)=>e for e in w)
+        path = [first(w)]
+        while length(path)<length(w)
+            push!(path,s[head(last(path))])
+        end
+        @assert sort(path)==sort(w) && head(last(path))==tail(first(path))
+        path
+    end
+    faces = [collect(i:i+2) for i in 1:3:length(edges)]
+    cap = Int[]
+    for j in unique(owner)
+        w = -findall(==(j),owner)
+        start = setdiff(tail.(w),head.(w))
+        if !isempty(start)
+            push!(edges,(only(setdiff(head.(w),tail.(w))),only(start)))
+            push!(w,length(edges))
+            push!(cap,-length(edges))
+        end
+        push!(faces,cycle(w))
+    end
+    isempty(cap) || push!(faces,cycle(cap))
+    @assert length(nodes)-length(edges)+length(faces)==2
+    edges,faces,!isempty(cap)
+end
+
+function audit(edges,faces,keep,root)
+    known = Set(abs(e) for i in keep for e in faces[i])
+    tail(e) = edges[abs(e)][e>0 ? 1 : 2]
+    head(e) = tail(-e)
+    paths = Dict(tail(first(faces[root]))=>Int[])
+    tree = Set{Int}()
+    for (pass,sides) in enumerate((sort!(collect(known)),eachindex(edges)))
+        while true
+            n = length(paths)
+            for i in sides, e in (i,-i)
+                haskey(paths,tail(e)) && !haskey(paths,head(e)) || continue
+                paths[head(e)] = [paths[tail(e)]; e]
+                push!(tree,i)
+            end
+            length(paths)==n && break
+        end
+        if pass==1 && !all(e->haskey(paths,tail(e)) && haskey(paths,head(e)),known)
+            return false
+        end
+    end
+    face = Dict(e=>i for (i,w) in pairs(faces) for e in w)
+    pre, loops = Int[], Dict{Int,Vector{Int}}()
+    function visit(i,enter)
+        @assert i ∉ pre
+        push!(pre,i)
+        w = faces[i]
+        if enter!=0
+            w = circshift(w,-findfirst(==(enter),w))
+        end
+        p = paths[tail(first(w))]
+        loops[i] = [p; w; back(p)]
+        for e in w
+            (abs(e) in tree || e==enter) && continue
+            visit(face[-e],-e)
+        end
+    end
+    visit(root,0)
+    @test length(pre)==length(faces)
+    @test isempty(reducepath(vcat([loops[i] for i in reverse(pre)]...)))
+    @test all(abs(e) in known for i in keep for e in loops[i])
+    true
+end
+
+@testset "Ordered circuits" begin
+    sphere = [(1,2,3),(1,4,2),(2,4,3),(3,4,1)]
+    fan = [(1,i,i+1) for i in 2:3]
+    # Keep the exterior even when every central triangle is omitted.
+    disk = [(5,i,mod1(i+1,4)) for i in 1:4]
+    for ts in (sphere,disk,fan,sphere[1:1])
+        edges,faces,cap = medial(ts)
+        for mask in 0:(2^length(ts)-1)
+            keep = [i for i in eachindex(ts) if isodd(mask>>(i-1))]
+            cap && push!(keep,length(faces))
+            for root in keep
+                @test audit(edges,faces,keep,root)
+            end
+        end
+    end
+    oct = [(p==5 ? (p,i,mod1(i+1,4)) : (p,mod1(i+1,4),i))
+           for p in 5:6 for i in 1:4]
+    e,f,_ = medial(oct)
+    @test !audit(e,f,[1,7],1)  # disconnected retained graph
+    # Changing the order of based circuits can spoil the identity in SO(3).
+    A = [1 0 0; 0 0 -1; 0 1 0]
+    B = [0 0 1; 0 1 0; -1 0 0]
+    H = (transpose(B)*A, B, transpose(A))
+    @test H[3]*H[2]*H[1] == A*transpose(A)
+    @test H[3]*H[1]*H[2] != A*transpose(A)
+    # Open fans, including a change at either endpoint.
+    for n in 1:6, mask in 1:(2^n-1)
+        b = [0; [Int(isodd(mask>>(i-1))) for i in 1:n]; 0]
+        r = [i^3+i for i in 1:n+1]
+        @test sum(b[2:end-1].*diff(r)) == -sum(diff(b).*r)
+        @test any(!iszero,diff(b))
+    end
+end
+
+# Expand the polar factor from Q'*Q, keeping terms through degree two.
+const P1 = [0 1; 1 0]
+const P2 = [0 -im; im 0]
+const P3 = [1 0; 0 -1]
+K(x) = (x[1]*P1+x[2]*P2)*(Int128(1)//2)
+function compact(x,y,g)
+    X,Y = K(x),K(y)
+    d,h = X-Y, (X^2+Y^2)*(Int128(1)//2)-Y*X
+    m,n = d'+d, h'+h+d'*d
+    b,c = m*(Int128(1)//2), (n-m^2*(Int128(1)//2))*(Int128(1)//2)
+    a = im*g-1  # Q exp((i g - 1) B)
+    (d+a*b, h+a*(c+d*b)+(a*b)^2*(Int128(1)//2))
+end
+area(x,y) = x[1]*y[2]-x[2]*y[1]
+function velocity(p,q,t,u)
+    [(t*q[2]-u*p[2])//area(p,q), (u*p[1]-t*q[1])//area(p,q)]
+end
+function circuit(p,q,r,t,u,v,g)
+    x = velocity(p,q,t,u)
+    y = velocity(q,r,u,v)
+    z = velocity(r,p,v,t)
+    a,b = compact(x,y,g)
+    c,d = compact(y,z,g)
+    e,f = compact(z,x,g)
+    @test iszero(a+c+e)
+    second = b+d+f+c*a+e*(a+c)
+    @test second == (1+g^2)*im*P3*area(y-x,z-x)*(1//4)
+    second
+end
+@testset "Mixed height coefficient" begin
+    for g in (0//1,37//100,-37//100,2//1), r in ([1,2],[-2,3],[4,-1])
+        p,q = [2,1],[-1,2]
+        jet(t,u) = circuit(p,q,r,t,u,3,g)
+        mixed = jet(1,1)-jet(0,1)-jet(1,0)+jet(0,0)
+        @test mixed == (1+g^2)*im*P3*(1//(2*area(p,q)))
+        @test !iszero(mixed)
+    end
+end
+~~~
+
 ## Upper edge stars in the manuscript order in Section U.2
 
 Extract [controls.zip](controls.zip) as under Replay. In the extracted `113-bulk-tensors` directory save this block as `lexical_sweep_check.jl` and run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes lexical_sweep_check.jl` with Julia 1.12.3. The 3,673 checks match research R3077 at `5821ed8fd3b250986138638cdb0134f90ed83932`. The program uses the archive’s grid constructor, sorting the nominal spatial vertices in the order of Section 2. The [review guide](review.md) explains why subdivision sizes one through five cover the required incidences and which geometric questions remain separate.
