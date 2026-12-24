@@ -145,15 +145,73 @@ end
 end
 @testset "Powers and an adverse change of covariance" begin
     @test (55+1//2)/6 + 10 < 20
-    @test 2*(-167//4)+55+28 == -1//2
+    @test 2*(-42)+55+28 == -1
     @test -71//2-197//4+55+28 == -7//4
-    @test -55+8 < -167//4
+    @test -55+8 < -42
     @test -55-2*6 < -197//4
     # An orthogonal pair can acquire a large contraction by cross mixing.
     A=[1//1 1//2; 1//2 1//1]
     @test det(A)>0
     @test dot([1,0],A*[0,1])==1//2
     @test -71+55+28==12
+end
+
+# Four-wave term from the centered square of the first correction.
+@testset "Even windows and detector covariances" begin
+    T = Rational{BigInt}
+    I3 = Matrix{T}(I,3,3)
+    signs = [T[x,y,z] for x in (-1,1) for y in (-1,1) for z in (-1,1)]
+    axes = [s*I3[:,i] for i in 1:3 for s in (-3,3)]
+    # Both discrete laws have covariance I. Only the first is a product.
+    append!(axes,[zeros(T,3) for i in 1:12])
+    mean(f,sample) = sum(f,sample)/length(sample)
+    function pair_term(points,l,m)
+        # The deterministic cubic times the linear term must drop out.
+        a(u,v,x) = u^2*dot(l,x)+v^2*dot(m,x)+u^2*v+3v
+        function correction(u,v)
+            avg = mean(x->a(u,v,x),points)
+            mean(x->(a(u,v,x)-avg)^2,points)/2
+        end
+        correction(1,1)-correction(1,0)-correction(0,1)+correction(0,0)
+    end
+    @test mean(x->x[1]^4,signs) != mean(x->x[1]^4,axes)
+    for k in 1:5
+        B = T[1 k 0; 0 1 2; 0 0 1]
+        C = B*B'
+        l,m = T[1,2,k],T[k,-1,3]
+        for law in (signs,axes)
+            points = [B*x for x in law]
+            @test iszero(sum(points))
+            @test mean(x->x*x',points) == C
+            @test pair_term(points,l,m) == dot(l,C*m)
+            @test pair_term(points,l,m)-dot(l,m) == dot(l,(C-I3)*m)
+        end
+        # Reading F*w and minimum lift W/F. Use a nonsymmetric F.
+        F = T[1 k; 0 2]
+        S = F'*F
+        @test inv(F)'*S*inv(F) == I
+        @test inv(F)*S*inv(F)' != I
+        R = T[1 2 0; -k 3 1]
+        for t in (-2,1)
+            z = 3+im*t
+            mix = (z-conj(z))*S*R/2
+            schur = 3R'*S*R-transpose(mix)*((3S)\mix)
+            @test schur == (3+t^2//3)*(F*R)'*(F*R)
+            @test schur != 3R'*S*R-mix'*((3S)\mix)
+        end
+    end
+    # Two detector components, then their harmonic complement.
+    p = [-71//2,-197//4,-42]
+    q = p[[2,1,3]]
+    cap = [55 42 97//2; 42 55 97//2; 97//2 97//2 55]
+    for d in (0,1//2,99//100)
+        powers = [28+p[i]+cap[i,j]+d+q[j] for i in 1:3,j in 1:3]
+        @test maximum(powers) == -1+d
+        @test powers[1,1] == powers[2,2] == -7//4+d
+        @test powers[1,2] == powers[1,3] == powers[3,2] == -1+d
+    end
+    @test 28+p[1]+55+q[2] == 12
+    @test 28+p[1]+55+q[3] == 11//2
 end
 
 # Fixed-band selection. These are finite algebraic controls at exact precision.
