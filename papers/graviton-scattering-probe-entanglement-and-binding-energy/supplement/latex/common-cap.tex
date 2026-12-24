@@ -167,3 +167,35 @@ Take $S=b^{-1/2}L^{\beta/2}$. Independently in each slot choose the uniform law 
 $b e^{-bS^2/2}[-(1-p)+p(bS^2-1)]=0$ by integration. Thus $(\log F)''(0)=0$. For $\beta>0$ the missing Gaussian tails and endpoint terms relative to the full-line uniform integral are $O(e^{-bS^2/8})$ on the half interval. Hence $F(t)/F(0)=1+O(r e^{-bS^2/8})$ on $\|t\|_\infty\le S/2$.
 
 For any even law giving this zero Hessian, tilting $\nu$ by $e^{-b\|\sigma\|^2/2}$ gives covariance $I/b$ by differentiation. The tilt decreases with squared radius, so $\int\|\sigma\|^2\,\dd\nu\ge r/b$. The signs at $\beta=0$ attain equality. This is a change of preparation. Each history still uses interior spins, the difference cost remains and the tube shrinks in spin ratios.
+
+\clearpage
+\subsection{A flat central window on each history}\label{sec:plateau}
+
+We can instead keep one deterministic preparation. Use Proposition~\ref{prop:clampedwindow} with the outputs of Section~\ref{sec:onegate}. Write $Y[f]$ for the output with terminal factor $f(s)$,
+\[
+ s=Jb\|w\|^2/2,\qquad r=\dim w\asymp P^{15},\qquad Y_z=Y[e^{-zs}]
+\]
+using the single-history reading of Section~\ref{sec:centres}. Choose $0<A<B<1/4<C<D$, with $B$ sufficiently close to $A$. Take decreasing Gevrey-$9/8$ ramps $\chi,\psi$ from one to zero on $[A,B]$ and $[C,D]$ respectively. Set
+\[
+ K(s)=\chi(s/r)+(1-\chi(s/r))\psi(s/r)e^{Ar-s}.
+\]
+This weight lies in $[0,1]$, equals one through $Ar$ and vanishes from $Dr$. For some $\epsilon>0$ and every admitted setting $F$ of Section~\ref{sec:onegate},
+\[
+ \|e^{-Ar}Y[K](F)-Y_1(F)\|\le e^{-\epsilon r}\|Y_1(0)\|.
+\]
+Thus all limits of Proposition~\ref{prop:clampedwindow} persist. Even inverse fringes costing $\exp(O(P^9))$ and the polynomial rescalings fit this margin. The tube still shrinks in ratios. On $Br\le s\le Cr$ the Gaussian survives up to a constant.
+
+\begin{proof}
+For fixed $\lambda>0$ and $|t|\le P^9$ we first show
+\[
+ \|Y_{\lambda+\ii t}(F)\|/\|Y_1(0)\|\le \exp[-(r/4)\log\lambda+o(r)] .
+\]
+Square the norm. Real suppression persists. On the one-spin circle in Section~\ref{sec:singularsum} the modulus costs at most $\exp[Jb(\lambda+t^2/\lambda)\|\Im w\|^2/2]$ by completing the square. Here $b(1+t^2)=O(1)$. Keep the clamped chart change after Poisson summation.
+
+On that section with profiles fixed let $B_t$ be the raw precision and $T$ the stacked terminal derivative. At $t=0$ the inverse costs $O(1/b)$ by Section~\ref{sec:singularsum}, since the common block has precision $\lambda b$ and the regular update costs $O(b)$ against $O(M^3)$. For $B_t x=f$, real loss gives $\lambda b\|Tx\|^2\le\|x\|\|f\|$. Applying $B_0^{-1}$ gives $\|x\|\lesssim\|f\|/b+|t|\|Tx\|$, hence inverse cost $O((1+t^2)/b)<P^{38}$. The mixed block and full inverse fit $P^4,P^{86}$ since the profile loss still dominates $I/4$, including on the solved graph. The real source shift has modulus at most one by accretivity. Thus the completion in Section~\ref{sec:protected} gives a polynomial upper bound in Gaussian units. Eight marks after squaring only increase the degree to $3N+8$, covered by $10N$ integrations.
+
+In common and complementary coordinates the readings are $(a\pm Ry)/\sqrt2$. The mixed block is $\ii tb R$. Eliminating $\lambda b I$ leaves the uncharged section plus $b(\lambda+t^2/\lambda)R^\top R$. Increasing this coefficient cannot decrease the absolute determinant by the determinant lemma and accretivity of the inverse. At $t=0$ varying $\lambda$ from one changes the regular raw log modulus by $O(rbM^3)=o(r)$ by rank. Profile determinants cost $O(P^{42/5}\log P)=o(r)$. The common determinant contributes $\lambda^r$. Gaussian integration and the norm take two square roots.
+
+Split $e^{-Ar}K-e^{-s}$ into $\chi(s/r)(e^{-Ar}-e^{-s})$ and $-(1-\psi(s/r))e^{-s}$. For each piece $g$ Fourier invert $e^{\lambda s}g(s)$ to superpose $Y_{\lambda+\ii t}$. Extend $\chi$ compactly to the left in the same class. Take $\lambda>1$ and $0<\lambda<1$ respectively. Integrating the exponential and differentiating only the ramp costs $(C_1/(r|t|))^k(k!)^{9/8}$. Optimization gives a transform bounded by
+$C_2 r\exp[Er-c(r|t|)^{8/9}]$, with $E=\lambda B-A$ or $(\lambda-1)C$. Beyond $P^9$ this beats the absolute cost $\exp(O(P^{20}\log P))$ of Appendix~\ref{sec:positive}. Elsewhere use the triangle inequality and the norm bound. Both rates $E-\frac14\log\lambda$ are negative for suitable $\lambda$ near one, first setting $B=A$ and then increasing $B$ slightly.
+\end{proof}
