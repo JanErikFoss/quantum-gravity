@@ -66,3 +66,30 @@ The last two slots of $\E$ are conjugate linear. The kernel in \eqref{eq:E} apar
 The angular measures have bounded mass. Cauchy--Schwarz in the angles and then in $(E,p)$ bounds the form by a constant times the four free norms multiplied together. Hence $D_p$ has bounded coefficients.
 
 Continue $U,\bar U$ by their coefficients. At $\ii q_A$ they give $(A,0)$ and at $-\ii\bar q_C$ they give $(0,\bar C)$ up to rapid errors. The cutoffs leave one ordering and kill the conjugate term, giving $\Gamma(D_p)=z\E+o(1)$. The choice $z=-1$ cancels the signal. This deliberately nonlocal phase uses the target kernel. Its physical generation is a separate question.
+
+\clearpage
+\subsection{Which changes on the past boundary are harmless?}\label{sec:fourray}
+
+A phase on the physical boundary data faces a spatial restriction absent from the construction above. Keep the preparation of Theorem~\ref{th:jointreturn} and choose disjoint neighborhoods of the four backward ray sets on the past surface in coordinates divided by $D$. Require disjoint closures inside the active facet with the stated crop margins.
+
+Let $w$ collect the past spin fluctuations $\sqrt J(j/J-s_0)$ about the flat ratios and the linear samples of Section~\ref{sec:experiment} before division by $\sqrt J$, including center shifts. Locate each entry at its site or star. Multiply the ket by $\exp(\ii J\phi(w/\sqrt J))$ and conjugate on the bra. Take $\phi$ real on the real domain, analytic on a fixed complex two-norm ball with $|\phi(z)|\le C\|z\|^4$ there. For $T=\phi^{(4)}(0)$ assume the absolute coefficient sum with \emph{any} one index fixed is uniformly bounded.
+
+\begin{proposition}[Four ray regions]\label{prop:fourray}
+If no nonzero entry of $T$ has one site in each neighborhood, the change in $K_4/\varepsilon$ is $\slO(L^{-13/10})$. This includes fixed-range quartic phases with bounded coefficients and incidence. A range $o(D)$ in laboratory units also suffices with the same summability.
+\end{proposition}
+
+\paragraph{Spin sum.}
+First test the spin centers as in Section~\ref{sec:singularsum}. On the surviving ramps $\|w\|=O(P^{100})$ since the center shifts fit $P^9$. The one-slot circle and $P^{22}$ steps change a component by $O(P^{-27}+P^{22}/\sqrt J)$. Thus the new exponent costs $O(P^{400}/J)$ there. Keep it with the analytic factors. The real tail and character tests persist.
+
+At the raw and completed radii of Section~\ref{sec:protected} and Appendix~\ref{sec:jointreturn} the costs are respectively $O(P^{4\cdot204+400}/J)$ and $O(P^{4\cdot85-560})$. The terminal comparison fits $O(P^{4\cdot91-620})$. A term of degree $k$ starts at order $k-2$ and $k\le3(k-2)$. Developments fix the past and have zero profiles. Thus only the translated quartic enters the change through order two. After scaling we get $\ii h^{-2}T[w_1,w_2,w_3,w_4]$ on the ket minus the corresponding bra term, up to $O(P^{-50})$. Here $w_i$ are the past data of the original inverse columns.
+
+\paragraph{Ray estimates.}
+On either history write $w_i=p_i+e_i$, retaining the smooth prediction in its neighborhood. Outside it the tail is rapid by the phase gradient. The fixed-band tilted slice bound and angular stationary phase at distance comparable to $D$ give
+\[
+ \|p_i\|_2\slk h^{-1/2}=L^7,\qquad \|p_i\|_\infty\slk h/D .
+\]
+Indeed the two angular stationary points are nondegenerate. The sample factor is $h$ and the counting cost $h^{-3/2}$. Matched trials attain their spin centers. The loss estimate above bounds both profile and center errors by $\slO(\eta)$. For unit profile norm the sample two-norm costs $\slO(L^{36/5})$ by Lemma~\ref{lem:gridreset}. Its supremum is bounded. On the annuli use $O_{\rm sl}(h Q^{3/2}/\sqrt\mu)$ by Fourier support and the slice bound, and on the grid $O(h\mu)$ by rescaled Sobolev. Hence
+\[
+ \|e_i\|_2\slk L^{-63/10},\qquad \|e_i\|_\infty\slk L^{-27/2}.
+\]
+The pure prediction term is absent. Cauchy--Schwarz with weights $|T_{ijkl}|$ bounds each term by two chosen two-norms and two suprema times a constant. With one error take its two-norm and one prediction two-norm. After division by $h^2$ this costs $\slO(L^{-63/10+7-2})$. With two or more errors use two error two-norms, giving $\slO(L^{-58/5})$. A cubic change would also affect the exchanges and is outside this proof.
