@@ -760,37 +760,23 @@ From this supplement directory run
 julia --startup-file=no --threads=1 -O1 --check-bounds=yes response_checks.jl
 ```
 
-Julia 1.12.3 with the standard library gives 5,013 exact checks. The first two groups exercise the stationary cancellation, the failure of matching linear legs alone and the spin-power margins. The third computes the mixed Ricci tensor directly from the connections, checks its contracted Bianchi identity and tests the four electric components against the three possible quadratic changes. The fourth checks harmonic primitives through degree twelve in a planar family. The next checks exercise the dilation weights, the open phase convention, tilted entrance roots, power bounds and the clamped-window covariance. The cube example checks the second moment in the formal contraction. The counted window in the proof is smooth. The next 82 tests for X.3 compare the centered square for two finite laws with the same covariance and different fourth moments. They check all nine block exponents, the inverse basis change at the exit and the transpose in the complex Schur complement of X.6. The discrete laws test the algebra only. The next 193 checks cover the profile Hessian with unequal ket and bra preparations, the determinant ratio for a delay, cancellation between quadratures, a finite translate sum and a resonance. The next 68 test the mixed occupation formula against an enlarged Gaussian inverse for unequal lists, and the separation of multiple delays. The next 72 compute the connected quadratic delay contraction on a two-history Hessian with anisotropic loss and check the speed formula and its bounds for both signs. The next 645 check the covariance phases, a clock with aliased energies, energy lowering with additional degrees of freedom, and the Gaussian average of the finite-mode number test. The next 131 check the signed Gaussian mixed difference, the distributed pulse weights, a nonresonant rotation and a rank obstruction with a counterexample at singular gain. Another 114 check the one-sided and two-sided displacement determinants, the order-two correction after pooling, the integer rim comparison and its power margins. The next 524 check independent rim shifts, including complex quadratic terms and the diagonal estimate. The following 11 give a two-outcome example where a change of efficiency approaching zero changes the scaled fourth by a constant. Another 108 check an exact spacelike star and its planar failure, the sorted extension to both poles, the periodic nearest errors of a rational list and a moving-area counterexample. Another 33 check the shear for an observed spin row, its determinant and the separation powers. The next 34 check both lists of delay weights and a pair of coherent-state kernels with the same empty-arm overlaps. The next 84 reproduce the rational checks of the vacuum row, singular outcomes and polar decoder bound in Appendix F.5 (R3006 at research revision `5e6d6059307a699a58b4f0b6cd8913a9bfa5850c`). Another 313 test the coherent reference and the ten-strength position measurement (R3011 at research revision `0f9885c971f1da2118630866df387b3a50259037`). The first 120 compare a 36-dimensional tag and probe matrix with insertions on interfering histories, including a nearly cancelled reference. Of those, 193 check the improved degree bound and interpolation. The archived R2437 tests retain the earlier sufficient eleven-node rule. A further 60 test the exterior polynomial of Appendix Q.4 on complex oblique sections, including the three exchange copies and a counterexample to an equal-weight cancellation (R3017 at `f5b8377f915e841b01682661007e8d3e89857520`). The next 424 test pooling with a shared terminal centre in Appendix X.5 (R3021 at `0220167311d1d73900898d4f11371809c0d9ff3d`). Compare the mixed coefficient before and after taking separate logarithms. The quadrature is exact for the first two moments. The Hessian test uses the integrated boundary terms. Another 264 test the compact terminal window in X.6 (R3024 at `b1ea0a66bb4de4a1bd1a8b5e16fc4d1be559f137`). Check the complex determinant after eliminating the common variables. For the rates, midpoint and trapezoid bounds on the integral of 1/x from 1 to 2 give 2/3 < log 2 < 3/4. Another 228 check the physical exit-spin residues in AA.1 (R3027 at `818f9dc671b147d96b25d67f5421e8075c59fb0d`). Insert the character on the ket only. The shared circle cancels in the product of the two step phases. The last 458 check the curved displacement coordinates for the broad count, the triangular Fourier density and the power margins of AA.1 (R3031 at `53d29086175606397395ebd3fc90822285548b1f`). Compare differentiation at fixed transverse coordinates with differentiation at fixed ambient spin. The earlier 33 checks retain the independent Gaussian comparison of R2941. The final 153 checks test the spacelike control. They split off independent noise, reconstruct a perturbed multiplier from positive products, test the diagonal filtering identity and exhibit entangling phases approaching a noiseless boundary point. They give no mesh threshold. The last 338 assertions cover the exterior tests in AC.6–AC.7, described below. These tests cover finite identities. The signed asymptotics and the comparison with a physical clock require the analytical arguments. The proofs and the hypotheses for using them appear in the manuscript.
+Julia 1.12.3 with the standard library gives 4,675 exact checks. The first two groups exercise the stationary cancellation, the failure of matching linear legs alone and the spin-power margins. The third computes the mixed Ricci tensor directly from the connections, checks its contracted Bianchi identity and tests the four electric components against the three possible quadratic changes. The fourth checks harmonic primitives through degree twelve in a planar family. The next checks exercise the dilation weights, the open phase convention, tilted entrance roots, power bounds and the clamped-window covariance. The cube example checks the second moment in the formal contraction. The counted window in the proof is smooth. The next 82 tests for X.3 compare the centered square for two finite laws with the same covariance and different fourth moments. They check all nine block exponents, the inverse basis change at the exit and the transpose in the complex Schur complement of X.6. The discrete laws test the algebra only. The next 193 checks cover the profile Hessian with unequal ket and bra preparations, the determinant ratio for a delay, cancellation between quadratures, a finite translate sum and a resonance. The next 68 test the mixed occupation formula against an enlarged Gaussian inverse for unequal lists, and the separation of multiple delays. The next 72 compute the connected quadratic delay contraction on a two-history Hessian with anisotropic loss and check the speed formula and its bounds for both signs. The next 645 check the covariance phases, a clock with aliased energies, energy lowering with additional degrees of freedom, and the Gaussian average of the finite-mode number test. The next 131 check the signed Gaussian mixed difference, the distributed pulse weights, a nonresonant rotation and a rank obstruction with a counterexample at singular gain. Another 114 check the one-sided and two-sided displacement determinants, the order-two correction after pooling, the integer rim comparison and its power margins. The next 524 check independent rim shifts, including complex quadratic terms and the diagonal estimate. The following 11 give a two-outcome example where a change of efficiency approaching zero changes the scaled fourth by a constant. Another 108 check an exact spacelike star and its planar failure, the sorted extension to both poles, the periodic nearest errors of a rational list and a moving-area counterexample. Another 33 check the shear for an observed spin row, its determinant and the separation powers. The next 34 check both lists of delay weights and a pair of coherent-state kernels with the same empty-arm overlaps. The next 84 reproduce the rational checks of the vacuum row, singular outcomes and polar decoder bound in Appendix F.5 (R3006 at research revision `5e6d6059307a699a58b4f0b6cd8913a9bfa5850c`). Another 313 test the coherent reference and the ten-strength position measurement (R3011 at research revision `0f9885c971f1da2118630866df387b3a50259037`). The first 120 compare a 36-dimensional tag and probe matrix with insertions on interfering histories, including a nearly cancelled reference. Of those, 193 check the improved degree bound and interpolation. The archived R2437 tests retain the earlier sufficient eleven-node rule. A further 60 test the exterior polynomial of Appendix Q.4 on complex oblique sections, including the three exchange copies and a counterexample to an equal-weight cancellation (R3017 at `f5b8377f915e841b01682661007e8d3e89857520`). The next 424 test pooling with a shared terminal centre in Appendix X.5 (R3021 at `0220167311d1d73900898d4f11371809c0d9ff3d`). Compare the mixed coefficient before and after taking separate logarithms. The quadrature is exact for the first two moments. The Hessian test uses the integrated boundary terms. Another 264 test the compact terminal window in X.6 (R3024 at `b1ea0a66bb4de4a1bd1a8b5e16fc4d1be559f137`). Check the complex determinant after eliminating the common variables. For the rates, midpoint and trapezoid bounds on the integral of 1/x from 1 to 2 give 2/3 < log 2 < 3/4. Another 228 check the physical exit-spin residues in AA.1 (R3027 at `818f9dc671b147d96b25d67f5421e8075c59fb0d`). Insert the character on the ket only. The shared circle cancels in the product of the two step phases. The last 458 check the curved displacement coordinates for the broad count, the triangular Fourier density and the power margins of AA.1 (R3031 at `53d29086175606397395ebd3fc90822285548b1f`). Compare differentiation at fixed transverse coordinates with differentiation at fixed ambient spin. The earlier 33 checks retain the independent Gaussian comparison of R2941. The final 153 checks test the spacelike control. They split off independent noise, reconstruct a perturbed multiplier from positive products, test the diagonal filtering identity and exhibit entangling phases approaching a noiseless boundary point. They give no mesh threshold. These tests cover finite identities. The signed asymptotics and the comparison with a physical clock require the analytical arguments. The proofs and the hypotheses for using them appear in the manuscript.
 
-## Calibration and exterior tests in Appendices AB and AC
+## Calibration tests in Appendix AB
 
-Run from this directory with Julia 1.12.3 and its standard libraries. Expand [exterior-controls.zip](exterior-controls.zip) into a fresh directory, preserving paths. In PowerShell the complete additional replay is
+From this directory, run the three calibration programs with Julia 1.12.3 and its standard libraries.
 
 ~~~powershell
 julia --startup-file=no --threads=1 -O1 --check-bounds=yes calibration_checks.jl
 julia --startup-file=no --threads=1 -O1 --check-bounds=yes empty_spin_fit.jl
 julia --startup-file=no --threads=1 -O1 --check-bounds=yes slice_transfer.jl
-Expand-Archive -LiteralPath exterior-controls.zip -DestinationPath exterior
-Set-Location exterior/experiments/113-bulk-tensors
-julia --startup-file=no --threads=1 -O1 --check-bounds=yes length_cut_check.jl
-julia --startup-file=no --threads=1 -O1 --check-bounds=yes exterior_separation_check.jl
-julia --startup-file=no --threads=1 -O1 --check-bounds=yes stationary_exterior_jets_check.jl
-julia --startup-file=no --threads=1 -O1 --check-bounds=yes exterior_filter_check.jl
-julia --startup-file=no --threads=1 -O1 --check-bounds=yes placement_boundary_check.jl
 ~~~
-
-All eight passed on 24 December 2026. The five programs in the archive share their geometry, labeling and finite-field routines. The archive contains all 30 source files needed for these entry points. No saved solutions or data downloads are needed.
 
 | Program | Assertions | What to inspect |
 | --- | ---: | --- |
 | `calibration_checks.jl` | 796 | Radial extrapolation and subtraction of lower responses (604), changes of local quadratic probes at the reference (192) |
 | `empty_spin_fit.jl` | 2,151 | Empty fit (350), signed errors (114), cap reader and clamped energy (107), inverse transport (36), local equations (180), matched exit (153), real tube and volume costs (19), ordinary fourth (125), response fits (124), noisy certificates (203), ordinary fourth contrasts (198), joint exit sampling (112), pair measurements across scales (335), nearest rim tests (95) |
 | `slice_transfer.jl` | 352 | Stationary paths and change of constraint (154), mixed fourth derivatives (45), common preparation and aperture tests (45), hidden shift (108) |
-| `length_cut_check.jl` | 284 | Fixed exterior area derivatives, residuals with and without the old edge, signed covariance and the constrained quadratic response |
-| `exterior_separation_check.jl` | 83 | First derivatives of the exterior phase matrix and rank of the degree-twelve minor evaluation |
-| `stationary_exterior_jets_check.jl` | 100 | Second derivatives, stationary quadrics and the lifted Jacobian, including control with repeated columns |
-| `exterior_filter_check.jl` | 163 | Scaled exterior derivatives, Gaussian contractions and examples with tied phase values |
-| `placement_boundary_check.jl` | 289 | Packet matrix bound, near-singular private mode, changed precision and suppression of divergent boundary weights |
 
 **Independent shifts in AA.3.** In `response_checks.jl`, call `rim_prediction(x, q, a, b, lower, upper, shifted)`. Use x = J/J₀ in [1, 2]. Give the target errors q and nearest errors a, b at the two endpoints, each in integer spin units. Use the same unrounded data throughout. Supply the two endpoint values of the scaled connected fourth and a vector of lower endpoint values with a single extra unit at each face in turn. Normalize every setting separately. The prediction uses n + 2 settings, without averaging over integer errors. It requires Input 8 and the uniform quadratic estimate on page 159. To test uniformity sum the absolute changes across the n shifts. A maximum tending to zero can miss a simultaneous change. Independent numerical errors of at most ε in each response can cost O(nε) in this test.
 
@@ -820,9 +806,7 @@ The bound on page 180 assumes ideal independent normalized copies. For degree li
 
 The [change of constraint](slice_transfer.jl) in Appendix AB.4 uses research revision `b3f0dbc459bcc30cd34c34406dcbcfe32b815d29` (R2989 and R3004). Use `SliceTransfer.slice_correction(R, currents, pair_gradient, pair_hessian, triple_gradient)` at fixed common displacement. For the exit reader in AB.4 you may restrict R and both sets of columns to the regular section. The reader gradient kills clamped motions, so their exchange cancels in the correction. Keep the full inverse for arbitrary readers. The [direct comparison](#direct-comparison-at-zero-terminal-cost) checks this distinction. The positive-cost tests in the earlier file check a separate interpolation argument. Order the six pair columns as 12, 34, 13, 24, 14, 23. Evaluate each pair Hessian on the remaining legs and enter the triple gradient omitting i on leg i. Subtract the result from the normalized signed count divided by θ², then divide by h². The independent path calculation uses complex rationals. Vary the transverse quartic alone to see it cancel from the correction. Vary it together with the mixed term to keep the measured fourth constant while the target changes. Appendix AB.7 gives a second route to the response derivatives, including the derivative of the triple. The remaining central cubic input matters. The final 108 tests use a volume preserving change of variables that fixes all observed data in an example but changes that input (R3039 at `a8bc9be5c668c4d625e273439acbd426cb85154d`). Check both stationary fourths independently by interpolation. The example has no claim to be a spin foam.
 
-The [calibration file](calibration_checks.jl) extracts the two relevant test sets from `broad_pair_check.jl` and helpers from `empty_exit_recovery.jl` at research revision `10da8fb54c5474c9e2474818bb170d8b3b1e1093` (R2958 and R2961). The archive preserves sources from `experiments/113-bulk-tensors` at research revision `5c6aa6a78fd3576881f7fa73594f5c69fddcd322` (R2980–R2984). Both are supplied here independently of that checkout.
-
-For Appendix AC start with `shell_cut.jl` and `transverse_cut.jl` for the cut and the seven controls. Follow `length_cut.jl` for the quotient by length variations. Use `exterior_separation.jl` and `stationary_exterior_jets.jl` for the fifteen exterior phases, in the order used by the tests. Use `exterior_filter.jl` for the continuous support test. Its polynomial examples check the action of the operator. The required support inequality for a physical placement integral is open. The last test uses `placement_boundary.jl` to distinguish the projected inverse from the weight of the full determinant. The modular calculations work at both signs of 37/100 and prime 1000003. They test algebraic nonvanishing on the indicated chart under valid specialization. They do not determine a real integration cycle, choose determinant phases or exclude other placements. The calibration tests check finite identities. The uniform signed estimates and common preparation hypotheses in AB.4 require analytical control.
+The [calibration file](calibration_checks.jl) extracts the two relevant test sets from `broad_pair_check.jl` and helpers from `empty_exit_recovery.jl` at research revision `10da8fb54c5474c9e2474818bb170d8b3b1e1093` (R2958 and R2961).
 
 ## The ordinary fourth from the empty exit law in AB.9
 
@@ -1112,11 +1096,11 @@ end
 end
 ~~~
 
-## Reference leakage in AB.7 and placement in AC.1
+## Reference leakage in AB.7
 
-Save the following two blocks together as `readout_checks.jl` and run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes readout_checks.jl`. They use Julia 1.12.3 and its standard libraries.
+Save the following block as `readout_checks.jl` and run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes readout_checks.jl`. It uses Julia 1.12.3 and its standard libraries.
 
-The first 142 checks use the channel in AB.7 on two joint exit blocks. A signed test with reference average 1/2 keeps the weight factor visible. The tests separate repeated leakage from a change between settings. They use exact rational arithmetic, with 16 signal and reference labels and one spare. No drift bound or detector model for a physical experiment is inferred.
+The 142 checks use the channel in AB.7 on two joint exit blocks. A signed test with reference average 1/2 keeps the weight factor visible. The tests separate repeated leakage from a change between settings. They use exact rational arithmetic, with 16 signal and reference labels and one spare. No drift bound or detector model for a physical experiment is inferred.
 
 ~~~julia
 using Test, LinearAlgebra
@@ -1172,47 +1156,6 @@ using Test, LinearAlgebra
         end
         drift = observe(blocks,-a,5delta,1)
         @test (biased[16]-drift[16])/2 == clean[16]+clean[1]*a[15]
-    end
-end
-~~~
-
-The next 28 checks reproduce the determinant on page 189 and invert the squared readings, including a null test vector. The determinant proves generic rank, so the witness need not satisfy the spacelike inequalities. The inverse assumes fixed developed coordinates. The nine length constraints also apply without a common embedding. The calculation does not test the signed limit in Input 10.
-
-~~~julia
-using LinearAlgebra, Test
-
-@testset "Fourteen readings of a developed placement" begin
-    Q = Rational{BigInt}
-    e = [Matrix{Q}(I,4,4)[:,j] for j in 1:4]
-    G = Diagonal(Q[1,1,1,-1])
-    ip(x,y) = dot(x,G*y)
-    P, pole = zero(e[1]), e[1]
-    x = [e[2],e[3],e[4],e[4]-e[3],e[1]+e[2]-e[4]]
-    edges = Tuple[]
-    for j in 1:5
-        push!(edges,(P,x[j]),(pole,x[j]))
-        j<5 && push!(edges,(x[j],x[j+1]))
-    end
-    function square(a,b,w,t)
-        d, u = b-a, w-t*a
-        ip(d,d)*ip(u,u)-ip(d,u)^2
-    end
-    function row(a,b)
-        d = b-a
-        [ [d[i]*d[j] for i=1:4 for j=i:4]; 2*(ip(d,a)*d-ip(d,d)*a) ]
-    end
-    A = reduce(vcat,[row(a,b)' for (a,b) in edges])
-    @test det(A) == -16
-    for w in (e[1], e[2]+e[4], Q[-3,7,2,1]), t in Q[0,1//113,1]
-        readings(z) = [square(a,b,z,t) for (a,b) in edges]
-        z = A \ (readings(w)-readings(zero(w)))
-        @test G*z[11:14] == t*w
-        B = zeros(Q,4,4)
-        for (k,(i,j)) in enumerate((i,j) for i=1:4 for j=i:4)
-            B[i,j] = B[j,i] = z[k]/(1+(i!=j))
-        end
-        @test tr(G*B)*G/3-G*B*G == w*w'
-        @test (readings(w)==readings(-w)) == iszero(t)
     end
 end
 ~~~
@@ -1280,7 +1223,7 @@ positive(M) = issymmetric(M) && all(det(M[1:k,1:k])>0 for k in axes(M,1))
 end
 ~~~
 
-## Ordered rotations on a link in Appendix AH
+## Ordered rotations on a link in Appendix AG
 
 Save the block as `link_face_order.jl` and run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes link_face_order.jl` with Julia 1.12.3. No data files are needed. The program matches research R3080 at `697d41593f2efa7ab22d75cac4ba39d101c52142`. The first 607 checks include 91 rooted choices on three disks and one sphere, the failure of connectivity on a second sphere, a forbidden reordering and endpoint terms in the signed boosts. The remaining 120 expand the polar decomposition in exact rational complex arithmetic. Zero Immirzi parameter here tests only the curvature coefficient.
 
@@ -1578,7 +1521,7 @@ transform(a,z) = sum(a[i]*z^(i-1) for i in eachindex(a))
 end
 ~~~
 
-## Reflecting one patch before synthesis in Appendix AG
+## Reflecting one patch before synthesis in Appendix AF
 
 Save as `profile_reflection.jl`. Run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes profile_reflection.jl` with Julia 1.12.3. The 346 checks match research R3072 at `47ebc30ba162112b179269e5ffa40c3a9a1588ad`. They exercise the complex coefficient convention on two real quadratures, the spectral threshold and both combinations of readings. They include three failure cases. The proof for all smooth tests uses the analytical synthesis estimate.
 
@@ -1640,7 +1583,7 @@ end
 end
 ~~~
 
-## Calibrating the incoming state in Appendix AG
+## Calibrating the incoming state in Appendix AF
 
 Save as `quadratic_calibration.jl` and run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes quadratic_calibration.jl` on Julia 1.12.3. The 754 exact assertions reproduce R3131 at research revision `ff008952d5668fe61843db90c1bf938bc291dcce`. The original 497 cover the quadratic reconstruction. Another 257 check a cubic and a quartic together with a change of the inverse. Test the contraction with several representatives of the same singular system. The zero-strength case is a control used to check the result, never a required setting of the reconstruction. The test computes the nominal coefficient directly from a stationary equation and reconstructs it from the changed derivatives. It includes a singular phase, an invertible change invisible in a smaller measurement and two failure controls for the exchange. The simple examples test the algebra. The rank and signed estimates for the growing model require the analytical proof.
 
@@ -1818,11 +1761,11 @@ end
 end
 ~~~
 
-## Real controls for the phase correction in Appendix AG.9
+## Real controls for the phase correction in Appendix AF.9
 
 Save as `collar_readout.jl` and run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes collar_readout.jl` with Julia 1.12.3. The 338 exact tests use one incoming slot, two nearby spins, one remote spin and a private variable. The incoming covariance is singular. The extra local combination recovers the unknown quadratic change even though the weak spin term reaches the distant slot. Its force must be bounded before subtracting a displacement. The example illustrates the rank argument. It does not check the cell equations of the physical mesh.
 
-For each real component of a requested derivative, use `phase_contrast(rho, order, t)`. Supply a function of the sign tuple returning the three-by-three density matrix in reference, ket and bra order. The three arms have equal amplitudes. Reverse the signs of the bra terms before conjugation. The reference must use the same strength of the unknown phase. Program the real or imaginary part of each corrected mark before recombining with factors of i for the imaginary choices. At each strength use t = P⁻⁶⁰ for orders two and three and t = 1 for order four. Pass the reconstructed derivatives to the formulas on pages 219–221. The controls needed for the last two orders depend on the second derivatives measured first.
+For each real component of a requested derivative, use `phase_contrast(rho, order, t)`. Supply a function of the sign tuple returning the three-by-three density matrix in reference, ket and bra order. The three arms have equal amplitudes. Reverse the signs of the bra terms before conjugation. The reference must use the same strength of the unknown phase. Program the real or imaginary part of each corrected mark before recombining with factors of i for the imaginary choices. At each strength use t = P⁻⁶⁰ for orders two and three and t = 1 for order four. Pass the reconstructed derivatives to the formulas on pages 208–210. The controls needed for the last two orders depend on the second derivatives measured first.
 
 The 255 other checks cover the signed differences, error powers and a normalized positive matrix with known mixed responses. The trace varies before normalization. The example uses 512-bit arithmetic and an exact polynomial exponent with phases that wind. Taking the logarithm of each entry separately can lose the branch. A second example crosses the principal strip even after forming the product. The final phase disturbance changes every entry by at most ε. It leaves a unit imaginary error after scaling if all four signs enter the phase and cancels if a sign is absent. These examples test extraction from supplied overlaps and give no bound on the cost of producing them.
 
@@ -1956,7 +1899,7 @@ end
 end
 ~~~
 
-## One phase strength with movable arguments in Appendix AG.10
+## One phase strength with movable arguments in Appendix AF.10
 
 Save as `phase_offsets.jl` and run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes phase_offsets.jl` with Julia 1.12.3. The first 726 assertions use exact complex rationals. A stationary solver works directly in square-free variables with a nonlinear incoming coordinate map and nonlinear readings. It computes mixed derivatives from one envelope derivative. Compare against independent solves with the phase absent. The cases include a singular incoming covariance, a missing contraction if only the first offsets are applied, and a fixed quartic with raw bias 3i/2. Removing one of its four legs makes the test blind. The final 14 assertions check sign cancellation, an alias from rounding the combined offset and the error powers. These controls cannot establish the ability to move the phase arguments separately.
 
@@ -2109,7 +2052,7 @@ end
 end
 ~~~
 
-## Cubic phases on the physical past data in Appendix AG
+## Cubic phases on the physical past data in Appendix AF
 
 Save as `cubic_cap_transfer.jl`. Run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes cubic_cap_transfer.jl` with Julia 1.12.3. The 312 checks match research revision `9550c12099a2b68ff8e134f764294e9b24df09f3`. The first 111 cover local changes and the last 201 test the translated pair forces. Check all three ways to fix one site and the three ways to divide four rays into pairs. A single centered exchange survives in the finite example. This tests the averaging argument without establishing a sharp cubic threshold. The polynomial test extracts the fourth coefficient by inclusion and exclusion, with both choices of sign. The second test includes the part of the variation lost by restriction. The rational power checks assume the analytical estimates in the paper.
 
@@ -2241,7 +2184,7 @@ end
 end
 ~~~
 
-## The four past ray regions in Appendix AG
+## The four past ray regions in Appendix AF
 
 Save as `four_ray_phase.jl` and run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes four_ray_phase.jl` with Julia 1.12.3. The 479 assertions reproduce research revision `ab4be4e873862b1a3e2185069c119267704b8141`. The original 282 cover the ray regions, error placements and powers. Another 94 check moving the marks and the reference signs. The next 78 include a blind direction for two area measurements, inversion on a different direction and the conjugate ordering. The last 25 check the critical power and translation grid, including failure for parallel directions. The code assumes the analytical sampling and transfer estimates. The finite examples do not test a growing foam.
 
@@ -2415,14 +2358,14 @@ end
 end
 ~~~
 
-## Calibrating the incoming phase in Appendix AG
+## Calibrating the incoming phase in Appendix AF
 
 Save as `band_phase.jl` and run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes band_phase.jl` with Julia 1.12.3. Research R3065 at `0755508367a09270981e17c4bcab98ccd0512832` gives the same 2,217 exact checks. The first loop compares direct permutations and differences for all 495 monomials up to degree four in eight variables. The offsets stand for translated coordinates. The second calculation tests an arbitrary complex tensor on four disjoint two-dimensional spaces, including the conjugate term of the imaginary polynomial. The final checks concern the Jacobian and powers of the refinement parameter. The signed comparison, profile propagation and continuum estimates require the analytical proof.
 
 ~~~julia
 using Test
 
-# Independent finite algebra for Appendix AG. Two quadratures per mode.
+# Independent finite algebra for Appendix AF. Two quadratures per mode.
 incoming(j,n) = [k==j ? im : k==n+j ? -1 : 0 for k in 1:2n]
 outgoing(j,n) = conj.(incoming(j,n))
 function fourth(f,base,dirs)
@@ -2486,11 +2429,11 @@ end
 end
 ~~~
 
-## Keeping source ratios and checking the wave settings in Appendix AF
+## Keeping source ratios and checking the wave settings in Appendix AE
 
-Page 205 uses extra settings to retain the source signal after discarding the wave register. First estimate the ratios with sources at zero, one third and two thirds of each target phase. Multiply the full source phase by those fractions with its shape fixed. Use a common normalization and the same slots in every calibration and measurement. All slots off gives the reference. The 64 other calibration choices have at most two slots active. For the main measurement use all 161 signed choices with the amplitude factors in the manuscript. The gains must factor across single slots and pairs for the alternating products to cancel them exactly.
+Page 194 uses extra settings to retain the source signal after discarding the wave register. First estimate the ratios with sources at zero, one third and two thirds of each target phase. Multiply the full source phase by those fractions with its shape fixed. Use a common normalization and the same slots in every calibration and measurement. All slots off gives the reference. The 64 other calibration choices have at most two slots active. For the main measurement use all 161 signed choices with the amplitude factors in the manuscript. The gains must factor across single slots and pairs for the alternating products to cancel them exactly.
 
-Page 206 treats uncertainty in the two real readings. Reuse the sixteen products after taking their principal logarithms. For each subset S replace the factor i by −i for imaginary choices at slots in S only. This gives T_S without taking any new readings. Multiply its magnitude by the product of the inverse calibration radii on S. The largest of the fifteen nonempty results bounds the worst change from below after multiplying by the absolute common gain. Fifteen times that bound suffices from above. Compare both with the scattering scale. This test assumes independent disks of possible corrections and a calibrated common gain. The lower bound need not hold for a restricted set of errors.
+Page 195 treats uncertainty in the two real readings. Reuse the sixteen products after taking their principal logarithms. For each subset S replace the factor i by −i for imaginary choices at slots in S only. This gives T_S without taking any new readings. Multiply its magnitude by the product of the inverse calibration radii on S. The largest of the fifteen nonempty results bounds the worst change from below after multiplying by the absolute common gain. Fifteen times that bound suffices from above. Compare both with the scattering scale. This test assumes independent disks of possible corrections and a calibrated common gain. The lower bound need not hold for a restricted set of errors.
 
 <details>
 <summary>Replay the calibrated trace and quadrature tests (202 checks)</summary>
@@ -2644,7 +2587,7 @@ end
 
 </details>
 
-## Two coherent arms and the phase error test in Appendix AF
+## Two coherent arms and the phase error test in Appendix AE
 
 Save as `reversed_fourth.jl` and run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes reversed_fourth.jl` with Julia 1.12.3. Research R3063 at `d3f1b0410d289cd39e8681038097910fc93ef0ac` gives the same 11,427 checks. The function takes the measured ratio of the off-diagonal entry to the reference diagonal, with the test arm in the row. This normalization is separate for each comparison. Most assertions verify exactly which control coherences are insensitive to the parity bias. The 256-bit examples use a signal and error probability of 2⁻⁶⁷. They check the formula with known synthetic data. They supply no measurement of actual apparatus errors.
 
@@ -2733,18 +2676,18 @@ end
 end
 ~~~
 
-## Interference between late readings in Appendix AF
+## Interference between late readings in Appendix AE
 
-Page 204 compares two outputs with different late phases at one fixed source. Divide the overlap by the two overlaps through the reference. At every mesh this cancels any individual phase convention. For labels A and iA, in this order, the remaining phase tends to N(A,A)/4 modulo 2π.
+Page 193 compares two outputs with different late phases at one fixed source. Divide the overlap by the two overlaps through the reference. At every mesh this cancels any individual phase convention. For labels A and iA, in this order, the remaining phase tends to N(A,A)/4 modulo 2π.
 
 <details>
 <summary>Replay the two common exit calculations (583 checks)</summary>
 
 Save as `late_interference.jl` and run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes late_interference.jl` using Julia 1.12.3 with the standard libraries. The first 57 checks appeared in R3110. The complete file with 526 further checks is at research R3114, `94b0d1b09a4b25727d6466dba4e8339956ef1392`.
 
-The example has a ket kernel exp(−(x²+y²)/8 − ixy/4 + ip(r−x)). The two histories share the coordinate r. Insert exp(i Re X(A)) with X(A) = conj(A)(p−ir/2). For A = a+ic Fourier inversion sets x = r+a. Integrating y then leaves exp(−(r+a)²/4 − icr/2) up to a common scalar. Its overlap gives the formula on page 204 with N(A,D) = conj(A)D after fixing the phase against the reference. The program solves the full Hessian instead, allowing an extra source common to both arms. All calculations are exact. The example tests the sign, the two factors of one half and the use of a singular real part. It cannot test uniform estimates on the spin sum.
+The example has a ket kernel exp(−(x²+y²)/8 − ixy/4 + ip(r−x)). The two histories share the coordinate r. Insert exp(i Re X(A)) with X(A) = conj(A)(p−ir/2). For A = a+ic Fourier inversion sets x = r+a. Integrating y then leaves exp(−(r+a)²/4 − icr/2) up to a common scalar. Its overlap gives the formula on page 193 with N(A,D) = conj(A)D after fixing the phase against the reference. The program solves the full Hessian instead, allowing an extra source common to both arms. All calculations are exact. The example tests the sign, the two factors of one half and the use of a singular real part. It cannot test uniform estimates on the spin sum.
 
-The second calculation tests the additional hypothesis on pages 210–211. In the first example the two histories share only r. Their profile difference fails the estimate on page 210, and the incident contribution from the conjugate mark vanishes. Next use two Fourier constraints so that both histories share x = r and y = s. The ten-variable inverse gives the extra conjugate term and the normalized modulus for all 256 choices tested. For an incident setting alone, compare the squared difference divided by four in the exponent with the late result, where the divisor is eight. The 2,217 checks in `band_phase.jl` above apply to the calibration after verifying the four directions on each copy.
+The second calculation tests the additional hypothesis on pages 199–200. In the first example the two histories share only r. Their profile difference fails the estimate on page 199, and the incident contribution from the conjugate mark vanishes. Next use two Fourier constraints so that both histories share x = r and y = s. The ten-variable inverse gives the extra conjugate term and the normalized modulus for all 256 choices tested. For an incident setting alone, compare the squared difference divided by four in the exponent with the late result, where the divisor is eight. The 2,217 checks in `band_phase.jl` above apply to the calibration after verifying the four directions on each copy.
 
 ~~~julia
 using LinearAlgebra, Test
@@ -2831,17 +2774,17 @@ end
 
 </details>
 
-## Three wave orders from fixed real phases in Appendices AF.1 and AF.4
+## Three wave orders from fixed real phases in Appendices AE.1 and AE.4
 
-Save as `phase_fourth.jl` and run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes phase_fourth.jl` with Julia 1.12.3. Research R3061 at `d42a13f0f07583dd37129d38430a6a679c433bb7` gives the original 77 checks. The additional 283 checks for AF.4 include three curvature labels and three source settings in one coherent-state Gram matrix, a branch alias and the error powers. Supply complex ket-row entries divided by the known control amplitudes. The 81 entries may share an arbitrary nonzero complex multiplier. The four winding tests use 256-bit arithmetic, with signals much larger than those in the spin limit. For actual data the absolute input and arithmetic errors must be controlled against the target signal. The repeated-label example shows why the formula only estimates the derivative asymptotically.
+Save as `phase_fourth.jl` and run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes phase_fourth.jl` with Julia 1.12.3. Research R3061 at `d42a13f0f07583dd37129d38430a6a679c433bb7` gives the original 77 checks. The additional 283 checks for AE.4 include three curvature labels and three source settings in one coherent-state Gram matrix, a branch alias and the error powers. Supply complex ket-row entries divided by the known control amplitudes. The 81 entries may share an arbitrary nonzero complex multiplier. The four winding tests use 256-bit arithmetic, with signals much larger than those in the spin limit. For actual data the absolute input and arithmetic errors must be controlled against the target signal. The repeated-label example shows why the formula only estimates the derivative asymptotically.
 
-A further 96 checks cover the three-copy construction on page 208. Use `three_returns(:A)` and `three_returns(:B)` to get the three real multipliers of the source phase and of the wave phase, respectively. Apply them to the entire phases at fixed source trajectories and fixed windows. Within an arm use the same wave label on all three copies and include the simultaneous negative of every nonzero choice. Trace by summing over that **one shared label**. If the wave signs are averaged independently, even the leading source coherence can change.
+A further 96 checks cover the three-copy construction on page 197. Use `three_returns(:A)` and `three_returns(:B)` to get the three real multipliers of the source phase and of the wave phase, respectively. Apply them to the entire phases at fixed source trajectories and fixed windows. Within an arm use the same wave label on all three copies and include the simultaneous negative of every nonzero choice. Trace by summing over that **one shared label**. If the wave signs are averaged independently, even the leading source coherence can change.
 
 For each arm let `T(arm,u,v)` return the reduced matrix entry on ket v and bra u after dividing by their known amplitude product, using 0 for the all-off source. Then `traced_source(T,u,v)` estimates the original empty-normalized source overlap. This quotient need not define a state. For the physical Bell test use arm A with the four equal amplitudes and the source phase multiplied by 3/√11 before applying the arm factors. Normalize the resulting block by its own trace.
 
 For the readings with the register retained use arm A and multiply the outputs of `phase_covariance`, `phase_driven` and `phase_fourth` by 2/3, 1 and 8/9 respectively. Keep (3/2)s² times the largest squared shell norm below π/2. The two numerical tests use a positive Gaussian probe block and a coherent-state Gram family, respectively. The latter includes source phases that wind and a trace error of quadratic order. These controls test the algebra under conditional independence, with no physical success or precision guarantee.
 
-The next 58 checks concern the four returns on page 209. Use `balanced_four(BigFloat)` for the source factors t and wave factors l. Give all four copies one common setting, including the overall sign, and keep the order 1, 2, 3, 4 if they act on a shared Weyl memory. The functions assume exact command relationships. At finite precision check the sum of the actual commands and the phase left by their ordered product. Unbounded common noise need not tolerate even a small residual.
+The next 58 checks concern the four returns on page 198. Use `balanced_four(BigFloat)` for the source factors t and wave factors l. Give all four copies one common setting, including the overall sign, and keep the order 1, 2, 3, 4 if they act on a shared Weyl memory. The functions assume exact command relationships. At finite precision check the sum of the actual commands and the phase left by their ordered product. Unbounded common noise need not tolerate even a small residual.
 
 After tracing out the wave settings take each source entry divided by its known amplitude product and normalize by the corresponding zero-source entry. Pass these values and the integer exponents of the chosen contrast to `source_contrast(values,weights)`. It returns the principal log divided by six. Use only contrasts that cancel the constant and linear terms and stay inside the principal branch. For the mass cubic use strengths (2z, −z, −2z, z) and weights (1, 2, −1, −2). Divide its imaginary part by 12z³Tδ★. For the delay divide the result by Nδ★ with N = 6 or 720 as in Theorem E. For the mass quadratic keep z small enough at the fixed cutoffs to avoid winding even after multiplication by six. For the Bell state multiply the probe strengths by 1/√6 before applying t and normalize the block by its trace.
 
@@ -2851,7 +2794,7 @@ The final 38 checks use a separate block with sources off. Use the three rows of
 
 This estimates the clean covariance only if each tested direction has a null noise direction among the three patterns. Supply evidence for this separately. Otherwise the smallest eigenvalue gives an upper bound on the clean variance up to errors. The last example shows why the observed contrasts cannot establish this condition.
 
-For the joint experiment use `entry(bra,ket)` for one fixed pair of source settings. Read the ket row and bra column, dividing by the ket amplitude times the conjugate bra amplitude. Label a real curvature phase by a positive integer. The all-off label is `(0,0,0,0)`. Use `phase_covariance(entry,i,j,s)`, `phase_driven(entry,i,s)` and `phase_fourth(label -> entry((0,0,0,0),label))` for the unscaled derivatives. Use the common real strength s of AF.4 for the added labels. The third derivative uses a bra reading. Multiply it by √J/h and the fourth by J/h². Keep the same normalization for the entire matrix. The finite model tests signs and logarithm branches. It does not test the uniform spin estimates.
+For the joint experiment use `entry(bra,ket)` for one fixed pair of source settings. Read the ket row and bra column, dividing by the ket amplitude times the conjugate bra amplitude. Label a real curvature phase by a positive integer. The all-off label is `(0,0,0,0)`. Use `phase_covariance(entry,i,j,s)`, `phase_driven(entry,i,s)` and `phase_fourth(label -> entry((0,0,0,0),label))` for the unscaled derivatives. Use the common real strength s of AE.4 for the added labels. The third derivative uses a bra reading. Multiply it by √J/h and the fourth by J/h². Keep the same normalization for the entire matrix. The finite model tests signs and logarithm branches. It does not test the uniform spin estimates.
 
 ~~~julia
 using Test
@@ -3333,11 +3276,11 @@ end
 end
 ~~~
 
-## Scattering with active probe and mass controls in Appendix AF
+## Scattering with active probe and mass controls in Appendix AE
 
 Save as `joint_return.jl` and run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes joint_return.jl` with Julia 1.12.3. The first 203 exact checks accompany R3059 at `2445f5fa11f536135fb44005f1b7b15e4da3683d`. They compare log coefficients after a shift with a non-Gaussian variable present, exhibit a change at the next order, and test all sixteen subsets of the four marks in nine complex control entries. The meter trace uses the unused third levels. The final inequalities check both spin powers. The program tests algebra and scale arithmetic. The proof supplies the uniform estimates on the original histories.
 
-The same file contains `JointMarks` with 67 further exact checks for page 203. It uses two source labels, three spin histories and two curvature readings. Compare the cumulants from the normalized matrix against the direct sum over history pairs. Check both incident tags with curvature on either history and allow a repeated curvature label on opposite histories. Summing the whole enlarged register gives the bilinear weight in the paper. Omitting the last level fails this test. The final inequalities check the smaller reference scale for both spin powers. They do not establish the signed exclusions or the success probability of a return.
+The same file contains `JointMarks` with 67 further exact checks for page 192. It uses two source labels, three spin histories and two curvature readings. Compare the cumulants from the normalized matrix against the direct sum over history pairs. Check both incident tags with curvature on either history and allow a repeated curvature label on opposite histories. Summing the whole enlarged register gives the bilinear weight in the paper. Omitting the last level fails this test. The final inequalities check the smaller reference scale for both spin powers. They do not establish the signed exclusions or the success probability of a return.
 
 ~~~julia
 using Test, LinearAlgebra
@@ -3511,9 +3454,9 @@ end
 end
 ~~~
 
-## Inertial binding measurement in Appendix AE
+## Inertial binding measurement in Appendix AD
 
-These two blocks use Julia 1.12.3 with standard libraries. They test the finite identities behind the alternative measurement in Section 12. The proof in Appendix AE covers the elastic evolution, the two time moments of the actual mass columns, the terms at the switching times and the order of limits.
+These two blocks use Julia 1.12.3 with standard libraries. They test the finite identities behind the alternative measurement in Section 12. The proof in Appendix AD covers the elastic evolution, the two time moments of the actual mass columns, the terms at the switching times and the order of limits.
 
 ### Elastic response and switching
 
@@ -3583,7 +3526,7 @@ using LinearAlgebra, Test
 end
 ~~~
 
-## ADM energy with matter and waves in Section 10 and Appendix AD
+## ADM energy with matter and waves in Section 10 and Appendix AC
 
 Save this block as `adm_excess.jl` and run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes adm_excess.jl` with Julia 1.12.3. These 1,756 exact checks accompany R3052 at `062c27555fd41d2811b9567521130c7ee8a102fa`. They compute the full quadratic density before imposing the scalar constraint. The transverse scalar and the trace-free tensor must give opposite signs. The last checks concern the dilation in the concentration example. The analytical proof supplies the norm estimates, existence of the exact data and the order of limits.
 
@@ -3679,44 +3622,6 @@ end
 end
 ~~~
 
-## Exterior shifts and spin ratios in Appendices AC.6–AC.7
-
-Run [response_checks.jl](response_checks.jl) as above. Its final module, `ShiftedExterior`, uses the phase x in the PDF, conjugate to **doubled** spin deviations ξ. In a convention with phase −u conjugate to ordinary spins, u = −2x. Thus 2∂ᵤ + Du/2 becomes −∂ₓ − Dx. Use bilinear transposes even for a complex precision.
-
-- 92 exact checks compare the polynomial multiplier with the result of transferring derivatives to a monomial under the hard integral. Independent interpolation integrates against a diagonal complex Gaussian. Dropping the contraction in the second derivative fails even on a constant.
-- 162 checks vary the order, the approach rate to the cone and the power to be gained. Three more test opposite shifts and a regular Gaussian at a real phase.
-- 81 checks compare the Schur subtraction with a direct solve retaining six ratio directions, test the sign and transpose, and track the first nonzero power of the transverse Gaussian derivative for orders 0 through 24. The last check combines the grid and normalization powers.
-
-These examples use small exact matrices. They do not establish the dimension of the incident cone, verify the hard derivative bounds for a spin foam or justify removing the angular window.
-
-## Boundary suppression in Appendix AC.5
-
-For an additional check of Proposition 49, save this block as `boundary_decay.jl` and run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes boundary_decay.jl`. These 150 exact integer tests are from R3044 at `fe9ca1670a71854c0470adcee67ba92d621a4e0d`. They compare iterated differentiation with the exponential generating function for the full polynomial. Here the Gaussian has precision 1+s. For s equal to a positive power of r the degree bound gives a filter for every desired order at the boundary. If s instead equals 1/log(1/r), no finite positive power of s gives that decay. The general argument uses the leading symbol in AC.5.
-
-~~~julia
-using Test
-
-@testset "Power decay for a Gaussian approaching a constant block" begin
-    # After conjugation, (d/dx + x) becomes (d/dx - s*x).
-    # Entry j+1 multiplies s^j x^(m+2j-n) after n applications.
-    for m in 0:4
-        c = BigInt[1]
-        for n in 0:14
-            @test findfirst(!iszero,c)-1 == max(0,cld(n-m,2))
-            # Independently expand (x+t)^m exp(-s*x*t-s*t^2/2).
-            expected = zeros(BigInt,n+1)
-            for a in 0:min(m,n), b in 0:div(n-a,2)
-                k = n-a-2b
-                multiplicity = factorial(big(n)) ÷ (2^b*factorial(b)*factorial(k))
-                expected[b+k+1] += (-1)^(b+k)*binomial(m,a)*multiplicity
-            end
-            @test c == expected
-            c = [c .* (m .+ 2 .* (0:n) .- n); 0] - [0; c]
-        end
-    end
-end
-~~~
-
 ## Scattering angle check for Appendix G.1
 
 Extract [controls.zip](controls.zip) as under Replay. In its `113-bulk-tensors` directory save the following as `scattering_angles_check.jl` and run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes scattering_angles_check.jl` in a fresh process. The 150 rational checks compare the unreduced four-dimensional action with the scalar calculation for three angles, two frames and each sign of γ. The two calculations share the total. The contact can change. The archive contains the original vertex code used here. The block is R3014 at research revision `1719514ee59ea17c41152365f0de539d234795dc`.
@@ -3764,9 +3669,9 @@ using .FourWaves
 end
 ~~~
 
-## Measuring covariance and probe phases after subdivision in Appendix AI
+## Measuring covariance and probe phases after subdivision in Appendix AH
 
-Save the next block as `sewn_weights.jl`. Run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes sewn_weights.jl` with Julia 1.12.3. There are 527 assertions in three sets. The first checks the two level intervals and conservative bounds on the reflected rays, using all twenty support normals. The second tests every partition of a seven-edge chain with a shared spin at each join, including the case of one edge per region. It assembles the actual regional Gram projections before testing the inverse. The third checks a singular cost mixing the motion with a transverse mode, and the stationary example on page 53. The examples are algebraic controls. The arguments for the EPRL integral and the growing mesh are on pages 225–226.
+Save the next block as `sewn_weights.jl`. Run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes sewn_weights.jl` with Julia 1.12.3. There are 527 assertions in three sets. The first checks the two level intervals and conservative bounds on the reflected rays, using all twenty support normals. The second tests every partition of a seven-edge chain with a shared spin at each join, including the case of one edge per region. It assembles the actual regional Gram projections before testing the inverse. The third checks a singular cost mixing the motion with a transverse mode, and the stationary example on page 53. The examples are algebraic controls. The arguments for the EPRL integral and the growing mesh are on pages 214–215.
 
 ~~~julia
 # Separate pole intervals, regional contractions and the fourth derivative.
@@ -3878,9 +3783,9 @@ end
 end
 ~~~
 
-## Projecting the incident waves in Appendix AI
+## Projecting the incident waves in Appendix AH
 
-Extract [controls.zip](controls.zip) and save this block as `all_widths.jl` beside `layer_pivot.jl` in `113-bulk-tensors`. Run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes all_widths.jl` with Julia 1.12.3. The 224 numerical assertions use perturbed four-dimensional periodic slabs. They compare both phase conventions, differentiate the projection in two ways and test the derivative of the orthogonality equation. The 44 exact checks cover the interior mean, division into pieces of comparable depth and the powers of the estimates. The last power check uses the coarser full-box estimate. The [short detector test](#a-short-detector-on-a-narrow-cone-strip) checks the improvement in AI.6. The finite slabs illustrate the proof. They cannot establish uniformity or the continuum limit.
+Extract [controls.zip](controls.zip) and save this block as `all_widths.jl` beside `layer_pivot.jl` in `113-bulk-tensors`. Run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes all_widths.jl` with Julia 1.12.3. The 224 numerical assertions use perturbed four-dimensional periodic slabs. They compare both phase conventions, differentiate the projection in two ways and test the derivative of the orthogonality equation. The 44 exact checks cover the interior mean, division into pieces of comparable depth and the powers of the estimates. The last power check uses the coarser full-box estimate. The [short detector test](#a-short-detector-on-a-narrow-cone-strip) checks the improvement in AH.6. The finite slabs illustrate the proof. They cannot establish uniformity or the continuum limit.
 
 ~~~julia
 module AllWidths
@@ -3965,7 +3870,7 @@ end
 
 ## Which incoming waves can the preparation supply?
 
-For Appendix AI.7, extract [controls.zip](controls.zip) and put `incoming_signs.jl` beside `return_packets.jl` in `113-bulk-tensors`. Run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes incoming_signs.jl` with Julia 1.12.3. The 453 exact ray checks compare the two derivatives of the same phase using independent momentum coordinates and both roots at the past. They include bounds on the uniform margins. The remaining 27 exact checks test the longitudinal remainder and the failure of a single transmitted moment in a model with two polarizations. These finite tests do not prove uniform propagation or the spin sum.
+For Appendix AH.7, extract [controls.zip](controls.zip) and put `incoming_signs.jl` beside `return_packets.jl` in `113-bulk-tensors`. Run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes incoming_signs.jl` with Julia 1.12.3. The 453 exact ray checks compare the two derivatives of the same phase using independent momentum coordinates and both roots at the past. They include bounds on the uniform margins. The remaining 27 exact checks test the longitudinal remainder and the failure of a single transmitted moment in a model with two polarizations. These finite tests do not prove uniform propagation or the spin sum.
 
 ~~~julia
 module IncomingSigns
@@ -4477,7 +4382,7 @@ end
 
 ## Real pulses before the profile integral
 
-For Appendix AJ save this block as `free_pulses.jl` and run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes free_pulses.jl` with Julia 1.12.3. The 968 exact checks include a raw Gaussian direction with no real damping, a real pulse on that direction and a complex load for which the modulus bound fails. They compare the full contraction with elimination at a fixed real profile, where the decay must be available before the profile cutoff is removed. They do not certify the geometric fit or the signed reduction. For the boost sign and area measure use Lemma 20 of the preceding four-wave paper as in Proposition 58.
+For Appendix AI save this block as `free_pulses.jl` and run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes free_pulses.jl` with Julia 1.12.3. The 968 exact checks include a raw Gaussian direction with no real damping, a real pulse on that direction and a complex load for which the modulus bound fails. They compare the full contraction with elimination at a fixed real profile, where the decay must be available before the profile cutoff is removed. They do not certify the geometric fit or the signed reduction. For the boost sign and area measure use Lemma 20 of the preceding four-wave paper as in Proposition 53.
 
 ~~~julia
 module FreePulseCheck
@@ -4531,7 +4436,7 @@ end
 
 ## Changing the time of a finite pulse
 
-For the time comparison at the end of Appendix AJ save this block as `pulse_times.jl` and run `julia --startup-file=no --threads=1 -O1 --history-file=no --compiled-modules=existing --check-bounds=yes pulse_times.jl` with Julia 1.12.3. The 2,225 exact checks compare the doubled Gaussian with the log overlap, vary the radiative variance, verify the retarded contact and square the electric symbol before using the wave equation. In the first calculation `q` measures a small outgoing difference. At zero the pulse phase can survive even when the output rays agree. The second calculation retains the self contact discarded for disjoint probes in Section 9. The tests do not replace the uniform estimates on a growing mesh.
+For the time comparison at the end of Appendix AI save this block as `pulse_times.jl` and run `julia --startup-file=no --threads=1 -O1 --history-file=no --compiled-modules=existing --check-bounds=yes pulse_times.jl` with Julia 1.12.3. The 2,225 exact checks compare the doubled Gaussian with the log overlap, vary the radiative variance, verify the retarded contact and square the electric symbol before using the wave equation. In the first calculation `q` measures a small outgoing difference. At zero the pulse phase can survive even when the output rays agree. The second calculation retains the self contact discarded for disjoint probes in Section 9. The tests do not replace the uniform estimates on a growing mesh.
 
 ~~~julia
 module PulseTimeCheck
@@ -5188,7 +5093,7 @@ julia --startup-file=no --history-file=no --compiled-modules=existing --check-bo
 
 ## Reference replay
 
-The verification on 25 December 2026 with Julia 1.12.3 accounts for 103,278 passing assertions across 157 entries. We reran the changed `response_checks.jl` and compared all other Julia sources, including extracted inline programs, byte for byte with the separate-process replay at `671c61b7c4c0a846e26fde40480ab62f1c4299ae`. The other 156 results are from that replay. The 98 programs in the table accounted for 52,095. The three wave programs, five exterior programs, four companion files and 47 inline checks accounted for the remaining 51,183. Each count includes any repeated test sets run by that entry point. The two shorter program lists are subsets of the 98 and add no separate runs. Research record numbers identify provenance only. All programs and their local dependencies are in the archive.
+The 25 December 2026 verification with Julia 1.12.3 accounts for 101,843 passing assertions across 150 entries. The 98 programs in the table contribute 52,095. The three wave programs, four companion files and 45 inline checks contribute 49,748. The count includes repeated test sets within each entry point. The two shorter lists are subsets of the 98 programs. For this revision we reran the changed entries and matched the remaining Julia sources and results to the verified inventory at `a19bc358dfabeac1e3914838c8049a8de8700e26`. All dependencies are supplied here. Research record numbers identify provenance only.
 
 | Entry point | Passed | Research record |
 | --- | ---: | --- |
