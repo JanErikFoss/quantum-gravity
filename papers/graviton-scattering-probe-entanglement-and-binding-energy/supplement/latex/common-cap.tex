@@ -124,15 +124,20 @@ For Appendices~\ref{sec:independent} and~\ref{sec:noextra} use \texttt{supplemen
 
 \subsection{One uncut product and one spin aperture}\label{sec:onegate}
 
-In Proposition~\ref{prop:noextra} one can use the uncut product with $P^{-10}$ spin apertures throughout. First fix every owner, projection and mark on the union. Retain the spin lists until applying the whole weight of Section~\ref{sec:slice}. With no strong rows, inserting one legal cut at $\lfloor M/16\rfloor$ leaves each marked output exactly unchanged by Lemma~\ref{lem:sew}. Thus the wave result transfers to zero cuts. Recomputing projections separately can change the weight.
+In Proposition~\ref{prop:noextra} fix owners, projections and marks on the union. Keep the spin lists until applying the whole weight of Section~\ref{sec:slice}. Without strong rows a cut at $\lfloor M/16\rfloor$ preserves each marked output by Lemma~\ref{lem:sew}. Use the uncut product at $\sqrt J=P^{900}$ or $P^{2000}$.
 
-Write $Y_g(F)$ for the output before empty division with a real spin phase or a product of up to four marks, $F=0$ denoting the empty setting. Change only the raw gate. Use products $g,g'$ of real factors in $[0,1]$ on the small fixed aperture, one within $cP^{-10}$ of each reference ratio and with order $k$ ratio derivatives bounded by $(Ck^2P^{10})^k$. This includes fixed widths. In the common exit space, extending by zero,
+\paragraph{Real extensions.}
+Use a product gate in $[0,1]$ on the small aperture, one within $cP^{-10}$ per ratio, with slot derivatives bounded by $(Ck^2P^{10})^k$. Crop each spin germ inside its analytic ball by a fixed Gevrey-two function of squared ratio norm. Cauchy and Leibniz give order-$k$ bounds $C^{k+1}(k!)^2P^{26}$. For a unit phase at scale $\sqrt J$ the derivative costs $(Ck^2 P^{26}\sqrt J)^k$ since $\prod k_i!\le k!$ in all $2^{k-1}$ ordered compositions.
+
+Write $Y_m$ for the output before division, $Y_\emptyset$ for the gated empty output. Let $m$ include gate, real phase and up to four marks. For $K=\lceil P^{22}\rceil$, integrating derivatives over ratio steps $1/J$ bounds the whole differences uniformly in the profiles,
 \[
- \|Y_g(F)-Y_{g'}(F)\|/\|Y_g(0)\|=O(\exp(-c'P^{41/2})).
+ |\Delta_f^k m|\le P^C(CK^2P^{27}/\sqrt J)^k,\quad 0\le k\le K.
 \]
-Use the one-slot bounds of Section~\ref{sec:singularsum} for the insertions. For example crop the real phase argument inside its analytic ball by a fixed Gevrey-two function of the squared ratio norm. Cauchy and Leibniz give derivative bounds $C^{k+1}(k!)^2 P^{26}$. Exponentiation at scale $\sqrt J$ fits the base $CP^{27}\sqrt J$ since $\prod k_i!\le k!$ for all $2^{k-1}$ ordered compositions of $k$.
-
-Square the difference, keeping $g-g'$ on \emph{each} history. Restore past steps by \eqref{eq:pinrest}. These spin factors preserve the angular tests and the $O(P^{-18})$ whole-step bound in Section~\ref{sec:singularsum}. Surviving raw ratio errors are $O(P^{125}/\sqrt J)$ by rigidity and bounded area derivatives, including rounding. This is $o(P^{-10})$ at both powers, so both differences vanish. The window of Proposition~\ref{prop:clampedwindow} works too by its clamped support bound. The largest discarded bound, $\exp(-c_1P^{41/2})$ from pin restoration, absorbs $\exp(O(P^{20}\log P))$ for volume and inverse empty norm by the signed completion. Take square roots. The reverse triangle inequality and the same absolute volume bound allow separate empty normalization and polynomial rescalings. This argument requires terminal confinement.
+Allow polynomially bounded $m'$ depending only on spins and profiles, with the same support restriction and difference bound on restored grids through both edges. Include every stencil meeting the center ramps of Section~\ref{sec:singularsum}. If $m'=m$ for raw spin ratio errors of two-norm $\le P^{126}/\sqrt J$, then
+\[
+ \|Y_m-Y_{m'}\|/\|Y_\emptyset\|=O(\exp(-c'P^{41/2})).
+\]
+Square with $m-m'$ on each history. Restore pins by \eqref{eq:pinrest}. Angular tests persist at fixed spins. The shifted product rule for differences costs $2^K$, preserving the $O(P^{-18})$ per step in Section~\ref{sec:singularsum}. On survivors rigidity gives spin error $O(P^{125}/\sqrt J)$ including rounding. Both differences vanish. The clamped window works by its support bound. Pin restoration dominates, absorbing $\exp(O(P^{20}\log P))$ for volume and inverse empty norm. Take square roots and use the reverse triangle inequality for separate empty normalization. Thus $P^{-10}$ gates suffice. Terminal confinement is essential.
 
 \clearpage
 \subsection{A shared random centre at the exit}\label{sec:centres}
@@ -190,7 +195,7 @@ For fixed $\lambda>0$ and $|t|\le P^9$ we first show
 \[
  \|Y_{\lambda+\ii t}(F)\|/\|Y_1(0)\|\le \exp[-(r/4)\log\lambda+o(r)] .
 \]
-Square the norm. Real suppression persists. On the one-spin circle in Section~\ref{sec:singularsum} the modulus costs at most $\exp[Jb(\lambda+t^2/\lambda)\|\Im w\|^2/2]$ by completing the square. Here $b(1+t^2)=O(1)$. Keep the clamped chart change after Poisson summation.
+Square the norm. Real suppression persists. On the one-spin circle in Section~\ref{sec:singularsum} the modulus costs at most $\exp[Jb(\lambda+t^2/\lambda)\|\Im w\|^2/2]$ by completing the square. Here $b(1+t^2)=O(1)$. Thus the difference estimate of Section~\ref{sec:onegate} still applies in $Y_1(0)$ units before completion, uniformly in $t$ in this range. Use the reference extensions below. Change the clamped chart after Poisson summation.
 
 On that section with profiles fixed let $B_t$ be the raw precision and $T$ the stacked terminal derivative. At $t=0$ the inverse costs $O(1/b)$ by Section~\ref{sec:singularsum}, since the common block has precision $\lambda b$ and the regular update costs $O(b)$ against $O(M^3)$. For $B_t x=f$, real loss gives $\lambda b\|Tx\|^2\le\|x\|\|f\|$. Applying $B_0^{-1}$ gives $\|x\|\lesssim\|f\|/b+|t|\|Tx\|$, hence inverse cost $O((1+t^2)/b)<P^{38}$. The mixed block and full inverse fit $P^4,P^{86}$ since the profile loss still dominates $I/4$, including on the solved graph. The real source shift has modulus at most one by accretivity. Thus the completion in Section~\ref{sec:protected} gives a polynomial upper bound in Gaussian units. Eight marks after squaring only increase the degree to $3N+8$, covered by $10N$ integrations.
 
