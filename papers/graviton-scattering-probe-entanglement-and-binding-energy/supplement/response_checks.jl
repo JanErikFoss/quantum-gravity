@@ -667,3 +667,39 @@ end
         end
     end
 end
+
+# Vacuum row of the outcome matrix in a four-dimensional code.  Use
+# rational positive roots and complex vectors, including singular effects.
+@testset "Vacuum moments and classical feedback" begin
+    Qf = Rational{BigInt}
+    Cf = Complex{Qf}
+    for n in 1:6
+        u, v = Qf(n^2-1,n^2+1), Qf(2n,n^2+1)
+        roots = (Qf[u,v,0,1], Qf[v,u,1,0])
+        @test sum(r.^2 for r in roots) == ones(Qf,4)
+        spread(r) = maximum(r)-minimum(r)
+        cost(r) = sum(abs2, r .- sum(r)/4)
+        q = sum(cost,roots)/4
+        @test sum(spread(r)^2 for r in roots)/2 <= 4q
+        w = Cf[2,im,-1,3im]/n
+        for z in (Cf[1,im,1,-im]/2, Cf[0,0,1,0])
+            weights = Cf[1+im,n^4-im]
+            residual = zero(Cf)
+            second = zero(Qf)
+            for (r,f) in zip(roots,weights)
+                x = r.^2 .* z
+                t = real(dot(z,x))
+                variance = sum(abs2,x-t*z)
+                @test variance <= (maximum(r)^2-t)*(t-minimum(r)^2)
+                @test variance <= t*spread(r)^2 <= 2t*cost(r)
+                residual += f*dot(x-t*z,w)
+                second += abs2(f)*t
+            end
+            @test abs2(residual) <= 8q*second*sum(abs2,w)
+        end
+        # For two outcomes with two exchanged eigenvalues the polar
+        # decoder loses precisely the off-diagonal multiplier 1-2uv.
+        @test (u-v)^2 == 1-2u*v
+        @test (u-v)^2 == 2*(1-(u+v)^2/2)
+    end
+end

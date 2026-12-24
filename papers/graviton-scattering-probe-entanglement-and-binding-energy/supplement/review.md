@@ -103,7 +103,7 @@ The latter experiment uses a programmed clock and a family of overlap ratios. Th
 | Theorem B | Proposition 28 on the calibrated family, or the general signed and regular comparisons with Estimate E | Check the normal curvature elimination, filtered incoming pivot, charged frequency support and orthogonality on the complete detector patches. A bound for a complementary pair need not control the square of one repeated label. |
 | Proposition 5 | General conditional route in Section 8.2. For the positive-width embedded family use Proposition 29 instead. | At zero transverse coefficient a full-spin positive lower bound is false. Check localization at the fixed pins, the missing meridian, free-output rigidity and the regular inverse with profiles held fixed. |
 | Theorems 1 and 2 | Inputs 1–5 for one return, plus Input 6 for the two-band result | At zero extra phase the original preparation has no added low-frequency grid or packet. These theorems do not predict vacuum fluctuations for that input. |
-| Appendix F | Input 7 for Theorem 11 and the additional moment and Gram conditions for Proposition 12 | Check the real recorded histories before interpolation. The feedback lower bound vanishes with refinement. |
+| Appendix F | Input 7, including repeated mean marks and incident history adjoints through degree four for Proposition 12 | Check the real recorded histories before interpolation. The feedback lower bound vanishes with refinement. |
 
 For general preparations the uniform lift, propagation and localization estimates remain analytical obligations. The programs in the [replay guide](README.md) check finite consequences, algebra, scale arithmetic and selected counterexamples. A successful replay cannot decide the joint estimates.
 
@@ -136,7 +136,7 @@ Use the [fixed version of the preceding paper](https://github.com/JanErikFoss/qu
 | Proposition 26 | Appendices A and D–H | Check the fixed local geometry, metric reconstruction and moving stars on exactly the same parent. The normal flux and two-history argument are given in Appendix R of the present paper. |
 | Propositions 24–25 | Appendices E–K, especially H.1–H.5, J.3 and K.2–K.3 | Separate the fixed link force from the bulk force. Check the joint polynomial, the projected spin contribution and both signed bands on the detector stencils. |
 | Propositions 22–23 | Propositions 16–18, Lemmas 19 and 21–23, Appendices H–J and the ordered cubic bound in Section 8 | Check that the unit past load has zero bulk work. Test both open angles on the other end. Transfer the ordered estimate before the square-root step. |
-| Proposition 12 | Classical feedback after position measurement | Use the finite Gram when comparing feedback channels and the original outcome matrices when computing moments. The maximizing setting can vary with the mesh |
+| Proposition 12 | Classical feedback after position measurement | Derive the measured Gram from the incident profiles. Keep its finite value in the channel. Test the row bound on zero-probability vacuum outcomes and check the spectral midpoint in the polar decoder. The maximizing setting can vary with the mesh. |
 
 ## Where an objection would matter
 
@@ -204,6 +204,6 @@ The original wave arguments use research revision `551814b22b85d5a6291a10305ec12
 | AA.1 | R2941 at `5140f411c22ff9e4d6b78aa59499c668bcc4308f` | Exit spin decision and acceptance bound using the reference comparison alone |
 | AA.1 | R2844 at `034f9b49de159cab52da7c3d85aa60429000acb8` and R2935 at `c3c2d7257d29200a483044debe01d6b2192f97c8` | One-sided comparison, exit rigidity and extension. The Euclidean input is [Proposition 6 and Lemma 20](https://arxiv.org/pdf/2503.01647v2) at dimension four. |
 | AA.2 | R2841 at `9c5647baa98690aaf28623d8d2fa8cb5bec5a984` and R2928 at `cc05b6fcadd0a44f34643ca6bdf58dbdb18e9bc4` | Conditional moving-family reduction, integer rim comparison and nearest-scale test |
-| F | R2414, R2421, R2433–R2440 | Recorded positions, limits of reconstruction and recovery after classical feedback |
+| F | R2414, R2421, R2433–R2440 and R3006 at `5e6d6059307a699a58b4f0b6cd8913a9bfa5850c` | Recorded positions, limits of reconstruction and recovery after classical feedback |
 
 The earlier [incoming-state draft at its original Git revision](https://github.com/JanErikFoss/quantum-gravity/tree/d73cda89f36a140a52d60a46bfb16cd2cf7079b0/papers/einstein-four-wave-scattering) remains available for comparison. The fixed-mean preprint is a separate paper.
