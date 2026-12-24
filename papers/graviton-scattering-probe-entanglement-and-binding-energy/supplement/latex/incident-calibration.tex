@@ -445,3 +445,37 @@ In the exponent the sign sum retains only terms odd in every slot. Through degre
 Indeed the layer has $O(M^3)=O(P^{15})$ slots and the profiles are fewer. These bounds fit Section~\ref{sec:quadraticphase} for both spin scales. The fourth costs $O(R^{-3})+o(\varepsilon)=o(\varepsilon)$ without shrinking its step. The $O(P^{30})$ settings give no preparation success bound.
 
 This precision matters for the fourth. For the all-real choice alone, rotate the ket arm by $\alpha\varepsilon\prod_j\sigma_j$ at fixed real $\alpha$. Entries change by $O(\varepsilon)$ but the scaled fourth shifts by $\ii\alpha$. A phase omitting one sign cancels.
+
+\clearpage
+\subsection{One phase strength with movable arguments}\label{sec:phaseoffsets}
+
+In Section~\ref{sec:analyticphase} keep only $s=1$ and allow real offsets $d_\pm$ to the arguments of the \emph{extra} phase on each history. Thus its exponent is $J\Phi((w+d)/\sqrt J)$. Keep the packet, lattice and marks fixed. Assume independent control of both offsets, with the coherent access and precision of Section~\ref{sec:collarphases}. A fixed quartic is covered only if it moves too.
+
+\begin{proposition}[Offset reconstruction]\label{prop:phaseoffsets}
+Read mixed log coefficients by the comparisons below with insertions $t^\top X+q^\top w$ and offsets $d$, at zero. Denote them by derivatives of $f$. With $e_i$ in the $t$ slots put
+\[
+ \mathcal M=I+f_{qd},\qquad p_i=-\mathcal M^{-1}f_{qt_i},\qquad a_i=(e_i,0,p_i),\qquad
+ p_{ij}=-\mathcal M^{-1}f'''_q[a_i,a_j],
+\]
+where $f'''_q[u,v]=\partial_q f''[u,v]$ at fixed directions. Then
+\[
+ \frac{f^{(4)}[a_1,a_2,a_3,a_4]
+  +\sum_{ij|kl\in\PP} f'''_d[a_i,a_j]^\top p_{kl}}{\varepsilon}
+ \longrightarrow \E .
+\]
+Only incoming spins and profiles are needed besides the original marks.
+\end{proposition}
+
+\begin{proof}
+First use the stationary value as in Section~\ref{sec:quadraticphase}. At $q=0$ solve $d=-f_q$ as a formal series in $t$. Indeed $\mathcal M=I+S_1\Delta$ has inverse $I-S_0\Delta$, even at singular covariance. Here $\Delta$ is used only in the proof. The envelope derivative $f_q$ is the stationary $w$. Thus $w+d=0$, the extra phase and its gradient vanish, and $f(t,0,d(t))$ is the nominal stationary value. The displayed $p_i,p_{ij}$ are the first two derivatives of $d$. Along this graph $f_d=0$ and $f''_d[a_i]=0$. Hence the third derivative is $f'''$ on three tangents. Differentiating once gives the numerator. In particular $p_i=-WG_0m_i=O(P^4)$.
+
+Use Section~\ref{sec:collarphases}, always against the unshifted reference at strength one. For $a_i$ take the two programs
+\[
+ (\ii\Re X_i,-\Im p_i),\qquad(\ii\Im X_i,\Re p_i)
+\]
+as (exponent, offset), before signs and steps. The first plus $\ii$ times the second gives $\ii a_i$. Use $\ii w$ for $q$, real unit offsets for $d$ and multiply the result by $\ii$ per pure offset slot. The combined linear load is $m_i+W^\top\Delta p_i$ with inverse image $G_0m_i$. The programs use its two real quadratures times $\ii$, so the fixed fourth step still has bounded loss. Pure offset constants at quadratic order are imaginary. Offsets fit $O(P^4)$ on the spin circles and completed balls. Counting $d$ as degree one preserves parity and the remainder bounds. Thus the leading terms are stationary as in Lemma~\ref{lem:fourth}. At degree four the centered product of cubics again takes just one fluctuation from each, using only the window covariance.
+
+The errors of Section~\ref{sec:quadraticphase} give $O(P^{-730})$ in $\mathcal M$, hence $O(P^{-714})$ in its inverse and $O(P^{-700})$ in $p_i$. For integer spin offsets take the small step $\lfloor\sqrt J P^{-60}\rfloor/\sqrt J$. Round each spin offset after step scaling to $J^{-1/2}$ units \emph{before} summing signs. This is exact for pure axes and costs $O(P^{60+15/2-a})$ per tangent. Since $\|\mathcal M^{-1}\|=O(P^8)$ and thirds cost $O(R^{-1})$, errors in $p_{ij}$ are $O(P^{-a-390})$. Direction errors in the fourth cost $O(P^{-700}R^{-2})$. All numerator errors are $o(\varepsilon)$. Apply Theorem~\ref{th:jointreturn}.
+
+If nominal stationary derivatives through order three are supplied, only a fixed number of comparisons is needed. Take $p_i,p_{ij}$ directly from minus the nominal $w$ response. Read the fourth and contract each third with the known $p_{kl}=O(R^{-1})$ using unit directions, rounding as above. No nominal fourth enters.
+\end{proof}
