@@ -3989,6 +3989,82 @@ end
 end
 ~~~
 
+## Radial pairs on the ordinary exit law
+
+For Appendix AB.2 save this block as `radial_pair.jl` and run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes radial_pair.jl` with Julia 1.12.3. The first test uses the nonlinear clamped model of `broad_pair_check.jl` at research `10da8fb54c5474c9e2474818bb170d8b3b1e1093` and an asymmetric distribution. It checks three signed products against the direct answer. The second checks the powers used to control both the unscaled fourth and the omitted tail. These 39 exact checks provide no lower bound on the actual sum.
+
+~~~julia
+module RadialPairCheck
+using Test
+const Q=Rational{BigInt}
+const C=Complex{Q}
+# Along one radial line solve the model clamped equation
+# x+x^2=d by formal reversion. Test at d where x is known exactly.
+function motion_coefficients(d,N)
+    x=zeros(Q,N)
+    x[1]=d
+    for j in 2:N
+        x[j]=-sum(x[k]*x[j-k] for k in 1:j-1)
+    end
+    x
+end
+function pair_coefficients(x,mu)
+    # B(s)=1/(1+mu*x(s)) without its constant term
+    b=zeros(C,length(x))
+    for j in eachindex(x)
+        b[j]=-mu*(x[j]+sum((x[k]*b[j-k] for k in 1:j-1);init=zero(C)))
+    end
+    b
+end
+@testset "Minimum coordinate and broad probability law" begin
+    weights=Q[1,2,4,1]/8
+    z=Q[-2,-1,1,2]/1000
+    d=z+z.^2
+    mean0(a)=sum(weights.*a)
+    cov0(a,b)=mean0(a.*b)-mean0(a)*mean0(b)
+    @test !iszero(cov0(d,d.^2))
+    @test iszero(sum(z.^3))
+    levels=18
+    X=reduce(hcat,[motion_coefficients(t,levels) for t in d])
+    @test X[1,:]==d && X[2,:]==-d.^2
+    @test maximum(abs.(vec(sum(X,dims=1))-z)) < Q(1)//big(10)^38
+    slopes=C[1+im, 2-im, im, 1, -2, -1-im]
+    coeff=[reduce(hcat,[pair_coefficients(x,u) for x in eachcol(X)]) for u in slopes]
+    exact=[1 ./ (1 .+ u .* z) for u in slopes]
+    splits=((1,2),(3,4),(5,6))
+    value=sum(cov0(exact[i],exact[j]) for (i,j) in splits)
+    @test !isreal(value)
+    parts=[sum(cov0(coeff[i][k,:],coeff[j][n-k,:])
+               for (i,j) in splits for k in 1:n-1) for n in 2:levels]
+    @test sum(slopes[i]*slopes[j] for (i,j) in splits)*cov0(d,d) == parts[1]
+    @test !iszero(parts[2])
+    @test abs2(sum(parts)-value) < Q(1)//big(10)^70
+    # An odd term with no contribution from the other two products.
+    x=d; y=d.^2
+    @test !iszero(cov0(x,y))
+    @test cov0(x,im.*y)+cov0(im.*x,-y)==0
+end
+
+@testset "Margins at the fixed spin and aperture scales" begin
+    # Pair order j. I = two incident, L = two late, M = mixed.
+    inc(j)=-9-5j
+    late(j)=55//6-5j
+    mixed(j)=1//12-5j
+    @test inc(1)+late(1) == 2mixed(1) == -59//6
+    @test 28//3+2mixed(1) == -1//2
+    for n in (2,3,6,10,400,800,801,802), k in unique([1,n÷2,n-1])
+        @test inc(k)+late(n-k) == mixed(k)+mixed(n-k) == 1//6-5n
+    end
+    @test inc(1)+late(2) == -89//6
+    @test inc(2)+late(2) == inc(1)+late(3) == 2mixed(2) == -119//6
+    @test -14+mixed(2) < -119//6
+    @test 28//3-89//6 == -11//2
+    @test 4000+28//3+1//6-5*802 == -1//2
+    @test 4000+28//3+1//6-5*801 > 0
+end
+end
+~~~
+
 ## Replay
 
 Extract [controls.zip](controls.zip) into a fresh directory, preserving its layout. In the extracted `113-bulk-tensors` directory start Julia 1.12.3 with `julia --startup-file=no` and paste the following. The 98 programs run in separate processes and require only Julia and its standard libraries. The archived paths resolve all local includes.
@@ -4055,7 +4131,7 @@ julia --startup-file=no --history-file=no --compiled-modules=existing --check-bo
 
 ## Reference replay
 
-The replay on 24 December 2026 with Julia 1.12.3 passed 100,968 assertions, counting 98,743 on unchanged code and 2,225 for the time comparison in AJ. The 98 programs in the table accounted for 52,095. The three wave programs, five exterior programs, four companion files and 46 inline checks accounted for the remaining 48,873. Each count includes any repeated test sets run by that entry point. The two shorter program lists are subsets of the 98 and add no separate runs. Research record numbers identify provenance only. All programs and their local dependencies are in the archive.
+The replay on 24 December 2026 with Julia 1.12.3 passed 101,007 assertions, counting 100,968 on unchanged code and 39 for the radial comparison in AB.2. The 98 programs in the table accounted for 52,095. The three wave programs, five exterior programs, four companion files and 47 inline checks accounted for the remaining 48,912. Each count includes any repeated test sets run by that entry point. The two shorter program lists are subsets of the 98 and add no separate runs. Research record numbers identify provenance only. All programs and their local dependencies are in the archive.
 
 | Entry point | Passed | Research record |
 | --- | ---: | --- |
