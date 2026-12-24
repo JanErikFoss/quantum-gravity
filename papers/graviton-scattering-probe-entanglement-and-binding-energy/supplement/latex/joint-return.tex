@@ -1,0 +1,53 @@
+\clearpage
+\renewcommand{\thesection}{AF}
+\renewcommand{\theHsection}{AF}
+\section{Scattering with active probe and mass controls}\label{sec:jointreturn}
+
+We keep both source settings active throughout the connected subtraction.
+
+\paragraph{One choice of preparation.}
+Use the uncut product of Section~\ref{sec:onegate} with the hypotheses of Proposition~\ref{prop:noextra}. Keep its embedded geometry, periodic buffer, signed and sewing assumptions, both cubes, grid, parallel entrance with $\lambda=0$ and the positive total past width with $Y=0$. Set $z=0$ in \eqref{eq:transverse}, $b=c_0 L^{-55}$, $\sqrt J=P^a$, $a=900$ or $2000$. Fix the owners and projections on the union. Use the displacement Gaussian, or Proposition~\ref{prop:clampedwindow} with the Gaussian or deterministic plateau of Section~\ref{sec:plateau} at the exit.
+
+Take any fixed finite list of real spin phases from Sections~\ref{sec:probes}--\ref{sec:delay}, including the empty setting. Allow Appendix~\ref{sec:inertia}. Keep all test windows and spatial cutoffs fixed through refinement, with the original filter and the real extension bounds of Section~\ref{sec:onegate}. In the overlap with bra setting $u$ and ket $v$, insert the ordinary wave marks of Theorem~\ref{th:whole} with formal variables $t$. Denote the return in empty units by $Z_{uv}(t)$ and the indicated derivative of its log at $t=0$ by $\kappa_l(u,v)$. Thus $\kappa_4$ uses the four ket insertions in \eqref{eq:moment}.
+
+\begin{result}[One controlled return]\label{th:jointreturn}
+Uniformly on compact real strength sets, $|Z_{uv}(0)|$ stays bounded away from zero and, for $l=2,3,4$,
+\begin{equation}\label{eq:activesource}
+ \kappa_l(u,v)-\kappa_l(0,0)=O(R^{1-l}),\qquad R=P^{a-280}.
+\end{equation}
+Thus each entry retains the covariance, driven response and Einstein four-wave limit. With coherent control, one density matrix gives each fourth and all source overlaps. Even after tracing out the wave registers, ratios to the empty entry corrected for the control amplitudes give the overlaps to relative error $o(\delta_*)$.
+\end{result}
+
+\paragraph{Lower bound.}
+Write $\theta$ for the combined strengths with the negative bra sign. The source gradients kill paired motions and cost $O(\ell)$ in \eqref{eq:labscale}. The real quadratic loss $\operatorname{Re}(l_\theta^\top H^{-1}l_\theta)$ on one history is bounded for curvature phases by \eqref{eq:gramreal} and Section~\ref{sec:commonloads}. It tends to zero for mass by the imaginary self pairing. For equal settings the loss tends to zero by cancellation in \eqref{eq:gramreal} for curvature phases and the vanishing opposite field for mass. Cauchy--Schwarz for $\operatorname{Re}H^{-1}\ge0$ extends these bounds to the fixed lists. Thus the leading Gaussian has modulus bounded below. Equal-setting entries tend to one by the real-phase comparison and conjugate symmetry. No convergence of every imaginary cross term is required.
+
+\paragraph{Signed estimate.}
+Keep the real phase in the integral and at most four ordinary insertions as polynomials. They use only spins and profiles. In the comparisons of Sections~\ref{sec:singularsum}, \ref{sec:protected} and~\ref{sec:onegate}, the phase has modulus one before angular exclusion. On the one-spin circle of radius $P^{-27}/\sqrt J$ it has bounded modulus, with only polynomial prefactors for the insertions. The $P^{-18}$ step gain persists. Use the raw radius $P^{200}/\sqrt J$ and degree at most $3\lceil P^{21}\rceil+4$ in the first completion. The extra $P^{231l}$ there is absorbed before profile truncation at $\lceil P^{199/20}\rceil$. For the clamped windows condition on $\|\zeta\|\le CP^{20}$ after passage to the zero image. The first derivatives of the marks and phases vanish on the clamped lifts. Thus the leading Gaussian shift is independent of $\zeta$. Only exponentially small errors have been discarded. At $a=900$ the $O(P^{-1180})$ remainder adequate for binding would swamp the $P^{-1800-28/3}$ scattering signal.
+
+\clearpage
+\paragraph{Precision for the fourth derivative.}
+With the profiles fixed the raw inverse costs $O(b^{-1})\le P^{19}$ by Section~\ref{sec:singularsum}, also after bounded projection in the clamped chart. We need this bound for the actual preparation. The looser precision on a changed complement in Proposition~\ref{prop:protect} is unnecessary. The mixed block costs $O(P^4)$ and the profile Schur real part dominates $I/4$. Thus block inversion gives a full covariance norm within $P^{47}$.
+
+Complete the linear terms of the ordinary marks together with the source inside the remaining Gaussian polynomials. After removing the leading Gaussian exponential this is a formal identity through four ordinary derivatives. On a fixed complex $t$ polydisc for these polynomials the load is $O(P^{30})$ by the $P^{26}$ germ and $P^4$ sampling bounds. The mean fits $P^{78}$. For the centered part factor the symmetric covariance as $GG^\top$ with $\|G\|\le P^{47/2}$. Through three times the last truncation plus four, norm moment roots cost $O(P^{47/2}(P^{10}+P^5))$ by applying $G$ to a real standard Gaussian. Even with $\zeta$ and sampling, the arguments fit $P^{85}$.
+
+At generating radius $R$ the cubic phase and nonlinear marks thus cost
+\[
+ O(P^{20+3\cdot85-280})\quad\text{and}\quad O(P^{26+2\cdot85-280}).
+\]
+Log density and Jacobian are smaller. The $O(P^{10}/J)$ rim offset has degree two. As in Appendix~\ref{sec:phases} the order-$j$ terms cost $O(R^{-j})$ by the analytic bound on the enlarged ball and moment control through degree $3j$. Cauchy estimates now incur no power per ordinary derivative. This use of complex $t$ applies only to completed polynomials. For the discarded errors take the actual derivatives at zero. Formal division by the leading Gaussian costs at most a polynomial there by the lower bound.
+
+Let $A,B$ denote orders one and two in the exponent after the shift. They have total degrees at most three and four in $(t,\theta)$ and the remaining fluctuations including $\zeta$. Count the explicit strength in each nonlinear mark. The log corrections are
+\[
+ \mathbb E A,\qquad \mathbb E B+\tfrac12\mathbb E(A-\mathbb E A)^2 .
+\]
+Centering removes every pure source cubic. Hence the log through these orders has source degrees at most two, three and four respectively, starting with the Gaussian. No Gaussian assumption on the window is used. Taking $l$ ordinary derivatives leaves no dependence on $\theta$ through order $l-2$. The tail from order three costs $O(R^{-3})$. This proves \eqref{eq:activesource}. After the three rescalings the changes are $O(P^{-620}),O(P^{-335}),O(P^{-50})$. For the terminal plateau apply Section~\ref{sec:plateau} to the phase with each product of marks. The same circle estimate applies with at most eight marks after squaring. The common scalar cancels.
+
+\paragraph{Coherent measurement.}
+Use Appendix~\ref{sec:cohref} and a control with fixed nonzero amplitudes $c_v$. In the normalized output $\rho$ the entry $\rho[(v,0),(u,0)]$ is proportional to $c_v\overline c_u Z_{uv}(0)/4$ with one common scalar. It gives the overlap by comparison with the empty pair. In the square-zero variables of that appendix,
+\[
+ \kappa_4(u,v)=N^4[t_1t_2t_3t_4]\log
+ \sum_I t_I\,\frac{\rho[(v,I),(u,0)]}{\rho[(v,0),(u,0)]}.
+\]
+Summing all wave outcomes inserts $W$ of Appendix~\ref{sec:cohref}. Its log starts at order two and costs $O(R^{-2})=o(\delta_*)$ in the completed expansion. The bounded factors and analytic roots preserve the exclusions. Thus the zero-label block has probability tending to $1/4$ among returns. Selecting four equal-amplitude tidal labels gives the Bell block. Since $R^{-2}=o(\delta_*)$, even the seven-setting log retains its limit after division. Repeated measurements and the precision of Appendix~\ref{sec:cohref} are still needed.
+
+Keep source labels separate. Averaging $\exp(\pm\sum_i t_i)$ before taking the log gives fourth derivative $-2$ although both separate fourths vanish. Lower mixed derivatives need not vanish.
