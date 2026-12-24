@@ -20,11 +20,12 @@ Choose the color perturbations of Appendix~\ref{sec:positive} generically in the
 Use counting norms with the rim fixed. The following conclusions also hold for any permitted palette satisfying the weaker $P^8$ bound. Put $N_t=\|Y_t\|^2$ and $\mathcal F=|\langle Y_0,Y_b\rangle|^2/(N_0N_b)$. Then for large $P$ both norms are positive and
 \begin{equation}\label{eq:exitfid}
  \log\mathcal F=\log(N_b/N_0)+r\log 2+o(r)
-        \le -50r\log P+o(r).
+        \le -780r\log P.
 \end{equation}
-The unit vectors thus become orthogonal although $b\to0$. In fact the measured spins alone distinguish them. For $y=j_{\rm out}/J-s_{\rm ref}$ on free exit triangles let $D$ be the event $J\|y\|^2\le P^{76}$. In the normalized spin laws,
+The unit vectors become asymptotically orthogonal although $b\to0$. One exit triangle suffices to detect the change. Write $y=j_{\rm out}/J-s_{\rm ref}$ on the free triangles and $\theta=J^{-1/2}$. For one triangle $f$ with three free vertices put $D_f=\{|y_f|\le P^{160}\theta\}$ and put $D=\{\|y\|\le P^{160}\theta\}$. In the normalized spin laws, for some $\delta>0$,
 \[
- \Pr_b(D^c)=O(P^{-11}),\qquad \Pr_0(D)\le P^{-13r}.
+ \Pr_b(D_f^c)\le\Pr_b(D^c)\le e^{-\delta P^{41/2}},\qquad
+ \Pr_0(D_f)\le P^{-790},\qquad \Pr_0(D)\le P^{-790r}.
 \]
 The norm ratio has no assigned preparation probability.
 \end{proposition}
@@ -51,9 +52,9 @@ For a bulk vertex with past and future barycentric integers $p,f$, put $j=p+f$. 
 \]
 The second term obeys the same bound as the first. Within each parent, transfer units from the third spatial vertex to the future pole. Along this column $x_0=0$, so $|x_j|^2/(j+1)\le\sum_{l=1}^j|x_l-x_{l-1}|^2$. Sum over $j\le M$ and the columns. Linearized areas use bounded edge differences and the spin metric is uniformly bounded above. The minimum extension therefore has norm at most $C_6\sqrt M\|\nabla_\Sigma x\|_2$. For the trace of $w$ we have $Cx=C_{\rm out}w$. This proves \eqref{eq:capread}.
 
-\emph{One-sided localization.} Use an auxiliary precision $a=bP^{-100}$. For $t=a,b$ we need the self return of $Y_t$ and its overlap with $Y_0$. Leave the clamped precision at $b$ throughout.
+\emph{One-sided localization.} Compare the self return of $Y_t$ with its overlap with $Y_0$ at $t=b$, retaining the same clamped precision throughout.
 
-Follow Section~\ref{sec:singularsum} through the whole steps with $\sigma=P^{100}/\sqrt J$. On both copies test $\|c\|\le P^{111}/\sqrt J$ and on the weighted copy test $\|w_+\|\le P^{160}/\sqrt J$, up to fixed ramp factors. Indeed $aP^{320}\gg P^{201}$, and the one-slot difference bound uses only $t\le b$. For the consistent squared edge changes $l_\pm$, straightening gives $u_\pm=B_A l_\pm+O(\sigma)$. Projection and \eqref{eq:freerigid} give
+Follow Section~\ref{sec:singularsum} through the whole steps with $\sigma=P^{100}/\sqrt J$. On both copies test $\|c\|\le P^{111}/\sqrt J$ and on the weighted copy test $\|w_+\|\le P^{160}/\sqrt J$, up to fixed ramp factors. Indeed $bP^{320}\gg P^{201}$, and the one-slot difference bound uses only $t\le b$. For the consistent squared edge changes $l_\pm$, straightening gives $u_\pm=B_A l_\pm+O(\sigma)$. Projection and \eqref{eq:freerigid} give
 \[
  \|l_+\|\lesssim P^{160}/\sqrt J + P^{-10}\|l_+\|+M^5\sigma .
 \]
@@ -64,30 +65,47 @@ Keep the original spin variables through Poisson summation. On the zero image us
 
 With $e=(w_+-w_-)/2$ the self exponent from the terminal cost is $-Jt(\|d\|^2+\|e\|^2)$. The differential of $e$ kills all paired motions. At fixed profiles its Hessian contribution to the regular block has rank at most $r$ and norm $O(t)$. Since the uncharged inverse costs $O(M^3)$ by Section~\ref{sec:singularsum}, the log absolute determinant changes by $O(rtM^3)=o(r)$. The profile determinants each cost $O(P^{42/5}\log P)=o(r)$ in log units by the polynomial upper bound and real margin $I/4$. The mixed integral has no residual $e$ term.
 
-For the relative errors, keep the real Gaussian coordinates at fluctuation norm at most $P^{90}$. The omitted tails have $aP^{180}\gg P^{21}$. Their norm moment roots through degree $3\lceil P^{21}\rceil+4$ cost $O(P^{11}a^{-1/2})$. The regular inverse at fixed profiles fits $P^{19}$, hence the full transverse inverse fits $P^{50}$ by the mixed bound $P^4$ and profile margin. Use the polynomial completion of \prev{}, Proposition 12, with initial ball $P^{360}$ and generating radius $P^{500}$. After profile completion the sampled moment roots fit $P^{90}$ including the held slots. On the final circle $P^{1500}$ the cubic costs $O(P^{20+270+1500-2000})$. The reading Jacobian has the usual $O(P^{20})$ log derivative bound by the bounded chart inverse. These margins give relative $o(1)$ at each leading determinant. The Gaussian volumes cost only $O(P^{20}\log P)$ in log units, so \eqref{eq:pinrest} still applies.
+For the relative errors, keep the real Gaussian coordinates at fluctuation norm at most $P^{90}$. The omitted tails have $bP^{180}\gg P^{21}$. Their norm moment roots through degree $3\lceil P^{21}\rceil+4$ cost $O(P^{11}b^{-1/2})$. The regular inverse at fixed profiles fits $P^{19}$, hence the full transverse inverse fits $P^{50}$ by the mixed bound $P^4$ and profile margin. Use the polynomial completion of \prev{}, Proposition 12, with initial ball $P^{360}$ and generating radius $P^{500}$. After profile completion the sampled moment roots fit $P^{90}$ including the held slots. On the final circle $P^{1500}$ the cubic costs $O(P^{20+270+1500-2000})$. The reading Jacobian has the usual $O(P^{20})$ log derivative bound by the bounded chart inverse. These margins give relative $o(1)$ at each leading determinant. The Gaussian volumes cost only $O(P^{20}\log P)$ in log units, so \eqref{eq:pinrest} still applies.
 
 With the same positive factor $C_P$, integration of the common motion therefore gives
 \begin{equation}\label{eq:mixedvol}
  |\langle Y_0,Y_t\rangle|=C_P(2\pi/(Jt))^{r/2}(1+o(1)),\qquad
  N_t=C_P(\pi/(Jt))^{r/2}\exp(o(r)).
 \end{equation}
-At $t=a$, Cauchy--Schwarz gives $N_0\ge C_P(4\pi/(Ja))^{r/2}\exp(o(r))$. At $t=b$ use both formulas to obtain \eqref{eq:exitfid}.
+Thus $N_0\ge C_P(4\pi/(Jb))^{r/2}\exp(o(r))$ by Cauchy--Schwarz. This proves positivity and the equality in \eqref{eq:exitfid}. It also bounds the absolute integration cost after empty division by $\exp(O(P^{20}\log P))$ in the common units of Section~\ref{sec:singularsum}.
 
-\emph{Measured spins.} Insert a diagonal test on the ket output before the common resolution. Integrating the common center and phase restores exactly the spin count with that test once. For $Y_b$ the two linear marks $\sqrt J y_i$ have second moment $O(P^{50})$ uniformly per slot by the full inverse bound above. Indeed their leading contraction uses unit rows, and all higher orders are $o(1)$ by the same completion (two marks cost at most $P^{260}$ on the final circle). Sum over $O(P^{15})$ slots and use Markov's inequality.
+\emph{Oscillation along the free motion.}
+For $Y_b$ majorize $1_{D^c}$ by a smooth Gevrey-two function of the ket spin list vanishing inside half the indicated radius. Its one-slot derivative base $O(1/(P^{160}\theta))$ fits Section~\ref{sec:singularsum}. There the retained errors are $O(P^{125}\theta)$ so the majorant vanishes, proving the weighted bound including \eqref{eq:pinrest}.
 
-For $Y_0$ use the least-squares left inverse $Z$ of $C_{\rm out}$. Insert $G=\exp(-J\tau\|Zy\|^2/2)$ on the ket, $\tau=P^{-92}$. On $D$, $G\ge e^{-1/2}$ by \eqref{eq:capread}. The one-sided proof applies with $Zy$ replacing $w_+$. Indeed $\tau P^{320}\gg P^{201}$ and $\tau\|Z\|^2\le P^{-76}$. On the tested set
+For $Y_0$ take $Z$ with $m\le r$ rows, $\|Z\|\le P^8$ and $R=Z C_{\rm out}$ having orthonormal rows. Let $H$ be one or a product of any subset of the four ket marks of \eqref{eq:moment}. We claim, with brackets divided by $N_0$,
 \[
- \|Zy-w_+\|\lesssim P^8(P^{-10}\|l_+\|+M^5\sigma).
+ |\langle H e^{\ii t^\top Z y}\rangle_0|\le e^{-\delta P^{41/2}}
+ \quad\text{if}\quad \|t\|\ge P^{1000},\quad \|Z^\top t\|_\infty\le\pi J .
 \]
-Absorb as before, then use the common center to localize the other history.
+Insert the character once on the ket before resolving the common output. A whole ket step gains $\omega_f=\exp(\ii(Z^\top t)_f/J)$, independent of the parity translate. Keep it outside the differences and test the modified step phases. Use Section~\ref{sec:singularsum} with $\sigma=P^{100}\theta$, clamped radius $P^{111}\theta$, step tolerance $\sigma P^{-11}$ and the same $O(P^{-18})$ factor. Keep the smooth squared residual tests, including the ray mismatch before restricting projective lines. No future step enters the sweep or the boost estimates for the interior and past.
 
-In the quadratic form $Zy$ reads the common minimum coordinate with derivative $I$ and kills the clamped motions. Its remaining row of norm $O(P^8)$ gives a unit determinant shear along the common nulls. Thus the fixed-profile inverse costs $O(P^{16}(\tau^{-1}+P^{19}))<P^{165}$. Apply \prev{}, Proposition 12 in the original coordinates. The new factor has a nonnegative quadratic cost with bounded Hessian and no higher jets. Only the leading determinant needs the shear. Hence
+Apply just the two real fits in Section~\ref{sec:broadtube}, omitting its convolution and gates. Rigidity \eqref{eq:freerigid} applies again at the first corrected fit since the further piecewise affine map fixes the past, extends by identity on the collar and differs from identity in gradient by $O(P^{-10}\log M)$. All shape, packing and Lipschitz bounds persist. Thus both histories lie within $O(P^{150}\theta)$ of one flat development with zero clamped readings. Bounded local reconstruction includes frames, tuples and projective lines in regular gauges. At that development the two untwisted output steps are conjugate and their shared circle cancels. Passing both tests forces $|1-\omega_f|\lesssim P^{150}\theta$. The principal interval bounds the added slope itself, and the untwisted bra fixes the circle to the same accuracy. Otherwise only discarded errors remain.
+
+Apply Poisson summation on the original translates. Continue the constant reference branches on the connected flat graph. The added slope in step units has norm $O(P^{158}\theta)$. As in Section~\ref{sec:broadtube}, $N=\lceil P^{21}\rceil$ integrations on image $\nu\ne0$ cost at most $(CP^{20+27}N^2\theta/\|\nu\|)^N$, summable even in $O(P^{20})$ dimensions.
+
+On the zero image write $x$ for the full real chart relative to the unrounded reference, in ratio units. Let $E$ lift the common minimum motion in single-copy energy coordinates, and $\Pi$ differentiate $d$ at the reference. Complete $R$ by rows $R_\perp$ to an orthogonal matrix. Set
 \[
- N_0\mathbb E_0 G=C_P(2\pi/(J\tau))^{r/2}(1+o(1)).
+ v=\mathcal Lx=(Zy,R_\perp\Pi x),\qquad x=X(v)+z,\qquad \mathcal Lz=0 ,
 \]
-Division by the lower bound at $a$ gives $\Pr_0(D)\le (a/(2\tau))^{r/2}\exp(o(r))\le P^{-13r}$ since $a/\tau=c_0 P^{-79/3}$.
+where $X$ is the paired flat graph with zero clamped readings. Crucially $y$ uses the actual ket spins. The map $\mathcal LE$ is orthogonal and $\mathcal L$ kills clamped lifts. In velocity coordinates $u_{\rm vel}$ the clamped and $\mathcal L$ equations differ from their linearizations in derivative by $O(P^8\|\nabla u_{\rm vel}\|_\infty)$, by the quadratic squared-edge formula and bounded area derivatives. This is $o(1)$ even at the gradient margin $P^{-9.999}$. Subtracting two such equations gives injectivity there by absorption. Contraction gives analytic inversion on complex $v$ balls of radius $P^{-40}$ at the real fits. Recentering by $\mathcal L$ costs $O(P^{8+150}\theta)$, so $\|z\|\le P^{160}\theta$. The support stays inside the gradient margin. Since $\mathcal LX(v)=v$, this change has constant Jacobian in a fixed basis of $\ker\mathcal L$. The profile domain is independent of $v$.
 
-This bounds the cost of selecting outcomes from the unweighted spin count. Suppose acceptance leaves the reported spins unchanged and the conditional law approaches $\Pr_b$ in total variation. Its conditional probability of $D$ tends to one. The acceptance probability is therefore at most $(1+o(1))P^{-13r}$. The preparation probability itself is unknown.
+At fixed $z$ the character has exactly linear phase in the first $m$ coordinates. The unrounded exponent without it is stationary and constant along $X$ since interior boosts cancel, past lengths and boosts stay fixed, the profiles vanish and the two exit phases are conjugate. These identities continue analytically. On the complex balls its deviation from that constant, allowing rim rounding, is bounded by
+\[
+ CJ P^{20}\big[(P^4 P^{160}\theta)^2+P^{10}\theta^2\big]\le P^{350}.
+\]
+Here $P^4$ covers the mixed sampling bound. The clamped penalty also vanishes to second order. The analytic log density costs $O(P^{20}\log P)$ and the fixed profile and bare deficit marks are polynomially bounded. Thus on circles of radius $P^{-450}$ the exponent changes by $o(1)$ from the real contour.
+
+The unrounded geometric residuals vanish on the graph apart from constant twists. They cost at most $CP^{20+4+160}\theta$ before division by radii at least $P^{89}\theta$. Summed squared arguments therefore fit $P^{220}$, also sufficient for the raw spin ramps. By Cauchy their directional derivatives cost $k!P^{220+40k}$ for $k\ge1$. The chain rule for a Gevrey-two ramp gives $(Ck^2P^{260})^k$. Including $O(P^{20})$ factors and the analytic part costs at most $(Ck^2P^{480})^k$ beyond the absolute integration bound. Integrating $N$ times along $(t/\|t\|,0)$ at fixed $z$ gains $(CN^2P^{480}/\|t\|)^N$. This proves the claim without a transverse determinant estimate away from the reference.
+
+\emph{Reading one spin.}
+Average the empty character against the product of densities $(1-|t_j|/T)_+/T$ with $T=P^{1800}$. The average is $\prod_j\operatorname{sinc}^2(T(Zy)_j/2)$, where $\operatorname{sinc}(x)=\sin(x)/x$ by continuity. This is nonnegative and exceeds $2^{-m}$ when $\|Zy\|_\infty\le P^{-1832}$. The whole cube satisfies the principal interval and its mass below $P^{1000}$ in norm is at most $(2P^{1000}/T)^m$. Hence the event has probability at most $P^{-790m}$.
+
+Take $Z=C_{\rm out}^+$ for $D$. For $D_f$ divide its coordinate row by $\|e_f^\top C_{\rm out}\|$, bounded below uniformly. Indeed moving one free vertex along the in-plane altitude for unit area change has bounded energy, and the minimum extension preserves this area change. Cauchy--Schwarz on $D$ and its complement gives \eqref{eq:exitfid}. If acceptance preserves the spin record and the conditional law approaches $\Pr_b$ in total variation, its conditional probability of $D$ tends to one. The acceptance probability is thus at most $(1+o(1))P^{-790r}$.
 \end{proof}
 
 \paragraph{Orthogonal outputs with the same measurements.}
@@ -102,8 +120,11 @@ Insert a Fourier character once on the ket before resolving the output. The comm
 
 The entry sweep in \prev{}, Lemma~11, uses no future step. Rigidity and local reconstruction therefore still give $O(P^{125}/\sqrt J)$ errors before solving for the output circles. Apart from $\omega_f$, the two unit step factors multiply to $1+O(P^{125}/\sqrt J)$ by bounded star derivatives and conjugacy at the reference. The shared circle cancels. Hence passing both tests requires $|1-\omega_f|\lesssim P^{125}/\sqrt J$. For a nonzero frequency on that face the left side is at least $4/q$, a contradiction. Only discarded errors remain. Fourier inversion costs at most $q^n=\exp(O(P^{15}\log P))$, absorbed even after empty division.
 
+\paragraph{Residues after removal.}
+On the broad count of Proposition~\ref{prop:counted}, conditioning on the same residues on disjoint triangles with free vertices preserves the \emph{ordinary} scaled fourth of \eqref{eq:moment} to exponentially small error for $2\le q\le J/P^{1001}$. Its value remains unknown. For the selector $S$ put $B=SC_{\rm out}$. The one-vertex construction on disjoint faces gives a bounded simultaneous right inverse by bounded incidence. Use $Z=(BB^\top)^{-1/2}S$. For centered integer frequencies $k\ne0$, put $t=2\pi J(BB^\top)^{1/2}k/q$. Then $\|t\|\gtrsim J/q$ and $\|Z^\top t\|_\infty\le\pi J$. On each parity translate the integer-part character differs by a constant phase from the character estimated above. The bound holds on each translate before summation with the full empty denominator. Fourier inversion, empty division in the selected sector and products of four moments cost at most $\exp(O(P^{20}\log P))$, absorbed by the error. This comparison leaves the low frequencies uncontrolled.
+
 \subsection{A test for the interaction on the full count}\label{sec:pooled}
-Small fidelity does not determine a fourth derivative. Here we state precisely what would have to cancel on the unweighted minimum directions. This second comparison needs further input. It is independent of the proof of Proposition~\ref{prop:counted}.
+The ordinary fourth depends on cancellations across the free motions. The \href{https://github.com/JanErikFoss/quantum-gravity/blob/0de7fb03b89b6d2a91c47c638d29d0750bfa7227/papers/graviton-scattering-probe-entanglement-and-binding-energy/supplement/response_checks.jl}{companion calculations} check finite identities in this appendix. The next estimates remain additional hypotheses.
 
 \begin{inputest}[Expansion with a free common displacement]\label{in:moving}
 Fix the unrounded geometry, profile, plateau functions and mark germs at each $P$. Let $J_0=P^{4000}$, $J_0\le J\le2J_0$, $\theta=J^{-1/2}$ and let $q$ be the bounded rounding errors on the common integer rim in spin units. For the return with $Y_0$ on both sides, require a transverse expansion on the entire admitted family of flat developments at fixed $d$. Write $\pi$ for its normalized leading empty volume, including apertures, Jacobian and regular determinant. Use commuting sources $s_i$ with $s_i^2=0$ for the four insertions in \eqref{eq:moment}. After removing one source-independent factor, write the \emph{unnormalized} moment polynomial as
@@ -157,6 +178,3 @@ Suppose the unrounded rim spins are $J a_i$ from a fixed finite list of ratios $
 To prove the bound, take a rational basis $1,\alpha_1,\ldots,\alpha_b$ for the span of the list and $1$, with common denominator $d$ in the expansions of the $a_i$. Split $J=2dn+r$ into residues. Then the nearest errors are affine in $u=n\alpha\bmod 1$ on finitely many polyhedral cells. Rational ties are constant in each residue and irrational ratios cannot tie. On each residue $(J/J_0,u)$ tends in distribution to uniform product measure on $[1,2]\times[0,1]^b$. Indeed every nonconstant Fourier character in $u$ averages to zero by geometric summation on any fixed fractional subinterval in $J$. Trigonometric approximation and subdivision give the claim, including on cells with null boundaries.
 
 Divide \eqref{eq:pooled} minus $\E$ by $J_0 V/h^2$ and take real parts. Success requires $|J/J_0+p_P(u)|\le(t+o(1))/c$ for a polynomial of degree at most two on each full-dimensional cell. Along a subsequence attaining the upper limit, pass to further subsequences so each coefficient vector converges or diverges in norm with a convergent unit direction. In the first case the limiting closed strip has length at most $2t/c$ in the first coordinate at every $u$. In the second, success is confined to shrinking neighborhoods of the zero set of a nonzero polynomial, of measure zero. Both bounds follow by first using fixed closed enlargements and then shrinking them. For a moving list the conclusion can fail even algebraically. With $a=1+1/(5J_0)$, the error $q=-J/(5J_0)$ lets $5q$ cancel $J/J_0$ at every scale.
-
-\paragraph{Checks.}
-The \href{https://github.com/JanErikFoss/quantum-gravity/blob/b6e5101eb0214977fb29c331b7a1ae275857cb01/papers/graviton-scattering-probe-entanglement-and-binding-energy/supplement/response_checks.jl}{companion calculations} check the local rank and a planar failure, the cap lift, the measured shear, joint residues, pooling and rim arithmetic. They do not test the uniform expansion in Input~\ref{in:moving}.
