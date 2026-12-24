@@ -122,3 +122,15 @@ A covariance bound alone could mix two large components on distinct patches. Eve
 \paragraph{Checks.}
 For both Appendices~\ref{sec:independent} and~\ref{sec:noextra} see \texttt{supplement/response\_checks.jl} at papers commit\par
 \noindent\texttt{9e45f19eeb76edb73b5ca2bc1ac8832cd20ea82c}.
+
+\subsection{One uncut product and one spin aperture}\label{sec:onegate}
+
+In Proposition~\ref{prop:noextra} one can use the uncut product with $P^{-10}$ spin apertures throughout. First fix every owner, projection and mark on the union. Retain the spin lists until applying the whole weight of Section~\ref{sec:slice}. With no strong rows, inserting one legal cut at $\lfloor M/16\rfloor$ leaves each marked output exactly unchanged by Lemma~\ref{lem:sew}. Thus the wave result transfers to zero cuts. Recomputing projections separately can change the weight.
+
+Write $Y_g(F)$ for the output before empty division with a real spin phase or a product of up to four marks, $F=0$ denoting the empty setting. Change only the raw gate. Use products $g,g'$ of real factors in $[0,1]$ on the small fixed aperture, one within $cP^{-10}$ of each reference ratio and with order $k$ ratio derivatives bounded by $(Ck^2P^{10})^k$. This includes fixed widths. In the common exit space, extending by zero,
+\[
+ \|Y_g(F)-Y_{g'}(F)\|/\|Y_g(0)\|=O(\exp(-c'P^{41/2})).
+\]
+Use the one-slot bounds of Section~\ref{sec:singularsum} for the insertions. For example crop the real phase argument inside its analytic ball by a fixed Gevrey-two function of the squared ratio norm. Cauchy and Leibniz give derivative bounds $C^{k+1}(k!)^2 P^{26}$. Exponentiation at scale $\sqrt J$ fits the base $CP^{27}\sqrt J$ since $\prod k_i!\le k!$ for all $2^{k-1}$ ordered compositions of $k$.
+
+Square the difference, keeping $g-g'$ on \emph{each} history. Restore past steps by \eqref{eq:pinrest}. These spin factors preserve the angular tests and the $O(P^{-18})$ whole-step bound in Section~\ref{sec:singularsum}. Surviving raw ratio errors are $O(P^{125}/\sqrt J)$ by rigidity and bounded area derivatives, including rounding. This is $o(P^{-10})$ at both powers, so both differences vanish. The window of Proposition~\ref{prop:clampedwindow} works too by its clamped support bound. The largest discarded bound, $\exp(-c_1P^{41/2})$ from pin restoration, absorbs $\exp(O(P^{20}\log P))$ for volume and inverse empty norm by the signed completion. Take square roots. The reverse triangle inequality and the same absolute volume bound allow separate empty normalization and polynomial rescalings. This argument requires terminal confinement.
