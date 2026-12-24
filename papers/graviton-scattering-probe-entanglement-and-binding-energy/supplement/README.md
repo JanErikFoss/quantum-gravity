@@ -3865,6 +3865,60 @@ end
 end
 ~~~
 
+## Real pulses before the profile integral
+
+For Appendix AJ save this block as `free_pulses.jl` and run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes free_pulses.jl` with Julia 1.12.3. The 968 exact checks include a raw Gaussian direction with no real damping, a real pulse on that direction and a complex load for which the modulus bound fails. They compare the full contraction with elimination at a fixed real profile, where the decay must be available before the profile cutoff is removed. They do not certify the geometric fit or the signed reduction. For the boost sign and area measure use Lemma 20 of the preceding four-wave paper as in Proposition 58.
+
+~~~julia
+module FreePulseCheck
+using LinearAlgebra, Test
+const Q = Rational{BigInt}
+const Z = Complex{Q}
+bilin(x,y) = sum(x .* y)
+
+@testset "Finite real pulses before the profile integral" begin
+    for n in BigInt[1,3,8,29], a in (-2,0,3), b in (-1,2), c in (0,1)
+        # One raw direction has zero real loss, but an imaginary pivot.
+        B = Q[1//n 0 -1]
+        P = transpose(B)*B + Diagonal(Q[0,0,1//4])
+        G = P + im*Q[1 1//n c; 1//n 2 b; c b -1]
+        Qr = G[1:2,1:2]
+        C = G[1:2,3]
+        S = G[3,3]-bilin(C,Qr\C)
+        l = Q[a,b,0]
+        u = l[1:2]
+        r = -bilin(C,Qr\u)
+        d = bilin(u,Qr\u)
+        @test real(S) >= 1//4
+        @test d+r^2/S == bilin(l,G\l)
+        @test real(d+r^2/S) >= 0
+        @test det(G) == det(Qr)*S
+        for y in Q[-n,0,1//n,2]
+            x = Qr\(im*u-C*y)
+            z = Z[x[1],x[2],y]
+            value = bilin(z,G*z)/2-im*bilin(l,z)
+            @test 2value == S*y^2-2im*r*y+d
+            @test 2real(value) == real(dot(z,P*z))
+            @test real(value) >= y^2/8
+            @test iszero((G*z-im*l)[1:2])
+        end
+    end
+end
+
+@testset "Scale margins and the role of the real source" begin
+    @test -5+24//5 == -1//5
+    @test 26+2*369+500 < 2000
+    @test 26+2*90+1500 < 2000
+    @test 19+26 < 60
+    @test 21//2+19//2 < 60
+    @test 42//5 < 10
+    @test 2*10 < 2000
+    # A complex load can amplify the Gaussian even at zero profile.
+    @test real((im*(1//1))^2/2) < 0
+end
+end
+~~~
+
 ## Replay
 
 Extract [controls.zip](controls.zip) into a fresh directory, preserving its layout. In the extracted `113-bulk-tensors` directory start Julia 1.12.3 with `julia --startup-file=no` and paste the following. The 98 programs run in separate processes and require only Julia and its standard libraries. The archived paths resolve all local includes.
@@ -3931,7 +3985,7 @@ julia --startup-file=no --history-file=no --compiled-modules=existing --check-bo
 
 ## Reference replay
 
-The replay on 24 December 2026 with Julia 1.12.3 passed 97,775 assertions, counting 96,701 on unchanged code and 1,074 for incoming profile transport in AB.5. The 98 programs in the table accounted for 52,095. The three wave programs, five exterior programs, four companion files and 44 inline checks accounted for the remaining 45,680. Each count includes any repeated test sets run by that entry point. The two shorter program lists are subsets of the 98 and add no separate runs. Research record numbers identify provenance only. All programs and their local dependencies are in the archive.
+The replay on 24 December 2026 with Julia 1.12.3 passed 98,743 assertions, counting 97,775 on unchanged code and 968 for the finite phases in AJ. The 98 programs in the table accounted for 52,095. The three wave programs, five exterior programs, four companion files and 45 inline checks accounted for the remaining 46,648. Each count includes any repeated test sets run by that entry point. The two shorter program lists are subsets of the 98 and add no separate runs. Research record numbers identify provenance only. All programs and their local dependencies are in the archive.
 
 | Entry point | Passed | Research record |
 | --- | ---: | --- |
