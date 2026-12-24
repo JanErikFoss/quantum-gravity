@@ -181,6 +181,16 @@ Use the [fixed version of the preceding paper](https://github.com/JanErikFoss/qu
 | Propositions 22–23 | Propositions 16–18, Lemmas 19 and 21–23, Appendices H–J and the ordered cubic bound in Section 8 | Check that the unit past load has zero bulk work. Test both open angles on the other end. Transfer the ordered estimate before the square-root step. |
 | Proposition 12 | Classical feedback after position measurement | Derive the measured Gram from the incident profiles. Keep its finite value in the channel. Test the row bound on zero-probability vacuum outcomes and check the spectral midpoint in the polar decoder. The maximizing setting can vary with the mesh. |
 
+## Two choices of simplex in the real estimate
+
+At page 112, write v_c for the squared-edge changes reconstructed by cell c from its actual areas. After selecting the branch, the inverse on the nonscalar variables is uniform in a small neighborhood of each matched cell. Center the Taylor estimate at v_c. Across a tetrahedron, compare the shared area vectors and invert three independent cofactors. For a past edge, including the rim, follow a chain through that edge to the prescribed past and reset its change to zero. For each other edge choose one incident cell and copy its value. Summing the squared errors of the chains costs a bounded multiple of the sum of the initial squared errors, since each chain and the number using any given cell are bounded. This defines a consistent metric t for the estimate.
+
+The weak cost instead takes all three edges of a triangle f from one designated cell. Its straight slot is the reference derivative B_f on that triple. Thus the aggregate estimate also bounds the difference from B_A t with no power of mesh size. For two choices v and w on f at the same raw area, write A(v)²=A₀²+2A₀ B_f v+H(v,v) with H symmetric bilinear. Then 2A₀ B_f(v−w)=H(w−v,w+v), gaining a factor of the aperture when comparing the two choices.
+
+Check why equality would be too strong. From squared lengths (1,1,1) vary to (1+s,1−s,1+r) with r=1−√(1−4s²) and 0<|s|<1/2. The squared area times 16 is still 3 since 2r−r²−4s² vanishes. The straight change is r/(4√3). This example concerns one face. Retain the specified owners throughout the signed integral.
+
+Finally aggregate the whole-step errors before using (U.1). There are O(P²⁰) steps with individual gap O(σ₁P⁻¹¹). Replacing the arguments by matched data costs O(σ₁) in two-norm by bounded overlap on the tested fans. With the prescribed open phase divided out, choose the aperture so the absolute boost change times |γ| is less than π. The bound on the exponential then controls the angle. No boost equation at the exit or the rim is needed.
+
 ## The order of the rotations
 
 Read Appendix AH on page 191 with the sweep on page 112 and Lemma 11 of the fixed predecessor. There are two compact limits. First keep both frame choices and rule out any missing central triangles. Then test the change of a bit against the prescribed past. The argument uses the restored whole steps on each history. Deleting a step would allow a corner rotation about the known axis.
@@ -270,6 +280,7 @@ The original wave arguments use research revision `551814b22b85d5a6291a10305ec12
 | W.1 | R2723 at `2846d6f219fec0b634516c3ebf376a407bbc97d8` | Dilation test for changes of the local metric convention of any fixed derivative order |
 | X.1–X.2 | R2720 at `fc448b3e691532b8be03347bd395b40adedb3415` | Common preparation through the exit, extending the earlier parallel and reciprocal comparisons of R2321 and R2399 |
 | X.3 | R2722 at `3abcbf5797d31f1b12196493081ed63aadc72b31` | Flat clamped window and the covariance formula. The matched product window follows by substitution in (X.5). |
+| U.2 | R3081 at `c0f82329dc0c0a9ebb6bebd83e8536298c349063` | Past reset, costs in one simplex per triangle and an equal-area counterexample |
 | U.2, AH | R3080 at `697d41593f2efa7ab22d75cac4ba39d101c52142` | Ordered link rotations, mixed heights and changes at a past endpoint |
 | U.2 | R3077 at `5821ed8fd3b250986138638cdb0134f90ed83932` | Upper cells and available angle rows in the nominal lexicographic order |
 | X.4 | R3075 at `1c6f2ae9018dc4081ecae0ae6a5462ea444c2dee` | Whole-step estimates and the range of allowable changes to a reading away from the chart |
