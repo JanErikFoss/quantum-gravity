@@ -141,7 +141,7 @@ Let $p(t)$ sum the profile and spin center error norms on both copies. It is bou
 For $t=Gq_{ij}$, the real part gives $p(t)^2\lesssim\operatorname{Re}(\bar t^\top q_{ij})\slk L^{-1/10}p(t)$ since $p$ respects conjugation. The last sum costs $\slO(L^{-1/5})$.
 
 \clearpage
-\paragraph{Returning to the physical spins.}
+\paragraph{Returning to the physical spins.}\label{par:physicalreturn}
 For distinct labels we claim
 \[
  \frac{\mathcal W'G j_{kl}+\mathcal W''[Y_k,Y_l]}h
@@ -206,7 +206,7 @@ If an additional unknown phase $H$ of the same class follows the reflection, the
 \clearpage
 \subsection{Cancelling the signal with the past spins alone}\label{sec:spinphase}
 
-There is a stronger ambiguity than the one in Theorem~\ref{th:bandphase}. With the hypotheses of Section~\ref{sec:fourray} apart from the support restriction, on suitable patches for each fixed $z\in\mathbb C$, a single diagonal unitary on incoming spins gives
+There is a stronger ambiguity than the one in Theorem~\ref{th:bandphase}. Keep Section~\ref{sec:fourray} without its support restriction. For each fixed $z\in\mathbb C$ a single diagonal unitary on incoming spins gives, on suitable patches,
 \[
  S_{pp}/\varepsilon\longrightarrow (1+z)\E,\qquad
  \|U_L-I\|_{\rm op}\longrightarrow0 .
@@ -261,3 +261,44 @@ Indeed for any tuple of sites the first two offsets $d_i-u_i\cdot X$ sweep a uni
 
 \paragraph{Sharpness.}
 Each fixed mode row $f$ of $F_i$ is $h^2$ times a smooth annular wave. The same estimate gives $\|f\|_\infty\le C_f h^2/D$ and $\|f\|_1\le C_f D/h$, counting both shells. At $|x|\ll D$ integrate radially. The $O(D^{-2})$ wave remainder fits by volume. Each mode tuple thus costs at most a constant times $h^2(h^2/D)(D/h)^3=r_L$ times the four $C_f$. Choose $z=-1$ and project onto the four normalized labels for cancellation on one quartet. For all tests and any $g_L\to\infty$ take initial segments of smooth compactly supported complete bases so slowly that $(\sum C_f)^4\le\min(g_L,\log L)$. The projections still converge strongly. The full sums vanish and are $O(g_L r_L)$. Conversely, a common nonzero shift on all fixed translates requires $\tau_L/r_L\to\infty$ by the grid bound on every bounded subsequence.
+
+\clearpage
+\subsection{A translation test including intermediate waves}\label{sec:translatedcubic}
+
+A cubic phase can change the fourth through an intermediate wave. The inverse may carry this wave across the whole region. To bound the average we need spatial estimates only on the two external waves at each end.
+
+Take the scattering experiment of Proposition~\ref{prop:cubiccap}, dropping both support restrictions and keeping the full absolute sums bounded. For triples visiting regions $i,j$ let $\sigma_{ij}$ be the maximum absolute sum of cubic coefficients with any one index fixed. The third site is unrestricted. Keep $\tau_L$ from Section~\ref{sec:translatedrays} for the quartic. Write $K$ for $1+h^{-1/2}$ plus the norm of the linear profile sampler into the past data including the predicted spin centers. Adding the center errors gives
+\[
+ \|\mathcal W't\|\lesssim Kp(t),\qquad K\slk L^{36/5}
+\]
+by Lemma~\ref{lem:gridreset}. Keep the actual norm or an upper bound including any slack.
+
+\begin{proposition}[Joint test for the two phase orders]\label{prop:translatedcubic}
+Suppose the following quantities stay bounded for all six pairs,
+\[
+ \alpha=\frac{\tau_L}{hD^2},\qquad
+ \beta_{ij}=\frac{K\sigma_{ij}}{D\sqrt h}.
+\]
+For each fixed quartet $S_{pp}/\varepsilon\to\E$ if $\alpha\to0$ and $\beta_{ij}\beta_{kl}\to0$ for every complementary pairing. Under boundedness alone, the grid estimate of Section~\ref{sec:translatedrays} holds if every pair of projected ray directions is uniformly independent. Keep the same phase for every translation and refine before increasing the grid.
+\end{proposition}
+
+For the boosted quartet a generic plane works after shrinking the patches. Each pair excludes the planes whose normal is perpendicular to its cross product. For example, the individual cubic condition holds for $\sigma_{ij}=O(L^{-66/5-c})$ with any fixed $c>0$.
+
+\begin{proof}
+Use the exact expansion through order two in Section~\ref{sec:cubiccap}. The direct quartic is covered by Section~\ref{sec:translatedrays}. Terms with a leg error in $K d_{ij}$ still cost $\slO(L^{-1/10})$ by the full absolute sums. On either copy the part with two predictions satisfies, by Cauchy--Schwarz at fixed third index,
+\[
+ \|d^0_{ij}\|^2\le \sigma_{ij} h^{-2}
+ \sum_{abc}|(C_3)_{abc}|\,|p_i(a)|^2|p_j(b)|^2 .
+\]
+Sum at fixed $a$ using $\|p_j\|_\infty$, then use $\|p_i\|_2$. Thus $K\|d_{ij}\|\le C_X\beta_{ij}+o(1)$ for each fixed translation. Each mixed term vanishes by $p(Z)=o(1)$ and $\|r_s\|/K=o(1)$ on page~\pageref{par:physicalreturn}. Real work gives $p(Gq_{kl})\lesssim K\|d_{kl}\|$, so each exchange costs at most $C K^2\|d_{ij}\|\|d_{kl}\|$. This proves the individual claim.
+
+For the grid, put any shell remainder in two-norm, gaining $D^{-1/2}$. For the leading terms sum over $X$ at each triple first. The two shell powers are now $-8$. The packing bound leaves $(1+(|d_a|-2n)_+)^{-2}$ at the first site with radial offset $d_a$. Use the row sum there and count its shells. At fixed $n$ this gives
+\[
+ \sum_{X\in G_n}K^2\|d_{ij}(X)\|^2
+ \le C K^2\sigma_{ij}^2 h^{-2}(h/D)^4 n h^{-3}D^2+o(1)
+ =C n\beta_{ij}^2+o(1).
+\]
+Cauchy--Schwarz over the grid now bounds each exchange in mean absolute value by $C/n$ in the refinement limit superior.
+\end{proof}
+
+The cubic bound is sufficient. Its optimality and the effect of changes to the Hessian remain open. The averaged fourth alone gives no estimate on an individual driven response.
