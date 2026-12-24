@@ -13,7 +13,7 @@ Uniformly on compact real strength sets, $|Z_{uv}(0)|$ stays bounded away from z
 \begin{equation}\label{eq:activesource}
  \kappa_l(u,v)-\kappa_l(0,0)=O(R^{1-l}),\qquad R=P^{a-280}.
 \end{equation}
-Thus each entry retains the covariance, driven response and Einstein four-wave limit. With coherent control, one density matrix gives each fourth and all source overlaps. Even after tracing out the wave registers, ratios to the empty entry corrected for the control amplitudes give the overlaps to relative error $o(\delta_*)$.
+Thus each entry retains the covariance, driven response and Einstein four-wave limit. With the coherent reference of Section~\ref{sec:cohref}, one density matrix gives each fourth and all source overlaps. Even after tracing out the wave registers, ratios to the empty entry corrected for the control amplitudes give the overlaps to relative error $o(\delta_*)$.
 \end{result}
 
 \paragraph{Lower bound.}
@@ -55,37 +55,66 @@ Keep source labels separate. Averaging $\exp(\pm\sum_i t_i)$ before taking the l
 \clearpage
 \subsection{The complex fourth from real phases at fixed strength}\label{sec:phasefour}
 
-For the limit in Theorem~\ref{th:jointreturn}, additional coherent settings remove the $N^4$ precision cost.
-
-Split the marks of Section~\ref{sec:cohref} as $X_j=X_j^0+\ii X_j^1$ with real components on real histories. Either leave each mark off or apply $\exp(\ii X_j^b)$ for $b=0,1$, inside the profile integral for $j=1,2$ and before the spin sum for $j=3,4$. Use fixed nonzero control amplitudes and one normalization.
+To avoid the $N^4$ precision cost for the limit, write $X_j=X_j^0+\ii X_j^1$ with real components on real histories. Either leave each mark off or apply $\exp(\ii X_j^b)$ for $b=0,1$, inside the profile integral for $j=1,2$ and before the spin sum for $j=3,4$. Use fixed nonzero control amplitudes and one normalization.
 
 \paragraph{Reconstruction.}
-For $c\in\{0,1\}^4$ and $S\subseteq[4]$ take the ket row with source $v$ and choices $c_j$ on $S$ alone, against the bra column with source $u$ and all wave phases off. Denote the entry divided by the known control amplitude product by $Z^c(S)$. The $3^4=81$ settings per source give
+For $c\in\{0,1\}^4$ use the ket $v$ with choices $c_j$ on $S\subseteq[4]$ alone against the all-off bra $u$. Divide this entry by the control amplitude product to get $Z^c(S)$. The 81 settings per source give
 \[
  \sum_{c\in\{0,1\}^4}\ii^{|c|}\operatorname{Log}
  \left(\prod_{S\subseteq[4]} Z^c(S)^{(-1)^{4-|S|}}\right)
  =\kappa_4(u,v)+O(R^{-3}).
 \]
-Take the principal log after multiplication. The all-off block gives exact source ratios.
+Use the principal log after multiplication. The all-off block gives exact source ratios.
 
 \paragraph{Both quadratures have bounded loss.}
 For $C=H^{-1}$ on the regular variables, $Q=\operatorname{Re} C\ge0$ and a complex load $m=x+\ii y$, symmetry gives $x^\top Qx+y^\top Qy=\operatorname{Re}(m^* C m)$.
-For incident marks use Bessel's inequality on the cubes and the profile Schur bound $I/4$. For a late mark use the original negative-frequency ket load. Its norm is $O(h/\sqrt T)$ by \prev{}, subsection \emph{Signed normalization and primitive readings}. Moving two stencil differences onto the switch label gains $h^2$ on a counting norm $O(h^{-2}/\sqrt T)$ with prefactor $h$.
+For incident marks use Bessel's inequality on the cubes and the profile Schur bound $I/4$. The negative-frequency late ket load has norm $O(h/\sqrt T)$ by \prev{}, subsection \emph{Signed normalization and primitive readings}. Moving two stencil differences onto the switch label gains $h^2$ on a counting norm $O(h^{-2}/\sqrt T)$ with prefactor $h$.
 
-On the switch, $\ii Cm$ in spin variables equals the $h$-scaled advanced trial up to developments killed by $m^*$ and error $\slO(L^9)$ by Section~\ref{sec:experiment}, Proposition~\ref{prop:pairtransfer} and the transfers at \eqref{eq:onecap} and \eqref{eq:fixedphase}. The trial costs $O(h^{-1}\sqrt T)$ there. Indeed on the fixed annulus the switched current has bounded time integral in each fixed spatial Sobolev norm by Plancherel. The bounded sine propagator and the equation give uniform slice bounds also for fixed derivatives. Rapid crop errors are harmless. Local Sobolev sampling costs $O(h^{-2}\sqrt T)$ before the factor $h$. Thus the pairing is bounded, with error $\slO(L^9 h/\sqrt T)=o(1)$. Interchange histories and apply Cauchy--Schwarz in $Q$ to include both sides and the sources.
+On the switch, $\ii Cm$ in spin variables equals the $h$-scaled advanced trial up to developments killed by $m^*$ and error $\slO(L^9)$ by Section~\ref{sec:experiment}, Proposition~\ref{prop:pairtransfer} and the transfers at \eqref{eq:onecap} and \eqref{eq:fixedphase}. The trial costs $O(h^{-1}\sqrt T)$ there. Indeed on the fixed annulus the switched current has bounded time integral in each fixed spatial Sobolev norm by Plancherel. The bounded sine propagator and the equation give uniform slice bounds also for fixed derivatives. Rapid crop errors are harmless. Local Sobolev sampling costs $O(h^{-2}\sqrt T)$ before the factor $h$. Thus the pairing is bounded, with error $\slO(L^9 h/\sqrt T)=o(1)$. Use symmetry and Cauchy--Schwarz in $Q$ for both sides and the sources.
 
 \paragraph{Proof of reconstruction.}
 Split coefficients before analytic continuation. The phases retain unit modulus on real histories, the one-spin bounds and the $P^{26}z$ bound at chart radius $z$ after division by $\sqrt J$. The profile phase is constant at fixed $d$. The gradients kill clamped lifts and fit the shift bounds above, including Section~\ref{sec:plateau}. Thus the same completed log polynomial applies at real strengths zero and one with relative return error $O(R^{-3})$. The loss bound applies also to the diagonal entries, so the common trace in empty units and each required normalized modulus stay bounded above and away from zero.
 
-The trace cancels in the product. The alternating difference kills every term missing a variable. Through degree four only the product of all four strengths survives. Its coefficient is $O(R^{-2})$ since it first occurs at order two. Hence the product tends to one even if individual phases wind. Its log gives that mixed derivative up to $O(R^{-3})$ by the ordinary mark estimate above. The phase factors give $\ii^4=1$ and multilinearity restores the complex marks. The additional error after division by $\varepsilon$ is $O(P^{-50})$, and absolute entry errors $o(\varepsilon)$ suffice. A degree-five term repeating one variable can survive the difference.
+The trace cancels. The alternating difference kills every term missing a variable, leaving only the product of all four strengths through degree four. Its coefficient first occurs at order two, hence is $O(R^{-2})$. The product of entries tends to one despite possible phase winding. Its log gives the mixed derivative up to $O(R^{-3})$ by the ordinary mark estimate. Since $\ii^4=1$, multilinearity restores the complex marks with scaled error $O(P^{-50})$. Absolute entry errors $o(\varepsilon)$ suffice. A repeated variable can survive at degree five.
+
+\paragraph{Phase strengths.}
+In each slot use the same $f(x,y)=\alpha x+\beta y$ with bounded real coefficients on two inputs related by a quarter turn. For $X=x+\ii y$,
+$f(x,y)+\ii f(y,-x)=(\alpha-\ii\beta)X$.
+Multilinearity thus gives an overall factor $\prod_j(\alpha_j-\ii\beta_j)$. If bounded away from zero this product need only be known to $o(1)$ since $\kappa_4=O(\varepsilon)$. If the two coefficient pairs differ by $\eta$ but repeat across subsets, the $O(R^{-2})$ real fourths give at most $O(\eta R^{-2}/\varepsilon)$ extra scaled error.
+
+\clearpage
+\subsection{Keeping the binding signal after discarding the wave settings}\label{sec:wavetrace}
+
+The all-off block of Section~\ref{sec:phasefour} gives the source ratios directly. Tracing out that register averages \emph{before} the logarithm. Even a quadratic phase can then imitate binding. For example take unit scalar returns $\exp(\ii\delta_*^{1/3}z b)$ at mass strength $z$, where $b$ indicates the real choice on the first slot. Equal weights on the 81 settings give the coherence $(2+e^{\ii x})/3$ against zero mass, $x=\delta_*^{1/3}z$. Its log has imaginary part $x/3-x^3/81+O(x^5)$. The finite difference after \eqref{eq:binding} retains the spurious cubic. This example concerns the measurement algebra only.
+
+\paragraph{A calibrated choice.}
+Use the hypotheses of Section~\ref{sec:phasefour}. For each nonempty setting add one with all active phases reversed. Give all 161 wave labels equal base amplitudes. Write $b_i$ for setting $b$ restricted to slot $i$. Let $M_b(u,v)$ be the overlap with $b$ on \emph{both} histories divided by the corresponding all-off overlap. These ratios can be measured in a preliminary control matrix with known amplitudes and one normalization. Put
+\[
+ D_v(b)=\frac{1}{\sqrt{M_b(0,0)}}
+ \left(\frac{M_b(0,v/3)}{M_b(0,2v/3)}\right)^3,\qquad
+ G_v(b)=\prod_i D_v(b_i)
+ \prod_{i<j}\frac{D_v(b_i+b_j)}{D_v(b_i)D_v(b_j)} .
+\]
+Scale the entire source phase in each calibration, holding its shape fixed. Only 64 signed settings with one or two active slots and the all-off reference are needed. Set $D_v(0)=1$. Multiply the joint control amplitude at $(v,b)$ by $G_v(b)$ before common normalization. All factors and inverses stay bounded by the modulus estimates of Section~\ref{sec:phasefour}.
+
+\paragraph{Two precisions.}
+After tracing out the wave settings correct for the base source amplitudes and divide by the empty entry. The resulting overlap $\widehat Z_{uv}$ satisfies
+\[
+ \frac{\widehat Z_{uv}}{Z_{uv}(0)}
+ =\frac{\sum_b\overline{G_u(b)}G_v(b)M_b(u,v)}
+        {\sum_b |G_0(b)|^2 M_b(0,0)}=1+O(R^{-2})=1+o(\delta_*).
+\]
+Calibration errors $o(\delta_*)$ in the ratios give total error $o(\delta_*)$. With the settings retained, the positive choices still give the fourth at entry precision $o(\varepsilon)$. Indeed every gain factor depends on at most two slots and cancels exactly in the alternating product, even for imperfect calibration. This requires the same factors throughout that product.
+
+\paragraph{Proof of the trace estimate.}
+Use the completed exponential of Section~\ref{sec:phasefour} through order one, with relative remainder $O(R^{-2})$. Its exponents have degrees at most two and three, the latter terms $O(R^{-1})$. In $M_b(0,xv)$ the exponent therefore has degree at most two in $x$, since every term involves $b$. For both $j=1,2$ we have $3[(2/3)^j-(1/3)^j]=1$. Thus $D_v(b)=\sqrt{M_b(0,0)}/M_b(0,v)$ to relative $O(R^{-2})$, without choosing a logarithm of a measured phase.
+
+In $\overline{D_u(b)}D_v(b)M_b(u,v)$ only exponent terms involving $u,v,b$ survive to this accuracy. They are trilinear and odd in $b$. Replacing $D$ by $G$ retains every exponent monomial on at most two slots by inclusion and exclusion. The discarded three-slot terms are again odd and $O(R^{-1})$ (use the real exponent for the positive diagonal). Thus averaging the corrected ratios over $b,-b$ gives $1+O(R^{-2})$. The same holds for the empty denominator. The products and divisions are stable since the lists are fixed and all moduli stay bounded above and away from zero.
 
 \clearpage
 \subsection{Two coherent arms and the accuracy of phase controls}\label{sec:revfour}
 
-One need only maintain coherence within a single pair at a time. The following variant also cancels unknown gains unchanged by reversing the first incident phase.
-
-\paragraph{Two arms.}
-Use equal coefficients on the original vectors, with one normalization per comparison. Arm zero is the reference at $u$ with all wave phases off. In arm one use $v$, apply $\exp(s\ii X_1^{c_1})$ inside the synthesis for $s=\pm1$ and activate $T\subseteq\{2,3,4\}$ as above. Each normalized two-arm density gives $y_s^c(T)=\rho_{10}/\rho_{00}$, the overlap divided by the squared reference norm. Both entries stay bounded away from zero by Section~\ref{sec:phasefour}. With $4\cdot3^3=108$ comparisons per source pair put
+Normalize two equal arms together. Against the all-off arm at $u$ take $v$, apply $\exp(s\ii X_1^{c_1})$ inside synthesis for $s=\pm1$ and activate $T\subseteq\{2,3,4\}$ as in Section~\ref{sec:phasefour}. The ratio $y_s^c(T)=\rho_{10}/\rho_{00}$ gives the overlap in reference units. Both entries stay bounded away from zero. With $4\cdot3^3=108$ comparisons per source pair,
 \[
  D_c=\prod_{T\subseteq\{2,3,4\}}
  \left(\frac{y_+^c(T)}{y_-^c(T)}\right)^{(-1)^{3-|T|}},
@@ -93,27 +122,26 @@ Use equal coefficients on the original vectors, with one normalization per compa
  \tfrac12\sum_c\ii^{|c|}\operatorname{Log} D_c
  =\kappa_4(u,v)+O(R^{-3}).
 \]
-Indeed the difference from $-1$ to $1$ doubles the only surviving monomial through degree four. Each $D_c$ still tends to one. The accuracy requirement $o(\varepsilon)$ is unchanged.
+Reversal doubles the sole surviving term through degree four. Again $D_c\to1$.
+
+\paragraph{Calibration from the same data.}
+In either protocol let $Y_j$ be the realized complex mark under bounded real mixing of its quadratures fixed across settings. Form $T_S$ by changing $\ii$ to $-\ii$ in the selector weights on slots $S$. By multilinearity this estimates the fourth with those marks conjugated to error $o(\varepsilon)$ at entry precision $o(\varepsilon)$. For possible corrections $X_j=p_j(Y_j+z_j\overline{Y_j})$, $|z_j|\le\eta_j<1$, and known $p=\prod_j p_j$ bounded above and away from zero, the corrected estimator $F(z)=p\sum_S T_S\prod_{j\in S}z_j$ obeys
+\[
+ |p|m\le\sup_z|F(z)-F(0)|\le15|p|m,\qquad
+ m=\max_{S\ne\varnothing}|T_S|\prod_{j\in S}\eta_j .
+\]
+Indeed sign averages at $z_j=\pm\eta_j$ weighted by the corresponding sign products isolate each term. Thus $m=o(\varepsilon)$ tests uniform stability over these disks.
 
 \paragraph{Correlated phase errors.}
-Fix $c$. Index the sixteen vertices by $b$, switching the first slot from minus to plus and the others from off to on. A multiplicative gain on $y$ independent of any one slot cancels from $D_c$. For a mixture of local phase rotations independent of the histories, allow arbitrary correlations under one joint law. The gain is then
-\[
- g(b)=\mathbb E\,V\prod_j Z_j^{b_j},\qquad
- |V|=|Z_j|=1,\qquad \sigma_j^2=1-|\mathbb E Z_j|^2.
-\]
-Here $V$ includes the baseline phase and $Z_j$ is the phase ratio between the two choices. Assume the gain moduli stay bounded below. It suffices for each $c$ that \emph{some two} slots satisfy $\sigma_i\sigma_j=o(\varepsilon)$.
+For fixed $c$ index the vertices by $b$, switching the first slot from minus to plus and others from off to on. Local random rotations independent of the histories give gains $g(b)=\mathbb E\, V\prod_j Z_j^{b_j}$, with baseline $V$ and phase ratios $Z_j$ of unit modulus. Assume $|g|$ bounded below. With $\sigma_j^2=1-|\mathbb E Z_j|^2$ it suffices for each $c$ that \emph{some two} slots satisfy $\sigma_i\sigma_j=o(\varepsilon)$.
 
-Indeed fix the other choices and absorb their phases into $W$ of modulus one, so $g_{ab}=\mathbb E(WZ_i^aZ_j^b)$ on this face. For $d_k=Z_k-\mathbb E Z_k$,
+On a face write $g_{ab}=\mathbb E(WZ_i^aZ_j^b)$, $|W|=1$. For $d_k=Z_k-\mathbb E Z_k$,
 \[
  |g_{11}g_{00}-g_{10}g_{01}|
  =| \mathbb E(Wd_i d_j)\mathbb E W-\mathbb E(Wd_i)\mathbb E(Wd_j)|
  \le 2\sigma_i\sigma_j.
 \]
-Divide by $g_{10}g_{01}$ and combine the four face ratios with alternating exponents. The gain changes $D_c$ by $o(\varepsilon)$.
+Divide by $g_{10}g_{01}$ and combine the four ratios with alternating exponents. The gain changes $D_c$ by $o(\varepsilon)$.
 
 \paragraph{A sharp boundary.}
-With probability $p=\varepsilon$ draw signs $q_j$ with probabilities $(1+\xi\prod_j q_j)/16$, $0<\xi<1$, and otherwise do nothing. Rotate only active real choices by $\alpha q_j$, multiplying the first angle by $s$, with $0<\alpha<\pi/2$. All proper sign marginals agree with those for $\xi=0$. The two channels agree on every coherence differing in fewer than four slots. Yet for all four real choices active the gain is
-\[
- 1-p+p\cos^4\alpha+s p\xi\sin^4\alpha .
-\]
-Every other gain cancels by reversal. Half the log of the positive to negative gain ratio divided by $\varepsilon$ tends to $\xi\sin^4\alpha$, a false contribution to the scaled fourth. The four contrast means are $1-p+p\cos(2\alpha)$ for the first and $1-p+p\cos\alpha$ for the others. Thus all four variances are of order $\varepsilon$. This example concerns readout errors alone.
+With probability $p=\varepsilon$ draw signs $q_j$ with probabilities $(1+\xi\prod_j q_j)/16$, $0<\xi<1$, and otherwise do nothing. Rotate active real choices by $\alpha q_j$, multiplying the first angle by $s$, with $0<\alpha<\pi/2$. All proper sign marginals agree with those for $\xi=0$, hence so do all coherences differing in fewer than four slots. With all four real choices active the gain is $1-p+p\cos^4\alpha+s p\xi\sin^4\alpha$. All other gains cancel by reversal. Half the log of the positive to negative gain ratio divided by $\varepsilon$ tends to $\xi\sin^4\alpha$, a false scaled fourth. Here the contrast means are $1-p+p\cos(2\alpha)$ for the first and $1-p+p\cos\alpha$ for the others. Each variance is of order $\varepsilon$.
