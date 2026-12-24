@@ -40,7 +40,7 @@ const fourth = [u^i for i in 0:11,u in nodes] \ Q[i==4 for i in 0:11]
 # Independent reference. Evaluate the original action on its stationary
 # path through second order. Extract the fourth by interpolation and
 # polarize by inclusion-exclusion. No exchange formula is used here.
-function stationary(mode, t, quartic, reader)
+function stationary(mode, t, quartic, reader; mixed=zero(C))
     z,v,h = reader
     active = mode == :weighted
     capped = mode == :reader
@@ -61,14 +61,14 @@ function stationary(mode, t, quartic, reader)
             d = capped ? -z*x-v*c-h*x^2/2 : d2*tau^2
             e = alpha*x+beta*x^2/2+eta*x*c+mu*x*d
             mval = a0*x+A0*x^2/2+r0*d*x+s0*c*x+m0*d^2*x/2+n0*d*x^2/2
-            -k*x^2/2+g*x^3/6+quartic*x^4/24-bc*c^2/2-u*(d^2+e^2)+tau*mval
+            -k*x^2/2+g*x^3/6+quartic*x^4/24+mixed*d*x^3/6-bc*c^2/2-u*(d^2+e^2)+tau*mval
         end
         total += (-1)^length(idx)*sum(fourth .* value.(nodes))
     end
     total
 end
 
-function correction(reader)
+function correction(reader; mixed=zero(C))
     z,v,h = reader
     X = a ./ k
     J = zeros(C,2,6)
@@ -84,6 +84,7 @@ function correction(reader)
         DD[p] = (z^2*B2+h*B1)*X[l]*X[o]
     end
     for l in 1:4
+        DT[l] += mixed*z*prod(X)
         for i in setdiff(1:4,[l])
             j,o = setdiff(1:4,[i,l])
             # Differentiate the triple at fixed reader p.
@@ -144,6 +145,23 @@ end
     for L in 2:20
         f(t) = 1//(1+L*t)
         @test f(0)==1 && f(1)<=1//L
+    end
+end
+
+# Equal measured fourths can mask different intrinsic fourths. The
+# derivative of a triple along the exit distinguishes them.
+@testset "Pure transverse contacts and mixed fourth derivatives" begin
+    for slope in Q[-2,1//3,1], mixed in C[1,-2im,3+im]
+        reader = (slope,Q(2,3),Q(-1,5))
+        intrinsic = stationary(:fixed,0,0,reader)
+        measured = stationary(:reader,0,0,reader)
+        shift = 4slope*mixed
+        moved = stationary(:fixed,0,shift,reader; mixed)
+        @test stationary(:reader,0,shift,reader; mixed) == measured
+        @test moved-intrinsic == shift*prod(a./k) != 0
+        @test correction(reader; mixed) == measured-moved
+        @test correction(reader; mixed)-correction(reader) == intrinsic-moved
+        @test stationary(:reader,0,shift,reader)-measured == moved-intrinsic
     end
 end
 
