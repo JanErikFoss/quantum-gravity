@@ -318,9 +318,10 @@ julia --startup-file=no --threads=1 -O1 --check-bounds=yes length_cut_check.jl
 julia --startup-file=no --threads=1 -O1 --check-bounds=yes exterior_separation_check.jl
 julia --startup-file=no --threads=1 -O1 --check-bounds=yes stationary_exterior_jets_check.jl
 julia --startup-file=no --threads=1 -O1 --check-bounds=yes exterior_filter_check.jl
+julia --startup-file=no --threads=1 -O1 --check-bounds=yes placement_boundary_check.jl
 ~~~
 
-All five passed on 24 December 2026. The four programs in the archive share their geometry, labeling and finite-field routines. The archive contains all 28 source files needed for these entry points. No saved solutions or data downloads are needed.
+All six passed on 24 December 2026. The five programs in the archive share their geometry, labeling and finite-field routines. The archive contains all 30 source files needed for these entry points. No saved solutions or data downloads are needed.
 
 | Program | Assertions | What to inspect |
 | --- | ---: | --- |
@@ -329,10 +330,11 @@ All five passed on 24 December 2026. The four programs in the archive share thei
 | `exterior_separation_check.jl` | 83 | First derivatives of the exterior phase matrix and rank of the degree-twelve minor evaluation |
 | `stationary_exterior_jets_check.jl` | 100 | Second derivatives, stationary quadrics and the lifted Jacobian, including control with repeated columns |
 | `exterior_filter_check.jl` | 163 | Scaled exterior derivatives, Gaussian contractions and examples with tied phase values |
+| `placement_boundary_check.jl` | 289 | Packet matrix bound, near-singular private mode, changed precision and suppression of divergent boundary weights |
 
-The [calibration file](calibration_checks.jl) extracts the two relevant test sets from `broad_pair_check.jl` and helpers from `empty_exit_recovery.jl` at research revision `10da8fb54c5474c9e2474818bb170d8b3b1e1093` (R2958 and R2961). The archive preserves sources from `experiments/113-bulk-tensors` at research revision `5a0f4505b8ab4e0c00414d2aacb94ba5530cbb66` (R2980–R2983). Both are supplied here independently of that checkout.
+The [calibration file](calibration_checks.jl) extracts the two relevant test sets from `broad_pair_check.jl` and helpers from `empty_exit_recovery.jl` at research revision `10da8fb54c5474c9e2474818bb170d8b3b1e1093` (R2958 and R2961). The archive preserves sources from `experiments/113-bulk-tensors` at research revision `5c6aa6a78fd3576881f7fa73594f5c69fddcd322` (R2980–R2984). Both are supplied here independently of that checkout.
 
-For Appendix AC start with `shell_cut.jl` and `transverse_cut.jl` for the cut and the seven controls. Follow `length_cut.jl` for the quotient by length variations. Use `exterior_separation.jl` and `stationary_exterior_jets.jl` for the fifteen exterior phases, in the order used by the tests. Use `exterior_filter.jl` for the continuous support test. Its polynomial examples check the action of the operator. The required support inequality for a physical placement integral is open. The modular calculations work at both signs of 37/100 and prime 1000003. They test algebraic nonvanishing on the indicated chart under valid specialization. They do not determine a real integration cycle, choose determinant phases or exclude other placements. The calibration tests do not prove the required uniform estimates or the identification of the reference tree.
+For Appendix AC start with `shell_cut.jl` and `transverse_cut.jl` for the cut and the seven controls. Follow `length_cut.jl` for the quotient by length variations. Use `exterior_separation.jl` and `stationary_exterior_jets.jl` for the fifteen exterior phases, in the order used by the tests. Use `exterior_filter.jl` for the continuous support test. Its polynomial examples check the action of the operator. The required support inequality for a physical placement integral is open. The last test uses `placement_boundary.jl` to distinguish the projected inverse from the weight of the full determinant. The modular calculations work at both signs of 37/100 and prime 1000003. They test algebraic nonvanishing on the indicated chart under valid specialization. They do not determine a real integration cycle, choose determinant phases or exclude other placements. The calibration tests do not prove the required uniform estimates or the identification of the reference tree.
 
 ## Replay
 
