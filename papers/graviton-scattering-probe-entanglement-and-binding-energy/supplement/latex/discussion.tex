@@ -1,37 +1,37 @@
 \clearpage
 \section{What the comparisons establish}\label{sec:scope}
-The central comparison uses the uncut pair of Proposition~\ref{prop:noextra}. Theorem~\ref{th:jointreturn} keeps the wave signal in each source overlap. The rows below state which choices matter.
+The common experiment uses the uncut pair of Proposition~\ref{prop:noextra}. Theorem~\ref{th:jointreturn} is the link between the wave and matter measurements. It controls each source overlap before any average over settings. Refinement precedes long exposure.
+
 \begin{center}
-\small\renewcommand{\arraystretch}{1.04}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.21\linewidth}>{\raggedright\arraybackslash}p{.35\linewidth}>{\raggedright\arraybackslash}p{.36\linewidth}@{}}
+\small\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.17\linewidth}>{\raggedright\arraybackslash}p{.37\linewidth}>{\raggedright\arraybackslash}p{.39\linewidth}@{}}
 \toprule
-Result & Preparation & Controlled quantity\\
+Result & Choice in the experiment & What the overlap gives\\
 \midrule
-Theorem~\ref{th:joint} & Both quadratures, full phase, grid and remote packet & Covariance, driven curvature and four-wave response on common cuts\\[3pt]
-Theorem~\ref{th:whole} and Proposition~\ref{prop:zeroweight} & Embedded family, displacement weights only & Same three readings without a strong penalty\\[3pt]
-Theorems~\ref{th:one}--\ref{th:many} & Simpler input, including $\lambda=0$ & Scattering and composition across cuts in two bands\\[3pt]
-Theorem~\ref{th:bell} & Spatially disjoint tidal pulses & Bell test and spacelike control\\[3pt]
-Section~\ref{sec:allcuts} and Proposition~\ref{prop:sewnprobe} & Regional motion projections on the periodic patch & Separated scattering and Bell signal at unit level spacing\\[3pt]
-Theorem~\ref{th:mass} & Filtered mass and prescribed elasticity on the periodic interior & First two binding corrections\\[3pt]
-Section~\ref{sec:stress} & Direct mass with an exterior pulse or two material choices & Binding or a relative tidal response\\[3pt]
-Theorem~\ref{th:delay} & Filtered or direct mass and an early wave on both arms & Combined energy coefficient from seven overlaps\\[3pt]
-Theorem~\ref{th:jointreturn} & Coherent controls and wave registers on the uncut pair & Three wave orders and the source state at binding precision\\[3pt]
-Appendix~\ref{sec:bandphase} & Incident phase on coefficients or past data & Recovery by strength or offset and a sharp quartic threshold\\
+Theorem~\ref{th:joint} & Both quadratures, full phase, grid and remote packet & Covariance, driven curvature and scattering on common cuts\\[3pt]
+Theorem~\ref{th:whole} & Embedded family with displacement weights only (Proposition~\ref{prop:zeroweight}) & The same three limits without the strong interior penalty\\[3pt]
+Theorem~\ref{th:bell} & Tidal pulses in disjoint balls & Entanglement for one timing and separability for the spacelike control\\[3pt]
+Theorem~\ref{th:mass} & Filtered mass and prescribed elasticity on the periodic interior & Two binding corrections at equilibrium\\[3pt]
+Theorem~\ref{th:delay} & Filtered or direct mass and an early wave on both arms & Binding and radiation together from seven delay settings\\[3pt]
+Theorem~\ref{th:jointreturn} & Wave registers and coherent source controls on the uncut pair & All three wave limits with sources active and source ratios at binding precision\\
 \bottomrule
 \end{tabular}
 \end{center}
 
-\paragraph{The terminal weight.} One exit spin generically detects its removal (Appendix~\ref{sec:counted}). Deficit pulses retain the Bell signal and a time shift can leave a phase (Propositions~\ref{prop:freepulses}--\ref{prop:pulsetime}). A signed count recovers the Einstein tree under Sections~\ref{sec:slicetransfer}--\ref{sec:markedfit}. Sections~\ref{sec:ordinarycontrast}--\ref{sec:emptyordinary} recover changes in the ordinary fourth from lower responses or two empty laws with cubic data. The absolute calculation uses quartic data. Convergence of the ordinary fourth to the same tree remains open.
+\paragraph{Which choices can change?}
+With a simpler input, even at $\lambda=0$, Theorems~\ref{th:one}--\ref{th:many} give scattering across two bands of cuts subject to \eqref{eq:exception}. On the periodic patch, regional motion projections preserve separated scattering and the Bell signal at unit level spacing (Section~\ref{sec:allcuts} and Proposition~\ref{prop:sewnprobe}). Section~\ref{sec:stress} tests binding with a direct mass source and distinguishes materials by their tidal response. Appendix~\ref{sec:bandphase} gives a sharp quartic phase threshold and recovery by strength or offset.
 
-Appendix~\ref{sec:onecut} tests one subdivision separately. Its exterior phases can distinguish regular placements from certain shifted contributions under additional hypotheses. This test plays no role in the joint measurement.
+\paragraph{Removing the terminal weight.}
+One exit spin generically detects the change (Appendix~\ref{sec:counted}). Deficit pulses retain the Bell signal and a time shift can leave a phase (Propositions~\ref{prop:freepulses}--\ref{prop:pulsetime}). A signed count recovers the Einstein tree under Sections~\ref{sec:slicetransfer}--\ref{sec:markedfit}. For the ordinary fourth, Sections~\ref{sec:ordinarycontrast}--\ref{sec:emptyordinary} recover differences from lower responses or two empty laws with cubic data. The absolute calculation uses quartic data. Whether the ordinary fourth converges to the same tree remains open.
 
-\paragraph{Limits of the energy measurement.} A fringe of modulus $1-d_L$ falls to $(1-d_L)^N\le e^{-Nd_L}$ under common control of $N$ independent copies. Even $d_L=o(1)$ allows vanishing visibility.
+\paragraph{Scope.}
+Appendix~\ref{sec:onecut} tests exterior phases on one subdivision under separate hypotheses. The joint result does not rely on it. We prescribe the spectrum (Appendices~\ref{sec:visibility}--\ref{sec:floor}), material law, frame, clock and controls. For the energy measurement, a fringe of modulus $1-d_L$ falls to $(1-d_L)^N\le e^{-Nd_L}$ under common control of $N$ independent copies. Even $d_L=o(1)$ allows vanishing visibility.
 
-We prescribe the spectrum (Appendices~\ref{sec:visibility}--\ref{sec:floor}), material law, frame, clock and controls. Preparation probability, choice of weight, physical unitarity and the finite-coupling limit remain open.
+The calculation leaves open how to select the weight, the probability of preparation, physical unitarity, the value of Newton's constant and a finite-coupling continuum limit.
 
 \paragraph{Reproducibility.}
-The \href{https://github.com/JanErikFoss/quantum-gravity/tree/5f36a64e108096089b6e5b66d393e556209329e7/papers/graviton-scattering-probe-entanglement-and-binding-energy/supplement}{companion calculations and replay guide} are fixed at revision\par\noindent
-\texttt{5f36a64e108096089b6e5b66d393e556209329e7}.
+The \href{https://github.com/JanErikFoss/quantum-gravity/tree/a19bc358dfabeac1e3914838c8049a8de8700e26/papers/graviton-scattering-probe-entanglement-and-binding-energy/supplement}{companion calculations and replay guide} are fixed at revision\par\noindent
+\texttt{a19bc358dfabeac1e3914838c8049a8de8700e26}.
 Julia 1.12.3 gives 103,278 assertions including repeats. These check finite identities and examples. Uniform estimates require proof.
 
 \paragraph{Authorship and review.}

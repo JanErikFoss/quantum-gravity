@@ -49,24 +49,26 @@ Binding Energy in Lorentzian EPRL Spin Foams\par}
 \end{center}
 
 \begin{abstract}
-On a growing family of Lorentzian EPRL spin foams, the scaled connected response to two incident graviton wave packets and two late curvature measurements converges to the Einstein four-wave tree, including the quartic contact and all three exchanges. We prove this weak-field result at fixed admissible nonzero Barbero--Immirzi parameter for a prescribed state under geometric, signed integration and sewing hypotheses.
+The scaled connected response to two incident graviton packets and two late curvature measurements converges to the Einstein four-wave tree, including the quartic contact and all three exchanges. We prove this weak-field limit on growing Lorentzian EPRL spin foams at fixed admissible nonzero Barbero--Immirzi parameter, for a prescribed preparation under geometric, signed integration and sewing hypotheses.
 
-Two further predictions follow from the same preparation. Smooth tidal pulses entangle two initially independent probes, with a limiting Bell--CHSH expectation above $2.55$. A fixed spacelike control preserves separability on sufficiently fine meshes. For a prescribed elastic body, two coefficients of the overlap phase reproduce the binding terms in a sharp lower bound on the Arnowitt--Deser--Misner energy of time-symmetric data.
+The same preparation gives two matter predictions. Smooth tidal pulses entangle initially independent probes with a limiting Bell--CHSH expectation above $2.55$, while a fixed spacelike control preserves separability on sufficiently fine meshes. For a prescribed elastic body, two overlap phase coefficients reproduce the binding terms in a sharp lower bound on the Arnowitt--Deser--Misner energy of time-symmetric data.
 
-The link between these results is a joint measurement. On the uncut region, each overlap in a fixed finite list of probe or mass settings retains the four-wave limit. The same control matrix gives the free graviton covariance above the infrared transition and the curvature generated at second order. Discarding the wave records preserves the source state to the precision required for binding.
+The four-wave limit survives in each overlap with the sources active. One control matrix also gives the free graviton covariance above the infrared transition and the curvature generated at second order. Tracing out the wave records preserves the source ratios through the second binding correction.
 
-A nonlocal spin phase can cancel scattering even as its unitary tends to the identity. Removing the terminal displacement weight can produce asymptotically orthogonal outputs. Whether the ordinary connected fourth derivative still gives the Einstein tree after that removal remains open.
+A nonlocal spin phase can cancel scattering even as its unitary tends to the identity. Removing the terminal displacement weight can give asymptotically orthogonal outputs. Whether the ordinary connected fourth derivative then retains the Einstein limit is open.
 \end{abstract}
 
-\section{Three measurements of a gravitational amplitude}\label{sec:intro}
-Does a spin foam that reproduces a free graviton covariance also give the nonlinear interaction and its effects on matter? A two-point function alone cannot decide this. We test all three predictions on a common preparation of the Lorentzian Engle--Pereira--Rovelli--Livine (EPRL) model.
+\section{One overlap, three measurements}\label{sec:intro}
+Can the same state give both nonlinear graviton scattering and the gravitational interaction of matter? In the Lorentzian Engle--Pereira--Rovelli--Livine (EPRL) model we refine a growing region around a flat reference with a periodic laboratory. We fix the incident spectrum, past boundary prescription and displacement weights before choosing the measurement.
 
-Let $Y_L(j)$ be the outgoing vector at refinement scale $L$ and source setting $j$. We sum over the same exit spins on the bra and ket and form
+Let $Y_L(j)$ be the outgoing vector at refinement scale $L$ and source setting $j$. Weight each history before summing over all admitted exit spins shared by bra and ket. The overlap
 \[
  \mathcal Z_L(j,k)=
- \frac{\langle Y_L(j),Y_L(k)\rangle}{\langle Y_L(0),Y_L(0)\rangle}.
+ \frac{\langle Y_L(j),Y_L(k)\rangle}{\langle Y_L(0),Y_L(0)\rangle}
 \]
-One empty denominator per preparation preserves the relative amplitudes of the probe branches. For scattering we take the logarithm of each entry before combining settings. Mixing settings first can produce a connected fourth even if every individual fourth vanishes.
+preserves relative branch amplitudes because every entry uses the same denominator.
+
+Theorem~\ref{th:jointreturn} (page~\pageref{th:jointreturn}) gives a joint test on the uncut region. For each pair of settings in a fixed finite list of probe or mass controls, the scaled wave derivatives of orders two through four retain their zero-source limits. Take log derivatives at fixed $j,k$. Mixing entries first can create a connected fourth even if every individual fourth vanishes (Section~\ref{sec:four}).
 
 \begin{center}
 \small
@@ -79,9 +81,9 @@ One empty denominator per preparation preserves the relative amplitudes of the p
 \put(222,48){\makebox(0,0){Controlled phases}}
 \put(372,48){\makebox(0,0){Phase and delay}}
 \put(71,38){\makebox(0,-11){$\downarrow$}}\put(222,38){\makebox(0,-11){$\downarrow$}}\put(372,38){\makebox(0,-11){$\downarrow$}}
-\put(71,18){\makebox(0,0){\textbf{A, B. Waves}}}
-\put(222,18){\makebox(0,0){\textbf{C. Probes}}}
-\put(372,18){\makebox(0,0){\textbf{D, E. Energy}}}
+\put(71,18){\makebox(0,0){\textbf{\ref{th:joint}, \ref{th:whole}. Waves}}}
+\put(222,18){\makebox(0,0){\textbf{\ref{th:bell}. Probes}}}
+\put(372,18){\makebox(0,0){\textbf{\ref{th:mass}, \ref{th:delay}. Energy}}}
 \put(71,4){\makebox(0,0){Covariance and scattering}}
 \put(222,4){\makebox(0,0){Entanglement}}
 \put(372,4){\makebox(0,0){Binding and radiation}}
@@ -89,68 +91,16 @@ One empty denominator per preparation preserves the relative amplitudes of the p
 \end{center}
 \newpage
 
-\subsection{What the three measurements share}
-We refine a growing region about a flat reference with a periodic laboratory. We fix the incident spectrum, the past boundary prescription and the displacement weights before choosing the measurements. The sum includes every admitted exit. The displacement weights act on each history before this sum.
-
-\paragraph{The joint test.}
-Proposition~\ref{prop:commonprep} identifies a common preparation. Theorem~\ref{th:jointreturn} on page~\pageref{th:jointreturn} tests it with the sources active. On the uncut pair fix finitely many probe or mass settings, including zero. Insert the same wave marks into each overlap. The second, third and fourth log derivatives retain their limiting values after their respective rescalings. A single control matrix gives all three readings. Tracing out the wave registers preserves the source ratios through the second binding correction. The argument keeps each label until the connected subtraction and takes refinement before the long exposure limit.
-
-\paragraph{Waves.}
-Theorem~\ref{th:joint} compares a direct curvature reading near the collision with a reconstruction in the last layer. Two late electric readings in the laboratory measure scattering. Theorem~\ref{th:whole} removes the strong interior displacement penalty.
-
-\begin{center}
-\setlength{\unitlength}{1pt}
-\small
-\begin{picture}(438,55)
-\put(3,26){\line(1,0){408}}
-\put(35,26){\makebox(0,0){$\bullet$}}\put(124,26){\makebox(0,0){$\bullet$}}\put(210,26){\makebox(0,0){$\bullet$}}
-\put(287,15){\line(0,1){23}}\put(293,15){\line(0,1){23}}\put(299,15){\line(0,1){23}}
-\put(369,26){\makebox(0,0){$\bullet$}}\put(411,19){\line(0,1){14}}
-\put(35,42){\makebox(0,0){Entrance}}
-\put(124,42){\makebox(0,0){Collision}}
-\put(210,42){\makebox(0,0){Electric marks}}
-\put(293,46){\makebox(0,0){Cuts}}
-\put(369,42){\makebox(0,0){Last layer}}
-\put(35,10){\makebox(0,0){$X_1,X_2$}}
-\put(124,10){\makebox(0,0){$O_E$}}
-\put(210,10){\makebox(0,0){$X_3,X_4$}}
-\put(369,10){\makebox(0,0){$O_L$}}
-\put(411,10){\makebox(0,0){Exit}}
-\end{picture}\par
-\small Measurement order for Theorem~\ref{th:joint}. The exit is summed. Distances are schematic.
-\end{center}
-
-\paragraph{Probes.}
-A phase acquired on one history can entangle two probes even as radiation carries information about their settings. For probes a distance $d$ apart, the pulses in Theorem~\ref{th:bell} give a phase $\theta$ and variances $v_i$ satisfying
-\[
- \theta=\frac{3\lambda_1\lambda_2}{\pi\gamma d^5}=\frac\pi4,\qquad
- v_1\le\frac{\pi}{36},\qquad v_2\le\frac{\pi}{900}.
-\]
-The early covariance fixes the noise. The equations at the shared exit also fix the phase. Both survive regional projections at unit spacing (Proposition~\ref{prop:sewnprobe}). Section~\ref{sec:allcuts} shows that the same cuts preserve the Einstein tree for separated waves on the periodic family.
-
-\paragraph{Energy.}
-For mass density $m$, write $M_0=\int m$ and $U=(-\Delta)^{-1}m$. Theorem~\ref{th:mass} matches two separately scaled phase coefficients to the sharp lower bound on Arnowitt--Deser--Misner (ADM) energy through second order in Section~\ref{sec:adm}. For the elastic work in \eqref{eq:elasticenergy} this is
-\[
- M_0-\lambda_{\rm g}\int mU+\lambda_{\rm g}^2 E_2,\qquad
- E_2=2\int mU^2+\min_v\mathcal P_{\rm el}(v).
-\]
-Equation~\eqref{eq:adm} gives the excess for other data. A transverse, trace-free wave of amplitude $\lambda_{\rm g}^{3/2}$ with time-symmetric data $T_0$ changes the second coefficient. Theorem~\ref{th:delay} extracts the sum
-\[
- E_2+\frac1{32}\int|\nabla T_0|^2
-\]
-from seven settings of one external delay. The comparison concerns coefficients as the effective coupling tends to zero. The value of Newton's constant and a finite-coupling continuum limit remain open.
-\newpage
-
-\subsection{The wave measurements}
-Let $K$ be the metric perturbation reconstructed from spins, $X_1,X_2$ the incident labels and $\kappa_n$ the connected derivatives of the normalized return, obtained by differentiating its logarithm. For a curvature reading $O$ put
+\subsection{Three wave measurements}
+Write $K$ for the metric perturbation reconstructed from spins, $X_1,X_2$ for the incident labels and $\kappa_n$ for the order-$n$ log derivative of the normalized return. For a curvature reading $O$ put
 \begin{equation}\label{eq:orders}
  Z(O)=(\sqrt J/h)O,\qquad
  \mathcal D(O)=(\sqrt J/h)\kappa_3(Z(O),X_1,X_2),\qquad
  \varepsilon=h^2/J .
 \end{equation}
-The factor inside $Z$ fixes the fluctuation scale. The outer factor in $\mathcal D$ resolves the curvature generated by the interaction.
+The second derivative measures fluctuations, the third driven curvature and the fourth scattering. The two factors of $\sqrt J/h$ resolve the fluctuation and interaction scales in turn.
 
-Use the scales in \eqref{eq:scales}, fixed admissible real $\gamma\ne0$ and separated packets as in Section~\ref{sec:experiment}. Let $G$ be the Einstein tensor, $\Cur=\Ric'$ the all-lower linearized curvature at the flat metric and $f_i$ the incident waves in \eqref{eq:incident}. Write $F_r(X)=rF(rX)$ for a smooth compact real curvature test. The two readings $O_E,O_L$ of Section~\ref{sec:reading} use spins near the collision and in the last layer, respectively. Superscripts $-$ and $+$ denote bra and ket. The long-wavelength scale is $\mu=L^{-2/5}/(1+\log L)$.
+Use the scales in \eqref{eq:scales}, fixed admissible real $\gamma\ne0$ and separated packets as in Section~\ref{sec:experiment}. Let $G$ be the Einstein tensor, $\Cur=\Ric'$ the all-lower linearized curvature at the flat metric and $f_i$ the incident waves in \eqref{eq:incident}. Write $F_r(X)=rF(rX)$ for a smooth compact real curvature test. Section~\ref{sec:reading} reads $O_E$ near the collision and reconstructs $O_L$ in the last layer. Superscripts $-$ and $+$ denote bra and ket. The long-wavelength scale is $\mu=L^{-2/5}/(1+\log L)$.
 
 \begin{result}[Vacuum fluctuations and interaction on one preparation]\label{th:joint}
 Use the calibrated vacuum of Section~\ref{sec:joint} on the positive-width family of Proposition~\ref{prop:bothcov}, or use the general comparison of Section~\ref{sec:reading} under its hypotheses. For $i,j\in\{E,L\}$ and $0<r,r'\le1$ with $\min(r,r')/\mu\to\infty$,
@@ -177,16 +127,34 @@ Use the single-owner cost and cropped bare detectors of Section~\ref{sec:whole} 
 
 On the embedded family the Gaussian may act only on displacements. Proposition~\ref{prop:zeroweight} and Section~\ref{sec:matrixcost} allow a full matrix of weights on the exit modes.
 \newpage
+\begin{center}
+\setlength{\unitlength}{1pt}
+\small
+\begin{picture}(438,55)
+\put(3,26){\line(1,0){408}}
+\put(35,26){\makebox(0,0){$\bullet$}}\put(124,26){\makebox(0,0){$\bullet$}}\put(210,26){\makebox(0,0){$\bullet$}}
+\put(287,15){\line(0,1){23}}\put(293,15){\line(0,1){23}}\put(299,15){\line(0,1){23}}
+\put(369,26){\makebox(0,0){$\bullet$}}\put(411,19){\line(0,1){14}}
+\put(35,42){\makebox(0,0){Entrance}}
+\put(124,42){\makebox(0,0){Collision}}
+\put(210,42){\makebox(0,0){Electric marks}}
+\put(293,46){\makebox(0,0){Cuts}}
+\put(369,42){\makebox(0,0){Last layer}}
+\put(35,10){\makebox(0,0){$X_1,X_2$}}
+\put(124,10){\makebox(0,0){$O_E$}}
+\put(210,10){\makebox(0,0){$X_3,X_4$}}
+\put(369,10){\makebox(0,0){$O_L$}}
+\put(411,10){\makebox(0,0){Exit}}
+\end{picture}\par
+\small Theorem~\ref{th:joint}. Compare the direct reading $O_E$ with the last-layer reconstruction $O_L$.
+\end{center}
 
-\subsection{Scattering with a smaller incoming state}
-For scattering alone we can omit the low-frequency profiles and remote packet, and set $\lambda=0$ in \eqref{eq:state}. The next two theorems use this simpler preparation. They make no prediction for its vacuum covariance.
+\subsection{Scattering with a simpler incoming state}
+Theorems~\ref{th:one}--\ref{th:many} omit the low-frequency profiles and remote packet and allow $\lambda=0$ in \eqref{eq:state}. They make no prediction for the resulting vacuum covariance.
 
 \begin{theorem}[Incoming excitations and a freely summed exit]\label{th:one}
 Use the return of Section~\ref{sec:experiment} and Inputs~\ref{in:real}--\ref{in:trace} below. For fixed smooth separated transverse traceless packets, $\varepsilon^{-1}K_4\to\E$, including at zero phase correction. The common displacement exchange in the scaled tree is $\slO(L^{-1})$. This rate applies only to that exchange.
 \end{theorem}
-
-The weight enters before summation. The exit is summed without selecting a record to cancel the exchange.
-
 
 \begin{theorem}[Transmission under composition]\label{th:many}
 Assume also the layer hypotheses of Appendix~\ref{sec:layers}. Choose $m\le L^\theta$ distinct integer levels, $0\le\theta<1/2$, with any fixed allocation between the two bands in \eqref{eq:bands}. Use the product's own empty normalization. For $0<\xi<1/2-\theta$, outside a fraction at most
@@ -196,18 +164,18 @@ Assume also the layer hypotheses of Appendix~\ref{sec:layers}. Choose $m\le L^\t
 of these placements, the product satisfies the same limit. At each early cut the incident dependence factors through a state of the cut and its rim. With the additional free tests in Proposition~\ref{prop:rank}, this state carries at least $d+1$ independent columns for any fixed admitted list of $d$ orthonormal incident modes and the vacuum.
 \end{theorem}
 
-\paragraph{A measurement consequence.}
-With coherent control, two tags and two three-level probes give $K_4$ exactly at finite mesh size (Appendix~\ref{sec:cohref}). With real positions, Theorem~\ref{th:position} uses ten strengths under Input~\ref{in:probe}. Proposition~\ref{prop:leak} bounds the optimal recovery error within a factor of two given the full record and purified output.
+The fraction counts finite subsets. It gives no guarantee for a prescribed cut. We write $X\slk Y$ for $|X|\le C_\delta L^\delta Y$ for each sufficiently small fixed $\delta>0$, and similarly for $\slO$. Rapid errors are $O(L^{-N})$ for every fixed $N$.
 
-In all estimates $X\slk Y$ means $|X|\le C_\delta L^\delta Y$ for each sufficiently small fixed $\delta>0$. We use $\slO$ in the same sense. Rapid errors are $O(L^{-N})$ for every fixed $N$. For Theorem~\ref{th:many} the fraction in \eqref{eq:exception} uses finite subset counting. It supplies no guarantee for a prescribed cut. In particular there is no statistical confidence assumption on the choice of levels.
+\paragraph{Readout.}
+Two coherent tags and two three-level probes recover $K_4$ exactly at finite mesh size (Appendix~\ref{sec:cohref}). For real positions Theorem~\ref{th:position} uses ten strengths under Input~\ref{in:probe}. With the full record and purified output, Proposition~\ref{prop:leak} bounds the optimal recovery error within a factor of two.
 
 \paragraph{Relation to earlier work.}
-The Lorentzian vertex, geometric phase and spinor representation follow \cite{eprl,barrett,han}. Bianchi and Ding \cite{bianchi} compared the Lorentzian two-point function with Regge calculus at large spin and small Immirzi parameter. Rovelli and Zhang \cite{rovelli} examined a Euclidean three-point function. Here $\gamma$ stays fixed. We test a complex curvature covariance together with a mixed nonlinear response on a growing Lorentzian region. For the semiclassical Einstein equations and refinement of spin foams see \cite{continuum,review}.
+We use the Lorentzian vertex, geometric phase and spinor representation of \cite{eprl,barrett,han}. Bianchi and Ding \cite{bianchi} compared the Lorentzian two-point function with Regge calculus at large spin and small Immirzi parameter. Rovelli and Zhang \cite{rovelli} studied a Euclidean three-point function. Here $\gamma$ stays fixed as the Lorentzian region grows. For semiclassical Einstein equations and refinement see \cite{continuum,review}.
 
-We use the geometry, local reconstruction and signed integration estimates of \prev{}. That paper fixed record means or combined readings on two histories. Here two derivatives act on the incident state and both late electric readings act on the ket. The exit sum and the changed weights require a new comparison.
+Our earlier comparison \prev{} fixed record means or combined readings on two histories. We retain its geometry, local reconstruction and signed estimates. Two derivatives now act on the incoming state and both late readings on the ket. The new comparison must control the exit sum with the changed weights.
 
-\paragraph{Guide to the proofs.}
-The main argument ends on page~\pageref{sec:scope}. For the common experiment, follow the waves in Sections~\ref{sec:experiment}--\ref{sec:whole}, the probes in Section~\ref{sec:probes} and the energy measurements in Sections~\ref{sec:mass}--\ref{sec:delay}. Appendix~\ref{sec:commonprep} identifies the same metric for these tests. Appendix~\ref{sec:noextra} fixes the preparation and Appendix~\ref{sec:jointreturn} proves the joint measurement. The simpler state above has a separate proof in Appendices~\ref{sec:trace}--\ref{sec:state}.
+\paragraph{Proof guide.}
+Sections~\ref{sec:experiment}--\ref{sec:whole} treat waves, Section~\ref{sec:probes} the probes and Sections~\ref{sec:mass}--\ref{sec:delay} energy. For the common experiment follow Proposition~\ref{prop:commonprep} (metric), Proposition~\ref{prop:noextra} (preparation) and Theorem~\ref{th:jointreturn} (joint measurement). Appendices~\ref{sec:trace}--\ref{sec:state} treat the simpler state. The table on page~\pageref{sec:scope} compares the hypotheses.
 \newpage
 \input{experiment}
 \input{joint}
