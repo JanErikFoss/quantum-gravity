@@ -124,7 +124,7 @@ The entry sweep in \prev{}, Lemma~11, uses no future step. Rigidity and local re
 On the broad count of Proposition~\ref{prop:counted}, conditioning on the same residues on disjoint triangles with free vertices preserves the \emph{ordinary} scaled fourth of \eqref{eq:moment} to exponentially small error for $2\le q\le J/P^{1001}$. Its value remains unknown. For the selector $S$ put $B=SC_{\rm out}$. The one-vertex construction on disjoint faces gives a bounded simultaneous right inverse by bounded incidence. Use $Z=(BB^\top)^{-1/2}S$. For centered integer frequencies $k\ne0$, put $t=2\pi J(BB^\top)^{1/2}k/q$. Then $\|t\|\gtrsim J/q$ and $\|Z^\top t\|_\infty\le\pi J$. On each parity translate the integer-part character differs by a constant phase from the character estimated above. The bound holds on each translate before summation with the full empty denominator. Fourier inversion, empty division in the selected sector and products of four moments cost at most $\exp(O(P^{20}\log P))$, absorbed by the error. This comparison leaves the low frequencies uncontrolled.
 
 \subsection{A test for the interaction on the full count}\label{sec:pooled}
-The ordinary fourth depends on cancellations across the free motions. The \href{https://github.com/JanErikFoss/quantum-gravity/blob/2bd45b7d69efd3693f409e42977a740003c124d5/papers/graviton-scattering-probe-entanglement-and-binding-energy/supplement/response_checks.jl}{companion calculations} check finite identities in this appendix. Section~\ref{sec:broadtube} gives sufficient conditions for the next input.
+The ordinary fourth depends on cancellations across the free motions. The \href{https://github.com/JanErikFoss/quantum-gravity/blob/b6597245fb0a0bbef3f681e0b2fc7bfe8e2af20d/papers/graviton-scattering-probe-entanglement-and-binding-energy/supplement/response_checks.jl}{companion calculations} check finite identities in this appendix. Section~\ref{sec:broadtube} gives sufficient conditions for the next input.
 
 \begin{inputest}[Expansion with a free common displacement]\label{in:moving}
 Fix the unrounded geometry, profile, plateau functions and mark germs at each $P$. Let $J_0=P^{4000}$, $J_0\le J\le2J_0$, $\theta=J^{-1/2}$ and let $q$ be the bounded rounding errors on the common integer rim in spin units. For the return with $Y_0$ on both sides, require a transverse expansion on the entire admitted family of flat developments at fixed $d$. Write $\pi$ for its normalized leading empty volume, including apertures, Jacobian and regular determinant. Use commuting sources $s_i$ with $s_i^2=0$ for the four insertions in \eqref{eq:moment}. After removing one source-independent factor, write the \emph{unnormalized} moment polynomial as
@@ -206,3 +206,29 @@ By the Fourier argument above, $(J/N,q(J))$ tends to uniform product measure on 
 If the coefficient norm stays above a positive constant on a subsequence, divide by it and extract a nonzero limiting polynomial. Its zeros have measure zero, ruling out test two by the closed strip argument above.
 
 For test one form rows $(x,1,(q_i),(q_iq_j)_{i\le j})$. The nodes $0,\pm e_i/4,(e_i+e_j)/4$ for $i<j$ determine every quadratic. A bounded block starting at $N$ hits small fixed neighborhoods of all nodes by the uniform geometric sum estimate. Express the quadratic row at $N$ in this nearby basis. Replace the row of largest absolute coefficient by it. The determinant retains a factor at least $1/d$ since the coefficients sum to one. Adding $2N$ separates the slope since the lower $x$ values are $1+O(N^{-1})$. The full inverse is uniformly bounded. Thus test one also forces vanishing coefficients, giving test three and hence both others. Under Section~\ref{sec:ordinarycontrast}, solving on $JV_2/h^2$ instead recovers $A$ alone to $O(P^{-10})$.
+
+\clearpage
+\paragraph{Why the quadratic rim term disappears on the wave family.}
+Under the joint hypotheses of Section~\ref{sec:pairorders}, keep the original crops with rim clearance, real flat centers and fixed gauges. Uniformly for bounded rim errors, the homogeneous quadratic part satisfies
+\[
+ H_2(q)/h^2=\slO(P^{-11/3}).
+\]
+Thus the preceding nearest test for $S$ needs just $r+2$ scales. Use the affine nodes $0,e_i/4$ in the same determinant argument. A linear rounding effect may remain.
+
+\emph{The missing angles.}
+Before the clamped charges let $G$ be the negative Hessian at one center and $R$ its regular section inverse. Let $Kx$ be the variation of the paired log phase gradient on the fixed rim spins. These rows are purely imaginary, local and bounded in counting norm. Indeed the aligned real wedge log has zero differential, the past samples vanish in this collar and shared endpoint phases cancel. Thus $K$ kills paired developments. On a fixed enlarged collar, with $\Lambda$ the real cell alignment rows,
+\[
+ \|Kx\|\lesssim\|\Lambda x\|+\|(Gx)_{\rm collar}\|.
+\]
+Use all raw rows in a sufficiently wide fixed collar. As in \prev{}, Appendix D, reconstruct lengths from alignment and the frame and projective rows. These equations split on complex variations since their real Hessian parts are controlled by alignment. Shared tuples give consistent lengths. At the past the tuple normals are fixed here. Closure fixes area ratios. A fixed rim area sets the scale, propagated through shared faces along bounded chains. Thus the past spin variations and their real packet rows cost the same error. Clamp the past and keep common future lengths. All errors cost the right side by bounded local inverses and overlap. Nonrim spin equations now bound the difference of hinge angles, including the two open ends with opposite signs, since $\gamma\ne0$. The difference metric has zero tangential traces on both caps. Extend by zero. At each rim edge the conormals weighted by the linearized angles sum to zero by the linearized Bianchi identity, including the open hinges. The two rim conormals are independent by the palette choice, so both missing angles have the same bound. Their signed variations give $Kx$ up to the reconstruction error. This argument is local and persists at nearby real developments.
+
+For $x=RK^\top q$ we have $Gx=K^\top q$ since $K$ kills the kernel. With $p^2=\Re(x^*Gx)$ we have $\|\Lambda x\|\lesssim p$ and $p^2\le\|q\|\|Kx\|$. Thus $\|Kx\|\lesssim\|q\|$. For $y_i=Rm_i'$ the raw forcing vanishes near the rim. The alignment bound $\slO(P^{-9/2})$ persists there since Section~\ref{sec:pairorders} transports the residual to $U_1(I+NA)^{-1}(b_i+Na_i)$ with bounded factors and $a_i=\slO(P^{-5})$ by Cauchy on the larger disk.
+
+\emph{Pooling.}
+At quadratic order in $q$ only the Gaussian shift matters. In the exponent after integration at each center it gives $\theta\sum_i s_i a_i^q+\theta^2 c$ with $a_i^q=q^\top Ky_i$ and $2c=q^\top KRK^\top q$. The bare phase is linear in rim spins. Their shift $\theta^2q$ enters the density at order two only linearly. Neither mark nor clamp introduces a direct rim term in coordinates holding the readings fixed, since null lifts kill mark gradients and $K$. As $\|q\|=O(M)$, we get $a_i^q=\slO(P^{1/2})$, $c=O(P^{10})$.
+
+Taking the log after pooling gives, with $[X,Y,Z]=\pi[(X-\pi X)(Y-\pi Y)(Z-\pi Z)]$,
+\[
+ H_2=\sum_{ij|kl}[c,B_{ij},B_{kl}]+\sum_{ij}[a_i^q,a_j^q,B_{kl}].
+\]
+Indeed the two rim insertions use either one scalar or two singletons, leaving two pairs or one. Each centered pair costs $\slO(P^{-14})$ by Section~\ref{sec:pairorders}. The three and six terms cost $\slO(P^{-18})$ and $\slO(P^{-13})$, respectively, proving the claim.
