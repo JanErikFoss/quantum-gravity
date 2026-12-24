@@ -13,7 +13,7 @@ Uniformly on compact real strength sets, $|Z_{uv}(0)|$ stays bounded away from z
 \begin{equation}\label{eq:activesource}
  \kappa_l(u,v)-\kappa_l(0,0)=O(R^{1-l}),\qquad R=P^{a-280}.
 \end{equation}
-Thus each entry retains the covariance, driven response and Einstein four-wave limit. With the reference of Section~\ref{sec:cohref} and polynomial $N\ge\sqrt J P^{27}$, one density matrix gives each fourth and all source overlaps. Even after tracing out the wave registers, ratios to the empty entry corrected for the control amplitudes give the overlaps to relative error $o(\delta_*)$.
+Thus each entry retains the covariance, driven response and Einstein four-wave limit. One coherent control matrix can give all three orders for one quartet and any fixed finite list of allowed real curvature tests, as well as the source overlaps. After tracing out the wave registers, ratios to the empty entry corrected for the control amplitudes still give the overlaps to relative error $o(\delta_*)$. The construction below permits $N=P^{a/2+130}$ with a real cutoff on the encoded marks.
 \end{result}
 
 \paragraph{Lower bound.}
@@ -42,15 +42,43 @@ Let $A,B$ denote orders one and two in the exponent after the shift. They have t
 \]
 Centering removes every pure source cubic. Hence the log through these orders has source degrees at most two, three and four respectively, starting with the Gaussian. No Gaussian assumption on the window is used. Taking $l$ ordinary derivatives leaves no dependence on $\theta$ through order $l-2$. The tail from order three costs $O(R^{-3})$. This proves \eqref{eq:activesource}. After the three rescalings the changes are $O(P^{-620}),O(P^{-335}),O(P^{-50})$. For the terminal plateau apply Section~\ref{sec:plateau} to the phase with each product of marks. The same difference bounds cover eight marks after squaring. The common scalar cancels.
 
-\paragraph{Coherent measurement.}
-Use Appendix~\ref{sec:cohref} and a control with fixed nonzero amplitudes $c_v$. In the normalized output $\rho$ the entry $\rho[(v,0),(u,0)]$ is proportional to $c_v\overline c_u Z_{uv}(0)/4$ with one common scalar. It gives the overlap by comparison with the empty pair. In the square-zero variables of that appendix,
-\[
- \kappa_4(u,v)=N^4[t_1t_2t_3t_4]\log
- \sum_I t_I\,\frac{\rho[(v,I),(u,0)]}{\rho[(v,0),(u,0)]}.
-\]
-Summing all wave outcomes inserts $W$ of Appendix~\ref{sec:cohref}. Its log starts at order two and costs $O(R^{-2})=o(\delta_*)$ in the completed expansion. The bounded factors and analytic roots preserve the exclusions. Thus the zero-label block has probability tending to $1/4$ among returns. Selecting four equal-amplitude tidal labels gives the Bell block. Since $R^{-2}=o(\delta_*)$, even the seven-setting log retains its limit after division. Repeated measurements and the precision of Appendix~\ref{sec:cohref} are still needed.
+\paragraph{Joint use of the bounds.}
+Take $n$ real curvature readings $Z_j$ of \eqref{eq:orders}, using the vacuum range of \eqref{eq:covmain} for pairs and the driven range of \eqref{eq:thirdmain} for triples. On each history their gradients kill the clamped lifts by the linearized curvature of a strain. Their real extensions satisfy the same germ bounds. In the preceding proof the curvature variables enter only as ordinary derivatives. Thus one may take any needed subset of a pair, triple or quartet on its indicated histories. No modulus estimate for an exponentiated curvature reading is needed here.
 
-Keep source labels separate. Averaging $\exp(\pm\sum_i t_i)$ before taking the log gives fourth derivative $-2$ although both separate fourths vanish. Lower mixed derivatives need not vanish.
+In particular $R^{-2}/\delta_*=P^{560-a+24/5}\sqrt{1+\log L}\to0$ at both spin powers. Use the same fixed windows and source list for these comparisons before taking any long exposure limit. Keep source labels separate. Averaging $\exp(\pm\sum_i t_i)$ before taking the log gives fourth derivative $-2$ although both separate fourths vanish. Lower mixed derivatives need not vanish.
+
+\clearpage
+\paragraph{One coherent measurement of all three orders.}
+Use Section~\ref{sec:cohref} with known fixed nonzero control amplitudes $c_v$. Replace the signal level of meter 3 by $n+1$ levels. On each real history write
+\[
+ d=(X_3,Z_1,\ldots,Z_n)^\top/N,\qquad b_d=\sqrt{1-d^*d}.
+\]
+Here and below use the encoded readings. Keep the reference level untouched. On the signals and last level apply
+\[
+ \begin{pmatrix}I-dd^*/(1+b_d)&d\\-d^*&b_d\end{pmatrix}.
+\]
+This is unitary by $d^*d=1-b_d^2$. Its last column supplies all signals coherently before the spin sum. Retain the incident tags and meter 4.
+
+For each requested cumulant take subsets $I$ on the ket and $H$ on the bra, using separate slots even for the same curvature reading. No required moment needs two signals of meter 3 on one history. With $0$ the all-reference label the normalized entry $\rho[(v,0),(u,0)]$ is proportional to $c_v\overline c_u Z_{uv}(0)/4$ with a common scalar. Hence the moment divided by its own unmarked overlap is exactly
+\[
+ N^{|I|+|H|}\frac{\rho[(v,I),(u,H)]}{\rho[(v,0),(u,0)]}.
+\]
+Take the mixed log by the square-zero rule. Repeated tomography with absolute entry errors $o(\varepsilon/N^4)$ suffices by the denominator bound below.
+
+\emph{Range and precision.}
+Keep polynomial $N\ge\sqrt J P^{27}$ as before, or use $N=P^{a/2+130}$. For the smaller choice taper each spin reading by a fixed Gevrey-two cutoff of its squared modulus divided by $P^{500}$, one through one and zero from four. Thus $\|d\|,|x_4|\le1/2$ eventually. The cutoff and the roots obey the real difference bounds of Section~\ref{sec:onegate} by composition on the bounded transition ranges. The cutoff is one through spin norm $P^{126}/\sqrt J$, so the original moments agree up to exponentially small errors. This taper acts only on meter signals. Neither the incident tags nor the source phases change.
+
+In the trace weight $W$ replace the third signal product by $(d^-)^*d^+$ and the corresponding roots by $b_d^\pm$. Continue conjugate coefficients separately. The real cutoff is inactive throughout the inner ball. At the first generating radius $P^{200}$ each normalized argument costs $O(P^{26+204+200}/N)=o(1)$. In the final completion for the trace use the smaller radius $T=P^{a/2+10}<R$. Now the cost is $O(P^{26+85}T/N)=o(1)$. Thus $W-1$ starts at order two with bounded generating function. Cauchy and the same moment estimates give relative trace error
+\[
+ O(T^{-2})=O(P^{-a-20})=o(\delta_*).
+\]
+For the terminal plateau transfer each meter component separately as in Section~\ref{sec:plateau}. Through $|t|\le P^9$ the upper bound there uses sampled radius $P^{91}$, still giving $P^{26+91}T/N=o(1)$. Only a polynomial bound is needed before the Fourier tail estimate. The common scalar cancels.
+
+Let $\rho_S$ be the normalized control matrix without the wave registers and $\rho_{\rm red}$ the state after tracing them out in this experiment. The number of labels is fixed and the reference diagonal sum stays bounded below in empty units. Thus the entrywise estimate survives normalization and gives
+\[
+ \|\rho_{\rm red}-\rho_S\|_1=O(P^{-a-20}).
+\]
+The reference block has probability tending to $1/4$ among returns. Every reference entry stays bounded away from zero for fixed nonzero amplitudes. Four equal tidal amplitudes give the Bell block after restriction and normalization. The error also disappears in the seven-setting log after scaling.
 
 \clearpage
 \subsection{The complex fourth from real phases at fixed strength}\label{sec:phasefour}
