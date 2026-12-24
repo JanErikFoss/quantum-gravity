@@ -718,3 +718,49 @@ Since $4P^{26-75}\ll P^{-46}$, these tests on the gate retain the $P^{75}$ exit 
  D_0\nu(a)=\pi(a+\theta^2 L_{\varnothing,2}a)+O(P^{-6000}\|a\|).
 \]
 Substitute the smoothed $a_I$. The reader term cancels, leaving exactly the ordinary coefficients through order two. Odd tails start at $O(P^{240-5460})$. Thus even after undoing smoothing, $\nu(a_I)=U_I+O(P^{-5100})$. Pool before taking the log, using $1$ for the empty slot. The scaled fourth error is $O(P^{320+4010-5100})$ by disjoint indices. With exact model data, $C P^{8700}/\eta$ independent empty samples suffice for error $O(P^{-20})$ except with probability $\eta$, by Chebyshev at precision $P^{-4350}$ on each bounded $\chi a_I/P^{80|I|}$.
+
+\clearpage
+\paragraph{Scale and rim dependence from two empty exit laws.}
+Under the same uniform estimates and unrounded model, one empty law gives changes with the rim. The endpoint laws also give $J_0V/h^2$ in \eqref{eq:pooled}, even with unrelated bounded rounding errors. Supply phase derivatives through three, marks through two and first density derivatives along the moving family. The absolute offset can still differ as in Section~\ref{sec:ordinarycontrast}.
+
+\emph{Calculation.}
+Observe $\nu$ at $(J,q)$. For target error $r$ put $\Delta_r L=L^r-L^0$, using the preceding operators at $r$ and formal zero. Set $b=\nu(B)$ on nonempty even slots and
+\[
+ \begin{aligned}
+ \rho_r&=\nu(\Delta_r L_{\varnothing,2}1),\qquad
+ a_I(r)=\nu(L^r_{I,1}1) \quad (|I|\text{ odd}),\\
+ c_I(r)&=\nu(\Delta_r L_{I,2}1)-b_I\rho_r,\qquad
+ d_I(q)=\nu(\Delta_q L_{\varnothing,2}B_I)-b_I\rho_q \quad (|I|\text{ even}).
+ \end{aligned}
+\]
+Use complementary indices and $D(b,c)=W'(b)c$, where
+\[
+ W(b)=b_{1234}-\sum_{ij|kl}b_{ij}b_{kl},\qquad
+ Q(b,a)=2\sum_{i<j}a_i a_j b_{kl}-\sum_i a_i a_{jkl}.
+\]
+Compute
+\[
+ X_J=\frac{J W(b)-D(b,d(q))}{h^2},\qquad
+ Y_r=\frac{D(b,c(r))+Q(b,a(r))}{h^2}.
+\]
+Then $X_{2J_0}-X_{J_0}=J_0V/h^2+o(1)$ and $Y_r-Y_{r'}=(H(r)-H(r'))/h^2+o(1)$ using either law for $Y$. Thus half the difference at $r,-r$ isolates the linear term. Only $X$ needs a derivative of the reader. Apply the predictions to admissible settings.
+
+\emph{Derivative orders.}
+A rim increment costs $\tau^2$. At order two this permits at most two additional fluctuations in the phase divided by $\tau^2$, one in each divided mark and none in the density. In $d$ the second derivative on two first reader shifts cancels. Keep the first derivative on the rim shift and the cross with the first weight correction. Differentiating $B_I$ uses one derivative of the inverse.
+
+\emph{Proof.}
+Replace $\nu$ by $\pi$ under bars. Set $d_I^0=\pi(L^0_{\varnothing,2}B_I)-\bar b_I\pi(L^0_{\varnothing,2}1)$. The preceding empty expansion and division give
+\[
+ b=\bar b+J^{-1}(d^0+\bar d(q))+O(P^{-5500}).
+\]
+Here $B$ costs $P^{320}$ and each second order adds at most $P^{360}$. Thus $h^2X_J=JV+D(\bar b,d^0)+o(h^2)$ since $W(\bar b)=V$. For the ordinary moments the change in the normalized even coefficient is $\bar c_I(r)$ relative to zero error. The odd coefficient is $\bar a_I(r)$. Taking the mixed log gives $H(r)=D(\bar b,\bar c(r))+Q(\bar b,\bar a(r))$ plus a constant. Outside $J W$ each factor costs at most $P^{680}$ and removing a bar gains $P^{-3640}$ on this bound. Both differences thus have error $O(P^{-700})$ after scaling.
+
+\emph{Independent shifts.}
+Under the quadratic bound of Section~\ref{sec:nearestpalette}, allow every independent unit shift of the nearest integers, including simultaneous shifts. Put $\ell_f=(Y_{e_f}-Y_{-e_f})/2$ for each rim face. Uniform insensitivity of $S$ to scale and rounding is equivalent to
+\[
+ |X_{2J_0}-X_{J_0}|+\sum_f|\ell_f|\longrightarrow0 .
+\]
+Indeed $O(M^2)$ errors still sum to $o(1)$. Align signs on the real or imaginary parts to detect at least half the sum, then compare endpoints. The converse follows by affinity.
+
+\emph{Why cubic data matter.}
+Take $u\sim\pi$ uniform on $[-1,1]$ and four independent standard normals $x_i$, independent of $u$. Read $u$, mark $x_i$ and weight by $\exp[\ii\theta u(\pm h^2 x_1x_2x_3+q x_4)]$. Integrating $x_1,x_4$ gives the same positive empty law for either sign. Proper mixed moments vanish after averaging by symmetry. The first surviving term gives $S=\mp q\,\pi(u^2)+o(1)$ by Gaussian moments. This example concerns local integrals only.
