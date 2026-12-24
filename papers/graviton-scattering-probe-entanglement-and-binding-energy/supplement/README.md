@@ -352,6 +352,62 @@ The [calibration file](calibration_checks.jl) extracts the two relevant test set
 
 For Appendix AC start with `shell_cut.jl` and `transverse_cut.jl` for the cut and the seven controls. Follow `length_cut.jl` for the quotient by length variations. Use `exterior_separation.jl` and `stationary_exterior_jets.jl` for the fifteen exterior phases, in the order used by the tests. Use `exterior_filter.jl` for the continuous support test. Its polynomial examples check the action of the operator. The required support inequality for a physical placement integral is open. The last test uses `placement_boundary.jl` to distinguish the projected inverse from the weight of the full determinant. The modular calculations work at both signs of 37/100 and prime 1000003. They test algebraic nonvanishing on the indicated chart under valid specialization. They do not determine a real integration cycle, choose determinant phases or exclude other placements. The calibration tests check finite identities. The uniform signed estimates and common preparation hypotheses in AB.4 require analytical control.
 
+## The complex fourth from fixed real phases in Appendix AF
+
+Save as `phase_fourth.jl` and run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes phase_fourth.jl` with Julia 1.12.3. Research R3061 at `d42a13f0f07583dd37129d38430a6a679c433bb7` gives the same 77 checks. Supply complex ket-row entries divided by the known control amplitudes. The 81 entries may share an arbitrary nonzero complex multiplier. The four winding tests use 256-bit arithmetic, with signals much larger than those in the spin limit. For actual data the absolute input and arithmetic errors must be controlled against the target signal. The final example shows why this formula only estimates the derivative asymptotically.
+
+~~~julia
+using Test
+
+# z maps a four-tuple of settings (0 off, 1 real, 2 imaginary)
+# to the corresponding return with known control coefficients removed.
+function phase_fourth(z)
+    total = zero(z((0,0,0,0)))
+    for c in Iterators.product(ntuple(_->1:2, 4)...)
+        product = one(total)
+        for mask in 0:15
+            a = ntuple(j->isodd(mask >> (j-1)) ? c[j] : 0, 4)
+            value = z(a)
+            iszero(value) && throw(ArgumentError("zero return"))
+            product *= iseven(count_ones(mask)) ? value : inv(value)
+        end
+        total += im^count(==(2),c) * log(product)
+    end
+    total
+end
+
+@testset "Four real phases at fixed strength" begin
+    settings = collect(Iterators.product(ntuple(_->0:2, 4)...))
+    @test length(unique(settings)) == 81
+    for p in Iterators.product(ntuple(_->0:4,4)...)
+        sum(p) <= 4 || continue
+        answer = sum((-1)^count(iszero,x) * prod(x.^p)
+                     for x in Iterators.product(ntuple(_->0:1,4)...))
+        @test answer == Int(all(==(1),p))
+    end
+    # An example with many windings and a common complex scalar.
+    # This uses a much larger signal than the asymptotic spin experiment.
+    setprecision(BigFloat, 256) do
+        for k in 1:4
+            delta = big(2.0)^(-20k)
+            b = (2+im, -1+2im, 1-3im, 3+im)
+            table = Dict{NTuple{4,Int},Complex{BigFloat}}()
+            for a in settings
+                u = sum((j+k)*a[j] for j in 1:4)
+                w = prod(a[j]==1 ? real(b[j]) : a[j]==2 ? imag(b[j]) : 0 for j in 1:4)
+                exponent = im*BigFloat(21)*u^3 - BigFloat(u)/1000 + delta*w
+                table[a] = (big(2)+im)*exp(exponent)
+            end
+            @test abs(phase_fourth(a->table[a])/delta - prod(b)) < big"1e-39"
+        end
+    end
+    @test_throws ArgumentError phase_fourth(a->all(iszero,a) ? 0im : 1im)
+    # A term with a repeated label survives beyond degree four.
+    @test sum((-1)^count(iszero,x)*x[1]^2*prod(x[2:end])
+              for x in Iterators.product(ntuple(_->0:1,4)...)) == 1
+end
+~~~
+
 ## Scattering with active probe and mass controls in Appendix AF
 
 Save as `joint_return.jl` and run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes joint_return.jl` with Julia 1.12.3. The 203 exact checks accompany R3059 at `2445f5fa11f536135fb44005f1b7b15e4da3683d`. They compare log coefficients after a shift with a non-Gaussian variable present, exhibit a change at the next order, and test all sixteen subsets of the four marks in nine complex control entries. The meter trace uses the unused third levels. The final inequalities check both spin powers. The program tests algebra and scale arithmetic. The proof supplies the uniform estimates on the original histories.
