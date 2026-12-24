@@ -214,3 +214,29 @@ For example, if the compact tie vectors are real and avoid zero, take $q(u)=1-\a
 
 \paragraph{Scope.}
 The operator tests concern leading functions with exact phase information. A second copy of the same matrix can contribute the opposite coefficient. The supporting inequality, multiplicities, singular sectors and the representation of the whole real support require independent control. No assertion about the unmodified amplitude at zero source or a continuum refinement law follows.
+
+\clearpage
+\subsection{The incident packet bounds the exterior response}\label{sec:packetbound}
+
+One constant in \eqref{eq:globalfilter} can be fixed without estimating a small eigenvalue of the full Hessian. In the doubled spin fluctuations $\xi$ the packet factor is $\exp(-|\xi|^2/8)$. Let $H$ be the symmetric negative log Hessian on a nonsingular real normal slice and let $E^\top$ read the fifteen selected components of $\xi$. At a real aligned maximum of the moduli of the remaining coherent factors, their negative real Hessians and the unused packet precision are positive semidefinite. Thus, with $*$ denoting conjugate transpose,
+\[
+ T=H^{-1}E,\qquad A=E^\top T,\qquad
+ R=\tfrac12(H+H^*)-\tfrac14 EE^\top\ge0 .
+\]
+\begin{proposition}[Packet bound and regular boundaries]\label{prop:packetbound}
+One has $\|A-2I\|\le2$ in operator norm. Thus $\Lambda=4$ suffices in \eqref{eq:globalfilter} for differences of these blocks. On finitely many regular algebraic four-dimensional charts as specified below, an exterior differential operator can suppress every polynomial Gaussian prefactor of bounded degree to any prescribed positive integer order at the chart boundaries while retaining nonzero leading symbol at a generic selected direction.
+\end{proposition}
+\begin{proof}
+Since $E$ is real, multiplying by $T^*$ and $T$ gives
+\[
+ \tfrac12(A+A^*)=\tfrac14 A^*A+T^*RT,\qquad
+ I-(I-A/2)^*(I-A/2)=T^*RT .
+\]
+This proves the bound. A decoupled block $\ii\epsilon$ of $H$ invisible to $E$ can still make the full inverse and determinant weight unbounded as $\epsilon\to0$.
+
+Take bounded chart coordinates, compactifying infinite placements if necessary. Require $A$ and a positive exhaustion function $0<r\le1$ algebraic over these coordinates, with $\{r\ge\delta\}$ compact in each chart for every $\delta>0$. The affine closure of $(A,r)$ has dimension at most four. On each component generated from $r\ne0$ the slice $r=0$ has dimension at most three. Its projected graphs, closed in the projective Lagrangian Grassmannian, therefore give an allowed competing family in Proposition~\ref{prop:extsep}. The packet bound ensures that every sequence escaping the charts has a subsequential limiting matrix in this family.
+
+Apply the operator constructed in that proof through the given prefactor degree. After removing the Gaussian all resulting coefficients are polynomials in $A$ vanishing on the slice. In the coordinate ring of the closure its vanishing ideal $I_0$ satisfies $I_0^l\subset(r)$ for some $l$ by the Nullstellensatz and finite generation. Apply another such operator covering the new polynomial degree. It differentiates only the sources, so the new coefficients lie in $I_0^2$. After $lM$ steps they are $r^M$ times polynomials in bounded arguments. Take a common $l$ across the charts. Leading symbols multiply and remain nonzero at the selected direction.
+\end{proof}
+
+In particular, for mixtures on $r\le\delta$ of coefficient variation $O(\delta^{-b})$, choosing $M>b$ forces the filtered response to zero locally uniformly in the sources. On bounded charts a regular density of size $O(r^{-b})$ is likewise integrable after filtering. This controls regular terms under a polynomial cost assumption. A singular contribution with a new scaling law needs its own analysis. No exchange of the large-spin limit and removal of a placement cutoff has been used.

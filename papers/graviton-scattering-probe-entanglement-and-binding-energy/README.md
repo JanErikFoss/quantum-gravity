@@ -1,6 +1,6 @@
 # Graviton Scattering, Probe Entanglement and Binding Energy in Lorentzian EPRL Spin Foams
 
-Jan Erik Sola Foss · 24 December 2026 · 157 pages · Draft for mathematical review
+Jan Erik Sola Foss · 24 December 2026 · 158 pages · Draft for mathematical review
 
 **[Read the manuscript](graviton-scattering-probe-entanglement-and-binding-energy-in-lorentzian-eprl-spin-foams.pdf)** · [Review guide](supplement/review.md) · [Reproduce the checks](supplement/README.md) · [LaTeX](supplement/latex/graviton-scattering-probe-entanglement-and-binding-energy-in-lorentzian-eprl-spin-foams.tex)
 
@@ -52,6 +52,7 @@ On the embedded mesh family, a single incoming state works for the wave, Bell an
 | 149–151 | What can a single subdivision tell us about edge lengths? | Proposition 44 gives nine constraints even with the old interior length free. Under Input 10, Proposition 45 resolves seven remote curvature variations on readings that violate those constraints. |
 | 151–153 | Can distant placements cancel the finite response? | Proposition 46 separates finitely many small patches with distinct central matrices from regular angular mixtures, using fifteen exterior phase controls. |
 | 153–156 | What if a continuum of placements shares a phase value? | Proposition 47 isolates the selected density under a global supporting inequality and a uniqueness test. Equation (AC.5) gives another sufficient condition. Neither has been verified on the full physical support. |
+| 157 | Can a nearly singular Hessian make the exterior block arbitrarily large? | Proposition 48 bounds this block using the incident packet. It also controls regular chart boundaries with polynomial growth. Singular contributions with different scaling remain open. |
 
 The common preparation in Appendix X retains the prescribed free spectrum, both quadratures, parallel transport, positive past width, the full curvature grid and the specified geometry and sewing. The key estimate controls the phase change against the actual exit response. The bound on the whole phase alone would be too weak. Appendix W also allows changes to the width outside a subspace chosen for a fixed list of measurements.
 
@@ -59,7 +60,7 @@ Appendix Y delays the entire preparation. Appendix Z tests a time evolution on t
 
 The sources vary across experiments. The probe couplings, material law and clock are prescribed. The Einstein interaction is derived with a positive Gaussian precision on terminal displacements, including the shared exit. Appendices AA and AB keep the interior precision fixed. The single subdivision in Appendix AC tests what exterior measurements can resolve. It supplies no new limit theorem for the growing wave region. Interior displacements remain confined to a shrinking tube in spin ratios. Dynamical vacuum selection, physical unitarity, preparation probability and a finite-coupling continuum limit remain open.
 
-The [fixed supplement](https://github.com/JanErikFoss/quantum-gravity/tree/450dbee46fc3160e7ace6d8f5960d74b7cdad404/papers/graviton-scattering-probe-entanglement-and-binding-energy/supplement) includes the original archive with 98 Julia entry points. Three more in [wave-controls.zip](supplement/wave-controls.zip) cover Appendices S–U. The [replay guide](supplement/README.md) covers the remaining checks, including [signed calibration](supplement/calibration_checks.jl) and [four exterior tests](supplement/exterior-controls.zip) for Appendices AB and AC. The tests check finite calculations and do not certify the asymptotic hypotheses. The [incoming-state manuscript](https://github.com/JanErikFoss/quantum-gravity/tree/d73cda89f36a140a52d60a46bfb16cd2cf7079b0/papers/einstein-four-wave-scattering) is an earlier draft. The [fixed-mean preprint](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-einstein-four-wave-interactionv2) remains separate.
+The [fixed supplement](https://github.com/JanErikFoss/quantum-gravity/tree/3ddbb4367bb07ccb94839aec781c7193f4a18edd/papers/graviton-scattering-probe-entanglement-and-binding-energy/supplement) includes the original archive with 98 Julia entry points. Three more in [wave-controls.zip](supplement/wave-controls.zip) cover Appendices S–U. The [replay guide](supplement/README.md) covers the remaining checks, including [signed calibration](supplement/calibration_checks.jl) and [five exterior tests](supplement/exterior-controls.zip) for Appendices AB and AC. The tests check finite calculations and do not certify the asymptotic hypotheses. The [incoming-state manuscript](https://github.com/JanErikFoss/quantum-gravity/tree/d73cda89f36a140a52d60a46bfb16cd2cf7079b0/papers/einstein-four-wave-scattering) is an earlier draft. The [fixed-mean preprint](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-einstein-four-wave-interactionv2) remains separate.
 
 ## Rebuild the PDF
 
