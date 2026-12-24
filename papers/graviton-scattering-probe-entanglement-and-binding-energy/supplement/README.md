@@ -352,6 +352,56 @@ The [calibration file](calibration_checks.jl) extracts the two relevant test set
 
 For Appendix AC start with `shell_cut.jl` and `transverse_cut.jl` for the cut and the seven controls. Follow `length_cut.jl` for the quotient by length variations. Use `exterior_separation.jl` and `stationary_exterior_jets.jl` for the fifteen exterior phases, in the order used by the tests. Use `exterior_filter.jl` for the continuous support test. Its polynomial examples check the action of the operator. The required support inequality for a physical placement integral is open. The last test uses `placement_boundary.jl` to distinguish the projected inverse from the weight of the full determinant. The modular calculations work at both signs of 37/100 and prime 1000003. They test algebraic nonvanishing on the indicated chart under valid specialization. They do not determine a real integration cycle, choose determinant phases or exclude other placements. The calibration tests check finite identities. The uniform signed estimates and common preparation hypotheses in AB.4 require analytical control.
 
+## ADM energy with matter and waves in Section 10 and Appendix AD
+
+Save this block as `adm_excess.jl` and run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes adm_excess.jl` with Julia 1.12.3. These 1,756 exact checks accompany R3052 at `062c27555fd41d2811b9567521130c7ee8a102fa`. They compute the full quadratic density before imposing the scalar constraint. The transverse scalar and the trace-free tensor must give opposite signs. The last checks concern the dilation in the concentration example. The analytical proof supplies the norm estimates, existence of the exact data and the order of limits.
+
+~~~julia
+using LinearAlgebra, Test
+
+# One Fourier mode. The factor i in each derivative cancels by conjugation.
+function adm_symbols(xi, h)
+    d(i,j,k) = xi[i] * h[j,k]
+    C(i,j,k) = (d(j,i,k) + d(k,i,j) - d(i,j,k)) / 2
+    r = real(sum(C(k,i,l) * conj(C(l,i,k)) - C(k,i,i) * conj(C(l,k,l))
+                 for i in 1:3, k in 1:3, l in 1:3)) / 2
+    s = sum(xi[i]^2 * h[j,j] - xi[i]*xi[j]*h[i,j] for i in 1:3, j in 1:3) / 2
+    return r, s
+end
+
+@testset "ADM quadratic density and linear constraint" begin
+    # Six independent entries. Include complex mixtures to detect cross terms.
+    basis = [Rational{BigInt}.([Int(min(i,j)==u && max(i,j)==v)
+             for i in 1:3, j in 1:3]) for u in 1:3 for v in u:3]
+    for xi in ([0,0,1], [2,-3,6], [-3,5,1], [1,1,0])
+        n = sum(abs2,xi)
+        P = I - (xi * xi') .// n
+        for a in basis, b in basis, z in (1, -1, 2+3im)
+            h = a + z*b
+            tau = tr(P*h)
+            t = P*h*P - tau*P/2
+            r,s = adm_symbols(xi,h)
+            @test iszero(t*xi)
+            @test iszero(tr(t))
+            @test s == n*tau/2
+            @test -r/4 == n*(2sum(abs2,t) - abs2(tau))/64
+        end
+        # Opposite signs, then a pure infinitesimal change of coordinates.
+        e = [1,2,3]
+        t = P*e*e'*P - sum(abs2,P*e)*P/2
+        @test first(adm_symbols(xi,t)) < 0
+        @test first(adm_symbols(xi,P)) == n//4
+        @test all(iszero,adm_symbols(xi,(xi*e' + e*xi') .// 1))
+    end
+    # T_c(x) = c^(1/2) T(cx) in three dimensions, c a perfect square.
+    for b in 2:9
+        c = b^2
+        @test (b*c)^2 // c^3 == 1
+        @test b^2 // c^3 == 1 // c^2
+    end
+end
+~~~
+
 ## Error of the tidal probe channel in Appendix O
 
 Save this block as `tidal_error.jl` and run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes tidal_error.jl`. The 110 checks are from R3049 at `720cbedf3a1cdf425d0a400842471f4e433010c1`. Supply the positive semidefinite Gaussian damping matrix after removing the coherent phase, in sign order ++, +−, −+, −−. The function presumes positivity. It returns the full diamond error and an input probability vector realizing it. The tests use exact rational damping coefficients, with a separate Float64 eigenvalue comparison in 18 cases at absolute tolerance 10⁻¹². The matrix calculations check the optimization given the covariance. They do not establish the covariance or a rate of convergence with mesh size.
