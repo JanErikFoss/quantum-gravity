@@ -146,4 +146,52 @@ end
         @test f(0)==1 && f(1)<=1//L
     end
 end
+
+# Reassembly at a common spin sector.  Integers below denote twice the spin.
+@testset "Common preparation and raw apertures" begin
+    edges = [(i,j) for i in 1:5 for j in i+1:5]
+    stars = [[e for e in edges if v in e] for v in 1:5]
+    @test all(length(s)==4 for s in stars)
+    for edge in edges
+        @test sum(5//2 for s in stars if edge in s)/5 == 1
+    end
+    @test 5//2 - 2 == 1//2  # radial integrability after taking the mean
+    for a in (900,2000)
+        @test 125-a < 200-a < -10
+        @test 44+27+11-100 == -18
+        @test 22-2a < -10
+        @test 2a-55//3 > 0
+    end
+    @test 20 < 41//2 < 22
+
+    # Direct label sums versus sewing with a retained global spin weight.
+    # The spectator p is frozen across the cut. i is the invariant label.
+    admissible(t) = iseven(sum(t)) && 2*maximum(t) <= sum(t)
+    for p in (0,2,4), delta in (-1,1)
+        x = zeros(Complex{Rational{BigInt}},2)
+        y = zero(x)
+        split = zero(x)
+        for n in 0:5, m in 0:5
+            t = (n,m,p,2)
+            admissible(t) || continue
+            lo = max(abs(n-m),abs(p-2))
+            hi = min(n+m,p+2)
+            L = [complex(1+p+i,n-i) for i in lo:2:hi]
+            R = [complex(k+i,delta*m-i) for k in 1:2, i in lo:2:hi]
+            w = (n+1)//(1+(n-m)^2)
+            for (r,i) in enumerate(lo:2:hi), k in 1:2
+                x[k] += w * complex(k+i,delta*m-i) * complex(1+p+i,n-i)
+            end
+            y .+= w .* (R*L)
+            split .+= ((n+1)//((1+n^2)*(1+m^2))) .* (R*L)
+        end
+        @test y == x
+        @test split != x  # a new weight on each side changes the output
+        # Put both supports on the union and keep the mixed return.
+        u = [x[1],x[2],0]
+        v = [0,split[2],split[1]]
+        @test dot(u-v,u-v) == dot(u,u)+dot(v,v)-2*real(dot(u,v))
+        @test dot(-u,-u)==dot(u,u) && real(dot(2u,2u))>0
+    end
+end
 end
