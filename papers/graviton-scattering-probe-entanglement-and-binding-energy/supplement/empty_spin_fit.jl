@@ -156,4 +156,75 @@ end
     @test 2*(radius-2000) < -3000
     @test -7000+4000 < -2500
 end
+
+# The cap solve uses the projected area residual. Normal components of
+# a measurement need not fit the exact nonlinear image.
+@testset "Clamped energy and projected exit reader" begin
+    F = Q[1 2; -2 1; 1 1]
+    Z = (transpose(F)*F) \ transpose(F)
+    nullrow = Q[3,1,-1] # project once to obtain a transverse vector
+    normal = (I-F*Z)*nullrow
+    @test Z*F == I
+    @test !iszero(normal) && iszero(Z*normal)
+    r(x) = Q[x[1]*x[2], x[2]^2-x[1]^2, x[1]^2]
+    dr(x,z) = r(x+z)-r(x)-r(z)
+    y(x) = F*x+r(x)
+    for j in 1:11
+        x = Q[j,-2] ./ 400
+        u = Q[j+1,3-j]
+        v = Q[1-j,2j]
+        a = y(x)+j*normal
+        @test Z*(a-r(x)) == x
+        @test Z*(a-y(x)) == zeros(Q,2)
+        J = F+hcat(dr(x,Q[1,0]),dr(x,Q[0,1]))
+        D = (Z*J) \ Z
+        @test D*J == I
+        @test iszero(D*normal)
+        # Mixed second derivative of p(y(x)), including chart curvature.
+        second(b,c) = -D*dr(D*b,D*c)
+        @test iszero(second(J*u,J*v)+D*dr(u,v))
+        # Compare the weighted point-column formula with a direct quadratic form.
+        n = 2j+3
+        K = Matrix(SymTridiagonal(fill(Q(2),n),fill(Q(-1),n-1)))
+        source = Q[t==j+1 for t in 1:n]
+        G = K \ source
+        w = Q[1+abs(t-j-1) for t in 1:n]
+        U = G .* w
+        loss = -sum(K[t,k]*G[t]*G[k]*(w[t]-w[k])^2 for t in 1:n,k in 1:n)/2
+        @test dot(U,K*U)-dot(G,K*(w.^2 .* G)) == loss
+        @test dot(U,K*U) == G[j+1]+loss
+        # Exact implicit clamped response with V = W - B(V,V).
+        V = Q[j+1,-2j] ./ 500
+        A = Q[1 2; -1 3]
+        B = A*(V.^2)
+        W = V+B
+        T = I+2A*Diagonal(V)
+        @test T\W-V == -(T\B)
+        @test T\W-V+B == T\(2A*Diagonal(V)*B)
+    end
+    # A shrinking analytic radius and the current budget.
+    @test 2*(499//100)+2*(3//1000)-10 < 0
+    @test 5+499//100+3//1000-10 < 0
+    @test 46+8+4+55//12 < 64
+    @test 49+4+4 < 64
+    @test 46+8+8 < 70
+    @test 2*(38+2*64)+70 < 405
+end
+
+@testset "Inverse transport in a complex bilinear chart" begin
+    for k in 1:9
+        H = Complex{Q}[3+im 1 1; 1 5-im 0; 1 0 4+im]
+        D = Complex{Q}[1 0 im; 1 2 0]
+        A = Complex{Q}[k im; im 2k] ./ 100
+        T = Complex{Q}[1 0 k*im; 0 1 2; 0 0 1]
+        R = inv(H)
+        M = D*R*transpose(D)
+        moved = transpose(inv(T))*(H+transpose(D)*A*D)*inv(T)
+        Rnew = T*(R-R*transpose(D)*A*((I+M*A)\(D*R)))*transpose(T)
+        @test moved*Rnew == I
+        @test Rnew != adjoint(Rnew)
+        @test Rnew == transpose(Rnew)
+        @test transpose(T)*[0,0,1] == [0,0,1]
+    end
+end
 end
