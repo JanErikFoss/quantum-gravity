@@ -405,3 +405,37 @@ $\limsup\|B_g^*\mathcal Ju\|^2\le 2K(\|u\|_g^2-\|wu\|_g^2)$.
 By \eqref{eq:gridmult} this fails on $2<k<3$, where $w=1$ and $d>0$. Localize a nonzero shell there by smooth even time filtering and crop as above.
 
 The first condition follows from \eqref{eq:gridprice}. Conversely use Section~\ref{sec:gridprice} with $t\le1+\log L$ tending to infinity so slowly that $\beta t^3\to0$ and $t^3=o(M_0+\tau^2/\beta)$. For loss bounds and the annular cutoff $s^{-20}$ use $s=\max(t,\beta^{-1/6})$ in place of $t$, keeping $t$ in the symbol. Use $D_t$ directly when $M_0\ge\tau^2/\beta$ and the Ricci construction otherwise.
+
+\clearpage
+\subsection{A real Gaussian with coupled wave and grid coefficients}\label{sec:gridjoint}
+
+The independence in Section~\ref{sec:gridphase} is essential. Keep the wave principal block $I/4$. Allowing real cross terms gives the four vacuum pairings of Section~\ref{sec:gridprice} with uniformly bounded precision and the same sharp floor \eqref{eq:gridprice}. Here the block belongs to the bare precision. The wave marginal can change. The construction leaves both lists of currents intact. In the limit on smooth tests the added wave cancels the grid radiation wherever the waves alone supply the full vacuum variance.
+
+\paragraph{Construction.}
+Take $t=(\beta\sigma^3)^{-1/6}$ as in Section~\ref{sec:gridprice}. Let $\chi$ be smooth, one on $1\le k\le 2C_0$, supported inside $1/2<k<3C_0$. With the actual real shell maps set
+\[
+ F=B_w^*\frac{4\chi}{1+\cos\alpha} B_g,\qquad
+ f(k)=a_0^{-1}(k^2+t^{-2})^{-3/2}\quad(k\le2).
+\]
+Use a smooth positive extension of $f$ on the grid Fourier cube, interpolating to one by $k=3$ with a fixed cutoff. Write $G$ for its compression to the actual sites, componentwise. Define the real precision by
+\begin{equation}\label{eq:gridjoint}
+ \langle x,\mathcal P x\rangle
+ =\tfrac14\|x_w+Fx_g\|^2+\tfrac14\langle x_g,G^{-1}x_g\rangle .
+\end{equation}
+The two shell maps are bounded on this band. The triangular change and its inverse therefore have bounded norms. Since $c_1 I\le G\le c_2t^3 I$ the precision is bounded above and dominates $c_3 t^{-3}I\ge\beta I$ eventually.
+
+\paragraph{Why the cross term works.}
+Put $E=B_g-B_wF$. Completing the square gives exactly
+\[
+ B_L\mathcal P^{-1} B_L^*=4B_w B_w^*+4EGE^*.
+\]
+On the smooth annular tests of Section~\ref{sec:gridfilter} the right side acts up to rapid error by
+\[
+ c_{\rm joint}=w^2+d f\cos^2\!\alpha
+ =1-\cos^2\!\alpha\,\big[1-(1+(tk)^{-2})^{-3/2}\big].
+\]
+Indeed $E=(I-B_w B_w^*4\chi/(1+\cos\alpha))B_g$. Apply the factors starting from the adjoint. The wave projection on smooth tests supplies $w^2/4$ and $1-w^2/(1+\cos\alpha)=\cos\alpha$. Between the two factors $4B_g G B_g^*$ supplies $df$ by the lattice estimate of Section~\ref{sec:gridfilter}. Outside the cutoff plateau either $w$ or the grid vanishes. All intervening multipliers cost at most log powers in fixed derivatives on $k\gtrsim t^{-20}$. Only smooth tests enter this substitution. No operator norm approximation of a truncated Fourier projection is needed.
+
+Use $\mathcal P^{-1}B_L^*A$ in both advanced tests as for \eqref{eq:gridmoving}. The lower bound $c_{\rm joint}\gtrsim\min(1,(tk)^3)$ retains the inverse estimates. Below $2t^{-20}$ use the same low tail bound. Above $3C_0$ the smooth TT trial has rapid pairing with the band of $F$ by wave projection, as do fixed incident and exit trials. Indeed the wave synthesis of each such trial agrees with its prescribed band up to rapid error, so applying $F^*$ costs a rapid tail. The precision changes no cubic or higher jet. Its bounded norm and inverse of order at most $t^3$ preserve the signed and regular estimates of Section~\ref{sec:gridfilter}. In the driven trial both coefficient norms cost $\slO(1)$ for $r\ge\mu$, so the new work still costs $\slO(L^{-27/200})$ as in Section~\ref{sec:driventrial}.
+
+The symmetric excess is $O((tk)^{-3})$ below $1/t$ and $O((tk)^{-4})$ above. For $u_R$ with $R=r/\mu$ the integrated excess is $O((tR)^{-4})$ when $tR\ge1$ by quadratic vanishing and rapid decay. Thus \eqref{eq:covmain} holds at $r=r'=\sigma\mu$, since $t\sigma\to\infty$. The same estimate applies when both scale ratios times $t$ diverge, by Cauchy--Schwarz. In particular it supplies the bounded pulse covariance in the uncut source argument of Section~\ref{sec:gridfilter}, whose zero-profile tests are unchanged.
