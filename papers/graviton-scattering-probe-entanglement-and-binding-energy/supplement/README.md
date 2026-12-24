@@ -3200,6 +3200,120 @@ using .FourWaves
 end
 ~~~
 
+## Measuring covariance and probe phases after subdivision in Appendix AI
+
+Save the next block as `sewn_weights.jl`. Run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes sewn_weights.jl` with Julia 1.12.3. There are 527 assertions in three sets. The first checks the two level intervals and conservative bounds on the reflected rays, using all twenty support normals. The second tests every partition of a seven-edge chain with a shared spin at each join, including the case of one edge per region. It assembles the actual regional Gram projections before testing the inverse. The third checks a singular cost mixing the motion with a transverse mode, and the stationary example on page 53. The examples are algebraic controls. The arguments for the EPRL integral and the growing mesh are on pages 210–211.
+
+~~~julia
+# Separate pole intervals, regional contractions and the fourth derivative.
+using LinearAlgebra, Test
+const R = Rational{BigInt}
+const eye(n) = Matrix{R}(I,n,n)
+
+@testset "Pole levels and reflected clearance" begin
+    f(r) = (1-6r)/174
+    @test f(1//16) == 5//1392 < f(1//32) == 13//2784 < 1//181
+    @test f(1//256) > 1//181
+    @test f(7//1086) == 1//181
+    @test 1//116 < 1//(3*29)
+    @test 4*109 < 32^2
+    # n is a supporting covector of the nominal polyhedron.
+    ns = Vector{R}[]
+    for a in (-1,1), b in (-1,1)
+        for c in (-1,1)
+            push!(ns,R[a,b,c]/3)
+        end
+        for j in 0:2
+            push!(ns,circshift(R[2a,b,0]/4,j))
+        end
+    end
+    @test length(unique(ns)) == 20
+    for n in ns
+        dp = [-n; 6sum(n)-64]/2
+        @test dot(dp,dp) < 36^2
+        @test dot(dp,R[6,6,6,1]/32) == -1
+        @test 100^2*dot(n,n) < (64-6sum(n))^2
+    end
+    δ = 1//100
+    @test (1//185)/(1+δ) > 1//187
+    @test (1//174)/(1-δ) < 1//172
+    @test 4δ*(1+δ)/(1-δ)^2 < 1//20
+    tmax = (1//210+2δ/172)/(1-δ)
+    @test tmax < 5//1000
+    @test 2//172+tmax < 17//1000
+    @test (2-1//20)/187-tmax/20 > 10//1000
+    @test (17//1000+tmax+1//174)/(1-δ) < 30//1000
+end
+
+# A chain with shared slots and a two-dimensional space of motions.
+# Restrict the columns directly, even on a strip with a single edge.
+function regional(n,mask)
+    I0 = eye(n)
+    V = hcat(ones(R,n),R.(1:n))
+    edges = [I0[j:j+1,:]'*R[2 -1; -1 3]*I0[j:j+1,:] for j in 1:n-1]
+    D = sum(edges)
+    cuts = [1; [j for j in 2:n-1 if !iszero(mask & (1<<(j-2)))]; n]
+    A = zero(D)
+    slack = zero(D)
+    for (i,k) in zip(cuts,cuts[2:end])
+        T = I0[i:k,:]
+        B = T*sum(edges[i:k-1])*T'
+        U = T*V
+        Π = U*((U'*B*U)\(U'*B))
+        A += T'*B*Π*T
+        Z = T-Π*T
+        slack += Z'*B*Z
+    end
+    D,V,A,slack
+end
+
+@testset "Every partition including unit spacing" begin
+    n = 8
+    for m in 0:(1<<(n-2))-1
+        D,V,A,slack = regional(n,m)
+        @test issymmetric(A)
+        @test A*V == D*V
+        @test D-A == slack
+        @test iszero(slack) == (m == (1<<(n-2))-1)
+        # Inverse on the section compared with full inversion.
+        Z = (eye(n)-V*((V'*D*V)\(V'*D)))[:,1:n-2]
+        B = D-D*V*((V'*D*V)\(V'*D))
+        H = complex.(B,(2//3)*B)
+        load = B[:,3]
+        b = 1//23
+        x = (Z'*(H+b*A)*Z)\(Z'*load)
+        @test (H+b*A)\load == Z*x
+        y = (H+b*D)\load
+        @test transpose(load)*(Z*x-y) == -b*transpose(y)*(A-D)*Z*x
+    end
+end
+
+@testset "Mixing with the motion and a fourth-order obstruction" begin
+    N = R[1;0]
+    F = R[0;1]
+    H = F*F'
+    C = N*N'
+    for j in 1:10
+        b = 1//big(2)^j
+        A = (N+j*F)*(N+j*F)'
+        effective = A-(A*N)*(A*N)'/(N'*A*N)
+        @test iszero(effective)
+        @test (H+b*A)\F == F-j*N
+        @test F'*((H+b*A)\F) == 1
+        # Critical exponent -y²/2+i*x*y²/2-b*cost/2+t*y.
+        # Eliminating x exactly adds -y^4/(8b).
+        a = 1/(1+b)
+        @test C*N == eye(2)*N
+        @test F'*((H+b*C)\F-(H+b*I)\F) == b*a
+        # Differentiate the exchange expression independently.
+        tree(G) = -3*(F'*G*F)^4*(N'*G*N)
+        gap = tree(inv(H+b*C))-tree(inv(H+b*I))
+        @test gap == -3a*(1+a+a^2+a^3)
+        @test abs(gap+12) <= 30b
+    end
+end
+~~~
+
 ## Replay
 
 Extract [controls.zip](controls.zip) into a fresh directory, preserving its layout. In the extracted `113-bulk-tensors` directory start Julia 1.12.3 with `julia --startup-file=no` and paste the following. The 98 programs run in separate processes and require only Julia and its standard libraries. The archived paths resolve all local includes.
@@ -3266,7 +3380,7 @@ julia --startup-file=no --history-file=no --compiled-modules=existing --check-bo
 
 ## Reference replay
 
-The replay on 24 December 2026 with Julia 1.12.3 passed 92,491 assertions, counting 91,751 on unchanged code from previous replays and 740 from the argument offsets. The 98 programs in the table accounted for 52,095. The three wave programs, five exterior programs, four companion files and 35 inline checks accounted for the remaining 40,396. Each count includes any repeated test sets run by that entry point. The two shorter program lists are subsets of the 98 and add no separate runs. Research record numbers identify provenance only. All programs and their local dependencies are in the archive.
+The replay on 24 December 2026 with Julia 1.12.3 passed 93,018 assertions, counting 92,491 on unchanged code from previous replays and 527 for Appendix AI. The 98 programs in the table accounted for 52,095. The three wave programs, five exterior programs, four companion files and 36 inline checks accounted for the remaining 40,923. Each count includes any repeated test sets run by that entry point. The two shorter program lists are subsets of the 98 and add no separate runs. Research record numbers identify provenance only. All programs and their local dependencies are in the archive.
 
 | Entry point | Passed | Research record |
 | --- | ---: | --- |
