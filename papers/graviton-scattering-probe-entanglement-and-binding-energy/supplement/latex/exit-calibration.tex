@@ -827,3 +827,36 @@ Since $\|Dx\|\lesssim M$ and $\|Dy_i\|\slk\eta$, we have $|r_{i;j}|\slk hM\eta$ 
  \lesssim P^{-23/6}.
 \]
 Centering the singleton and the rim response before estimating their product is essential to this bound.
+
+\clearpage
+\paragraph{How much of the cell cubic is needed?}
+Under the same joint hypotheses, in $X_J$ and $Y_r-Y_{r'}$ one may compute the coherent cell cubics from the \emph{full cell Hessians along local geometric data}, with error $\slO(P^{-11/3})$ in each prediction. This requires their variation, beyond the Hessian at one point. Keep the actual empty laws, chart and sampling derivatives, all other phase terms, densities, apertures and marks unchanged. The result concerns these differences only.
+
+\emph{Local projection.}
+Free the link samples first. In each cell take the projection $Q$ onto the tangent to geometric data along a fixed complement. For its log phase cubic $C$ use
+\[
+ C_{\rm kept}[a,b,c]=C[a,b,c]-C[(I-Q)a,(I-Q)b,(I-Q)c].
+\]
+Expand the difference by multilinearity. Each retained term differentiates the cell Hessian along a geometric variation in fixed coordinates. Apply the prescription before composition with the physical sampling, also on a direct rim argument. Keep all lower derivative chain terms.
+
+The local kernel argument in Section~\ref{sec:aperturecheck} through the single simplex step gives $I-Q$ through alignment and the frame and projective rows alone. Indeed the areas are free at this step. Closure determines the ratios and the areas fix the scale. No spin equation is used. Take bounded analytic minors. Write $F$ for the stacked complementary inputs after linear sampling and $Lq$ for the direct complementary rim shift. With $\Sigma=FRF^\top$ we have
+\[
+ \|\Sigma\|\lesssim1,\qquad v_i=Fy_i=\slO(\eta),\qquad
+ w=Fx+Lq=O(M).
+\]
+These are the residual bounds already used. One may include every cell's private rows since each is a full raw equation of bounded multiplicity. On $y_i$ these forces vanish, on $x$ they cost $O(M)$, and in the loss test for $\Sigma$ the raw part of $F^\top$ is bounded. Null lifts vanish. The output phase sets the spin difference to zero in these contractions. The direct shift costs $O(M)$ by incidence. Here $q$ denotes whichever rim vector is being tested.
+
+\emph{Two subtractions.}
+Sum the omitted cubics over cells. For Gaussian input $Z$ with covariance $\Sigma$ put $z=\sum_i s_i v_i$. After the rim translation the relevant terms are the $\theta$ and $\theta^2$ coefficients of
+\[
+ \tfrac{\theta}{6}\,\mathbb E C[Z+z+\theta w,Z+z+\theta w,Z+z+\theta w].
+\]
+At second order keep only terms linear in the rim. Products with other first corrections independent of the rim drop from this difference. This gives singletons $C[v_i,\Sigma]/2$, triples $C[v_i,v_j,v_k]$, a rim scalar $C[w,\Sigma]/2$ and rim pairs $C[w,v_i,v_j]$. Their costs are respectively
+\[
+ \slO(P^{10}\eta),\quad \slO(\eta^3),\quad O(P^{10}M),\quad \slO(M\eta^2).
+\]
+Indeed the diagonal blocks of $\Sigma$ are bounded and there are $O(P^{20})$ cells. Use counting norms on the remaining products. In the $Y$ difference use the three pairings of the preceding detector calculation and add the centered third moment of the rim scalar with two pairs. In $X$ only this last term enters with opposite sign by differentiating $W$ after empty division. The reader cross term is unchanged since the omitted first correction is independent of rounding. Thus the error is at most
+\[
+ \slO\big(h^{-2}(P^{10}\eta^2 P^{-14}+\eta^4+P^{10}M P^{-28}+M\eta^2 P^{-14})\big).
+\]
+The same replacement of measured averages by $\pi$ applies outside $JW$. The bounded analytic cell projections preserve the coefficient estimates on the nested neighborhoods. No change to the real integral is made.
