@@ -106,4 +106,54 @@ const Q = Rational{BigInt}
     @test 2341-2500+28//3 < 0
     @test maximum((4*80+4*160,231+2*80+4*160,462+4*160,801+80+3*160)) < 1400
 end
+
+# Compare realization on ordinary Gaussian variables with direct bivariate
+# Wick recursion. Rectangular complex factors require a transpose, not an adjoint.
+function gaussian_realization(U, a, b)
+    T = eltype(U)
+    raw(n) = isodd(n) ? zero(T) : T(prod(big(1):2:n-1; init=big(1)))
+    function split(j, m, n)
+        j == size(U,2) && return U[1,j]^m * U[2,j]^n * raw(m+n)
+        sum(binomial(m,i)*binomial(n,k)*U[1,j]^i*U[2,j]^k*
+            raw(i+k)*split(j+1,m-i,n-k) for i in 0:m for k in 0:n)
+    end
+    split(1,a,b)
+end
+
+function wick(R, m, n)
+    isodd(m+n) && return zero(eltype(R))
+    m+n == 0 && return one(eltype(R))
+    m == 0 && return (n-1)*R[2,2]*wick(R,0,n-2)
+    z = m >= 2 ? (m-1)*R[1,1]*wick(R,m-2,n) : zero(eltype(R))
+    n == 0 ? z : z + n*R[1,2]*wick(R,m-1,n-1)
+end
+
+@testset "Signed polynomial comparison" begin
+    U = Complex{Q}[1 2im 1-im; 1+im -1 2]
+    R = U*transpose(U)
+    @test R != U*adjoint(U)
+    @test det(R) != 0
+    for n in 0:12, i in 0:n
+        @test gaussian_realization(U,i,n-i) == wick(R,i,n-i)
+    end
+    # Exponent margins in the fixed-displacement chart.
+    ball, synthesis, radius = 47, 4, 180
+    raw = ball+synthesis
+    @test 70//2 + 21//2 < ball
+    @test 20 + 3raw < radius
+    @test 20 + raw + 11 < radius
+    @test raw + 26 < 80
+    @test 20 + 2*23 + 10 + raw < radius
+    @test raw-radius < -75
+    @test 26-75 < -45
+    for (l,d,t) in ((4,0,0),(2,231,0),(0,462,0),(1,801,1))
+        # t is the exterior power of theta. Only equal-parity terms survive.
+        power(j) = 80l+d+(radius-2000)*j-2000t+4000
+        @test power(4-t) <= -2579
+        @test power(6-t) < power(4-t)
+        @test power(4-t)+2341+28//3 < 0
+    end
+    @test 2*(radius-2000) < -3000
+    @test -7000+4000 < -2500
+end
 end
