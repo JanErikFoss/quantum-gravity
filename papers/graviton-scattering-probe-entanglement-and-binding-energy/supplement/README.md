@@ -3806,6 +3806,65 @@ end
 end
 ~~~
 
+## Stability of the incoming Gaussian
+
+For Appendix AB.5 save this block as `profile_transport.jl` and run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes profile_transport.jl` with Julia 1.12.3. The 1,074 exact checks compare elimination on the moving section with the residual formula, including the solved raw columns and two determinant identities. The first block separates the Hermitian work identity from the bilinear variation of the precision. The second gives a counterexample to using the size of an unrestricted perturbation alone. The tests in `empty_spin_fit.jl` retain the earlier sufficient bounds for comparison. The geometric hypotheses on the vertex stars still require the analytical argument.
+
+~~~julia
+module ProfileTransportCheck
+using LinearAlgebra, Test
+const Q = Rational{BigInt}
+const Z = Complex{Q}
+trp(X) = transpose(X)
+function eliminate(G)
+    X = vcat(-(G[1:2,1:2] \ G[1:2,3:4]), Matrix{Z}(I,2,2))
+    X, (G*X)[3:4,:]
+end
+positive(A) = ishermitian(A) && real(A[1,1]) > 0 && real(det(A)) > 0
+
+@testset "Moving profile precision and determinant on a complex section" begin
+    for n in BigInt[2,3,9,27,81,243], t in (-3,-1,1,2), j in 1:4
+        B = Q[1//n 0 -1 2; 0 1 1 -1]
+        G = trp(B)*B + Diagonal(Q[0,0,1//4,1//4]) +
+            im*Q[t//n^2 0 1//n 0; 0 1 0 -1; 1//n 0 2 1; 0 -1 1 3]
+        D = vcat(B,G[1:2,:])
+        X,S = eliminate(G)
+        Y = D*X
+        @test iszero(Y[3:4,:])
+        H = real.(S)
+        @test H == X'*real.(G)*X
+        @test H-Y'*Y == (1//4)*I
+        M = D[:,1:2]*(G[1:2,1:2] \ trp(D[:,1:2]))
+        A = Z[1+im 2 0 -1; 2 j-im 1 0; 0 1 3im 0; -1 0 0 1]/1000
+        # The raw shear can grow. The two profile coordinates are preserved.
+        T = Z[1 im n 0; 0 1 im n; 0 0 1 0; 0 0 0 1]
+        F = G+trp(D)*A*D
+        G1 = trp(inv(T))*F*inv(T)
+        X1,S1 = eliminate(G1)
+        U = A*inv(I+M*A)
+        @test S1-S == trp(Y)*U*Y
+        @test S1-S != Y'*U*Y
+        @test X1 == T*(X-vcat(G[1:2,1:2] \ (trp(D[:,1:2])*U*Y),zeros(Z,2,2)))
+        @test positive(real.(S1)-H/2)
+        @test positive(3H/2-real.(S1))
+        @test det(S1)/det(S) == det(I+inv(S)*trp(Y)*U*Y)
+        @test det(S1)/det(S) == det(I+D*inv(G)*trp(D)*A)/det(I+M*A)
+        @test inv(G1)[3:4,3:4] == inv(S1)
+    end
+end
+
+@testset "A small uncontrolled update can destroy the profile margin" begin
+    for n in BigInt[2,5,20,100,1000,10000]
+        G = Q[1//n^2 -1//n; -1//n 2]
+        schur(A) = A[2,2]-A[1,2]^2/A[1,1]
+        @test schur(G) == 1
+        @test schur(G-Diagonal(Q[1//(2n^2),0])) == 0
+        @test (inv(G))[1,1] == 2n^2
+    end
+end
+end
+~~~
+
 ## Replay
 
 Extract [controls.zip](controls.zip) into a fresh directory, preserving its layout. In the extracted `113-bulk-tensors` directory start Julia 1.12.3 with `julia --startup-file=no` and paste the following. The 98 programs run in separate processes and require only Julia and its standard libraries. The archived paths resolve all local includes.
@@ -3872,7 +3931,7 @@ julia --startup-file=no --history-file=no --compiled-modules=existing --check-bo
 
 ## Reference replay
 
-The replay on 24 December 2026 with Julia 1.12.3 passed 96,701 assertions, counting 96,574 on unchanged code and 127 for the direct comparison in AB.4. The 98 programs in the table accounted for 52,095. The three wave programs, five exterior programs, four companion files and 43 inline checks accounted for the remaining 44,606. Each count includes any repeated test sets run by that entry point. The two shorter program lists are subsets of the 98 and add no separate runs. Research record numbers identify provenance only. All programs and their local dependencies are in the archive.
+The replay on 24 December 2026 with Julia 1.12.3 passed 97,775 assertions, counting 96,701 on unchanged code and 1,074 for incoming profile transport in AB.5. The 98 programs in the table accounted for 52,095. The three wave programs, five exterior programs, four companion files and 44 inline checks accounted for the remaining 45,680. Each count includes any repeated test sets run by that entry point. The two shorter program lists are subsets of the 98 and add no separate runs. Research record numbers identify provenance only. All programs and their local dependencies are in the archive.
 
 | Entry point | Passed | Research record |
 | --- | ---: | --- |
