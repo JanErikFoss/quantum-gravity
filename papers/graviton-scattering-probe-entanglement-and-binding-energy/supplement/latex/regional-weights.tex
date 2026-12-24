@@ -60,3 +60,103 @@ The linear readings and probe gradients kill $N$. For the full metric their inve
 \]
 Absorb the first perturbation in spin norm. Thus both same-history and opposite-history contractions change by $\slO(bM^3)=\slO(L^{-10})$. For pulses the real quadratic remains bounded, so Lemma~\ref{lem:phases} applies with its first loss test on the full past grids. This transfers both the noise and the retarded phase. The bound alone does not control the scaled fourth.
 \end{proof}
+
+\clearpage
+\subsection{The strain projection at every thickness}\label{sec:stripstrain}
+
+We now prove the result in Section~\ref{sec:allcuts}. In the active parent extend an internal strip of $d$ steps periodically along its three tangent directions. In orthonormal Euclidean mesh coordinates $(z,u)$ let $e$ be the depth normal and center $u$ at the nominal middle. Write $S$ for the symmetric gradient sum of the interpolated lowered velocity. The cell Gram on motions is exactly the volume product of these strains, by differentiating edge squares and inverting the ten areas. Use one period and divide squared norms by $d$. There are $O(d)$ cells with bounded shapes and finitely many one-step templates.
+
+\paragraph{Claim.}
+Take the orthogonal projection onto strains of nodal velocities with translation character $\exp(\ii hk\cdot z)$, $k$ in a fixed compact tangent annulus. Remove the incident phase $\exp(\ii h(k\cdot z+\omega(k)u))$ at one point per cell, with $\omega$ smooth on the patch. Thus a diagonal phase $C$ changes a projector $P$ to $C^* P C$. In these coordinates all fixed $k$ derivatives of the projection have bounded norm independently of $d$. Both faces are free.
+
+\paragraph{Small $hd$.}
+Use periodic mean-zero velocities $w$, a tangential constant $a$ and scalar $q$. After removing the tangential character at nodes the following sum spans the entire domain:
+\[
+ w+a/h+(e-\ii h u k)q/(dh^2).
+\]
+The normal mean fixes $q$, then the tangent mean fixes $a$. Use the norm $\|\nabla w\|+|a|+|q|$. On each periodic step a zero strain is rigid by face continuity. Its skew part kills three periods, hence vanishes. Finite dimensionality and summation give $\|\nabla w\|\lesssim\|Sw\|$. Also $\|w\|\lesssim d\|\nabla w\|$ by controlling adjacent layer means on each step and applying the path inequality.
+
+Restoring the character, the limiting strain is that of the nodal interpolant of
+\[
+ w+\ii(k\cdot z)a+\big[u(k\cdot z)k-(k\cdot z)^2e/2\big]q/d .
+\]
+The removed terms are translations and a rotation $\ii[(k\cdot z)e-uk]$ on the actual nodes. The interpolation error of the polynomial is periodic since its increments are affine. On each plane through the middle third of the nominal thickness, wholly inside the strip by Section~\ref{sec:sewnbands}, the mean tangent block is therefore
+$\ii(ka^\top+ak^\top)+2(u/d)qkk^\top$.
+Integrate its squared norm in $u$. The two parts are orthogonal, and the variance of $u/d$ is bounded below even at $d=1$. Jensen's inequality thus controls $|a|+|q|$. Subtract their bounded columns to control $\|\nabla w\|$. On cell representatives with bounded $z$, Taylor expansion gives errors $O(hd)$ on $w$ and $O(h)$ on the other columns, also after fixed $k$ derivatives, since $|u|/d$ is bounded. The removed normal phase has bounded derivatives. This proves uniform conditioning for $hd\le\delta_0$ with fixed small $\delta_0>0$.
+
+\paragraph{Larger $hd$.}
+Divide into consecutive pieces with $hd'$ between $\delta_0/4$ and $\delta_0$. On each piece the preceding basis gives $h\|v\|\lesssim\|Sv\|$ for the actual velocity, since $hd'$ is bounded below. Sum squares. Remove the full phase also at nodes. In the resulting strain map $F(k)$ every entry uses only bounded offsets within one cell. Each positive derivative has norm $O(h)$ on nodal mass. Hence in the fixed input norm $\|F(k_0)v\|$ the map is uniformly bounded below near $k_0$ with all derivatives bounded. In both regimes differentiate $F(F^*F)^{-1}F^*$ in the indicated Hilbert norms. This proves the claim. The corresponding velocity lifts and fixed derivatives cost at most polynomial factors.
+
+\clearpage
+\subsection{The force applied by the actual projections}\label{sec:stripload}
+
+Let $x$ be an uncharged regular column before selection. In both histories include the original factors of $1/\ii$ in the predictions of Section~\ref{sec:experiment}. By Proposition~\ref{prop:pairtransfer} the spin error from the trial corrected at the true exit costs $\slO(L^9)$. The same error suffices after applying $A$ by contraction. For an incident label let $\ell$ be its homogeneous TT wave in laboratory units before that correction. In mesh units use the following tensor $V$:
+\begin{itemize}
+\item between the first and last nominal cuts use $h\ell(h\,\cdot)$,
+\item in each outer region use $hS(W)(h\,\cdot)$ for the inward decaying solution at its one new wall, with outward traction $\ell n$.
+\end{itemize}
+For one cut the middle is empty. Use the half-space formula of \prev{}, Appendix D.5, with inward normal on each side separately. The traction eigenvalues $1,2,2/3$ give uniform smooth multipliers on the annulus. Cut off within the active parent at a small fixed fraction of $D$ from the wall, in rapid tails and clear of the actual caps. Thus $V$ is divergence free to rapid accuracy, including the normal traction across both joins.
+
+Write $g(V)$ for its volume work on the cellwise metric recovered from spin variations, divided by the period volume. On each internal strip take the means of $h\ell$ on the \emph{actual} cells and let $Z$ be their residual orthogonal to the strain space of Section~\ref{sec:stripstrain}, superposed over tangent frequencies. Set it to zero elsewhere. We claim
+\[
+ Ax=G+E,\quad G=g(V)-g(Z),\qquad
+ \|E\|_2\slk L^9,\quad \|G\|_2\slk L^{29/2},\quad \|G\|_4\slk L^4.
+\]
+The leading row is rapid off the late ray tubes of this label, including on both detectors. For an advanced late label take $G=0$.
+
+\paragraph{Outer regions.}
+Sample $W$ at actual nodes. Subtract its motion from the corrected trial. On the first region the residual is divergence free with zero new traction and the test is clamped on the past. On the last, the trial already subtracts the true upper solution, so both tractions vanish. Apply the integration by parts of \prev{}, Appendix D.5, on these two regions only. They have fixed fractional widths. On the active boxes use scaled Korn modulo rigid motions and extend across the Lipschitz graphs. Use the past clamp on the first region and subtract a rigid field on the last. The direct cap blocks, compression interface, interpolation and displacement of these two graphs cost $\slO(\sqrt M+h^2 M^2)$ in counting work: each graph collar has laboratory thickness $O(h)$ with bounded slice norm, the compression interface costs $O(\sqrt{hD})$ before division by $h$, and the cell error is $O(h^2)$ per site. This bounds the projection error by duality. The same estimates compare the sampled stresses with $g(V)$ at the two joins. Advanced labels vanish near and beyond the first wall and have zero divergence through their switch, giving the assertion for them.
+
+\paragraph{Internal strips.}
+No continuum traction solve is needed here. The means of the full smooth wave give its exact work on piecewise constant tests. Adjacent strips use this same wave, so shifting a join by a mesh step introduces no volume error. The true upper solution is rapid there by the fixed clearance. Subtracting $Z$ gives a strain by construction. We justify the extension and the bounds below.
+
+\clearpage
+\subsection{Removing strain before averaging}\label{sec:stripwork}
+
+\paragraph{From a period to the finite regions.}
+Use tangential momentum as variable on each tilted null sheet. Its Jacobian and inverse are bounded. After removing the actual incident phase the cell means divided by $h$ have bounded fixed momentum derivatives, since only local offsets occur. After a bounded change from the cell to the step phase, Section~\ref{sec:stripstrain} gives the same normalized bounds on the residual. Thus the amplitudes on step $l$, with the incident phase taken anywhere in that step, have fixed derivative bounds $C_j b_l$ in momentum two-norm with $\sum_{l=1}^d b_l^2\lesssim d$. One may sum squared norms of each order with weights $2^{-j}/(1+C'_j)$, where $C'_j d$ bounds their sum at order $j$. Thus the same weights work for any fixed derivative order.
+
+Fourier inversion gives zero residual work on compact nodal motions of the infinite strip. Both residual and lift are rapid off the ray tubes by integration by parts, since all remaining losses are polynomial. Cut off the lift in the outer buffer. To test the residual on a finite unit motion, subtract one rigid field on the connected active patch and cut the test off there too. This costs at most a polynomial: adjacent affine gradients agree on three face tangents, so their skew parts differ by at most a constant times the two strains. Follow face chains and fix one translation. Only rapid tails see the cutoff. Thus both parts of the finite orthogonal decomposition are recovered up to rapid errors. Slice Plancherel or contraction gives $\|Z\|_2\slk h^{-1}\sqrt D$. Its supremum costs $O(h\sqrt M)$ from the period bound. Interpolation gives $L^4$ in four-norm. The same bounds hold for $V$ by the slice estimates. Bounded cell inverses and incidence finish Section~\ref{sec:stripload}.
+
+\paragraph{Reciprocal test.}
+For $t=R_0\Lambda^\top u$ as in Section~\ref{sec:fullentrance} we show
+\[
+ |t^\top G|\slk L^{36}\quad(\|u\|\le1),\qquad
+ |t^\top G|\slk L^{30}\quad(u=(1-P_\delta)w,\ \|w\|\le1).
+\]
+Use the reset and unit delay of Section~\ref{sec:exitvol}. Replacing the spin argument by its compatible metric costs $\slO((1+L^{147/10})L^{29/2})$. In the active interior this metric is $S(v)+U+E_0$, with $\|E_0\|_2\slk1$ and $U$ the retarded solution there with $\|U\|_2\slk M^{3/2}$, $\|\nabla U\|_2\slk M$ by energy on the unit smoothed curvature. The strain drops out against $V$.
+
+For $Z$ choose on each cell an affine velocity with strain equal to the compatible metric minus the cell mean of $U$. By Poincar\'e and Korn choose the rigid part within $C(\|E_0\|_2+\|\nabla U\|_2)$ of $v$ in local $H^1$. By the trace bound, jumps of these affine values at common vertices obey the adjacent errors. Average over bounded star chains. The resulting continuous nodal strain pairs to zero up to rapid tails by the preceding cutoff argument. Thus replacing the argument by $U$ costs $\slO(M L^{29/2})$.
+
+Group cells by nominal step and tangent period. Spread each actual volume integral of $Z$ uniformly over the corresponding nominal tile, dividing by the tile volume even when the displaced group has a different volume. Each pair lies in a bounded ball, with bounded overlap. Subtracting the ball mean of $U$ gives the same error by Poincar\'e. Extend the tile values continuously in tangent translations by the plane phases. The change per step costs $O(h^{1/2} b_l)$ in counting norm by slice Plancherel ($h^2$ after one tangent derivative, times $h^{-3/2}$), using fixed further derivatives for tile suprema. Its work costs $\slO(\sqrt{hM} M^{3/2})$. All errors fit $L^{30}$.
+
+Move the retarded inverse onto the resulting loads as in Section~\ref{sec:exitvol}. Their two-norm $X=L^{29/2}$ up to slack gives gradient and scaled mass $\slO(M X)$ and gradient trace $\slO(\sqrt M X)$. No depth derivative of a step is taken. The upper collar sees zero. Only the incoming values can exceed $L^{30}$.
+
+\clearpage
+\subsection{The two wave signs and the complementary exchanges}\label{sec:stripfour}
+
+In Lorentz rest coordinates of the parallel planes, the incident factor at time $s$ contributes at earlier time $t'$ with $r=|k|$ and $\sigma=\pm1$ by
+\[
+ e^{-\ii\sigma r s}\sin(r(s-t'))/r
+   =\big(e^{-\ii\sigma r t'}-e^{\ii\sigma r(t'-2s)}\big)/(2\ii\sigma r).
+\]
+The linear change on each slice preserves the annular bounds, including its translation in the phase. For $V$ a distance $a$ from an outer join the extra derivative factors are bounded by polynomials in $a$ times exponential decay. For the tile loads use $b_l$ and $h\sum_l b_l\lesssim hM$ over all strips. Thus the two classes of Section~\ref{sec:sewnbands} give $\slO(h^{-5/2}D)=\slO(L^{36})$ by the trace conversion in Section~\ref{sec:exitvol}. On filtered tests Section~\ref{sec:fullentrance} gains $L^{-13/2}$ uniformly. Its fixed multipliers and finite angular partitions apply at each slice before integration. This proves the reciprocal bounds.
+
+\paragraph{Regular part.}
+Since $Av=D_s v$ on motions, there is no shear. Before selection the regular change costs $\slO(b M^3 X)=\slO(L^{9/2})$ in spin norm by absorption. Thus the same $G,E$ bounds hold for the charged wave. The change in full and filtered loss costs respectively
+\[
+ \slO\big(b(L^{36}+M^{3/2}L^9)\big)=\slO(L^{-19}),\qquad
+ \slO\big(b(L^{30}+M^{3/2}L^9)\big)=O(L^{-21}).
+\]
+The filter misses the selected rows. Section~\ref{sec:exitclose} restores selection with $\slO(L^{-21})$ loss and $\slO(M^{3/2} L^{-21})$ spin change. Thus \eqref{eq:twoproduct} and the depth estimate persist. The new low term stays near the past.
+
+For the regular comparison of Proposition~\ref{prop:regtree} the distributed force still costs $\slO(bX)$ and acts only on spins. In the laboratory it is a local metric times a harmonic motion. The first regional projection pairs to zero against supported motions by section orthogonality. Apply the period differences of Section~\ref{sec:singulardrive} with $X$ in place of $L^9$. The factor $(Mhs)^{-j}$ still beats any power at laboratory frequencies $s\ge L^{-1+\nu'}$ for fixed $\nu'>0$ by increasing $j$. The bottom ball uses the section bound. Thus the central and detector tests of Proposition~\ref{prop:pairtransfer} and Section~\ref{sec:localdet} persist. In the exterior the force fits $F_0=bX$ up to constants and kills the shared private variable. The separate pin covector stays on the link. The projection is fixed at the reference.
+
+\paragraph{Pair forces.}
+In a one-fit term the $E$ part costs $\slO(bL^9 L^4)$ by \eqref{eq:costnorms}. The leading row misses the other prediction. Use norms $4,2,4$ on it, the prediction error and velocity to get the same $L^{-42}$. For explicit cost jets, the dense image $G+E$ paired against a local second jet costs at most $L^8$ up to slack on a unit test: use $4,4,2$ on $G$, wave and test, and $L^9 A_*$ on the error, with $A_*=L^{-963/800}$ of Proposition~\ref{prop:regtree}. A test on the first jet uses bounded operator norm. For the contact use four four-norms on $G$ and the three waves or $L^9 A_* L^8$ on the error. Two second jets also cost $L^{16}$. Thus the weak pair and contact retain $\slO(bL^8)$ and $\slO(bL^{16})$. The regular exchange update costs $\slO(h^{-2}bL^{87/5})$ by the two $L^{87/10}$ spin bounds.
+
+On the opposite detector $G$ is rapid. The local drive and weak cubic with test on the second jet cost $\slO(bL^9 L^{-6})$. On the first jet the motion image is local, giving $\slO(bL^{-12})$ by the two local four-norms. Use \eqref{eq:rough} and the smaller harmonic radius of \eqref{eq:smallerbuffer}. The clamped exchange costs
+\[
+ \slO\big(L^{83}(L^{-167/2}+2L^{-71/2-197/4})\big)=\slO(L^{-1/2}).
+\]
+Common motions retain $\slO(L^{-1})$ by Section~\ref{sec:exitclose}. Proposition~\ref{prop:sewnprobe} with the actual empty division gives \eqref{eq:fourmain} for Section~\ref{sec:allcuts}. This step needs the specific projected cost.

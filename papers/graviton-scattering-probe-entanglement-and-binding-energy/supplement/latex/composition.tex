@@ -223,24 +223,28 @@ Form the matrix of $\mathcal M$ and its derivatives of order at most one on each
 
 The rank argument uses the free comparison alone. A direct sum of $d+1$ scalar rim sectors could already pass it. There is no conclusion about transmission inside one sector, uniform conditioning for growing lists, or equality of the intermediate states at different placements.
 
-\subsection{A uniform criterion for all late subdivisions}\label{sec:allcuts}
-Theorem~\ref{th:many} uses a simpler input and the two bands of \eqref{eq:bands}. Here ask whether \emph{every} level in a separate band closer to the exit can be used for the selected fourth derivative. Use $\rho/2\le p/M\le\rho$ for sufficiently small fixed $\rho>0$ as in Section~\ref{sec:sewnbands}. Keep the embedded calibrated family of Proposition~\ref{prop:sewnprobe}, both quadratures, the full phase and the distinct detector patches before all these cuts.
+\subsection{The four-wave test at every late subdivision}\label{sec:allcuts}
+Theorem~\ref{th:many} keeps the original weight. What happens if each region separately projects onto motions? This operation can change the force even far from a cut. We answer for a second band, closer to the exit.
 
-Use the weight $\exp(-J b\|B^0\xi\|^2/2)$ on each copy, $b=L^{-55}$. Here $B^0$ consists of the ordinary orthogonal projections on regional infinitesimal motions in the additive cell strain norm, with both internal traces and the true exit free and only the original past fixed. Each compressed correction is counted once. No incident fit or terminal filter is added. A global motion restricts to a motion in each region, so summing its projected squared cell norms gives exactly the unpartitioned motion norm. This equality on motions does not control the complementary forces.
-
-Proposition~\ref{prop:sewnprobe} gives the signed comparison, regular inverse and probe limit even at unit spacing. For scattering assume the central contact and propagation estimates of the calibrated calculation uniformly on the active enlargement. In particular require the regular pair solutions to have spin norm $\slO(L^{87/10})$, the mixed force errors on a complementary split to be bounded in dual motion norm by $\slO(L^{-42})$ on each side away from detector patches, and by $\slO(L^{-71/2})$ and $\slO(L^{-197/4})$ on opposite sides at a detector. Require the common motion comparison of Section~\ref{sec:whole}. These are stronger uniform hypotheses. They concern the forces before inversion, not the value of the fourth.
-
-To see the needed uniformity, a short strip of $d$ levels, $1\le d\le L^6$, has a tangential bending displacement. With centered depth $u$, unit normal $e$ and tangential frequency $k$ in a fixed annulus its nodal values are proportional to
+\paragraph{Experiment.}
+Use Proposition~\ref{prop:sewnprobe} with the ordered geometry, projected packet margin \eqref{eq:positive}, matched propagation hypotheses and separated quartet of Proposition~\ref{prop:releasefixed}. Retain both histories, the original empty division and the cropped bare marks. Choose any nonempty subset of the levels
 \[
- e^{\ii h k\cdot z}(e-\ii h u k)/(d h^2).
+ \rho/2\le p/M\le\rho,\qquad 0<\rho\le1/256
 \]
-The zeroth-order translation and first-order rotation have zero strain. The remaining tangential strain in the smooth symmetric sum is $2(u/d)kk^t e^{\ii h k\cdot z}$. An estimate dividing by the translation scale alone loses this mode. For example, a sufficient bound on the amplitude factors $b_l$ in a short strip is $\sum_{l=1}^d b_l^2\le C d$. Cauchy--Schwarz then gives $h\sum_{\rm strips}\sum_l |b_l|\le C' hM$ regardless of the number of cuts. Verification of the required discrete projection and force estimates on all strips remains a separate obligation.
+for sufficiently small fixed $\rho$ (Section~\ref{sec:sewnbands}). Use a fixed periodic mesh throughout the illuminated parent with buffers, including the reflected tests of that section. Require the active plane and profile hypotheses of Sections~\ref{sec:exitpivot}--\ref{sec:exitwaves} on this enlargement. Keep fixed smooth annular packets. The two detector patches precede all cuts.
 
-Under the stated estimates, the resolvent identity bounds a change on the regular pair solutions by $\slO(h^{-2} b L^{87/5})=o(1)$. The inverse motion form costs at most $C/b$ in dual norm. The scaled complementary exchanges therefore cost at most a constant, up to arbitrarily small power losses, times
+On each history use the raw spin ratio errors $\xi$ and the single factor
 \[
- L^{28+55}\left(L^{-84}+2L^{-71/2-197/4}\right)=L^{-1}+2L^{-7/4}.
+ \exp(-Jb\,\xi^\top A\xi/2),\qquad
+ A=\sum_j T_j^\top D_j\Pi_j T_j,\qquad b=c_0 L^{-55},\qquad c_0>0.
 \]
-There is no further wall factor since the assumed norms are on the additive union. With the contact and common motion comparison this yields \eqref{eq:fourmain} for any allowed partition, including one cut per level. This implication tests a fourth derivative only. The filling stays fixed.
+Here $T_j$ restricts to region $j$ and $\Pi_j$ projects in the additive metric $D_j$ onto its infinitesimal spin motions. Fix only the original past. Both internal traces and the true exit are free. Use the cell Gram on interior cells and count the original compressed correction once. No incident fit or terminal filter is added.
+
+\paragraph{Result.}
+Under these hypotheses the signed, connected response obeys \eqref{eq:fourmain} uniformly, including at unit spacing. Sections~\ref{sec:stripstrain}--\ref{sec:stripfour} prove this using a strain estimate independent of the thickness. Proposition~\ref{prop:sewnprobe} already gives the covariance and probe limits. The same filling is used at each scale. The partition is chosen before measurement, with no sum over partitions.
+
+\paragraph{Where the extra proof enters.}
+The cost agrees with the global metric on every motion. But two derivatives of the response test only the linear columns. Four derivatives also test a force against a motion inverse of size $1/b$. Our proof removes the strain component of the reciprocal field before averaging over cells. It retains both signs of the returning wave. On a compact detector the pair containing its mark costs $\slO(L^{-71/2})$ and the opposite pair $\slO(L^{-197/4})$. Their product beats the amplification $h^{-2}/b\asymp L^{83}$. Squaring the weaker estimate would allow growth as $L^{12}$. On the remaining clamped space it suffices to bound each side by $\slO(L^{-167/4})$.
 
 \paragraph{Why the covariance test does not suffice.}
 Consider the stationary exponent $-y^2/2+\ii xy^2/2-bQ/2+t y$, with motion $x$. The costs $Q=x^2$ and $Q=x^2+y^2$ agree on motions. Eliminating $x$ adds $-y^4/(8b)$. The second derivatives in $t$ at zero are $1$ and $a=(1+b)^{-1}$, but the fourth derivatives differ by $-3(1-a^4)/b\to-12$. This algebraic example isolates the exchange sensitivity. It makes no claim of a failure on the separated waves.

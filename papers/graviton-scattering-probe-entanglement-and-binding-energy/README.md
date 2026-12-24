@@ -1,6 +1,6 @@
 # Graviton Scattering, Probe Entanglement and Binding Energy in Lorentzian EPRL Spin Foams
 
-Jan Erik Sola Foss · 24 December 2026 · 212 pages · Draft for mathematical review
+Jan Erik Sola Foss · 24 December 2026 · 216 pages · Draft for mathematical review
 
 **[Read the manuscript](graviton-scattering-probe-entanglement-and-binding-energy-in-lorentzian-eprl-spin-foams.pdf)** · [Review guide](supplement/review.md) · [Reproduce the checks](supplement/README.md) · [LaTeX](supplement/latex/graviton-scattering-probe-entanglement-and-binding-energy-in-lorentzian-eprl-spin-foams.tex)
 
@@ -12,7 +12,7 @@ Averaging over the settings first can imitate a binding correction. A calibrated
 
 **Two ways to separate the incoming phase from scattering.** With probes and masses off, let the extra analytic phase start at quadratic order or higher. If its entire strength can be doubled, real controls recover the original interaction using extra spin data from the cells meeting the past. Alternatively, keep the strength fixed and offset only the phase arguments. This needs no extra spin readings beyond the past boundary. Both protocols retain the original late readings and access to the synthesis coefficients. An uncontrolled quartic outside the chosen operation can still imitate scattering.
 
-**The probe signal survives cuts one level apart.** On the calibrated family, project independently onto vertex motions in each region of a fixed filling. The vacuum covariance and the Bell limit persist for every subdivision of a band near the exit. The same argument controls a wider class of spin weights that can be singular away from the motion directions. The fourth derivative still needs separate estimates for the regional weights. The main uncut scattering theorem keeps its original weight.
+**The scattering and probe signals survive cuts one level apart.** On the calibrated periodic family, project separately onto vertex motions in each region of a fixed filling. The vacuum covariance and the Bell limit persist for every subdivision of a band near the exit. For the raw regional projections and separated quartet in E.1, the connected fourth derivative still converges to the Einstein tree. The two-point results extend to a wider class of spin weights. The example on page 53 shows why this last extension needs its own fourth-order proof.
 
 **The preparation changes the infrared fluctuations.** Appendix R.8 derives the covariance across the transition from the spatial grid to the incoming wave modes. The antisymmetric part stays fixed. For a family of tests with unit vacuum variance, the measured variance grows cubically with test width in grid units after refinement. This holds for early and late readings with the stated profile precision. Even mixing the grid with high frequencies as allowed in X.2 preserves cubic growth of the early variance, provided the real precision stays uniformly positive. The fixed-scale vacuum comparison is unchanged.
 
@@ -35,7 +35,7 @@ On the embedded mesh family, one incoming state can be fixed before choosing the
 | 35–38 | What can an exterior probe distinguish? | Two bodies can agree in binding energy at the tested orders and still differ in tidal response. |
 | 38–39 | Can we measure binding and radiation together? | Theorem E gives two seven-setting measurements. Separate exposures avoid an assumption about the mixed cubic. |
 | 40 | What remains open? | Scope and assumptions for each result |
-| 41–53 | How do the boundary and composition arguments work? | Appendices A–E give the separate scattering proofs. Page 53 distinguishes the conditional test with new regional weights. |
+| 41–53 | How do the boundary and composition arguments work? | Appendices A–E give the separate scattering proofs. Page 53 gives the hypotheses for the separate regional experiment. |
 | 54 | Can the complex fourth be measured before taking a limit? | Two tags and two three-level probes recover it exactly given coherent control of the two late readings. The reference probability tends to one quarter on the positive-width family. The required precision can be severe. |
 | 55–60 | What can real pointer positions reveal? | Ten strengths suffice under Input 7. Appendix F bounds the optimal recovery error within a factor of two from the full position and tag data, assuming access to the purified output. |
 | 60–61 | Why do the local vertices agree with Einstein gravity? | Proposition 13 derives the coefficients from the linearized hinge identity and changes of flat coordinates. |
@@ -108,6 +108,7 @@ On the embedded mesh family, one incoming state can be fixed before choosing the
 | 208 | What if the phase strength is fixed? | Proposition 56 uses independent offsets of the extra phase arguments. The number of comparisons can be fixed if nominal responses through cubic order are supplied. |
 | 119, 209 | How do spin phases rule out competing geometries? | Appendix AH fixes the order of rotations at a past or interior edge and separates the two geometric tests in Section U.2. |
 | 210–211 | Can we make a cut at every level? | Appendix AI checks the two intervals on one mesh. Proposition 57 proves stability of both two-point contractions and the probe limit under regional projection. |
+| 212–215 | Why does the Einstein response persist? | The strain estimate in AI.3 applies even to a single layer. AI.4–AI.6 transfer the projected forces to the two wave signs and bound the three exchanges. |
 
 Section X.4 shows that one uncut product with the same raw spin aperture suffices for the separate tests. The comparison controls the outgoing vectors before normalization. It also covers changes to a reading outside a shrinking neighborhood of the flat spins when whole differences on the real lattice obey the stated bounds. Smoothness at fixed derivative orders alone cannot justify this step. The common preparation in Appendix X retains the prescribed free spectrum, both quadratures, parallel transport, positive past width, the full curvature grid and the specified geometry and sewing. The key estimate controls the phase change against the actual exit response. The bound on the whole phase alone would be too weak. Appendix W also allows changes to the width outside a subspace chosen for a fixed list of measurements.
 
