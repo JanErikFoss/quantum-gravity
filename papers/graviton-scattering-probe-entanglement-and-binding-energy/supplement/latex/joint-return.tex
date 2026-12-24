@@ -51,3 +51,30 @@ Use Appendix~\ref{sec:cohref} and a control with fixed nonzero amplitudes $c_v$.
 Summing all wave outcomes inserts $W$ of Appendix~\ref{sec:cohref}. Its log starts at order two and costs $O(R^{-2})=o(\delta_*)$ in the completed expansion. The bounded factors and analytic roots preserve the exclusions. Thus the zero-label block has probability tending to $1/4$ among returns. Selecting four equal-amplitude tidal labels gives the Bell block. Since $R^{-2}=o(\delta_*)$, even the seven-setting log retains its limit after division. Repeated measurements and the precision of Appendix~\ref{sec:cohref} are still needed.
 
 Keep source labels separate. Averaging $\exp(\pm\sum_i t_i)$ before taking the log gives fourth derivative $-2$ although both separate fourths vanish. Lower mixed derivatives need not vanish.
+
+\clearpage
+\subsection{The complex fourth from real phases at fixed strength}\label{sec:phasefour}
+
+For the limit in Theorem~\ref{th:jointreturn}, additional coherent settings remove the $N^4$ precision cost.
+
+Split the marks of Section~\ref{sec:cohref} as $X_j=X_j^0+\ii X_j^1$ with real components on real histories. Either leave each mark off or apply $\exp(\ii X_j^b)$ for $b=0,1$, inside the profile integral for $j=1,2$ and before the spin sum for $j=3,4$. Use fixed nonzero control amplitudes and one normalization.
+
+\paragraph{Reconstruction.}
+For $c\in\{0,1\}^4$ and $S\subseteq[4]$ take the ket row with source $v$ and choices $c_j$ on $S$ alone, against the bra column with source $u$ and all wave phases off. Denote the entry divided by the known control amplitude product by $Z^c(S)$. The $3^4=81$ settings per source give
+\[
+ \sum_{c\in\{0,1\}^4}\ii^{|c|}\operatorname{Log}
+ \left(\prod_{S\subseteq[4]} Z^c(S)^{(-1)^{4-|S|}}\right)
+ =\kappa_4(u,v)+O(R^{-3}).
+\]
+Take the principal log after multiplication. The all-off block gives exact source ratios.
+
+\paragraph{Both quadratures have bounded loss.}
+For $C=H^{-1}$ on the regular variables, $Q=\operatorname{Re} C\ge0$ and a complex load $m=x+\ii y$, symmetry gives $x^\top Qx+y^\top Qy=\operatorname{Re}(m^* C m)$.
+For incident marks use Bessel's inequality on the cubes and the profile Schur bound $I/4$. For a late mark use the original negative-frequency ket load. Its norm is $O(h/\sqrt T)$ by \prev{}, subsection \emph{Signed normalization and primitive readings}. Moving two stencil differences onto the switch label gains $h^2$ on a counting norm $O(h^{-2}/\sqrt T)$ with prefactor $h$.
+
+On the switch, $\ii Cm$ in spin variables equals the $h$-scaled advanced trial up to developments killed by $m^*$ and error $\slO(L^9)$ by Section~\ref{sec:experiment}, Proposition~\ref{prop:pairtransfer} and the transfers at \eqref{eq:onecap} and \eqref{eq:fixedphase}. The trial costs $O(h^{-1}\sqrt T)$ there. Indeed on the fixed annulus the switched current has bounded time integral in each fixed spatial Sobolev norm by Plancherel. The bounded sine propagator and the equation give uniform slice bounds also for fixed derivatives. Rapid crop errors are harmless. Local Sobolev sampling costs $O(h^{-2}\sqrt T)$ before the factor $h$. Thus the pairing is bounded, with error $\slO(L^9 h/\sqrt T)=o(1)$. Interchange histories and apply Cauchy--Schwarz in $Q$ to include both sides and the sources.
+
+\paragraph{Proof of reconstruction.}
+Split coefficients before analytic continuation. The phases retain unit modulus on real histories, the one-spin bounds and the $P^{26}z$ bound at chart radius $z$ after division by $\sqrt J$. The profile phase is constant at fixed $d$. The gradients kill clamped lifts and fit the shift bounds above, including Section~\ref{sec:plateau}. Thus the same completed log polynomial applies at real strengths zero and one with relative return error $O(R^{-3})$. The loss bound applies also to the diagonal entries, so the common trace in empty units and each required normalized modulus stay bounded above and away from zero.
+
+The trace cancels in the product. The alternating difference kills every term missing a variable. Through degree four only the product of all four strengths survives. Its coefficient is $O(R^{-2})$ since it first occurs at order two. Hence the product tends to one even if individual phases wind. Its log gives that mixed derivative up to $O(R^{-3})$ by the ordinary mark estimate above. The phase factors give $\ii^4=1$ and multilinearity restores the complex marks. The additional error after division by $\varepsilon$ is $O(P^{-50})$, and absolute entry errors $o(\varepsilon)$ suffice. A degree-five term repeating one variable can survive the difference.
