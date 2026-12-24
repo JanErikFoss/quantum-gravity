@@ -1,7 +1,7 @@
 \clearpage
 \section{One preparation before choosing the measurements}\label{sec:noextra}
 
-Proposition~\ref{prop:protect} starts with a calibrated response. Here the same family of experiments can be prepared without computing that response. Two changes are possible together. The first removes the extra quadratic phase. The second integrates the interior vertex displacements with an ordinary window constant near the reference.
+Proposition~\ref{prop:protect} starts with a calibrated response. Here the same family of experiments can be prepared without computing that response. We remove the extra quadratic phase and integrate the interior displacements with a window constant near the reference. We then vary the common exit displacement while keeping the difference confined.
 
 \begin{proposition}[Parallel cap alone]\label{prop:noextra}
 Use the embedded family of Proposition~\ref{prop:commonprep} with the periodic parent through the active past fans of Proposition~\ref{prop:exitfit}, both cubes, the grid, $z=0$ in \eqref{eq:transverse}, $b=c_0L^{-55}$ and no strong rows. Keep the hypotheses of each measurement, including the uncut pair for sources. Set $\lambda=0$ in \eqref{eq:state} throughout, retaining the parallel convention, open phase compensation and subtraction of the reference linear phase. The wave, probe, binding and delay limits of Propositions~\ref{prop:zeroweight} and~\ref{prop:commonprep}, including the tests of Sections~\ref{sec:bare}--\ref{sec:stiffness}, persist. This holds at $J=P^{4000}$ and $J=P^{1800}$.
@@ -120,8 +120,7 @@ Then $s^2=S^2m_\chi$. Taking $S=(bm_\chi)^{-1/2}$ makes \eqref{eq:windowchange} 
 A covariance bound alone could mix two large components on distinct patches. Even a two-dimensional matrix with unit diagonal and off-diagonal $1/2$ would allow the power $L^{55+28-71}=L^{12}$ in that estimate. The proof also leaves a positive terminal precision and a tube of radius $O(\sqrt n S/\sqrt J)$. It supplies no comparison with the full unweighted aperture.
 
 \paragraph{Checks.}
-For both Appendices~\ref{sec:independent} and~\ref{sec:noextra} see \texttt{supplement/response\_checks.jl} at papers commit\par
-\noindent\texttt{9e45f19eeb76edb73b5ca2bc1ac8832cd20ea82c}.
+For Appendices~\ref{sec:independent} and~\ref{sec:noextra} use \texttt{supplement/response\_checks.jl} at the revision in Section~\ref{sec:scope}.
 
 \subsection{One uncut product and one spin aperture}\label{sec:onegate}
 
@@ -134,3 +133,37 @@ Write $Y_g(F)$ for the output before empty division with a real spin phase or a 
 Use the one-slot bounds of Section~\ref{sec:singularsum} for the insertions. For example crop the real phase argument inside its analytic ball by a fixed Gevrey-two function of the squared ratio norm. Cauchy and Leibniz give derivative bounds $C^{k+1}(k!)^2 P^{26}$. Exponentiation at scale $\sqrt J$ fits the base $CP^{27}\sqrt J$ since $\prod k_i!\le k!$ for all $2^{k-1}$ ordered compositions of $k$.
 
 Square the difference, keeping $g-g'$ on \emph{each} history. Restore past steps by \eqref{eq:pinrest}. These spin factors preserve the angular tests and the $O(P^{-18})$ whole-step bound in Section~\ref{sec:singularsum}. Surviving raw ratio errors are $O(P^{125}/\sqrt J)$ by rigidity and bounded area derivatives, including rounding. This is $o(P^{-10})$ at both powers, so both differences vanish. The window of Proposition~\ref{prop:clampedwindow} works too by its clamped support bound. The largest discarded bound, $\exp(-c_1P^{41/2})$ from pin restoration, absorbs $\exp(O(P^{20}\log P))$ for volume and inverse empty norm by the signed completion. Take square roots. The reverse triangle inequality and the same absolute volume bound allow separate empty normalization and polynomial rescalings. This argument requires terminal confinement.
+
+\clearpage
+\subsection{A shared random centre at the exit}\label{sec:centres}
+
+The terminal Gaussian serves two purposes. It confines the difference between histories and weights their common displacement. We can remove the quadratic cost of the latter in the pooled return.
+
+\paragraph{Preparation and result.}
+In Proposition~\ref{prop:clampedwindow} take the same minimum lifts $W$ on both histories, orthonormal in spin energy, and put
+\[
+ w_\pm=W_{\rm spin}^\top D_s u_\pm,\quad
+ a=(w_++w_-)/\sqrt2,\quad d=(w_+-w_-)/\sqrt2,\quad \alpha=\sqrt J\,a .
+\]
+Draw a common centre $\sigma$ with even probability law $\nu$ on $\|\sigma\|\le P^{20}$, independent of the clamped windows. Use $\sqrt J\, w_\pm-\sigma/\sqrt2$ in the two terminal Gaussians. Pool products before empty division and the logarithm, equivalently using output vectors $\sigma\mapsto Y_\sigma$ in the exit space tensored with $L^2(\nu)$. The exact weight is
+\[
+ e^{-Jb\|d\|^2/2}F(\alpha),\qquad F(t)=\int e^{-b\|t-\sigma\|^2/2}\,\dd\nu(\sigma).
+\]
+If $\Sigma=\operatorname{Cov}_\nu(\sigma)$ has norm $O(L^{55+\beta})$, $0\le\beta<1$ fixed, all limits of Proposition~\ref{prop:clampedwindow} persist. The additional scaled fourth costs $\slO(L^{-1+\beta})$.
+
+\begin{proof}
+Before Poisson summation the terminal test at $P^{100}/\sqrt{Jb}$ absorbs the translation. The one-slot complex bound of Section~\ref{sec:singularsum} uses only the imaginary part, unchanged for each draw. On the zero image append $a$ to the clamped readings and $E=(W,W)/\sqrt2$ to their lifts. The derivative on the lifts is still the identity. Since $d'$ kills them, the Hessian retaining the difference cost kills them too. On the complementary section the form is exactly the former charged form, also at fixed profiles. Project its inverse as in Proposition~\ref{prop:clampedwindow}. The wave marks following \eqref{eq:inv} and the loads of Section~\ref{sec:commonloads} all kill $E$, so the leading source quadratic is unchanged.
+
+Hold $\|\alpha\|\le 2P^{20}$ inside both sampled radii. The omitted tail costs $e^{-c bP^{40}}$ before polynomial factors, sufficient even for $\exp(O(P^{21}\log P))$ since $40-55/3>21$. The volume $(2\pi/b)^{r/2}$, $r=\dim a=O(P^{15})$, divides out. The normalized common law is the sum of independent $\sigma$ and a Gaussian of covariance $I/b$. Parity holds after pooling. The degree argument for \eqref{eq:windowchange} now gives the increment per split
+\[
+ h^{-2} g_{ij}^\top\Sigma g_{kl},\qquad
+ g_{ij}=E^\top j^b_{ij}+b a''(0)[Y_i,Y_j].
+\]
+Taking logarithms first would miss the covariance of the conditional means. The minimum lifts are harmonic on both detector patches. Sections~\ref{sec:singulardrive} and~\ref{sec:phaseexit} give $\slO(L^{-42})$ for the first term on their whole unit ball. The second costs $\slO(bL^8)$ by \eqref{eq:costnorms}. Thus the exponent is $28+55+\beta-84$.
+\end{proof}
+
+\paragraph{Zero log Hessian.}
+Take $S=b^{-1/2}L^{\beta/2}$. Independently in each slot choose the uniform law on $[-S,S]$ with probability $1-p$ and equiprobable endpoints otherwise, $p=1/(bS^2)$. Then $\sqrt r S=o(P^{20})$ and each variance is $(S^2+2/b)/3$. The even one-slot factor has second derivative at zero
+$b e^{-bS^2/2}[-(1-p)+p(bS^2-1)]=0$ by integration. Thus $(\log F)''(0)=0$. For $\beta>0$ the missing Gaussian tails and endpoint terms relative to the full-line uniform integral are $O(e^{-bS^2/8})$ on the half interval. Hence $F(t)/F(0)=1+O(r e^{-bS^2/8})$ on $\|t\|_\infty\le S/2$.
+
+For any even law giving this zero Hessian, tilting $\nu$ by $e^{-b\|\sigma\|^2/2}$ gives covariance $I/b$ by differentiation. The tilt decreases with squared radius, so $\int\|\sigma\|^2\,\dd\nu\ge r/b$. The signs at $\beta=0$ attain equality. This is a change of preparation. Each history still uses interior spins, the difference cost remains and the tube shrinks in spin ratios.
