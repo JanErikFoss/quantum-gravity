@@ -55,10 +55,10 @@ Keep source labels separate. Averaging $\exp(\pm\sum_i t_i)$ before taking the l
 \clearpage
 \subsection{The complex fourth from real phases at fixed strength}\label{sec:phasefour}
 
-To avoid the $N^4$ precision cost for the limit, write $X_j=X_j^0+\ii X_j^1$ with real components on real histories. Either leave each mark off or apply $\exp(\ii X_j^b)$ for $b=0,1$, inside the profile integral for $j=1,2$ and before the spin sum for $j=3,4$. Use fixed nonzero control amplitudes and one normalization.
+Split $X_j=X_j^0+\ii X_j^1$ on real histories. In each slot choose off or $\exp(\ii X_j^b)$, $b=0,1$, inside the profile integral for $j=1,2$ and before the spin sum for $j=3,4$. Use fixed nonzero control amplitudes and one normalization.
 
 \paragraph{Reconstruction.}
-For $c\in\{0,1\}^4$ use the ket $v$ with choices $c_j$ on $S\subseteq[4]$ alone against the all-off bra $u$. Divide this entry by the control amplitude product to get $Z^c(S)$. The 81 settings per source give
+For $c\in\{0,1\}^4$ activate $c_j$ on $S\subseteq[4]$ alone in ket $v$ against the all-off bra $u$. Divide this entry by the control amplitude product to get $Z^c(S)$. The 81 settings per source give
 \[
  \sum_{c\in\{0,1\}^4}\ii^{|c|}\operatorname{Log}
  \left(\prod_{S\subseteq[4]} Z^c(S)^{(-1)^{4-|S|}}\right)
@@ -66,21 +66,32 @@ For $c\in\{0,1\}^4$ use the ket $v$ with choices $c_j$ on $S\subseteq[4]$ alone 
 \]
 Use the principal log after multiplication. The all-off block gives exact source ratios.
 
-\paragraph{Both quadratures have bounded loss.}
-For $C=H^{-1}$ on the regular variables, $Q=\operatorname{Re} C\ge0$ and a complex load $m=x+\ii y$, symmetry gives $x^\top Qx+y^\top Qy=\operatorname{Re}(m^* C m)$.
-For incident marks use Bessel's inequality on the cubes and the profile Schur bound $I/4$. The negative-frequency late ket load has norm $O(h/\sqrt T)$ by \prev{}, subsection \emph{Signed normalization and primitive readings}. Moving two stencil differences onto the switch label gains $h^2$ on a counting norm $O(h^{-2}/\sqrt T)$ with prefactor $h$.
+\paragraph{Loss of both quadratures.}
+On the regular section before private elimination put $G=H^{-1}$, $B^\top B=\operatorname{Re} H$ with real rows paired by exchange including $d_\pm/2$, and $K=BG$. Then $K^*K=\operatorname{Re} G$ and $K\bar m=(2KB^\top-I)\overline{Km}$ with the parenthesis unitary by $G+\bar G=2GB^\top B\bar G$.
 
-On the switch, $\ii Cm$ in spin variables equals the $h$-scaled advanced trial up to developments killed by $m^*$ and error $\slO(L^9)$ by Section~\ref{sec:experiment}, Proposition~\ref{prop:pairtransfer} and the transfers at \eqref{eq:onecap} and \eqref{eq:fixedphase}. The trial costs $O(h^{-1}\sqrt T)$ there. Indeed on the fixed annulus the switched current has bounded time integral in each fixed spatial Sobolev norm by Plancherel. The bounded sine propagator and the equation give uniform slice bounds also for fixed derivatives. Rapid crop errors are harmless. Local Sobolev sampling costs $O(h^{-2}\sqrt T)$ before the factor $h$. Thus the pairing is bounded, with error $\slO(L^9 h/\sqrt T)=o(1)$. Use symmetry and Cauchy--Schwarz in $Q$ for both sides and the sources.
+For any fixed late packet $A$ let $m_A,n_A$ be the ket gradients of $X(A),\ell_A$. In the two profile blocks, with all other rows $o(1)$,
+\[
+ Km_A=(-\ii\bar q_A/2,0)+o(1),\qquad
+ Kn_A=(\ii q_A/2,\ii q_A/2)+o(1).
+\]
+Section~\ref{sec:experiment} and Proposition~\ref{prop:pairtransfer} give the trials with $\slO(\eta)$ loss error. For the incident test here use the proof of \eqref{eq:pairgram}. Matched lifts have zero alignment loss, miss the remote list and cost $\slO(\sqrt b L^{29/2})$ in weak loss. The changes at \eqref{eq:fixedphase} and after \eqref{eq:onecap} cost $\slO(h+L^{-47/2})$. Since $2B^\top(\ii q_A/2,0)=n_A$, we get $K\bar m_A=(0,\ii q_A/2)+o(1)$. Thus each real quadrature has bounded loss on either history, including the incident marks.
+
+\paragraph{Late interference.}
+At one fixed source let $w_A$ be the unit output with only $\exp(\ii\operatorname{Re} X(A))$ added, phased for positive overlap with $w_0$. For fixed combinations of the late packets,
+\[
+ \langle w_A,w_D\rangle\longrightarrow
+ \exp\big\{\N(A,D)/4-[\N(A,A)+\N(D,D)]/8\big\}.
+\]
+History exchange $S$ gives $SGS=\bar G$ and $KSm_A=Km_A+o(1)$ by swapping the conjugated rows. The opposite spin field of $Gm_A$ is $\slO(L^9)$ modulo developments, hence negligible against late loads of norm $O(h/\sqrt T)$ by \prev{}, \emph{Signed normalization and primitive readings}. Hence
+$\bar m_D^\top G S m_A=2(Km_D)^*K S m_A+o(1)=\N(A,D)+o(1)$
+by \eqref{eq:norm}. The other three conjugation choices give $o(1)$. Thus
+$\langle w_A,w_D\rangle/(\langle w_A,w_0\rangle\langle w_0,w_D\rangle)\to e^{\N(A,D)/4}$
+since only the mixed Gaussian term survives, with a half per real part. Set $A=D$ to recover the denominator.
 
 \paragraph{Proof of reconstruction.}
-Split coefficients before analytic continuation. The phases retain unit modulus on real histories, the one-spin bounds and the $P^{26}z$ bound at chart radius $z$ after division by $\sqrt J$. The profile phase is constant at fixed $d$. The gradients kill clamped lifts and fit the shift bounds above, including Section~\ref{sec:plateau}. Thus the same completed log polynomial applies at real strengths zero and one with relative return error $O(R^{-3})$. The loss bound applies also to the diagonal entries, so the common trace in empty units and each required normalized modulus stay bounded above and away from zero.
+Split coefficients before analytic continuation. Real phases retain unit modulus, the one-spin bounds and the $P^{26}z$ germ bound after division by $\sqrt J$. Profiles are fixed in the first completion. The gradients kill clamped lifts and fit the shifts including Section~\ref{sec:plateau}. The completed exponential applies with relative error $O(R^{-3})$. Bounded loss also on the diagonals keeps normalized moduli bounded away from zero.
 
-The trace cancels. The alternating difference kills every term missing a variable, leaving only the product of all four strengths through degree four. Its coefficient first occurs at order two, hence is $O(R^{-2})$. The product of entries tends to one despite possible phase winding. Its log gives the mixed derivative up to $O(R^{-3})$ by the ordinary mark estimate. Since $\ii^4=1$, multilinearity restores the complex marks with scaled error $O(P^{-50})$. Absolute entry errors $o(\varepsilon)$ suffice. A repeated variable can survive at degree five.
-
-\paragraph{Phase strengths.}
-In each slot use the same $f(x,y)=\alpha x+\beta y$ with bounded real coefficients on two inputs related by a quarter turn. For $X=x+\ii y$,
-$f(x,y)+\ii f(y,-x)=(\alpha-\ii\beta)X$.
-Multilinearity thus gives an overall factor $\prod_j(\alpha_j-\ii\beta_j)$. If bounded away from zero this product need only be known to $o(1)$ since $\kappa_4=O(\varepsilon)$. If the two coefficient pairs differ by $\eta$ but repeat across subsets, the $O(R^{-2})$ real fourths give at most $O(\eta R^{-2}/\varepsilon)$ extra scaled error.
+The trace cancels. Through degree four only the term with all strengths survives differencing. It starts at order two, hence costs $O(R^{-2})$. The product tends to one despite phase winding. Its log gives the mixed derivative to $O(R^{-3})$. Since $\ii^4=1$, multilinearity restores the complex fourth with scaled error $O(P^{-50})$. Absolute entry errors $o(\varepsilon)$ suffice. Repeated variables can survive at degree five.
 
 \clearpage
 \subsection{Keeping the binding signal after discarding the wave settings}\label{sec:wavetrace}
@@ -123,6 +134,9 @@ Normalize two equal arms together. Against the all-off arm at $u$ take $v$, appl
  =\kappa_4(u,v)+O(R^{-3}).
 \]
 Reversal doubles the sole surviving term through degree four. Again $D_c\to1$.
+
+\paragraph{Phase strengths.}
+Within each slot repeat one real $f(x,y)=\alpha x+\beta y$ with bounded coefficients on inputs related by a quarter turn. Then $f(x,y)+\ii f(y,-x)=(\alpha-\ii\beta)(x+\ii y)$. The resulting product of four gains, if bounded away from zero, need only be known to $o(1)$ since $\kappa_4=O(\varepsilon)$. If coefficient pairs in a slot differ by $\eta$ but repeat across subsets, the real fourths give at most $O(\eta R^{-2}/\varepsilon)$ extra scaled error.
 
 \paragraph{Calibration from the same data.}
 In either protocol let $Y_j$ be the realized complex mark under bounded real mixing of its quadratures fixed across settings. Form $T_S$ by changing $\ii$ to $-\ii$ in the selector weights on slots $S$. By multilinearity this estimates the fourth with those marks conjugated to error $o(\varepsilon)$ at entry precision $o(\varepsilon)$. For possible corrections $X_j=p_j(Y_j+z_j\overline{Y_j})$, $|z_j|\le\eta_j<1$, and known $p=\prod_j p_j$ bounded above and away from zero, the corrected estimator $F(z)=p\sum_S T_S\prod_{j\in S}z_j$ obeys
