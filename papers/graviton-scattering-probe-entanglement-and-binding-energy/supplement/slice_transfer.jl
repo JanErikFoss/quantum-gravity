@@ -212,4 +212,34 @@ end
         @test dot(-u,-u)==dot(u,u) && real(dot(2u,2u))>0
     end
 end
+
+@testset "Equal observed laws with different internal fourths" begin
+    # p = d + a*z. A unit-Jacobian change of d,z leaves p,x fixed.
+    for slope in Q[-1, 2//3], coupling in Q[1, -3//4], shift in Q[-2, 0, 1//5]
+        phi(d,x,z,t) = ((coupling*(d-slope*t*x^2)-1)*x^2 - (z+t*x^2)^2)/2
+        for (d,x,z) in ((1//2,-2//3,1//5),(-3//5,1//7,-4//5))
+            D, Z = d-slope*shift*x^2, z+shift*x^2
+            @test D+slope*Z == d+slope*z
+            @test phi(d,x,z,shift) == phi(D,x,Z,0)
+            @test det(Q[1 -2*slope*shift*x 0; 0 1 0; 0 2*shift*x 1]) == 1
+        end
+        # On either slice the first x leg is one, and the x acceleration
+        # vanishes. Eliminate z exactly and interpolate the sourced value.
+        function fourth_on_slice(measured)
+            values = map(nodes) do x
+                z = -(shift + (measured ? slope*coupling/2 : 0))*x^2
+                d = measured ? -slope*z : 0
+                phi(d,x,z,shift)+x^2
+            end
+            24*dot(fourth,values)
+        end
+        measured, internal = fourth_on_slice(true), fourth_on_slice(false)
+        @test measured == 3*(slope*coupling)^2
+        @test internal == -12*slope*coupling*shift
+        J = repeat(Q[0,-2shift],1,6)
+        G = repeat(Q[0,slope*coupling],1,6)
+        change = slice_correction(Matrix{Q}(I,2,2),J,G,zeros(Q,6),zeros(Q,4))
+        @test change == measured-internal
+    end
+end
 end
