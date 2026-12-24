@@ -328,7 +328,7 @@ With the three unordered pairings,
  \left(\kappa_1(F_1,F_2,F_3,F_4)
  -\sum_{ij|kl\in\PP}D_{ij}^\top T D_{kl}\right)\longrightarrow\E .
 \]
-For unknown $A$, auxiliary second derivatives at $s=1,2$ suffice to determine the matrix to the required accuracy. The procedure needs signed insertions, including access to profiles inside synthesis. It makes no claim that the raw fourth is unchanged.
+For unknown $A$, auxiliary second derivatives at $s=1,2$ suffice to determine the matrix to the required accuracy. Section~\ref{sec:collarphases} implements the insertions by real phases, including inside synthesis. It makes no claim that the raw fourth is unchanged.
 \end{proposition}
 
 For example, in a two-coordinate tree take $H=\operatorname{diag}(2,1)$, external gradients $e_1$ and a cubic $x_1^2x_2/2$. Adding $\ii x_2^2/2$ leaves all external columns unchanged but replaces the exchange factor $1$ by $(1-\ii)^{-1}$. This algebraic example explains the need for the products of thirds.
@@ -360,13 +360,13 @@ The two moving tangents cancel the derivative of the subtraction since $\partial
 \] Differentiating the third now gives the three subtractions in the proposition, including all derivatives of $w$ in nonlinear coordinates.
 
 \paragraph{Determining an unknown matrix.}
-Use orthonormal coordinates on the counted spin fluctuations projected off the spin parts of all paired developments, including the shared output once. Include the profiles. Order the resulting list $v$ with $w$ first, possible since motions fix the past. With $V=v'$ and the same phase repeated twice,
+Before private elimination take the cells meeting the past, including whole fans of past triangles. Restrict the paired spin lifts to these cells, counting any shared exit once. Use orthonormal coordinates perpendicular to these restrictions on the selected spins. Append both profiles. The resulting list $v$ can start with $w$ since motions fix the past. With $V=v'$,
 \[
  C_s=VG_s V^\top,\qquad B_s=VG_s W^\top,\qquad C_2-C_1=B_1\Delta B_2^\top .
 \]
-Use the connected matrices $\kappa_s(v,v)$ for $C_s$. Their first columns give $B_s$. Multiply the difference by a left inverse of $B_1$ and the transpose of a left inverse of $B_2$.
+Measure $C_s$ by $\kappa_s(v,v)$. Its first columns give $B_s$. Apply a left inverse of $B_1$ and the transpose of one of $B_2$ to the difference.
 
-Indeed for unit $e$ put $x=G_sW^\top e$, $z=\|Vx\|$. The equation holds also on the full space by \eqref{eq:inv}. The bounded section projection controls spins by $Cz$. The common phase row equates the two exit spins. Loss square root is at most $\sqrt z$. The local reconstruction of \prev{}, Appendix D.1, on unforced frame and projective rows costs $O(\sqrt z+P^4 z)$. The center and common phase obey the same bound by loss and unforced exit spin rows. Thus $1\le CP^{16}(\sqrt z+z)$ by the $O(P^{12})$ Hessian bound. Thus $\sigma_{\min}(B_s)\ge P^{-33}$ eventually, even if $S_s$ is singular.
+For unit $e$ put $x=G_sW^\top e$, $z=\|Vx\|$. The full equations hold by \eqref{eq:inv}. Loss square root is at most $\sqrt z$. Set aside the weak spin term $Qx$, of norm $O(\sqrt{bz})$ since $0\le Q\lesssim bI$. Subtract a paired lift matching the discarded local projection. The remaining Hessian annihilates this lift, which has zero profile. Thus the local spins and profiles cost $O(z)$, regardless of the lift elsewhere. On these cells the unforced frame and projective rows give private variables of size $O(\sqrt z+P^4 z)$ by \prev{}, Appendix D.1. Past and profile rows involve only these cells and the entrance data, with no free exit phase. Their $O(P^{12})$ norm gives $1\le CP^{16}(\sqrt z+z)$, hence $\sigma_{\min}(B_s)\ge P^{-33}$ eventually even for singular $S_s$.
 
 \paragraph{Precision.}
 With $R=P^{a-280}$, Appendix~\ref{sec:jointreturn} and parity give errors $O(R^{-2}),O(R^{-3}),O(R^{-3})$ for seconds through fourths on unit directions and marks with $O(P^4)$ linear additions. Require total errors in assembled norms $O(P^{-730}),O(P^{-a-400}),o(\varepsilon)$ respectively. Each measured least-squares inverse times the true block differs from identity by $O(P^{-697})$. Thus errors in $\Delta,T$ cost $O(P^{-664}),O(P^{-648})$. At tree order $r_i=\Delta WG_0m_i=O(P^4)$ by nominal loss, so $y_i=O(P^{12})$ by the resolvent. Hence $r_i$ errors cost $O(P^{-636})$. By multilinearity and the third and fourth bounds $O(R^{-1}),O(R^{-2})$, numerator errors beyond the measured fourth cost
@@ -411,3 +411,37 @@ At the previous precisions $N_s$ has error $o(\varepsilon)$, $S$ has error $O(P^
 
 \paragraph{What the fit determines.}
 No inverse of $S$ occurs. In exact data two solutions of $Sa_{ij}=d_{ij}$ differ by a null vector, so the pairing with $Sa_{kl}$ is identical. At finite precision it is the constraint on both norms that protects this pairing. The number of auxiliary measurements can grow with refinement. Two strengths refer only to the applied phase.
+
+\clearpage
+\subsection{Reading the phase correction with real controls}\label{sec:collarphases}
+
+For Propositions~\ref{prop:quadraticphase} and~\ref{prop:analyticphase} keep probes and masses off. Real phases suffice with coherent access to the past layer above, profiles inside synthesis and the original late readings. Only the auxiliary spin list is confined to that layer.
+
+\paragraph{Three arms per comparison.}
+Fix $s$ throughout each comparison. For $l=2,3,4$ split the desired marks into real and imaginary parts on real histories. For one choice $Y_j$ in each slot use all $2^l$ signs $\sigma$. In addition to an unmodified arm at this same $s$, program ket and bra arms so their overlap inserts
+$\exp(\ii t\sum_j\sigma_jY_j)$. Each mark is a sum of single-history terms. Reverse the bra sign before conjugation. Apply the same spin projections throughout. With equal amplitudes divide the ket--bra entry by the reference diagonal in their common density matrix to get $Z_\sigma$. Form
+\[
+ \frac{1}{(2\ii t)^l}\operatorname{Log}
+ \prod_{\sigma\in\{\pm1\}^l}Z_\sigma^{\prod_j\sigma_j},
+ \qquad t=P^{-60}\ (l=2,3),\qquad t=1\ (l=4).
+\]
+Recombine multilinearly. Use second derivatives to compute $r_{s,i}=T_s y_{s,i}$, then use $F_{s,i}$ at orders three and four. Require absolute entry errors uniformly $o(\varepsilon)$.
+
+\paragraph{Control of the ratios.}
+The linear additions use unit directions or coefficients $O(P^4)$, hence fit the spin circles and the $P^{30}$ load bound of Appendix~\ref{sec:jointreturn}. The projected marks kill clamped motions separately. Their paired gradients kill common motions, as do the same-arm differences by exchange. Thus the completion and Section~\ref{sec:plateau} still apply. Each diagonal is bounded above in reference units by accretivity of the Gaussian and the absolute remainder estimate. Hence the normalized reference entry stays bounded below.
+
+At $l=2,3$ the quadratic exponent is $O(t^2P^{107})=o(1)$ by the $P^{47}$ inverse. For the fourth, with exact tree corrections,
+\[
+ G_s(m_i-W^\top r_{s,i})=G_0m_i,\qquad \Re H_s=\Re H .
+\]
+The loss on each corrected column is therefore bounded by Section~\ref{sec:phasefour}. The $O(P^{-636})$ coefficient errors preserve this by the inverse bound. Since $\Re G_s=G_s^*(\Re H_s)G_s$ is real positive semidefinite, the bound holds for both quadratures and their fixed sums. Thus the measured overlaps also stay bounded away from zero.
+
+\paragraph{Precision.}
+In the exponent the sign sum retains only terms odd in every slot. Through degree $l$ this gives exactly the mixed coefficient after division. The products approach one by the small quadratic above and the $O(R^{-1}),O(R^{-2})$ bounds on higher orders. Use the completed log through order two. By parity the order-one polynomial is odd and drops out of the second difference. The order-two polynomial is even and drops out of the third. At orders two and three the assembled errors are at most
+\[
+ O\big(P^{15+120}(R^{-2}+\varepsilon)\big),\qquad
+ O\big(P^{15+180}(R^{-3}+\varepsilon)\big).
+\]
+Indeed the layer has $O(M^3)=O(P^{15})$ slots and the profiles are fewer. These bounds fit Section~\ref{sec:quadraticphase} for both spin scales. The fourth costs $O(R^{-3})+o(\varepsilon)=o(\varepsilon)$ without shrinking its step. The $O(P^{30})$ settings give no preparation success bound.
+
+This precision matters for the fourth. For the all-real choice alone, rotate the ket arm by $\alpha\varepsilon\prod_j\sigma_j$ at fixed real $\alpha$. Entries change by $O(\varepsilon)$ but the scaled fourth shifts by $\ii\alpha$. A phase omitting one sign cancels.
