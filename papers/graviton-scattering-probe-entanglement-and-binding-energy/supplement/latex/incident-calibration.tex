@@ -12,11 +12,11 @@ Keep the hypotheses and source settings $u,v$ of Theorem~\ref{th:jointreturn}. F
 \]
 Allow polynomials of degree at most four with complex multilinear coefficient norms at most $CL$ on the Euclidean profile space. Use the conjugate multiplier on the bra. On the whole profile ball the change of multiplier is $O(\varepsilon LP^{20})$.
 
-Write $S_{pr}$ for the connected fourth of \eqref{eq:moment} with ket preparation $p$ and bra preparation $r$ at the fixed sources. For $B_{pr}$ remove the late marks and insert $\overline{\ell_{C_3}},\overline{\ell_{C_4}}$ on the \emph{bra profile} instead. Keep the two ket marks. Take each log derivative on the actual finite overlap. Put
+Write $S_{pr}$ for the connected fourth of \eqref{eq:moment} with ket preparation $p$ and bra preparation $r$ at the fixed sources. For $B_{pr}$ remove the late marks and insert $\overline{\ell_{C_3}},\overline{\ell_{C_4}}$ together on the bra or the \emph{ket profile}. Keep the two incident ket marks. Use the same choice for both calibration returns. Take each log derivative on the actual finite overlap. Put
 \[
  \Gamma(D)=D^{(4)}[\ii q_{A_1},\ii q_{A_2},-\ii\bar q_{C_3},-\ii\bar q_{C_4}]
 \]
-with the full fourth differential and the adjoint synthesis of Section~\ref{sec:joint}.
+using the full fourth differential and the adjoint synthesis of Section~\ref{sec:joint}.
 
 \begin{result}[Calibration of the incident phase]\label{th:bandphase}
 In units of the original empty norm the unmarked output at each setting changes by $O(R^{-2})=o(\delta_*)$ in norm. The covariance and driven limits persist, while
@@ -32,26 +32,37 @@ The multiplier has modulus one and is constant at fixed real profiles. Keep it e
 
 Use one nominal denominator in the four overlaps giving the squared norm of the difference. Through order three their expansions are affine in the two added polynomials since two insertions first occur at order four. These terms cancel. Keeping one further order in the homogeneous estimate of Appendix~\ref{sec:jointreturn} therefore leaves $O(R^{-4})$. This also controls the change of empty norm. For the ordinary second and third derivatives the change starts at order two and costs $O(R^{-2})$ by the same completed polynomial estimate. Even $(\sqrt J/h)R^{-2}=o(1)$.
 
+\paragraph{Moving the two calibration marks.}
+Repeat the sine test of Section~\ref{sec:phaseexit} on the uncharged reciprocal of any unit profile load. Real work still bounds the loss and both profiles. All equations off the profiles are homogeneous. After the two resets the common test through the exit has zero profile, so its applied work still vanishes. The same bounded strip work and $\sqrt h$ rescaling give
+$|q_A^\top(d_+-d_-)|+|\bar q_A^\top(d_+-d_-)|\slk\sqrt h$
+for the response profiles and fixed annular $A$. This controls only the indicated projections.
+
 \clearpage
 \paragraph{The four directions.}
-Let $d_\pm$ now denote the centered Gaussian profiles and $m_\pm$ their translated means. Through order two, changing the preparation adds just
+For centered Gaussian profiles $d_\pm$ and translated means $m_\pm$ the change through order two adds
 \[
  \varepsilon\,\mathbb E\big[D_p(d_++m_+)-D_r(d_-+m_-)\big]
 \]
-to the log up to a constant. Four derivatives exhaust the degree, removing every contraction and every offset due to the fixed sources. The omitted terms cost $O(R^{-3})=o(\varepsilon)$. The profile parts of the inverse columns, to error $o(L^{-1})$ in norm, are
+to the log up to a constant and $O(R^{-3})=o(\varepsilon)$. Four derivatives exhaust the degree, removing contractions and source offsets. Up to $o(L^{-1})$ in norm the profiles of the inverse columns are
 \[
 \begin{array}{c|cc}
  \text{mark}&+&-\\\hline
  \ell_A\ \text{on ket}&\ii q_A&\ii q_A\\
  X(C)\ \text{on ket}&-\ii\bar q_C&0\\
- \bar\ell_C\ \text{on bra}&-\ii\bar q_C&-\ii\bar q_C
+ \bar\ell_C\ \text{on either side}&-\ii\bar q_C&-\ii\bar q_C
 \end{array}
 \]
-Indeed the trials of Section~\ref{sec:experiment} are for $\ii$ times the columns. The common retarded trial has zero profile. A positive advanced lift carries $q_A$. The negative late lift carries $\bar q_C$ on the ket alone. On the past plane the two switches have the same unit resonant integral, while the opposite sheet and omitted translations are rapid on the fixed annuli. Divide by $\ii$ and use conjugation with history exchange for the last row. The profile loss controls the errors by $\slO(\eta)$ in Proposition~\ref{prop:pairtransfer}, with changes $\slO(h)$ at \eqref{eq:fixedphase} and $\slO(L^{-47/2})$ in the update following \eqref{eq:onecap}. This suffices even for coefficients growing as $L$.
+Rows one and two use Section~\ref{sec:phasefour}, with profile errors $\slO(\eta+h+L^{-47/2})$. History exchange and conjugation give the bra case of the last row. By transpose symmetry the preceding difference estimate bounds the full profile change on moving the mark. Restoring $bD_z$ costs $\slO(bM^3)$ by the resolvent identity, since either unit profile load costs $\slO(M^{3/2})$ in spin norm by real work and the section estimate. Thus the total change is $\slO(\sqrt h+bM^3)=o(L^{-1})$.
 
-Only the ket contributes to the change in $S$. In $B$ both polynomials receive the same four directions and subtract. This proves \eqref{eq:bandphase}.
+Only the ket contributes to the change in $S$. In $B$ the two polynomials receive the same directions and subtract, giving \eqref{eq:bandphase} separately for each choice. Do not mix baselines. For bra readings in Section~\ref{sec:revfour} reverse signs before conjugation. The reference diagonal cancels on reversing the first mark. An error common to both preparations escapes calibration.
 
-The readouts of Sections~\ref{sec:phasefour} and~\ref{sec:revfour} also work. To insert a real quadrature of a bra mark, reverse the sign of its phase before conjugation. The reference diagonal in the two-arm ratio may depend on the bra marks but cancels on reversing the first incident phase. An error common to both preparations escapes this calibration.
+\paragraph{A joint check at fixed strength.}
+At fixed $u,v$ and nominal preparation write $Z(a,b)$ for bra $a=(A,C)$ and ket $b=(B,D)$, using phases $\operatorname{Re}\ell_A$ and $\operatorname{Re} X(C)$ for $a$ and likewise for $b$. Then
+\[
+ \frac{Z(a,b)Z(0,0)}{Z(a,0)Z(0,b)}
+ \longrightarrow \exp\{[\N(A+C,B+D)+\N(B,A)]/4\}.
+\]
+In the mixed Gaussian term of Section~\ref{sec:phasefour} the table gives $\N(A,B)$ and the extra $\N(B,A)$ from the conjugate incident mark. The profiles of $K\bar m_D,K\bar m_C$ and exchange give $\N(A,D),\N(C,B)$. Equal frequency signs give zero by $q_A^\top q_B=0$. Thus pure incident phases give twice the real exponent of pure late phases for the same labels.
 
 \paragraph{One phase for the whole family.}
 Take smooth real cutoffs $\chi_j$ with disjoint compact annular supports retaining the pair and ray margins, equal to one on the four smaller test patches. With the synthesis $\Bdy$ of Section~\ref{sec:joint}, ignoring the grid coordinates, put on real profiles
