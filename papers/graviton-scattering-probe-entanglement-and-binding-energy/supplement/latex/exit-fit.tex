@@ -290,3 +290,51 @@ Allow the bounded changes of Section~\ref{sec:phaseexit} with real precision $\g
  2\ell\,g(C^{-1}v,v)\le\liminf V_L\le\limsup V_L\lesssim K(v,v).
 \]
 Indeed the loss metrics are comparable. Subtracting equations forces the column difference by a bounded update on the old profiles. A profile force $y$ costs $\le\|y\|/\sqrt\ell$ in new loss by real work. Hence new loss is bounded by a fixed multiple of old. Squared loss equals variance up to $o(1)$ by signed completion and imaginary parts in \eqref{eq:exitwork} on the real diagonal. The retarded and sine tests have zero profile, preserving the first limit in \eqref{eq:gridprofiles}. Thus $V_L\ge\ell\|\Delta\|^2/2+o(1)$ and $2|g(A,v)|\le\sqrt{g(A,CA)}\liminf\|\Delta\|$ by duality. Optimize on compact annuli and exhaust.
+
+\clearpage
+\subsection{Recovering vacuum covariance at the grid scale}\label{sec:gridfilter}
+
+\noindent\textbf{A change of preparation.}
+On the embedded family of Proposition~\ref{prop:noextra} at $J=P^{4000}$, keep the grid sites, currents, profile balls and both wave cubes. Use \eqref{eq:gridmult} and change only the real Gaussian on the grid. For $t=1+\log L$, $\mu_0=\mu/t$, the vacuum formula \eqref{eq:covmain} holds at either time on each side for $r,r'\le1$, $\min(r,r')/\mu_0\to\infty$, including $r=r'=\mu$. The interaction limits \eqref{eq:thirdmain}, \eqref{eq:fourmain} and Theorems~\ref{th:bell}--\ref{th:delay} persist under their stated conditions. The spectrum is prescribed before choosing the readings.
+
+\paragraph{The finite matrix.}
+Use the momentum $p$ of Section~\ref{sec:gridvariance}. Write $w=\sin\alpha(k)$, $a_0=16(C_0/a)^3/|\gamma|$, $d=c-w^2$ in \eqref{eq:gridmult}. Thus $d=a_0 k^3$ throughout the support of $1-w^2$. Let $\psi$ be a fixed smooth cutoff between zero and one, equal to one through one and zero from two onwards. On the grid Fourier cube of side $2\pi C_0/a$ set
+\begin{equation}\label{eq:gridfilter}
+ f_t(p)=t^{-3}+\frac{1-w^2}{a_0}
+ \left[t^3\psi(tk)+\frac{1-\psi(tk)}{k^3}\right].
+\end{equation}
+The quotient is zero near zero. Extend periodically. Let $G_t$ be the compression to the retained sites of this infinite lattice Fourier multiplier. Use precision $(4G_t)^{-1}$ on each component, inverting \emph{after} compression. Evenness gives reality and Parseval gives $t^{-3}I\le G_t\lesssim t^3 I$. This leaves the uniformly positive class of Section~\ref{sec:gridvariance}.
+
+\paragraph{Signed comparison and waves.}
+At fixed profiles localization, the raw inverse and all spin characters are unchanged. The new real factor costs at most one and adds $O(t^3)$ only to the $P^{12}$ profile block. The profile Schur real part now dominates $c_1t^{-3}I$ by substitution, $c_1>0$. With $O((DQ)^3)$ profiles the determinant in \prev{}, Proposition~12 costs $\exp[O(P^{42/5}\log P)]$ in profile units. Extending the retained polynomials past radius $P^5$ costs
+\[
+ \exp[-c_2P^{10}/t^3+O(P^{199/20}\log P)] .
+\]
+The discarded orders still beat the determinant. The $P^{165}$ raw and $P^4$ mixed bounds give block inverse $O(P^{338}t^3)<P^{339}$ for large $P$, preserving the joint moments, parity and signed division.
+
+The coefficient bound in Lemma~\ref{lem:gridreset} now costs $O(t^{3/2})$ times real loss norm. This enters after the profile subtraction, multiplying the reset estimates. The clamped inverse and the constants in the zero-profile equations are unchanged. The regular inverse costs $\slO(M^3)$ as before since the logarithms fit the slack and $bM^3$ decays by a power.
+
+Fixed incident and exit trials have zero grid entry. Their direct precision work is unchanged, including the two fixed-band tests in Section~\ref{sec:phaseexit}. On reciprocals the extra factor in a reset multiplies only the slice, interpolation and flux bounds of Sections~\ref{sec:pairtransfer} and~\ref{sec:exitfit}. Thus the errors $\slO(\eta)$ and $\slO(L^{-21})$ there retain their powers. In particular $\eta Q^{3/2}$ and $bM^3$ still absorb every fixed log power. The selected-spin real margin \eqref{eq:positive} is separate and unchanged. The pair and exit estimates allow these log losses.
+
+In Section~\ref{sec:driventrial} the grid part of the trial has bounded coefficient for $r\ge\mu$. Its precision work costs at most $O(t^{9/2})$ times the loss $\slO(L^{-27/200})$ in \eqref{eq:thirdloss}. The layer, projection and weak updates cost their stated powers up to slack by the column estimate below. This leaves the $\slO(L^{-1/10})$ error unchanged. The new quadratic has no higher jets or motion rows. This proves the interaction claims.
+
+\clearpage
+\paragraph{Covariance with the moving weight.}
+Take $\mu_0\le r,r'\le1$, $R=r/\mu$, $u_R(p)=R^{-1}u(p/R)$ and likewise $v_{R'}$. The measured covariance is
+\begin{equation}\label{eq:gridmoving}
+ K_{c_t}(u_R,v_{R'})+o(1),\qquad c_t=w^2+d f_t ,
+\end{equation}
+where $K_{c_t}$ uses the multiplier $c_t$ for $C$ in \eqref{eq:gridedge}. We prove uniformity before passing to the limit.
+
+First use the full weak metric and calibrated phase. At the old precision the loss norm costs $O(t^3)$. Indeed the time-zero coefficients in Appendix~\ref{sec:bothcov} cost $O((\mu/r)^3)$ by Parseval since the sheet values and the first divided difference times $|q|$ are bounded by $O(r^{-3})$. The remaining TT shell norm is bounded by rapid decay above the test frequency. The same diagonal absorption gives the assertion. All differentiated rescaled bounds when $r<\mu$ cost at most fixed powers of $t$ against power-decaying errors. Subtract the two inverse equations as at the end of Section~\ref{sec:gridvariance}. The update costs $O(t^3)$ and a profile force costs $O(t^{3/2})$ in loss per unit. Thus new loss is $O(t^{15/2})$ and the profiles cost $O(t^9)$.
+
+Cut the early current smoothly in spatial frequency. Below $2t^{-20}$ in $k$ the grid coefficient norm is $O(t^3t^{-30})$ by the same Parseval estimate. Even against the new precision and profiles this vanishes in \eqref{eq:covskew} with the precision term changed accordingly. Above $3C_0$ the TT trial of Appendix~\ref{sec:bothcov} has zero grid skew up to rapid tails and gives exactly the vacuum contraction up to $o(1)$. The compact potentials drop by \eqref{eq:covabsorb}, also for the late reading on either side by history conjugation.
+
+On the intervening annulus take $e=\mathcal P^{-1}B_L^*A$ with $\mathcal P$ the prescribed real precision on all profiles. Now $B_Le=c_t A$ up to rapid errors by Parseval. Indeed multiplying by $f_t$ before restricting the grid costs only powers of $t$ in every fixed derivative, so omitted translates remain rapid. In the two advanced tests replace $e^\top/4$ by $e^\top\mathcal P$. The sine test is unchanged. Use $A=c_t^{-1}u_R$ with the annular cutoff. All these tests, including $c_t A$ in the sine test, cost only powers of $t$ in fixed rescaled derivatives since $k\gtrsim t^{-20}$ and $c_t\gtrsim\min(1,(tk)^3)$. Thus every power-decaying work and substitution error in Section~\ref{sec:gridvariance} still vanishes. In particular both limits in \eqref{eq:gridprofiles} hold in these pairings with $C$ replaced by $c_t$. The mollification costs $O(L^{-2})$ on the original tests in shell norm, with only logarithmic losses here.
+
+Finally the spin columns on the regular section cost $\slO(M^{3/2})$ as in Section~\ref{sec:thirdread}, using the polylogarithmic loss bound above and $\slO(hD^2)$ local load. As in Section~\ref{sec:gridvariance}, changing to the displacement weight thus costs $\slO(bM^3)$ even on the diagonal, preserving the profile bound up to slack. Removing $\Phi$ costs $o(1)$ by \eqref{eq:wholephase} since the inverse on profile slots costs $O(t^3)$ by real work. This proves \eqref{eq:gridmoving}.
+
+The symmetric excess $(1-c_t)^2/(2c_t)$ costs $O(t^{-6})$ above $2/t$ and $O((tk)^{-3})$ below. Since $|u_R|\lesssim k^2/R^3$, its integral on the diagonal is $O(t^{-6}+(tR)^{-6})$ including the low tail. Apply Cauchy--Schwarz. At $r=r'=\mu_0$ dilation gives symbol $1-\psi(k)+k^3\psi(k)$ by dominated convergence. The variance then exceeds vacuum for every nonzero shell, since it is analytic for $k>0$ and the symbol is $k^3$ below one.
+
+\paragraph{Separate source experiments.}
+On the uncut pair in Appendix~\ref{sec:commonprep} use the first loss test in Appendix~\ref{sec:phases} with no pins left outside the raw list and margin $c_1t^{-3}$. The same tail above beats both the profile determinant and the $P^9$ shift. The raw bound $P^{50}$ gives full inverse $O(P^{108}t^3)<P^{110}$. For the pulses $r_*/\mu_0\to\infty$, so \eqref{eq:gridmoving} supplies bounded covariance, also before the weak update. The common retarded lift, compact filtered trial and local test \eqref{eq:localwork} have zero profiles. Thus the phase comparison and both auxiliary mass bounds persist. Only the reset in the regular error estimates of Appendix~\ref{sec:commonprep} loses log powers. The material and delay limits follow in the same order.
