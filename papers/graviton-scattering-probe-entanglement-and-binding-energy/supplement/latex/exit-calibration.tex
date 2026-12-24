@@ -210,28 +210,23 @@ The certificate can even use a positive semidefinite approximation $\widehat G$ 
 The norm comparison in the proof then costs $O(P^{960-1400})\|v\|_A$, still absorbed by $\delta$. Polarization after normalizing each polynomial gives the mixed bound up to a constant. The replacement cost becomes $O(P^{2341+406-2800})=o(h^2)$. This is an absolute accuracy requirement on a whole class of moments. No sample complexity estimate follows.
 
 \clearpage
-\paragraph{Sufficient margins for the signed comparison.}
-We spell out the extra cost in \eqref{eq:fitcompare}. Require the same stationary coefficients and cancellations as in Proposition~\ref{prop:calibrated} for unit test polynomials, with the original empty division. Before empty division remove the same scalar throughout. For the empty test require an absolute tail from order two of $O(P^{-3000})$ for products of two unit polynomials, including the constant. For the marked test retain through order four in $\theta$, with parity. Require the tail from the next allowed order $j$ bounded by $O(P^{130l+d-1500j})$ for $l$ original marks and multiplier cost $P^d$ as in Input~\ref{in:calibrate}, here assigning cost one to a unit polynomial. Include all discarded sectors and edges. Use $j=6$ except in the term with an explicit $\theta$, where $j=5$ before that factor.
+\paragraph{A sufficient signed reduction.}
+We derive \eqref{eq:fitcompare} from one analytic bound for all retained orders. Work at fixed $d$ as in Appendix~\ref{sec:counted}, retaining clamped fluctuations and the true exit. Assume that after common scalar removal the real cycle gives the integrated Gaussian Taylor polynomial through some order $4\le N\le\lceil P^{21}\rceil$ in $\theta$ with absolute error $O(P^{-7000})$ per term. Include all discarded sectors, lattice images, aperture edges and truncation in this error, uniformly for unit tests, empty products and the ungated denominator. This step needs separate verification. Use dimension $\le P^{21}$ and complex symmetric covariance norm $\le P^{70}$.
 
-For the finite order-four coefficient a sufficient Gaussian calculation uses dimension $\le P^{21}$ and inverse norm $\le P^{50}$. Each Wick contraction costs at most $P^{71}$ by the nuclear norm, so allow $P^{40}$ per leg. Suppose at expansion order $a$ the tensors including bounded rim shifts have the following bounds in operator norm. For the density use fixed moment norms under $\pi$ sufficient for H\"older on the products.
-\begin{center}
-\begin{tabular}{@{}lcc@{}}
-\toprule
-Factor & Maximum legs & Bound\\
-\midrule
-Phase correction, $a\ge1$ & $a+2$ & $P^{38a}$\\
-Density correction & $a$ & $P^{100a}$\\
-Original mark & $a+1$ & $P^{38(a+1)}$\\
-Multiplier of cost $P^d$ & $a$ & $P^{d+100a}$\\
-\bottomrule
-\end{tabular}
-\end{center}
-Each order costs at most $P^{160}$ with an extra $P^{80}$ per mark and $P^d$ for the multiplier. The four order-four exponents are bounded by $960,1031,1102,1361$, respectively, using only three orders for the triple term. Division by $\theta^2$ leaves at most $O(P^{1400-4000})$. Higher tails before division are $O(P^{520-9000})$. Empty normalization changes the leading integral by $O(P^{405-3000})$. This proves \eqref{eq:fitcompare} under these margins.
+Take $\chi=1$ within $P^{-75}$ of $y_0(K)$ and zero beyond $3P^{-75}$. Require $p,Q$ analytic on the complex $4P^{-75}$ tube with $\|p'\|\le P^{26}$ and the pair and triple bounds of Input~\ref{in:calibrate}. Since $4P^{26-75}<P^{-45}$ there, unit polynomials cost at most one. Assume fixed raw analytic radii, total log phase and nonaperture log density majorants $O(P^{20})$ including Jacobians, mark majorants $O(P^{26})$ and synthesis norm $O(P^4)$. Use the compensated stationary phase with the constant linear rim term canceled.
+
+\emph{One complex ball.}
+Replace $\theta$ in the germs by $\tau$, $|\tau|\le P^{-180}$. On the complex fluctuation ball $\|X\|\le P^{47}$ the raw increment is $O(P^{51}|\tau|+P^{11}|\tau|^2)$ including the rim. After Gaussian removal the phase correction costs $O(P^{20}((P^{153}+P^{62})|\tau|+P^{22}|\tau|^2))=o(1)$ by the cubic and the two rim terms. The smooth log density change is $o(1)$ and $m_i/\tau$ costs at most $P^{80}$ by vanishing.
+
+For the raw $P^{-10}$ apertures above, replace centers $v\le P^{-24}$ by the inner plateau and discard $v\ge1-P^{-23}$ in the signed reduction. Elsewhere the change in $v$ costs $O(P^{10+51-180})$. On that disk $|g'|=O(P^{46})$ by exponential decay at the inner end and the simple pole at the outer end. The total log change is $O(P^{20+46+10+51-180})=o(1)$. Keep the central product in $\pi$.
+
+\emph{Averaging.}
+Cauchy bounds the order-$j$ coefficient on this ball by $O(P^{80l+D+180j})$ for $l$ marks and total multiplier exponent $D$. Its degree is at most $3j+l$ since order $a$ gives at most $a+2\le3a$ legs for a phase correction, $a+1$ for a mark and $a$ otherwise. Realize Gaussian moments by $X=U\xi$ with $\xi$ standard real normal and $UU^\top$ the covariance. Diagonalize its real and imaginary parts separately and use complex square roots, giving at most twice the dimension and $\|U\|\le\sqrt2 P^{35}$. Through degree $3N+4$ the norm moment roots are $O(P^{35+21/2})$ by the chi-square moments. Reversing a degree-$k$ polynomial on each radial line bounds growth outside the ball by $(\|X\|/P^{47})^k$ times its supremum. Thus averaging costs at most a factor two.
+
+For a unit polynomial $w$ the subtraction following Proposition~\ref{prop:calibrated} leaves $\theta^2\pi(wF)$ at order two. After stationary translation a fluctuating multiplier has source degree at most its order. Odd total orders vanish by parity. The empty error starts at $O(P^{-3640})$. After division by $\theta^2$ the four marked tails start at exponents $-2960,-2889,-2818,-2579$. The last uses $3\cdot180+801+80-4000$ because of the explicit $\theta$. Each further order gains $P^{-1820}$ in the bound. The reduction error costs $O(P^{-3000})$ and empty division changes the leading term by $O(P^{405-3640})$, proving \eqref{eq:fitcompare}.
 
 \paragraph{Constructing the evaluation list.}
 One explicit choice uses $m=280$, $\rho=P^{-45}$ and $R=P^{4.99}$. Take nets in $K$ and in the closed complex $\rho$-ball, each of radius $\rho/(128m)$, and a net of radius $R/(128m)$ on the circle $|\lambda|=R$. Form the products $\lambda(u+w)$ and take both real and imaginary evaluations. To verify the norm bound, normalize $\|v\|_A=1$ and take a maximizer with $|\lambda|=R$. At fixed $\lambda,u$, the polynomial in $w$ has modulus at most $(1+2/m)^m\le e^2$ on the ball of radius $(1+2/m)\rho$. This follows along each complex line by the maximum principle applied to the reversed polynomial. Rounding $u,w$ changes their sum by at most $\rho/(64m)$. Along this segment Cauchy's estimate on discs of radius $\rho/m$ bounds the change of value by $e^2/64$. At the rounded point apply the same estimate in $\lambda$, for a further change of at most $e^2/128$. The modulus remains greater than $1/\sqrt2$, proving the required factor two for the real rows.
-
-The fit uses geometry and empty moments, with no density derivatives in the measurement. Its dimension can be enormous. Its use requires the uniform signed estimates and the enlarged analytic domain on the same geometry. Neither method gives a sampling efficiency bound.
 
 \clearpage
 \subsection{Matching the prepared Einstein interaction}\label{sec:slicetransfer}
@@ -262,7 +257,7 @@ All first legs $Y_i$ lie in $x$. Let $R_s$ invert the first block. Form the curr
 Indeed the clamp is exactly quadratic in $c$, and holding $d$ fixed in the broad state leaves $e$ uncharged too.
 
 \paragraph{Control at positive cost.}
-Changing from straight coordinates to these readings adds $sb\,c''[Y_i,Y_j]$ and $2sb\,d''[Y_i,Y_j]$ to the two motion currents, with reading derivatives in straight coordinates. Terms accelerating a test leg cancel by the first-leg equations. The remaining term pairs minus the negative Hessian with the inverse chart acceleration, which is minus the reading acceleration lifted along motions. This explains both plus signs.
+Changing from straight coordinates to these readings adds $sb\,c''[Y_i,Y_j]$ and $2sb\,d''[Y_i,Y_j]$ to the two motion currents, with reading derivatives in straight coordinates. Terms accelerating a test leg cancel by the first-leg equations. The remaining term is the phase Hessian on a motion lift and the inverse chart acceleration. The latter is minus the reading acceleration lifted along motions. This explains both plus signs.
 
 The finite owner stencils and \eqref{eq:costnorms} give $\slO(b L^8)$ globally and $\slO(b L^{-12})$ on a detector patch missing both waves, including its collar. These fit the bounds of Appendix~\ref{sec:weaklimit} and \eqref{eq:windowchange}. The common current costs $\slO(L^{-42})$ and the clamped component off the compact patches costs $\slO(L^{-167/4})$. On each compact patch the complementary currents cost $\slO(L^{-71/2})$ and $\slO(L^{-197/4})$ in either order. The scalar covariance preserves the orthogonal splitting. Hence
 \[
