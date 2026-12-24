@@ -1,0 +1,30 @@
+\clearpage
+\renewcommand{\thesection}{AE}
+\renewcommand{\theHsection}{AE}
+\section{Binding with elastic motion from rest}\label{sec:inertia}
+
+We prove the variant in Section~\ref{sec:delay}. For $D=T,T+s$ take $w=T^{2/3}$ and
+$\omega_D=\mathbf1_{[0,D]}*\beta*\beta_w$ in source and readout, where $\beta$ is an even smooth compact probability density and $\beta_w(t)=\beta(t/w)/w$. Drive with $\eta_D k$, where $\eta_D=1$ on the window support with smooth compact outer ramps of width $w$ obtained by rescaling. Place the waves earlier. Keep $D,w$ fixed through refinement and wave cutoff removal.
+
+\paragraph{Prescription.}
+Take $m\ne0$. Split the displacement as $y+r$ with $r$ rigid and $y$ mass orthogonal to rigid fields. Use the mass pairing $\langle\ ,\ \rangle_m$ and the stiffness product $(u,v)=\langle e(u),\mathcal A e(v)\rangle$ on the complement. Write $h_i=k_{ti}$. In \eqref{eq:material} evaluate the expression inside the maximum at $y+r$ instead of maximizing. Keep the proper-time square and add
+\[
+ \langle h,\dot y+\dot r\rangle_m+\tfrac12\|\dot y+\dot r\|_m^2 .
+\]
+These terms follow by expanding $-\sqrt{-g(\dot X,\dot X)}$ for $g=\eta+\epsilon k$, $X=(t,x+\epsilon(y+r))$. Solve the Euler equation for this quadratic action with the driving metric from initial rest, then integrate the density against $\omega_D$. This defines a real quadratic mark on each history.
+
+Let $Y[k]$ maximize \eqref{eq:material} on the complement, $(Mu,v)=\langle u,v\rangle_m$, $(Z[k],v)=\langle h,v\rangle_m$. Let $P[k],Q[k]$ be the mass projections of $\nabla k_{tt}/2,h$ onto rigid fields. The mass form there is positive since $m>0$ on a ball. Thus
+\[
+ M\ddot y+y=f=Y[\eta_D k]-\partial_t Z[\eta_D k],\qquad
+ \ddot r=\eta_D P[k]-\partial_t(\eta_D Q[k]).
+\]
+Korn gives bounded $M\ge0$. On spectral value $\mu>0$,
+$y=f-\int_{u<t}\sqrt\mu\sin((t-u)/\sqrt\mu)f''(u)\dd u$.
+On the kernel set $y=f$. The sine kernel and its first time derivative are uniformly bounded. Thus fixed windows use at most three time and one spatial derivatives. In Propositions~\ref{prop:compact}, \ref{prop:directnorm} and Section~\ref{sec:commonmass} convolution transfers the local power errors through these derivatives at subpower cost. Appendix~\ref{sec:phases} still applies. The linear gradients are unchanged and the opposite mass field still vanishes, so the mixed cubic comparison persists.
+
+\paragraph{Control before time averaging.}
+At fixed completion write $k=a*b$, $a=\mathbf1_{[0,D]}*\beta_w$, with $b$ the mass field for $\beta$. As in Section~\ref{sec:delay}, $b$ is compact in time or has integrable spatial Sobolev norm with finite first time moment. Thus $\|\partial_t^j k\|_\infty=O(w^{-j})$, $\|\partial_t^j k\|_1=O(w^{1-j})$ for $j\ge1$ by differentiating the interval once. The same holds for $\eta_D k$ by the ramp supports. The shift of $b$ integrates to zero by the static projection. Subtract $a(t)$ from $a(t-u)$ to get $h=O(w^{-1})$. Hence $\|f'\|_\infty+\|f''\|_1=O(w^{-1})$. On the readout $y-Y[k]$ and $\dot y$ are $O(w^{-1})$. Completing the square, the change from the maximum and the two velocity terms for $y$ cost $O(T/w^2)$.
+
+On the bounded body the direct Newton Hessian tail is $O(|t|^{-4})$. Thus $P[b]$ has a second absolute moment. It is even by the scalar multipliers, and its integral vanishes by the rigid force identity in Section~\ref{sec:mass} since $\int b_{tt}=U/\gamma$ there. Taylor subtraction gives $\|P[k]\|_1\le\|a''\|_1\int t^2\|P[b](t)\|_m\dd t/2=O(1/w)$. Hence $\dot r=O(1/w)$ and $r=O(T/w)$ during readout. The work of $P[k]$ and the rigid velocity terms also cost $O(T/w^2)$.
+
+Finally replace $b$ in the interval argument of Section~\ref{sec:delay} by $\beta_w*b$ in every slot. Its integral is unchanged and its first absolute moment is $O(1+w)$. The increment error is supported on spans $d\ge T-|s|$, hence costs $O_s((1+w)/T)$ by the moment bound. The same rate holds for the averages by $\min(d/T,1)\le d/T$. Both errors vanish. A mean alone would be insufficient. With unit inertia and stiffness, a unit step gives $y=1-\cos t$. With kinetic energy included the action minus the stationary value is $-\sin(2D)/4$, whose fixed-delay increment can oscillate.
