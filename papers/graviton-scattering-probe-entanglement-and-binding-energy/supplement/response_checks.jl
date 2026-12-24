@@ -788,3 +788,49 @@ end
     c = (big(10)//9)^9
     @test (c+inv(c))/2 < 149//100
 end
+
+@testset "All three exterior exchanges" begin
+    # The constant and linear terms have different multiplicities.
+    # Keep the oblique projection when completing the exchange square.
+    Qx = Rational{BigInt}
+    Cx = Complex{Qx}
+    pair(x,y) = transpose(x)*y
+    for m in (-2,1,3), h in (1//2,1//5)
+        E = Cx[1 0; 0 1; m 1]
+        H = Diagonal(Cx[2+im,3,0])
+        R = E*Diagonal(Cx[inv(Cx(2+im)),1//3])*transpose(E)
+        P = I-R*H
+        k = E*Cx[1,-im]
+        g = Cx[im,m,1]
+        J = h*g + H*k
+        d,r = Cx[2,m,4],Cx[1,im,-1]
+        B = Cx[3,1-im,m]
+        err = B-H*r
+        @test H*R*H==H && iszero(P*k)
+        @test pair(J,R*J)==h^2*pair(g,R*g)+pair(k,2J-H*k)
+        @test pair(J,R*B)==pair(k,B)+h*pair(g,r-P*r+R*err)
+        @test !iszero(pair(J,P*d)) && !iszero(pair(g,P*r))
+        # Quartic coefficients with the flat-path identities imposed.
+        a,b,c,w = 1+im,2-im,m,3im
+        F = w-3*pair(B,d)
+        G = -3*pair(d,H*d)
+        u = (a+3*pair(k,2J-H*k)+3*h^2*pair(g,R*g),
+             4*(b+3*pair(k,B)+3*h*pair(g,r-P*r+R*err)),
+             6*(c+pair(J,d)+2*pair(B,R*B)-pair(J,P*d)),
+             4*(w-3*pair(B,P*d)),0)
+        for s in Qx[-3,-1,0,1//3,2]
+            js = J+2s*B+s^2*H*d
+            phi = a+4s*b+6s^2*c+4s^3*F+s^4*G
+            @test phi+3*pair(js,R*js)==evalpoly(s,u)
+        end
+    end
+    # Eliminating u from -u²/2 + u*x²/2 - x⁴/24 leaves x⁴/12.
+    @test -1+1==0 && -1+3==2
+    @test factorial(4)*(-1//8+1//4-1//24)==2
+    # Exponents in L for cap, bulk and projected terms after division.
+    K,A,X,F = -6,-963//800,29//2,-81//2
+    @test 28+1//2+3*(-14//3+K)==-7//2
+    @test 1+2K==-11 && 5//2+K==-7//2
+    @test 28+2A+X+F==-163//400
+    @test 28+2A+15+K+F==-2363//400
+end
