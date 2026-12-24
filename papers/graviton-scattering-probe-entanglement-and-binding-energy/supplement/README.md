@@ -352,6 +352,95 @@ The [calibration file](calibration_checks.jl) extracts the two relevant test set
 
 For Appendix AC start with `shell_cut.jl` and `transverse_cut.jl` for the cut and the seven controls. Follow `length_cut.jl` for the quotient by length variations. Use `exterior_separation.jl` and `stationary_exterior_jets.jl` for the fifteen exterior phases, in the order used by the tests. Use `exterior_filter.jl` for the continuous support test. Its polynomial examples check the action of the operator. The required support inequality for a physical placement integral is open. The last test uses `placement_boundary.jl` to distinguish the projected inverse from the weight of the full determinant. The modular calculations work at both signs of 37/100 and prime 1000003. They test algebraic nonvanishing on the indicated chart under valid specialization. They do not determine a real integration cycle, choose determinant phases or exclude other placements. The calibration tests check finite identities. The uniform signed estimates and common preparation hypotheses in AB.4 require analytical control.
 
+## Two coherent arms and the phase error test in Appendix AF
+
+Save as `reversed_fourth.jl` and run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes reversed_fourth.jl` with Julia 1.12.3. Research R3063 at `d3f1b0410d289cd39e8681038097910fc93ef0ac` gives the same 11,427 checks. The function takes the measured ratio of the off-diagonal entry to the reference diagonal, with the test arm in the row. This normalization is separate for each comparison. Most assertions verify exactly which control coherences are insensitive to the parity bias. The 256-bit examples use a signal and error probability of 2⁻⁶⁷. They check the formula with known synthetic data. They supply no measurement of actual apparatus errors.
+
+~~~julia
+using Test
+
+# y returns the measured ket/reference ratio for a pair of arms.
+# Codes 0,1,2 mean off, real, imaginary. The first code carries the sign.
+function reversed_fourth(y)
+    total = zero(y((1,0,0,0)))
+    for c in Iterators.product(ntuple(_->1:2,4)...)
+        p = one(total)
+        for mask in 0:7
+            tail = ntuple(j->isodd(mask >> (j-1)) ? c[j+1] : 0, 3)
+            a, b = y((c[1],tail...)), y((-c[1],tail...))
+            (iszero(a) || iszero(b)) && throw(ArgumentError("zero fringe"))
+            p *= isodd(count_ones(mask)) ? a/b : b/a
+        end
+        total += im^count(==(2),c) * log(p)/2
+    end
+    total
+end
+
+@testset "Sign reversal and correlated phase errors" begin
+    settings = vec(collect(Iterators.product((-2,-1,1,2),0:2,0:2,0:2)))
+    @test length(unique(settings)) == 108
+    for p in Iterators.product(ntuple(_->0:4,4)...)
+        sum(p) <= 4 || continue
+        answer = sum(x[1]*(-1)^count(iszero,x) * prod(x.^p)
+                     for x in Iterators.product((-1,1),0:1,0:1,0:1))
+        @test answer == 2*Int(all(==(1),p))
+    end
+    # Exact average of diagonal unitaries with tan(alpha) = 3/4.
+    signs = vec(collect(Iterators.product(ntuple(_->(-1,1),4)...)))
+    tag(a) = ntuple(j->abs(a[j])==1 ? sign(a[j]) : 0,4)
+    unit(k) = iszero(k) ? 1+0im : (4+3im*k)//5
+    function row(a)
+        t = tag(a)
+        [prod(unit(t[j]*s[j]) for j in 1:4) for s in signs]
+    end
+    ref = (0,0,0,0)
+    rows = Dict(a=>row(a) for a in [ref; settings])
+    lam = 1//7
+    weight = [lam*prod(s)//16 for s in signs]
+    @test sum(weight)==0 && all(w->1//16+w>0,weight)
+    for (a,v) in rows, (b,w) in rows
+        any(tag(a).==tag(b)) || continue
+        @test sum(weight .* v .* conj.(w)) == 0
+    end
+    prob = 1//(big(2)^67)
+    meanrow(a) = sum((1//16 .+ weight) .* rows[a])
+    noise(a) = 1-prob + prob*meanrow(a)
+    bias = prob*lam*(3//5)^4 / (1-prob+prob*(4//5)^4)
+    for a in settings
+        t = tag(a)
+        @test meanrow(a) == (4//5)^count(!iszero,t)*(1+lam*(3//4)^4*prod(t))
+    end
+    # The first contrast compares opposite phases. Each other one
+    # compares an active phase with the off setting.
+    var1 = 1-(1-prob+prob*(7//25))^2
+    var2 = 1-(1-prob+prob*(4//5))^2
+    @test prob < var1 < 2prob
+    @test prob/3 < var2 < prob/2
+    @test lam*(3//5)^4 < bias/prob < 2lam*(3//5)^4
+    for r in 0:1, s in 0:1
+        f(i,j) = noise((i,j,r,s))
+        det = f(1,1)*f(-1,0)-f(1,0)*f(-1,1)
+        @test abs2(det) <= 4var1*var2
+    end
+    setprecision(BigFloat,256) do
+        d = big(2.0)^(-67)
+        b = (2+im, -1+2im, 1-3im, 3+im)
+        function signal(a)
+            v = prod(a[j]==0 ? 0 : sign(a[j])*(abs(a[j])==1 ?
+                     real(b[j]) : imag(b[j])) for j in 1:4)
+            u = sum(j*a[j] for j in 1:4)
+            exp(17im*BigFloat(u)^3 + d*v)
+        end
+        # Arbitrary common gain, then a polarity-dependent three-slot gain.
+        gain(a) = (2+im*sum(abs,a)^3)*(3+im*(a[1]+a[2]*a[4]))
+        @test abs(reversed_fourth(a->signal(a)*gain(a))/d - prod(b)) < big"1e-39"
+        @test abs(reversed_fourth(a->signal(a)*noise(a)) -
+                  atanh(BigFloat(bias)) - d*prod(b)) < big"1e-57"
+    end
+    @test_throws ArgumentError reversed_fourth(a->a[1]<0 ? 0im : 1im)
+end
+~~~
+
 ## The complex fourth from fixed real phases in Appendix AF
 
 Save as `phase_fourth.jl` and run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes phase_fourth.jl` with Julia 1.12.3. Research R3061 at `d42a13f0f07583dd37129d38430a6a679c433bb7` gives the same 77 checks. Supply complex ket-row entries divided by the known control amplitudes. The 81 entries may share an arbitrary nonzero complex multiplier. The four winding tests use 256-bit arithmetic, with signals much larger than those in the spin limit. For actual data the absolute input and arithmetic errors must be controlled against the target signal. The final example shows why this formula only estimates the derivative asymptotically.

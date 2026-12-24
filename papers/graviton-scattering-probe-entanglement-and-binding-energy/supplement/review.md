@@ -4,6 +4,10 @@ Page 1 defines the shared normalization. Page 2 compares the three measurements.
 
 The coherent measurement on page 54 is independent of Input 7. Its finite identity uses the exact ket moments. The real position measurement on pages 55–60 reconstructs a limit under the extra hypotheses of Input 7. Keep the two normalizations separate.
 
+## Two coherent arms and calibration
+
+Page 184 trades a larger setting list for coherence within one pair at a time. In each pair use equal coefficients on the original vectors and one common normalization. Reverse the first phase within the synthesis. The alternating difference of the logarithms is implemented by a product before taking the principal log. For the error bound assume a common joint distribution of local phase rotations independent of the returned histories. The relevant first contrast compares opposite signs. In the counterexample compare the biased signs with the unbiased signs under the same rare event. The two channels agree on every proper subset. The normalized scattering estimates differ by a finite amount in the limit.
+
 ## Fixed real phases
 
 Page 183 gives a second coherent experiment under Theorem F. Apply the incident phases inside the integral over profiles. In the loss bound use the conjugate transpose of the actual complex load against its own column. Check that the switch norm has no growing slack on its leading term. This avoids requiring a scattering theorem for each real selector. Multiply the sixteen entries with alternating exponents before taking the principal logarithm. The individual phases can wind. The error estimate needs bounded moduli and the order-three remainder of page 182. The 81 choices can share one register. Use the all-off block for the source ratios. Tracing out the wave controls at fixed phase strength is outside that argument.
@@ -190,6 +194,7 @@ The original wave arguments use research revision `551814b22b85d5a6291a10305ec12
 | 7 and E.1 | R2567–R2568, R2582–R2583 | The Gaussian mixture is an elementary illustration. Appendix E.1 states sufficient uniform estimates and retains their verification as an obligation. |
 | 9, O | R3049 at `720cbedf3a1cdf425d0a400842471f4e433010c1` | Full channel error from the four sign branches, with the mesh limit taken before the pulse duration grows |
 | 10, 12, AE | R3054 at `e9d824f7bd0451919c8ce7990750f581c15b260b` and R3056 at `5286084f8ca09f684156e1f5c0dddd6cb60bca56` | Elastic motion from rest including free translation and rotation on the common mass columns |
+| AF | R3063 at `d3f1b0410d289cd39e8681038097910fc93ef0ac` | Sign reversal, the bound on correlated phase errors and a rare disturbance invisible to smaller tests |
 | AF | R3061 at `d42a13f0f07583dd37129d38430a6a679c433bb7` | Real quadrature phases, logarithm branches and error in extracting the scaled complex fourth |
 | 1, F, AF | R3059 at `2445f5fa11f536135fb44005f1b7b15e4da3683d` | Connected wave derivatives in individual control entries and the effect of tracing out the wave registers |
 | 10, AD | R3052 at `062c27555fd41d2811b9567521130c7ee8a102fa` | Elastic and transverse contributions on the same exact constraint data and the failure of weak profile convergence to determine energy |
