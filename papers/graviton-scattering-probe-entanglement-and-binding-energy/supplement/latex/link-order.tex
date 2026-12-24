@@ -1,0 +1,25 @@
+\clearpage
+\renewcommand{\thesection}{AH}
+\renewcommand{\theHsection}{AH}
+\section{Which rotations exclude a competing geometry?}\label{sec:linkword}
+
+We detail the branch test of Section~\ref{sec:singularsum} and \prev{}, Lemma 11. First allow both geometric frame choices. On the limiting star each cell touches a known spanning tetrahedron or is already regular. By the rank and apex arguments there it is geometric with the prescribed metric, or all its normals coincide.
+
+\paragraph{Circuits on the link.}
+Join the edge midpoints of each link triangle by the compact transports. At zero tests the relative matrix $Q=k\exp B$ intertwines the ray projectors. Thus $Q^\dagger Q$ preserves the incoming line and $k\exp(\ii\gamma B)$ carries its aligned phase. Each corner walk preserves a line with eigenvalue squared one by the whole step, hence closes in $\mathrm{SO}(3)$. At the past close it with the inverse prescribed developed transport. These extra sides bound one exterior face, the cap, turning the disk diagram into a sphere.
+
+Retain the geometric central faces and the cap. Their sides form a connected graph by the sweep. Spanning tuples fix compatible rest gauges there. Every omitted central face has identity circuit since coincident normals leave just relative rotations after a common boost.
+
+\paragraph{Order matters.}
+Extend a spanning tree of the retained graph to the whole graph. Gauge its edges to identity. The remaining edges form a dual tree. Indeed a disconnected dual would leave a nonempty even boundary in the primal tree, and Euler gives the edge count. Root the dual tree at a retained face. Use depth-first preorder, taking children in oriented walk order. Start each nonroot walk just after its parent edge. In traversal order (later matrices act on the left) write $H=Lx$, with child edges $L$ and parent edge $x$. The parent sees $x^{-1}=H^{-1}L$. In the inverse root word followed by the root walk, substitution gives the inverse face words in visit order. Thus the forward walks in reverse visit order multiply to identity. Undo the gauge by paths from a common retained vertex along the primal tree. For every retained face the path stays in the known graph.
+
+In particular, for the retained product $W$ with side errors $\delta_e$ in operator norm,
+\[
+ \|W-I\|\le \sum_{f\ \mathrm{discarded}}\|H_f-I\|+\sum_e m_e\delta_e ,
+\]
+where $H_f$ are actual circuits and $m_e$ counts uses including root paths. Delete discarded factors and replace known sides one at a time. This needs no control of individual unknown sides.
+
+\paragraph{Two exclusions.}
+Project perpendicular to the fixed edge and scale link positions $(q_i,t_i)$ to $(q_i,ut_i)$ as in Lemma 11. Root paths start at identity. Both choices have zero linear circuit term and the same quadratic term. By full development the cap cancels the disk sum. Thus the quadratic term of $W$ is minus the missing sum. At a boundary edge $ij$ of any nonempty missing set just one missing triangle contributes the mixed height coefficient $\pm2/\det(q_i,q_j)$ in the determinant sum. Independent heights exclude identity on an open box even for a missing disk.
+
+Now follow a nonzero inverse-adjoint bit to a change along a path to the past exterior bit zero. In that tetrahedron choose a triangle containing a vertex of positive past coordinate. After dividing out development at each placement the ratio is $\exp(-2\ii\gamma\sum b_c\theta_{cf})$ for bits $b_c$ and signed boosts $\theta_{cf}$. In the sum this tetrahedron's rapidity has coefficient the adjacent bit difference, also at an open end. Moving the opposite vertex varies just that rapidity in the fan. Hence resonance is exceptional at fixed $\gamma\ne0$. Use a separate compact limit at a bit change. Both exclusions are simultaneous on the finite colored stars.
