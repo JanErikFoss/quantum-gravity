@@ -229,3 +229,32 @@ Write $m=n_+(j)$, $x=H^{-1}m$, $p^2=\operatorname{Re}(x^*Hx)=\operatorname{Re}(m
  \sqrt b\,h^{-1}\sqrt{D/r}\,p .
 \]
 The load $\|m\|\lesssim hr$ enters the angle bound. Two derivatives control the flux error. The owner error costs $O(hrp)$. All crossed fans are internal by Lemma~\ref{lem:sew}. Weak work uses only loss and $0\le D_z\le D_s$. Put $e=L^{-13}/\sqrt r$. Since $m^\top U_+$ is real, imaginary parts give $p^2\lesssim e(p+hr)$, hence $p\lesssim e$. Since $m^\top U_-=0$, $|n_-(j)^\top x|\lesssim e^2$. Projection makes the squared norm the connected opposite-history contraction. Its linear current is $j$, so \prev{}, Proposition 12 gives $\|v_L-v_E\|^2=n_-(j)^\top x+\slO(P^{-2160})$. A same-copy contact can survive.
+
+\clearpage
+\subsection{Where the vacuum comparison fails}\label{sec:gridvariance}
+
+The two outputs can agree while their variance departs from the vacuum value. Use Proposition~\ref{prop:bothcov} at $J=P^{4000}$. Fix a real test $F$ with $\N(a_F,a_F)=1$. For $0<\delta\ll1$ take $r=\mu$ and the fixed shape $F_\delta$, so the actual test is $F_\sigma$ with $\sigma=\delta\mu$. Let $V_L(\delta)=\|v_E\|^2$ in Section~\ref{sec:shellnorm}. Then
+\begin{equation}\label{eq:gridedge}
+ c\delta^{-3}\le\liminf_{L\to\infty} V_L(\delta)
+ \le\limsup_{L\to\infty} V_L(\delta)\le C\delta^{-3}.
+\end{equation}
+The same holds for the late reading. The constants are independent of $\delta$, which is held fixed through refinement. The free answer is one at every dilation. No failure at fixed laboratory scale follows.
+
+\paragraph{Upper bound.}
+Use the notation of Proposition~\ref{prop:bothcov} with $f=\Cur^*F_0$ for the early test, $x=H^{-1}n_+(f)$ and $p^2=\operatorname{Re}(x^*Hx)$. For each fixed $\delta$, $p=O_\delta(1)$ by the diagonal argument there. In the time-zero expansion
+\[
+ |A_0(q)|\le C_N\sigma^{-3}(1+|q|/\sigma)^{-N},\qquad
+ \|e\|\lesssim\delta^{-3/2}.
+\]
+The spatial frequency cancels the denominator in the first divided difference. Use rescaled smoothness at zero and rapid decay at the two nodes elsewhere. Parseval on the grid cube gives $\|e\|^2\lesssim\nu^{-3}\mu^6\sigma^{-3}$. The remaining TT restriction above $\nu/2$ is $O_N(\delta^N)$ by the same decay. The minus grid trial in \eqref{eq:covskew} costs $C\|e\|p$ by bounded synthesis, and the TT trial costs $O_N(\delta^N)(1+p)$ by the last trial in Appendix~\ref{sec:bothcov}, since the free norm of $f$ is bounded. Compact work is $o_\delta(1)$. The common retarded test gives $p^2=V_L(\delta)+o_\delta(1)$ by reality of its diagonal work. Hence $p^2\lesssim 1+\delta^{-3/2}p+o_\delta(1)$.
+
+\paragraph{Lower bound.}
+Choose a smooth annular screen $A$ with $\N(A,a_F)\ne0$. Launch the free test $W$ of Section~\ref{sec:phaseexit} with direct amplitude $\rho\overline{A_\sigma}$ against the selected sheet, $A_\sigma(q)=\sigma^{-1}A(q/\sigma)$. In the rest frame of the past add the opposite root to give zero value there. The reflected wave misses the source crops by Section~\ref{sec:trace}. Tails are rapid since $\sigma D$ grows by a power. The screen change is a strain, killed by conservation. Since $a_{F_\sigma}(q)=\sigma^{-1}a_F(q/\sigma)$ and the mollifier tends to one there, $\int f:W=\N(A,a_F)+o_\delta(1)$.
+
+Let $d_\pm$ be the two profiles of $x$. Test through the common exit with $hW$, cutting off only the fixed past strip. Sections~\ref{sec:exitpivot}--\ref{sec:exitwaves} give
+\[
+ \int f:W=\ii\int(j_{d_+}-j_{d_-}):W+o_\delta(1).
+\]
+Here the applied work is retained. After subtracting the resets the clamped difference gives zero continuum work by $G'W=0$. Slice norms of order $a$ cost $O(\sigma^{a-1/2})$ also on the tilted plane. Thus the strip costs $O(\sqrt{h\sigma})$ by zero trace and off it $N_2\lesssim h\sqrt D\,\sigma^{3/2}$. Thus the flux error in Section~\ref{sec:exitwaves} vanishes since $D\sigma\to\infty$ and $\eta Q^{3/2}=o(1)$. Interpolation costs $\slO(h\sqrt{D\sigma}(1+\sqrt{Q/T}))$ and weak work costs $O_\delta(\sqrt b\,h^{-1}\sqrt{D/\sigma})$. Remove clamped projections as before.
+
+For small $\delta$ the direct annulus lies below both windows. Crop errors are rapid. On unit grid input the squared shell norm there costs at most $C\mu^{-6}\sigma^3\nu^3\lesssim\delta^3$. Indeed $k^4$ from squared curvature meets the density $C/k$ and the spatial series costs $C\nu^3$ in squared integral. Since $\|d_+\|^2+\|d_-\|^2\le4p^2$, we obtain $0<|\N(A,a_F)|\lesssim\delta^{3/2}p+o_\delta(1)$, proving \eqref{eq:gridedge}.
