@@ -227,4 +227,49 @@ end
         @test transpose(T)*[0,0,1] == [0,0,1]
     end
 end
+
+# Two interior directions react to a common link. The last component
+# is the link and the first two slots are the moving vertex coordinates.
+@testset "One local solve for the two transport identities" begin
+    C = Complex{Q}
+    J = Matrix{C}(I,5,5)[:,3:4]
+    e = C[0 0 0 0 1]
+    E0 = transpose(J)
+    for t in Q[0,1//7,-2//3], k in 1:5
+        a = C[k;-2]
+        b = C[2;1]+t*a
+        E = E0-b*e
+        dE = -a*e
+        P0 = C[3+im 1; 1 4-im]
+        dP = C[im 1; 1 -im] ./ 8
+        P = P0+t*dP
+        H = transpose(E)*P*E + 2*transpose(e)*e
+        S = transpose(dE)*P*E + transpose(E)*P*dE + transpose(E)*dP*E
+        F = transpose(J)*H
+        proj = I-J*E
+        @test iszero(E*proj) && iszero(F*proj)
+        @test !iszero(H*proj) # the link can carry a reaction
+        M = vcat(H*J,E*J)
+        R = -vcat(S,dE)*proj
+        # Independent solve from the last two rows, then verify every row.
+        A = M[end-1:end,:] \ R[end-1:end,:]
+        @test M*A == R
+        @test A == a*e
+        K = J*A
+        L = S+H*K+transpose(K)*H
+        @test L == transpose(I-proj)*S*(I-proj)
+        @test L == transpose(E)*dP*E
+        @test iszero(dE+E*K)
+        @test transpose(J)*S+F*K == dP*E
+        # Adding t^2/2 times the square of the link leaves the fit and
+        # all interior rows unchanged. The added derivative is invisible at 0.
+        Hbad = H+t^2*transpose(e)*e
+        Sbad = S+2t*transpose(e)*e
+        @test Hbad*J == H*J && transpose(J)*Hbad == F
+        @test (M*A == -vcat(Sbad,dE)*proj) == iszero(t)
+        @test transpose(proj)*Sbad*proj == 2t*transpose(e)*e
+        # Checking just the Hessian equation misses an erroneous alignment jet.
+        @test !iszero((2dE+E*K)*proj)
+    end
+end
 end
