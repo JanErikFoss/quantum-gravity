@@ -2153,7 +2153,7 @@ Save as `late_interference.jl` and run `julia --startup-file=no --threads=1 -O1 
 
 The example has a ket kernel exp(−(x²+y²)/8 − ixy/4 + ip(r−x)). The two histories share the coordinate r. Insert exp(i Re X(A)) with X(A) = conj(A)(p−ir/2). For A = a+ic Fourier inversion sets x = r+a. Integrating y then leaves exp(−(r+a)²/4 − icr/2) up to a common scalar. Its overlap gives the formula on page 190 with N(A,D) = conj(A)D after fixing the phase against the reference. The program solves the full Hessian instead, allowing an extra source common to both arms. All calculations are exact. The example tests the sign, the two factors of one half and the use of a singular real part. It cannot test uniform estimates on the spin sum.
 
-The second calculation tests the additional hypothesis on pages 193–194. In the first example the two histories share only r. Their profile difference fails the estimate on page 193, and the incident contribution from the conjugate mark vanishes. Next use two Fourier constraints so that both histories share x = r and y = s. The ten-variable inverse gives the extra conjugate term and the normalized modulus for all 256 choices tested. For an incident setting alone, compare the squared difference divided by four in the exponent with the late result, where the divisor is eight. The 2,217 checks in `band_phase.jl` above apply to the calibration after verifying the four directions on each copy.
+The second calculation tests the additional hypothesis on pages 194–195. In the first example the two histories share only r. Their profile difference fails the estimate on page 194, and the incident contribution from the conjugate mark vanishes. Next use two Fourier constraints so that both histories share x = r and y = s. The ten-variable inverse gives the extra conjugate term and the normalized modulus for all 256 choices tested. For an incident setting alone, compare the squared difference divided by four in the exponent with the late result, where the divisor is eight. The 2,217 checks in `band_phase.jl` above apply to the calibration after verifying the four directions on each copy.
 
 ~~~julia
 using LinearAlgebra, Test
@@ -2240,26 +2240,36 @@ end
 
 </details>
 
-## The complex fourth from fixed real phases in Appendix AF
+## Three wave orders from fixed real phases in Appendices AF.1 and AF.4
 
-Save as `phase_fourth.jl` and run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes phase_fourth.jl` with Julia 1.12.3. Research R3061 at `d42a13f0f07583dd37129d38430a6a679c433bb7` gives the same 77 checks. Supply complex ket-row entries divided by the known control amplitudes. The 81 entries may share an arbitrary nonzero complex multiplier. The four winding tests use 256-bit arithmetic, with signals much larger than those in the spin limit. For actual data the absolute input and arithmetic errors must be controlled against the target signal. The final example shows why this formula only estimates the derivative asymptotically.
+Save as `phase_fourth.jl` and run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes phase_fourth.jl` with Julia 1.12.3. Research R3061 at `d42a13f0f07583dd37129d38430a6a679c433bb7` gives the original 77 checks. The additional 283 checks for AF.4 include three curvature labels and three source settings in one coherent-state Gram matrix, a branch alias and the error powers. Supply complex ket-row entries divided by the known control amplitudes. The 81 entries may share an arbitrary nonzero complex multiplier. The four winding tests use 256-bit arithmetic, with signals much larger than those in the spin limit. For actual data the absolute input and arithmetic errors must be controlled against the target signal. The repeated-label example shows why the formula only estimates the derivative asymptotically.
+
+For the joint experiment use `entry(bra,ket)` for one fixed pair of source settings. Read the ket row and bra column, dividing by the ket amplitude times the conjugate bra amplitude. Label a real curvature phase by a positive integer. The all-off label is `(0,0,0,0)`. Use `phase_covariance(entry,i,j,s)`, `phase_driven(entry,i,s)` and `phase_fourth(label -> entry((0,0,0,0),label))` for the unscaled derivatives. Use the common real strength s of AF.4 for the added labels. The third derivative uses a bra reading. Multiply it by √J/h and the fourth by J/h². Keep the same normalization for the entire matrix. The finite model tests signs and logarithm branches. It does not test the uniform spin estimates.
 
 ~~~julia
 using Test
+
+# Principal log only after the alternating product. The sign depends
+# on the number of absent slots, including for odd orders.
+function mixed_log(z, n)
+    product = one(z(0))
+    for mask in 0:((1 << n)-1)
+        value = z(mask)
+        iszero(value) && throw(ArgumentError("zero return"))
+        product *= iseven(n-count_ones(mask)) ? value : inv(value)
+    end
+    log(product)
+end
 
 # z maps a four-tuple of settings (0 off, 1 real, 2 imaginary)
 # to the corresponding return with known control coefficients removed.
 function phase_fourth(z)
     total = zero(z((0,0,0,0)))
     for c in Iterators.product(ntuple(_->1:2, 4)...)
-        product = one(total)
-        for mask in 0:15
-            a = ntuple(j->isodd(mask >> (j-1)) ? c[j] : 0, 4)
-            value = z(a)
-            iszero(value) && throw(ArgumentError("zero return"))
-            product *= iseven(count_ones(mask)) ? value : inv(value)
+        value = mixed_log(4) do mask
+            z(ntuple(j->isodd(mask >> (j-1)) ? c[j] : 0, 4))
         end
-        total += im^count(==(2),c) * log(product)
+        total += im^count(==(2),c) * value
     end
     total
 end
@@ -2293,6 +2303,96 @@ end
     # A term with a repeated label survives beyond degree four.
     @test sum((-1)^count(iszero,x)*x[1]^2*prod(x[2:end])
               for x in Iterators.product(ntuple(_->0:1,4)...)) == 1
+end
+
+# entry(bra,ket) returns the ket row and bra column with known amplitudes
+# divided out. Curvature labels are positive integers, off is the zero tuple.
+function phase_covariance(entry, i, j, strength)
+    off = (0,0,0,0)
+    value = mixed_log(2) do mask
+        entry(isodd(mask) ? i : off, isodd(mask>>1) ? j : off)
+    end
+    value / strength^2
+end
+
+function phase_driven(entry, i, strength)
+    off = (0,0,0,0)
+    total = zero(entry(off,off))
+    for a in 1:2, b in 1:2
+        value = mixed_log(3) do mask
+            ket = (isodd(mask) ? a : 0, isodd(mask>>1) ? b : 0, 0, 0)
+            entry(isodd(mask>>2) ? i : off, ket)
+        end
+        total += im^(a+b-2) * value
+    end
+    -im * total / strength
+end
+
+@testset "Curvature and scattering in one control matrix" begin
+    for n in (2,3)
+        for p in Iterators.product(ntuple(_->0:n,n)...)
+            sum(p) <= n || continue
+            diff = sum((-1)^count(iszero,x) * prod(x.^p)
+                       for x in Iterators.product(ntuple(_->0:1,n)...))
+            @test diff == Int(all(==(1),p))
+        end
+    end
+    setprecision(BigFloat, 256) do
+        # Normalized one-mode coherent states with large label phases.
+        zs = Complex{BigFloat}[1+im, -1+2im, 1-2im]
+        strength = big"0.25"
+        off = (0,0,0,0)
+        waves = vec(collect(Iterators.product(ntuple(_->0:2,4)...)))
+        labels = Any[waves; collect(eachindex(zs))]
+        @test length(unique(labels)) == 81+length(zs)
+        parts = ((0,1,2),(0,3,-1),(0,-1,1),(0,2,3))
+        target = prod(p[2]+im*p[3] for p in parts)
+        for delta in (big"0.001",BigFloat(2)^(-55))
+            function field(v,label)
+                x = Complex{BigFloat}(v+im*(v-1))/5
+                if label isa Int
+                    return x+strength*zs[label], BigFloat(73*v+121*label)
+                end
+                t = ntuple(j->parts[j][label[j]+1],4)
+                y = x+(t[1]+im*t[2])/9+delta*t[1]*t[2]
+                y, 39*v+BigFloat(137)*sum(t)^2+delta^2*prod(t)
+            end
+            function gram(u,i,v,j)
+                a, pa = field(u,i)
+                b, pb = field(v,j)
+                exp(conj(a)*b-(abs2(a)+abs2(b))/2+im*(pb-pa))
+            end
+            amp(v,i) = complex(BigFloat(v+3),BigFloat(i isa Int ? -i : 2+sum(i)))
+            sources = -1:1
+            norm2 = sum(abs2(amp(v,i)) for v in sources, i in labels)
+            for u in sources, v in sources
+                rho(i,j) = conj(amp(u,i))*amp(v,j)*gram(u,i,v,j)/norm2
+                entry(i,j) = rho(i,j)/(conj(amp(u,i))*amp(v,j))
+                @test abs(entry(off,off)*norm2-gram(u,off,v,off)) < big"1e-60"
+                @test abs(phase_fourth(j->entry(off,j))/delta^2-im*target) < big"1e-36"
+                for i in eachindex(zs)
+                    pred = -im*conj(zs[i])*(1+2im)*(3-im)
+                    @test abs(phase_driven(entry,i,strength)/delta-pred) < big"1e-49"
+                    for j in eachindex(zs)
+                        est = phase_covariance(entry,i,j,strength)
+                        @test abs(est-conj(zs[i])*zs[j]) < big"1e-60"
+                    end
+                end
+            end
+        end
+        # If the imaginary cross term leaves the principal branch,
+        # multiplication alone cannot recover its winding number.
+        function aliased(i,j)
+            a = i==1 ? BigFloat(1) : BigFloat(0)
+            b = j==2 ? 4im*BigFloat(1) : 0im*BigFloat(1)
+            exp(conj(a)*b-(abs2(a)+abs2(b))/2)
+        end
+        @test abs(imag(phase_covariance(aliased,1,2,1)) - (4-2*big(pi))) < big"1e-60"
+    end
+    a = 2000
+    @test 2*(a-280) - a - 14//3 > 1435
+    @test 3*(a-280) - 2a - 28//3 > 1150
+    @test 2*(19+4) < 47
 end
 ~~~
 
@@ -2689,7 +2789,7 @@ julia --startup-file=no --history-file=no --compiled-modules=existing --check-bo
 
 ## Reference replay
 
-The replay on 24 December 2026 with Julia 1.12.3 passed 90,567 assertions, counting the 89,658 previously replayed on unchanged code and 909 from the precision and phase control. The 98 programs in the table accounted for 52,095. The three wave programs, five exterior programs, four companion files and 32 inline checks accounted for the remaining 38,472. Each count includes any repeated test sets run by that entry point. The two shorter program lists are subsets of the 98 and add no separate runs. Research record numbers identify provenance only. All programs and their local dependencies are in the archive.
+The replay on 24 December 2026 with Julia 1.12.3 passed 90,850 assertions, counting 89,581 on unchanged code from the previous replay, 909 from the precision and phase control and 360 from the expanded real phase measurement control. The 98 programs in the table accounted for 52,095. The three wave programs, five exterior programs, four companion files and 32 inline checks accounted for the remaining 38,755. Each count includes any repeated test sets run by that entry point. The two shorter program lists are subsets of the 98 and add no separate runs. Research record numbers identify provenance only. All programs and their local dependencies are in the archive.
 
 | Entry point | Passed | Research record |
 | --- | ---: | --- |
