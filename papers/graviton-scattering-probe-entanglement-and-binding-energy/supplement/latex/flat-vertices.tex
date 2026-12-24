@@ -45,3 +45,33 @@ Polarization identifies $B_Q$. Differentiating in the metric parameters gives th
 For clarity, the linear algebra also fixes the normalization of the internal line. Use the periodic kernel and section of \prev{}, Proposition 14. Modulo developments the six metric directions have negative Hessian $-\ii\gamma V_0h^2 I_2+O(h^3)$, the mixed block is $O(h^2)$ by the free-row estimate, and the remaining block has bounded inverse. On a compact non-null band $I_2$ is invertible on the quotient by harmonic gauge fixing. The Schur correction is $O(h^4)$, so the metric inverse is $-(\ii\gamma V_0h^2)^{-1} I_2^-+O(h^{-1})$. Other inverse blocks are bounded. A change of section by a translation pairs at leading order with a pure gauge argument of $I_3$, zero on the other two vacuum waves by twice differentiating diffeomorphism invariance. For periodic microscopic motions use the $O(h^3)$ current estimate in the same proposition, including the moving-column terms. Combining the two cubic factors with this inverse gives the minus sign relative to $I_4$. The opposite history conjugates the convention.
 
 The calculation concerns the smooth part of the columns. Neither pointwise replacement of the full finite inverse by its periodic symbol nor removal of the boundary and charged-column errors follows from this local argument.
+
+\subsection{A nonzero polarization at every separated angle}\label{sec:angle}
+
+Take a conserving quartet with all pair squares nonzero. The first two momenta have timelike sum. In its rest frame write $k_i=w(d_i-\sigma_i t)$ with $w>0$, unit spatial covectors $d_i$, $d_2=-d_1$, $d_4=-d_3$, and $c=d_1\cdot d_3\in(-1,1)$. Let $z$ be the unit normal to the scattering plane and $f_i$ a unit in-plane covector perpendicular to $d_i$. For $a_i=f_i^2-z^2$,
+\begin{equation}\label{eq:angle}
+          \mathcal A=w^2\frac{(3+c^2)^2}{4(1-c^2)} .
+\end{equation}
+
+\emph{Why a change of variables is allowed.}
+Use commuting square-zero parameters for the four free legs. Solve through pairs by adding $-I_2^- I_{3,ij}$ at each pair. At fourth order in the action the quadratic term cancels half of the six cubic corrections, giving \eqref{eq:tree}. Third-order field changes multiply a free equation. Pair gauge choices drop out by conservation. Invertible field changes and coordinate pullbacks preserve both the equations through pairs and this action coefficient. This also proves external gauge independence by using a first-order pullback. Total derivatives vanish at conserved momentum.
+
+\emph{Reduction to scalar exchange.}
+All waves are independent of the coordinate along $z$. Components with a single $z$ index are odd under reflection and have no pair source. Write the even metric as $H+b^2 dz^2$, $H=e^\phi g_3$, $b=e^{-\phi/2}$. The scalar variation agrees with $a_i$ modulo gauge since $f_i^2-\eta_3=t^2-d_i^2$ is a symmetrized product with $k_i$, where $\eta_3$ is the flat three-metric. The extra connections $\Gamma^a_{zz}=-b\partial_H^a b$ and $\Gamma^z_{az}=\partial_a\log b$ give $R_4=R_H-2b^{-1}\Box_H b$. The last term is a divergence in the density. Substituting the connection change $(\delta^a_b\phi_c+\delta^a_c\phi_b-g_{bc}\phi^a)/2$ gives
+$e^\phi R_H=R_3-2\Box_3\phi-|\partial\phi|_3^2/2$.
+The volume ratio is $e^\phi$. The action per unit length is therefore
+\[
+ \tfrac12\int\sqrt{|\det g_3|}\,(R_3-|\partial\phi|_3^2/2),\qquad
+ J_{ij}^{ab}=-\tfrac14(k_i^ak_j^b+k_j^ak_i^b-\eta_3^{ab} k_i\cdot k_j),
+\]
+where $J$ is the source for a metric variation from two scalar waves. There is no scalar contact. On a conserved source the harmonic inverse is $-4(J-\eta_3\operatorname{tr}J)/p^2$, since the Hessian is $-p^2/4$ times trace reversal in three dimensions. Put $(S,T,U)=w^2(-4,2+2c,2-2c)$ for the three pair squares. Then
+\[
+ 16(J_{12}:J_{34}-\operatorname{tr}J_{12}\operatorname{tr}J_{34})
+       =(T^2+U^2-S^2)/2=-TU .
+\]
+Thus $\mathcal A=-(TU/S+US/T+ST/U)/4$, proving \eqref{eq:angle}. Only the sum is invariant. In the original variables at $w=1,c=0$ the contact is $-3/2$ and the exchanges are $9/4,3/4,3/4$ \cite[Section 2]{first}.
+
+\emph{Laboratory packets.}
+After a boost, add $k\otimes v+v\otimes k$ to set first the time-time and then the mixed components to zero. The free Ricci equations in those slots force spatial trace and divergence to vanish. Extend by smooth transverse traceless projection. The momentum map has rank four since the signed velocities differ. On small supports about this quartet the kernel retains its sign, so nonnegative bumps positive at the centers pair nontrivially against the delta measure. Continuity in the smooth test functions gives openness. Add a common real multiple of this witness to any quartet. The pairing is polynomial with nonzero leading coefficient, giving density.
+
+For the boosted example of Section~\ref{sec:experiment}, $q_i=d_i+3\sigma_i z/4$ and $a_i=f_i^2-(4z/5-3\sigma_i d_i/5)^2$. For distinct velocities on the late switch, $|t v_i-t'v_j|^2-(t-t')^2=tt'|v_i-v_j|^2$. Small tubes remain spacelike separated. They fit between the cut bands since $T/D\to0$. The reflected rays at the entrance have $|x|-|t|>.010D$ by Appendix~\ref{sec:trace}, clear of the $.002D$ source ball.
