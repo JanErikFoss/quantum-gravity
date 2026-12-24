@@ -97,10 +97,13 @@ One can instead start in the fixed-$d$ chart of Input~\ref{in:moving}. There the
 \]
 Indeed the second stationary legs are $G^{-1}f_{ij}$, and their quadratic cost cancels one of the two cross terms for each pairing. This identity explains why an extension of the pair response away from the graph matters even though it is only sampled as a spin function.
 
-\clearpage
-\subsection{Sensitivity to local changes of the late detectors}
+\paragraph{What the subtractions remove.}
+Mix two centered Gaussian laws equally. Take unit variances and only $B_{12}=B_{34}=\pm c$ nonzero off the diagonal, with a common random sign and $0<c<1$. Each fourth cumulant is zero. The pooled fourth is $c^2$ since both pair means vanish. The pair terms in \eqref{eq:calreturn} cancel it exactly.
 
-We first test the stability of the fixed-reader value $F(0)$. On bounded-overlap patches of bounded size add to either late germ a sum of local spin functions with coefficients $O(h L^{-a})$, $a>1/2$. Require uniformly bounded derivatives through third order and vanishing value and gradient on every nearby local flat fit. Keep Input~\ref{in:calibrate} for the changed germs. The pairs and $W$ are unchanged. Recompute the triple terms with the new Hessians.
+\clearpage
+\subsection{Local detector changes and the ordinary fourth cumulant}\label{sec:pairorders}
+
+To test $F(0)$ add to either late germ local spin functions on bounded patches of bounded overlap with coefficients $O(h L^{-a})$, $a>1/2$. Require uniform bounds through three derivatives and zero first jet on all nearby local flat fits. Keep Input~\ref{in:calibrate} for the changed germs. Only the triple calibration changes.
 
 At the reference let $S(z)$ be the spin readings, $N$ the stack of patch restrictions projected orthogonally off the tangent spaces of the local fits, and put
 \[
@@ -125,8 +128,14 @@ Let $d_i$ denote the added function in spin coordinates, zero for unchanged slot
 Indeed the exchange uses $j_{ij}+S'{}^\top b_{ij}$ in place of $j_{ij}$, and differentiating $d_i\circ S$ supplies the $S''$ term of $a_{kl}$. After decomposing each leg into tangent and normal parts, every surviving contact term has at least one normal factor, so H\"older with exponents $2,4,4$ and bounded overlap gives $O(h L^{-a}\eta)$. The same bound holds for the middle sum. The last costs $O((h L^{-a}\eta)^2)$. Division by $h^2$ gives the claim.
 \end{proof}
 
-\paragraph{Why the uncalibrated question survives.}
-For example, let a latent variable take two values with equal probabilities. Given that variable suppose the four readings are centered Gaussian, with only the pair correlations $B_{12}=B_{34}=\pm c$ nonzero off the unit diagonal, for $0<c<1$ and the same sign on both pairs. The conditional fourth cumulant vanishes on both components. Yet the pooled fourth cumulant is $c^2$ since the pair means vanish. The pair terms in \eqref{eq:calreturn} cancel it exactly. This example is a check on the logic of inference. Determining the actual covariances in \eqref{eq:pooled} still requires the moving geometry.
+\paragraph{How small is the ordinary fourth?}
+Use the original ket marks and the joint wave and count hypotheses of Sections~\ref{sec:slicetransfer}--\ref{sec:broadtube}. Then $|K_4|/h^2\slk P^{-11/2}$ before spin rescaling. On the physical support set $b_{ij,n}=[s^n]B_{ij}(d(su))$ in the cap coordinates of Section~\ref{sec:aperturecheck}. Keep the real law $\pi$ fixed.
+
+On $|s|\le P^{5-\xi}$ for any small fixed $\xi>0$ put $c_1=c_2=P^{-9/2}$, $c_3=c_4=P^{55/12}$. Transport fixes the profile loads $m_i'$ and $\|D_0Rm_i'\|\slk c_i$. Indeed their interior forcing vanishes and the matched trials leave only $\slO(\eta)$ alignment error by Sections~\ref{sec:pairtransfer} and~\ref{sec:phaseexit}. Late rows pull back to $D_0^\top a_i$, $\|a_i\|\slk c_i$, by the full fan argument of Proposition~\ref{prop:freepulses} with the switched coefficients of Section~\ref{sec:aperturecheck}. The marks kill motions, so the clamp and section do not affect pairs. The inverse formula there and $\|D_0RD_0^\top\|\lesssim1$ thus bound each pair minus its constant by $\slO(c_ic_j)$. Cauchy gives $|b_{ij,n}|\slk c_ic_jP^{-5n}$ for fixed $n\ge1$. Therefore
+\[
+ V=\sum_{ij|kl}\ \sum_{r,t\ge1,\ r+t\le801}\operatorname{Cov}_\pi(b_{ij,r},b_{kl,t})+\slO(P^{1/6-4010}).
+\]
+Sum $3(n-1)$ products at degree $n$ with $\prod c_i=P^{1/6}$ before taking slack. Also $|b_{ij,1}|\slk P^{-14}$ by Section~\ref{sec:slicetransfer}. Indeed $d'(0)=I$. Differentiating $m_i'{}^\top Rm_j'$ gives both mark Hessians and the phase cubic, hence $J_{ij}$ on the common lift of $u$ of energy $\slO(1)$. Thus degree two costs $\slO(P^{-28})$, three at most $\slO(P^{-14-5/6})$ and higher degrees $\slO(P^{-119/6})$. Now use $h^{-2}=P^{28/3}$ and $H(q)=O(P^{680})$ in \eqref{eq:pooled}. Even after $J/h^2$ the omitted tail costs $\slO(P^{-1/2})$. The retained sum is unresolved.
 
 \clearpage
 \subsection{Fitting the weight from empty exit spins}\label{sec:emptyfit}
@@ -463,7 +472,7 @@ On the complex $P^{60}$ profile and clamp ball the $O(P^{74})$ mean slope and Se
 \paragraph{The ordinary fourth.}
 Use the real reduction and local germs uniformly in $J,q$ of Input~\ref{in:moving} on every subset of marks. Retain $d$, omitting gate, multipliers and score bounds. Restore aperture derivatives through order two before local division. Discarded exponentials absorb fixed poles. Rim cancellation leaves $\pi,B$ independent of $J,q$. Reversing $\theta$ and fluctuations reverses each mark. Shifts $\theta^2q$ give rim degree $\le j$ at orders $j=1,2$.
 
-Section~\ref{sec:emptyfit} bounds order $j$ on $\ell$ marks by $O(P^{80\ell-1820j})$ including $\theta^j$. In the norm of Section~\ref{sec:pooled} with $80$ replacing $130$, odd and even tails cost $O(P^{-5460})$ and $O(P^{-7000})$ including reduction, proving Input~\ref{in:moving}. The even log retains this last error since the odd tail needs another odd factor. Thus $|H(q)|=O(P^{320+360})$ and the error in \eqref{eq:pooled} is $O(P^{320+4010-7000})$. Hence $P^{3320}|V|\to\infty$ would force divergence at any nearest rim. This lower bound is open.
+Section~\ref{sec:emptyfit} bounds order $j$ on $\ell$ marks by $O(P^{80\ell-1820j})$ including $\theta^j$. In the norm of Section~\ref{sec:pooled} with $80$ replacing $130$, odd and even tails cost $O(P^{-5460})$ and $O(P^{-7000})$ including reduction, proving Input~\ref{in:moving}. The even log retains this last error since the odd tail needs another odd factor. Thus $|H(q)|=O(P^{320+360})$ and the error in \eqref{eq:pooled} is $O(P^{320+4010-7000})$. Hence $P^{3320}|V|\to\infty$ would force divergence at any nearest rim. This is open despite the upper bound in Section~\ref{sec:pairorders}.
 
 \clearpage
 \subsection{Fitting the responses from the same exit data}\label{sec:markedfit}
