@@ -1,10 +1,36 @@
-\section{Recovering the four-wave coefficient from pointer positions}\label{sec:measurement}
+\section{Measuring the four-wave coefficient}\label{sec:measurement}
 
-A pointer changes the paired amplitude even when its outcome is ignored. To recover \eqref{eq:E} from finitely many real readings, use the incident states and stacks of Theorem~\ref{th:many} with at least one early cut. There is no intermediate measurement in this version. Only this section uses Input~\ref{in:probe}.
+\subsection{An exact measurement with a coherent reference}\label{sec:cohref}
 
-\subsection{What is measured}
+The complex ket coefficient in \eqref{eq:moment} can be read at finite mesh size. This requires coherent control of each late reading \emph{before} the spin sum. It uses neither position pointers nor Input~\ref{in:probe}. The separate experiment starting in Section~\ref{sec:positions} uses real positions.
 
-For $S\subset\{1,2\}$ let $\Psi_S$ denote the coefficient of $\prod_{i\in S}t_i$ in \eqref{eq:state}. Prepare $\sum_S |S\rangle\Psi_S$ with two binary tags and a single overall normalization. In particular the two incident weights are multiplied \emph{inside} the integral for $\Psi_{\{1,2\}}$. Leave the tags untouched during propagation.
+Put $X_i=\ell_{A_i}$ for $i=1,2$, retaining $X_3,X_4$ of \eqref{eq:moment}. Choose a known $N$ with $|X_j|\le N/2$ on the real support for $j=3,4$. Set $x_i=X_i/N$. Write $\Psi_S$ for the coefficient of $\prod_{i\in S}t_i$ in \eqref{eq:state}. With two binary tags prepare $\sum_{S\subset\{1,2\}}N^{-|S|}|S\rangle\Psi_S$ up to one normalization. For each late reading use a three-level probe. On a real history its state is
+\[
+ \frac{|0\rangle+x_j|1\rangle+b_j|2\rangle}{\sqrt2},
+ \qquad b_j=\sqrt{1-|x_j|^2}.
+\]
+Start in $(|0\rangle+|2\rangle)/\sqrt2$ and apply the unitary with rows $(b_j,x_j)$ and $(-\overline{x_j},b_j)$ on levels $1,2$. The reference level is untouched. Trace the counted output and normalize once to give the tag and probe density matrix $\rho$. For $I\subset\{1,2,3,4\}$ write $I$ for the label with ones on $I$ and zeros elsewhere, $0$ for the empty label and $t_I=\prod_{i\in I}t_i$, with commuting $t_i^2=0$. Then
+\[
+ K_4=N^4[t_1t_2t_3t_4]\log\sum_I t_I\,\frac{\rho[I,0]}{\rho[0,0]} .
+\]
+Indeed the output on $I$ is the ket with exactly those insertions times $N^{-|I|}/2$ and the common preparation scalar. The reference column pairs each one with the empty ket. The common trace cancels. Products of reference projectors and real and imaginary parts of $|0\rangle\langle1|$ recover all needed entries. Keep the third outcomes in the normalization. This proves the identity for any such Gram return with nonzero empty output, including the fourth in Theorems~\ref{th:joint} and~\ref{th:whole}.
+
+\paragraph{How large is the reference?}
+On the family of Proposition~\ref{prop:positive} take $N\ge\sqrt J P^{27}$ polynomial, covering the chosen bounded real extensions. The trace multiplies the original empty integrand, apart from the preparation scalar, by
+\[
+ W=\tfrac14\prod_{i=1}^2(1+x_i^+\overline{x_i^-})
+           \prod_{j=3}^4(1+x_j^+\overline{x_j^-}+b_j^+ b_j^-).
+\]
+Continue conjugate coefficients separately, taking the root through one on each history. On a smaller fixed complex ball $\lvert x_i\rvert\le P^{-1}z$ by the mark bounds there, with $z$ including the rim argument. Thus $\log W=O(P^{-2}z^2)$ is a density correction. The real multiplier is bounded on the restored grid, leaves the angular tests unchanged at fixed spins and is bounded analytic on the spin tubes used for repeated differences. Hence the exclusions and cutoff restoration in that proof still hold. The relative comparison has the same Gaussian and reference density. Thus the trace in empty units tends to one. The untouched branch contributes exactly $1/4$ in these units, so $\rho[0,0]\to1/4$.
+
+With this lower bound the logarithmic coefficient is a polynomial in bounded ratios. Entry errors $o(\varepsilon/N^4)$ suffice in the scaled answer. This can demand very high precision. Neither the absolute preparation probability nor a microscopic realization of the collective controls follows.
+
+\clearpage
+\subsection{Real positions on two outgoing tubes}\label{sec:positions}
+
+A pointer changes the paired amplitude even when its outcome is ignored. To recover \eqref{eq:E} from finitely many real readings, use the incident states and stacks of Theorem~\ref{th:many} with at least one early cut. There is no intermediate measurement. Sections~\ref{sec:positions}--\ref{sec:leakage} use Input~\ref{in:probe}.
+
+Prepare $\sum_S |S\rangle\Psi_S$ with a single overall normalization. In particular the two incident weights are multiplied \emph{inside} the integral for $\Psi_{\{1,2\}}$. Leave the tags untouched during propagation.
 
 On each of the two separated outgoing tubes take the real reading $R_j=X_j+\overline{X_j}$ on a real history. Conjugate the coefficients before analytic continuation. Crop the smooth tails inside a laboratory box of diameter $O(T)$ whose retarded cones reach the active exit with clearance. Take a smooth partition of unity $\chi_a$ of bounded overlap on each tube, with patch diameter $\delta=L^{-1/4}$ in the four laboratory coordinates and derivatives of order $k$ bounded by $C_k\delta^{-k}$. For each real tensor label $f$ in the two readings set
 \begin{equation}\label{eq:patch}
@@ -41,10 +67,10 @@ Use bounded multilinear norms of the local phase and mark jets through fourth or
 \end{inputest}
 
 \begin{theorem}[A finite position measurement]\label{th:position}
-Under Theorem~\ref{th:many} and Input~\ref{in:probe}, let $\alpha_j$, $0\le j\le10$, be distinct fixed strengths in $(0,\alpha_{\max}]$. With the same tags, partition and readings throughout, put
+Under Theorem~\ref{th:many} and Input~\ref{in:probe}, let $\alpha_j$, $0\le j\le9$, be distinct fixed strengths in $(0,\alpha_{\max}]$. With the same tags, partition and readings throughout, put
 \begin{equation}\label{eq:interpolate}
  \lambda_j=\prod_{k\ne j}\frac{-\alpha_k}{\alpha_j-\alpha_k},
- \qquad A_L=\sum_{j=0}^{10}\lambda_j K(\alpha_j).
+ \qquad A_L=\sum_{j=0}^{9}\lambda_j K(\alpha_j).
 \end{equation}
 Then $A_L/\varepsilon\to\E$. Raw convergence $K(\alpha)/\varepsilon\to\E$ uniformly on $[0,\alpha_{\max}]$ holds if and only if all node differences $K(\alpha_i)-K(\alpha_j)$ are $o(\varepsilon)$. The ratio of the empty returns with and without the pointers tends uniformly to one on that interval.
 \end{theorem}
@@ -83,7 +109,7 @@ Lift $h l/\sqrt T$ on both histories, with zero entrance, common exit and clampe
 \end{equation}
 The two scales correspond to interpolation with two derivatives and the weak spin cost of the trial. Testing $Hu=-r$ on $\overline u$ gives $p(u)^2\slk e(p(u)+e)$ and $S_{aa}\slk e^2$. Summing over $O(L^3)$ patches proves \eqref{eq:smallS}. In the relative signed comparison the new quadratic is $H+\alpha B^\top B$. The determinant lemma gives the vacuum ratio $\det(1+\alpha S)^{-1/2}(1+o(1))$ with branch continuous from zero. Its determinant factor has log modulus bounded by $\alpha\operatorname{tr}S/2$.
 
-\subsection{Why eleven settings suffice}
+\subsection{Why ten position settings suffice}
 
 \begin{proof}[Proof of Theorem~\ref{th:position}]
 Let $U_j$ denote the $j$th derivatives at zero of the \emph{original} stationary value with sources for the four marks and an auxiliary source $v$ for the nonlinear difference $\Delta$. Use fluctuation units, keeping the powers of $J$. Put
@@ -106,20 +132,23 @@ Write $\mu=93/4$ and $\beta=(55-\mu)/2=127/8$. For a unit difference source the 
 \]
 In particular the two terms of \eqref{eq:forward} divided by $\varepsilon$ cost at most $L^{193-2\mu}$ and $L^{193-3\mu}$ up to slack, before using any further powers of $S$.
 
-Expand $D_\alpha=\sum_{k\ge0}(-S)^k\alpha^{k+1}$, uniformly convergent for all sufficiently large $L$. The first term of \eqref{eq:forward} contains at most four such factors and the second at most five. A monomial of degree $n$ therefore contains at least $n-4$ or $n-5$ powers of $S$, respectively, for $n\ge5$. The number of splittings is polynomial in $n$. The geometric tail beyond degree ten is bounded in scaled units by
+For incident $i$, $M_i$ is bounded and supported on profiles. By symmetry and the profile precision of Input~\ref{in:real},
 \[
-     \slO\big(L^{193-2\mu-7\mu}+L^{193-3\mu-6\mu}\big)
-               =\slO(L^{-65/4}).
+ |v^\top u_i|=|M_i^\top GB^\top v|\lesssim p(GB^\top v)=\sqrt{v^*Sv}.
 \]
-Use $\|S\|\slk L^{-\mu}$ with a fixed sufficiently small loss before summing the tail. Thus $K(\alpha)/\varepsilon$ differs uniformly by $o(1)$ from a polynomial of degree at most ten. Its coefficients need not converge.
+Expand $D_\alpha=\sum_{k\ge0}(-S)^k\alpha^{k+1}$. At degree $n$ let $a,b$ count the shifted incident and late legs and let $c=0,1$ count the explicit internal $D_\alpha$. There are $n-a-b-c$ powers of $S$. The scaled exponent is at most
+\[
+ 193-(2+c)\mu-(n-a-b-c)\mu-a\mu/2\le193-(n-1)\mu ,
+\]
+since $a,b\le2$. Starting at ten gives $\slO(L^{-65/4})$ uniformly. Indeed the number of splittings is polynomial and the geometric ratio tends to zero even with fixed small slack. Thus $K(\alpha)/\varepsilon$ differs uniformly by $o(1)$ from a polynomial of degree at most nine. Its coefficients need not converge.
 
 Interpolation is exact on that polynomial. Evaluating at zero proves \eqref{eq:interpolate} has the asserted limit. If all node differences are $o(\varepsilon)$, their scaled values differ from $A_L/\varepsilon$ by $o(1)$ since the weights sum to one. Interpolation on the fixed interval then gives uniform convergence. The converse is immediate. The relative empty return was proved above.
 \end{proof}
 
-Map the eleven extrema of the degree-ten Chebyshev polynomial to $[\alpha_{\max}/441,\alpha_{\max}]$. The weights at zero alternate in sign. Interpolating their signs by that polynomial gives
+Map the ten extrema of the degree-nine Chebyshev polynomial to $[\alpha_{\max}/361,\alpha_{\max}]$. The weights at zero alternate in sign. Interpolating their signs by that polynomial gives
 \[
-     \sum_{j=0}^{10}|\lambda_j|
-         =\cosh(10\log(11/10))<1.55 .
+     \sum_{j=0}^{9}|\lambda_j|
+         =\cosh(9\log(10/9))<1.49 .
 \]
 This limits error amplification in the signed combination. Resolving $\varepsilon$ can still require many trials.
 
@@ -128,7 +157,7 @@ Even $\operatorname{tr}S\to0$ does not force $u_i\to0$. For example, let
 \[
  H=\begin{pmatrix}1&\ii\\ \ii&b\end{pmatrix},\qquad B=(1,0),\qquad b\downarrow0 .
 \]
-Then $S=b/(1+b)$, but with all sources on the second coordinate and a unit quartic jet there, the stationary fourth changes from $(1+b)^{-4}$ to $[(1+\alpha)/(1+b(1+\alpha))]^4$. Invert $H+\alpha B^\top B$ to check this example. Sufficiency of one strength on the actual family remains open.
+Then $S=b/(1+b)$, but with all sources on the second coordinate and a unit quartic jet there, the stationary fourth changes from $(1+b)^{-4}$ to $[(1+\alpha)/(1+b(1+\alpha))]^4$. Invert $H+\alpha B^\top B$ to check this example. Here the second coordinate lacks uniform profile precision. Sufficiency of one fixed strength on the actual family remains open.
 
 \subsection{What the position record costs}\label{sec:leakage}
 
@@ -140,7 +169,7 @@ For orthonormal incident labels take the code $0,1,2,12$ with vacuum $0$. The ta
 The code channel with operators $T_yG_c^{-1/2}$ is trace preserving. Write $e(\alpha)$ for the infimum of the full diamond norm error over trace-preserving decoders conditioned on $y$. Use $G_y$ itself in \eqref{eq:positions}.
 
 \begin{proposition}[Classical feedback]\label{prop:leak}
-Use Theorem~\ref{th:position} with $\E\ne0$, taking the products through four in Input~\ref{in:real} also with repeated mean marks and reflected incident labels. At the eleven nodes $G_c\to I$ and
+Use Theorem~\ref{th:position} with $\E\ne0$, taking the products through four in Input~\ref{in:real} also with repeated mean marks and reflected incident labels. At the ten nodes $G_c\to I$ and
 \[
  2q\le e(\alpha)\le d q,\qquad
  q=\frac1d\int\|A_y-c_y I\|_F^2\,\dd y,\quad
@@ -148,7 +177,7 @@ Use Theorem~\ref{th:position} with $\E\ne0$, taking the products through four in
 \]
 For some fixed $c_*>0$ and all sufficiently large $L$,
 \begin{equation}\label{eq:feedback}
- \max_{0\le j\le10}e(\alpha_j)\ge c_*\varepsilon^2|\E|^2 .
+ \max_{0\le j\le9}e(\alpha_j)\ge c_*\varepsilon^2|\E|^2 .
 \end{equation}
 \end{proposition}
 \begin{proof}
