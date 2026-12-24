@@ -68,7 +68,7 @@ function assemble(dest; paper=nothing)
             if basename(path) == "local-estimates.zip" ||
                (owner == "einstein-four-wave-interaction" && basename(path) == "controls.zip") ||
                (owner == "graviton-scattering-probe-entanglement-and-binding-energy" &&
-                basename(path) in ("controls.zip", "wave-controls.zip"))
+                basename(path) in ("controls.zip", "wave-controls.zip", "exterior-controls.zip"))
                 sevenzip = p7zip_jll.p7zip()
                 run(pipeline(`$sevenzip t $path`; stdout=devnull))
                 println("Archive integrity checked separately: ", relpath(path, ROOT))
