@@ -356,6 +356,111 @@ The [calibration file](calibration_checks.jl) extracts the two relevant test set
 
 For Appendix AC start with `shell_cut.jl` and `transverse_cut.jl` for the cut and the seven controls. Follow `length_cut.jl` for the quotient by length variations. Use `exterior_separation.jl` and `stationary_exterior_jets.jl` for the fifteen exterior phases, in the order used by the tests. Use `exterior_filter.jl` for the continuous support test. Its polynomial examples check the action of the operator. The required support inequality for a physical placement integral is open. The last test uses `placement_boundary.jl` to distinguish the projected inverse from the weight of the full determinant. The modular calculations work at both signs of 37/100 and prime 1000003. They test algebraic nonvanishing on the indicated chart under valid specialization. They do not determine a real integration cycle, choose determinant phases or exclude other placements. The calibration tests check finite identities. The uniform signed estimates and common preparation hypotheses in AB.4 require analytical control.
 
+## Reference leakage in AB.7 and placement in AC.1
+
+Save the following two blocks together as `readout_checks.jl` and run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes readout_checks.jl`. They use Julia 1.12.3 and its standard libraries.
+
+The first 142 checks use the channel in AB.7 on two joint exit blocks. A signed test with reference average 1/2 keeps the weight factor visible. The tests separate repeated leakage from a change between settings. They use exact rational arithmetic, with 16 signal and reference labels and one spare. No drift bound or detector model for a physical experiment is inferred.
+
+~~~julia
+using Test, LinearAlgebra
+
+@testset "A repeated register error and sign reversal" begin
+    Q = Rational{BigInt}
+    C = Complex{Q}
+    # Compress to the 16 signal labels (including the reference) and a spare.
+    n = 17
+    Ireg = Matrix{C}(I,n,n)
+    signal = [j+1 for j in 1:15]
+    arms = [C[1+im,2,0,1,k,0,0,2im,0,0,im,2,0,1,0,k-im,1] for k in 1:2]
+    blocks = [x*x' for x in arms]
+    function observe(blocks, leak, radius, mask)
+        @test sum(abs2,leak) == radius^2
+        K = copy(Ireg)
+        K[signal,1] += leak
+        K /= 1+radius
+        D = copy(Ireg)
+        for j in 1:15
+            if !iszero(mask & j)
+                D[j+1,j+1] = -1
+            end
+        end
+        out = map(blocks) do B
+            Y = K*D*B*D'*K'
+            Y[end,end] += tr((Ireg-K'*K)*D*B*D')
+            @test tr(Y) == tr(B)
+            @test Y[1,1] == B[1,1]/(1+radius)^2
+            Y
+        end
+        # One signed test with the same ungated denominator.
+        (2out[1][:,1] - out[2][:,1])/sum(B[1,1] for B in out)
+    end
+    zerovec = zeros(C,15)
+    clean = observe(blocks,zerovec,Q(0),0)
+    @test clean[1] == 1//2
+    S, h2, theta = Q(37), Q(1,13), Q(1,31)
+    c = C(3,-4)
+    for delta in (theta^2*h2/S^4, Q(1,10))
+        a = copy(zerovec)
+        a[15] = c*delta
+        biased = observe(blocks,a,5delta,0)
+        @test biased[1:15] == clean[1:15]
+        @test (biased[16]-clean[16])*S^4/(theta^2*h2) == clean[1]*c*delta*S^4/(theta^2*h2)
+        a[15],a[7] = 3delta,4im*delta
+        biased = observe(blocks,a,5delta,0)
+        rev = [observe(blocks,a,5delta,1<<j) for j in 0:3]
+        for j in 1:15
+            @test biased[j+1] == clean[j+1]+clean[1]*a[j]
+            reverse = rev[trailing_zeros(j)+1]
+            @test (biased[j+1]-reverse[j+1])/2 == clean[j+1]
+        end
+        drift = observe(blocks,-a,5delta,1)
+        @test (biased[16]-drift[16])/2 == clean[16]+clean[1]*a[15]
+    end
+end
+~~~
+
+The next 28 checks reproduce the determinant on page 171 and invert the squared readings, including a null test vector. The determinant proves generic rank, so the witness need not satisfy the spacelike inequalities. The inverse assumes fixed developed coordinates. The nine length constraints also apply without a common embedding. The calculation does not test the signed limit in Input 10.
+
+~~~julia
+using LinearAlgebra, Test
+
+@testset "Fourteen readings of a developed placement" begin
+    Q = Rational{BigInt}
+    e = [Matrix{Q}(I,4,4)[:,j] for j in 1:4]
+    G = Diagonal(Q[1,1,1,-1])
+    ip(x,y) = dot(x,G*y)
+    P, pole = zero(e[1]), e[1]
+    x = [e[2],e[3],e[4],e[4]-e[3],e[1]+e[2]-e[4]]
+    edges = Tuple[]
+    for j in 1:5
+        push!(edges,(P,x[j]),(pole,x[j]))
+        j<5 && push!(edges,(x[j],x[j+1]))
+    end
+    function square(a,b,w,t)
+        d, u = b-a, w-t*a
+        ip(d,d)*ip(u,u)-ip(d,u)^2
+    end
+    function row(a,b)
+        d = b-a
+        [ [d[i]*d[j] for i=1:4 for j=i:4]; 2*(ip(d,a)*d-ip(d,d)*a) ]
+    end
+    A = reduce(vcat,[row(a,b)' for (a,b) in edges])
+    @test det(A) == -16
+    for w in (e[1], e[2]+e[4], Q[-3,7,2,1]), t in Q[0,1//113,1]
+        readings(z) = [square(a,b,z,t) for (a,b) in edges]
+        z = A \ (readings(w)-readings(zero(w)))
+        @test G*z[11:14] == t*w
+        B = zeros(Q,4,4)
+        for (k,(i,j)) in enumerate((i,j) for i=1:4 for j=i:4)
+            B[i,j] = B[j,i] = z[k]/(1+(i!=j))
+        end
+        @test tr(G*B)*G/3-G*B*G == w*w'
+        @test (readings(w)==readings(-w)) == iszero(t)
+    end
+end
+~~~
+
 ## The Gaussian sign in Appendix AB.6
 
 Save this block as `paired_density_sign.jl` and run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes paired_density_sign.jl` using Julia 1.12.3. No external files are needed. These 46 exact checks match research R3087 at `d3b911c129a857b950137e08517cd2f4c0a69ccc`. They include a singular real loss, a shared variable, the profile Schur complement, the coordinate Jacobian and an example where the determinant gives the wrong sign if its scalar square root is used without checking the branch.
