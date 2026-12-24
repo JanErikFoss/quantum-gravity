@@ -806,7 +806,7 @@ The twelfth set tests joint exit and register observations (R3096 at `6dd9abeac8
 
 The bound on page 175 assumes ideal independent normalized copies. For degree limit m, define D as the sum of binom(r+j−1,j) P^(−9.98j) from j=0 to m. For order ℓ, n copies at each setting give expected squared supremum error at most (m+1)D/n per unscaled quadrature before division. For failure probability η, take n at least C/η times the maximum of P^(2aℓ) N^(2ℓ) D over the five orders, with C larger than one plus the sum of (m+1) over the reference projector and the 30 quadrature settings. This also controls the common denominator for large P. For N=P^2030 and r of order P^15 the largest power is 30445.6. This bound is impractical. It excludes state preparation, execution errors and the cost of solving the polynomial fits.
 
-The [change of constraint](slice_transfer.jl) in Appendix AB.4 uses research revision `b3f0dbc459bcc30cd34c34406dcbcfe32b815d29` (R2989 and R3004). Use `SliceTransfer.slice_correction(R, currents, pair_gradient, pair_hessian, triple_gradient)` at fixed common displacement, including the clamped inverse in R. Order the six pair columns as 12, 34, 13, 24, 14, 23. Evaluate each pair Hessian on the remaining legs and enter the triple gradient omitting i on leg i. Subtract the result from the normalized signed count divided by θ², then divide by h². The independent path calculation uses complex rationals. Vary the transverse quartic alone to see it cancel from the correction. Vary it together with the mixed term to keep the measured fourth constant while the target changes. Appendix AB.7 gives a second route to the response derivatives, including the derivative of the triple. The remaining central cubic input matters. The final 108 tests use a volume preserving change of variables that fixes all observed data in an example but changes that input (R3039 at `a8bc9be5c668c4d625e273439acbd426cb85154d`). Check both stationary fourths independently by interpolation. The example has no claim to be a spin foam.
+The [change of constraint](slice_transfer.jl) in Appendix AB.4 uses research revision `b3f0dbc459bcc30cd34c34406dcbcfe32b815d29` (R2989 and R3004). Use `SliceTransfer.slice_correction(R, currents, pair_gradient, pair_hessian, triple_gradient)` at fixed common displacement. For the exit reader in AB.4 you may restrict R and both sets of columns to the regular section. The reader gradient kills clamped motions, so their exchange cancels in the correction. Keep the full inverse for arbitrary readers. The [direct comparison](#direct-comparison-at-zero-terminal-cost) checks this distinction. The positive-cost tests in the earlier file check a separate interpolation argument. Order the six pair columns as 12, 34, 13, 24, 14, 23. Evaluate each pair Hessian on the remaining legs and enter the triple gradient omitting i on leg i. Subtract the result from the normalized signed count divided by θ², then divide by h². The independent path calculation uses complex rationals. Vary the transverse quartic alone to see it cancel from the correction. Vary it together with the mixed term to keep the measured fourth constant while the target changes. Appendix AB.7 gives a second route to the response derivatives, including the derivative of the triple. The remaining central cubic input matters. The final 108 tests use a volume preserving change of variables that fixes all observed data in an example but changes that input (R3039 at `a8bc9be5c668c4d625e273439acbd426cb85154d`). Check both stationary fourths independently by interpolation. The example has no claim to be a spin foam.
 
 The [calibration file](calibration_checks.jl) extracts the two relevant test sets from `broad_pair_check.jl` and helpers from `empty_exit_recovery.jl` at research revision `10da8fb54c5474c9e2474818bb170d8b3b1e1093` (R2958 and R2961). The archive preserves sources from `experiments/113-bulk-tensors` at research revision `5c6aa6a78fd3576881f7fa73594f5c69fddcd322` (R2980–R2984). Both are supplied here independently of that checkout.
 
@@ -3739,6 +3739,73 @@ end
 end
 ~~~
 
+## Direct comparison at zero terminal cost
+
+Save the block as `uncharged_slice.jl` and run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes uncharged_slice.jl` in Julia 1.12.3. The 127 exact checks cover the identity in AB.4. The stationary polynomial has a regular coordinate and two null directions. The physical clamp acts on a curved reading of one direction while a second curved reading is fixed. Recover the fourth in the original variables by interpolation and inclusion-exclusion, then compare the three exchanges and six changes of coordinates. A reader that moves with the clamp is a negative control for dropping the clamped inverse. The final powers test the need to use complementary detector patches. These algebraic examples do not certify the spin-foam assumptions.
+
+~~~julia
+module UnchargedSliceCheck
+using LinearAlgebra, Test
+const Q = Rational{BigInt}
+const Z = Complex{Q}
+const k, g, q = Z(2,1), Z(-1,3), Z(3,-2)
+const u, v = Z(1,2), Z(2,-1)
+const data = Z[1+im 2 3 -im; 2 1-im 1 2; -im 1 3im 1; 3 2im 2 -1]
+const pairs = [(1,2),(3,4),(1,3),(2,4),(1,4),(2,3)]
+
+# Stationarity in the original variables with readings C+a*x²/2, D+d*x²/2.
+# Polarize the fourth by inclusion-exclusion on the four distinct marks.
+function constrained(b,a,d)
+    total = zero(Z)
+    grid = -4:4
+    weights = [Q(t)^j for j in 0:8, t in grid] \ Q[j==4 for j in 0:8]
+    for mask in 1:15
+        ids = [i for i in 1:4 if !iszero(mask & (1<<(i-1)))]
+        m,n,r,s = vec(sum(data[ids,:],dims=1))
+        y = m/k
+        z = (g*y^2/2+n*y)/k
+        function action(t)
+            x = y*t + z*t^2
+            C = ((u*y^2/2+r*y)/b-a*y^2/2)*t^2
+            D = -d*x^2/2
+            -k*x^2/2+g*x^3/6+q*x^4/24+(u*C+v*D)*x^2/2 -
+                b*(C+a*x^2/2)^2/2 + t*(m*x+n*x^2/2+(r*C+s*D)*x)
+        end
+        total += (-1)^length(ids)*sum(weights .* action.(grid))
+    end
+    total
+end
+
+@testset "Straight section, two curved readings and one positive clamp" begin
+    y = data[:,1]/k
+    h = [y[i]*y[j] for (i,j) in pairs]
+    row(e,l) = [e*y[i]*y[j]+data[i,l]*y[j]+data[j,l]*y[i] for (i,j) in pairs]
+    J, C, D = row(g,2), row(u,3), row(v,4)
+    exch(f) = sum(f[i]*f[i+1] for i in 1:2:5)
+    six(f,z) = sum(f[i]*z[isodd(i) ? i+1 : i-1] for i in 1:6)
+    A = q*prod(y)+exch(J)/k
+    @test all(!iszero,(six(C,h),six(D,h),exch(C)))
+    for b in Q[1,1//7,1//10000], a in -2:2, d in -2:2
+        @test constrained(b,a,d) == A-a*six(C,h)-d*six(D,h)+exch(C)/b
+    end
+    for j in 1:24
+        b = Q(1,j)
+        p = Z[(j+i)*im+i^2 for i in 1:6]
+        change(z) = (exch(J-p)-exch(J))/k+(exch(C-z)-exch(C))/b
+        @test change(zero(p)) == (exch(p)-six(p,J))/k
+        @test change(p) != change(zero(p)) # a reader moving with the clamp
+    end
+end
+
+@testset "Pair projection powers before division" begin
+    marked, absent = -71//2,-197//4
+    @test marked+8 > -28
+    @test max(marked-12,absent+8,-42+8)+28 == -6
+    @test max(marked+absent,-84)+55+28 == -1
+end
+end
+~~~
+
 ## Replay
 
 Extract [controls.zip](controls.zip) into a fresh directory, preserving its layout. In the extracted `113-bulk-tensors` directory start Julia 1.12.3 with `julia --startup-file=no` and paste the following. The 98 programs run in separate processes and require only Julia and its standard libraries. The archived paths resolve all local includes.
@@ -3805,7 +3872,7 @@ julia --startup-file=no --history-file=no --compiled-modules=existing --check-bo
 
 ## Reference replay
 
-The replay on 24 December 2026 with Julia 1.12.3 passed 96,574 assertions, counting 95,811 on unchanged code and 763 for the short detector estimate in T.3. The 98 programs in the table accounted for 52,095. The three wave programs, five exterior programs, four companion files and 42 inline checks accounted for the remaining 44,479. Each count includes any repeated test sets run by that entry point. The two shorter program lists are subsets of the 98 and add no separate runs. Research record numbers identify provenance only. All programs and their local dependencies are in the archive.
+The replay on 24 December 2026 with Julia 1.12.3 passed 96,701 assertions, counting 96,574 on unchanged code and 127 for the direct comparison in AB.4. The 98 programs in the table accounted for 52,095. The three wave programs, five exterior programs, four companion files and 43 inline checks accounted for the remaining 44,606. Each count includes any repeated test sets run by that entry point. The two shorter program lists are subsets of the 98 and add no separate runs. Research record numbers identify provenance only. All programs and their local dependencies are in the archive.
 
 | Entry point | Passed | Research record |
 | --- | ---: | --- |
