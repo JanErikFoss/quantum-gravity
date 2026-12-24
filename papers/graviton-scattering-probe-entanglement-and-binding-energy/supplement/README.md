@@ -3316,7 +3316,7 @@ end
 
 ## Projecting the incident waves in Appendix AI
 
-Extract [controls.zip](controls.zip) and save this block as `all_widths.jl` beside `layer_pivot.jl` in `113-bulk-tensors`. Run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes all_widths.jl` with Julia 1.12.3. The 224 numerical assertions use perturbed four-dimensional periodic slabs. They compare both phase conventions, differentiate the projection in two ways and test the derivative of the orthogonality equation. The 44 exact checks cover the interior mean, division into pieces of comparable depth and the powers of the estimates. The finite slabs illustrate the proof. They cannot establish uniformity or the continuum limit.
+Extract [controls.zip](controls.zip) and save this block as `all_widths.jl` beside `layer_pivot.jl` in `113-bulk-tensors`. Run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes all_widths.jl` with Julia 1.12.3. The 224 numerical assertions use perturbed four-dimensional periodic slabs. They compare both phase conventions, differentiate the projection in two ways and test the derivative of the orthogonality equation. The 44 exact checks cover the interior mean, division into pieces of comparable depth and the powers of the estimates. The last power check uses the coarser full-box estimate. The [short detector test](#a-short-detector-on-a-narrow-cone-strip) checks the improvement in AI.6. The finite slabs illustrate the proof. They cannot establish uniformity or the continuum limit.
 
 ~~~julia
 module AllWidths
@@ -3672,6 +3672,73 @@ end
 end
 ~~~
 
+## A short detector on a narrow cone strip
+
+Save the block as `detector_slice.jl` and run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes detector_slice.jl` with Julia 1.12.3. The 583 exact checks test an oblique change of basis, both cone signs, (T.1), the two compact contributions and the precision and window powers in U.3 and X.3. The 180 numerical checks compare the squared mass on consecutive slices with the frequency fraction times the slice count. The wide band can put a fixed fraction there. This is a control on the use of the unforced equation in T.3. The example makes no assertion about an EPRL solution. A zero width exponent offset in the code checks powers only. The proof uses a strictly positive offset.
+
+~~~julia
+module DetectorSliceCheck
+using LinearAlgebra, Test
+
+@testset "Oblique period coordinates and both cone sheets" begin
+    # Columns of B are a change of period frequency basis.
+    B = [2 1 0 0; 1 0 0 0; -1 0 1 0; 1 0 0 1]
+    U = Rational{Int}[1 0 0 0; 1//3 1 0 0; 1//4 0 1 0; 0 0 0 1]
+    E = transpose(B*inv(U))
+    @test abs(det(B .// 1)) == 1
+    u = transpose(E) \ B[:,1]
+    @test u == U[:,1]
+    @test sum(abs2,u[2:4]) == (5//12)^2
+    # Rational unit normals on the sphere by stereographic projection.
+    for a in -5:5, b in -5:5, s in (-1,1)
+        n = [2a,2b,1-a^2-b^2] .// (1+a^2+b^2)
+        @test sum(abs2,n) == 1
+        @test u[1]-s*dot(n,u[2:4]) >= 7//12
+    end
+end
+
+@testset "Finite Fourier slice and a forcing of width 1/T" begin
+    # N period times, m consecutive occupied frequencies. Equal phase
+    # saturates one slice. A band of N/r modes can fill r time slices.
+    for N in (128,256,512), r in (4,8,16)
+        for m in (1,2,N÷r), sign in (-1,1)
+            y = [sum(cispi(2*sign*t*(N÷8+j)/N) for j in 0:m-1)
+                 for t in 0:N-1]
+            power = abs2.(y)
+            @test sum(power) ≈ N*m rtol=1e-12
+            @test maximum(power) == power[1] == m^2
+            frac = sum(power[1:r])/sum(power)
+            @test frac <= r*m/N + 1e-12
+            if m == N÷r
+                @test frac > 0.4
+            end
+        end
+    end
+end
+
+@testset "Detector exchange and allowed displacement powers" begin
+    h, D, T = -14, 1//1, 1//2
+    R, eta = T-h, h+D/2
+    for nu in (0//1,1//100,1//10,1//4)
+        width = -1+nu
+        gain = (T+width)/2
+        @test gain < 0 && D+width == nu
+        @test h-R > -2R
+        ordered = max(h-R,-2R)-T/2+max(-13+gain,eta)
+        @test ordered == -42+nu/2
+        @test h+eta-R-T/2 < ordered
+        for d in (0//1,1//2,3//4,99//100,1//1)
+            scale = 55+d-2h
+            @test 55+d < 19*3 && (55+d)/2 + 30 < 20*3
+            @test scale-71//2-197//4 == -7//4+d
+            @test scale+2ordered == -1+d+nu
+            @test (scale+2ordered < 0) == (nu < 1-d)
+        end
+    end
+end
+end
+~~~
+
 ## Replay
 
 Extract [controls.zip](controls.zip) into a fresh directory, preserving its layout. In the extracted `113-bulk-tensors` directory start Julia 1.12.3 with `julia --startup-file=no` and paste the following. The 98 programs run in separate processes and require only Julia and its standard libraries. The archived paths resolve all local includes.
@@ -3738,7 +3805,7 @@ julia --startup-file=no --history-file=no --compiled-modules=existing --check-bo
 
 ## Reference replay
 
-The replay on 24 December 2026 with Julia 1.12.3 passed 95,811 assertions, counting 94,929 on unchanged code and 882 for the concentration estimate in Section 8. The 98 programs in the table accounted for 52,095. The three wave programs, five exterior programs, four companion files and 41 inline checks accounted for the remaining 43,716. Each count includes any repeated test sets run by that entry point. The two shorter program lists are subsets of the 98 and add no separate runs. Research record numbers identify provenance only. All programs and their local dependencies are in the archive.
+The replay on 24 December 2026 with Julia 1.12.3 passed 96,574 assertions, counting 95,811 on unchanged code and 763 for the short detector estimate in T.3. The 98 programs in the table accounted for 52,095. The three wave programs, five exterior programs, four companion files and 42 inline checks accounted for the remaining 44,479. Each count includes any repeated test sets run by that entry point. The two shorter program lists are subsets of the 98 and add no separate runs. Research record numbers identify provenance only. All programs and their local dependencies are in the archive.
 
 | Entry point | Passed | Research record |
 | --- | ---: | --- |
