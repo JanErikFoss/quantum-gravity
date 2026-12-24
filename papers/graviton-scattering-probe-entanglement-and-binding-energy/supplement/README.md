@@ -352,6 +352,68 @@ The [calibration file](calibration_checks.jl) extracts the two relevant test set
 
 For Appendix AC start with `shell_cut.jl` and `transverse_cut.jl` for the cut and the seven controls. Follow `length_cut.jl` for the quotient by length variations. Use `exterior_separation.jl` and `stationary_exterior_jets.jl` for the fifteen exterior phases, in the order used by the tests. Use `exterior_filter.jl` for the continuous support test. Its polynomial examples check the action of the operator. The required support inequality for a physical placement integral is open. The last test uses `placement_boundary.jl` to distinguish the projected inverse from the weight of the full determinant. The modular calculations work at both signs of 37/100 and prime 1000003. They test algebraic nonvanishing on the indicated chart under valid specialization. They do not determine a real integration cycle, choose determinant phases or exclude other placements. The calibration tests check finite identities. The uniform signed estimates and common preparation hypotheses in AB.4 require analytical control.
 
+## Reflecting one patch before synthesis in Appendix AG
+
+Save as `profile_reflection.jl`. Run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes profile_reflection.jl` with Julia 1.12.3. The 346 checks match research R3072 at `47ebc30ba162112b179269e5ffa40c3a9a1588ad`. They exercise the complex coefficient convention on two real quadratures, the spectral threshold and both combinations of readings. They include three failure cases. The proof for all smooth tests uses the analytical synthesis estimate.
+
+~~~julia
+# Julia 1.12.3. Standard libraries, exact complex rational arithmetic.
+using Test, LinearAlgebra
+const F = Complex{Rational{BigInt}}
+
+# Four frequency patches, with a non-real first row and unequal attenuation.
+U = F[1 im -1 -im; 1 1 1 1; 1 -im -1 im; 1 -1 1 -1]/2
+B = Diagonal([4//5,1,1,1])*U
+M = B'*Diagonal([1,0,0,0])*B
+P = (25//16)*M
+S = I-2P
+O = [real(S) imag(S); -imag(S) real(S)]
+c(j) = B'[:,j]
+q(j) = [c(j); im*c(j)]
+w = (im*q(1), im*q(2), -im*conj(q(3)), -im*conj(q(4)))
+
+# An imaginary quartic on real data, complexified by its coefficients.
+function gamma(v,n)
+    sum(1:4) do k
+        u = F[(k+2j+n)^3-k*j*n for j in 1:8]
+        im*24*prod(transpose(u)*x for x in v)
+    end
+end
+@testset "Reflecting one packet before synthesis" begin
+    @test U*U' == I
+    @test M*M != M
+    @test P*P == P == P'
+    @test M*P == (16//25)*P
+    @test (I-2M)'*(I-2M) != I
+    @test O'*O == I
+    @test O*O == I
+    @test !iszero(imag(S))
+    for j in 1:4
+        @test O*q(j) == (j==1 ? -1 : 1)*q(j)
+        @test O*conj(q(j)) == conj(O*q(j))
+    end
+    for n in 1:12
+        g = gamma(w,n)
+        f = gamma(map(x -> O*x,w),n)
+        @test !iszero(g)
+        @test g+f == 0
+        tree = F(3,n)
+        late = F(1,-2)
+        a,b = tree+g+late, tree+f+late
+        @test (a+b)/2 == tree+late
+        @test a-(g-f)/2 == tree+late
+        @test a-(g-f)/2 != tree
+        @test gamma(map(x -> -x,w),n) == g
+    end
+    # Both scalar spectral inequalities, including the cutoff tie.
+    for t in 0:1//128:1
+        r = t >= 1//2 ? -1 : 1
+        @test abs(r+1) <= 4*(1-t)
+        @test abs(r-1) <= 4*t
+    end
+end
+~~~
+
 ## Cubic phases on the physical past data in Appendix AG
 
 Save as `cubic_cap_transfer.jl`. Run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes cubic_cap_transfer.jl` with Julia 1.12.3. The 111 checks match research R3070 at `431f3894085f86b60586632f466038e138dd6d23`. The polynomial test extracts the fourth coefficient by inclusion and exclusion, with both choices of sign. The second test includes the part of the variation lost by restriction. The rational power checks assume the analytical estimates in the paper.
