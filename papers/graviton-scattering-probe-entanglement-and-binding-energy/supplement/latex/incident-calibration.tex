@@ -1,0 +1,68 @@
+\clearpage
+\renewcommand{\thesection}{AG}
+\renewcommand{\theHsection}{AG}
+\section{Separating preparation from scattering}\label{sec:bandphase}
+
+How much of the interaction can the incident state supply? Even a phase tending uniformly to zero can cancel the entire Einstein response on four separated momentum patches. A reference preparation lets us test for this contribution with the late detectors off.
+
+\paragraph{Change only the preparation.}
+Keep the hypotheses and source settings $u,v$ of Theorem~\ref{th:jointreturn}. For preparation $p$ multiply the integrand in \eqref{eq:state}, including for the vacuum, by
+\[
+ \exp(\varepsilon D_p(d)),\qquad D_p(d)\in\ii\mathbb R\quad(d\ \text{real}),\qquad D_0=0.
+\]
+Allow polynomials of degree at most four with complex multilinear coefficient norms at most $CL$ on the Euclidean profile space. Use the conjugate multiplier on the bra. On the whole profile ball the change of multiplier is $O(\varepsilon LP^{20})$.
+
+Write $S_{pr}$ for the connected fourth of \eqref{eq:moment} with ket preparation $p$ and bra preparation $r$ at the fixed sources. For $B_{pr}$ remove the late marks and insert $\overline{\ell_{C_3}},\overline{\ell_{C_4}}$ on the \emph{bra profile} instead. Keep the two ket marks. Take each log derivative on the actual finite overlap. Put
+\[
+ \Gamma(D)=D^{(4)}[\ii q_{A_1},\ii q_{A_2},-\ii\bar q_{C_3},-\ii\bar q_{C_4}]
+\]
+with the full fourth differential and the adjoint synthesis of Section~\ref{sec:joint}.
+
+\begin{result}[Calibration of the incident phase]\label{th:bandphase}
+In units of the original empty norm the unmarked output at each setting changes by $O(R^{-2})=o(\delta_*)$ in norm. The covariance and driven limits persist, while
+\begin{equation}\label{eq:bandphase}
+ S_{pp}-S_{rr}=B_{pr}-B_{pp}+o(\varepsilon)
+ =\varepsilon\,\Gamma(D_p-D_r)+o(\varepsilon).
+\end{equation}
+Thus $(S_{pp}-B_{p0}+B_{pp})/\varepsilon\to\E$. Also $B_{pp}-B_{00}=o(\varepsilon)$. On four disjoint patches around an admitted conserving quartet, a single choice of $D_p$ gives $S_{pp}/\varepsilon\to(1+z)\E$ for every fixed quartet of smooth tests there, for any prescribed complex $z$.
+\end{result}
+
+\paragraph{Real comparison and vector norm.}
+The multiplier has modulus one and is constant at fixed real profiles. Keep it exact through the first completion in Appendix~\ref{sec:jointreturn}. In the profile expansion it enters at order two in $J^{-1/2}$. At generating radius $R=P^{a-280}$ it costs $O(h^2LP^{20-560})$ on the cutoff and $O(h^2LP^{340-560})$ on the enlarged $P^{85}$ ball. Degree four fits the allowance of six. Clamped lifts leave the profiles unchanged. The larger $P^{91}$ ball at radius $P^{a-310}$ in the terminal comparison also suffices.
+
+Use one nominal denominator in the four overlaps giving the squared norm of the difference. Through order three their expansions are affine in the two added polynomials since two insertions first occur at order four. These terms cancel. Keeping one further order in the homogeneous estimate of Appendix~\ref{sec:jointreturn} therefore leaves $O(R^{-4})$. This also controls the change of empty norm. For the ordinary second and third derivatives the change starts at order two and costs $O(R^{-2})$ by the same completed polynomial estimate. Even $(\sqrt J/h)R^{-2}=o(1)$.
+
+\clearpage
+\paragraph{The four directions.}
+Let $d_\pm$ now denote the centered Gaussian profiles and $m_\pm$ their translated means. Through order two, changing the preparation adds just
+\[
+ \varepsilon\,\mathbb E\big[D_p(d_++m_+)-D_r(d_-+m_-)\big]
+\]
+to the log up to a constant. Four derivatives exhaust the degree, removing every contraction and every offset due to the fixed sources. The omitted terms cost $O(R^{-3})=o(\varepsilon)$. The profile parts of the inverse columns, to error $o(L^{-1})$ in norm, are
+\[
+\begin{array}{c|cc}
+ \text{mark}&+&-\\\hline
+ \ell_A\ \text{on ket}&\ii q_A&\ii q_A\\
+ X(C)\ \text{on ket}&-\ii\bar q_C&0\\
+ \bar\ell_C\ \text{on bra}&-\ii\bar q_C&-\ii\bar q_C
+\end{array}
+\]
+Indeed the trials of Section~\ref{sec:experiment} are for $\ii$ times the columns. The common retarded trial has zero profile. A positive advanced lift carries $q_A$. The negative late lift carries $\bar q_C$ on the ket alone. On the past plane the two switches have the same unit resonant integral, while the opposite sheet and omitted translations are rapid on the fixed annuli. Divide by $\ii$ and use conjugation with history exchange for the last row. The profile loss controls the errors by $\slO(\eta)$ in Proposition~\ref{prop:pairtransfer}, with changes $\slO(h)$ at \eqref{eq:fixedphase} and $\slO(L^{-47/2})$ in the update following \eqref{eq:onecap}. This suffices even for coefficients growing as $L$.
+
+Only the ket contributes to the change in $S$. In $B$ both polynomials receive the same four directions and subtract. This proves \eqref{eq:bandphase}.
+
+The real phase readouts of Sections~\ref{sec:phasefour}--\ref{sec:revfour} also work. To insert a real quadrature of a bra mark, reverse the sign of its phase before conjugation. The reference diagonal in the two-arm ratio may depend on the bra marks but cancels on reversing the first incident phase. An error common to both preparations escapes this calibration.
+
+\paragraph{One phase for the whole family.}
+Take smooth real cutoffs $\chi_j$ with disjoint compact annular supports retaining the pair and ray margins, equal to one on the four smaller test patches. With the synthesis $\Bdy$ of Section~\ref{sec:joint}, ignoring the grid coordinates, put on real profiles
+\[
+ U=\Bdy(d_x-\ii d_y)/(2\ii),\qquad
+ H=\E(\chi_1 U,\chi_2 U;\chi_3 U,\chi_4 U),\qquad D_p=zH-\overline{zH}.
+\]
+The last two slots of $\E$ are conjugate linear. The kernel in \eqref{eq:E} apart from the delta is bounded on these supports. For either pair use $(E,p)=(r+r',q+q')$, $q=rn$. At fixed $p,n$, $\partial_r E=(E-n\cdot p)/r'$ is bounded below. Thus
+\[
+ \frac{\dd^3q\,\dd^3q'}{rr'}=\frac{r\,\dd\Omega(n)\,\dd E\,\dd^3p}{E-n\cdot p}.
+\]
+The angular measures have bounded mass. Cauchy--Schwarz in the angles and then in $(E,p)$ bounds the form by a constant times the four free norms multiplied together. Hence $D_p$ has bounded coefficients.
+
+Continue $U,\bar U$ by their coefficients. At $\ii q_A$ they give $(A,0)$ and at $-\ii\bar q_C$ they give $(0,\bar C)$ up to rapid errors. The cutoffs leave one ordering and kill the conjugate term, giving $\Gamma(D_p)=z\E+o(1)$. The choice $z=-1$ cancels the signal. This deliberately nonlocal phase uses the target kernel. Its physical generation is a separate question.
