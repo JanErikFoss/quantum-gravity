@@ -84,7 +84,8 @@ Use the following estimates for the full local list. The velocity norm is $\|V\|
  \|\Lambda(x_i-y_b)\|_2&\slk L^{-21}.\nonumber
 \end{align}
 On fixed stencil enlargements assume $\|a_i\|_4\slk h^2$ and $\||a_i||a_j|\|_{4/3}\slk h^3$ for distinct packets. The local fits factor through these loss lists and the internal equations by bounded finite-range maps, with explicit smooth mark terms satisfying the same bounds and remaining two-norm error $\slO(L^{-21})$.
-\item On the active incoming lattice use $P_\delta=\psi\,1_{|\vartheta|\le\delta}\psi$, $\delta=L^{-7}$, on the first $4\lceil\log^2(2+M)\rceil$ normal layers with a fixed stencil buffer. The middle factor is the three-dimensional tangential Fourier projection and $\psi$ a smooth lateral plateau with interior margins. Extend by zero elsewhere. Require $I(t)\slk L^{-13/2}$ for $u_0=(1-P_\delta)w$, $\|w\|\le1$. This is a filtered version of the entrance moment hypothesis, with the applied private forces retained.
+\item Let $S_p$ consist of the local rows on the first $4\lceil\log^2(2+M)\rceil$ layers of the active past patch with fixed stencil buffers. For every unit test require
+$I(t)\slk L^{-13/2}+\zeta_*\|u_0\|_{1,S_p}$, with $\zeta_*\le L^{-4}$. Section~\ref{sec:fullentrance} proves this with $\zeta_*=h^{3/2}$ on the fixed family.
 \item Take two disjoint buffered detector patches in $(x/T,t/T)$, each missing the other three wave tubes there. Assume the propagated upper frequency cutoff and off-cone control on the actual columns there. Specifically for $j\ne i$ on patch $i=3,4$, require
 \[
  \|d_j\|_2\slk L^{-21},\quad \|d_j\|_4\slk L^{-113/4},
@@ -99,20 +100,20 @@ Two features of \eqref{eq:recip} matter in an audit. At the future plane elimina
  R'_{0i0j}=\sum_{k\ {\rm spatial}}R'_{kikj}-G'_{ij}
                    +\tfrac12\delta_{ij}\operatorname{tr}_{\bar g}G' .
 \]
-It follows by contraction on slots one and three and trace reversal. Every remaining curvature derivative has at least one tangential factor, which kills the nominal future cutoff. Dropping the Einstein term would lose a normal variation. At the entrance a smooth packet test $w$ supported inside the plateau with first period differences $\slO(h)$ has $\|(1-P_\delta)w\|_2\slk h/\delta=L^{-7}$ by Plancherel. Applying this to contracted private equations permits fixed tangential shifts. It cannot be applied pointwise to the full profile transpose. Transferring this gain through the normal pivot to the moment bound is an explicit hypothesis.
+It follows by contraction on slots one and three and trace reversal. Every remaining curvature derivative has at least one tangential factor, which kills the nominal future cutoff. Dropping the Einstein term would lose a normal variation. The second estimate limits concentration at the entrance. A frequency split also suffices for linear moments. If $I(t)\slk L^{-13/2}$ for tests $(1-P)u_0$ with $P$ a tangential projection masked on both sides by cutoffs bounded by one, with band $|\vartheta|\le L^{-7}$ on $S_p$, use subadditivity and $\|Pu_0\|_2\lesssim L^{-21/2}\|u_0\|_{1,S_p}$ by Fourier volume.
 
 \begin{proof}[General case of Theorem~\ref{th:whole}]
-Write $e_i=\Lambda x_i-a_i$. The resolvent gives $u_0^\top\Lambda(y_b-y)=-b\,t^\top\D y_b$. By \eqref{eq:recip}, $bL^{36}=L^{-19}$ and the filtered term improves to $bL^{30}$. The trial error is $\slO(L^{-47/2})$. Thus
+Set $e_i=\Lambda x_i-a_i$. By the resolvent, $u_0^\top\Lambda(y_b-y)=-b\,t^\top\D y_b$. In \eqref{eq:recip} the trial error costs $\slO(bL^{63/2})$, and $bL^{36}\asymp L^{-19}$. Thus $\|e_i\|_2\slk L^{-19}$ and, by homogeneity, for every complex test $u$,
 \[
- \|e_i\|_2\slk L^{-19},\qquad \|(1-P_\delta)e_i\|_2\slk L^{-21}.
+ |u^\top e_i|\slk L^{-21}\|u\|_2+L^{-19}\zeta_*\|u\|_{1,S_p} .
 \]
-The three-dimensional Fourier volume bound gives a two-to-infinity norm $O(\delta^{3/2})$ and hence a two-to-four norm $O(\delta^{3/4})$. Multiply on both sides by the cutoffs and sum fourth powers over layers. It follows that $\|P_\delta e_i\|_4\slk L^{-97/4}$. Idempotence of the masked operator is unnecessary.
+On $S_p$ form $c$ by capping $|e_i|$ at the second coefficient including its slack, keeping phase. Set $c=0$ elsewhere. Testing with $u=\overline{e_i-c}$ cancels the entire one-norm term and gives $\|e_i-c\|_2\slk L^{-21}$.
 
-The fit list is consequently bounded by a sum $A_i+B_i+C_i$ with the $a_i$ bounds for $A_i$, $\|B_i\|_2\slk L^{-21}$, $\|C_i\|_2\slk L^{-19}$ and $\|C_i\|_4\slk L^{-97/4}$. H\"older gives
+Hence $d_i$ is bounded by $A_i+B_i+C_i$ with the $a_i$ bounds on $A_i$, $\|B_i\|_2\slk L^{-21}$, $\|C_i\|_2\slk L^{-19}$ and $\|C_i\|_\infty\slk L^{-19}\zeta_*$. The last list lives on a fixed enlargement of $S_p$. For a past-fixed unit motion, $\|V\|_{2}$ there is $\slO(1)$. Sum first differences along repeated period paths to the clamp, of length and overlap $O(\log^2 M)$. Thus
 \begin{equation}\label{eq:twoproduct}
  \sum_v |V_v|d_i(v)d_j(v)\slk L^{-42}\qquad (i\ne j).
 \end{equation}
-Indeed the $A,A$ and $B,B$ terms cost $h^3$ and $L^{-42}$. The mixed $A$ terms cost at most $h^2 L^{-19}$, and $B,C$ and $C,C$ cost $L^{-181/4}$ and $L^{-173/4}$ using exponents $4,2,4$. Without the filter the product could have size $L^{-38}$, giving $L^7$ after the two ends and the inverse.
+Indeed the $A,A$ and $B,B$ terms cost $h^3$ and $L^{-42}$. Mixed $A$ terms cost at most $h^2L^{-19}$ by H\"older with exponents $4,4,2$. For $B,C$ and $C,C$ use $2,2,\infty$ on the collar, giving $L^{-40}\zeta_*$ and $L^{-38}\zeta_*$. The $C,C$ bound is sharp for abstract lists. On $k$ sites of one interior layer take $V=k^{-1/2}$ and both lists $L^{-19}k^{-1/2}$, zero elsewhere. The gradient norm is bounded and the product is $L^{-38}k^{-1/2}$. Take $k\asymp\zeta_*^{-2}$ near the threshold. This tests the norm estimate alone.
 
 Choose smaller patches with a full stiffness collar. In the $A$ inner product split the clamped space into velocities supported inside each smaller patch and their orthogonal complement. The two compact spaces are orthogonal by finite range. The complement is harmonic on the smaller patches by testing against each compact space. On it, \eqref{eq:twoproduct} and the smooth estimates give pair norms $\slO(L^{-42})$.
 
@@ -126,7 +127,7 @@ The fixed annular switch gives $\|g_i\|_\infty+\|\partial g_i\|_\infty\slk L^{-1
 Each split uses exactly one of each type on a compact patch. In real orthogonal bases the transpose pairing respects the same decomposition. The full scaled clamped exchange is bounded up to slack by
 \[
  \frac{L^{-84}+2L^{-71/2-197/4}}{b h^2}
-       = L^{-1}+2L^{-7/4}.
+       \asymp L^{-1}+2L^{-7/4}.
 \]
 There is no retained strong contact. The common exit and regular terms of Section~\ref{sec:four} still apply under the stated hypotheses, proving the claim. Repeated labels could put the larger bound at both ends. They are excluded.
 \end{proof}
