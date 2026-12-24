@@ -814,14 +814,56 @@ For Appendix AC start with `shell_cut.jl` and `transverse_cut.jl` for the cut an
 
 ## The ordinary fourth from the empty exit law in AB.9
 
-Paste this block into a fresh Julia 1.12.3 session with `julia --startup-file=no --check-bounds=yes -t1 -O1`. The 279 assertions compare exact Gaussian integration with reconstruction at a noisy exit. Use this as an algebra test. The example has three possible centers and a complex mark. It has no spin foam geometry. The test uses the quartic model data explicitly.
+Paste this block into a fresh Julia 1.12.3 session with `julia --startup-file=no --check-bounds=yes -t1 -O1`. The 308 assertions compare exact Gaussian integration with reconstruction at a noisy exit. Use this as an algebra test. The example has three possible centers and a complex mark. It has no spin foam geometry. The test uses the quartic model data explicitly.
 
 For each center u observe y = u + t x + t² q with x a standard normal in the leading law. The raw density ratio is 1 + t f + t² g. In the paper's notation `B` is the leading Wick product, `T` the order-two numerator, `A` the order-one numerator and `C` the correction after allowing the leading product to fluctuate. Each raw moment uses the same empty normalization. Recompute the marks at u for the direct integral. In the reconstructed columns use only y and the supplied model formulas. Omitting the derivative terms shifts the connected answer at every tested rim.
+
+To assemble the estimate from supplied data run `empty_fourth(J, h2, weights, gate, B, A, C)`. Give one nonnegative weight per outcome, for instance its count, and one gate value in [0,1]. Use all outcomes in the denominator. Give three matrices with one row per outcome and fifteen columns. Index columns by nonempty mask with bits 1, 2, 4 and 8 in insertion order. Use zeros on unused slots and outside the gate.
+
+- On even masks supply the Wick products in `B` and the difference of the two order-two terms in `C`, before multiplying by 1/J. Apply the empty operator to the varying product. Use the same extension at every step.
+- On odd masks supply the order-one term in `A`, before multiplying by the inverse square root of J.
+- Pass J and h², including the external normalizations in the derivative data as in AB.9. Use `Rational{BigInt}` and its complex extension for exact inputs. Machine precision can lose the answer when large terms cancel.
+
+The returned `value` is the scaled connected estimate. The other fields split its numerator into J times `leading`, plus `correction`, plus `residual` divided by J. This is exact algebra on the supplied data. The measured law itself depends on J. Neither of the first two fields individually estimates the corresponding term of (AA.4) at interaction precision. The code does not solve the moving geometric equations or generate counts.
 
 The integration rows are exact through degree 18 in x. The direct numerator reaches degree 10 in t. Substituting y for u can raise the degree to 16 before expansion. Using an interpolation rule of degree 10 there can corrupt the quadratic coefficient. The test uses signed interpolation weights only to integrate polynomials. The bounds in AB.9 concern independent samples from the positive empty law.
 
 ~~~julia
 using Test, LinearAlgebra
+
+"""Assemble the AB.9 estimator. Use exact rational inputs for exact arithmetic."""
+function empty_fourth(J,h2,weights,gate,B,A,C)
+    n = length(weights)
+    size(weights) == size(gate) == (n,) &&
+        all(M -> size(M) == (n,15), (B,A,C)) || throw(DimensionMismatch("exit rows"))
+    all(x -> x isa Real && isfinite(x) && x > 0, (J,h2)) &&
+        all(x -> x isa Real && isfinite(x) && x >= 0, weights) &&
+        all(x -> x isa Real && 0 <= x <= 1, gate) &&
+        all(M -> all(isfinite,M), (B,A,C)) || throw(ArgumentError("invalid inputs"))
+    z = sum(weights)
+    isfinite(z) && z > 0 || throw(ArgumentError("zero or infinite empty mass"))
+    for k in 1:15
+        for M in (isodd(count_ones(k)) ? (B,C) : (A,))
+            all(iszero,view(M,:,k)) || throw(ArgumentError("wrong parity"))
+        end
+    end
+    # Column k uses the nonempty bit mask k. The empty slot is exactly one.
+    pool(M) = (transpose(M)*(weights .* gate))/z
+    b,a,c = pool(B),pool(A),pool(C)
+    singles = (1,2,4,8)
+    pairs = (3,5,9)
+    leading = b[15] - sum(b[k]*b[15-k] for k in pairs)
+    correction = c[15] - sum(a[k]*a[15-k] for k in singles) -
+                 sum(c[k]*b[15-k]+b[k]*c[15-k] for k in pairs)
+    residual = -sum(c[k]*c[15-k] for k in pairs) - 6*prod(a[k] for k in singles)
+    for i in singles, j in singles
+        i < j || continue
+        correction += 2*b[15-i-j]*a[i]*a[j]
+        residual += 2*c[15-i-j]*a[i]*a[j]
+    end
+    value = (J*leading + correction + residual/J)/h2
+    (; leading, correction, residual, value)
+end
 
 @testset "Ordinary fourth from the empty exit law and model derivatives" begin
     Q = Rational{BigInt}
@@ -912,6 +954,41 @@ using Test, LinearAlgebra
         @test connected(direct) == connected(fixed)
         @test connected(direct) != connected(naive)
     end
+    # Independent log expansion at exact square scales, including a partial gate.
+    weights = Q[2,3,1]
+    gate = Q[1,1//2,0]
+    M = zeros(Complex{Q},3,15)
+    N,D = copy(M),copy(M)
+    for (r,(u,_)) in enumerate(centers), k in 1:15
+        I = slots(k)
+        data = inputs(I,u,Q(1//3))
+        N[r,k] = data.A
+        M[r,k] = B(I,u)
+        D[r,k] = data.C
+    end
+    function rawlog(v)
+        term = copy(v)
+        result = term[16]
+        for d in 2:4
+            term = [sum(term[i+1]*v[k-i+1] for i in 0:k if (i & k) == i) for k in 0:15]
+            result += (-1)^(d-1)*term[16]/d
+        end
+        result
+    end
+    h2 = Q(1//7)
+    for d in (1,3,17,big(10)^72), g in (gate,one.(gate),zero.(gate))
+        t = inv(Q(d))
+        J = Q(d)^2
+        v = [sum(weights .* g .* (M[:,k]+t*N[:,k]+t^2*D[:,k]))/sum(weights) for k in 1:15]
+        answer = empty_fourth(J,h2,weights,g,M,N,D)
+        @test answer.value == J*rawlog([zero(eltype(v)); v])/h2
+        @test answer == empty_fourth(J,h2,3weights,g,M,N,D)
+    end
+    @test_throws DimensionMismatch empty_fourth(1,h2,weights,gate,M,N,D[:,1:14])
+    @test_throws ArgumentError empty_fourth(1,h2,zero(weights),gate,M,N,D)
+    @test_throws ArgumentError empty_fourth(1,h2,weights,2gate,M,N,D)
+    @test_throws ArgumentError empty_fourth(1,h2,weights,gate,N,M,D)
+    @test_throws ArgumentError empty_fourth(0,h2,weights,gate,M,N,D)
     @test 69-7*1000 < -6900
     @test 77-180 < -46 && 11-46 < -30
     @test 4*(80-1820) <= -6900
@@ -2898,7 +2975,7 @@ julia --startup-file=no --history-file=no --compiled-modules=existing --check-bo
 
 ## Reference replay
 
-The replay on 24 December 2026 with Julia 1.12.3 passed 91,129 assertions, counting 90,850 on unchanged code from the previous replay and 279 from the empty exit reconstruction. The 98 programs in the table accounted for 52,095. The three wave programs, five exterior programs, four companion files and 33 inline checks accounted for the remaining 39,034. Each count includes any repeated test sets run by that entry point. The two shorter program lists are subsets of the 98 and add no separate runs. Research record numbers identify provenance only. All programs and their local dependencies are in the archive.
+The replay on 24 December 2026 with Julia 1.12.3 passed 91,158 assertions, counting 90,850 on unchanged code from previous replays and 308 from the empty exit reconstruction and its assembly. The 98 programs in the table accounted for 52,095. The three wave programs, five exterior programs, four companion files and 33 inline checks accounted for the remaining 39,063. Each count includes any repeated test sets run by that entry point. The two shorter program lists are subsets of the 98 and add no separate runs. Research record numbers identify provenance only. All programs and their local dependencies are in the archive.
 
 | Entry point | Passed | Research record |
 | --- | ---: | --- |
