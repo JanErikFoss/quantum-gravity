@@ -252,3 +252,67 @@ On finitely many four-dimensional charts with $A,r$ algebraic over the coordinat
 Rates matter beyond algebraic charts. In one variable $A=1+r$ gives $V=\{1\}$. For $A=1+1/\log(1/r)$ the limit is still $1$, but $V=\mathbb C$. Every nonzero polynomial has finite order at $1$, so none decays by a positive power of $r$.
 
 For coefficient variation $O(\delta^{-b})$ on $\delta/2<r\le\delta$, $M>b$ gives a summable dyadic tail locally uniformly in $x$. For example a density comparable in modulus to $\tau^{-3}$ near a collapsed rim of transverse radius $\tau$ in three dimensions has variation comparable to $\dd\tau/\tau$ on a compact angular patch. One power of $\tau$ suffices there. This estimate on regular terms does not decide the singular signed asymptotic.
+
+\clearpage
+\subsection{Separating a regular placement from shifted Gaussians}\label{sec:shiftedexit}
+
+A mixed response on disjoint triangles need not identify a regular placement. In the fifteen phases of \eqref{eq:placed} let $D$ be the old symmetric inverse block in doubled spin units and put $G_\lambda(x)=\exp(-x^\top D x/2-x^\top\lambda)$. Even if $D_{ij}=0$, the mixed log derivative of $(G_\lambda+G_{-\lambda})/2$ at zero is $\lambda_i\lambda_j$. We therefore test the complex amplitude linearly, holding packet normalization fixed until after the test.
+
+\paragraph{An exterior test.}
+Suppose the shifts lie in a complex algebraic cone $C\subset\mathbb C^{15}$ of dimension at most ten. Let $q$ be a polynomial homogeneous of degree $d>0$ vanishing on $C$. The entries of $T=-\partial_x-Dx$ commute by symmetry. For $m\ge1$,
+\[
+ q(T)^m(pG_\lambda)=G_\lambda q(\lambda-\partial_x)^m p=0
+ \qquad(\lambda\in C,\ \deg p<m).
+\]
+Each factor differentiates at least once. This includes mixtures permitting the derivatives. At fixed real $x$ this changes only the exterior packet. On its phase $e^{\ii x^\top\xi}$, $\xi=2(\ell-Ja)/\sqrt J$, the multiplier for $T_iT_j$ is $v_i v_j+D_{ij}$ with $v=-\ii\xi-Dx$. The contraction term matters.
+
+\paragraph{What survives.}
+Assume the hypotheses on $A$ in Proposition~\ref{prop:extsep} and invertibility of $A(s)-D$ at a generic center $s$. The proof provides a smooth complex patch of stationary directions $z$ of dimension eleven with positive definite real part of the Hessian. Its image under $A(s)-D$ cannot lie in $C$. Choose $z$ and a homogeneous equation $q$ of $C$ with $q((A(s)-D)z)\ne0$. Both properties persist under local continuation. For any nonzero density supported sufficiently near the center, move $s$ to a point with $w(s)\ne0$. At $x=\sqrt{2r}\,z$ the top multiplier on the regular integrand is
+\[
+ (2r)^{dm/2}q((A(t)-D)z)^m .
+\]
+Lower powers disappear after division by $(2r)^{dm/2}$ in the same localized Gaussian limit. Thus $q(T)^m F$ is nonzero somewhere in every real phase ball by analyticity, for each fixed $m$. The origin need not work.
+
+\paragraph{Before taking the limit.}
+Consider a sum of integrals $\int E f_J\,\dd\tau$ with
+$E=\exp[-\tau^\top K\tau/2+\ii(b+Ux)^\top\tau]$ and $f_J$ smooth, compactly supported and independent of $x$. At fixed spectator variables let $K,U,b$ be constant, $K$ symmetric invertible, $H=U^\top K^{-1}$ bounded, $HU=D$ common and $\lambda=Hb$. Integration by parts gives
+\[
+ T\int E f_J\,\dd\tau=\int E(\lambda-\ii H\partial_\tau) f_J\,\dd\tau .
+\]
+Suppose $|\lambda|\lesssim J^\epsilon$, $\operatorname{dist}(\lambda,C)\lesssim J^{\epsilon-\kappa}$ and
+$\sum\int |E\partial_\tau^\alpha f_J|\lesssim_\alpha J^{\rho-a|\alpha|}$, including spectators, locally uniformly in real $x$. One may transfer derivatives first against compact tests in $x$. Take $g=\min(a,\kappa)-d\epsilon>0$ with $\epsilon>0$ and $\rho$ independent of order. The constant term $q(\lambda)$ costs $O(J^{d\epsilon-\kappa})$ by homogeneity. A term with $j\ge1$ derivatives costs $O(J^{(d-j)\epsilon-aj})$. Derivatives hit only $f_J$, so the tested sum is $O_m(J^{\rho-mg})$. A fixed $m$ suffices for any prescribed power.
+
+As $r$ approaches a corner $c$ of $PQX$, let $N$ sum the doubled spins on $rci$ over the other two corners and $x_0,\ldots,x_4$. Apply the estimate to a smooth part with $N\lesssim J^{1/2+\epsilon}$ if the displayed bounds hold there and the discarded terms are controlled through the chosen order. Larger $N$ requires a different estimate.
+
+\clearpage
+\subsection{Summing the spin ratios near a collision}\label{sec:shiftedcore}
+
+Keeping the seven spins in fixed proportions can give the wrong exterior response. Here is a sufficient test for extending the regular density through a collision. Fix a compact window of regular directions $W$. All input bounds below must hold uniformly there. Write $h=N/J$, $r=c+hW$ and $p$ for six independent spin fractions. Use the same test $q(T)^m$ as in Appendix~\ref{sec:shiftedexit}.
+
+\paragraph{The limiting block.}
+Suppose the precision on the hard variables and six ratio deviations, after eliminating other normals, is
+\[
+ \begin{pmatrix}K&-\ii B\\-\ii B^\top&0\end{pmatrix}+O(h),
+ \qquad S=B^\top K^{-1} B,\qquad L=U^\top K^{-1}B ,
+\]
+with bounded blocks, bounded inverses of $K,S$, and bounded exterior sources $(U,0)$. Take $U^\top K^{-1}U=D$ and $\operatorname{im} L\subset C$. The Schur complement is $S$, so the exterior inverse block is
+\[
+ A(h,W)=D-LS^{-1}L^\top+O(h).
+\]
+Fixing the ratios would miss the subtraction. Divide the regular Gaussian by $G_0$. The quotient is a function of $L^\top x$ times $\exp(x^\top R_h x)$ with $R_h=O(h)$. Conjugation replaces $T$ by $-\partial_x$. Since $q(Ly)=0$ for every $y$, each factor must differentiate the extra exponential or its polynomial expansion at least once. The term of order $k$ in that expansion has degree $2k$. Taylor's bound including the finitely many derivatives gives
+\[
+ q(T)^m e^{-x^\top A(h,W)x/2}=O_m(h^{\lceil m/2\rceil})
+\]
+on compact phase sets. A radial density bounded by $C_0h^{-13/2}\dd h$ is now absolutely integrable for $m\ge11$.
+
+\paragraph{A uniform test before summation.}
+Normalize to obtain the regular limit away from zero. Suppose the smooth low part satisfies Appendix~\ref{sec:shiftedexit} in these units. Above it set $y=N(p-p_*(h,W))/\sqrt J$ about the moving center. Assume a bounded number of translated grids of spacing $J^{-1/2}$ in $y$. For each grid point suppose the normal integral carries the factor $J^{5/2}N^{-13/2}$. Use the transfer there with $b=By$, so $q(Ly)=0$. Require the integrated bounds, before this prefactor and locally uniformly in real $x$,
+\[
+ \left|\int E\,\partial_\tau^\alpha f_J\,\dd\tau\right|\le C_{\alpha,P}\,h^{|\alpha|/4}(1+|y|)^{-P}\qquad(P>0).
+\] Any remaining normal integrations are included here. Assume negligible summed errors through the tested order.
+
+Each of the $m$ factors forces at least one derivative. Coefficients grow at most polynomially in $y$ for fixed $m$. Choose $P$ to leave decay faster than power six. Summation on the translated grid costs $O(J^3)$ by comparison with unit cubes. The resulting bound per $N$ is
+\[
+ O_m(J^{5/2}N^{-13/2}J^3 h^{m/4})=O_m(J^{-1} h^{m/4-13/2}).
+\]
+Take $m>22$ large enough to suppress the low part. The limiting upper bound below $h=\delta$ is then $O_m(\delta^{m/4-11/2})$. Thus convergence to the tested density on every fixed interval away from zero extends to zero by sending $\delta\downarrow0$ last. Neither the derivative estimate nor control as $W$ approaches singular directions follows from the block calculation. Cancellation across placements remains possible.
