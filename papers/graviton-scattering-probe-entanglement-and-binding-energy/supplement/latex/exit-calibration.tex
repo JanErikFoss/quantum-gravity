@@ -471,7 +471,7 @@ Use Sections~\ref{sec:emptyfit}--\ref{sec:broadtube} jointly at the original rim
 The correction still uses the central inverse, first legs and $j_{ij}$, hence phase derivatives through order three and mark derivatives through order two. No mixed fourth derivative need be supplied. Bounds on higher derivatives remain hypotheses.
 \end{proposition}
 
-For zero through four marks, moments in $p$ through degrees $1680$, $1400$, $980$, $700$ and $280$ suffice, respectively. For example $w\widehat B_{ij}\widehat B_{kl}$ has degree at most $280+2\cdot700$. These are exact expectations. The number and precision of the required measurements may be prohibitive.
+For zero through four marks, moments in $p$ through degrees $1680$, $1400$, $980$, $700$ and $280$ suffice, respectively. For example $w\widehat B_{ij}\widehat B_{kl}$ has degree at most $280+2\cdot700$. We first use exact expectations, then bound the effect of measurement errors.
 
 \begin{proof}
 \emph{Holding the measured coordinate.}
@@ -507,3 +507,38 @@ For $b=e,l$ use unit real directions and $k=1,2$. Off the outer layers $v_{\rm e
 \]
 Apply the dilation identity with $\|W_*\|_2\le P^{960}$ to this derivative. On the radial circle its bound is $O(P^{\alpha+45k})$ by the thickness of $A$, so the tail costs $O(P^{\alpha+45k-4.99\cdot86})$. At zero this gives $e',e'',l'$ of orders $P^{-284},P^{-239},P^{-144}$ in operator norm by polarization. The composed reader derivatives cost $O(P^8),O(P^{24})$ by $p'(0)=Z$ and the formula for $p''(0)$. Thus the exchange error fits $O(P^{-284+8+70+167})$ and the remaining errors fit $O(P^{-239+16+128}+P^{-284+24+128}+P^{-144+8+64})$. This proves the claim by \eqref{eq:sliceanswer}.
 \end{proof}
+
+\clearpage
+\paragraph{How precise must the measurements be?}
+Proposition~\ref{prop:markedfit} survives deterministic errors in the moment data, even if rounding makes the empty Gram matrix indefinite. Keep the reader and central model data fixed. After the common empty division, let the complex-linear errors in each $M_I$ on the degrees above obey
+\[
+ |(\widetilde M_I-M_I)(v)|\lesssim P^{-a_\ell}\|v\|_A,\qquad
+ \ell=|I|,\quad (a_0,a_1,a_2,a_3,a_4)=(6700,5400,6600,5300,6400).
+\]
+Keep the empty data real on real tests. These powers suffice. Use the measured moments throughout, making the following two changes.
+
+\emph{Empty weight.}
+Double the budget $\delta$ in \eqref{eq:fitcert}, retaining the bound on $Nc$. Indeed, for every admissible $w$, the change of the pairing with $v$ costs $O(P^{2341-6700})\|v\|_A$. On real tests this functional is a combination of rows of $N$ with $\ell^1$ cost $o(\delta)$, by extending from the range of $N$ in the supremum norm. Thus a true certificate supplies a measured one. Conversely every measured certificate works on the true data with budget $3\delta$. This constant preserves both the second moment and the recovery estimates of Section~\ref{sec:emptyfit}.
+
+\emph{Response fits.}
+At each stage accept any feasible $v$ for the measured loss $\widetilde L$ with
+\[
+ \max_{z\ {\rm feasible}}\widetilde L'(v)[v-z]\le
+ \begin{cases}P^{-6500}&\text{for a pair},\\P^{-3060}&\text{for a triple}.\end{cases}
+\]
+A minimum on the compact set passes by differentiation along segments. The test is linear in $z$. For one real component with matrix $H$, target column $b$, bound $R=P^\alpha$ and coefficients $c$, any $N^\top\lambda=b-Hc$ gives the upper bound $2(R\|\lambda\|_1-\lambda^\top Nc)$. Add the two component bounds.
+
+Pass to the true derivative, holding the fitted pairs fixed in the triple target. The costs for feasible differences are respectively
+\[
+ O(P^{200-a_0}+P^{100-a_2}),\qquad
+ O(P^{480-a_0}+P^{2240-a_3}+P^{2340-a_1}).
+\]
+The true loss is convex, so the resulting first variation bounds its excess over the Taylor comparison. The extra square-root errors $O(P^{-3250}),O(P^{-1530})$ preserve both fit rates and all derivative estimates above. The direct errors below order four in the scaled count cost
+\[
+ O\big(P^{2341+4010}(P^{200-a_0}+P^{100-a_2}+P^{240-2000-a_1})\big)=o(1).
+\]
+
+\emph{Sharp final amplification.}
+Once the lower data are fixed, the worst error from the fourth on a dual ball of radius $\epsilon$ is exactly $\epsilon\|w\|_A/(\theta^2h^2)$. Only $M_{1234}(w)$ changes. Evaluation at a maximizer on $A$ attains the bound. The stated power gives $O(P^{-49})$. Even adding $c\,\theta^2h^2\pi$ to the fourth shifts the answer by $c+o(1)$ since the constant test gives $\nu(w)=1+O(\delta)$ and \eqref{eq:fitcompare} gives $\pi(w)=1+o(1)$. This is a sensitivity to data errors. It need not describe a second physical state.
+
+For a finite test basis in real dimension $d$, take $d$ rows of a norming matrix of maximal absolute determinant. The corresponding cardinal polynomials have norm at most two by single-row replacement. Each unit real test has coefficients bounded by one in that basis. Thus errors $O(P^{-a_\ell}/d)$ per basis moment suffice, splitting complex tests by conjugation. Obtaining such precision may be prohibitive. No sampling rate follows.
