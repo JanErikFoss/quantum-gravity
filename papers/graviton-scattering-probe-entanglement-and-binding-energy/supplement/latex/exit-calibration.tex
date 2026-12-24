@@ -103,7 +103,7 @@ Mix two centered Gaussian laws equally. Take unit variances and only $B_{12}=B_{
 \clearpage
 \subsection{Local detector changes and the ordinary fourth cumulant}\label{sec:pairorders}
 
-To test $F(0)$ add to either late germ local spin functions on bounded patches of bounded overlap with coefficients $O(h L^{-a})$, $a>1/2$. Require uniform bounds through three derivatives and zero first jet on all nearby local flat fits. Keep Input~\ref{in:calibrate} for the changed germs. Only the triple calibration changes.
+Add to either late germ uniformly $C^3$ spin functions on bounded patches of bounded overlap, with coefficients $O(h L^{-a})$, $a>1/2$. Require zero first jet on nearby flat fits and Input~\ref{in:calibrate} for the new germs. Only the triple calibration changes.
 
 At the reference let $S(z)$ be the spin readings, $N$ the stack of patch restrictions projected orthogonally off the tangent spaces of the local fits, and put
 \[
@@ -119,30 +119,27 @@ $\|a_i\|_4\lesssim1$, $\|Na_{ij}\|_2\lesssim1$ and $\|NKN^\top\|\lesssim1$.
 Under these bounds the change in $F(0)/h^2$ is $O(L^{1/2-a}+L^{-2a}\eta^2)$.
 \end{proposition}
 \begin{proof}
-Let $d_i$ denote the added function in spin coordinates, zero for unchanged slots. Its Hessian kills every fit tangent by differentiation of the zero gradient. Differentiating again along a fit shows that $d_i'''$ vanishes on three tangents. Thus $b_{ij}=d_i''a_j+d_j''a_i=N^\top e_{ij}$ with $\|e_{ij}\|_2\lesssim h L^{-a}\eta$. The first legs are unchanged. Substitution of the second legs in the stationary value gives the change
+Let $d_i$ be the addition, zero for unchanged slots. Differentiating its zero gradient on fits shows that $d_i''$ kills each tangent and $d_i'''$ vanishes on three tangents. Thus $b_{ij}=d_i''a_j+d_j''a_i=N^\top e_{ij}$ with $\|e_{ij}\|_2\lesssim h L^{-a}\eta$. The first legs stay fixed. Substituting the second legs gives
 \[
  \sum_{i|jkl} d_i'''[a_j,a_k,a_l]
  +\sum_{ij} b_{ij}^\top a_{kl}
  +\sum_{ij|kl} b_{ij}^\top K b_{kl}.
 \]
-Indeed the exchange uses $j_{ij}+S'{}^\top b_{ij}$ in place of $j_{ij}$, and differentiating $d_i\circ S$ supplies the $S''$ term of $a_{kl}$. After decomposing each leg into tangent and normal parts, every surviving contact term has at least one normal factor, so H\"older with exponents $2,4,4$ and bounded overlap gives $O(h L^{-a}\eta)$. The same bound holds for the middle sum. The last costs $O((h L^{-a}\eta)^2)$. Division by $h^2$ gives the claim.
+Indeed the exchange uses $j_{ij}+S'{}^\top b_{ij}$ in place of $j_{ij}$, and differentiating $d_i\circ S$ supplies the $S''$ term of $a_{kl}$. Each surviving contact has a normal factor. H\"older with exponents $2,4,4$ and bounded overlap give $O(h L^{-a}\eta)$. The middle sum has the same bound and the last costs $O((h L^{-a}\eta)^2)$. Divide by $h^2$.
 \end{proof}
 
-\paragraph{How small is the ordinary fourth?}
-Use the original ket marks and the joint wave and count hypotheses of Sections~\ref{sec:slicetransfer}--\ref{sec:broadtube}. With the centered periodic late stencils and the four central residual bounds specified below,
+\paragraph{What controls the ordinary fourth?}
+Keep the original ket marks and joint hypotheses of Sections~\ref{sec:slicetransfer}--\ref{sec:broadtube}. On the same union use the centered periodic stencils, separated signed bands, uncharged trials and reciprocal estimates of Section~\ref{sec:pairtransfer}, including the conserved probe tests and uniform complementary pivot on the fixed annuli. On the physical support put $b_{ij,n}=[s^n]B_{ij}(d(su))$ in the cap coordinates of Section~\ref{sec:aperturecheck}. Keep the real law $\pi$ fixed, including its determinant and aperture. For $V^{(n)}=\sum_{ij|kl}\sum_{r,t\ge1,\ r+t=n}\operatorname{Cov}_\pi(b_{ij,r},b_{kl,t})$ we obtain
 \[
- |K_4|/h^2\slk P^{-89/6}
- \qquad\text{before multiplication by } J .
+\begin{aligned}
+ |b_{ij,n}|&\slk P^{-9-5n}\quad(n\ge1\text{ fixed}),\qquad
+ |K_4|/h^2\slk P^{-56/3}\quad\text{before spin rescaling},\\
+ V&=V^{(2)}+\slO(P^{-33})=\sum_{n=2}^{798} V^{(n)}+\slO(P^{-4013}).
+\end{aligned}
 \]
-On the physical support put $b_{ij,n}=[s^n]B_{ij}(d(su))$ in the cap coordinates of Section~\ref{sec:aperturecheck}. Keep the real law $\pi$ fixed. We prove
-\[
- V=\sum_{ij|kl}\ \sum_{r,t\ge1,\ r+t\le800}\operatorname{Cov}_\pi(b_{ij,r},b_{kl,t})+\slO(P^{-55/6-4005}).
-\]
-Thus even after $J/h^2$ the tail costs $\slO(P^{-29/6})$. The retained sum is unresolved.
+Here $b_{ij,1}=(J_{ij}^d)^\top u$ with $J_{ij}^d$ the common part of the force in Section~\ref{sec:slicetransfer}. Indeed $d'(0)=I$ and differentiation gives both mark Hessians and the phase cubic on the common lift. A lower bound $|V^{(2)}|\ge P^{-33+\delta}$ along a subsequence for fixed $\delta>0$ would force divergence there by \eqref{eq:pooled}. This sum of three bilinear covariances is unknown.
 
-The largest term allowed by our estimates is $\operatorname{Cov}_\pi(b_{12,1},b_{34,2})$. The other terms together cost $\slO(P^{-28})$. A lower bound $P^{-28+\delta}$ on its modulus along a subsequence, for fixed $\delta>0$, would therefore force divergence on that subsequence by \eqref{eq:pooled}, since $H(q)=O(P^{680})$. No such lower bound is known. Cancellation at this order leaves all three pairings to test.
-
-We use the uncharged regular inverse $R$ and residuals $D_0$ of Section~\ref{sec:aperturecheck}. Use $\|D_0Rm_i'(0)\|\slk\eta=P^{-9/2}$ for the four original columns, keeping the alignment and interior equation estimates of Sections~\ref{sec:pairtransfer} and~\ref{sec:phaseexit}. Profile forcing has no interior rows. The centered late force costs $\slO(h/\sqrt T)$ by \prev{}, Appendix K. No uniform trial estimate over new labels is needed.
+The coefficient estimate gives $|V^{(n)}|\slk P^{-18-5n}$ through degree $819$. Sum the rest geometrically by the pair bound $P^{25}$ of Section~\ref{sec:aperturecheck} on $|s|\le P^{5-\xi}$ for arbitrarily small fixed $\xi>0$. Use $h^{-2}=P^{28/3}$ and $H(q)=O(P^{680})$ in \eqref{eq:pooled}. After $J/h^2$ the omitted tail costs $\slO(P^{-11/3})$. The ordinary limit remains open.
 
 \clearpage
 \paragraph{Transport of a late detector.}
@@ -162,7 +159,37 @@ Continue $e_p$ by composing each slot with the complement of its moving fit. Sub
 \]
 Integrating with $D_tT_t=U_tD_0$ gives $T_1^\top m_i'(v)=m_i'(0)+D_0^\top a_i$ with this bound on $a_i$. Profile loads are fixed.
 
-Since the marks kill motions, the clamp and section drop out. The transported inverse and $\|D_0RD_0^\top\|\lesssim1$ give $|B_{ij}-B_{ij}(0)|\slk c_ic_j$ with $c_{1,2}=P^{-9/2}$, $c_{3,4}=P^{-1/12}$. Indeed each changed row enters through $D_0^\top$ and every inverse change has $D_0R$ on both legs up to transpose. Cauchy gains $P^{-5n}$ up to slack at fixed degree $n$. Sum $3(n-1)$ products at degree $n$ with $\prod c_i=P^{-55/6}$ before taking slack, bounding the tail geometrically at radius $P^{5-\xi}$. Also $|b_{ij,1}|\slk P^{-14}$ since differentiation gives $J_{ij}$ on the common lift of $u$ by Section~\ref{sec:slicetransfer}. Thus degree two costs $\slO(P^{-28})$, degree three at most $\slO(P^{-14-61/6})$ and higher degrees $\slO(P^{-175/6})$. Use $h^{-2}=P^{28/3}$ and $H(q)=O(P^{680})$ in \eqref{eq:pooled}.
+Put $b_i=D_0 Rm_i'(0)$ and $N=D_0 R D_0^\top$ on the uncharged regular section. Use $\|b_i\|\slk\eta=P^{-9/2}$ for the four original columns. The alignment estimate is in Sections~\ref{sec:pairtransfer} and~\ref{sec:phaseexit}. Profile forcing has no interior rows and the centered late force costs $\slO(h/\sqrt T)$. The marks kill motions so the clamp drops out. By the inverse formula of Section~\ref{sec:aperturecheck} with $A=A_1$ at the end of the segment,
+\[
+ B_{ij}-B_{ij}(0)=a_i^\top b_j+a_j^\top b_i+a_i^\top N a_j
+ -(b_i+N a_i)^\top A(I+N A)^{-1}(b_j+N a_j).
+\]
+Cauchy bounds each fixed degree $n$ of $A,a_i$ by $\slO(M^{-n})$. Both have zero constant term. We next gain $\eta^2$ in every product.
+
+\clearpage
+\paragraph{Why two factors of the wave error survive.}
+Call an array localized if it is confined up to rapid errors to the interior ket buffer and the fixed signed annuli of the late waves. Allow nested enlargements preserving the gaps. Both late labels have the same temporal sign, so two localized arrays pair rapidly under transpose.
+
+\emph{The nonlinear geometry.}
+At fixed radial degree $n\ge1$ put $w_n=M^n[s^n]v$. Cauchy gives $\|w_n\|_\infty\slk1$, $\|\nabla w_n\|_2\slk M$ by the bounds on $W,z$. In nested periodic boxes every $j$-fold period difference of $w_n,\nabla w_n$ costs respectively $M^{-j},M^{-1-j}$ in supremum up to slack. Indeed the clamped stiffness equation of Section~\ref{sec:aperturecheck} has right side a divergence of fixed local products of lower-degree gradients, zero at degree one. By induction in $n$ their $j$th differences cost $\slO(M^{-j})$ in two-norm by volume. For period differences $\Delta^j$ with $j\ge1$ the squared cutoff identity of Section~\ref{sec:aperturecheck} and coercivity give
+$\|\nabla\Delta^j w_n\|_{2,\rm in}\slk M^{-1}\|\Delta^j w_n\|_{2,\rm out}+M^{-j}\slk M^{1-j}$
+by period paths and induction in $j$. Apply scaled discrete Sobolev as in Proposition~\ref{prop:actualcuts}.
+
+Thus after extracting $M^{-n}$ each coefficient of $a_i$ is localized and each coefficient of $A$ preserves localization. Indeed the transport recursions at fixed degree use finite stencils with periodic choices and products of these slow coefficients. Summation by parts in a frequency gap of size $ch$ gains $(Mh)^{-1}$ per difference. This beats any fixed power including the volume cost.
+
+\emph{The regular inverse.}
+For a localized unit array $a$ write $D_0^\top a=G_0 z+F$ with $G_0$ the uncharged Hessian of Section~\ref{sec:aperturecheck}. Solve only the private and complementary hard rows by the bounded pivot of \prev{}, Proposition 17. The resulting $z$ is localized and bounded. The residual $F$ is localized, kills motions and costs $\slO(h^2)$. Indeed the integrated metric columns give $O(h^2)$ on both $D_0$ and $G_0$ by affine strain cancellation. The constant and linear metric terms lift to developments by sampling linear and quadratic velocity fields. Use the full private lift. The six transverse columns, motions and solved complement give a uniformly conditioned frame after normalizing the translation columns on the annulus. Take smooth band cutoffs and then a larger spatial cutoff at rapid cost. Define $F$ by subtraction to retain exact neutrality.
+
+Put $x=RF$. The reciprocal table of Section~\ref{sec:pairtransfer} gives loss $\slO(h\sqrt D)=\slO(\eta)$ by testing $F$ on $R_0 P_0^{1/2}$, whose band spin norm is $\slO(\sqrt D/h)$ in counting units. Restore the output slots as in Section~\ref{sec:aperturecheck}. The restored solution has zero spin difference since $F$ is interior. Its loss controls the alignments. The private equations cost $\slO(h^2)$. Thus $D_0x$ costs $\slO(\eta)$. On either band $x$ itself costs $\slO(D)$ in counting. Indeed the conserved probe $n$ of \prev{}, Proposition 17, has a trial $V_*$ of unsheared counting norm $\slO(D/h)$ on the support of $F$. The shear drops out by neutrality. Thus
+\[
+ |n^\top x|\le |(H_0 V_*-\ii n)^\top x|+|F^\top V_*|
+ \slk \sqrt D\,\eta+h^2 D/h .
+\]
+This tests arbitrary transverse metric coefficients in laboratory norm by the projected interpolation inverse there. Divide by $h$ for counting units, retaining the $\slO(h^2)$ particular. The motion projection is legitimate since the regular section is spin orthogonal to compact developments.
+
+Hence $Na=D_0z+D_0x$ is localized up to $\slO(\eta)$. Against another localized unit array the first part pairs rapidly and the remaining pairing reduces to $F'{}^\top x$ up to rapid tails, costing $\slO(\eta^2)$. Also $a^\top b_i=\slO(\eta^2)$. The direct mark on $z$ and $F$ on the original trial pair rapidly. The incident fields miss the reversed bands. The advanced late trial keeps the driving sign since integration by parts on the other branch leaves only endpoint terms with that carrier. The trial residual on $x$ costs $\slO(\eta^2)$ by Input~\ref{in:wave}.
+
+Expand the inverse at fixed degree. Two $b$ ends give $\eta^2$ by norm. Propagate each localized end through successive $N,A$ factors until the first remainder. Two remainders or one against $b$ cost $\eta^2$ by norm. A local part against $b$, a local part or one remainder costs $\eta^2$ by the preceding pairings. This proves the coefficient bound.
 
 \clearpage
 \subsection{Fitting the weight from empty exit spins}\label{sec:emptyfit}
