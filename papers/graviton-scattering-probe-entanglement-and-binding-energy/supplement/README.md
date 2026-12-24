@@ -352,6 +352,78 @@ The [calibration file](calibration_checks.jl) extracts the two relevant test set
 
 For Appendix AC start with `shell_cut.jl` and `transverse_cut.jl` for the cut and the seven controls. Follow `length_cut.jl` for the quotient by length variations. Use `exterior_separation.jl` and `stationary_exterior_jets.jl` for the fifteen exterior phases, in the order used by the tests. Use `exterior_filter.jl` for the continuous support test. Its polynomial examples check the action of the operator. The required support inequality for a physical placement integral is open. The last test uses `placement_boundary.jl` to distinguish the projected inverse from the weight of the full determinant. The modular calculations work at both signs of 37/100 and prime 1000003. They test algebraic nonvanishing on the indicated chart under valid specialization. They do not determine a real integration cycle, choose determinant phases or exclude other placements. The calibration tests check finite identities. The uniform signed estimates and common preparation hypotheses in AB.4 require analytical control.
 
+## Inertial binding measurement in Appendix AE
+
+These two blocks use Julia 1.12.3 with standard libraries. They test the finite identities behind the alternative measurement in Section 12. The proof in Appendix AE covers the elastic evolution, the two time moments of the actual mass columns, the terms at the switching times and the order of limits.
+
+### Elastic response and switching
+
+Save as `elastic_delay.jl` and run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes elastic_delay.jl`. The 968 exact checks from R3054 at `e9d824f7bd0451919c8ce7990750f581c15b260b` cover the action, a step response, the choice of ramp width and the interval difference.
+
+~~~julia
+using Test
+
+@testset "Retarded elastic response" begin
+    # Static objective, kinetic term and shift work on one elastic mode.
+    for m in (0, 1//3, 3), u in -2:2, y in -2:2, v in -1:1, h in -1:1
+        action = u*y - y^2//2 + m*(v^2//2 + h*v)
+        @test action - u^2//2 == -(y-u)^2//2 + m*v^2//2 + m*h*v
+    end
+    # Step response at unit frequency, using rational points on the circle.
+    # The integral of the excess action is -sin(2t)/4.
+    for n in 0:8
+        c, s = (1-n^2)//(1+n^2), (2n)//(1+n^2)
+        y = 1-c
+        @test y - y^2//2 + s^2//2 - 1//2 == (s^2-c^2)/2
+        @test -s*c/2 == ((y-1)*s)/2
+    end
+    # Exposure width w and both contributions to the delay error.
+    for n in 2:12
+        T, w = n^3, n^2
+        @test T//w^2 == w//T == 1//n
+        for d in (0, w, T-2, T, T+1, T+2), s in (-2,-1,1,2)
+            diff = max(T+s-d,0) - max(T-d,0)
+            @test abs(diff - s) <= abs(s)*(d >= T-abs(s))
+        end
+    end
+end
+~~~
+
+### Translation and rotation
+
+Save as `rigid_delay.jl` and run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes rigid_delay.jl`. The 128 exact checks from R3056 at `5286084f8ca09f684156e1f5c0dddd6cb60bca56` cover Newton force and torque cancellation and a discrete example of the two moment estimates.
+
+~~~julia
+using LinearAlgebra, Test
+
+@testset "Free rigid loads" begin
+    # Pairwise forces have zero total and zero torque for any rigid field.
+    axes = eachcol(Matrix{Int}(I,3,3))
+    points = [[2,3,-1], [0,2,3], [-1,-2,0], [2,0,0]]
+    for x in points, y in points, a in axes
+        @test dot(a,x-y) + dot(a,y-x) == 0
+        @test dot(cross(a,x),x-y) + dot(cross(a,y),y-x) == 0
+    end
+    # The second derivative of a ramp has small integrated absolute value.
+    # Discrete analogue with an even zero-sum filter and an odd shift.
+    for w in (4,9,16,25)
+        T = isqrt(w)^3
+        ramp(t) = clamp(t,0,w)//w - clamp(t-T,0,w)//w
+        ts = -2:T+w+2
+        force = [ramp(t+1)-2ramp(t)+ramp(t-1) for t in ts]
+        shift = [ramp(t+1)-ramp(t-1) for t in ts]
+        @test sum(abs,force) == 4//w
+        @test maximum(abs,shift) == 2//w
+        @test maximum(abs,cumsum(force)) == 1//w
+        @test iszero(sum(force))
+        @test iszero(dot(force,ts))
+        @test maximum(abs,cumsum(cumsum(force))) == 1
+        @test sum(ramp,ts) == T
+        @test sum(abs,shift) == 4
+    end
+end
+~~~
+
 ## ADM energy with matter and waves in Section 10 and Appendix AD
 
 Save this block as `adm_excess.jl` and run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes adm_excess.jl` with Julia 1.12.3. These 1,756 exact checks accompany R3052 at `062c27555fd41d2811b9567521130c7ee8a102fa`. They compute the full quadratic density before imposing the scalar constraint. The transverse scalar and the trace-free tensor must give opposite signs. The last checks concern the dilation in the concentration example. The analytical proof supplies the norm estimates, existence of the exact data and the order of limits.
