@@ -312,4 +312,32 @@ end
         @test iszero(Z[2B 0; 0 0]+transpose(cross)*lift)
     end
 end
+
+# Keep the raw and profile volume costs separate. Exponents are in P.
+@testset "Broad count on the original real tube" begin
+    mesh, aperture, step = 5, -10, -2000
+    sigma, ramp, radius = 100+step, -1640, 360
+    @test 2mesh+aperture == 0       # counting norm before the second fit
+    @test 8+aperture < 0            # absorption at the physical cap
+    @test sigma+5mesh+8 < 150+step < ramp
+    @test ramp-step == radius
+    @test 2*111-55//3 > 21
+    @test 10-ramp < 27-step
+    @test 2*22+27+11-100 == -18
+    @test 20+2*21+27+step < -1000
+    @test 2*40-55//3 > 21
+    @test 20 < 41//2 < 21 < 23 < 24
+    # Conditional completion on real shells, then averaging on the profiles.
+    @test 20+140+20+2*21-2radius < -490
+    @test 2*10 > 3+4+1
+    @test 20+3*(365+4)+500+step < 0
+    @test 20+46+10+365+4+500+step < 0
+    @test max(70+4+60,35+21//2) < 365
+    @test max(55//6+21//2,21//2) < 60
+    @test 42//5 < 2*5 < 20
+    @test 2*40-55//3 > 20
+    # Dropping the profile tail before eliminating the raw block loses
+    # the comparison. The two exponent gaps have opposite signs.
+    @test 10-20 < 0 < 10-42//5
+end
 end
