@@ -140,7 +140,7 @@ In Lorentz rest coordinates of the parallel planes, the incident factor at time 
  e^{-\ii\sigma r s}\sin(r(s-t'))/r
    =\big(e^{-\ii\sigma r t'}-e^{\ii\sigma r(t'-2s)}\big)/(2\ii\sigma r).
 \]
-The linear change on each slice preserves the annular bounds, including its translation in the phase. For $V$ a distance $a$ from an outer join the extra derivative factors are bounded by polynomials in $a$ times exponential decay. For the tile loads use $b_l$ and $h\sum_l b_l\lesssim hM$ over all strips. Thus the two classes of Section~\ref{sec:sewnbands} give $\slO(h^{-5/2}D)=\slO(L^{36})$ by the trace conversion in Section~\ref{sec:exitvol}. On filtered tests Section~\ref{sec:fullentrance} gains $L^{-13/2}$ uniformly. Its fixed multipliers and finite angular partitions apply at each slice before integration. This proves the reciprocal bounds.
+The linear change on each slice preserves the annular bounds, including its translation in the phase. For $V$ a distance $a$ from an outer join the extra derivative factors are bounded by polynomials in $a$ times exponential decay. For the tile loads use $b_l$ and $h\sum_l b_l\lesssim hM$ over all strips. Thus the two classes of Section~\ref{sec:sewnbands} give $\slO(h^{-5/2}D)=\slO(L^{36})$ by the trace conversion in Section~\ref{sec:exitvol}. On filtered tests Section~\ref{sec:fullentrance} gains $L^{-13/2}$ uniformly by Section~\ref{sec:signclasses}. Apply its angular multipliers at each slice before integration. This proves the reciprocal bounds.
 
 \paragraph{Regular part.}
 Since $Av=D_s v$ on motions, there is no shear. Before selection the regular change costs $\slO(b M^3 X)=\slO(L^{9/2})$ in spin norm by absorption. Thus the same $G,E$ bounds hold for the charged wave. The change in full and filtered loss costs respectively
@@ -160,3 +160,32 @@ On the opposite detector $G$ is rapid. The local drive and weak cubic with test 
  \slO\big(L^{83}(L^{-167/2}+2L^{-71/2-197/4})\big)=\slO(L^{-1/2}).
 \]
 Common motions retain $\slO(L^{-1})$ by Section~\ref{sec:exitclose}. Proposition~\ref{prop:sewnprobe} with the actual empty division gives \eqref{eq:fourmain} for Section~\ref{sec:allcuts}. This step needs the specific projected cost.
+
+\clearpage
+\subsection{Which incoming tests does the state supply?}\label{sec:signclasses}
+
+We justify the uniform use of Sections~\ref{sec:exitwaves} and~\ref{sec:fullentrance} in Section~\ref{sec:stripfour}. Keep the fixed geometry and annular data of Section~\ref{sec:allcuts}. The reflecting intercept $f$ varies over $[1/185,1/174]$. The incoming equation and its finite normal kernel are the same for every slice.
+
+\paragraph{Undoing travel.}
+Use $D$ as length unit, $a=1/210$ and $t=-a+c_p\cdot x$ at the entrance. In lab spatial coordinates on this plane, with $p$ now a momentum, write the phase as $D(p\cdot x+\phi(p))$. The impact is $x=-\nabla\phi$. For \emph{either} null extension set $\omega=\pm|q|$, $v=q/\omega$ and $p=q-\omega c_p$. Its Jacobian is $1-c_p\cdot v\in(.99,1.01)$. Removing travel to the plane leaves
+\[
+ \psi(q)=\phi(q-\omega c_p)-a\omega,\qquad
+ -\nabla\psi(q)=x-tv .
+\]
+The change to orthonormal rest coordinates on the plane is fixed and invertible. For a direct ray the matching sign gives zero displacement. On the other sign $|x-tv|>.009$: each velocity differs from its signed $p/|p|$ by at most $2|c_p|$, and $|t|\ge a/1.01$. For a reflected incident wave of frequency $\Omega$ the offset $(\Omega'-\Omega)f$ matches its phase at the wall, where $\Omega'$ is the reflected frequency. Section~\ref{sec:sewnbands} gives $|x-tv|\ge |x|-|t|>.010$ on \emph{both} signs.
+
+\paragraph{The finite synthesis.}
+Let $y=\pi n/Q$ denote a Fourier translation. On the matching direct sign the omitted coefficients have $|y|\ge c_1D$. For either reflected sign or the wrong direct sign test the retained coefficients, with $|y|<.002D$. In both tests the phase gradient in the coefficient integral has size $\gtrsim D+|y|$. With the dephased derivative bounds $\slO(T^j)$ the coefficients therefore cost
+\[
+ \slO\!\left(Q^{-3/2}[T/(D+|y|)]^N\right)
+\]
+for any fixed $N$, by integration by parts. Summing squares or resynthesizing with fixed derivatives costs only polynomial factors. The matching direct screen is recovered using both quadratures as in Section~\ref{sec:exitwaves}. On either sign the reflected pullback has rapidly decaying pairing against every synthesis of unit coefficient norm. The lower cube and value grid miss the fixed annulus up to rapid tails by Lemma~\ref{lem:gridreset}. In position space the reflected cones clear the entire $.002D$ source ball and stay inside $.030D$ through the exit, within the original $.04D$ patch. Thus both transmitted tests there apply with fixed buffers.
+
+\paragraph{Why the two tests suffice.}
+In the past rest frame let $n$ be the unit direction, $N=nn^\top$ and $P$ the TT projector. For intercept $u$ and slope $w$,
+\[
+ \|w-Pw-(N:w)N\|\le\sqrt2\,\|(J_3w)n\| .
+\]
+Split off the two mixed entries and the tangential trace. Thus the flux in \eqref{eq:exitflux} reduces to the signed screen pairing up to $C\|(u,w)\|$ times the two constraint errors in Section~\ref{sec:exitwaves}. On direct data use $Pw$ as the remaining row. On reflected data use the two differences of $Pu,Pw$ between histories. Opposite signs cancel the common pairing. For combined data $d$ and these rows $R$, strict flux on the fixed normal data space thus gives $c\|d\|^2\le C\|d\|\|Rd\|$. Use the smooth left inverse $(R^*R)^{-1}R^*$ on this space. Transpose its smooth angular multipliers onto the tests as in Section~\ref{sec:exitwaves}. This gives the same filtered gain $L^{-13/2}$ before integrating the absolute slice bounds.
+
+Strict flux alone cannot replace either transmitted test. For example on the two screen components take $G_\pm=\pm I$, $u_\pm=\pm\ii w_\pm$. Each history has flux $\|w_\pm\|^2$. Matching only slopes leaves $w_+=w_-$ arbitrary, and matching only intercepts leaves $w_+=-w_-$ arbitrary.
