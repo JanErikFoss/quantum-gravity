@@ -1,0 +1,28 @@
+\clearpage
+\renewcommand{\thesection}{AD}
+\renewcommand{\theHsection}{AD}
+\section{The two contributions above the binding minimum}\label{sec:admproof}
+
+We prove \eqref{eq:adm}. The positive second variation at flat vacuum is classical \cite{brill}. Here the displacement varies and no limiting profile is needed. We allow continuous $W^{2,2}_{\rm loc}$ metrics smooth near infinity. Local approximation preserves the curvature identities by uniform convergence and convergence of first derivatives in $L^6$.
+
+\paragraph{Matter.}
+We have $E/\lambda=Z_{v_\lambda}+o_{L^2}(1)$ since $\lambda\|\nabla v_\lambda\|_\infty\|\nabla v_\lambda\|_2=o(1)$, and $\|E\|_\infty=o(1)$. Expand $U(F)$ with error $O(\lambda^2|v_\lambda|^2)$. The integrals in \eqref{eq:flux} give $M_0-2\lambda B+\lambda^2(3D_2+\mathcal P_{\rm el}(v_\lambda))$ and $\lambda B-\lambda^2D_2$ through $o(\lambda^2)$ by $\int|\nabla U|^2=B$ and $2\int U|\nabla U|^2=D_2$. Apply \eqref{eq:stationary}.
+
+\paragraph{Why the scalar term drops out.}
+At frequency $\xi$ write $\Pi=I-\hat\xi\hat\xi^t$ for the transverse projector, $\widehat\tau=\Pi:\widehat k$, $\widehat t=\Pi\widehat k\Pi-\Pi\widehat\tau/2$. Freezing metric coefficients in \eqref{eq:fluxres} costs $O(ab^2)=o(\lambda^3)$. Along axis three let $d=\ii\xi_3\widehat k/2$ with transverse block $C$. The linear symbols are $\Gamma^3_{ij}=-C_{ij}$, $\Gamma^i_{3j}=\Gamma^i_{j3}=C_{ij}$, $\Gamma^i_{33}=2d_{i3}$ and $\Gamma^3_{33}=d_{33}$ for transverse $i,j$. The real contractions with conjugation give $-|C|^2+|d_{33}|^2$ and $|d_{33}|^2-|{\rm tr}\,C|^2$. Thus Plancherel gives
+\[
+ 64\lambda\mathcal R_g=2\|\nabla t\|_2^2-\|\nabla\tau\|_2^2+o(\lambda^3).
+\]
+Under strong TT convergence $\|\nabla\tau\|_2=o(\lambda^{3/2})$ directly. Under \eqref{eq:smallmetric} use
+$D_3(g)=4\lambda F_*E_{\rm rest}/p^2+4\operatorname{div}(A_g\nabla p)/p$.
+The Jacobian and smoothness of $m$ give $\|F_*m-m\|_2=O(\lambda)$. The pushed elastic term costs $O(\|E\|_\infty\|E\|_2)=o(\lambda)$ in $L^2$. On fixed support $L^2$ controls $L^{6/5}\subset\dot H^{-1}$. The leading terms cancel by $\Delta U=-m$. The remaining divergence costs $O(a\lambda)$ in $\dot H^{-1}$ since $p^{-1}$ acts on $\dot H^1$ by Sobolev and $\nabla p\in L^3$. Thus $D_3(g)=O_{\dot H^{-1}}(\lambda^2)$. Its difference from $-\Delta\tau/2$ is a divergence of $O(a|\nabla k|)$ plus $O(|\nabla k|^2)$, of dual norm $O(ab+b\|\nabla k\|_3)=o(\lambda^{3/2})$. This proves the required trace bound.
+
+\paragraph{Exact data with both contributions.}
+Use the exact quadratic rest law, $g_0=I+\lambda^{3/2}T$ for fixed smooth compact TT $T$, $q=\theta^4g_0$, $\theta=1+K_N f$. The constraint is
+\[
+ f=(\Delta_{g_0}-\Delta)\theta-\tfrac18{\rm Scal}(g_0)\theta+
+ \lambda F_*E_{\rm rest}(F,q)/(\theta\sqrt{\det g_0}).
+\]
+Take $f$ supported on a fixed ball containing both sources. Its $L^2$ norm controls $\|K_N f\|_\infty$, gradient $L^2,L^6$ and Hessian $L^2$ by Cauchy--Schwarz, energy, Sobolev and Plancherel. On $\|f\|_2\le C\lambda$, $\theta$ stays near one and the density is uniformly Lipschitz from sup norm to $L^2$ by the Jacobian and strain bounds. The operator difference costs $O(\lambda^{3/2})$ and TT gives $\mathrm{Scal}(g_0)=O(\lambda^3)$. For large fixed $C$ then small $\lambda$ this is a self-map contracting by $O(\lambda)$. Thus $f=\lambda m+O_{L^2}(\lambda^2)$ by the density estimate above. Newton decay gives a complete end and $k=\lambda^{3/2}T+O(\lambda^2)$ uniformly and in gradient $L^2,L^3$. Approximate $v_*$ in $H^1$ by smooth extensions slowly enough for the required smallness in $W^{1,\infty}$ after scaling.
+
+Finally $T_n(x)=\sqrt n\,T(nx)$ preserves gradient norm but converges weakly to zero in $\dot H^1$ by shrinking support. Switch to each $n$ only below a decreasing $\lambda$ threshold making the gradient error divided by $\lambda^{3/2}$ and both ratios in \eqref{eq:smallmetric} less than $1/n$. For $T\ne0$ the excess survives. This sequence concerns constraint data alone.

@@ -19,31 +19,30 @@ $D_3(q)=p^2D_3(g)-4p\,\operatorname{div}(A_g\nabla p)$ by $p^2$. The integral of
 \end{equation}
 The boundary term is half the linear metric flux since $O(|g-I||\partial g|)$ has vanishing flux. Thus $|\mathcal R_g|\le C\|\nabla g\|_2^2/\lambda$ near $I$.
 
-Assume as $\lambda\downarrow0$ that
+\paragraph{The least energy through second order.}
+Write $k=g-I$, $a=\|k\|_\infty$, $b=\|\nabla k\|_2$. Set $F={\rm id}+\lambda v_\lambda$ with bounded $H^1(\Omega)$ displacements and $\lambda\|v_\lambda\|_{W^{1,\infty}(\Omega)}\to0$. Use a bi-Lipschitz embedding. For $E=(F^*q-I)/2$ require $E_{\rm rest}=m+\mathcal A[E,E]/2+o(|E|^2)$ uniformly. In these coordinates take
 \begin{equation}\label{eq:smallmetric}
- F={\rm id}+\lambda v+o(\lambda)\ \text{in }C^1(\Omega),\quad
- \|g-I\|_\infty=o(\lambda),\quad \|\nabla g\|_2=o(\lambda^{3/2}) .
+ a=o(\lambda),\qquad (a+\|\nabla k\|_3^2)b^2=o(\lambda^3).
 \end{equation}
-With $E=(F^*q-I)/2$ take $E_{\rm rest}=m+\mathcal A[E,E]/2+o(|E|^2)$ uniformly. Then $E=\lambda Z_v+o(\lambda)$. The first integral gives
-$M_0-2\lambda B+\lambda^2(3D_2+\mathcal P_{\rm el}(v))+o(\lambda^2)$.
-The second is $\lambda B-\lambda^2D_2+o(\lambda^2)$ by
-$\int|\nabla U|^2=B$ and $2\int U|\nabla U|^2=D_2$. Equation~\eqref{eq:fluxres} controls the remainder. Hence
+The second condition may be replaced by strong convergence of $k/\lambda^{3/2}$ in $\dot H^1$ to a transverse trace-free (TT) tensor, including zero. Let $t$ be the flat TT projection of $k$ and $v_*$ the minimizer in \eqref{eq:stationary}. With $\|e\|_{\mathcal A}^2=\langle e,\mathcal A e\rangle$,
 \begin{equation}\label{eq:adm}
- H(q)=M_0-\lambda B+\lambda^2(2D_2+\mathcal P_{\rm el}(v))+o(\lambda^2).
+ H(q)=M_0-\lambda B+\lambda^2 E_2+
+ \frac{\lambda^2}2\|e(v_\lambda-v_*)\|_{\mathcal A}^2+
+ \frac{\|\nabla t\|_2^2}{32\lambda}+o(\lambda^2).
 \end{equation}
-The constraint allows other displacements. For static equilibrium assume also $N=1-2\lambda U+o(\lambda)$ and $q=(1+4\lambda U)I+o(\lambda)$ in $C^1$ near the body and differentiable stored energy with the corresponding derivative bounds. Vary $\int N(F) E_{\rm rest}$ in $F$ at fixed fields. At first order the variation is exactly \eqref{eq:stationary} with its right side moved to the left. Thus equilibrium selects the minimum in Theorem~\ref{th:mass}. Static existence for a class of elastic bodies at small coupling is established in \cite{elastic}. Its application requires checking the material hypotheses and weighted remainders.
+Thus the two coefficients in Theorem~\ref{th:mass} agree with the ADM expansion exactly when $v_\lambda\to v_*$ in $H^1$ modulo rigid motions and $\|\nabla t\|_2=o(\lambda^{3/2})$. This follows by Korn's inequality. Appendix~\ref{sec:admproof} proves \eqref{eq:adm} and attains the bound on exact constraint data for the quadratic rest law.
+
+For static equilibrium assume also $N=1-2\lambda U+o(\lambda)$ and $q=(1+4\lambda U)I+o(\lambda)$ in $C^1$ near the body and $\partial_E E_{\rm rest}=\mathcal A E+o(|E|)$ uniformly. Stationarity of $\int N(F) E_{\rm rest}$ in $F$ at fixed fields gives \eqref{eq:stationary} for $v_\lambda$ up to $o(1)$ in the $H^1$ dual after division by $\lambda$. Indeed $E/\lambda-Z_{v_\lambda}\to0$ in $L^2$ and the strain variation differs from $e(b')$ by $o(1)\|b'\|_{H^1}$ in $L^2$. Coercivity gives relaxation. Static existence for a class of elastic bodies at small coupling is proved in \cite{elastic}. Its application requires checking the material hypotheses and weighted remainders.
 
 \paragraph{Two laws with the same Newtonian limit.}
-Freeze rest labels in a conformally flat chart, omit elastic work and solve $\psi=1+\lambda K_N(m/\psi)$. Expanding gives $\psi=1+\lambda U-\lambda^2K_N(mU)+O(\lambda^3)$. Symmetry yields $\int mK_N(mU)=D_2$, hence $\int m/\psi=M_0-\lambda B+2\lambda^2D_2+O(\lambda^3)$. The alternative scalar law $v_0=1-\lambda K_N(mv_0)$ gives the same linear correction in $\int mv_0$ and only $\lambda^2D_2$ at the next order. Both expansions follow by contraction on a sup-norm ball about one on the support. This separates two specific laws at fixed cell convention.
+Freeze rest labels in a conformally flat chart, omit elastic work and solve $\psi=1+\lambda K_N(m/\psi)$. Then $\psi=1+\lambda U-\lambda^2K_N(mU)+O(\lambda^3)$. By symmetry $\int mK_N(mU)=D_2$, so $\int m/\psi=M_0-\lambda B+2\lambda^2D_2+O(\lambda^3)$. The scalar law $v_0=1-\lambda K_N(mv_0)$ gives the same linear correction in $\int mv_0$ and only $\lambda^2D_2$ at the next order. Both follow by contraction on a sup-norm ball about one on the support.
 
 \subsection{When free radiation changes the mass}\label{sec:threshold}
-Suppose instead that $g-I=\lambda^{3/2}T_0+o(\lambda^{3/2})$ uniformly and in gradient $L^2$, for smooth compact transverse trace-free $T_0$. The linear Christoffel trace vanishes. At each frequency along the third axis, write $D_{ab}=\partial_3(T_0)_{ab}/2$ in the transverse block. The linear symbols are $\Gamma^3_{ab}=-D_{ab}$ and $\Gamma^a_{3b}=\Gamma^a_{b3}=D_{ab}$. The three placements in \eqref{eq:fluxres} give $1-1-1$ times $|D|^2$ before the factor $1/2$. Equation~\eqref{eq:adm} therefore acquires
+For a relaxed body with $t/\lambda^{3/2}\to T_0$ strongly in $\dot H^1$, the wave adds
 \begin{equation}\label{eq:threshold}
- +\frac{\lambda^2}{32}\int|\nabla T_0|^2 .
+ \frac{\lambda^2}{32}\int|\nabla T_0|^2 .
 \end{equation}
-This occurs even on exact vacuum data. Set $g_0=I+a T_0$, $a=\lambda^{3/2}$, $q=\theta^4g_0$. The scalar curvature of $g_0$ is $O(a^2)$ by the two TT conditions. Write $\theta=1-K_N f$. The equation
-$f=(\Delta-\Delta_{g_0})\theta+{\rm Scal}(g_0)\theta/8$
-is a contraction for $f$ supported on a fixed ball in $C^\alpha$, $0<\alpha<1$, since the local Newton map is bounded into $C^{2,\alpha}$ and the operator difference has coefficients $O(a)$. Hence $f=O(a^2)$, $\theta>0$ and $\theta-1=O(a^2)$ uniformly and in gradient $L^2$ by Newton decay. This gives a complete scalar-flat example. Nonzero compact $T_0$ result from applying the polynomial symbol $P b P-P\,{\rm tr}(P b)/2$, $P=|k|^2 I-kk^t$, to a bump with an anisotropic constant symmetric $b$.
+If $S_\lambda=t/\lambda^{3/2}\rightharpoonup T_0$ only weakly, the scaled energy also contains $\|\nabla(S_\lambda-T_0)\|_2^2/32$ up to $o(1)$ by polarization. Appendix~\ref{sec:admproof} gives exact data with zero weak profile and positive excess. Nonzero smooth compact TT fields result from applying the polynomial symbol $P b P-P\,{\rm tr}(P b)/2$, $P=|k|^2 I-kk^t$, to a bump with an anisotropic constant symmetric $b$.
 
 \paragraph{A delay measurement on the same mass preparation.}
 With filtered mass on both histories, prepare a real TT wave $h_0$ of smooth annular spectrum by $f=(\gamma/4)\boxw(\chi h_0)$, switching $\chi$ from zero to one before observation. Divide by $|k|^4$ on the annulus, cut off in space and apply the TT polynomial above. It acts by $|k|^4$ on TT tensors, giving Schwartz convergence. These are compact curvature tests. Up to sign $PuP=2k^a k^b R^{(1)}_{iajb}(u)$ and $P:u$ is linearized spatial scalar curvature, so transfer the extra derivatives to the compact potential. Write $f_s(t,x)=f(t-s,x)$.
