@@ -368,3 +368,40 @@ Use \eqref{eq:gridfilter} with $t=(\beta\sigma^3)^{-1/6}$, so $t\sigma\to\infty$
 componentwise for large $L$. The bounds on $G_t$ give $D_t\gtrsim t^{-3}I$ and $\|U\|=O(\sqrt{\beta t^3})=o(1)$.
 
 Indeed each Ricci test has current $G'V$ by trace reversal, with compact potential of volume norm $O(\mu^{-1})$ through fixed derivatives on unit lists by Lemma~\ref{lem:gridreset}. It has zero shell. In the calibrated comparison, \eqref{eq:covabsorb} removes its minus work. Thus the minus equation and then the sum in Section~\ref{sec:gridvariance} give zero Ricci rows of $\overline{\mathcal P}d_-$ and $\mathcal P d_+$ up to power-decaying errors. This cancels the retarded contact before elimination. Solving these rows leaves $\beta I+U^2/\beta=D_t$ on the complement on either copy. This suffices in \eqref{eq:gridmoving} since $B_L^*$ has zero Ricci entries. Indeed $\beta^{-1}\le t^6$, so the bounded update from $I/4$ costs $O(t^3)$ in loss per unit profile force, still giving $O(t^9)$ profiles. Elimination costs only log powers against power errors. The remaining transfer uses these bounds and unchanged fixed-wave precision.
+
+\clearpage
+\subsection{When the grid needs a phase}\label{sec:gridphase}
+
+At $r=\mu$ leave the waves at $I/4$, uncoupled from the grid. On the grid write $\mathcal P=S+\ii Y$, $S\ge\beta I$, $\|S\|\le M_0$, $\|Y\|\le\tau$, under the logarithmic bounds of Section~\ref{sec:gridprice}, with $M_0\ge\beta$. Recovery of the early vacuum variance for every fixed shape by one such choice is possible exactly when
+\begin{equation}\label{eq:gridphase}
+ \beta\to0,\qquad M_0+\tau^2/\beta\to\infty .
+\end{equation}
+In particular bounded real precision alone fails even with arbitrary nonlocal mixing on the grid.
+
+\paragraph{Two tests of the profile equations.}
+Write $B_L=(B_w,B_g)$ in wave and grid order. For the column on a real shape with shell $u$ let $a=\operatorname{Re}\Sigma$, $b=-\operatorname{Im}\Delta$. In the calibrated comparison,
+\[
+ S a_g+Y b_g=B_g^*\mathcal Ju+o(1).
+\]
+Indeed add the advanced tests of Section~\ref{sec:gridvariance} with both new precision terms. For a unit grid list $e$ the common retarded test on $j_e$ obeys \eqref{eq:exitwork} by time reversal of Lemma~\ref{lem:gridreset}. Use the sine test against $\mathcal J B_g e$ in the resulting skew term. This gives the displayed sign by $-\omega(B_g e,u)=g(B_g e,\mathcal Ju)$.
+
+Here uniformity in $e$ matters. Cut off $k<(1+\log L)^{-N}$. By grid Parseval the discarded shell norm costs $O((1+\log L)^{-3N/2})$, beating any required log loss by choice of $N$. On the remainder the slice, interpolation and flux estimates for \eqref{eq:gridprofiles} cost only log powers by the same norm bound and the tilted momentum Jacobian. For spatial clearance argue per translate in units $D$. From $|x_j|<.002$ the backward flight to \eqref{eq:planes} takes $.0046$ to $.005$. Reflection reverses velocity within $1/20$ as in Appendix~\ref{sec:trace}. At time zero the reflected radius thus exceeds $1.95(.0046)-.002>.006$, missing all crops through $o(1)$ times. The entire path stays inside radius $.021$. Nonstationary phase beats the polynomial number of translates. Hence the row error beats every needed inverse log power.
+
+\paragraph{Saturation.}
+Form the real vectors
+\[
+ p_u=(2B_w^*\mathcal Ju,S^{1/2}a_g),\qquad q_u=(b_w/2,S^{1/2}b_g).
+\]
+The same sum on smooth wave tests gives $e^\top a_w/4=g(B_w e,\mathcal Ju)+o(1)$ for $e=4B_w^*\mathcal Ju$. Truncate $u$ between inverse and positive log powers throughout, using $u=O(k^2)$ and rapid decay. Thus $\|p_{u,w}\|\to\|wu\|_g$ and by projection and real loss
+$\|p_u\|^2+\|q_u\|^2\le2\|u\|_g^2+o(1)$ under vacuum recovery. In fact $p_u^\top q_v=g(\mathcal Ju,B_Lb(v))-b_g(v)^\top Y b_g(u)+o(1)$. Symmetry and the sine test give
+\[
+ p_u^\top q_v-p_v^\top q_u=2\omega(u,v)+o(1).
+\]
+Hence the squared distance from $(p_v,q_v)$ to $(-q_u,p_u)$ has limsup at most $2\|v-\mathcal Ju\|_g^2$. Approximate $\mathcal Ju$ by real compact test shells $v$ after refinement. Indeed smooth imaginary odd time multipliers give the required sign on annuli, then one crops in time by Schwartz decay. Thus $\|q_{u,w}\|\to\|wu\|_g$.
+
+Thus the grid terms cost at most $2(\|u\|_g^2-\|wu\|_g^2)+o(1)$ in squared norm.
+If $M_0+\tau^2/\beta\le K$ on a subsequence, the row $(S^{1/2},Y S^{-1/2})$ has norm at most $\sqrt K$, so
+$\limsup\|B_g^*\mathcal Ju\|^2\le 2K(\|u\|_g^2-\|wu\|_g^2)$.
+By \eqref{eq:gridmult} this fails on $2<k<3$, where $w=1$ and $d>0$. Localize a nonzero shell there by smooth even time filtering and crop as above.
+
+The first condition follows from \eqref{eq:gridprice}. Conversely use Section~\ref{sec:gridprice} with $t\le1+\log L$ tending to infinity so slowly that $\beta t^3\to0$ and $t^3=o(M_0+\tau^2/\beta)$. For loss bounds and the annular cutoff $s^{-20}$ use $s=\max(t,\beta^{-1/6})$ in place of $t$, keeping $t$ in the symbol. Use $D_t$ directly when $M_0\ge\tau^2/\beta$ and the Ricci construction otherwise.
