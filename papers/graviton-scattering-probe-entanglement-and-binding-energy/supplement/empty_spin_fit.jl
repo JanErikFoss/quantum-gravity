@@ -340,4 +340,32 @@ end
     # the comparison. The two exponent gaps have opposite signs.
     @test 10-20 < 0 < 10-42//5
 end
+
+# At one field with four repeated labels the log has all three pairings.
+# Expand the normalized raw moments in the transverse parameter through
+# order two. Compare with the cumulants of the binary mixing variable.
+@testset "Ordinary fourth after the signed reduction" begin
+    for p in (1//4,1//2,2//3), q in -2:2, odd in (false,true), tilt in (false,true)
+        B, C = 1+im, 3-im
+        x, y = odd ? (q+im, 2q-im) : (0,0)
+        d = tilt ? 1+q^2 : 0
+        avg(u,v) = p*u+(1-p)*v
+        # The two unnormalized empty weights are p*(1+d*t^2) and 1-p.
+        shift(u,v) = p*d*u-p*d*avg(u,v)
+        m1 = avg(x,y)
+        m20, m22 = avg(B,C), avg(x^2,y^2)+shift(B,C)
+        m3 = 3avg(x*B,y*C)
+        m40, m42 = 3avg(B^2,C^2), 6avg(x^2*B,y^2*C)+3shift(B^2,C^2)
+        V = m40-3m20^2
+        H = m42-4m1*m3-6m20*m22+12m1^2*m20
+        @test V == 3p*(1-p)*(B-C)^2
+        @test H == p*(1-p)*(1-2p)*(3d*(B-C)^2+6(B-C)*(x-y)^2)
+    end
+    step = 180-2000
+    @test 3step < -4500
+    @test max(4step,-7000) == -7000
+    @test 4*80+2*180 == 680
+    @test 4*80+4000+28//3-7000 < -2670
+    @test 680-4000 == -3320
+end
 end
