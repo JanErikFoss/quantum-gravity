@@ -2,7 +2,7 @@ module EmptySpinFit
 
 using LinearAlgebra, Test
 
-export empty_gram, certified_weight
+export empty_gram, certified_weight, certify_response, triple_targets
 
 """
     empty_gram(V, empty, gate)
@@ -367,5 +367,96 @@ end
     @test 4*80+2*180 == 680
     @test 4*80+4000+28//3-7000 < -2670
     @test 680-4000 == -3320
+end
+
+"""
+    certify_response(V, empty, gate, marked, N, c, dual, limit)
+
+Verify the constrained least-squares optimum for one real component.
+Use the raw signed column, with no per-row division. N bounds the real
+and imaginary parts on the polynomial domain. Supply a signed dual for
+the two faces of each constraint. The norming property is external.
+"""
+function certify_response(V, empty, gate, marked, N, c, dual, limit)
+    size(V) == (length(marked), length(c)) &&
+        size(N) == (length(dual), length(c)) || throw(DimensionMismatch("response fit"))
+    limit isa Q && isfinite(limit) && limit > 0 || throw(ArgumentError("positive bound"))
+    for a in (V, empty, gate, marked, N, c, dual)
+        eltype(a) == Q && all(isfinite,a) || throw(ArgumentError("exact Rational{BigInt} only"))
+    end
+    G = empty_gram(V, empty, gate)
+    rhs = transpose(V)*(gate .* marked)/sum(empty)
+    values = N*c
+    all(x -> abs(x) <= limit, values) || throw(ArgumentError("response budget"))
+    dot(values,dual) == limit*sum(abs,dual) || throw(ArgumentError("inactive face"))
+    G*c + transpose(N)*dual == rhs || throw(ArgumentError("response stationarity"))
+    V*c
+end
+
+"""
+    triple_targets(theta, singles, triples, pairfit)
+
+Columns of triples are indexed by the omitted slot, as in calibrated_return.
+singles and triples hold raw returns. pairfit contains fitted values in
+order 12,34,13,24,14,23. Neither a gate nor a probability multiplies them.
+"""
+function triple_targets(theta, singles, triples, pairfit)
+    theta isa Real && isfinite(theta) && theta > 0 || throw(ArgumentError("positive scale"))
+    n = size(singles,1)
+    size(singles)==size(triples)==(n,4) && size(pairfit)==(n,6) ||
+        throw(DimensionMismatch("triple columns"))
+    pairs = ((1,2),(3,4),(1,3),(2,4),(1,4),(2,3))
+    function target(row, omitted)
+        correction = sum(pairfit[row,s]*singles[row,10-omitted-i-j]
+                         for (s,(i,j)) in enumerate(pairs) if i != omitted && j != omitted)
+        (triples[row,omitted]-correction)/theta
+    end
+    [target(i,j) for i in 1:n, j in 1:4]
+end
+
+@testset "Response fits and derivatives on the measured graph" begin
+    # The empty Gram is singular. The zero-empty signed row is essential.
+    V = Q[1 0; 1 1; 1 0]
+    N = Q[1 0; 1 1; 1 -1]
+    for k in 1:7, s in (-1,1)
+        a = Q(k,3)
+        b = Q(k,5)
+        empty, gate = Q[2,0,1], Q[1,1,0]
+        marked = Q[2s*a,3s*b,7]
+        c = Q[s*a,0]
+        dual = Q[0,s*b,0]
+        fitted = certify_response(V,empty,gate,marked,N,c,dual,a)
+        @test fitted == fill(s*a,3)
+        @test empty_gram(V,empty,gate) == Q[2//3 0; 0 0]
+        @test_throws ArgumentError certify_response(V,empty,gate,marked,N,c,-dual,a)
+        @test_throws ArgumentError certify_response(V,empty,gate,marked,N,c,zero(dual),a)
+        @test_throws ArgumentError certify_response(V,empty,gate,marked,N,c,dual,a/2)
+        # Independent enumeration of the three singletons for each triple.
+        u = Complex{Q}[a b (1+im) (s-im)]
+        p = reshape(Complex{Q}[im,s,3,-im,2s,1+im],1,6)
+        truth = reshape(Complex{Q}[s,im*a,b,-1-im],1,4)
+        raw = a*truth + transpose([p[2]*u[2]+p[4]*u[3]+p[6]*u[4],
+                                   p[2]*u[1]+p[3]*u[4]+p[5]*u[3],
+                                   p[1]*u[4]+p[4]*u[1]+p[5]*u[2],
+                                   p[1]*u[3]+p[3]*u[2]+p[6]*u[1]])
+        @test triple_targets(a,u,raw,p) == truth
+        # Moving p=d+ax leaves an integration-by-parts term at order two.
+        # Integral on the real line with unit Gaussian density in d.
+        moment(j) = isodd(j) ? 0 : prod(1:2:j-1; init=1)
+        @test k*(k-1)*moment(k-2) == moment(k+2)-moment(k)
+        @test k*moment(k-1) == moment(k+1)
+    end
+    @test 20+3*81-270 < 0 && 26+81 < 110
+    @test 90-499//100*701 < -3240
+    @test 231-499//100*701 < -1490
+    @test max(760-4000,(-7000+100)//2) == -3240
+    @test max(380-3240,(-3220+240)//2) == -1490
+    @test 2341+max(4000-6480,760-3240) == -139
+    @test 961+380-1490 == -149
+    @test 240+2*45-70*(100-45) < -3400
+    @test 960+100-1490 < -400
+    @test 100+45-499//100*86+8+70+167 < -38
+    @test 100+2*45-499//100*86+16+128 < -94
+    @test 240+45-499//100*86+8+64 < -71
 end
 end
