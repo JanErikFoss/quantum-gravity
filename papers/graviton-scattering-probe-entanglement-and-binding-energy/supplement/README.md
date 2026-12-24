@@ -3496,6 +3496,62 @@ end
 end
 ~~~
 
+## Checking the normal flux in R.4
+
+Paste this independent Julia block in a fresh session. The first check reads both moments from jumps in slope at unevenly spaced times. The second sums the crossing terms of a symmetric two-channel stencil. An added skew cubic leaves its leading quadratic symbol unchanged but changes the flux of two slopes. This tests the sign, the period factors and the need for the geometric cancellation in the proof. Neither model constructs a spin foam.
+
+~~~julia
+module NormalFluxCheck
+using Test, LinearAlgebra
+const R = Rational{BigInt}
+const Z = Complex{R}
+pair(x,y) = transpose(x)*y
+
+@testset "Affine moments, cut orientation and a skew perturbation" begin
+    # J on I and diag(1,-1,0), in the unnormalized Frobenius pairing.
+    J = R[-6 0; 0 2]
+    B = R[0 1; -1 0]
+    b,d,c = Z[1+im,2], Z[1,-im], Z[2im,1-im]
+    for H in R[2//3,4], V in R[1,7//5], sg in (-1,1)
+        g = sg*37//100
+        G = -g*V/(4H)*J
+        a = im*G*b
+        F = -im*(pair(c,G*b)-pair(d,G*a))
+        # The slope changes of a continuous polygonal transition are B''.
+        for r in R[-2,1//7,3]
+            t = r .+ R[-3,-1,1//5,4]
+            v = [zero(a), a-b, c+d, a+t[end]/H*b]
+            u = vcat([zero(a)], [(v[j+1]-v[j])/(t[j+1]-t[j]) for j in 1:3], [b/H])
+            jump = diff(u)
+            @test sum(jump) == b/H
+            @test sum(t.*jump) == -a
+            @test im*g*V/4*sum(pair(c+t[j]/H*d,J*jump[j]) for j in 1:4) == F
+            @test -im*(pair(c+r*d,G*b)-pair(d,G*(a+r*b))) == F
+        end
+        # i*k*B*(z-z^-1)*(z+z^-1-2) changes neither affine jet nor quadratic term.
+        for k in R[0,1,-2//3]
+            P = (-im*G-2im*k*B, im*k*B)
+            D(j) = j==0 ? 2im*G : j>0 ? P[j] : transpose(P[-j])
+            for m in 0:2
+                @test sum(j^m*D(j) for j in -2:2) == (m==2 ? -2im*G : zero(G))
+            end
+            x(n) = a+n*b
+            y(n) = c+n*d
+            for N in -3:3
+                cut(f) = sum(pair(f(n),D(j)*x(n+j))-pair(f(n+j),D(-j)*x(n))
+                             for j in 1:2 for n in N-j+1:N)
+                @test cut(y) == F-2im*k*pair(d,B*b)
+                @test (cut(y)==F) == iszero(k)
+                if iszero(k)
+                    @test -real(cut(n->conj(x(n))))/2 == imag(dot(b,G*a)) == sum(abs2,G*b)
+                end
+            end
+        end
+    end
+end
+end
+~~~
+
 ## Replay
 
 Extract [controls.zip](controls.zip) into a fresh directory, preserving its layout. In the extracted `113-bulk-tensors` directory start Julia 1.12.3 with `julia --startup-file=no` and paste the following. The 98 programs run in separate processes and require only Julia and its standard libraries. The archived paths resolve all local includes.
@@ -3562,7 +3618,7 @@ julia --startup-file=no --history-file=no --compiled-modules=existing --check-bo
 
 ## Reference replay
 
-The replay on 24 December 2026 with Julia 1.12.3 passed 93,766 assertions, counting 93,286 on unchanged code from previous replays and 480 for the incoming wave tests in AI.7. The 98 programs in the table accounted for 52,095. The three wave programs, five exterior programs, four companion files and 38 inline checks accounted for the remaining 41,671. Each count includes any repeated test sets run by that entry point. The two shorter program lists are subsets of the 98 and add no separate runs. Research record numbers identify provenance only. All programs and their local dependencies are in the archive.
+The replay on 24 December 2026 with Julia 1.12.3 passed 94,326 assertions, counting 93,766 on unchanged code and 560 for the normal flux in R.4. The 98 programs in the table accounted for 52,095. The three wave programs, five exterior programs, four companion files and 39 inline checks accounted for the remaining 42,231. Each count includes any repeated test sets run by that entry point. The two shorter program lists are subsets of the 98 and add no separate runs. Research record numbers identify provenance only. All programs and their local dependencies are in the archive.
 
 | Entry point | Passed | Research record |
 | --- | ---: | --- |
