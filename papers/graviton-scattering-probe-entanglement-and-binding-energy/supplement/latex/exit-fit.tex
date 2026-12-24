@@ -338,3 +338,33 @@ The symmetric excess $(1-c_t)^2/(2c_t)$ costs $O(t^{-6})$ above $2/t$ and $O((tk
 
 \paragraph{Separate source experiments.}
 On the uncut pair in Appendix~\ref{sec:commonprep} use the first loss test in Appendix~\ref{sec:phases} with no pins left outside the raw list and margin $c_1t^{-3}$. The same tail above beats both the profile determinant and the $P^9$ shift. The raw bound $P^{50}$ gives full inverse $O(P^{108}t^3)<P^{110}$. For the pulses $r_*/\mu_0\to\infty$, so \eqref{eq:gridmoving} supplies bounded covariance, also before the weak update. The common retarded lift, compact filtered trial and local test \eqref{eq:localwork} have zero profiles. Thus the phase comparison and both auxiliary mass bounds persist. Only the reset in the regular error estimates of Appendix~\ref{sec:commonprep} loses log powers. The material and delay limits follow in the same order.
+
+\clearpage
+\subsection{The cost of recovering the vacuum}\label{sec:gridprice}
+
+Keep the synthesis and geometry of Section~\ref{sec:gridfilter}. Fix $0<\sigma\le1$, $0<\beta\le1/4$, possibly depending on $L$. Allow a complex symmetric profile precision $\mathcal P$, conjugated on the other history, with $S=\operatorname{Re}\mathcal P\ge\beta I$. Require $\sigma^{-1},\beta^{-1},\|\mathcal P\|$ to grow at most as fixed powers of $1+\log L$. A single choice giving the early vacuum variance for every fixed smooth compact real shape at $r=\sigma\mu$ exists exactly when
+\begin{equation}\label{eq:gridprice}
+ \beta=o(\sigma^3).
+\end{equation}
+In fact, writing $\pi$ for grid restriction, the $m$th smallest eigenvalue of $(\pi S^{-1}\pi^\top)^{-1}$ must be $o(\sigma^3)$ for each fixed $m$. No bounded-rank change from $I/4$ suffices. Conversely one can keep both wave cubes unchanged and recover all four vacuum pairings there, with the interactions and sources of Section~\ref{sec:gridfilter}.
+
+\paragraph{Necessity.}
+Only the two-mark signed comparison, real diagonal and first limit of \eqref{eq:gridprofiles} are needed. All three still apply. The determinant, inverse and profile tail bounds in Section~\ref{sec:gridfilter} tolerate any fixed log powers. The difference of column equations gives at most log powers in loss and profiles. Both the sine and common retarded lifts have zero profile. Thus for each shape with vacuum variance the profile difference satisfies $\|S^{1/2}\Delta\|^2\le2\|v\|_g^2+o(1)$.
+
+Choose $m$ translates of one test with independent shells $v_j$ on $1/2<k<1$. Distinct spatial translates work by independence of exponentials on any open set of nonzero amplitude. Take smooth annular duals $A_i$ by inverting the Gram matrix with a positive interior bump. Dilate each shape by fixed $0<\delta<1$, so its shell at the measurement scale is $(v_j)_{\delta\sigma}$. Let $Z$ have columns $\pi B_L^*(A_i)_{\delta\sigma}$. The wave entries omitted are rapid below the ramp, also at these scales. By \eqref{eq:gridmult} and the sine test,
+\[
+ \|Z\|^2\lesssim_m(\delta\sigma)^3,\qquad
+ Z^\top\pi[\Delta_1,\ldots,\Delta_m]=-\ii I_m+o(1).
+\]
+For fixed $\delta$ each derivative costs at most log powers. Factor the product through $S^{-1/2}S^{1/2}$. Dilation preserves the shell norms, so $Z^\top\pi S^{-1}\pi^\top Z\ge c_m I$ eventually with $c_m>0$ independent of $\delta$. On $\operatorname{ran}Z$ the inverse cost $\pi S^{-1}\pi^\top$ thus dominates $c'_m(\delta\sigma)^{-3}I$. Apply min--max, then let $\delta\downarrow0$.
+
+\paragraph{Sufficiency with bounded coefficients.}
+Use \eqref{eq:gridfilter} with $t=(\beta\sigma^3)^{-1/6}$, so $t\sigma\to\infty$ and $\beta t^3\to0$. Write $D_t=(4G_t)^{-1}$. Split the twenty selectors orthogonally into ten Ricci tests and their complement. Indeed Ricci contraction onto symmetric tensors is surjective since the metric product with $Y$ gives $2Y+g_{\rm flat}\operatorname{tr}_{\rm flat}Y$. With identical crops and either block identified with ten grid lists, take, in complement then Ricci order,
+\[
+ \mathcal P_{\rm grid}=
+ \begin{pmatrix}\beta I&\ii U\\ \ii U&\beta I\end{pmatrix},
+ \qquad U=[\beta(D_t-\beta I)]^{1/2}
+\]
+componentwise for large $L$. The bounds on $G_t$ give $D_t\gtrsim t^{-3}I$ and $\|U\|=O(\sqrt{\beta t^3})=o(1)$.
+
+Indeed each Ricci test has current $G'V$ by trace reversal, with compact potential of volume norm $O(\mu^{-1})$ through fixed derivatives on unit lists by Lemma~\ref{lem:gridreset}. It has zero shell. In the calibrated comparison, \eqref{eq:covabsorb} removes its minus work. Thus the minus equation and then the sum in Section~\ref{sec:gridvariance} give zero Ricci rows of $\overline{\mathcal P}d_-$ and $\mathcal P d_+$ up to power-decaying errors. This cancels the retarded contact before elimination. Solving these rows leaves $\beta I+U^2/\beta=D_t$ on the complement on either copy. This suffices in \eqref{eq:gridmoving} since $B_L^*$ has zero Ricci entries. Indeed $\beta^{-1}\le t^6$, so the bounded update from $I/4$ costs $O(t^3)$ in loss per unit profile force, still giving $O(t^9)$ profiles. Elimination costs only log powers against power errors. The remaining transfer uses these bounds and unchanged fixed-wave precision.
