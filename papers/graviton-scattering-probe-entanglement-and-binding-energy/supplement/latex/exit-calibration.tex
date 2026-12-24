@@ -542,3 +542,41 @@ The true loss is convex, so the resulting first variation bounds its excess over
 Once the lower data are fixed, the worst error from the fourth on a dual ball of radius $\epsilon$ is exactly $\epsilon\|w\|_A/(\theta^2h^2)$. Only $M_{1234}(w)$ changes. Evaluation at a maximizer on $A$ attains the bound. The stated power gives $O(P^{-49})$. Even adding $c\,\theta^2h^2\pi$ to the fourth shifts the answer by $c+o(1)$ since the constant test gives $\nu(w)=1+O(\delta)$ and \eqref{eq:fitcompare} gives $\pi(w)=1+o(1)$. This is a sensitivity to data errors. It need not describe a second physical state.
 
 For a finite test basis in real dimension $d$, take $d$ rows of a norming matrix of maximal absolute determinant. The corresponding cardinal polynomials have norm at most two by single-row replacement. Each unit real test has coefficients bounded by one in that basis. Thus errors $O(P^{-a_\ell}/d)$ per basis moment suffice, splitting complex tests by conjugation. Obtaining such precision may be prohibitive. No sampling rate follows.
+
+\clearpage
+\subsection{Changes in the ordinary fourth from lower measurements}\label{sec:ordinarycontrast}
+
+The test of Section~\ref{sec:pooled} needs \emph{no} four-mark measurement for differences and at most \emph{one} for absolute readings. Require the signed and analytic estimates of Section~\ref{sec:markedfit} uniformly, keeping the unrounded data, reader, gate and leading $\pi,B,T,F$ fixed across $J,q$ at each $P$. Input~\ref{in:moving} alone would not suffice.
+
+Fit $\widehat B,\widehat T$ once at a reference setting as above, now with degrees $420,128$ respectively. At every setting use its own $\theta$ and common empty division. Write $U_I$ for the ordinary raw returns, $U_\varnothing=1$. Form a square-zero source polynomial $W$ agreeing with $U$ through pairs, with
+\[
+\begin{aligned}
+ W_{ijk}&=\sum_{ij|k}M_k(\widehat B_{ij})+\theta\nu(\widehat T_{ijk}),\\
+ W_{1234}&=\sum_{ij}M_{kl}(\widehat B_{ij})-
+ \sum_{ij|kl}\nu(\widehat B_{ij}\widehat B_{kl})+
+ \theta\sum_{ijk|l} M_l(\widehat T_{ijk}).
+\end{aligned}
+\]
+Away from the reference only pairs and lower returns enter. Put $R=[1234]\log W/(\theta^2h^2)$. Then
+\[
+ S(J,q)-R(J,q)=\pi(F)/h^2+O(P^{-10}).
+\]
+Thus $R$ replaces $S$ in the difference \eqref{eq:rimcompare}, including all three signed pairings. At a fixed scale differences give the changes in $H(q)/h^2$. The reference triples are already measured for the fits. One additional raw fourth there fixes the common offset. No model fourth or change of slice enters the differences.
+
+\paragraph{Proof.}
+The Taylor errors have powers $90-4.99\cdot421<-2010$ and $231-4.99\cdot129<-410$. The loss comparison above gives $\|e\|_2=O(P^{-2010})$, $\|l\|_2=O(P^{-410})$ since the propagated pair error in the triple fit costs $O(P^{380-2010})$. These norms use the same $\pi$ at all settings.
+
+The gate is one on the retained tube, so $U_I=M_I(1)+O(P^{-7000})$. Hence $(U_{ijk}-W_{ijk})/\theta=O(P^{-410})$ by the lower expansions. For the fourth, apply \eqref{eq:fitcompare} at multiplier one. After division by $\theta^2$ the linear pair, quadratic pair and triple errors cost
+\[
+ O(P^{760-2010}+P^{4000-4020}+P^{380-410}).
+\]
+Thus $(U_{1234}-W_{1234})/\theta^2=\pi(F)+O(P^{-20})$. In the log difference one need only subtract $\sum_{ijk|l}(U_{ijk}-W_{ijk})U_l$ from the fourth difference. Use $U_l=O(\theta P^{380})$ and $h^{-2}\le P^{10}$.
+
+For zero to three marks the required degrees are at most $840,548,420,128$. The precision test above works with powers $(4220,3160,4120,3060)$ and gaps $P^{-4020},P^{-820}$. The derivative costs have these gap orders. In $W_{1234}$ the errors cost powers $200-4220$, $100-4120$ and $240-2000-3160$. The other log terms fit the same bound by pair and triple sizes $O(P^{90}),O(\theta P^{470})$. Scaling costs at most $P^{4010}$.
+
+\paragraph{Why an offset remains.}
+In a local example use a smooth density $\pi$ on $[-1,1]$ for $u$, a smooth even product cutoff on $[-1,1]^4$ equal to one near zero, marks $z_i/\theta$ and weights
+\[
+ \exp\!\left[J\left(-|z|^2/2\pm h^2u^2z_1z_2z_3z_4\right)\right].
+\]
+Flipping any missing coordinate identifies all lower marginals, even jointly with $u$. Flipping one included and one omitted coordinate shows each proper mixed moment of positive order vanishes. Both have $F(0)=0$. Yet $S\to\pm\pi(u^2)$ by scaling $z=\theta X$ and taking the first perturbation of the Gaussian. Each second moment is one and $|\prod z_i|\le|z|^2/4$ controls the remainder. This obstruction concerns the local model. No spin foam realization is assumed.
