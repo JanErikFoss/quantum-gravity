@@ -971,10 +971,10 @@ end
 
 ## The four past ray regions in Appendix AG
 
-Save as `four_ray_phase.jl` and run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes four_ray_phase.jl` with Julia 1.12.3. Research R3068 at `60b8d14810da73a45eccaaa8cacb91310c9d8b4d` gives the same 282 checks. They enumerate error placements, distinguish support on one through four sites and check the powers in the analytic estimates. The program assumes the cap sampling and transfer bounds proved in the manuscript.
+Save as `four_ray_phase.jl` and run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes four_ray_phase.jl` with Julia 1.12.3. The 479 assertions reproduce research revision `ab4be4e873862b1a3e2185069c119267704b8141`. The original 282 cover the ray regions, error placements and powers. Another 94 check moving the marks and the reference signs. The next 78 include a blind direction for two area measurements, inversion on a different direction and the conjugate ordering. The last 25 check the critical power and translation grid, including failure for parallel directions. The code assumes the analytical sampling and transfer estimates. The finite examples do not test a growing foam.
 
 ~~~julia
-using Test
+using Test, LinearAlgebra
 
 # Count exponents in L, suppressing logarithmic losses.
 @testset "Four incoming rays and the past phase" begin
@@ -1011,6 +1011,134 @@ using Test
         @test 4*85 - 2*280 < 0
         @test 4*91 - 2*310 < 0
         @test 3*(-a+280)+2a+28//3 < -50
+    end
+end
+
+@testset "Calibration on the past spins" begin
+    # Exponents for a conjugate mark transferred between histories.
+    h, b, M, Q = -14, -55, 15, 37//5
+    eta = h+1//2
+    strip, bulk = 3//2*(h+Q), h+M//2
+    @test max(strip,h,bulk,h//2,eta+3Q/2+bulk) == -13//2
+    @test bulk+h//2 == eta
+    @test 2h+1//2+(Q-1//2)/2 < eta
+    loss = eta/2
+    @test b+3M+loss < eta
+    error2 = max(36//5+eta,loss)
+    @test error2 == -63//10
+    # The two moved marks can have larger pointwise center errors.
+    for slots in Iterators.product(0:1,0:1,0:2,0:2)
+        sum(slots)==0 && continue
+        function cost(j,two)
+            slots[j]==0 && return two ? 7 : -15
+            two && return error2
+            slots[j]==1 ? eta : loss
+        end
+        best = minimum(sum(cost(j,j==r || j==s) for j in 1:4)-2h
+                       for r in 1:3 for s in r+1:4)
+        @test best <= -13//10
+    end
+
+    # One direct phase and the two changes in the comparison, in units
+    # of its fourth differential. The error on a common reference survives.
+    for p in (-3,0,2), r in (-1,0,4), g in (1,im,1-2im)
+        scattering = x -> 2+im*x*g
+        control = (x,y) -> 5-im+im*(x-y)*g
+        @test control(p,r)-control(p,p) == scattering(p)-scattering(r)
+        @test scattering(p)-control(p,0)+control(p,p) == 2
+    end
+end
+
+@testset "A phase on spins alone" begin
+    # Two spacelike faces of one tilted tetrahedron. Work with relative
+    # area derivatives, dividing out the nonzero areas.
+    c = fill(1//210,3)
+    eye = Matrix{Rational{BigInt}}(I,3,3)
+    x,y,z = eachcol(eye)
+    edges = (hcat(x,y),hcat(y-x,z-x))
+    gram(E) = E'*(eye-c*c')*E
+    rows = [E*inv(gram(E))*E'/2 for E in edges]
+    blind = (x*x'-y*y', x*y'+y*x')
+    @test iszero(det([sum(b.*a) for b in rows,a in blind]))
+    n, u, v = (x+2y+2z)/3, (2x+y-2z)/3, (-2x+2y-z)/3
+    T = (u*u'-v*v', u*v'+v*u')
+    @test all(a->iszero(a*n) && iszero(tr(a)),T)
+    response = [sum(b.*a) for b in rows,a in T]
+    @test !iszero(det(response))
+    for (j,E) in enumerate(edges), (k,a) in enumerate(T)
+        t = gram(E)
+        d = E'*a*E
+        @test (det(t+d)-det(t-d))/(4det(t)) == response[j,k]
+    end
+    for p in -2:2, q in -2:2
+        @test response \ (response*[p,q]) == [p,q]
+    end
+    # Boosted quartet. Its tangential frequencies, including the
+    # opposite sheets, must be distinct on the nominal past plane.
+    rays = [(s*4*v+3*z)/5 for v in (x,y) for s in (-1,1)]
+    @test rays[1]+rays[2] == rays[3]+rays[4]
+    @test all(v->dot(v,v)==1,rays)
+    for s in (-1,1)
+        p = [t*(v-s*c) for v in rays for t in (-1,1)]
+        @test length(unique(p)) == 8
+        @test all(v->1-s*dot(c,v)>0,rays)
+    end
+
+    # Character selection with exact fourth roots. Use disjoint
+    # sets of sites. Conjugate the coefficients before continuation.
+    root = complex(0//1,1//1)
+    F = [root^(-j)/4 for j in 0:3]
+    modes = [root^j for j in 0:3]
+    @test transpose(F)*modes == 1
+    @test transpose(F)*conj(modes) == 0
+    shots = (modes,modes,conj(modes),conj(modes))
+    forms = (F,F,conj(F),conj(F))
+    function phase4(data,a)
+        signal = prod(transpose(forms[j])*data[j] for j in 1:4)
+        reverse = prod(forms[j]'*data[j] for j in 1:4)
+        -im*a*signal+im*conj(a)*reverse
+    end
+    for a in (-1,1,im,-im,2+3im)
+        @test isreal(phase4(ntuple(j->[0,1,j,3],4),a))
+        d4 = sum((-1)^count(iszero,u)*phase4(ntuple(j->u[j]*shots[j],4),a)
+                 for u in Iterators.product(ntuple(_->0:1,4)...))
+        @test im*d4 == a
+        @test im*phase4(map(conj,shots),a) == -conj(a)
+        for j in 1:4
+            @test iszero(phase4(ntuple(k->k==j ? conj(shots[k]) : shots[k],4),a))
+        end
+    end
+    # Operator exponent, fixed-index sum and uniform real cutoff.
+    h, M = -14,15
+    @test 2h+4*(h//2) == 4h
+    @test 2h+2h+3h//2+3//2+9M//2 == -8
+    @test 4h+3*(404-2*900) < 0
+end
+
+@testset "Translating a common spin phase" begin
+    # Critical row exponent and the power saved by one shell error.
+    h, D = -14, 1
+    row = h+2D
+    @test row == -12
+    @test row-2h+2*7+2*(h-D) == 0
+    @test 2h+(2h-D)+3*(-h+D) == row
+    @test row-2h+4*(h-D)+2D-3h == 0
+    # Bound one order D^-2 remainder in two-norm on the full volume.
+    @test row-2h+(h-2D+(3D-3h)//2)+7+2*(h-D) == -1//2
+    # Two projected radial offsets. On this rational grid the map is
+    # injective. Along just one direction it leaves repeated pairs.
+    for n in (1,2,4,8)
+        X = [(i,j) for i in -n:n for j in -n:n]
+        sites = -3n:3n
+        f = [(3i+4j,4i-3j) for (i,j) in X]
+        @test length(unique(f)) == (2n+1)^2
+        @test length(unique([(i,-i) for (i,j) in X])) == 2n+1
+        near = [sum(abs(5a-u)<=2 && abs(5b-v)<=2 for (u,v) in f)
+                for a in sites, b in sites]
+        @test maximum(near) == 1
+        # Place each row budget on its largest count.
+        @test sum(maximum(near,dims=2)) <= length(sites)
+        @test sum(maximum(near,dims=2))//length(X) <= 2//n
     end
 end
 ~~~
