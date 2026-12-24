@@ -4,6 +4,10 @@ Page 1 defines the shared normalization. Page 2 compares the three measurements.
 
 The coherent measurement on page 54 is independent of Input 7. Its finite identity uses the exact ket moments. The real position measurement on pages 55–60 reconstructs a limit under the extra hypotheses of Input 7. Keep the two normalizations separate.
 
+## Which boundary phases are harmless?
+
+Page 187 considers a phase on the past spins and linear boundary data. Check the absence of all terms through degree three and the absolute coefficient sums holding any one index fixed. The initial Gaussian test must precede the spin differences. In the four linear columns, estimate the error relative to the spin center separately from the error in the synthesized profile. One error and three predictions give the largest bound. A term involving a cubic change would require another estimate. The counterexample on page 186 acts on the synthesis coefficients and assumes no spatial locality.
+
 ## Preparation or propagation?
 
 Theorem G on pages 185–186 tests the preparation in Theorem F. Change only the phase of the coefficients in the synthesis integral. Keep the empty norm fixed when comparing vectors. Check that the exponent first enters at order two, even for a growing profile space. In the norm squared all terms through order three cancel between the four overlaps. For the fourth derivative the two negative-frequency ket marks shift just the ket profile. Replacing them by incident marks on the bra shifts both profiles.
@@ -200,6 +204,7 @@ The original wave arguments use research revision `551814b22b85d5a6291a10305ec12
 | 7 and E.1 | R2567–R2568, R2582–R2583 | The Gaussian mixture is an elementary illustration. Appendix E.1 states sufficient uniform estimates and retains their verification as an obligation. |
 | 9, O | R3049 at `720cbedf3a1cdf425d0a400842471f4e433010c1` | Full channel error from the four sign branches, with the mesh limit taken before the pulse duration grows |
 | 10, 12, AE | R3054 at `e9d824f7bd0451919c8ce7990750f581c15b260b` and R3056 at `5286084f8ca09f684156e1f5c0dddd6cb60bca56` | Elastic motion from rest including free translation and rotation on the common mass columns |
+| AG | R3068 at `60b8d14810da73a45eccaaa8cacb91310c9d8b4d` | Stability under a phase on the past data that starts at fourth order and misses the four ray regions jointly |
 | AG | R3065 at `0755508367a09270981e17c4bcab98ccd0512832` | Phase of the prepared state, four-patch obstruction and comparison on the counted return |
 | AF | R3063 at `d3f1b0410d289cd39e8681038097910fc93ef0ac` | Sign reversal, the bound on correlated phase errors and a rare disturbance invisible to smaller tests |
 | AF | R3061 at `d42a13f0f07583dd37129d38430a6a679c433bb7` | Real quadrature phases, logarithm branches and error in extracting the scaled complex fourth |

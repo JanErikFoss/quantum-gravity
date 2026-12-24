@@ -352,6 +352,52 @@ The [calibration file](calibration_checks.jl) extracts the two relevant test set
 
 For Appendix AC start with `shell_cut.jl` and `transverse_cut.jl` for the cut and the seven controls. Follow `length_cut.jl` for the quotient by length variations. Use `exterior_separation.jl` and `stationary_exterior_jets.jl` for the fifteen exterior phases, in the order used by the tests. Use `exterior_filter.jl` for the continuous support test. Its polynomial examples check the action of the operator. The required support inequality for a physical placement integral is open. The last test uses `placement_boundary.jl` to distinguish the projected inverse from the weight of the full determinant. The modular calculations work at both signs of 37/100 and prime 1000003. They test algebraic nonvanishing on the indicated chart under valid specialization. They do not determine a real integration cycle, choose determinant phases or exclude other placements. The calibration tests check finite identities. The uniform signed estimates and common preparation hypotheses in AB.4 require analytical control.
 
+## The four past ray regions in Appendix AG
+
+Save as `four_ray_phase.jl` and run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes four_ray_phase.jl` with Julia 1.12.3. Research R3068 at `60b8d14810da73a45eccaaa8cacb91310c9d8b4d` gives the same 282 checks. They enumerate error placements, distinguish support on one through four sites and check the powers in the analytic estimates. The program assumes the cap sampling and transfer bounds proved in the manuscript.
+
+~~~julia
+using Test
+
+# Count exponents in L, suppressing logarithmic losses.
+@testset "Four incoming rays and the past phase" begin
+    h = -14
+    eta = h+1//2
+    sample2 = 36//5
+    sup_unit = h + 3//2*(37//5) + 1//5
+    @test sup_unit < 0
+    err2, errinf = eta+sample2, eta
+    pred2, predinf = 7, h-1
+    # For each choice of error factors, use counting two-norms in two
+    # slots and suprema in the rest. Both anchored row sums are needed.
+    for choice in Iterators.product(ntuple(_->0:1,4)...)
+        k = sum(choice)
+        k==0 && continue
+        bound = minimum(sum((choice[j]==1 ? (j in pair ? err2 : errinf) :
+                     (j in pair ? pred2 : predinf)) for j in 1:4) - 2h
+                     for pair in ((1,2),(1,3),(1,4),(2,3),(2,4),(3,4)))
+        @test bound == (k==1 ? -13//10 : k==2 ? -73//5 :
+                        k==3 ? -131//10 : -58//5)
+    end
+    # A tensor connecting one site in each patch evades the support test.
+    # Monomials missing any patch give zero on the pure predictions.
+    function fourth(t)
+        sum((-1)^count(iszero,s)*prod(s[j] for j in t)
+            for s in Iterators.product(ntuple(_->0:1,4)...))
+    end
+    for t in Iterators.product(ntuple(_->1:4,4)...)
+        @test fourth(t)==Int(allunique(t))
+    end
+    for a in (900,2000)
+        @test 4*100-2a < 0
+        @test 4*204 + 2*200-2a < 0
+        @test 4*85 - 2*280 < 0
+        @test 4*91 - 2*310 < 0
+        @test 3*(-a+280)+2a+28//3 < -50
+    end
+end
+~~~
+
 ## Calibrating the incoming phase in Appendix AG
 
 Save as `band_phase.jl` and run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes band_phase.jl` with Julia 1.12.3. Research R3065 at `0755508367a09270981e17c4bcab98ccd0512832` gives the same 2,217 exact checks. The first loop compares direct permutations and differences for all 495 monomials up to degree four in eight variables. The offsets stand for translated coordinates. The second calculation tests an arbitrary complex tensor on four disjoint two-dimensional spaces, including the conjugate term of the imaginary polynomial. The final checks concern the Jacobian and powers of the refinement parameter. The signed comparison, profile propagation and continuum estimates require the analytical proof.
