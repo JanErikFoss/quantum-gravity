@@ -128,3 +128,108 @@ Indeed the exchange uses $j_{ij}+S'{}^\top b_{ij}$ in place of $j_{ij}$, and dif
 
 \paragraph{Why the uncalibrated question survives.}
 For example, let a latent variable take two values with equal probabilities. Given that variable suppose the four readings are centered Gaussian, with only the pair correlations $B_{12}=B_{34}=\pm c$ nonzero off the unit diagonal, for $0<c<1$ and the same sign on both pairs. The conditional fourth cumulant vanishes on both components. Yet the pooled fourth cumulant is $c^2$ since the pair means vanish. The pair terms in \eqref{eq:calreturn} cancel it exactly. This example is a check on the logic of inference. Determining the actual covariances in \eqref{eq:pooled} still requires the moving geometry.
+
+\clearpage
+\subsection{Fitting the weight from empty exit spins}\label{sec:emptyfit}
+
+The weight $W_*$ requires 85 derivatives of a density containing a large determinant. Can the empty experiment itself supply the weight? Under the estimates below, one fit from its moments through degree 560 suffices at a single $J$ and the original rim. No eigenvalue bound on the moment matrix is needed. The pair and triple functions in \eqref{eq:calreturn} still require model data.
+
+\paragraph{A sharper bound for dilation.}
+Write $D=u\cdot\partial_u$ and $S=r+D\log f$. Assume the smooth density and flat edges of Input~\ref{in:calibrate}, with the following radial bounds on its positive interior for each fixed moment order $m$,
+\begin{equation}\label{eq:scoreass}
+ \|D^j\log f\|_{L^m(\pi)}\slk P^{15(j+1)/2},
+ \qquad 2\le j\le85 .
+\end{equation}
+Assume finite score moments and vanishing boundary flux for $u f S^{2m-1}$. Then $\|W_*\|_{L^m(\pi)}\le P^{960}$ eventually for each fixed $m$.
+
+Indeed $\operatorname{div}(uf)=f S$ gives
+\[
+ \int S^{2m}\,\dd\pi=-(2m-1)\int S^{2m-2}D S\,\dd\pi .
+\]
+H\"older gives $\|S\|_{2m}^2\le(2m-1)\|D^2\log f\|_m$. The cancellation with $r$ is essential. In the log of $e^{r\tau}f(e^\tau u)/f(u)$ the linear term is $\tau S$. Thus every coefficient through order 85 costs at most $\slO(P^{45j/4})$ at order $j$. Exponentiate and put $\tau=-\log(1-s)$. H\"older on the fixed products gives the claim since $85\cdot45/4<960$.
+
+For example, write $f$ proportional to $\rho\exp(-\sum_i g_i(t_i))$ with normalized aperture arguments $t_i$. On a fixed list of transitions set $v=(t^2-a^2)/(b^2-a^2)$ for $0<a<b$, $g=0$ for $v\le0$, $g=e^{-1/v}/(1-v)$ for $0<v<1$ and the weight zero beyond. Suppose $D^jt_i=\slO(1)$, $D^j\log\rho=O(P^{15.1})$ through order 85 and $T=\sum_i t_i g_i'(t_i)$ has all fixed moment norms $\slO(P^{15})$. Then \eqref{eq:scoreass} follows. Near the outer pole $|g^{(j)}|\lesssim |g'|^{(j+1)/2}$, and active $|t|$ are bounded below. On compact active intervals the slope is nonzero. Near the inner edge derivatives cost at most a fixed power of $1/v$ times the slope. Below $c/\log P$ the exponential beats the polynomial number of slots for small $c$. Thus $\sum_i |g_i^{(j)}|\slk 1+T^{(j+1)/2}$, giving the bound by the chain rule. The outer exponential kills fixed poles at the boundary.
+
+\paragraph{Measurements and comparison estimates.}
+Let $K$ be a known compact set containing the stationary support. For real polynomials of total degree at most 280 use the supremum norm $\|\cdot\|_A$ on
+\[
+ A=\{\lambda(u+w):u\in K,\ w\in\mathbb C^r,\ \|w\|\le P^{-45},
+                         \ |\lambda|\le P^{4.99}\}.
+\]
+Require $F$ holomorphic through $A$ and bounded by $P^{405}$ there. Use a prescribed smooth gate $0\le\chi\le1$ equal to one near the graph and supported in the reader chart. Let $\nu(v)=\langle\chi v(p)\rangle_0$, a positive subprobability since the empty experiment is a squared norm. Denote \eqref{eq:calreturn} with multiplier $\chi v(p)$ by $C[v]$. The following additional estimates must hold uniformly over the polynomial class, since the fitted polynomial depends on the count,
+\begin{equation}\label{eq:fitcompare}
+ \begin{split}
+ |(\nu-\pi)(v b)|&\lesssim P^{-3000}\|v\|_A\|b\|_A,\\
+ |C[v]/\theta^2-\pi(vF)|&\lesssim P^{-2500}\|v\|_A .
+ \end{split}
+\end{equation}
+Here $\pi(g)=\int g\,\dd\pi$. Input~\ref{in:calibrate} alone gives insufficient accuracy for this construction.
+
+\paragraph{A finite linear test.}
+Use the column $\Phi$ of monomials through degree 280, $e=\Phi(0)$, $G=\nu(\Phi\Phi^\top)$ and $\delta=P^{-420}$. Choose a finite matrix $N$ of real or imaginary evaluations on $A$ such that
+$\|v\|_A/2\le\|Nc\|_\infty\le\|v\|_A$ for $v=\Phi^\top c$. Such a list exists by compactness of the unit sphere in this polynomial space. At a maximum, one component exceeds half the norm, and the strict test persists on a neighborhood. Solve
+\begin{equation}\label{eq:fitcert}
+ Gc+N^\top d=e,\qquad \|d\|_1\le\delta,\qquad
+ \|Nc\|_\infty\le P^{2341}.
+\end{equation}
+Under the preceding assumptions this system is feasible for large $P$. \emph{Every} feasible solution gives a weight $q=\Phi^\top c$ with
+\[
+ \|q\|_{L^2(\nu)}=O(P^{961}),\qquad
+ \frac{C[q]}{\theta^2h^2}=\frac{F(0)}{h^2}+o(1).
+\]
+
+\begin{proof}
+Apply the dilation identity of Proposition~\ref{prop:calibrated} to $v$. Its analytic tail is bounded by $O(P^{-4.99\cdot86})\|v\|_A$. By the improved second moment and the first line of \eqref{eq:fitcompare},
+\[
+ |v(0)|\le P^{960}\|v\|_{L^2(\pi)}+O(P^{-4.99\cdot86})\|v\|_A
+ \le P^{960}\|v\|_{L^2(\nu)}+\tfrac12\delta\|Nc\|_\infty .
+\]
+Indeed the norm change costs at most $O(P^{960-1500})\|v\|_A$. Minimize
+$c^\top Gc/2+\delta\|Nc\|_\infty-e^\top c$. This bound gives coercivity even for singular $G$. Comparison with zero gives $\delta\|Nc\|_\infty\le P^{1920}$. At a minimizer the negative gradient of the smooth part belongs to $\delta$ times the convex hull of the active signed rows of $N$, giving the first two conditions of \eqref{eq:fitcert}.
+
+For any feasible $c$, pair \eqref{eq:fitcert} with $c$. Then $x=\|q\|_{L^2(\nu)}$ satisfies $x^2\le P^{960}x+3\delta P^{2341}/2$, so $x=O(P^{961})$. The same bound holds under $\pi$ by \eqref{eq:fitcompare}. Let $F_0$ be the Taylor polynomial of $F$ at zero through degree 280. Radial Cauchy estimates give $\|F_0\|_A\le281P^{405}\le P^{406}$ eventually and uniform error $O(P^{405-4.99\cdot281})$ on $K$. Thus
+\[
+ \begin{split}
+ |C[q]/\theta^2-F(0)|\lesssim {}&
+ P^{2341-2500}+P^{961+405-4.99\cdot281}\\
+ &+P^{2341+406-3000}+P^{406-420}=o(h^2).
+ \end{split}
+\]
+The four terms compare with $\pi(qF)$, truncate $F$, replace $\pi$ by $\nu$ and apply \eqref{eq:fitcert} to $F_0$. Complex coefficients cost a constant by conjugation symmetry of $A$.
+\end{proof}
+
+\paragraph{A singular control.}
+Suppose the gated empty measure has mass $1/4$ at each of $\pm a$, with $0<a<1$, and use $1,x,x^2$. Exact reproduction at zero is impossible since $x^2-a^2$ vanishes at both observations. With $q=2$, the error on a quadratic $v$ is
+$a^2(v(1)-2v(0)+v(-1))/2$. Thus the three evaluation rows at $-1,0,1$ give a residual certificate of cost $2a^2$. This tests the algebra of \eqref{eq:fitcert} separately from the geometry and the construction of $N$.
+
+\paragraph{Precision of the empty data.}
+The certificate can even use a positive semidefinite approximation $\widehat G$ provided
+\[
+ |c^\top(\widehat G-G)c|\le P^{-2800}\|\Phi^\top c\|_A^2
+ \quad\text{for every real }c .
+\]
+The norm comparison in the proof then costs $O(P^{960-1400})\|v\|_A$, still absorbed by $\delta$. Polarization after normalizing each polynomial gives the mixed bound up to a constant. The replacement cost becomes $O(P^{2341+406-2800})=o(h^2)$. This is an absolute accuracy requirement on a whole class of moments. No sample complexity estimate follows.
+
+\clearpage
+\paragraph{Sufficient margins for the signed comparison.}
+We spell out the extra cost in \eqref{eq:fitcompare}. Require the same stationary coefficients and cancellations as in Proposition~\ref{prop:calibrated} for unit test polynomials, with the original empty division. Before empty division remove the same scalar throughout. For the empty test require an absolute tail from order two of $O(P^{-3000})$ for products of two unit polynomials, including the constant. For the marked test retain through order four in $\theta$, with parity. Require the tail from the next allowed order $j$ bounded by $O(P^{130l+d-1500j})$ for $l$ original marks and multiplier cost $P^d$ as in Input~\ref{in:calibrate}, here assigning cost one to a unit polynomial. Include all discarded sectors and edges. Use $j=6$ except in the term with an explicit $\theta$, where $j=5$ before that factor.
+
+For the finite order-four coefficient a sufficient Gaussian calculation uses dimension $\le P^{21}$ and inverse norm $\le P^{50}$. Each Wick contraction costs at most $P^{71}$ by the nuclear norm, so allow $P^{40}$ per leg. Suppose at expansion order $a$ the tensors including bounded rim shifts have the following bounds in operator norm. For the density use fixed moment norms under $\pi$ sufficient for H\"older on the products.
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Factor & Maximum legs & Bound\\
+\midrule
+Phase correction, $a\ge1$ & $a+2$ & $P^{38a}$\\
+Density correction & $a$ & $P^{100a}$\\
+Original mark & $a+1$ & $P^{38(a+1)}$\\
+Multiplier of cost $P^d$ & $a$ & $P^{d+100a}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each order costs at most $P^{160}$ with an extra $P^{80}$ per mark and $P^d$ for the multiplier. The four order-four exponents are bounded by $960,1031,1102,1361$, respectively, using only three orders for the triple term. Division by $\theta^2$ leaves at most $O(P^{1400-4000})$. Higher tails before division are $O(P^{520-9000})$. Empty normalization changes the leading integral by $O(P^{405-3000})$. This proves \eqref{eq:fitcompare} under these margins.
+
+\paragraph{Constructing the evaluation list.}
+One explicit choice uses $m=280$, $\rho=P^{-45}$ and $R=P^{4.99}$. Take nets in $K$ and in the closed complex $\rho$-ball, each of radius $\rho/(128m)$, and a net of radius $R/(128m)$ on the circle $|\lambda|=R$. Form the products $\lambda(u+w)$ and take both real and imaginary evaluations. To verify the norm bound, normalize $\|v\|_A=1$ and take a maximizer with $|\lambda|=R$. At fixed $\lambda,u$, the polynomial in $w$ has modulus at most $(1+2/m)^m\le e^2$ on the ball of radius $(1+2/m)\rho$. This follows along each complex line by the maximum principle applied to the reversed polynomial. Rounding $u,w$ changes their sum by at most $\rho/(64m)$. Along this segment Cauchy's estimate on discs of radius $\rho/m$ bounds the change of value by $e^2/64$. At the rounded point apply the same estimate in $\lambda$, for a further change of at most $e^2/128$. The modulus remains greater than $1/\sqrt2$, proving the required factor two for the real rows.
+
+The fit uses geometry and empty moments, with no density derivatives in the measurement. Its dimension can be enormous. The uniform signed estimates, the thickened analytic chart and identification of the reference interaction still need verification on a common family.
