@@ -1,0 +1,62 @@
+\clearpage
+\renewcommand{\thesection}{AI}
+\renewcommand{\theHsection}{AI}
+\section{Which measurements survive a change of regional weights?}\label{sec:regionalweights}
+
+\subsection{Two choices of cuts on the same mesh}\label{sec:sewnbands}
+
+The uncut comparison in Section~\ref{sec:onegate} keeps the union weight. Section~\ref{sec:allcuts} instead projects separately inside each region. We first check that both schedules fit the geometry, then prove stability of the two-point measurements even for the second operation.
+
+\paragraph{Placement.}
+Put $r=p/M$. The active intercept in units of $D$ is $f(r)=(1-6r)/174$ by \eqref{eq:level}. On the late band of \eqref{eq:bands} it ranges from $5/1392$ to $13/2784$, both below $1/181$. For the separate test of Section~\ref{sec:allcuts} take
+\[
+ \rho/2\le r\le\rho,\qquad 0<\rho\le1/256
+\]
+with $\rho$ fixed and sufficiently small. Then $f(r)>1/181$ and $f(0)-f(r)\ge\rho/58$. The exact threshold $f(r)\ge1/181$ is $r\le7/1086$. Our choice leaves $\asymp M$ levels. The detectors at times $O(T)$ and the central metric correction fit before both bands.
+
+The whole suffix can be put inside any fixed fractional exit collar. Indeed in nominal mesh units $p$ is continuous with gradient bounded by $36$ on each parent by \eqref{eq:level}. The body is convex. Transferring $p$ units to the future pole reaches the exit at distance $p\sqrt{109}/32$. Choose the perturbation and its inverse with Lipschitz constants below two. The distance then lies between $p/72$ and $p$. Choose $\rho$ after fixing the collar. In active tilted time $t-c_f\cdot x$ successive levels differ by $h/29$. Require perturbations smaller than $h/116$ in this coordinate. This open condition is compatible with the finite exclusions in Section~\ref{sec:positive}. Linear interpolation preserves it, leaving the central third of every nominal strip between the perturbed graphs even at one step. Transfers among the four slots other than $p$, multiplied by the fixed color period, give three independent tangent periods within the active parent.
+
+\paragraph{Reflected rays.}
+For $1/185\le f\le1/174$ use the reflection construction of Section~\ref{sec:plane} with $e=f/(1-c_f\cdot v)$. This includes a fixed enlargement towards earlier slices. As there, $1/187<e<1/172$ and $|v'+v|<1/20$. From $|x|\le2e+|t|$ and $|t|\le1/210+|x|/100$ at the past we obtain $|t|<.005$, $|x|<.017$ and
+\[
+ |x|-|t|\ge (2-1/20)e-|t|/20>.010 .
+\]
+The forward reach through the exit is at most $(.017+.005+1/174)/.99<.030$. Thus the enlarged tests clear the emission ball. This argument concerns the nominal waves. It gives no estimate of the discrete strip forces.
+
+\paragraph{Sewing.}
+Keep the packet and union gates once each. A triangle at constant $p$ sees at most two successive regions, since every cell spans one level. Assign each original cap block by incidence and keep the compressed correction in the first region. For spin restrictions $T_j$ the regional metrics satisfy $\sum T_j^\top D_j T_j=D_s$. They are positive by the same small norm choice for the correction, which has its entire buffer in that region. Lemma~\ref{lem:sew} applies even at unit spacing. At a moving rim the past spin receives a single half weight. A common internal triangle receives both halves. Resolve the cut labels independently on the two histories and keep the original common exit. The estimates are uniform over partitions, without summing over choices of cuts.
+
+\clearpage
+\subsection{Covariance and the probe phase at arbitrary subdivision depth}\label{sec:sewnprobe}
+
+\begin{proposition}[Stability under changes of the spin cost]\label{prop:sewnprobe}
+Use the embedded positive-width family of Proposition~\ref{prop:zeroweight} with both cubes, full grid, $Y=0$, $\lambda=1$, $J=P^{4000}$, $b=c_0 L^{-55}$ and no strong rows. Keep the uncut geometry, signed conventions, sewing data and $P^{-10}$ apertures. Use Gaussian costs throughout. On each copy use the same real quadratic cost per $J$, $b\,\xi^\top A\xi/2$, on raw spin ratio errors or in the union single-owner chart. Assume uniformly
+\[
+ 0\le A\le C D_s,\qquad v^\top A v\ge c\,v^\top D_s v\quad
+ (v\in\operatorname{ran}V),\qquad c>0 ,
+\]
+where $V$ includes free terminal motions as in Section~\ref{sec:slice}. With each preparation's own empty division, \eqref{eq:covpower}, the pulse overlaps \eqref{eq:gramreal} and Theorem~\ref{th:bell} persist. The signed comparison \eqref{eq:full} also persists, with the \emph{changed} cost in the tree.
+\end{proposition}
+
+\begin{proof}
+For the regional weight let $\Pi_j$ be the $D_j$-orthogonal projection onto the regional spin motions, free on cuts and exit, fixed on the original past. Then
+\[
+ A=\sum_j T_j^\top D_j\Pi_j T_j,\qquad 0\le A\le D_s,\qquad AV=D_sV .
+\]
+Indeed every global motion restricts to a regional one. This uses no inverse bound on a regional velocity and holds for every subset of the levels in Section~\ref{sec:sewnbands}. The following proof also permits mixing of motions with their complement.
+
+The cost bound gives $\|y\|\lesssim\|A^{1/2}y\|+\operatorname{dist}(y,\operatorname{ran}V)$ by subtracting a nearest motion. In Section~\ref{sec:singularsum} this controls the spin errors unchanged. For raw coordinates add $O(\epsilon\|t\|)$ to the comparison with $B_A t$ by the local area Taylor bound and absorb it in \eqref{eq:freerigid}. The spin circle uses only the upper bound. The branch, parity and stencil tests act on the reassembled union. No cut introduces a new spin restriction or independent division.
+
+Extend $A$ to both spin lists by direct sum and by zero elsewhere. Let $N$ lift a $\D$-orthonormal basis of paired motions. In the original regular section eliminating these motions adds $b$ times the restriction of
+\[
+ A_*=A-AN(N^\top A N)^{-1}N^\top A,\qquad 0\le A_*\le A .
+\]
+The lower bound on each history gives $N^\top A N\ge cI$. For a regular vector $x$, the minimizing shift is $-N(N^\top A N)^{-1}N^\top A x$. Its norm is bounded by the spin norm of $x$ since $N$ has zero profile and the matched private variables have bounded reconstruction from spins (\prev{}, Appendix D.1). Thus $bM^3=o(1)$ preserves the $\slO(M^3)$ section bound, with profiles fixed or free. The motion block costs $O(1/b)$ to invert, giving the same bound for the fixed-profile raw inverse. Substitution into the real loss leaves the profile margin $I/4$. The analytic bounds use only bounded cost norm and local chart jets. Apply Section~\ref{sec:singularsum} with each cost's own determinant, restoring the hard cutoff by \eqref{eq:pinrest} after empty comparison.
+
+The linear readings and probe gradients kill $N$. For the full metric their inverse columns have spin norm $\slO(M^{3/2})$ by Sections~\ref{sec:thirdread} and~\ref{sec:commonloads}. Write $x_n$ for that regular solution for load $n$, $y_n$ for the new regular part and $R_b$ for the old regular inverse. Then
+\[
+ y_n=x_n-bR_b(A_*-\D)y_n,\qquad
+ m^\top(y_n-x_n)=-b x_m^\top(A_*-\D)y_n .
+\]
+Absorb the first perturbation in spin norm. Thus both same-history and opposite-history contractions change by $\slO(bM^3)=\slO(L^{-10})$. For pulses the real quadratic remains bounded, so Lemma~\ref{lem:phases} applies with its first loss test on the full past grids. This transfers both the noise and the retarded phase. The bound alone does not control the scaled fourth.
+\end{proof}
