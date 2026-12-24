@@ -86,3 +86,15 @@ Form $V=A_+(u)-T_r(u)-A_-(z_{\rm T})$ as in Section~\ref{sec:reading}. The plus 
 \]
 For the last equality the plus field seen by $g_j$ is $(L_{\rm adv}-L_{\rm ret})u$ with the trace-reversed kernels of Section~\ref{sec:experiment}. Interpolation costs $o(1)$ even for the late $O(D^2)$ current by the derivative bounds above. With $\gamma>0$ the opposite frequency in $u$ supplies $+\ii/(2k)$ from the sine kernel. For $\gamma<0$ the selected sheet and $4/\gamma$ both reverse sign. Thus the surviving restriction has exactly the measure \eqref{eq:norm}. Restoring the removed grid changes the shell norm by $O((\mu/r)^3)$. First take $f_i=g_j$. Equation~\eqref{eq:covabsorb} now gives $p^2\le C(1+p)$, so $p$ is bounded. Substitution gives \eqref{eq:covpower} for arbitrary pairs.
 \end{proof}
+
+\paragraph{Error of the full probe channel.}
+Use the pulse family in Theorem~\ref{th:bell} at fixed $T>5d/4$. Divide the reduced map by the mean squared branch norm. Its diagonal factors tend to one by \eqref{eq:twospins}. After undoing $e^{\ii\pi Z\otimes Z/4}$ it converges to entrywise multiplication by $D_{st}=\exp(-(s-t)^\top V(s-t)/2)$. Each entry projection contracts trace norm with any reference, giving full diamond norm convergence. Output normalization then costs uniformly $o(1)$.
+
+The limiting full diamond distance to the ideal phase is
+\[
+ e_T=2(1-\min_p p^\top Dp),\qquad
+ 1-e^{-2v_*}\le e_T\le 2v_*,\qquad v_*=\max_s s^\top Vs ,
+\]
+over sign probabilities $p$. Indeed, putting any input and its adjoint in opposite off-diagonal blocks reduces the norm ratio to Hermitian inputs, then to pure states by spectral decomposition. For sign probabilities $p$ the difference output on the orthogonal sign components is $\operatorname{diag}(\sqrt p)({\bf1}{\bf1}^\top-D)\operatorname{diag}(\sqrt p)$. Since $D\ge0$, this traceless matrix has at most one positive eigenvalue. Its trace norm is twice its largest eigenvalue. Nonnegative entries allow a nonnegative unit maximizing vector $w$. The products $w_s\sqrt{p_s}$ sum to at most one, giving the upper estimate by normalization. Take $w=\sqrt p$ at a minimizer for equality. By convexity average $p$ with its sign reversal, leaving a scalar quadratic.
+
+Equal mass on an opposite maximizing pair gives the lower bound. Using $1-e^{-x}\le x$ gives twice the centered variance, at most $2v_*$. After refinement let $T/d\to\infty$ at fixed $d$. In \eqref{eq:probevar} put $u=Tk$. The spatial transforms tend to one and are bounded by one, so $v_i/(d/T)^5\to I_c/180>0$ by dominated convergence. Thus $e_T\sim2v_*$ has sharp order $(d/T)^5$.
