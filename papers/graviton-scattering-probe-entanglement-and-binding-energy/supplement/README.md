@@ -3919,6 +3919,76 @@ end
 end
 ~~~
 
+## Changing the time of a finite pulse
+
+For the time comparison at the end of Appendix AJ save this block as `pulse_times.jl` and run `julia --startup-file=no --threads=1 -O1 --history-file=no --compiled-modules=existing --check-bounds=yes pulse_times.jl` with Julia 1.12.3. The 2,225 exact checks compare the doubled Gaussian with the log overlap, vary the radiative variance, verify the retarded contact and square the electric symbol before using the wave equation. In the first calculation `q` measures a small outgoing difference. At zero the pulse phase can survive even when the output rays agree. The second calculation retains the self contact discarded for disjoint probes in Section 9. The tests do not replace the uniform estimates on a growing mesh.
+
+~~~julia
+module PulseTimeCheck
+using LinearAlgebra, Test
+const Q = Rational{BigInt}
+pair(a,M,b) = sum(a .* (M*b))
+function loggram(a,b,G,W)
+    pair(a,G,b) - (conj(pair(a,W,a)) + pair(b,W,b))/2
+end
+
+@testset "Two histories with a real retarded contact" begin
+    early = Q[1,0]
+    diff = Q[0,1]
+    late = early + diff
+    for scale in Q[1,1//4,11], p in -2:2, s in (-3,-1,1,3), q in Q[0,1//8,1//71]
+        # A positive real shell weight, including a nonvacuum variance.
+        d = (scale + inv(scale))/2
+        G = [d im*q/2; -im*q/2 q^2]
+        B = Q[0 p; p s]
+        W = real.(G)-im*B
+        R = [W transpose(G); G conj.(W)]
+        @test transpose(R) == R
+        @test ishermitian(G) && det(G) == (d-1//4)*q^2 && d >= 1
+        l = vcat(late,-early)
+        z = loggram(early,late,G,W)
+        @test z == -pair(l,R,l)/2
+        @test iszero(loggram(late,late,G,W))
+        @test z == conj(loggram(late,early,G,W))
+        contact = pair(late+early,B,diff)
+        @test contact == 2p+s
+        @test 2real(z) == -q^2
+        @test 2imag(z) == contact+q
+        @test pair(late,W,late)-pair(early,W,early) == q^2-im*contact
+        if iszero(q)
+            lift = im*R*vcat(diff,zeros(Q,2))
+            @test lift == vcat(B*diff,zeros(Q,2))
+            @test z == im*contact/2
+            @test !iszero(z)
+        end
+    end
+end
+
+@testset "Electric current, wave operator and local term" begin
+    metric = Diagonal(Q[1,1,1,-1])
+    for w in -3:3, x in 0:2, z in -2:2
+        a = Q[0,0,w,-z]
+        J = a*transpose(a)/2
+        barJ = J-metric*tr(metric*J)/2
+        d = x^2+z^2-w^2
+        e = tr(metric*J*metric*barJ)
+        @test 8*e == (w^2-z^2)^2
+        @test 8*e-x^4 == d*(d-2x^2)
+        @test iszero(J*Q[x,0,z,w])
+        @test 8d*e == -w^6+(x^2+3z^2)*w^4-(2x^2+3z^2)*z^2*w^2+(x^2+z^2)*z^4
+    end
+end
+
+@testset "Scale margins" begin
+    @test (14+2//5)/3-5 == -1//5
+    @test 3*15-55 == -10
+    @test 2*(1//5) < 1
+    @test 10+24//5 < 26
+    @test 42//5 < 10
+end
+end
+~~~
+
 ## Replay
 
 Extract [controls.zip](controls.zip) into a fresh directory, preserving its layout. In the extracted `113-bulk-tensors` directory start Julia 1.12.3 with `julia --startup-file=no` and paste the following. The 98 programs run in separate processes and require only Julia and its standard libraries. The archived paths resolve all local includes.
@@ -3985,7 +4055,7 @@ julia --startup-file=no --history-file=no --compiled-modules=existing --check-bo
 
 ## Reference replay
 
-The replay on 24 December 2026 with Julia 1.12.3 passed 98,743 assertions, counting 97,775 on unchanged code and 968 for the finite phases in AJ. The 98 programs in the table accounted for 52,095. The three wave programs, five exterior programs, four companion files and 45 inline checks accounted for the remaining 46,648. Each count includes any repeated test sets run by that entry point. The two shorter program lists are subsets of the 98 and add no separate runs. Research record numbers identify provenance only. All programs and their local dependencies are in the archive.
+The replay on 24 December 2026 with Julia 1.12.3 passed 100,968 assertions, counting 98,743 on unchanged code and 2,225 for the time comparison in AJ. The 98 programs in the table accounted for 52,095. The three wave programs, five exterior programs, four companion files and 46 inline checks accounted for the remaining 48,873. Each count includes any repeated test sets run by that entry point. The two shorter program lists are subsets of the 98 and add no separate runs. Research record numbers identify provenance only. All programs and their local dependencies are in the archive.
 
 | Entry point | Passed | Research record |
 | --- | ---: | --- |
