@@ -3399,6 +3399,103 @@ end
 end
 ~~~
 
+## Which incoming waves can the preparation supply?
+
+For Appendix AI.7, extract [controls.zip](controls.zip) and put `incoming_signs.jl` beside `return_packets.jl` in `113-bulk-tensors`. Run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes incoming_signs.jl` with Julia 1.12.3. The 453 exact ray checks compare the two derivatives of the same phase using independent momentum coordinates and both roots at the past. They include bounds on the uniform margins. The remaining 27 exact checks test the longitudinal remainder and the failure of a single transmitted moment in a model with two polarizations. These finite tests do not prove uniform propagation or the spin sum.
+
+~~~julia
+module IncomingSigns
+using Test, LinearAlgebra
+include("return_packets.jl")
+
+const R = Rational{BigInt}
+const future = fill(-R(1)/174, 3)
+const past = fill(R(1)/210, 3)
+const a = R(1)/210
+square(x) = sum(abs2, x)
+
+# Both roots give the same tangential covector at the original entrance.
+function roots(p, w)
+    other = 2*dot(past,p)/(1-square(past)) - w
+    @test w*other < 0
+    @test square(p+past*other) == other^2
+    return (w, other)
+end
+
+# Reconstruct the dephased displacement from a tangent phase gradient.
+function displaced(p, w, grad)
+    v = p/w + past
+    J = I - past*v'
+    @test det(J) == 1-dot(past,v)
+    @test 99//100 < det(J) < 101//100
+    return -(J'*grad - a*v)
+end
+
+function checkray(q, w)
+    v = q/w
+    p = q-w*past
+    gd = a*v/(1-dot(past,v))
+    first, second = roots(p,w)
+    @test iszero(displaced(p,first,gd))
+    @test square(displaced(p,second,gd)) > (9//1000)^2
+    for f in R[1//185, 1//181, (1-6//256)/174, 1//174]
+        r = ReturnPackets.ray(q,w,future,past,f,a)
+        k = r.k - r.w*past
+        wgrad = r.vr/(1-dot(past,r.vr))
+        # Differentiate the reflected phase in the *past* momentum,
+        # independently of the incident-momentum derivative in ray().
+        grad = a*wgrad + 2f*((1-dot(future,past))*wgrad-future)/(1-square(future))
+        @test r.dp'*grad == r.phasegrad
+        @test grad == -r.x
+        for root in roots(k,r.w)
+            y = displaced(k,root,grad)
+            @test y == r.x - r.tp*(k/root + past)
+            @test square(y) > (1//100)^2
+        end
+    end
+end
+
+@testset "Tangential inverse on both signs" begin
+    for (i,j) in ((0,0),(1,-2),(2,2),(-4,1)), sign in (-1,1)
+        checkray(R[2i,2j,i^2+j^2-1], sign*R(i^2+j^2+1))
+    end
+    delta = 1//100
+    @test (2-4delta)*a/(1+delta) > 9//1000
+    @test (2-1//20)/187 - (1//200)/20 > 1//100
+    @test 3*(1//65536)^2 < (1//500)^2
+    @test 1//100 - 2//1000 > 2//1000
+    @test (17//1000+5//1000+1//174)/(1-delta) < 3//100
+end
+
+# Test the constraint bound without diagonalizing a normal operator.
+J(x) = x - tr(x)*I
+function screen(x, n)
+    P = I - n*n'
+    y = P*x*P
+    y - tr(y)*P/2
+end
+@testset "Constraint remainder and the two transmitted tests" begin
+    for s in -3:3
+        n = R[2s, 0, s^2-1]/(1+s^2)
+        X = [complex(R(i*j+s), R(i+j-s)) for i=1:3,j=1:3]
+        B = X-screen(X,n)-dot(n,X*n)*(n*n')
+        @test square(B) <= 2*square(J(X)*n)
+        @test iszero(screen(B,n))
+        @test iszero(dot(n,B*n))
+    end
+    z = R[1 0; 0 1]
+    # Slope s on one history and t on the other, intercepts i*s and -i*t.
+    for sign in (-1,1)
+        C = [z -z; z -sign*z]
+        A, B = C[1:2,:], C[3:4,:]
+        @test det(C) == (sign == -1 ? 4 : 0)
+        @test (A == B) == (sign == 1)
+        @test A*A' == B*B' == 2z
+    end
+end
+end
+~~~
+
 ## Replay
 
 Extract [controls.zip](controls.zip) into a fresh directory, preserving its layout. In the extracted `113-bulk-tensors` directory start Julia 1.12.3 with `julia --startup-file=no` and paste the following. The 98 programs run in separate processes and require only Julia and its standard libraries. The archived paths resolve all local includes.
@@ -3465,7 +3562,7 @@ julia --startup-file=no --history-file=no --compiled-modules=existing --check-bo
 
 ## Reference replay
 
-The replay on 24 December 2026 with Julia 1.12.3 passed 93,286 assertions, counting 93,018 on unchanged code from previous replays and 268 for the strain and exchange estimates in Appendix AI. The 98 programs in the table accounted for 52,095. The three wave programs, five exterior programs, four companion files and 37 inline checks accounted for the remaining 41,191. Each count includes any repeated test sets run by that entry point. The two shorter program lists are subsets of the 98 and add no separate runs. Research record numbers identify provenance only. All programs and their local dependencies are in the archive.
+The replay on 24 December 2026 with Julia 1.12.3 passed 93,766 assertions, counting 93,286 on unchanged code from previous replays and 480 for the incoming wave tests in AI.7. The 98 programs in the table accounted for 52,095. The three wave programs, five exterior programs, four companion files and 38 inline checks accounted for the remaining 41,671. Each count includes any repeated test sets run by that entry point. The two shorter program lists are subsets of the 98 and add no separate runs. Research record numbers identify provenance only. All programs and their local dependencies are in the archive.
 
 | Entry point | Passed | Research record |
 | --- | ---: | --- |
