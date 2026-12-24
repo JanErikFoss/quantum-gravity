@@ -3,20 +3,13 @@
 \renewcommand{\theHsection}{AG}
 \section{Separating preparation from scattering}\label{sec:bandphase}
 
-How much of the interaction can the incident state supply? Even a phase tending uniformly to zero can cancel the entire Einstein response on four separated momentum patches. A reference preparation lets us test for this contribution with the late detectors off.
+A reference lets us test how much of the Einstein response comes from the preparation.
 
 \paragraph{Change only the preparation.}
-Keep the hypotheses and source settings $u,v$ of Theorem~\ref{th:jointreturn}. For preparation $p$ multiply the integrand in \eqref{eq:state}, including for the vacuum, by
-\[
- \exp(\varepsilon D_p(d)),\qquad D_p(d)\in\ii\mathbb R\quad(d\ \text{real}),\qquad D_0=0.
-\]
-Allow polynomials of degree at most four with complex multilinear coefficient norms at most $CL$ on the Euclidean profile space. Use the conjugate multiplier on the bra. On the whole profile ball the change of multiplier is $O(\varepsilon LP^{20})$.
+Keep Theorem~\ref{th:jointreturn} at fixed $u,v$. Multiply the integrand in \eqref{eq:state}, even for the vacuum, by $\exp(\varepsilon D_p(d))$ on the ket and its conjugate on the bra. Take $D_0=0$. Use imaginary polynomials on real profiles of degree at most four with complex multilinear coefficient norms $\le CL$ in Euclidean norm. The multiplier changes by $O(\varepsilon LP^{20})$ on the profile ball.
 
-Write $S_{pr}$ for the connected fourth of \eqref{eq:moment} with ket preparation $p$ and bra preparation $r$ at the fixed sources. For $B_{pr}$ remove the late marks and insert $\overline{\ell_{C_3}},\overline{\ell_{C_4}}$ together on the bra or the \emph{ket profile}. Keep the two incident ket marks. Use the same choice for both calibration returns. Take each log derivative on the actual finite overlap. Put
-\[
- \Gamma(D)=D^{(4)}[\ii q_{A_1},\ii q_{A_2},-\ii\bar q_{C_3},-\ii\bar q_{C_4}]
-\]
-using the full fourth differential and the adjoint synthesis of Section~\ref{sec:joint}.
+Let $S_{pr}$ denote the connected fourth of \eqref{eq:moment} with ket $p$ and bra $r$. For $B_{pr}$ keep both incident ket marks, replacing the late marks by $\overline{\ell_{C_3}},\overline{\ell_{C_4}}$ together on the bra or together on the ket profile. Keep this choice fixed. Take log derivatives at finite mesh. Use Section~\ref{sec:joint} and the full differential
+$\Gamma(D)=D^{(4)}[\ii q_{A_1},\ii q_{A_2},-\ii\bar q_{C_3},-\ii\bar q_{C_4}]$.
 
 \begin{result}[Calibration of the incident phase]\label{th:bandphase}
 In units of the original empty norm the unmarked output at each setting changes by $O(R^{-2})=o(\delta_*)$ in norm. The covariance and driven limits persist, while
@@ -28,14 +21,16 @@ Thus $(S_{pp}-B_{p0}+B_{pp})/\varepsilon\to\E$. Also $B_{pp}-B_{00}=o(\varepsilo
 \end{result}
 
 \paragraph{Real comparison and vector norm.}
-The multiplier has modulus one and is constant at fixed real profiles. Keep it exact through the first completion in Appendix~\ref{sec:jointreturn}. In the profile expansion it enters at order two in $J^{-1/2}$. At generating radius $R=P^{a-280}$ it costs $O(h^2LP^{20-560})$ on the cutoff and $O(h^2LP^{340-560})$ on the enlarged $P^{85}$ ball. Degree four fits the allowance of six. Clamped lifts leave the profiles unchanged. The larger $P^{91}$ ball at radius $P^{a-310}$ in the terminal comparison also suffices.
+Keep the unit multiplier exact at fixed real profiles through the first completion in Appendix~\ref{sec:jointreturn}. It enters at order two in $J^{-1/2}$. At radius $R=P^{a-280}$ it costs $O(h^2LP^{20-560})$ on the cutoff and $O(h^2LP^{340-560})$ on the enlarged $P^{85}$ ball. Degree four fits the allowance of six. Clamped lifts fix profiles. The terminal $P^{91}$ ball at radius $P^{a-310}$ also suffices.
 
-Use one nominal denominator in the four overlaps giving the squared norm of the difference. Through order three their expansions are affine in the two added polynomials since two insertions first occur at order four. These terms cancel. Keeping one further order in the homogeneous estimate of Appendix~\ref{sec:jointreturn} therefore leaves $O(R^{-4})$. This also controls the change of empty norm. For the ordinary second and third derivatives the change starts at order two and costs $O(R^{-2})$ by the same completed polynomial estimate. Even $(\sqrt J/h)R^{-2}=o(1)$.
+Use one nominal denominator for the four overlaps in the squared norm of the difference. Through order three their expansions are affine in the two added polynomials. These terms cancel. The homogeneous remainder is $O(R^{-4})$. Ordinary second and third derivatives change by $O(R^{-2})$ by the same estimate and $(\sqrt J/h)R^{-2}=o(1)$.
 
 \paragraph{Moving the two calibration marks.}
-Repeat the sine test of Section~\ref{sec:phaseexit} on the uncharged reciprocal of any unit profile load. Real work still bounds the loss and both profiles. All equations off the profiles are homogeneous. After the two resets the common test through the exit has zero profile, so its applied work still vanishes. The same bounded strip work and $\sqrt h$ rescaling give
-$|q_A^\top(d_+-d_-)|+|\bar q_A^\top(d_+-d_-)|\slk\sqrt h$
-for the response profiles and fixed annular $A$. This controls only the indicated projections.
+Apply the uncharged section inverse to any unit load $e$ on the two profiles. Real work bounds the loss and both response profiles $d_\pm$. We need
+$|f^\top(d_+-d_-)|\slk\eta=h\sqrt D$
+for $f=q_A,\bar q_A$. First eliminate the direct moments as in Sections~\ref{sec:exitpivot}--\ref{sec:exitwaves}. The nonprofile equations remain homogeneous. The common exit and strain tests have zero profile. In the direct slope test the matched trial $V_g$ now adds $g^\top e$ on its copy to the reset work. This is bounded on the fixed annulus, as is the paired lift work by Section~\ref{sec:phaseexit}. After rescaling it still costs $\slO(\sqrt h)$. Thus the two constraints and definite normal flux bound both direct moments by $\slO(L^{-13/2})$.
+
+Now repeat the sine test of Section~\ref{sec:phaseexit}. Its trace vanishes, so the direct intercept bounds the transition on its derivative data. Off the strip pay $h\sqrt M$, on the strip $h^{3/2}Q^{3/2}$, with remaining flux error $\slO(\eta Q^{3/2}h\sqrt M)$. Multiplication by $\sqrt h$ gives the claim since interpolation costs $\slO(h^2\sqrt D(1+\sqrt{Q/T}))=o(\eta)$ and the reflected sheet misses the currents. Each choice of frequency reads half the corresponding projection by the real quadrature.
 
 \clearpage
 \paragraph{The four directions.}
@@ -52,7 +47,7 @@ to the log up to a constant and $O(R^{-3})=o(\varepsilon)$. Four derivatives exh
  \bar\ell_C\ \text{on either side}&-\ii\bar q_C&-\ii\bar q_C
 \end{array}
 \]
-Rows one and two use Section~\ref{sec:phasefour}, with profile errors $\slO(\eta+h+L^{-47/2})$. History exchange and conjugation give the bra case of the last row. By transpose symmetry the preceding difference estimate bounds the full profile change on moving the mark. Restoring $bD_z$ costs $\slO(bM^3)$ by the resolvent identity, since either unit profile load costs $\slO(M^{3/2})$ in spin norm by real work and the section estimate. Thus the total change is $\slO(\sqrt h+bM^3)=o(L^{-1})$.
+Rows one and two use Section~\ref{sec:phasefour} with errors $\slO(\eta+h+L^{-47/2})$. Exchange and conjugation give the last row on the bra. By transpose symmetry the preceding estimate bounds the profile change on moving the mark by $\slO(\eta)$. Real work on this difference bounds its loss square root by $\slO(\sqrt\eta)$. The proof of Lemma~\ref{lem:gridreset} gives spin norm $\slO(M^{3/2}\sqrt\eta)$ since private equations and weak tests exclude profiles. Restoring $bD_z$ changes loss vectors by $\slO(bM^3\sqrt\eta)=o(\eta)$ by \eqref{eq:resolvent}.
 
 Only the ket contributes to the change in $S$. In $B$ the two polynomials receive the same directions and subtract, giving \eqref{eq:bandphase} separately for each choice. Do not mix baselines. For bra readings in Section~\ref{sec:revfour} reverse signs before conjugation. The reference diagonal cancels on reversing the first mark. An error common to both preparations escapes calibration.
 
@@ -81,7 +76,7 @@ Continue $U,\bar U$ by their coefficients. At $\ii q_A$ they give $(A,0)$ and at
 \clearpage
 \subsection{Which changes on the past boundary are harmless?}\label{sec:fourray}
 
-A phase on the physical boundary data faces a spatial restriction absent from the construction above. Keep the preparation of Theorem~\ref{th:jointreturn} and choose disjoint neighborhoods of the four backward ray sets on the past surface in coordinates divided by $D$. Require disjoint closures inside the active facet with the stated crop margins.
+Keep Theorem~\ref{th:jointreturn}. In coordinates divided by $D$ choose neighborhoods of the four backward ray sets with disjoint closures inside the active past facet and the stated crop margins.
 
 Let $w$ collect the past spin fluctuations $\sqrt J(j/J-s_0)$ about the flat ratios and the linear samples of Section~\ref{sec:experiment} before division by $\sqrt J$, including center shifts. Locate each entry at its site or star. Multiply the ket by $\exp(\ii J\phi(w/\sqrt J))$ and conjugate on the bra. Take $\phi$ real on the real domain, analytic on a fixed complex two-norm ball with $|\phi(z)|\le C\|z\|^4$ there. For $T=\phi^{(4)}(0)$ assume the absolute coefficient sum with \emph{any} one index fixed is uniformly bounded.
 
@@ -90,20 +85,23 @@ If no nonzero entry of $T$ has one site in each neighborhood, the change in $K_4
 \end{proposition}
 
 \paragraph{Spin sum.}
-First test the spin centers as in Section~\ref{sec:singularsum}. On the surviving ramps $\|w\|=O(P^{100})$ since the center shifts fit $P^9$. The one-slot circle and $P^{22}$ steps change a component by $O(P^{-27}+P^{22}/\sqrt J)$. Thus the new exponent costs $O(P^{400}/J)$ there. Keep it with the analytic factors. The real tail and character tests persist.
+First test the joint norm of the spin center errors as in Section~\ref{sec:singularsum}. On the surviving ramps $\|w\|=O(P^{100})$ since the center shifts fit $P^9$. The one-slot circle and $P^{22}$ steps change a component by $O(P^{-27}+P^{22}/\sqrt J)$. Thus the new exponent costs $O(P^{400}/J)$ there. Keep it with the analytic factors. The real tail and character tests persist.
 
 At the raw and completed radii of Section~\ref{sec:protected} and Appendix~\ref{sec:jointreturn} the costs are respectively $O(P^{4\cdot204+400}/J)$ and $O(P^{4\cdot85-560})$. The terminal comparison fits $O(P^{4\cdot91-620})$. A term of degree $k$ starts at order $k-2$ and $k\le3(k-2)$. Developments fix the past and have zero profiles. Thus only the translated quartic enters the change through order two. After scaling we get $\ii h^{-2}T[w_1,w_2,w_3,w_4]$ on the ket minus the corresponding bra term, up to $O(P^{-50})$. Here $w_i$ are the past data of the original inverse columns.
 
 \paragraph{Ray estimates.}
-On either history write $w_i=p_i+e_i$, retaining the smooth prediction in its neighborhood. Outside it the tail is rapid by the phase gradient. The fixed-band tilted slice bound and angular stationary phase at distance comparable to $D$ give
+On either copy write $w_i=p_i+e_i$ with $p_i$ the smooth prediction in its neighborhood. The tail is rapid by clearance. The tilted slice bound and angular stationary phase at distance comparable to $D$ give $\|p_i\|_2\slk h^{-1/2}=L^7$, $\|p_i\|_\infty\slk h/D$. Both angular stationary points are nondegenerate. Sampling contributes $h$ and counting $h^{-3/2}$.
+
+Matched trials attain their spin centers. The loss estimate bounds profile and center errors by $\slO(\eta)$. Unit profiles cost $\slO(L^{36/5})$ in sample two-norm by Lemma~\ref{lem:gridreset}. In supremum use $\slO(hQ^{3/2}/\sqrt\mu)$ on annuli by Fourier support and the slice bound, $O(h\mu)$ on the grid by rescaled Sobolev. Hence
+$\|e_i\|_2\slk L^{-63/10}$ and $\|e_i\|_\infty\slk L^{-27/2}$.
+Weighted Cauchy--Schwarz with $|T_{ijkl}|$ costs two chosen two-norms times two suprema by the absolute sums. After division by $h^2$ one error in two-norm costs $\slO(L^{-63/10+7-2})$, two or more cost $\slO(L^{-58/5})$ using two error two-norms. The pure prediction term vanishes under the support condition.
+
+\paragraph{Calibration without the support condition.}
+Allow these phases alongside $D_p$ with $\phi_0=0$. In \eqref{eq:bandphase} replace $\Gamma(D_p-D_r)$ by
 \[
- \|p_i\|_2\slk h^{-1/2}=L^7,\qquad \|p_i\|_\infty\slk h/D .
+ \Gamma(D_p-D_r)+\ii h^{-2}(T_p-T_r)[p_1,p_2,p_3,p_4].
 \]
-Indeed the two angular stationary points are nondegenerate. The sample factor is $h$ and the counting cost $h^{-3/2}$. Matched trials attain their spin centers. The loss estimate above bounds both profile and center errors by $\slO(\eta)$. For unit profile norm the sample two-norm costs $\slO(L^{36/5})$ by Lemma~\ref{lem:gridreset}. Its supremum is bounded. On the annuli use $O_{\rm sl}(h Q^{3/2}/\sqrt\mu)$ by Fourier support and the slice bound, and on the grid $O(h\mu)$ by rescaled Sobolev. Hence
-\[
- \|e_i\|_2\slk L^{-63/10},\qquad \|e_i\|_\infty\slk L^{-27/2}.
-\]
-The pure prediction term is absent. Cauchy--Schwarz with weights $|T_{ijkl}|$ bounds each term by two chosen two-norms and two suprema times a constant. With one error take its two-norm and one prediction two-norm. After division by $h^2$ this costs $\slO(L^{-63/10+7-2})$. With two or more errors use two error two-norms, giving $\slO(L^{-58/5})$. The cubic case needs the response to a pair of waves.
+In the table above each nonzero entry gives the same past prediction on its indicated copies. Use the unit resonant switch integral and rapid opposite sheet on dividing the trials of Section~\ref{sec:experiment} by $\ii$. Moving a mark adds center error $\slO(\sqrt\eta)$ and profile sampling error $\slO(L^{36/5}\eta)$ in two-norm. Put every moved error in two-norm. Thus the same error bound holds. Only the ket contributes for $S$, both copies with opposite signs for $B$. The vector and lower estimates persist since both perturbations start at order two. Require absolute $o(\varepsilon)$ accuracy in connected readings even if the displayed term grows.
 
 \clearpage
 \subsection{Can a cubic phase act through an intermediate wave?}\label{sec:cubiccap}
@@ -204,3 +202,62 @@ Act by $V$ on $d_x-\ii d_y$ and leave the grid fixed. This defines $O$. Its comp
 
 \paragraph{Where the phase acts matters.}
 If an additional unknown phase $H$ of the same class follows the reflection, the effective polynomials are $H+D$ and $H+D\circ O$. Both readings retain $\Gamma(H)$ up to $o(1)$ in interaction units. The phase constructed for Theorem~\ref{th:bandphase} with $z=-1$ can still cancel the signal. This control presupposes access to the coefficients at the stated stage and accuracy $o(\varepsilon)$ in the connected fourths.
+
+\clearpage
+\subsection{Cancelling the signal with the past spins alone}\label{sec:spinphase}
+
+There is a stronger ambiguity than the one in Theorem~\ref{th:bandphase}. With the hypotheses of Section~\ref{sec:fourray} apart from the support restriction, on suitable patches for each fixed $z\in\mathbb C$, a single diagonal unitary on incoming spins gives
+\[
+ S_{pp}/\varepsilon\longrightarrow (1+z)\E,\qquad
+ \|U_L-I\|_{\rm op}\longrightarrow0 .
+\]
+This holds for every fixed smooth quartet there. All incoming inner products are preserved exactly. The unitary acts after synthesis, beyond the reach of Proposition~\ref{prop:reflection}. It uses the target kernel, the mesh and a choice of origin. We give no local mechanism producing it.
+
+\paragraph{Reading both polarizations.}
+Repeat two faces of one past tetrahedron on the active period lattice. For spatial edge matrix $E_\alpha$, full spacelike Gram matrix $g_\alpha$ and area $a_\alpha$ in mesh units, differentiating $\sqrt{\det g_\alpha}/2$ on a spatial tensor $X$ gives
+\[
+ R_\alpha:X,\qquad R_\alpha=(a_\alpha/2)E_\alpha g_\alpha^{-1}E_\alpha^\top .
+\]
+The projected tetrahedron is nondegenerate by spacelikeness. Choose two distinct nonorthogonal face normals among its four. The traceless parts of the two positive rank-two responses are independent. Indeed $R_2=cR_1+dI$ would force equal kernels for $c>0$ and orthogonal kernels for $c<0$.
+
+Their restrictions to transverse traceless tensors are independent for generic directions. Otherwise diagonalize $R_1$ and test along each axis. Unequal eigenvalues in the remaining plane force the corresponding off-diagonal entry of $R_2$ to vanish. Diagonalize within the equal blocks. On the plane normal to $(1,1,1)$ only scalar diagonal matrices have scalar compression, by testing the three coordinate differences. This contradicts independence. The exceptional set thus has empty interior by analyticity. Rotate the boosted quartet of Section~\ref{sec:experiment} to miss it and shrink the patches to retain a uniform inverse. The dot products there and $|c_p|<1/100$ also separate the four images under $k(q)=q-s|q|c_p$ and their negatives.
+
+\paragraph{Inverting the tilted samples.}
+At nominal period nodes $x_m$ use the actual face responses above. The positive spin prediction is $hR_\alpha:f_A(x_m,t_m)$ from \eqref{eq:incident} and \eqref{eq:planes}. Edge averaging and shifts of size $O(h)$ cost $O(\sqrt h)$ in counting norm by $h^2$ times the tilted slice derivative bound $O(h^{-3/2})$. For $C$ take the conjugate prediction. For spatial period volume $v$ in mesh units, apply to each type, extended by zero off the active patch,
+\[
+ u\longmapsto \frac{|\det k'(q)|}{\rho(q)}e^{-\ii s|q|D/210}\,
+ v h^2\sum_m u_{\alpha m} e^{-\ii k(q)\cdot x_m}.
+\]
+Invert the two rows on patch $i$, then project in \eqref{eq:norm} onto finite lists of smooth orthonormal modes as specified below. Denote this map by $F_i$. Parseval gives $\|F_i\|\le C\sqrt h$. The omitted tail is rapid by clearance. No reciprocal shift meets the fixed bands for small $h$. Thus Fourier inversion recovers the positive label on its patch in free norm and gives zero in the limit on the other patches and on conjugates.
+
+\paragraph{A real phase.}
+For real $u=j/J-s_0$ use $\phi_L(u)=2h^2\operatorname{Re}[-\ii z\,\E(F_1u,F_2u;F_3u,F_4u)]$. By the pair bound above its quartic norm is $O(h^4)$. Multiply by $e^{\ii J\phi_L}$ for $\|\sqrt J u\|\le P^{101}$ and by one outside. The operator change is $O(h^4 P^{404}/J)$. Before differencing, remove this cutoff by the real Gaussian tail since $\|\sqrt J u\|=O(P^{100})$ on the ramps of Section~\ref{sec:fourray}. Continue the polynomial by coefficients. Only one ordering survives, with conjugation in the last two slots. Thus $\ii h^{-2}T[p_1,p_2,p_3,p_4]\to z\E$ without a factorial. We verify the absolute sums next.
+
+\clearpage
+\subsection{How much coupling between rays can the measurement tolerate?}\label{sec:translatedrays}
+
+Use Section~\ref{sec:fourray} with a phase starting at fourth order on the past data alone. Keep the full absolute sums bounded. Write $\tau_L$ for their maximum with one index fixed when restricted to entries meeting all four neighborhoods. The critical size for one quartet is
+\[
+ r_L=hD^2\asymp L^{-12}.
+\]
+If $\tau_L=o(r_L)$ the original limit holds. At $\tau_L=O(r_L)$ even a nonzero response can be cancelled, but an average over translations recovers it. Any diverging factor above this budget permits cancellation on whole patches. The examples use Section~\ref{sec:spinphase}.
+
+\paragraph{A shell estimate without slack.}
+Translate all four positive labels, including $C_3,C_4$, by $e^{-\ii q\cdot X}$. Keep the apparatus, sources and phase fixed. The momentum delta preserves $\E$. On the ray regions put $r=|x|\asymp D$, $u=x/r$, $d=r+t$ at the nominal past time $t<0$. For each fixed $X$ the predictions obey
+\[
+ |p_i(X)|\le C(h/D)(1+|d-u\cdot X|)^{-4}+O_X(h/D^2)
+\]
+with $C$ independent of $X$. In \eqref{eq:incident} take the polar axis along $x-X$. The azimuthal average is smooth in the cosine up to both ends by Taylor expansion in the transverse coordinates. Integrate twice by parts in the cosine. The first boundary terms gain $1/|x-X|$ and arbitrary radial decay in $\big||x-X|\pm t\big|$ by integration by parts on the annulus. Expand $|x-X|=r-u\cdot X+O_X(D^{-1})$. Local averages and shifts of order $h$ preserve the bound.
+
+Each unit interval of $d$ contains $O(h^{-3}D^2)$ sites by $1+c_p\cdot u$ bounded below. Thus the two-norm is $O_X(h^{-1/2})$ and the remainder gains $D^{-1/2}$ even over the whole volume. Weighted Cauchy--Schwarz as in Section~\ref{sec:fourray} bounds the scaled change at zero translation by $C\tau_L/r_L+o(1)$. At bounded ratio we may discard the remainders for each fixed $X$.
+
+\paragraph{A translation test.}
+Take a plane with orthonormal basis $e_1,e_2$ such that the projections of the first two ray directions are uniformly independent. Use the span of two nonparallel central rays and shrink the neighborhoods if necessary. For $G_n=\{i e_1+j e_2:i,j\in\mathbb Z,\ |i|,|j|\le n\}$ and $\tau_L=O(r_L)$,
+\[
+ \limsup_{L\to\infty}\frac1{|G_n|}\sum_{X\in G_n}
+ \left|S_{pp}(X)/\varepsilon-\E\right|\le C/n .
+\]
+Indeed for any tuple of sites the first two offsets $d_i-u_i\cdot X$ sweep a uniformly separated plane lattice. The sum of the product of their two weights with exponent $-2$ is bounded by packing in unit squares. Retain $(1+(|d_1|-2n)_+)^{-2}$ from the first weight. Sum the absolute row there and then its shells. Before averaging the bound is $C h^{-2}(h/D)^4 \tau_L n h^{-3}D^2$. Average the connected readings at each mesh. Take refinement first, then $n\to\infty$.
+
+\paragraph{Sharpness.}
+Each fixed mode row $f$ of $F_i$ is $h^2$ times a smooth annular wave. The same estimate gives $\|f\|_\infty\le C_f h^2/D$ and $\|f\|_1\le C_f D/h$, counting both shells. At $|x|\ll D$ integrate radially. The $O(D^{-2})$ wave remainder fits by volume. Each mode tuple thus costs at most a constant times $h^2(h^2/D)(D/h)^3=r_L$ times the four $C_f$. Choose $z=-1$ and project onto the four normalized labels for cancellation on one quartet. For all tests and any $g_L\to\infty$ take initial segments of smooth compactly supported complete bases so slowly that $(\sum C_f)^4\le\min(g_L,\log L)$. The projections still converge strongly. The full sums vanish and are $O(g_L r_L)$. Conversely, a common nonzero shift on all fixed translates requires $\tau_L/r_L\to\infty$ by the grid bound on every bounded subsequence.
