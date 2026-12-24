@@ -3552,6 +3552,69 @@ end
 end
 ~~~
 
+## Recovering both moments from a finite collar
+
+Paste this block in a fresh Julia session. In the half-line example a nonzero solution is invisible to the first loss row. Two rows at different depths recover the tail, with both signs of the flux. The sampling checks use an oblique period basis and rational points on the unit circle to test the difference identity. These examples illustrate the proof of R.4. They do not determine the number of layers needed on any particular triangulation.
+
+~~~julia
+module FiniteCollarCheck
+using LinearAlgebra, Test
+const R = Rational{BigInt}
+const Z = Complex{R}
+
+@testset "What a finite set of loss rows determines" begin
+    # H = i G D'D + L'L. Each component is observed at a different depth.
+    for sg in (-1,1), m in (1,3,9), k in (0,1,2)
+        G = sg*R[2 k; k -1]
+        for start in (Z[1,0], Z[0,1], Z[2-im,1+im])
+            # Solve the half-line recurrence from the initial value.
+            x = [start]
+            v = zero(start)
+            for n in 0:m+2
+                l = [(n==0)*x[end][1], (n==m)*x[end][2]]
+                v -= im*(G\l)
+                push!(x,x[end]+v)
+            end
+            p,q = x[1][1],x[m+1][2]
+            # Reconstruct the tail solely from the two losses.
+            b = -im*(G\Z[p,q])
+            a = Z[p-im*m*inv(G)[1,1]*p,q] - m*b
+            @test all(x[n+1] == a+n*b for n in m:m+3)
+            @test imag(dot(b,G*a)) == abs2(p)+abs2(q) > 0
+            @test iszero(p) == iszero(start[1])
+            if iszero(p)
+                @test !iszero(b)  # first loss alone misses this solution
+            end
+        end
+    end
+end
+
+@testset "Oblique sampling, both sheets and the difference multiplier" begin
+    E = R[1 1 0; 0 1 -1; 0 0 1]
+    c = R[1,-2,2]/400
+    for q in (R[1,0,0], R[2,3,-6]/7, R[-2,1,2]/3), sg in (-1,1), j in 3:12
+        p = q+sg*c
+        t = inv(R(2)^j)
+        u = t*transpose(E)*p
+        @test dot(q,q)==1 && dot(c,c)<1//10000
+        @test t^2*(99//100)^2 <= sum(abs2,inv(E))*dot(u,u)
+        @test dot(u,u) < 1
+        # The exact unit-circle test uses a rational half-angle parameter.
+        z = (1 .+ im*u)./(1 .- im*u)
+        @test 2dot(u,u) <= sum(abs2,z.-1) <= 4dot(u,u)
+        for r in z
+            w = Z[0,1+im,-2,3,0]
+            @test sum(diff(w).*r.^(0:3)) == (inv(r)-1)*sum(w.*r.^(0:4))
+        end
+    end
+    h,Q = -14//1,37//5
+    @test 3(h+Q)/2 == -99//10
+    @test 3(h+Q)/2 + h-(h+Q) == h+(h+Q)/2 < h
+    @test 3h/2 < h < h+15//2
+end
+end
+~~~
+
 ## Replay
 
 Extract [controls.zip](controls.zip) into a fresh directory, preserving its layout. In the extracted `113-bulk-tensors` directory start Julia 1.12.3 with `julia --startup-file=no` and paste the following. The 98 programs run in separate processes and require only Julia and its standard libraries. The archived paths resolve all local includes.
@@ -3618,7 +3681,7 @@ julia --startup-file=no --history-file=no --compiled-modules=existing --check-bo
 
 ## Reference replay
 
-The replay on 24 December 2026 with Julia 1.12.3 passed 94,326 assertions, counting 93,766 on unchanged code and 560 for the normal flux in R.4. The 98 programs in the table accounted for 52,095. The three wave programs, five exterior programs, four companion files and 39 inline checks accounted for the remaining 42,231. Each count includes any repeated test sets run by that entry point. The two shorter program lists are subsets of the 98 and add no separate runs. Research record numbers identify provenance only. All programs and their local dependencies are in the archive.
+The replay on 24 December 2026 with Julia 1.12.3 passed 94,929 assertions, counting 94,326 on unchanged code and 603 for the finite collar in R.4. The 98 programs in the table accounted for 52,095. The three wave programs, five exterior programs, four companion files and 40 inline checks accounted for the remaining 42,834. Each count includes any repeated test sets run by that entry point. The two shorter program lists are subsets of the 98 and add no separate runs. Research record numbers identify provenance only. All programs and their local dependencies are in the archive.
 
 | Entry point | Passed | Research record |
 | --- | ---: | --- |
