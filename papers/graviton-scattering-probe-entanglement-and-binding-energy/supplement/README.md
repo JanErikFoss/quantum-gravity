@@ -15,7 +15,7 @@ For Appendix R use the same loop with these thirteen entries (6,461 assertions, 
 <details>
 <summary>Check the exit flux, paired signs, affine moments and cut powers in Appendix R (59 assertions)</summary>
 
-Run this block in Julia 1.12.3. The matrices are finite examples with positive imaginary part. The two negative controls drop a transmitted test or give the histories identical signs. Each leaves a common nonzero mode. The normal equation for the spin foam and its uniform estimates require the proof on pages 91–100.
+Run this block in Julia 1.12.3. The matrices are finite examples with positive imaginary part. The two negative controls drop a transmitted test or give the histories identical signs. Each leaves a common nonzero mode. The normal equation for the spin foam and its uniform estimates require the proof on pages 92–101.
 
 ```julia
 using LinearAlgebra, Test
@@ -345,6 +345,53 @@ The [change of constraint](slice_transfer.jl) in Appendix AB.4 uses research rev
 The [calibration file](calibration_checks.jl) extracts the two relevant test sets from `broad_pair_check.jl` and helpers from `empty_exit_recovery.jl` at research revision `10da8fb54c5474c9e2474818bb170d8b3b1e1093` (R2958 and R2961). The archive preserves sources from `experiments/113-bulk-tensors` at research revision `5c6aa6a78fd3576881f7fa73594f5c69fddcd322` (R2980–R2984). Both are supplied here independently of that checkout.
 
 For Appendix AC start with `shell_cut.jl` and `transverse_cut.jl` for the cut and the seven controls. Follow `length_cut.jl` for the quotient by length variations. Use `exterior_separation.jl` and `stationary_exterior_jets.jl` for the fifteen exterior phases, in the order used by the tests. Use `exterior_filter.jl` for the continuous support test. Its polynomial examples check the action of the operator. The required support inequality for a physical placement integral is open. The last test uses `placement_boundary.jl` to distinguish the projected inverse from the weight of the full determinant. The modular calculations work at both signs of 37/100 and prime 1000003. They test algebraic nonvanishing on the indicated chart under valid specialization. They do not determine a real integration cycle, choose determinant phases or exclude other placements. The calibration tests check finite identities. The uniform signed estimates and common preparation hypotheses in AB.4 require analytical control.
+
+## Scattering angle check for Appendix G.1
+
+Extract [controls.zip](controls.zip) as under Replay. In its `113-bulk-tensors` directory save the following as `scattering_angles_check.jl` and run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes scattering_angles_check.jl` in a fresh process. The 150 rational checks compare the unreduced four-dimensional action with the scalar calculation for three angles, two frames and each sign of γ. The two calculations share the total. The contact can change. The archive contains the original vertex code used here. The block is R3014 at research revision `1719514ee59ea17c41152365f0de539d234795dc`.
+
+~~~julia
+using LinearAlgebra, Test
+include("four_waves.jl")
+using .FourWaves
+@testset "Einstein tree in and outside the centre of momentum" begin
+    Q = Rational{BigInt}
+    x,y,z,t = eachcol(Matrix{Q}(I,4,4))
+    g = Diagonal([1,1,1,-1])
+    for (c,r) in ((0,1),(3//5,4//5),(-5//13,12//13)),
+            s in (-1,1), (u,b) in ((0,1),(3//4,5//4))
+        m = c*x+r*y
+        w = c*y-r*x
+        sig = (s,s,-s,-s)
+        d = [x,-x,m,-m]
+        k = [d[i]+sig[i]*(u*z-b*t) for i in 1:4]
+        h = map(1:4) do i
+            f = i<=2 ? y : w
+            v = (z-sig[i]*u*d[i])/b
+            f*f'-v*v'
+        end
+        @test iszero(sum(k))
+        for i in 1:4
+            @test iszero(k[i]'*g*k[i])
+            @test iszero(h[i]*k[i]) && iszero(h[i]*t) && iszero(tr(h[i]))
+        end
+        S,T,U = (dot(p,g*p) for p in (k[1]+k[j] for j in 2:4))
+        @test (S,T,U)==(-4,2*(1+c),2*(1-c))
+        contact, exchange = four_wave_parts(h,k)
+        scalar = -(T*U/S+S*U/T+S*T/U)/4
+        @test scalar == (3+c^2)^2/(4*(1-c^2))
+        @test contact+sum(exchange) == scalar
+        if c==u==0
+            @test contact == -3//2 && exchange==[9//4,3//4,3//4]
+        elseif c==0
+            @test all(abs(dot(k[i][1:3],k[j][1:3]))/b^2 == 9//25 ||
+                      abs(dot(k[i][1:3],k[j][1:3]))/b^2 == 7//25
+                      for i in 1:4 for j in 1:i-1)
+            @test contact != -3//2
+        end
+    end
+end
+~~~
 
 ## Replay
 
