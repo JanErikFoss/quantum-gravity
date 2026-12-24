@@ -13,7 +13,7 @@ Uniformly on compact real strength sets, $|Z_{uv}(0)|$ stays bounded away from z
 \begin{equation}\label{eq:activesource}
  \kappa_l(u,v)-\kappa_l(0,0)=O(R^{1-l}),\qquad R=P^{a-280}.
 \end{equation}
-Thus each entry retains the covariance, driven response and Einstein four-wave limit. With the coherent reference of Section~\ref{sec:cohref}, one density matrix gives each fourth and all source overlaps. Even after tracing out the wave registers, ratios to the empty entry corrected for the control amplitudes give the overlaps to relative error $o(\delta_*)$.
+Thus each entry retains the covariance, driven response and Einstein four-wave limit. With the reference of Section~\ref{sec:cohref} and polynomial $N\ge\sqrt J P^{27}$, one density matrix gives each fourth and all source overlaps. Even after tracing out the wave registers, ratios to the empty entry corrected for the control amplitudes give the overlaps to relative error $o(\delta_*)$.
 \end{result}
 
 \paragraph{Lower bound.}
@@ -159,3 +159,28 @@ Divide by $g_{10}g_{01}$ and combine the four ratios with alternating exponents.
 
 \paragraph{A sharp boundary.}
 With probability $p=\varepsilon$ draw signs $q_j$ with probabilities $(1+\xi\prod_j q_j)/16$, $0<\xi<1$, and otherwise do nothing. Rotate active real choices by $\alpha q_j$, multiplying the first angle by $s$, with $0<\alpha<\pi/2$. All proper sign marginals agree with those for $\xi=0$, hence so do all coherences differing in fewer than four slots. With all four real choices active the gain is $1-p+p\cos^4\alpha+s p\xi\sin^4\alpha$. All other gains cancel by reversal. Half the log of the positive to negative gain ratio divided by $\varepsilon$ tends to $\xi\sin^4\alpha$, a false scaled fourth. Here the contrast means are $1-p+p\cos(2\alpha)$ for the first and $1-p+p\cos\alpha$ for the others. Each variance is of order $\varepsilon$.
+
+\clearpage
+\subsection{One control matrix for all three wave orders}\label{sec:allreadings}
+
+Keep the uncut Gaussian displacement case of Theorem~\ref{th:jointreturn} at $a=2000$. Use either its original preparation or the constructions in Sections~\ref{sec:gridfilter}, \ref{sec:gridprice} and~\ref{sec:gridjoint}, under their respective hypotheses. Fix one quartet and $n$ real curvature readings $Z_j$ of \eqref{eq:orders} with shells $a_j$. Use their vacuum ranges in \eqref{eq:covmain} or the stated extensions, and $r\ge\mu$ for \eqref{eq:thirdmain}. Keep the ordinary marks fixed. For each source use the 81 labels of Section~\ref{sec:phasefour} and one more per reading, applying only $\exp(\ii s Z_j)$ besides the source. Choose fixed $s>0$ with $s^2\max_j\|a_j\|^2<\pi/2$ uniformly. Shell dilation preserves the norm.
+
+These $81+n$ labels per source give all the opposite-history covariances, the driven limits and the separated fourth from one normalized control matrix. Keep the labels. The all-off block supplies the exact source ratios. No trace estimate for the enlarged register is used.
+
+\paragraph{Why the estimates hold together.}
+The profiles are fixed during raw completion. With $\Lambda=1+\log L$ their Schur real part dominates $c\Lambda^{-m}I$ for some fixed $m$. The raw inverse $P^{19}$ and mixed block $P^4$ give full inverse $O(P^{46}\Lambda^m)<P^{47}$. Extending the profile polynomials costs
+\[
+ \exp[-c'P^{10}\Lambda^{-m}+O(P^{199/20}\log P)].
+\]
+Thus \eqref{eq:activesource} and the completed polynomial bounds persist. The $O(L^{54})$ germ estimate of Appendix~\ref{sec:positive} allows log losses at the lower scales, still within $P^{26}$. Split real coefficients before continuation. In the first loss test of Appendix~\ref{sec:phases} the profile margin above is independent of real loads. The full real quadratic is bounded for sources by the uncut comparison, and for each $Z_j$ by \eqref{eq:covabsorb} and the vacuum estimate. For fixed wave marks the trials of Section~\ref{sec:phasefour} retain bounded loss. Their grid entries vanish and the coupling in \eqref{eq:gridjoint} sees only rapid tails. A bounded loss for a complex column load controls both quadratures separately since $\operatorname{Re}H^{-1}$ is real positive semidefinite. Real Cauchy--Schwarz gives the bound for every fixed combination. Thus all moduli stay bounded above and away from zero, including the diagonals in the common normalization.
+
+\paragraph{Reading the entries.}
+For fixed bra and ket sources divide each entry by its known control amplitude product. Let $D$ be the principal log of the alternating product in Section~\ref{sec:phasefour} on the indicated slots, with exponent $(-1)^{l-|S|}$ for $l$ slots. Superscripts on $Z$ specify the history. The incident choices are on the ket. Then
+\[
+\begin{aligned}
+ s^{-2}D(Z_i^-,Z_j^+)&=\kappa_2(Z_i^-,Z_j^+)+O(R^{-1}),\\
+ \frac{-\ii}s\sum_{c,d=0}^1\ii^{c+d}D(X_1^c,X_2^d,Z_j^-)
+ &=\kappa_3(X_1,X_2,Z_j^-)+O(R^{-2}).
+\end{aligned}
+\]
+Indeed differencing cancels terms missing any slot. Through degree $l$ it leaves only the multilinear coefficient, with phase factors $(-\ii s)(\ii s)$ and $\ii^2(-\ii s)$ respectively. The log through orders zero and one has degrees at most two and three, with respective remainders $O(R^{-1})$ and $O(R^{-2})$. By \eqref{eq:activesource} and the choice of $s$, the first exponent stays in the principal strip. The second tends to zero. The bra reading avoids adding combined incident and curvature labels. Its driven limit is the same by \eqref{eq:thirdmain}. Use Section~\ref{sec:phasefour} for the fourth. After rescaling, the last two truncation errors cost $O(P^{-1435})$ and $O(P^{-1150})$. Absolute entry errors $o(\varepsilon)$ suffice throughout.
