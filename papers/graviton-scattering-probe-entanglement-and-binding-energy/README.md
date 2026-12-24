@@ -1,6 +1,6 @@
 # Graviton Scattering, Probe Entanglement and Binding Energy in Lorentzian EPRL Spin Foams
 
-Jan Erik Sola Foss · 24 December 2026 · 217 pages · Draft for mathematical review
+Jan Erik Sola Foss · 24 December 2026 · 219 pages · Draft for mathematical review
 
 **[Read the manuscript](graviton-scattering-probe-entanglement-and-binding-energy-in-lorentzian-eprl-spin-foams.pdf)** · [Review guide](supplement/review.md) · [Reproduce the checks](supplement/README.md) · [LaTeX](supplement/latex/graviton-scattering-probe-entanglement-and-binding-energy-in-lorentzian-eprl-spin-foams.tex)
 
@@ -110,6 +110,7 @@ On the embedded mesh family, one incoming state can be fixed before choosing the
 | 210–211 | Can we make a cut at every level? | Appendix AI checks the two intervals on one mesh. Proposition 57 proves stability of both two-point contractions and the probe limit under regional projection. |
 | 212–215 | Why does the Einstein response persist? | The strain estimate in AI.3 applies even to a single layer. AI.4–AI.6 transfer the projected forces to the two wave signs and bound the three exchanges. |
 | 216 | Can the incoming state supply both tests? | AI.7 shows which waves the finite translations can reproduce and why the reflected waves require two independent tests through the paired exit. |
+| 217–218 | Can the probes agree when the output states become orthogonal? | Proposition 58 gives the same limiting overlaps and Bell signal on both states for pulses coupled to nonlinear boost deficits. Each count uses its own empty norm. The original linear detector agrees at first order only. |
 
 Section X.4 shows that one uncut product with the same raw spin aperture suffices for the separate tests. The comparison controls the outgoing vectors before normalization. It also covers changes to a reading outside a shrinking neighborhood of the flat spins when whole differences on the real lattice obey the stated bounds. Smoothness at fixed derivative orders alone cannot justify this step. The common preparation in Appendix X retains the prescribed free spectrum, both quadratures, parallel transport, positive past width, the full curvature grid and the specified geometry and sewing. The key estimate controls the phase change against the actual exit response. The bound on the whole phase alone would be too weak. Appendix W also allows changes to the width outside a subspace chosen for a fixed list of measurements.
 

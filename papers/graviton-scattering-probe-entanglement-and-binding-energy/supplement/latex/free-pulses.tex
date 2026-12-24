@@ -1,0 +1,51 @@
+\clearpage
+\renewcommand{\thesection}{AJ}
+\renewcommand{\theHsection}{AJ}
+\section{What the tidal probes miss about the exit state}\label{sec:freepulses}
+
+One exit spin distinguishes the states in Proposition~\ref{prop:counted}. Yet the same finite experiment with two tidal probes can have identical limits in those states. The nonlinear definition of the detector matters here.
+
+\begin{proposition}[Tidal pulses without a terminal weight]\label{prop:freepulses}
+Use the uncut pair of Section~\ref{sec:oneweighted} at $J=P^{4000}$, with the regular geometry, apertures, density and signed reduction hypotheses of Sections~\ref{sec:aperturecheck}--\ref{sec:broadtube} for the empty count. Retain the periodic laboratory buffer and compact probe hypotheses of Proposition~\ref{prop:noextra}. For any fixed finite list of smooth compactly supported real curvature tests in probe coordinates, use
+\[
+ F_f^\Delta=-\ell^{-1}\sum_t\Delta_t
+         \int_t f:(N_t\otimes N_t)\,\dd A,\qquad
+   \text{ket multiplier}\quad e^{\ii\sqrt J F_f^\Delta}.
+\]
+Here $t$ ranges over interior triangles, with reference area measure and unit normal two-form. Use the oriented boost deficit through zero from the ten-area inverses with one fixed owner per edge. Only the deficits vary with the spins. Use real extensions as in Section~\ref{sec:onegate}.
+
+With either $Y_b$ or $Y_0$, divide all outputs by the corresponding empty norm. Their Gram matrices converge to \eqref{eq:gramreal}. In particular Theorem~\ref{th:bell} holds for these pulses in both counts without selecting any terminal records.
+\end{proposition}
+
+\paragraph{Why specify a nonlinear detector?}
+Agreement at first order alone is insufficient. Let $x$ be standard normal and $v$ independent with a smooth compactly supported density. Set $u=P^{-10}v$ and $\theta=J^{-1/2}$. The readings $z$ and $z+u^2$ have the same differential at zero. At $z=\theta x$ the first gives $\mathrm{E} e^{\ii z/\theta}=e^{-1/2}$. The second multiplies this by $\mathrm{E}\exp(\ii P^{1980}v^2)$, which tends to zero since $v^2$ has an integrable density.
+
+\begin{proof}
+\emph{The central response.}
+The consistent edge variations give a tangentially continuous metric $K'\xi$. By \prev{}, Lemma 20, in probe coordinates
+\[
+ \Cur(K'\xi)=-\sum_t\Delta_t'[\xi]\,N_t\otimes N_t\,\dd A_t
+\]
+as a distribution, fixing the boost sign. Cut off the edge data outside all cells meeting the test. Thus the differential is exactly $\ell^{-1}\int j_f:K'\xi$ as in Section~\ref{sec:probes}. The full germ vanishes on every flat development. Its face coefficients are $O(\ell)$ on $O(\ell^{-4})$ terms. Their two-norm is $O(\ell^{-1})=\slO(P^{24/5})$. Analyticity on a fixed local radius and bounded incidence give the $P^{26}$ germ budget even by absolute summation. Hence Lemma~\ref{lem:phases} with Section~\ref{sec:commonloads} gives the weighted assertion.
+
+Write $n$ for either central gradient. It has norm $O(\ell)$ by the integrated current. For the weighted solution the loss is bounded by the same-history diagonal, and the spin norm costs $\slO(M^{3/2})$ by Section~\ref{sec:commonloads} and Proposition~\ref{prop:noextra}. Since $n$ kills motions, remove the remaining weight on the regular section. Its inverse costs $\slO(M^3)$ and $bM^3=o(1)$, so the resolvent identity preserves the column bound and changes each pairing by $\slO(bM^3)$. Thus for the central uncharged inverse $R$, $\|D_0Rn\|\slk1$ by real work and the actual raw forcing. The gradients miss the eliminated exit slots.
+
+\clearpage
+\emph{Uniform comparison.}
+Use the notation of Section~\ref{sec:aperturecheck}. At a displaced center the gradient is $n_s=D_s^\top a_s$, $\|a_s\|\slk P^{24/5}$. Take each fan and its owners inside a bounded ball of cells with free links in the periodic buffer. Apply the reconstruction of Section~\ref{sec:aperturecheck} with all interior equations and free boundary data. A fit matches lengths across each tetrahedron. The interior spin equations kill the derivatives of the boosts around the dual disks. These disks kill every loop, so the fit develops and every owner gives the same edge variation. Thus the deficit row kills the local kernel. Independent lift and residual minors persist locally. Factoring through those residuals by the bounded minor and using bounded overlap proves the estimate. The finitely many patch types have a fixed complex radius.
+
+On the physical aperture the displacement supremum is $\delta\slk M P^{-10}=\slO(P^{-5})$ by anchoring. On the real path each local factor changes by $O(\delta)$ per unit face coefficient by analyticity. Thus $T^\top n_s=n+D_0^\top e$, with $\|e\|\slk\delta P^{24/5}$ since $D_sT=UD_0$ and $U-I=O(\delta)$. Substitute in the pulled-back inverse of Section~\ref{sec:aperturecheck}. With $q=\delta P^{24/5}$ the two linear changes cost $\slO(q)$, the double change $\slO(q^2)$ and the inverse correction $\slO(\delta(1+q)^2)$ by $\|D_0RD_0^\top\|\lesssim1$. Thus every pair changes by $\slO(P^{-1/5})$. Null projections leave the work unchanged.
+
+\emph{Finite strength on the real sum.}
+Keep the two spin lists through Section~\ref{sec:broadtube}. The multiplier has modulus one on the lattice. Its change in the exponent on a one-slot circle of radius $\theta P^{-27}$ is bounded by the germ estimate, preserving the difference and nonzero image bounds. At fixed displacement the constant and clamp gradient vanish. Keep the leading linear phase $\ii l^\top z$, with real $l=n_{+,s}(g)-n_{-,s}(f)$, in the Gaussian. On the first Cauchy ball the remaining exponent costs $O(P^{26+2\cdot369+500-2000})$. On the complement of the raw crop the additional gradient divided by the radius costs $O(P^{26-360})$, within the integration by parts margin.
+
+Before eliminating any Gaussian variables let $H$ be the full transverse precision. Hold real profiles $y$ fixed and solve $(Hz)_{\rm raw}=\ii l_{\rm raw}$ for the raw part of $z=(x,y)$. Then
+\[
+ \Re(z^\top H z/2-\ii l^\top z)=z^*(\Re H)z/2\ge\|y\|^2/8 .
+\]
+Indeed the imaginary part of the raw equation cancels the mixed term since $\Im y=0$. This uses the real loss before any complex elimination, even if some raw directions have no real damping. The raw shift costs $O(P^{19+26})$ in addition to the profile slope in Section~\ref{sec:broadtube}. For $\|y\|\le P^{60}$ the raw moment roots thus still fit $O(P^{134})$ through degree $3N+4$. Extend the raw Gaussian first. Now the profile cutoff costs $\exp(-cP^{10})$ against only $\exp(O(P^{42/5}\log P))$ for the profile determinant. Clamp tails retain their separate bound. The full shift also fits $P^{45}$, with Gaussian modulus at most one since $\Re(l^\top H^{-1}l)\ge0$ for real $l$. Joint moment roots fit $P^{60}$. The averaged coefficients through order $N$ therefore retain the geometric decay of Section~\ref{sec:broadtube}, with $o(1)$ absolute error in empty units.
+
+Consequently the overlap is the leading empty average of $\exp(-l^\top H^{-1}l/2)$ up to $o(1)$. Since the clamped component is zero, the exponent uses exactly the regular pairs compared above. Their uniform bounds allow replacement by the central value before averaging. The bra sign gives \eqref{eq:gramreal}, including both self phases. For the two controls of Theorem~\ref{th:bell} the four choices $\pm f\pm g$ have limiting norm one. The limiting probe matrix therefore gives the same CHSH expectation above $2.55$ and the same separable spacelike control.
+\end{proof}
+
+This calculation does not transfer the original linear phase off the reference or control a fourth cumulant after multiplication by $J/h^2$.
