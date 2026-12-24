@@ -886,7 +886,7 @@ end
 
 ## Cubic phases on the physical past data in Appendix AG
 
-Save as `cubic_cap_transfer.jl`. Run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes cubic_cap_transfer.jl` with Julia 1.12.3. The 111 checks match research R3070 at `431f3894085f86b60586632f466038e138dd6d23`. The polynomial test extracts the fourth coefficient by inclusion and exclusion, with both choices of sign. The second test includes the part of the variation lost by restriction. The rational power checks assume the analytical estimates in the paper.
+Save as `cubic_cap_transfer.jl`. Run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes cubic_cap_transfer.jl` with Julia 1.12.3. The 312 checks match research revision `9550c12099a2b68ff8e134f764294e9b24df09f3`. The first 111 cover local changes and the last 201 test the translated pair forces. Check all three ways to fix one site and the three ways to divide four rays into pairs. A single centered exchange survives in the finite example. This tests the averaging argument without establishing a sharp cubic threshold. The polynomial test extracts the fourth coefficient by inclusion and exclusion, with both choices of sign. The second test includes the part of the variation lost by restriction. The rational power checks assume the analytical estimates in the paper.
 
 ~~~julia
 # Julia 1.12.3, standard libraries. No input data or random draws.
@@ -965,6 +965,53 @@ end
     for a in (900,2000)
         @test maximum((300-a,612+200-a,255-280,273-310)) < 0
         @test -3*(a-280)+2a+10 <= -50
+    end
+end
+
+@testset "Cubic pair forces under common translations" begin
+    # Exponents up to slack. Keep the actual sampling norm in the proof.
+    h, D, K = -14, 1, 36//5
+    row = D+h//2-K
+    @test row == -66//5
+    @test K+row-h+(h-D)+7 == 0
+    @test 2K+2row-2h+4*(h-D)-3h+2D == 0
+    @test 6-7 < 0
+    @test -27//200 < 0
+
+    # Two-site inputs with disjoint labels. Each tuple coefficient is
+    # split between two alternatives with every absolute row sum one.
+    for n in (1,2,4,8)
+        m = 4n+1
+        grid = [(i,j,i+j,i-j) for i in -n:n for j in -n:n]
+        # Reciprocal of a symmetric Hessian with real part I.
+        G0 = [1 -im; -im 1] .// 2
+        @test [1 im; im 1]*G0 == I
+        function drive(a,b)
+            d = zeros(Rational{Int},m)
+            a == b && (d[2n+1+a] += 1//2)
+            -a == b && (d[mod1(2n+2+a,m)] += 1//2)
+            d
+        end
+        function exchange(x,y)
+            t = (transpose(x[1:2])*G0*y[1:2])
+            t+dot(x[3:end],y[3:end])
+        end
+        for a in -2n:2n
+            @test sum(sum(drive(a,b)) for b in -2n:2n) == 1
+            @test sum(sum(drive(b,a)) for b in -2n:2n) == 1
+        end
+        @test sum(drive(a,b) for a in -2n:2n for b in -2n:2n) == ones(Int,m)
+        for (i,j,k,l) in ((1,2,3,4),(1,3,2,4),(1,4,2,3))
+            left = [drive(u[i],u[j]) for u in grid]
+            right = [drive(u[k],u[l]) for u in grid]
+            @test sum(x->sum(abs2,x),left) <= m
+            @test sum(y->sum(abs2,y),right) <= m
+            @test all(abs2(exchange(x,y)) <= sum(abs2,x)*sum(abs2,y)
+                      for (x,y) in zip(left,right))
+            # A bounded change at the centered measurement can survive.
+            @test !iszero(exchange(drive(0,0),drive(0,0)))
+            @test m//length(grid) <= 2//n
+        end
     end
 end
 ~~~

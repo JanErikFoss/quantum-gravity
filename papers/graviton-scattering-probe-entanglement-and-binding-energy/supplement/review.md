@@ -16,6 +16,8 @@ Read pages 192–193 after the calibration on page 188. The two measured triangl
 
 For the translation test, check the row sum with one index fixed over just the terms meeting all four regions. Translate all four positive labels, including the two used with conjugation. Keep the same phase in laboratory coordinates. Count sites in a shell of unit width and use the two independent projected rays for the plane lattice estimate. Take the refinement limit superior first. Averaging amplitudes before taking the connected fourth gives a different observable. Test sharpness with one mode on each patch before letting the number of smooth modes grow. The spatial average allows a fixed multiple of the critical size. A divergent multiple can already hide the whole signal.
 
+For the cubic extension on pages 190 and 193, keep the actual norm of the sampler in the bound. Its quoted power allows slack. Check the three choices of fixed index separately. First bound the two predicted external arguments in the squared force by summing over translations. Then use the real loss estimate for the intermediate response and Cauchy–Schwarz over the grid for each of the three pairings. The projected directions must be independent for every pair in this extension. No spatial decay of the intermediate inverse is assumed. The bound is sufficient. Sharpness on page 193 concerns quartic changes alone.
+
 ## Preparation or propagation?
 
 Page 191 gives a second procedure for an error that is fixed in the coefficient variables. Check that the reflection acts after the unknown phase and that every nominal dependence on the profile, including the marks, uses the reflected data. The exact finite ball must be invariant. Check the factor of one half in both readings. The reflection must change the sign of just one of the four directions. A phase repeated in the resulting packet coordinates survives both procedures.
@@ -299,6 +301,7 @@ The original wave arguments use research revision `551814b22b85d5a6291a10305ec12
 | 10, 12, AE | R3054 at `e9d824f7bd0451919c8ce7990750f581c15b260b` and R3056 at `5286084f8ca09f684156e1f5c0dddd6cb60bca56` | Elastic motion from rest including free translation and rotation on the common mass columns |
 | AG, AG.1 | R3119 at `f47fe006ce471e79833853c9840c1710e3a9ca75` | Physical quartic calibration on both placements of the conjugate marks |
 | AG.4 | R3121 at `2188f4ee4368c4232f7532cafdd7a9bbaf5e737a` | Cancellation by a common incoming spin unitary |
+| AG.2, AG.5 | R3126 at `9550c12099a2b68ff8e134f764294e9b24df09f3` | Sufficient bound for translation recovery in the presence of cubic exchanges |
 | AG.5 | R3123 at `ab4be4e873862b1a3e2185069c119267704b8141` | Absolute sums on four regions, common translations and sharpness |
 | AG | R3072 at `47ebc30ba162112b179269e5ffa40c3a9a1588ad` | Controlling a repeatable phase without a clean reference by reflecting a single packet patch |
 | AG | R3070 at `431f3894085f86b60586632f466038e138dd6d23` | Cubic phases on the past data, the driven pair response and the mixed coordinate acceleration |
