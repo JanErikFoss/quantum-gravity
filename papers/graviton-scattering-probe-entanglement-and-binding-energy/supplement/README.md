@@ -1704,6 +1704,144 @@ end
 end
 ~~~
 
+## Real controls for the phase correction in Appendix AG.9
+
+Save as `collar_readout.jl` and run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes collar_readout.jl` with Julia 1.12.3. The 338 exact tests use one incoming slot, two nearby spins, one remote spin and a private variable. The incoming covariance is singular. The extra local combination recovers the unknown quadratic change even though the weak spin term reaches the distant slot. Its force must be bounded before subtracting a displacement. The example illustrates the rank argument. It does not check the cell equations of the physical mesh.
+
+For each real component of a requested derivative, use `phase_contrast(rho, order, t)`. Supply a function of the sign tuple returning the three-by-three density matrix in reference, ket and bra order. The three arms have equal amplitudes. Reverse the signs of the bra terms before conjugation. The reference must use the same strength of the unknown phase. Program the real or imaginary part of each corrected mark before recombining with factors of i for the imaginary choices. At each strength use t = P⁻⁶⁰ for orders two and three and t = 1 for order four. Pass the reconstructed derivatives to the formulas on pages 204–206. The controls needed for the last two orders depend on the second derivatives measured first.
+
+The 255 other checks cover the signed differences, error powers and a normalized positive matrix with known mixed responses. The trace varies before normalization. The example uses 512-bit arithmetic and an exact polynomial exponent with phases that wind. Taking the logarithm of each entry separately can lose the branch. A second example crosses the principal strip even after forming the product. The final phase disturbance changes every entry by at most ε. It leaves a unit imaginary error after scaling if all four signs enter the phase and cancels if a sign is absent. These examples test extraction from supplied overlaps and give no bound on the cost of producing them.
+
+~~~julia
+# Julia 1.12.3, standard libraries only.
+using LinearAlgebra, Test
+
+"""One real component of a connected response from three-arm density matrices.
+rho(signs) supplies one normalized matrix in reference, ket, bra order.
+The bra program reverses the requested signs before conjugation.
+"""
+function phase_contrast(rho, order, t)
+    order in 2:4 || throw(ArgumentError("order must be two, three or four"))
+    isfinite(t) && t > 0 || throw(ArgumentError("positive step required"))
+    ratio = one(complex(t))
+    for signs in Iterators.product(ntuple(_ -> (-1,1), order)...)
+        M = rho(signs)
+        size(M) == (3,3) || throw(DimensionMismatch("three arms required"))
+        mass = real(M[1,1])
+        isfinite(mass) && mass > 0 || throw(ArgumentError("invalid reference"))
+        z = M[2,3] / mass
+        isfinite(z) && !iszero(z) || throw(ArgumentError("invalid coherence"))
+        ratio *= prod(signs) == 1 ? z : inv(z)
+    end
+    log(ratio) / (2im*t)^order
+end
+
+@testset "A past layer with a singular incoming block" begin
+    Q = Rational{BigInt}
+    C = Complex{Q}
+    outer(x,y) = x * transpose(y)
+    # One incoming spin, two nearby spins, a distant spin and a private row.
+    w,j,k,r,p = eachcol(Matrix{Q}(I,5,5))
+    u,d = (4j+3k)/5,(3j-4k)/5
+    v = transpose(hcat(w,d))
+    L = r + u + (4//5)*p
+    @test iszero(v*L)
+    @test v*transpose(v) == I
+    left(X) = (X'*X) \ X'
+    for a in Q[-3,-1//3,0,2], b in Q[1//500,1//7,1], c in Q[1,5]
+        H = 2outer(w,w) + c*outer(r-u,r-u) + outer(p-j,p-j) +
+            im*(outer(w,d)+outer(d,w))
+        @test iszero(H*L)
+        charge = b*outer(u+r,u+r)
+        @test !iszero(charge[2,4])
+        delta = im*a
+        G(s) = inv(H + charge - s*delta*outer(w,w))
+        x = G(1)*w
+        @test iszero(transpose(w)*x)
+        @test iszero((H + charge - delta*outer(w,w))*x-w)
+        B(s) = v*G(s)*hcat(w)
+        @test B(1) == B(2)
+        @test !iszero(B(1))
+        y = v*(G(2)-G(1))*transpose(v)
+        @test only(left(B(1))*y*transpose(left(B(2)))) == delta
+        @test iszero(y[1,1])
+        # A restricted lift can have arbitrarily large continuation.
+        for h in Q[-10^5,1,10^5]
+            @test v*(x+h*L) == v*x
+            @test H*(x+h*L) == H*x
+        end
+    end
+end
+
+@testset "Centered signs, control ratios and precision" begin
+    for l in 2:4
+        tuples = collect(Iterators.product(ntuple(_ -> (-1,1),l)...))
+        for powers in Iterators.product(ntuple(_ -> 0:4,l)...)
+            sum(powers) <= 4 || continue
+            f = sum(prod(z)*prod(z .^ powers) for z in tuples)
+            @test f == (all(isodd,powers) ? 2^l : 0)
+        end
+        for a in (900,2000)
+            r = a-280
+            @test 2*60-2r+15 <= -730
+            @test 3*60-3r+15 <= -a-400
+            @test 3*60-2a+15 <= -a-400
+            @test 2*60-2a+15 <= -730
+            @test 3r > 2a+28//3
+        end
+    end
+    @test 47 + 2*30 - 2*60 == -13
+    setprecision(512) do
+        t0 = BigFloat(2)^(-60)
+        # A positive rank-one control Gram matrix. Neither diagonal nor trace
+        # is fixed between sign choices. Large single phases wind many times.
+        function read(l,t,c,signs)
+            x = t .* signs
+            val = (im^l)*prod(x)*c
+            a = exp(val/2 + 11im*sum(signs) + signs[1]/BigFloat(7))
+            b = exp(conj(val)/2 + 8im*signs[end] - signs[end]/BigFloat(5))
+            vec = [one(a),a,b]
+            vec*vec' / sum(abs2,vec)
+        end
+        for l in 2:4
+            t = l == 4 ? one(BigFloat) : t0
+            direct = zero(Complex{BigFloat})
+            measured = zero(direct)
+            for choices in Iterators.product(ntuple(_ -> 0:1,l)...)
+                c = complex(BigFloat(1+sum(choices))/80,BigFloat(1-choices[1])/30)
+                f = s -> read(l,t,c,s)
+                result = phase_contrast(f,l,t)
+                @test abs(c-result) < BigFloat(2)^(-300)
+                direct += im^sum(choices)*c
+                measured += im^sum(choices)*result
+            end
+            @test abs(direct-measured) < BigFloat(2)^(-290)
+        end
+        # A ket-arm phase of order epsilon can survive the scaled estimator.
+        small = BigFloat(2)^(-100)
+        for k in 1:4
+            function disturbed(signs)
+                ideal = read(4,one(BigFloat),0,signs)
+                kick = exp(im*small*prod(signs[1:k]))
+                U = Diagonal([one(kick),kick,one(kick)])
+                M = U*ideal*U'
+                @test maximum(abs,M-ideal) <= small
+                M
+            end
+            bias = phase_contrast(disturbed,4,one(BigFloat))/small
+            @test abs(bias - (k == 4 ? im : 0)) < BigFloat(2)^(-340)
+        end
+        # A ratio outside the principal strip aliases an imaginary fourth.
+        alias = phase_contrast(s -> read(4,one(BigFloat),im/BigFloat(3),s),4,one(BigFloat))
+        @test abs(alias-im*(1/BigFloat(3)-big(pi)/8)) < BigFloat(2)^(-300)
+        @test_throws ArgumentError phase_contrast(s -> zeros(3,3),4,t0)
+        @test_throws ArgumentError phase_contrast(identity,1,t0)
+        @test_throws ArgumentError phase_contrast(identity,2,zero(t0))
+        @test_throws DimensionMismatch phase_contrast(s -> ones(2,2),2,t0)
+    end
+end
+~~~
+
 ## Cubic phases on the physical past data in Appendix AG
 
 Save as `cubic_cap_transfer.jl`. Run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes cubic_cap_transfer.jl` with Julia 1.12.3. The 312 checks match research revision `9550c12099a2b68ff8e134f764294e9b24df09f3`. The first 111 cover local changes and the last 201 test the translated pair forces. Check all three ways to fix one site and the three ways to divide four rays into pairs. A single centered exchange survives in the finite example. This tests the averaging argument without establishing a sharp cubic threshold. The polynomial test extracts the fourth coefficient by inclusion and exclusion, with both choices of sign. The second test includes the part of the variation lost by restriction. The rational power checks assume the analytical estimates in the paper.
@@ -2975,7 +3113,7 @@ julia --startup-file=no --history-file=no --compiled-modules=existing --check-bo
 
 ## Reference replay
 
-The replay on 24 December 2026 with Julia 1.12.3 passed 91,158 assertions, counting 90,850 on unchanged code from previous replays and 308 from the empty exit reconstruction and its assembly. The 98 programs in the table accounted for 52,095. The three wave programs, five exterior programs, four companion files and 33 inline checks accounted for the remaining 39,063. Each count includes any repeated test sets run by that entry point. The two shorter program lists are subsets of the 98 and add no separate runs. Research record numbers identify provenance only. All programs and their local dependencies are in the archive.
+The replay on 24 December 2026 with Julia 1.12.3 passed 91,751 assertions, counting 91,158 on unchanged code from previous replays and 593 from the local spin projection and real controls. The 98 programs in the table accounted for 52,095. The three wave programs, five exterior programs, four companion files and 34 inline checks accounted for the remaining 39,656. Each count includes any repeated test sets run by that entry point. The two shorter program lists are subsets of the 98 and add no separate runs. Research record numbers identify provenance only. All programs and their local dependencies are in the archive.
 
 | Entry point | Passed | Research record |
 | --- | ---: | --- |

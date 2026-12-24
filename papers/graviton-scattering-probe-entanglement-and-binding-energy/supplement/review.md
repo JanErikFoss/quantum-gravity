@@ -10,7 +10,7 @@ Read pages 204–205 at zero probe and mass strengths. The measured derivatives 
 
 1. Check the spin circle by absorbing the extra growth in the entrance Gaussian. At fixed profiles, verify the resolvent expansion with past selectors on both sides of the changed inverse. Keep the changed determinant.
 2. Differentiate the critical value with the auxiliary variable. The second derivative includes a subtraction. The third is evaluated on the three corrected directions. The fourth contains a product of two thirds for each pairing. Include the higher derivatives of physical spin marks in any nonlinear chart.
-3. For an unknown matrix compare the two strengths. Observe the growing list of projected spin and profile directions with the common exit counted once. Check why a left inverse exists for the rectangular matrix even if the small covariance is singular. Use the adjoint in least squares and the transpose in the reconstruction.
+3. For an unknown matrix compare the two strengths. Before eliminating private variables take all cells touching the past, including complete fans of past triangles. Count any shared exit spin once. Restrict the paired lifts to these spin coordinates, then project off that restricted space. Use both profiles and keep the incoming rows first. Bound the force of the weak spin term on the original solution before subtracting a matching displacement. That lift may be large outside the selected cells. Only the remaining Hessian kills it. Check local reconstruction with unforced frame and projective rows. The rectangular matrix can have a left inverse even if the incoming covariance is singular. Use the adjoint in least squares and the transpose in the reconstruction.
 4. Bound errors after assembling each matrix or vector. Check the powers at both choices of spin scale. A few limiting free covariances or ordinary spin probabilities do not supply these data.
 
 ## Can the same calibration handle unknown higher orders?
@@ -18,6 +18,12 @@ Read pages 204–205 at zero probe and mass strengths. The measured derivatives 
 Page 206 assumes the entire analytic phase begins at second order or higher and scales with the same known strength. The two measured settings are 1 and 2. Retain every derivative of the physical spin map in the changed coordinates. After the quadratic correction, apply the linear change to the boundary mark as well when measuring a third derivative. Check the sign and the factor two in the fourth. Fit the changed third within the norm constraint. Use symmetry to transfer the covariance onto the fit error. No recovery of an individual coefficient in a null direction is claimed.
 
 A fixed extra quartic present before both settings would survive extrapolation. The cancellation on page 201 is a useful adversarial test of this restriction.
+
+## Reading the calibration with real phases
+
+Page 207 uses three coherent arms for each comparison. All arms include the same unknown preparation phase at the same strength. Ordinary probabilities of the exit spins cannot replace these ratios. Check the sign of the conjugated program, the order of division and the logarithm of the product. Real and imaginary parts are taken on real histories before analytic continuation. The corrected fourth uses unit step because the new inverse on the corrected load gives the old solution and the real loss form is unchanged. Small steps are only used for the first two orders of calibration. Count the growing matrix dimension when propagating their errors.
+
+The precision assumption covers every entry used, including data-dependent programs. A systematic arm phase involving all four signs at order ε can defeat this particular readout. The number of phase strengths, the number of programmed comparisons, the sample count and the cost of preparation are distinct.
 
 ## Which boundary phases are harmless?
 
@@ -327,7 +333,7 @@ Finally aggregate the whole-step errors before using (U.1). There are O(P²⁰) 
 
 ## The order of the rotations
 
-Read Appendix AH on page 207 with the sweep on page 119 and Lemma 11 of the fixed predecessor. There are two compact limits. First keep both frame choices and rule out any missing central triangles. Then test the change of a bit against the prescribed past. The argument uses the restored whole steps on each history. Deleting a step would allow a corner rotation about the known axis.
+Read Appendix AH on page 208 with the sweep on page 119 and Lemma 11 of the fixed predecessor. There are two compact limits. First keep both frame choices and rule out any missing central triangles. Then test the change of a bit against the prescribed past. The argument uses the restored whole steps on each history. Deleting a step would allow a corner rotation about the known axis.
 
 To check the first limit, start with a single triangle on a disk. The extra cap sides are parallel to the three central sides. Keep them distinct. The corner walks have two sides each. When the central triangle is omitted, the cap alone remains and its circuit would have to be identity. In general verify connectivity through shared midpoints, choose a tree there first and only then extend it. For each face start after the parent edge. List the faces in reverse order of first visit, retaining the orientation of each walk. In traversal order later matrices act on the left. The [companion check](README.md) expands the tree paths back into directed symbols and cancels inverse neighbors before assigning matrices. Without connectivity an unknown conjugation may remain.
 
@@ -380,6 +386,7 @@ The original wave arguments use research revision `551814b22b85d5a6291a10305ec12
 | 10, 12, AE | R3054 at `e9d824f7bd0451919c8ce7990750f581c15b260b` and R3056 at `5286084f8ca09f684156e1f5c0dddd6cb60bca56` | Elastic motion from rest including free translation and rotation on the common mass columns |
 | AG, AG.1 | R3119 at `f47fe006ce471e79833853c9840c1710e3a9ca75` | Physical quartic calibration on both placements of the conjugate marks |
 | AG.4 | R3121 at `2188f4ee4368c4232f7532cafdd7a9bbaf5e737a` | Cancellation by a common incoming spin unitary |
+| AG.7, AG.9 | Local rank proof on p. 205 and real phase comparison on p. 207 | The [finite tests](README.md) include a singular incoming block, an unresolved phase winding and a phase error at the signal scale. |
 | AG.8 | R3131 at `ff008952d5668fe61843db90c1bf938bc291dcce` | Two strengths of the full analytic phase and a norm-constrained fit at singular covariance |
 | AG.7 | R3129 at `f3921beba79b162b19800e7f978cc32db55f4d79` | Calibrating a change of the inverse with second derivatives and correcting the fourth with products of thirds |
 | AG.6 | R3126 at `9550c12099a2b68ff8e134f764294e9b24df09f3` | Sufficient bound for translation recovery in the presence of cubic exchanges |
