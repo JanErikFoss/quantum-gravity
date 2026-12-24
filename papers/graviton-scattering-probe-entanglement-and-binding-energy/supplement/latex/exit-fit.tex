@@ -231,30 +231,62 @@ Write $m=n_+(j)$, $x=H^{-1}m$, $p^2=\operatorname{Re}(x^*Hx)=\operatorname{Re}(m
 The load $\|m\|\lesssim hr$ enters the angle bound. Two derivatives control the flux error. The owner error costs $O(hrp)$. All crossed fans are internal by Lemma~\ref{lem:sew}. Weak work uses only loss and $0\le D_z\le D_s$. Put $e=L^{-13}/\sqrt r$. Since $m^\top U_+$ is real, imaginary parts give $p^2\lesssim e(p+hr)$, hence $p\lesssim e$. Since $m^\top U_-=0$, $|n_-(j)^\top x|\lesssim e^2$. Projection makes the squared norm the connected opposite-history contraction. Its linear current is $j$, so \prev{}, Proposition 12 gives $\|v_L-v_E\|^2=n_-(j)^\top x+\slO(P^{-2160})$. A same-copy contact can survive.
 
 \clearpage
-\subsection{Where the vacuum comparison fails}\label{sec:gridvariance}
+\subsection{Covariance across the infrared transition}\label{sec:gridvariance}
 
-The two outputs can agree while their variance departs from the vacuum value. Use Proposition~\ref{prop:bothcov} at $J=P^{4000}$. Fix a real test $F$ with $\N(a_F,a_F)=1$. For $0<\delta\ll1$ take $r=\mu$ and the fixed shape $F_\delta$, so the actual test is $F_\sigma$ with $\sigma=\delta\mu$. Let $V_L(\delta)=\|v_E\|^2$ in Section~\ref{sec:shellnorm}. Then
+Use Proposition~\ref{prop:bothcov} at $J=P^{4000}$. Take fixed real shapes $F,H$ at $r=\mu$ and set $u=a_F$, $v=a_H$ in \eqref{eq:sheet}. This includes any fixed multiples of $\mu$ by dilating the shapes. On the real space of complex TT amplitudes write $g=\operatorname{Re}\N$, $\mathcal J u=\ii u$ and $\omega(u,v)=g(\mathcal Ju,v)=\operatorname{Im}\N(u,v)$. For either time on each side, the left side of \eqref{eq:covmain} now converges to
 \begin{equation}\label{eq:gridedge}
- c\delta^{-3}\le\liminf_{L\to\infty} V_L(\delta)
- \le\limsup_{L\to\infty} V_L(\delta)\le C\delta^{-3}.
+ K(u,v)=\tfrac12\{g(C^{-1}u,v)+g(\mathcal Ju,C\mathcal Jv)\}+\ii\omega(u,v).
 \end{equation}
-The same holds for the late reading. The constants are independent of $\delta$, which is held fixed through refinement. The free answer is one at every dilation. No failure at fixed laboratory scale follows.
+Read the inverse as a form. This is the Gram kernel of $(C^{-1/2}u-\ii C^{1/2}\mathcal Ju)/\sqrt2$ in the complexification. Only the symmetric part changes, even on the Fourier plateau. In fact the summed excess over vacuum on $u,\mathcal Ju$ is half the sum of their squared norms under $C^{-1/2}(C-I)$, by expansion.
 
-\paragraph{Upper bound.}
-Use the notation of Proposition~\ref{prop:bothcov} with $f=\Cur^*F_0$ for the early test, $x=H^{-1}n_+(f)$ and $p^2=\operatorname{Re}(x^*Hx)$. For each fixed $\delta$, $p=O_\delta(1)$ by the diagonal argument there. In the time-zero expansion
+\paragraph{Computing $C$.}
+Use rescaled momentum $p=q/\mu$, $k=|p|$. Let $B$ map a real square-summable grid list to the selected sheet of \eqref{eq:grid} with $\mu=1$, no crop and all sites. For a real even multiplier and any fixed basis of curvature selectors set
 \[
- |A_0(q)|\le C_N\sigma^{-3}(1+|q|/\sigma)^{-N},\qquad
- \|e\|\lesssim\delta^{-3/2}.
+ C=\sin^2\!\alpha(k)\,I+4BB^* ,
 \]
-The spatial frequency cancels the denominator in the first divided difference. Use rescaled smoothness at zero and rapid decay at the two nodes elsewhere. Parseval on the grid cube gives $\|e\|^2\lesssim\nu^{-3}\mu^6\sigma^{-3}$. The remaining TT restriction above $\nu/2$ is $O_N(\delta^N)$ by the same decay. The minus grid trial in \eqref{eq:covskew} costs $C\|e\|p$ by bounded synthesis, and the TT trial costs $O_N(\delta^N)(1+p)$ by the last trial in Appendix~\ref{sec:bothcov}, since the free norm of $f$ is bounded. Compact work is $o_\delta(1)$. The common retarded test gives $p^2=V_L(\delta)+o_\delta(1)$ by reality of its diagonal work. Hence $p^2\lesssim 1+\delta^{-3/2}p+o_\delta(1)$.
+with real adjoint in $g$. For a reproducible example use selectors orthonormal in the Euclidean array norm on algebraic curvature tensors, summing over all ordered indices. Then $C$ is multiplication by
+\begin{equation}\label{eq:gridmult}
+ c(p)=\sin^2\!\alpha(k)+\frac{16(C_0/a)^3}{|\gamma|}\,k^3 m((sk,p)/C_0)^2 .
+\end{equation}
+In this case the symmetric multiplier is $(c+c^{-1})/2$. It equals one beyond the grid support.
 
-\paragraph{Lower bound.}
-Choose a smooth annular screen $A$ with $\N(A,a_F)\ne0$. Launch the free test $W$ of Section~\ref{sec:phaseexit} with direct amplitude $\rho\overline{A_\sigma}$ against the selected sheet, $A_\sigma(q)=\sigma^{-1}A(q/\sigma)$. In the rest frame of the past add the opposite root to give zero value there. The reflected wave misses the source crops by Section~\ref{sec:trace}. Tails are rapid since $\sigma D$ grows by a power. The screen change is a strain, killed by conservation. Since $a_{F_\sigma}(q)=\sigma^{-1}a_F(q/\sigma)$ and the mollifier tends to one there, $\int f:W=\N(A,a_F)+o_\delta(1)$.
-
-Let $d_\pm$ be the two profiles of $x$. Test through the common exit with $hW$, cutting off only the fixed past strip. Sections~\ref{sec:exitpivot}--\ref{sec:exitwaves} give
+Indeed let $D_p$ map grid components to the selected TT current at $(sk,p)$, including $m$. Spatial Parseval gives
 \[
- \int f:W=\ii\int(j_{d_+}-j_{d_-}):W+o_\delta(1).
+ BB^*u(p)=\tfrac12(C_0/a)^3\rho(p)D_p
+ \{D_p^*u(p)+D_{-p}^\top\overline{u(-p)}\}.
 \]
-Here the applied work is retained. After subtracting the resets the clamped difference gives zero continuum work by $G'W=0$. Slice norms of order $a$ cost $O(\sigma^{a-1/2})$ also on the tilted plane. Thus the strip costs $O(\sqrt{h\sigma})$ by zero trace and off it $N_2\lesssim h\sqrt D\,\sigma^{3/2}$. Thus the flux error in Section~\ref{sec:exitwaves} vanishes since $D\sigma\to\infty$ and $\eta Q^{3/2}=o(1)$. Interpolation costs $\slO(h\sqrt{D\sigma}(1+\sqrt{Q/T}))$ and weak work costs $O_\delta(\sqrt b\,h^{-1}\sqrt{D/\sigma})$. Remove clamped projections as before.
+The half takes the real part on grid coefficients. No alias enters since $2a<\pi$. In the orthonormal convention the curvature of a screen $h'$ has squared array norm $4k^4|h'|^2$. Indeed the four terms in linearized curvature each carry two copies of the covector and a factor $1/2$. Cross terms vanish by transversality. The two covectors at opposite spatial momenta are Euclidean orthogonal, so their curvature images are orthogonal too. This proves \eqref{eq:gridmult}. Changing the selector basis changes the positive grid form by bounded factors. Thus $C$ acts on pairs $p,-p$, is uniformly invertible on compact annuli and is comparable with $k^3 I$ near zero. Extend the small-$k$ symbol homogeneously as $C_*$. For a broad shape $F_\delta$, $u_\delta(p)=\delta^{-1}u(p/\delta)$. Hence
+\[
+ \lim_{\delta\downarrow0}\delta^3 K(u_\delta,u_\delta)=\tfrac12g(C_*^{-1}u,u)
+\]
+by rescaling and rapid decay, since $u=O(k^2)$ at zero. This is positive for $u\ne0$. Refinement comes first.
 
-For small $\delta$ the direct annulus lies below both windows. Crop errors are rapid. On unit grid input the squared shell norm there costs at most $C\mu^{-6}\sigma^3\nu^3\lesssim\delta^3$. Indeed $k^4$ from squared curvature meets the density $C/k$ and the spatial series costs $C\nu^3$ in squared integral. Since $\|d_+\|^2+\|d_-\|^2\le4p^2$, we obtain $0<|\N(A,a_F)|\lesssim\delta^{3/2}p+o_\delta(1)$, proving \eqref{eq:gridedge}.
+\paragraph{What the incoming profiles determine.}
+Let $B_L d$ be $\mu$ times the selected sheet of the actual current $j_d$ at $q=\mu p$. Use the bilinear extension of real scalar products on complexifying coefficients. The scalar $\ii$ in this extension is distinct from $\mathcal J$. On smooth compact annular amplitudes $4B_LB_L^*=C$ up to rapid errors. Indeed each cube supplies the real part of its wave with factor $1/2$ on the selected sheet. Both quadratures give the usual complex projection with factor $1/4$. The other root is rapid by $\mu T\to\infty$. The squared windows sum to $\sin^2\!\alpha(k)$ on fixed rescaled bands for large $L$. The grid rescales exactly before truncation. Integration by parts in the omitted translates and crops beats every polynomial cost since $\mu D$ grows by a power up to logarithms.
+
+\clearpage
+Take the early current $f$ of $H_\mu$ and $x$ the inverse column of $n_+(f)$ as in Appendix~\ref{sec:bothcov}. Its loss and profiles $d_\pm$ are bounded by the diagonal proof there. Write $\Delta=d_+-d_-$ and $\Sigma=d_++d_-$. We claim, weakly against smooth compact annular tests,
+\begin{equation}\label{eq:gridprofiles}
+ B_L\Delta\longrightarrow-\ii v,\qquad B_L\Sigma\longrightarrow C\mathcal Jv .
+\end{equation}
+
+Launch a free wave $W$ with direct amplitude $\rho\overline{A_\mu}$ against the selected sheet, $A_\mu(q)=\mu^{-1}A(q/\mu)$. Add the opposite root in the past rest frame for zero trace. It misses all current crops by Section~\ref{sec:trace}. Screen changes are strains. Test through the common exit with $hW$ as in Section~\ref{sec:phaseexit}, retaining the applied work. After removing the resets the clamped difference gives zero continuum work by $G'W=0$. Hence
+\[
+ \int f:W=\ii\int(j_{d_+}-j_{d_-}):W+o(1).
+\]
+Indeed slice norms of order $j$ cost $O(\mu^{j-1/2})$ also on tilted planes. The past strip costs $O(\sqrt{h\mu})$ by zero trace and off it $N_2\lesssim h\sqrt D\,\mu^{3/2}$. The flux errors of Section~\ref{sec:exitwaves} vanish since $\eta Q^{3/2}=o(1)$. Interpolation costs $\slO(h\sqrt{D\mu}(1+\sqrt{Q/T}))$ and weak work $O(\sqrt b\,h^{-1}\sqrt{D/\mu})$ after clamped projection. Taking the real wave before complex extension gives the first limit.
+
+For real $e$ in the range of $B_L^*$ on smooth annular data put $b'=B_Le$. Apply the two advanced tests \eqref{eq:covskew} and subtract the common retarded test \eqref{eq:exitwork}. With $\Omega=2\ii\omega$, the sum and the minus test respectively give, up to $o(1)$,
+\[
+ \tfrac14 e^\top\Sigma-\tfrac12\Omega(b',B_L\Delta)=\ii\Omega(b',v),\qquad
+ \ii n_-(j_e)^\top x=\tfrac14 e^\top d_-+\tfrac12\Omega(b',B_Ld_-).
+\]
+The first right side is $R(j_e,f)-R(f,j_e)$ by reciprocity. These tests fit Appendix~\ref{sec:bothcov}. The currents cost $O(\sqrt\mu)$ in time-integrated slice norm by rescaling and the fixed switch one-norm. For $e=4B_L^*A$ the first equation gives $g(A,B_L\Sigma)\to-\omega(CA,v)$, proving \eqref{eq:gridprofiles}. For annular $u$ take $A=C^{-1}u$. Then $b'\to u$ and
+\[
+ 2\ii n_-(j_e)^\top x\to g(A,C\mathcal Jv+\ii v)+\ii\omega(u,C\mathcal Jv+\ii v)=2\ii K(u,v).
+\]
+
+\paragraph{Replacing the current.}
+First cut $F_\mu$ to an even smooth annulus in $p$, retaining the mollification in $u$ through the substitution. Its current and $j_e$ agree on both TT sheets up to rapid errors. For the nonscreen part of the difference use the strain subtraction and division in Appendix~\ref{sec:bothcov} away from $p=0$. Only the grid and original test enter this part, giving a smooth rescaled potential of volume norm $O(\mu^{-1})$. For the spatial TT part take twice its advanced inverse. It is rapid before both emissions by the sine formula on the two sheets, with rapid tails beyond the source cones since $T\ll D$. Its volume norm through fixed derivatives is $O(\sqrt{D/\mu})$ by the slice bound. Both potentials can thus be cropped in the interior before applying $G'$, with rapid errors by finite propagation and the crop margins. Equation~\eqref{eq:covabsorb} removes their work. Finally $k<\epsilon$ lies below the TT part of \eqref{eq:currentsplit} and costs $O(\epsilon^{3/2})$ in grid coefficient norm by spatial Parseval on the bounded rescaled data. Use \eqref{eq:covskew} with bounded loss. The high tail vanishes by the TT estimate there. This proves the early formula, hence both times by \eqref{eq:shellnorm}.
+
+It persists under Propositions~\ref{prop:zeroweight} and~\ref{prop:noextra} at this $J$, without the optional change of grid precision. The former changes each contraction by $\slO(bM^3)$. Removing $\Phi$ costs $o(1)$ by \eqref{eq:wholephase} and the resolvent identity. Indeed the reading columns have bounded profiles by loss, also after the first change by the same diagonal bound. The inverse between profile slots costs at most four by real precision, so the second update is absorbed.
