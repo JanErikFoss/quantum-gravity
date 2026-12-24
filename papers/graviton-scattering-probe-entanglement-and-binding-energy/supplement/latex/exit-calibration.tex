@@ -601,7 +601,7 @@ At $u$ hold $d$ fixed. Let $L_{I,j}a$ be the order-$j$ coefficient in $\tau$ of 
  \theta L_{I,1}1,& |I|\ \text{odd}.
  \end{cases}
 \]
-Apply $L_{\varnothing,2}$ to the \emph{varying} Wick product to include exit drift and spread. Two derivatives of the inverse Hessian need only four phase derivatives. For evaluation only, taper $g',g''$ in $v$ smoothly from full at $1-P^{-23}$ to zero at $1-P^{-23}/2$ with a fixed rescaled cutoff. Leave the actual apertures unchanged.
+For $p(y_\tau)=u+\tau r_1+\tau^2r_2+\cdots$ and first weight correction $e_1$, the excess of $L_{\varnothing,2}B_I$ over $B_I L_{\varnothing,2}1$ is the Wick average of $B_I'[r_2+e_1r_1]+B_I''[r_1,r_1]/2$. Two derivatives of the inverse Hessian need only four phase derivatives. For evaluation only, taper $g',g''$ in $v$ smoothly from full at $1-P^{-23}$ to zero at $1-P^{-23}/2$ with a fixed rescaled cutoff. Leave the actual apertures unchanged.
 
 \paragraph{Proof.}
 For the estimates smooth these two tapered functions by convolution at width $P^{-30}$ with a Gaussian times a polynomial of mass one and vanishing moments of orders 1 through 999. Solve against the positive Gaussian moment matrix. Derivatives of order $k$ cost $O_k(P^{69+23k})$, so Taylor gives uniform real error $O(P^{69-7000})$. On the complex strip of this width the shifted kernel has bounded absolute integral, retaining bounds $O(P^{46}),O(P^{69})$ respectively. The slope condition puts the central arguments in this strip.
