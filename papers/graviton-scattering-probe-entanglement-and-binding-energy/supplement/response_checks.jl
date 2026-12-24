@@ -939,3 +939,50 @@ end
     @test 15 < 20 < 41//2
     @test 2*900-400>0
 end
+
+@testset "Broad exit law from tangential Fourier decay" begin
+    # Use a shear whose first rows are actual measured coordinates.
+    # Nulls are allowed to turn, and the transverse phase can vary.
+    Qb = Rational{BigInt}
+    for n in 1:4, k in 1:7, a in (-1,1)
+        C = Qb[(i==j)+(i//(k+1)) for i=1:n+1,j=1:n]
+        Z = inv(transpose(C)*C)*transpose(C)
+        x = Qb[i//(i+2) for i=1:n]
+        v = Qb[(a*i)//(i+1) for i=1:n+1]
+        ell = [a; zeros(Qb,n-1)]
+        L = v*transpose(ell)
+        # On the curved graph y=C*x+v*(ell'*x)^2/2.
+        y = C*x+v*(transpose(ell)*x)^2/2
+        Jc = C+L*(transpose(ell)*x)
+        @test Z*C==I
+        @test Z*Jc==I+Z*L*(transpose(ell)*x)
+        @test [Z; zeros(Qb,1,n+1)]*y==[x+Z*v*(transpose(ell)*x)^2/2; 0]
+        # In graph coordinates z=y-y0(d), motion d. Forgetting the
+        # derivative of y0 would give a spurious term linear in z.
+        d = a//(k+1)
+        z = a//(k+3)
+        y0(t) = t+t^2/3
+        s(t,u) = (2+t)*(u-y0(t))^2
+        dx(t,u) = (u-y0(t))^2-2*(2+t)*(u-y0(t))*(1+2t/3)
+        dy(t,u) = 2*(2+t)*(u-y0(t))
+        u = y0(d)+z
+        @test dx(d,u)+dy(d,u)*(1+2d/3)==z^2
+        @test dx(d,u)!=z^2
+        @test s(d,u)==(2+d)*z^2
+        @test det(Qb[1 0; 1+2d/3 1])==1
+    end
+    # Exact masses of the triangular Fourier density on a subinterval.
+    for T in 1:6, r in 1:5
+        mass = sum(2T-2j-1 for j=0:T-1)//T^2
+        @test mass==1
+        # If each coordinate is restricted to |t|<=T/5, integrate
+        # the linear density and compare with the supremum bound.
+        @test (1-(4//5)^2)^r < (2//5)^r
+    end
+    @test 150<160 && 20+2*160+40<450
+    @test 450+20+2*21 < 550 < 1000
+    @test 1800+8+15//2 < 4000
+    @test 1800+160+8-2000 < 0
+    @test 1800-1000 > 790 > 780
+    @test 15 < 41//2
+end
