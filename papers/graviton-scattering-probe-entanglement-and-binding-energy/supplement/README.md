@@ -352,6 +352,90 @@ The [calibration file](calibration_checks.jl) extracts the two relevant test set
 
 For Appendix AC start with `shell_cut.jl` and `transverse_cut.jl` for the cut and the seven controls. Follow `length_cut.jl` for the quotient by length variations. Use `exterior_separation.jl` and `stationary_exterior_jets.jl` for the fifteen exterior phases, in the order used by the tests. Use `exterior_filter.jl` for the continuous support test. Its polynomial examples check the action of the operator. The required support inequality for a physical placement integral is open. The last test uses `placement_boundary.jl` to distinguish the projected inverse from the weight of the full determinant. The modular calculations work at both signs of 37/100 and prime 1000003. They test algebraic nonvanishing on the indicated chart under valid specialization. They do not determine a real integration cycle, choose determinant phases or exclude other placements. The calibration tests check finite identities. The uniform signed estimates and common preparation hypotheses in AB.4 require analytical control.
 
+## Scattering with active probe and mass controls in Appendix AF
+
+Save as `joint_return.jl` and run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes joint_return.jl` with Julia 1.12.3. The 203 exact checks accompany R3059 at `2445f5fa11f536135fb44005f1b7b15e4da3683d`. They compare log coefficients after a shift with a non-Gaussian variable present, exhibit a change at the next order, and test all sixteen subsets of the four marks in nine complex control entries. The meter trace uses the unused third levels. The final inequalities check both spin powers. The program tests algebra and scale arithmetic. The proof supplies the uniform estimates on the original histories.
+
+~~~julia
+using Test, LinearAlgebra
+
+# Moments about a shifted unit Gaussian. z is an independent, non-Gaussian
+# reading, uniform on {-1,1}. All operations are exact.
+function log_terms(t, u)
+    x = t + 2u
+    m = BigInt[1, x]
+    for n in 1:8
+        push!(m, x*m[end] + n*m[end-1])
+    end
+    # Monomials (coefficient, Gaussian degree, z degree).
+    p = [(2,3,0), (1,2,1), (t-u,2,0), (u,1,1), (t,0,2)]
+    q = [(3,4,0), (1,2,2), (u,3,0), (t,1,2)]
+    function avg(lists...)
+        total = big(0)
+        for terms in Iterators.product(lists...)
+            isodd(sum(b[3] for b in terms)) && continue
+            total += prod(b[1] for b in terms)*m[1+sum(b[2] for b in terms)]
+        end
+        total
+    end
+    a = avg(p)
+    b = avg(q) + avg(p,p)//2
+    c = avg(p,q) + avg(p,p,p)//6
+    (a, b-a^2//2, c-a*b+a^3//3)
+end
+
+difference(f,n) = sum((-1)^(n-i)*binomial(n,i)*f(i) for i in 0:n)
+
+@testset "Waves in individual control matrix entries" begin
+    for u in -3:3, j in 1:2
+        d = j+2
+        @test difference(t->log_terms(t,u)[j],d+1) == 0
+        @test difference(t->log_terms(t,u)[j],d) ==
+              difference(t->log_terms(t,0)[j],d) != 0
+    end
+    @test difference(t->log_terms(t,1)[3]-log_terms(t,0)[3],4) != 0
+    # The fourth cumulant of a random conditional mean can be nonzero.
+    @test (1^4+(-1)^4)//2 - 3*((1^2+(-1)^2)//2)^2 == -2
+
+    # Three interfering histories with two common output slots.
+    N = 25
+    H = Complex{Rational{BigInt}}[1 2im 3; 2 -1 1+im]
+    phases = [1 1 1; im 1 -1; -1 im 1]
+    X = [1 2 3im; -im 4 2; 7 7im -7; -7im 7 7im]
+    x = X .* (1//N)
+    @test all(abs2(x[i,j]) + (24//25)^2 == 1 for i in 3:4, j in 1:3)
+    basis = collect(Iterators.product(0:1,0:1,0:2,0:2))
+    # Keep exact Gaussian rationals also on the untouched component.
+    code(i,h) = prod(i[n]==0 ? one(x[n,h]) : i[n]==1 ? x[n,h] :
+                     oftype(x[n,h],24//25) for n in 1:4)*(1//2)
+    wave(a,i) = H * [phases[a,h]*code(i,h) for h in 1:3]
+    zero_tag = (0,0,0,0)
+    for a in 1:3, b in 1:3
+        den = dot(wave(b,zero_tag),wave(a,zero_tag))
+        @test den != 0
+        for i in Iterators.product(0:1,0:1,0:1,0:1)
+            ket = H * [phases[a,h]*prod(X[n,h]^i[n] for n in 1:4) for h in 1:3]
+            ref = H * phases[b,:]
+            @test N^sum(i)*dot(wave(b,zero_tag),wave(a,i))/den ==
+                  dot(ref,ket)*(1//1)/dot(ref,H*phases[a,:])
+        end
+        W(j,k) = prod(1+conj(x[n,j])*x[n,k]+(n>2 ? (24//25)^2 : 0)
+                      for n in 1:4)*(1//4)
+        @test sum(dot(wave(b,i),wave(a,i)) for i in basis) ==
+              sum(dot(H[:,j],H[:,k])*conj(phases[b,j])*phases[a,k]*W(j,k)
+                  for j in 1:3, k in 1:3)
+    end
+    for a in (900,2000)
+        radius = a-280
+        @test 20+3*85+radius-a < 0
+        @test 26+2*85+radius-a < 0
+        @test 3radius - 2a - 28//3 > 50
+        @test 2radius - a - 14//3 > 330
+        @test 168-2a < -a-24//5
+    end
+end
+~~~
+
 ## Inertial binding measurement in Appendix AE
 
 These two blocks use Julia 1.12.3 with standard libraries. They test the finite identities behind the alternative measurement in Section 12. The proof in Appendix AE covers the elastic evolution, the two time moments of the actual mass columns, the terms at the switching times and the order of limits.

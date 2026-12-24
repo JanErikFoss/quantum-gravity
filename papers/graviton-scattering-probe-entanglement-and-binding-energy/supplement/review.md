@@ -4,6 +4,12 @@ Page 1 defines the shared normalization. Page 2 compares the three measurements.
 
 The coherent measurement on page 54 is independent of Input 7. Its finite identity uses the exact ket moments. The real position measurement on pages 55–60 reconstructs a limit under the extra hypotheses of Input 7. Keep the two normalizations separate.
 
+## One controlled return
+
+Theorem F on pages 181–182 uses a specific intersection of hypotheses. Start with the uncut pair of X.4, keep the common owners, the two cubes, the grid and a single empty division. Check the raw inverse in U.2 **before** applying the weaker bounds used for modified precisions in Proposition 34. In the real comparison keep the control phases switched on and the ordinary marks polynomial. Only the completed Gaussian polynomials admit the complex shift used to estimate those marks. At the smaller spin power verify that the third omitted order beats the scaled fourth. A bound sufficient for the seven-setting log alone can fail this test.
+
+Read each off-diagonal ratio with the bra setting in the column. Repeat the density calculation with all wave outcomes summed, including the third levels, and bound the correction relative to the binding scale. Taking a logarithm after pooling the different source labels changes the question. The two-point counterexample on page 182 is a check on this distinction. The result does not assert that the mixed matter and wave derivatives vanish.
+
 ## Two further tests of preparation dependence
 
 - In Appendix AB fix the *measured* coordinate before differentiating the transverse critical value. Check that the pair and triple subtractions remove every disconnected term through the required order. Try changing the transverse extension of the coordinate. Does the resulting constrained fourth still match the reference? The moment estimates for the raw return alone cannot answer that question. Verify the weighted remainder after division by the small signal and the radial identity before bounding the analytic tail.
@@ -180,6 +186,7 @@ The original wave arguments use research revision `551814b22b85d5a6291a10305ec12
 | 7 and E.1 | R2567–R2568, R2582–R2583 | The Gaussian mixture is an elementary illustration. Appendix E.1 states sufficient uniform estimates and retains their verification as an obligation. |
 | 9, O | R3049 at `720cbedf3a1cdf425d0a400842471f4e433010c1` | Full channel error from the four sign branches, with the mesh limit taken before the pulse duration grows |
 | 10, 12, AE | R3054 at `e9d824f7bd0451919c8ce7990750f581c15b260b` and R3056 at `5286084f8ca09f684156e1f5c0dddd6cb60bca56` | Elastic motion from rest including free translation and rotation on the common mass columns |
+| 1, F, AF | R3059 at `2445f5fa11f536135fb44005f1b7b15e4da3683d` | Connected wave derivatives in individual control entries and the effect of tracing out the wave registers |
 | 10, AD | R3052 at `062c27555fd41d2811b9567521130c7ee8a102fa` | Elastic and transverse contributions on the same exact constraint data and the failure of weak profile convergence to determine energy |
 | 9 | R2501, R2587–R2590, R2592–R2593 | Finite phases, controlled probes, conserved settings, resonant channel |
 | 10 | R2596, R2600, R2604–R2605, R2614–R2619 | Filtered source, relaxed energy, independent flux identity, TT exception and its delay measurement |
