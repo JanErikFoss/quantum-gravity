@@ -90,37 +90,42 @@ The conclusions of Proposition~\ref{prop:noextra} persist with \eqref{eq:flatwin
 
 \begin{proof}
 \emph{Keep the original lattice first.}
-The support gives $\|\zeta\|\le 2\sqrt n S=O(P^{20})$ since $n=O(P^{20})$. Keep the terminal test of Section~\ref{sec:singularsum} at $P^{100}/\sqrt{Jb}$. The two projected bounds fit the same rigidity estimate. In one spin ratio a window derivative of order $k$ costs at most $(Ck^2 P^{10}\sqrt J)^k$. Indeed the argument map before scaling has bounded local analytic derivatives in two-norm. In the product case use Leibniz and pass to one-norm at cost $\sqrt n$ per derivative. For the radial window the squared norm on its transition has the same bound after normalization. This fits the $P^{27}\sqrt J$ base in the whole-step differences. During Poisson summation the additional cost per integration before division by $J|\nu|$ is at most $CP^{10}N^2\sqrt J$ with $N=\lceil P^{21}\rceil$. Thus nonzero images still have the required suppression. No division by a small window is involved.
+As $n=O(P^{20})$, the support gives $\|\zeta\|\le2\sqrt n S=O(P^{20})$. Retain the terminal test of Section~\ref{sec:singularsum} at $P^{100}/\sqrt{Jb}$. Both projections fit the rigidity estimate. An order-$k$ window derivative in one spin ratio costs at most $(Ck^2 P^{10}\sqrt J)^k$. The unscaled reading has bounded analytic derivatives in two-norm. For the product use Leibniz and pass to one-norm at cost $\sqrt n$ per derivative. For the radial window use its transition radius after normalization. This fits the $P^{27}\sqrt J$ base for whole steps. At $N=\lceil P^{21}\rceil$ the extra cost $CP^{10}N^2\sqrt J$ per integration before division by $J|\nu|$ preserves suppression of nonzero Poisson images. Never divide by the window.
 
 \emph{Change coordinates only on the zero image.}
-Stack the two copies and put $A=a'(0)$. Then $AU=I$ and $A$ kills the minimal terminal lifts. Use $x=y+U\lambda$, $Ay=0$, solving $a(x)=\zeta/\sqrt J$ for $\lambda$ with the actual rim offset. The lifted columns are bounded as a map by the Korn and reconstruction estimates of \prev{}, Appendix D. The derivative in $\lambda$ differs from the identity by $O(\|x\|+\text{rim offset})$ on a small fixed ball. Contraction gives a uniform analytic chart. The varying log Jacobian costs $O(P^{20})$ times the deviation by the trace bound. The rim shift is still of degree two.
+Stack both copies, $A=a'(0)$. Then $AU=I$ and $A$ kills terminal minima. In $x=y+U\lambda$, $Ay=0$, solve $a(x)=\zeta/\sqrt J$ with the rim offset. The lifts are bounded by Korn and reconstruction in \prev{}, Appendix D. The derivative in $\lambda$ differs from identity by $O(\|x\|+\text{rim offset})$. Contraction gives a uniform analytic chart. The log Jacobian variation costs $O(P^{20})$ times the deviation by the trace bound. The rim shift retains degree two.
 
-Write $H_*$ for the Hessian without the clamped cost. We have $H_* U=0$. On $Ay=0$ the form is the restriction of $H_*+bA^\top A$. The inverse there is the old inverse projected by $I-UA$ on solutions and its transpose on loads. This works also with profiles fixed. All linear marks and source gradients kill $U$. Hence the leading Gaussian, its shift and the linear marks are independent of $\zeta$.
+The Hessian $H_*$ without the clamped cost kills $U$. On $Ay=0$ it agrees with $H_*+bA^\top A$. Project the latter inverse by $I-UA$ on solutions and its transpose on loads, also at fixed profiles. All mark and source gradients kill $U$. Hence the leading Gaussian, shift and linear marks are independent of $\zeta$.
 
-Apply the estimates of Section~\ref{sec:protected} conditionally on $\zeta$. The bounded linear chart leaves the raw inverse, mixed block and full inverse within $P^{38},P^4,P^{86}$ by the margins there. The spin chart leaves profiles unchanged. On the shells $\|\zeta\|/\sqrt J$ is smaller than the inner radius and there is no quadratic cross term. Both sampled radii $P^{204},P^{91}$ cover the additional argument. In generating the polynomials scale $\zeta$ with the other fluctuations inside the analytic jets, leaving the real window outside. Its integral is at least $\exp(-O(n\log P))$ and the same volume divides the uniform relative errors. Parity now inverts $\zeta$ as well. These steps justify completion without inverting a singular Hessian.
+Apply Section~\ref{sec:protected} conditionally. Bounded projection preserves its raw inverse, mixed block and full inverse margins $P^{38},P^4,P^{86}$. Profiles are unchanged. On the shells $\|\zeta\|/\sqrt J$ is smaller than the inner radius and there is no quadratic cross term. Both sampled radii $P^{204},P^{91}$ cover this argument. Scale $\zeta$ with the other fluctuations in generating the analytic jets, leaving the window outside. Its integral is at least $\exp(-O(n\log P))$ by the inner cube or ball. The same volume divides the uniform relative errors. Parity inverts $\zeta$ too.
 
-\emph{Which window moments survive?}
-Normalize the window by its volume. It is independent of the leading Gaussian and has covariance $s^2 I$ by sign and permutation symmetry, with $s^2\le4S^2$. Shift the remaining Gaussian by the ordinary mark sources. At second order in $J^{-1/2}$ the logarithm contains the mean of the second correction and half the centered square of the first. In the mean a fourth-degree source term has no fluctuation left. In the square the deterministic source cubic disappears on centering. The quadratic source terms are linear in the centered variables, so only their covariance can enter degree four. Likewise the first-order cubic uses only the mean, including in the shifted real phase comparison. The linear terms cancel or vanish as before. This degree argument uses no Gaussian pairing rule for the window.
+\emph{Which moments survive?}
+Normalize by volume. The window is independent of the Gaussian and by sign and permutation symmetry has covariance $s^2 I$, $s^2\le4S^2$. Shift the Gaussian by ordinary mark sources. At second order in $J^{-1/2}$ the log contains the mean of the second correction and half the centered square of the first. A degree-four source term in the mean leaves no fluctuation. Centering removes the pure source cubic from the square. Its quadratic source terms are linear in the remaining variables, so only covariance enters degree four. The first-order cubic uses only the mean, also for the real phase comparison.
 
-Write $j^b_{ij}$ for \eqref{eq:current} with the former Gaussian, $p_{ij}=a''(0)[Y_i,Y_j]$ and $g_{ij}=U^\top j^b_{ij}+bp_{ij}$. The plus sign removes the clamped cost contribution $-bA^\top p_{ij}$ since $AY_i=0$. The chart acceleration lies in $U$, killed by $H_*$ and all mark gradients. The old Gaussian in these same coordinates has covariance $I/b$ on the clamped slots. Thus the change per split of the scaled stationary fourth is
+Let $j^b_{ij}$ be \eqref{eq:current} with the former Gaussian, $p_{ij}=a''(0)[Y_i,Y_j]$ and $g_{ij}=U^\top j^b_{ij}+bp_{ij}$. The plus sign removes $-bA^\top p_{ij}$ since $AY_i=0$. Chart acceleration lies in $U$, killed by $H_*$ and all mark gradients. The old clamped covariance was $I/b$. The scaled fourth thus changes per split by
 \begin{equation}\label{eq:windowchange}
  h^{-2}(s^2-1/b)\,g_{ij}^\top g_{kl}.
 \end{equation}
-On the harmonic complement of the detector patches Section~\ref{sec:roughdrive} bounds each current by $\slO(L^{-42})$. The added $bp_{ij}$ costs $\slO(bL^8)$ by \eqref{eq:costnorms}. On each compact patch the two bounds are $\slO(L^{-71/2})$ and $\slO(L^{-197/4})$. For the latter both waves are absent, so the projected correction costs $\slO(bL^{-12})$ by their local four-norms and the finite stencil collar. The first bound tolerates the global correction. Scalar covariance respects this orthogonal splitting. The powers in \eqref{eq:windowchange} are therefore at most $-1+\delta$ and $-7/4+\delta$, respectively.
+Section~\ref{sec:matrixcost} bounds each $g$ on the harmonic complement by $\slO(L^{-42})$, including the owner correction. On either compact patch the pair bounds are $\slO(L^{-71/2})$ and $\slO(L^{-197/4})$ in some order. Scalar covariance respects this splitting. The exponents in \eqref{eq:windowchange} are at most $-1+\delta$ and $-7/4+\delta$, respectively.
 \end{proof}
 
-\paragraph{Matching the coefficient exactly.}
-For the product window put
+\paragraph{Matching the coefficient.}
+In the product case $s^2=S^2 m_\chi$, where $m_\chi$ is the second moment of the normalized density proportional to $\chi(x^2)$ on $\mathbb R$. Choosing $S=(bm_\chi)^{-1/2}$ matches every stationary split. The empty factor changes.
+
+\paragraph{Which correlations are allowed?}
+Proposition~\ref{prop:clampedwindow} and its uses in Theorem~\ref{th:jointreturn} admit the following extension. Fix $G$ as in Section~\ref{sec:matrixcost}. Use $G$-orthonormal lifts $U$ and $a=(U_{\rm spin}^\top D_s U_{\rm spin})^{-1}U_{\rm spin}^\top D_s u$. The basis change is uniformly bounded in both directions. The chart estimates and projection persist. Compare with precision $bI$ in these coordinates.
+
+Fix one even window per history, identical on both, valued in $[0,1]$ and one near zero. Require support in $\|\zeta\|\le CP^{20}$, the same volume lower bound and order-$k$ derivative norms at most $(Ck^2 P^{10})^k$ in $\zeta$. Let $\Xi$ be the covariance under the normalized product of the two windows. Order the blocks by the two compact spaces and their harmonic complement in the new energy of Section~\ref{sec:matrixcost}. The degree argument gives the stationary change per split on the left. The bounds on the right suffice.
 \[
- m_\chi=\frac{\int_{\mathbb R}x^2\chi(x^2)\,\dd x}
-              {\int_{\mathbb R}\chi(x^2)\,\dd x}.
+ h^{-2}g_{ij}^\top(\Xi-b^{-1}I)g_{kl},\qquad
+ \|\Xi_{ab}\|\le C L^{\delta+e_{ab}},\qquad
+ (e_{ab})=\begin{pmatrix}55&42&97/2\\42&55&97/2\\97/2&97/2&55\end{pmatrix}.
 \]
-Then $s^2=S^2m_\chi$. Taking $S=(bm_\chi)^{-1/2}$ makes \eqref{eq:windowchange} zero for every split already at the level of the stationary coefficient. The conditional integral has a different empty factor. This choice identifies the second moment as the relevant datum even though the log weight is constant at the origin.
+Indeed the cross exponents before $\delta$ are $28+42-71=-1$ and $28+97/2-71/2-42=-1$. Thus any covariance of norm $O(L^{42})$ fits. At scale $L^{55}$ a correlation $1/2$ between compact directions would allow $L^{12}$ in this estimate.
 
-A covariance bound alone could mix two large components on distinct patches. Even a two-dimensional matrix with unit diagonal and off-diagonal $1/2$ would allow the power $L^{55+28-71}=L^{12}$ in that estimate. The proof also leaves a positive terminal precision and a tube of radius $O(\sqrt n S/\sqrt J)$. It supplies no comparison with the full unweighted aperture.
+In Sections~\ref{sec:onegate} and~\ref{sec:plateau} one may also replace $w$ by $Fw$ for fixed real $F$ with $F,F^{-1}$ uniformly bounded and identical on both copies. Use $WF^{-1}$ for the lift, $F^\top F$ in Section~\ref{sec:matrixcost} and $FR$ in the Schur update of Section~\ref{sec:plateau}. The constant Jacobian cancels. Support and inverse bounds persist, including the conditional bounds in Theorem~\ref{th:jointreturn}. This keeps a shrinking tube in spin ratios.
 
-\paragraph{Checks.}
-For Appendices~\ref{sec:independent} and~\ref{sec:noextra} use \texttt{supplement/response\_checks.jl} at the revision in Section~\ref{sec:scope}.
+For Appendices~\ref{sec:independent} and~\ref{sec:noextra} see \texttt{supplement/response\_checks.jl} at the revision in Section~\ref{sec:scope}.
 
 \subsection{One uncut product and one spin aperture}\label{sec:onegate}
 
