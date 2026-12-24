@@ -49,3 +49,66 @@ Consequently the overlap is the leading empty average of $\exp(-l^\top H^{-1}l/2
 \end{proof}
 
 This calculation does not transfer the original linear phase off the reference or control a fourth cumulant after multiplication by $J/h^2$.
+
+\clearpage
+\subsection{An early pulse, its late replacement and their relative phase}\label{sec:pulsetime}
+
+Move the detector from the collision to an outgoing shell. We compare the two vectors in the same output space at each refinement. Their rays approach each other. Interference with a reference can still detect a phase.
+
+\begin{proposition}[Time comparison at finite strength]\label{prop:pulsetime}
+Use either count of Proposition~\ref{prop:freepulses} with the laboratory, grid and switch of Sections~\ref{sec:shellnorm}--\ref{sec:gridvariance}. Include the owner patches of both measuring regions in the periodic buffer. Use $\mu\le r\le1$, or change the grid precision as in Section~\ref{sec:gridfilter} and allow $\mu_0\le r\le1$. For $F_r$ take the smears $F_0,F_L$ of \eqref{eq:window}. In the deficit formula of Proposition~\ref{prop:freepulses} use laboratory units, replacing $\ell$ by $h$. Let $v_i$ be the output marked by $\sqrt J F^\Delta$ and projected off the empty ray, $U_i$ the output with multiplier $\exp(\ii\sqrt J F^\Delta)$, for $i=E,L$. Divide both by the same empty norm within each count.
+
+Put $j_E=\Cur^*F_0$, $j_L=\Cur^*F_L$, $V=-4\overline{\Cur^* B_F}/\gamma$ with trace reversal and
+\[
+ C_F=\int(j_L+j_E):V .
+\]
+Uniformly for fixed real smooth compact shapes,
+\begin{equation}\label{eq:pulsetime}
+ \|v_L-v_E\|+\|U_L-e^{\ii C_F/2}U_E\|\slk P^{-1/5},\qquad
+ \|U_i\|=1+o(1).
+\end{equation}
+For either time on each side, the marked inner products retain \eqref{eq:covpower} on the original grid, with limit \eqref{eq:gridedge} at fixed multiples of $\mu$. With the changed grid they obey \eqref{eq:gridmoving}, including vacuum covariance at $r=r'=\mu$ and excess variance for nonzero shells at $r=r'=\mu_0$. The preparation stays fixed when the detector moves. This concerns the deficit observable alone. It does not assert equivalence of the nonlinear driven measurements.
+\end{proposition}
+
+\begin{proof}
+\emph{Uniform size.}
+Let $A_i$ be the two lists of reference face coefficients. Scaled Sobolev on balls of radius comparable to $h$ about the triangles and bounded overlap give, for either smear $f$,
+\[
+ \|A_i\|_2\lesssim h^{-1}\sum_{a=0}^3 h^a\|\partial^a f\|_2
+ \lesssim h^{-1}/r\slk P^{24/5}.
+\]
+Indeed the first coefficient bound per face is $Ch\sup|f|$. The early derivative norms are $O(r^{a-1})$. For $w=G_{\rm ret}F_0$ the slice bounds of Section~\ref{sec:shellnorm} are $O(r^{a-5/2})$. The switch commutator contributes $O(r)\partial_t w$ and $O(r^2)w$ on an interval of length $O(1/r)$, giving the same volume bounds. Here $h^{-1}/r\le L^{14+2/5}(1+\log L)^2$ even on the enlarged range. Thus the central forces $n_{\pm,i}$ on each history cost $O(hr)$ by cell integration against $j_i$. The coefficient one-norm fits $P^{26}$ by Cauchy--Schwarz on $O(P^{20})$ triangles.
+
+\emph{Central columns.}
+Use the uncharged regular inverse $R$ of Section~\ref{sec:aperturecheck}. Sections~\ref{sec:gridvariance}--\ref{sec:gridfilter} give loss $\slO(1)$ and spin norm $\slO(M^{3/2})$ on the weighted section. Removing the weight as above costs $\slO(bM^3)$ in each central pairing and preserves these bounds. Thus $\|D_0Rn_{\pm,i}\|\slk1$. In particular we may apply the moving row estimate above throughout this range. The switch remains internal even at the new edge since $\mu_0D$ grows by a power up to logarithms.
+
+We also need equality of the early real self work and the opposite work up to $o(1)$. Before taking the inequality in \eqref{eq:covabsorb}, apply \eqref{eq:exitwork} to the real early test on both sides and take imaginary parts. The retarded work is real. The error fits $\slO((h+\sqrt b\,h^{-1})D^4)$ by the smoothed current estimates there. Logarithms in the reset and the real profile margin fit this bound. The regular update preserves the equality.
+\clearpage
+Write $m_\pm=n_{\pm,L}-n_{\pm,E}$, $s_+=n_{+,L}+n_{+,E}$ and $\epsilon=P^{-1/5}$. Let $T_\pm$ lift $hV$ separately as in Section~\ref{sec:shellnorm}. For $x=Rn$ with $n$ a sum or difference on one history and loss norm $p$, that compact test gives
+\[
+ |n^\top T_\pm\mp\ii m_\pm^\top x|
+ \lesssim(h\sqrt D\,r^{3/2}+hr)(p+hr).
+\]
+Indeed $G'V=2(j_L-j_E)/\gamma$ by conservation. The compact test uses only the angle error $O(p+hr)$ and the owner error $O(p)$ as in \eqref{eq:localwork}, with no weak work. Null projections do not affect the conserved loads. With $n=m_+$ take imaginary parts on the plus test, then use the minus test of zero applied work. This gives $p^2\lesssim P^{-4}(p+hr)$ since $h\sqrt D\,r^{3/2}+hr\le P^{-4}$ eventually. Hence
+\[
+ \|D_0Rm_\pm\|\slk P^{-4},\qquad |m_-^\top Rm_+|\slk P^{-8}.
+\]
+The first bound uses the interior forcing $O(hr)$ as well as the loss. The minus test costs $O(P^{-4})(p+hr)$, giving the second. With $n=s_+$ we obtain $s_+^\top Rm_+=-\ii C_F+\slO(P^{-3})$ by interpolation. Indeed $s_+^\top T_+$ pairs the two currents with $V$ up to $O(hr\sqrt{D r})$ by the volume gradient estimate. Testing the minus lift on an early plus column also gives $n_{-,E}^\top Rm_+=\slO(P^{-4})$ by history exchange.
+
+\emph{Restoring the count.}
+For the modified grid put $t=1+\log L$. The margin $I/4$ becomes $c t^{-3}I$ in Sections~\ref{sec:aperturecheck}--\ref{sec:broadtube}. Raw estimates are unchanged. Profile loads and resets lose only log powers, and the residual inverse bound uses only the raw block and the alignments. The profile tail after raw completion is $\exp(-c'P^{10}/t^3)$ against $\exp(O(P^{42/5}\log P))$. Thus the comparison of Proposition~\ref{prop:freepulses} applies. The integrated errors in empty units fit $P^{-1}$. With zero marks the analytic correction after the linear shift is bounded on the first generating circle, so its first coefficient costs $O(P^{-500})$ after averaging. For up to two marks use $P^{160-1820}$ in Section~\ref{sec:broadtube}. For $Y_b$ use Lemma~\ref{lem:phases} and the two-mark comparison directly.
+
+At each center write $G_{ij}$ for the pair of bra $i$ with ket $j$ and $W_i$ for the ket self pair, using the actual gradients there. For $Y_b$ use its single weighted center. All pairs differ from the reference by $\slO(\epsilon)$, proving the covariance assertions. For two difference loads the linear errors in the transported inverse now cost $\slO(\epsilon P^{-4})$ and the remaining errors fit $\slO(\epsilon^2)$. Thus $G_{LL}+G_{EE}-2\Re G_{EL}=\slO(\epsilon^2)$. Averaging gives the squared marked distance up to $O(P^{-1})$, since the leading one-point terms vanish. Put $a_i=G_{ii}-\Re W_i$. The early work gives $a_E=o(1)$. By the tests on $s_+$ and the early column,
+\[
+ W_L-W_E=-\ii C_F+\slO(\epsilon),\qquad G_{EL}-G_{EE}=\slO(\epsilon).
+\]
+Thus $a_L-a_E=\slO(\epsilon)$ and the cross overlap integrand is
+\[
+ e^{G_{EL}-(\overline{W_E}+W_L)/2}
+ =e^{(a_E+a_L)/2+\slO(\epsilon^2)}e^{\ii(C_F/2+\slO(\epsilon))}.
+\]
+Use the diagonal factors $e^{a_i}$ and expand the squared distance after removing $C_F/2$. Both $(e^{a_L/2}-e^{a_E/2})^2$ and the cosine error are $\slO(\epsilon^2)$ before averaging. This proves \eqref{eq:pulsetime}.
+\end{proof}
+
+\paragraph{A surviving phase.}
+Take $r=1$, $F=\boxw A$ with $A$ an electric $zz$ test. Then $B_F$ is the mollified $A$ since its support precedes the switch. Hence $F_L=0$. In the limit $C_F=-4\langle\boxw j_A,\overline j_A\rangle/\gamma$. The Fourier multiplier in the pairing is $(|q|^2-\omega^2)(\omega^2-q_z^2)^2/8$ by Section~\ref{sec:probes}. For $A=a(t/\tau)b(x)$ with nonzero smooth bumps the leading term is $-\tau^{-5}\|a'''\|_2^2\|b\|_2^2/8$ as $\tau\downarrow0$. Fix small $\tau$ before refinement and rescale to give a nontrivial phase despite zero radiation.
