@@ -116,61 +116,64 @@ Use $\|S\|\slk L^{-\mu}$ with a fixed sufficiently small loss before summing the
 Interpolation is exact on that polynomial. Evaluating at zero proves \eqref{eq:interpolate} has the asserted limit. If all node differences are $o(\varepsilon)$, their scaled values differ from $A_L/\varepsilon$ by $o(1)$ since the weights sum to one. Interpolation on the fixed interval then gives uniform convergence. The converse is immediate. The relative empty return was proved above.
 \end{proof}
 
-For a concrete choice take the eleven extrema of the degree-ten Chebyshev polynomial mapped to $[\alpha_{\max}/441,\alpha_{\max}]$. The signs of the interpolation weights at zero alternate. Interpolating these signs by the same polynomial yields
+Map the eleven extrema of the degree-ten Chebyshev polynomial to $[\alpha_{\max}/441,\alpha_{\max}]$. The weights at zero alternate in sign. Interpolating their signs by that polynomial gives
 \[
      \sum_{j=0}^{10}|\lambda_j|
          =\cosh(10\log(11/10))<1.55 .
 \]
-This controls the amplification of deterministic errors in the connected coefficients. Resolving the scale $\varepsilon$ can still require very many repetitions. The strengths are positive but their final linear combination is signed.
+This limits error amplification in the signed combination. Resolving $\varepsilon$ can still require many trials.
 
 \paragraph{Why the raw value needs a separate test.}
 Even $\operatorname{tr}S\to0$ does not force $u_i\to0$. For example, let
 \[
  H=\begin{pmatrix}1&\ii\\ \ii&b\end{pmatrix},\qquad B=(1,0),\qquad b\downarrow0 .
 \]
-Then $S=b/(1+b)$, but with all sources on the second coordinate and a unit quartic jet there, the stationary fourth changes from $(1+b)^{-4}$ to $[(1+\alpha)/(1+b(1+\alpha))]^4$. This follows by inverting $H+\alpha B^\top B$. The example concerns an accretive two-variable model. Whether a single positive strength already yields the Einstein coefficient on the actual family is a separate question.
+Then $S=b/(1+b)$, but with all sources on the second coordinate and a unit quartic jet there, the stationary fourth changes from $(1+b)^{-4}$ to $[(1+\alpha)/(1+b(1+\alpha))]^4$. Invert $H+\alpha B^\top B$ to check this example. Sufficiency of one strength on the actual family remains open.
 
 \subsection{What the position record costs}\label{sec:leakage}
 
-The relative return concerns an empty input. We now ask how well the terminal quantum system can restore a superposition of the four incident states after classical recording. This test uses the same separated rays as Theorem~\ref{th:position}.
-
-Take orthonormal incident labels and the four code vectors indexed by $\emptyset,1,2,12$. The tags serve to measure matrix entries and are not an extra copy of the unknown input available to the decoder. At each full position outcome $y$ let $T_y$ map this code to the quantum output, retaining a purification of any discarded system. In units of the measured vacuum let
+For orthonormal incident labels take the code $0,1,2,12$ with vacuum $0$. The tags only measure matrix entries. At full position outcome $y$ let $T_y$ map the code to the purified quantum output. In measured vacuum units put
 \[
-   G_y=T_y^*T_y,\quad G_c=\int G_y\,\dd y,\quad
-   (G_c)_{00}=1,\quad E_y=G_c^{-1/2}G_yG_c^{-1/2}.
+ G_y=T_y^*T_y,\qquad G_c=\int G_y\,\dd y,\qquad (G_c)_{00}=1,
+ \qquad E_y=G_c^{-1/2}G_yG_c^{-1/2}.
 \]
-The subscript $0$ denotes the vacuum. The map with operators $T_yG_c^{-1/2}$ is exactly trace preserving on the code. Let $e(\alpha)$ be the infimum of the diamond norm distance to the identity after any trace-preserving decoding conditioned on $y$, using the full trace norm convention. This normalization removes the finite-mesh Gram from the recovery comparison. The data in \eqref{eq:positions} still use $G_y$ itself.
+The code channel with operators $T_yG_c^{-1/2}$ is trace preserving. Write $e(\alpha)$ for the infimum of the full diamond norm error over trace-preserving decoders conditioned on $y$. Use $G_y$ itself in \eqref{eq:positions}.
 
-\begin{proposition}[A bound even with classical feedback]\label{prop:leak}
-Assume Theorem~\ref{th:position} with $\E\ne0$. At the eleven nodes assume $G_c$ and $G_c^{-1}$ are uniformly bounded and the four diagonal output measures have bounded second moments of $x_3,x_4,x_3x_4$. Then for all sufficiently large $L$,
+\begin{proposition}[Classical feedback]\label{prop:leak}
+Use Theorem~\ref{th:position} with $\E\ne0$, taking the products through four in Input~\ref{in:real} also with repeated mean marks and reflected incident labels. At the eleven nodes $G_c\to I$ and
+\[
+ 2q\le e(\alpha)\le d q,\qquad
+ q=\frac1d\int\|A_y-c_y I\|_F^2\,\dd y,\quad
+ A_y=\sqrt{E_y},\quad c_y=\operatorname{tr}(A_y)/d,\quad d=4.
+\]
+For some fixed $c_*>0$ and all sufficiently large $L$,
 \begin{equation}\label{eq:feedback}
-          \max_{0\le j\le10} e(\alpha_j)
-                        \ge c_*\,\varepsilon^2|\E|^2
+ \max_{0\le j\le10}e(\alpha_j)\ge c_*\varepsilon^2|\E|^2 .
 \end{equation}
-with $c_*>0$ independent of $L$. The maximizing node may vary with the mesh.
 \end{proposition}
 \begin{proof}
-Write $d=4$, $p_y=\operatorname{tr}E_y/d$, $c_y=\operatorname{tr}\sqrt{E_y}/d$ and $q=\int(p_y-c_y^2)\,\dd y$. Apply the single-step fidelity argument of Gregoratti and Werner \cite[Proposition 4]{gw} pointwise. In the polar decomposition $T_yG_c^{-1/2}=U_y\sqrt{E_y}$, any conditional decoder with Kraus operators $D_k$ obeys
-\[
-  d^{-2}\sum_k|\operatorname{tr}(D_kU_y\sqrt{E_y})|^2\le c_y^2 .
-\]
-Indeed split the square root into two fourth roots, use Hilbert--Schmidt Cauchy--Schwarz and sum using $\sum_k D_k^*D_k=1$. The left side is the fidelity density on a normalized maximally entangled input. Integration and testing its rank-one projector give $e(\alpha)\ge 2q$. This argument allows rectangular $T_y$ and continuous outcomes.
+\emph{Normalization.}
+Before the pointer loss, the two profiles of $Y_A=GM_A$ for an incident ket are $\ii(q_A,q_A)+o(1)$. Indeed project the trial for $\ii Y_A$ off developments in the stack metric. Its profiles remain $(-q_A,-q_A)$ and strong rows vanish. Test the residual on the conjugate error. As in Appendix~\ref{sec:reciprocal} the private rows cost at most the loss of the error plus $\slO(\eta)$. The weak force costs $\slO(\sqrt b L^{29/2})$ against unit loss by Cauchy--Schwarz in the charged energy. The phase change costs $\slO(h\sqrt{R_p})$. Thus the error loss, controlling profiles, is $\slO(\eta+\sqrt b L^{29/2})=o(1)$. Since $q_C^\top q_A=0$, same-side incident pairs vanish in the limit and opposite pairs give $\overline q_C^\top q_A/2=\N(C,A)+o(1)$.
 
-For the eigenvalues $\nu$ of $E_y$, use $\sqrt\nu+\sqrt{p_y}\le(\sqrt d+1)\sqrt{p_y}$ and
-$\sum_\nu(\sqrt\nu-\sqrt{p_y})^2=2d(p_y-\sqrt{p_y}c_y)\le2d(p_y-c_y^2)$. Hence
+In \eqref{eq:smallS} the smooth incident predictions coincide, hence $u_A=o(1)$. The same switch-slab estimate bounds the mean and difference readings on all four predictions by $O(1)$, with vanishing error. The inverse update subtracts $u_i^\top D_\alpha u_j$ from each pair. This is bounded and vanishes for an incident leg. Thus Wick contraction gives $G_c\to I$ and bounded vacuum second moments of $1,x_3,x_4,x_3x_4$, including the fixed pointer noise. Indeed \prev{}, Proposition 12, bounds the first omitted even order through four marks by $O(P^{880-2600})$ and the odd moments by $O(P^{660-1300})$.
+
+\emph{Feedback.}
+Write $T_yG_c^{-1/2}=U_yA_y$ in polar form. For decoder Kraus operators $D_k$ the maximally entangled fidelity density satisfies $d^{-2}\sum_k|\operatorname{tr}(D_kU_y A_y)|^2\le c_y^2$ by Hilbert--Schmidt Cauchy--Schwarz with $A_y^{1/2}$ on both sides and trace preservation \cite[Proposition 4]{gw}. Testing the entangled projector gives $e\ge2(1-\int c_y^2\,\dd y)=2q$. Undoing $U_y$ on its range and completing the decoder off it gives channel error $-\frac12\int[A_y,[A_y,\cdot]]\,\dd y$. Subtract the midpoint of the extreme eigenvalues $l,u$ of $A_y$ in each commutator. Even with an ancilla the norm is at most $\frac12\int(u-l)^2\,\dd y\le d q$.
+
+\emph{Only the vacuum row is needed.}
+Put $z=G_c^{1/2}e_0$, a unit vector, and $t=z^*E_yz=(G_y)_{00}$. Spectral averaging gives
 \[
-    \int\frac{\|E_y-p_y1\|_F^2}{p_y}\,\dd y\le 2d(\sqrt d+1)^2 q ,
+ \|(E_y-tI)z\|^2\le(u^2-t)(t-l^2)\le t(u-l)^2
 \]
-with zero integrand at zero probability. Weighted Cauchy--Schwarz gives, for $f=1,x_3,x_4,x_3x_4$,
+with final slack $(t-ul)^2$. Hence for each of the four functions $f$ above,
 \[
- \left\|\int f(y)(G_y-p_yG_c)\,\dd y\right\|
-       \le C\sqrt q\left(\int |f(y)|^2p_y\,\dd y\right)^{1/2}
-       \le C'\sqrt q .
+ \left\|e_0^*\int f(G_y-tG_c)\,\dd y\right\|
+ \le\left(2dq\|G_c\|\int |f|^2t\,\dd y\right)^{1/2}
 \]
-The last inequality follows from the diagonal moment bounds and bounded inverse Gram. In the measured tag matrix the required entries are $(G_y)_{0S}$. Replacing $G_y$ by $p_yG_c$ factorizes the generating function into an incident polynomial and a position generating function. Its mixed connected fourth vanishes. The actual coefficient is a fixed polynomial in these bounded moments with vacuum pivot one. Consequently $|K(\alpha)|\le C\sqrt q\le C'\sqrt{e(\alpha)}$. Insert this bound into \eqref{eq:interpolate} and use $|A_L|\ge\varepsilon|\E|/2$ for large $L$ to obtain \eqref{eq:feedback}.
+by Cauchy--Schwarz. Replacing $G_y$ by $tG_c$ factorizes \eqref{eq:positions}, killing the mixed logarithmic coefficient. It is a polynomial in bounded moments with vacuum pivot one. Thus $|K(\alpha)|\lesssim\sqrt q$. Interpolation and $|A_L|\ge\varepsilon|\E|/2$ give \eqref{eq:feedback}.
 \end{proof}
 
-The bound tends to zero. It is compatible with recovery to leading order. It concerns the particular classical readout, and implies no loss of unitarity of an unmeasured theory. Replacing $G_c$ by its limiting identity before extracting the interaction would require accuracy far beyond $o(1)$.
+The maximizing node may vary. Full tag and position statistics determine $q$. The upper bound requires the purified output. The interaction lower bound vanishes with refinement.
 
-\paragraph{A contrasting test with an overlapping mode.}
-For a normalized incident mode $A$ outside the separated quartet, suppose the purified vacuum and one-mode outputs $v_0,v_A$ obey $\langle v_0,Xv_A\rangle\to\N(C_j,A)\ne0$ and $\|Xv_0\|+\|Xv_A\|\le C$ for a position sum $X$. These are separate free and second-moment assumptions. Any terminal decoder ignoring the pointers can be lifted to an isometry retaining its Kraus index. This preserves the two relations. If both decoded states have trace-norm error at most $e$ and $P$ projects onto the target vacuum, then $\|(1-P)v_0\|,\|Pv_A\|\le\sqrt e$ on the lifted vectors. Insert $P+(1-P)$ into the pairing and commute $P$ through $X$. Cauchy--Schwarz gives $|\langle v_0,Xv_A\rangle|\le C\sqrt e$. This order-one obstruction requires overlap. The interaction bound \eqref{eq:feedback} applies when both incoming rays miss the detectors.
+\paragraph{An overlapping mode.}
+For a normalized incident mode $A$ outside the separated quartet, suppose the purified vacuum and one-mode outputs $v_0,v_A$ obey $\langle v_0,Xv_A\rangle\to\N(C_j,A)\ne0$ and $\|Xv_0\|+\|Xv_A\|\le C$ for a position sum $X$. These are additional assumptions. Lift a terminal decoder ignoring the pointers to an isometry retaining its Kraus index. Both relations persist. If both decoded states have trace-norm error at most $e$ and $P$ projects onto the target vacuum, then $\|(1-P)v_0\|,\|Pv_A\|\le\sqrt e$ on the lifted vectors. Insert $P+(1-P)$ into the pairing and commute $P$ through $X$. Cauchy--Schwarz gives $|\langle v_0,Xv_A\rangle|\le C\sqrt e$. This order-one obstruction needs overlap. In \eqref{eq:feedback} both incoming rays miss the detectors.
