@@ -301,4 +301,74 @@ For the grid, put any shell remainder in two-norm, gaining $D^{-1/2}$. For the l
 Cauchy--Schwarz over the grid now bounds each exchange in mean absolute value by $C/n$ in the refinement limit superior.
 \end{proof}
 
-The cubic bound is sufficient. Its optimality and the effect of changes to the Hessian remain open. The averaged fourth alone gives no estimate on an individual driven response.
+The cubic bound is sufficient. Its optimality remains open. The averaged fourth alone gives no estimate on an individual driven response.
+
+\clearpage
+\subsection{Recovering the interaction after a quadratic change}\label{sec:quadraticphase}
+
+A quadratic phase changes the inverse itself. We can reconstruct the original scattering signal from measurements on the changed state. Correcting the four external waves still leaves three internal lines to correct.
+
+Use Theorem~\ref{th:jointreturn} at zero probe and mass strengths. On each copy take $w_\pm$ to consist of the independent nonrim past spins $\sqrt J(j/J-s_0)$ and the real synthesis coefficients. Stack them into $w$. For a bounded real symmetric matrix $A$ that may depend on the mesh, multiply the preparation at strength $s$ by
+\[
+ \exp(\ii s w_+^\top A w_+/2)
+\]
+and conjugate on the bra. Write $\Delta=\operatorname{diag}(\ii A,-\ii A)$. Use no other phase change. Let $\kappa_s$ denote connected derivatives at zero mark strengths, using the actual empty division at $s$. All contractions are bilinear. Write $X_i$ for the four marks of \eqref{eq:moment}.
+
+\begin{proposition}[Reconstruction through a quadratic phase]\label{prop:quadraticphase}
+At $s=1$ form
+\[
+ \begin{aligned}
+ S&=\kappa_1(w,w),& y_i&=\kappa_1(w,X_i),& T&=\Delta(I+S\Delta)^{-1},\\
+ r_i&=Ty_i,& F_i&=X_i-r_i^\top w,& D_{ij}&=\kappa_1(w,F_i,F_j).
+ \end{aligned}
+\]
+With the three unordered pairings,
+\[
+ \frac{1}{\varepsilon}
+ \left(\kappa_1(F_1,F_2,F_3,F_4)
+ -\sum_{ij|kl\in\PP}D_{ij}^\top T D_{kl}\right)\longrightarrow\E .
+\]
+For unknown $A$, auxiliary second derivatives at $s=1,2$ suffice to determine the matrix to the required accuracy. The procedure needs signed insertions, including access to profiles inside synthesis. It makes no claim that the raw fourth is unchanged.
+\end{proposition}
+
+For example, in a two-coordinate tree take $H=\operatorname{diag}(2,1)$, external gradients $e_1$ and a cubic $x_1^2x_2/2$. Adding $\ii x_2^2/2$ leaves all external columns unchanged but replaces the exchange factor $1$ by $(1-\ii)^{-1}$. This algebraic example explains the need for the products of thirds.
+
+\paragraph{The signed comparison.}
+The real phase preserves angular exclusions. On the $P^{-27}/\sqrt J$ spin circle its modulus costs at most $\exp[C P^{-27}(1+\|w\|)]$. Profiles and centers fit $O(P^9)$. Absorb the remaining linear growth in a fraction of the spin center Gaussian at each real stencil point before taking differences. The $P^{22}$ steps shift fluctuations by $O(P^{22}/\sqrt J)$. This retains the gain of Section~\ref{sec:singularsum}.
+
+Let $W=w'$ and $H_s=H-sW^\top\Delta W$ on the charged regular section. At fixed profiles the raw precision $N_s$ changes only on past spins selected by $P_0$. Real work controls $\|P_0 x\|^2$, so a null vector would already be null for $N_0$. Also
+\[
+ \|P_0N_s^{-1}P_0^\top\|\lesssim1,\qquad
+ \|P_0N_0^{-1}\|\lesssim\|N_0^{-1}\|^{1/2}.
+\]
+Expand the resolvent twice with $N_s^{-1}$ between the selectors in the remainder. The two outer selector factors cost $O(1/b)$ together. Thus the raw bound $O(1/b)$ persists, as does $\slO(M^3)$ on the regular raw section. The mixed block fits $O(P^4)$ and the profile Schur real part still dominates $I/4$, giving the same $P^{47}$ full bound as in Appendix~\ref{sec:jointreturn}. The analytic bounds of Section~\ref{sec:protected} persist by boundedness of $A$ and the local spin jets. For Section~\ref{sec:plateau} apply the same argument at real terminal precision first. The common block is unchanged since $W$ kills motions. The terminal real-work and rank determinant bounds then apply unchanged.
+
+\clearpage
+\paragraph{The three subtractions.}
+For $G_s=H_s^{-1}$ put $S_s=WG_s W^\top$. Real work gives $\|S_s\|\lesssim P^8$ since the profile sampler costs $O(P^4)$ and the loss controls both profiles and center errors. For now use leading stationary terms for all derivatives, in particular $S_1$ for $S$. Then $(I+S_1\Delta)^{-1}=I-S_0\Delta$ and $T$ is symmetric.
+
+Let $f(t,u)$ be the stationary value through degree four at strength one for $t^\top X+u^\top w$, retaining the actual powers of $J$. By Lemma~\ref{lem:fourth} these are the leading connected terms. For the clamped window only its covariance enters the fourth as in \eqref{eq:windowchange}, so use a formal Gaussian of that covariance. Subtracting $w^\top\Delta w/2$ at the stationary point recovers the nominal value by
+\[
+ y=f_u(t,u),\qquad u=-\Delta y,\qquad f_0=f(t,u)-u^\top y-y^\top\Delta y/2 .
+\]
+Indeed varying the original variables gives exactly the corrected equation. Center the marks at the reference. Write $a_i=(e_i,\partial_i u)$. Then $\partial_i f_0=f_{t_i}$ and
+$\partial_{ij}f_0=f''[a_i,a_j]-(\partial_i u)^\top\partial_j y$.
+The two moving tangents cancel the derivative of the subtraction since $\partial_{jk}u^\top\partial_i y=\partial_i u^\top\partial_{jk}y$. Thus the third is $f'''$ on the three tangents. At zero the constraint gives
+\[
+ \partial_i u=-r_i,\qquad G_1(m_i-W^\top r_i)=G_0m_i,\qquad
+ \partial_{ij}u=-T D_{ij}.
+\] Differentiating the third now gives the three subtractions in the proposition, including all derivatives of $w$ in nonlinear coordinates.
+
+\paragraph{Determining an unknown matrix.}
+Use orthonormal coordinates on the counted spin fluctuations projected off the spin parts of all paired developments, including the shared output once. Include the profiles. Order the resulting list $v$ with $w$ first, possible since motions fix the past. With $V=v'$ and the same phase repeated twice,
+\[
+ C_s=VG_s V^\top,\qquad B_s=VG_s W^\top,\qquad C_2-C_1=B_1\Delta B_2^\top .
+\]
+Use the connected matrices $\kappa_s(v,v)$ for $C_s$. Their first columns give $B_s$. Multiply the difference by a left inverse of $B_1$ and the transpose of a left inverse of $B_2$.
+
+Indeed for unit $e$ put $x=G_sW^\top e$, $z=\|Vx\|$. The equation holds also on the full space by \eqref{eq:inv}. The bounded section projection controls spins by $Cz$. The common phase row equates the two exit spins. Loss square root is at most $\sqrt z$. The local reconstruction of \prev{}, Appendix D.1, on unforced frame and projective rows costs $O(\sqrt z+P^4 z)$. The center and common phase obey the same bound by loss and unforced exit spin rows. Thus $1\le CP^{16}(\sqrt z+z)$ by the $O(P^{12})$ Hessian bound. Thus $\sigma_{\min}(B_s)\ge P^{-33}$ eventually, even if $S_s$ is singular.
+
+\paragraph{Precision.}
+With $R=P^{a-280}$, Appendix~\ref{sec:jointreturn} and parity give errors $O(R^{-2}),O(R^{-3}),O(R^{-3})$ for seconds through fourths on unit directions and marks with $O(P^4)$ linear additions. Require total errors in assembled norms $O(P^{-730}),O(P^{-a-400}),o(\varepsilon)$ respectively. Each measured least-squares inverse times the true block differs from identity by $O(P^{-697})$. Thus errors in $\Delta,T$ cost $O(P^{-664}),O(P^{-648})$. At tree order $r_i=\Delta WG_0m_i=O(P^4)$ by nominal loss, so $y_i=O(P^{12})$ by the resolvent. Hence $r_i$ errors cost $O(P^{-636})$. By multilinearity and the third and fourth bounds $O(R^{-1}),O(R^{-2})$, numerator errors beyond the measured fourth cost
+$O(P^{-628}R^{-2}+P^8R^{-1}P^{-a-400})=o(\varepsilon)$.
+Apply Theorem~\ref{th:jointreturn}.
