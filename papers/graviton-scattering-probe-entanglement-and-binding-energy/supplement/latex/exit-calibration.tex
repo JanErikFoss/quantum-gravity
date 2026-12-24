@@ -231,49 +231,38 @@ One explicit choice uses $m=280$, $\rho=P^{-45}$ and $R=P^{4.99}$. Take nets in 
 \clearpage
 \subsection{Matching the prepared Einstein interaction}\label{sec:slicetransfer}
 
-The measured spin coordinate $p$ and the common displacement $d$ agree up to reparametrization on the flat graph. Off it they can give different stationary fourths. We now identify the tree at fixed $d$ by varying the positive preparation. This will also give a formula for correcting the measured result.
+The measured spin coordinate $p$ and the common displacement $d$ agree up to reparametrization on the flat graph. Off it they can give different stationary fourths. We identify the tree at fixed $d$ directly at zero terminal cost.
 
-\paragraph{Comparison on one family.}
-Take $J=P^{4000}$ and the separated fourth of Propositions~\ref{prop:zeroweight} and~\ref{prop:noextra} on the uncut pair. At each mesh keep all data except the displacement cost fixed, including the packet, phases and four bare germs. Use the prepared stationary comparison and the current and inverse bounds below for each fixed cost $sb$ in place of $b$, $1\le s\le2$, as in Appendix~\ref{sec:weaklimit}. For the broader state require Proposition~\ref{prop:calibrated} or the estimates of Section~\ref{sec:emptyfit} on this same family. Write $C_*$ for the corresponding normalized signed count, $C$ or the fitted version. Then
+\paragraph{One family.}
+Use the uncut pair of Section~\ref{sec:oneweighted} at $J=P^{4000}$ with the geometry, regular wave and end estimates of Propositions~\ref{prop:zeroweight} and~\ref{prop:noextra}. Keep the full grid, parallel phase alone, $Y=0$, the two incident and two separated cropped bare ket marks. Keep only the two clamped penalties at $b=c_0L^{-55}$. Require Proposition~\ref{prop:calibrated} or the estimates of Section~\ref{sec:emptyfit} on this same family. For the corresponding normalized signed count $C_*$, either $C$ or its fitted version,
 \begin{equation}\label{eq:sliceanswer}
  \frac{C_*/\theta^2-\Delta}{h^2}\ \longrightarrow\ \E .
 \end{equation}
-The correction $\Delta$ below uses derivatives of the calibration functions. No interior displacement is measured. The two sets of estimates must still hold together.
+The correction below uses calibration derivatives. No interior displacement is measured.
 
-\paragraph{The two motion terms.}
-Use the actual clamped readings $c$ of both copies and $d=(w_++w_-)/2$ of Appendix~\ref{sec:counted}, completed by the linear projection $x$ onto the kernel of their differential along the paired motion lifts. Put $e=(w_+-w_-)/2$. In log phase per $J$ the cost is
+\paragraph{Start on the linear section.}
+Write $r=(c,d)$ for both clamped readings and the common minimum reading in Section~\ref{sec:oneweighted}. At the unrounded reference let $N$ lift their velocities with $r'N=I$, using the same terminal velocity on both histories. Thus $\ker r'$ is the spin-orthogonal section since $d=(w_++w_-)/2$. In straight coordinates take $H_0$ without either displacement penalty and $R_0$ its inverse on this section, including the profiles. Use $v_i=R_0m_i'$ and the uncharged \eqref{eq:current}. Put
 \[
- -sb(c^\top c/2+d^\top d+e^\top e).
+ A=\mathcal Q+\sum_{ij|kl}j_{ij}^\top R_0j_{kl},\qquad
+ J_{ij}=N^\top j_{ij},\qquad a_{ij}=r''[v_i,v_j].
 \]
-The uncharged Hessian, the mark gradients and $e'$ kill the lifts. Thus with $E=e'_x$ and $H$ the uncharged regular negative Hessian, the negative Hessian has blocks
-\[
- H+2sbE^\top E,\qquad sbI,\qquad 2sbI .
-\]
-All first legs $Y_i$ lie in $x$. Let $R_s$ invert the first block. Form the currents $j_{ij}=\phi_s'''[Y_i,Y_j,\cdot]+m_i''Y_j+m_j''Y_i$ with the charged phase in this chart. Write $D_c,D_d$ for the sums over the three pairings of bilinear products of the respective current components. Let $A$ be the fourth contact including mark terms plus the three regular exchanges using $R_s$. The full prepared stationary coefficient and the bare coefficient at fixed $d=0$ with only the clamp at $b$ are respectively
-\[
- T_s=A(s)+\frac{D_c(s)}{sb}+\frac{D_d(s)}{2sb},\qquad
- \mathcal F_d=A(0)+\frac{D_c(0)}b .
-\]
-Indeed the clamp is exactly quadratic in $c$, and holding $d$ fixed in the broad state leaves $e$ uncharged too.
+Then $A/h^2\to\E$ by \eqref{eq:regtree}. Indeed Section~\ref{sec:singulardrive} allows zero regular weight before the terminal update. Both extra forces in Appendix~\ref{sec:regtree} vanish here. Use the phase estimates of Section~\ref{sec:phaseexit} on those same columns.
 
-\paragraph{Control at positive cost.}
-Changing from straight coordinates to these readings adds $sb\,c''[Y_i,Y_j]$ and $2sb\,d''[Y_i,Y_j]$ to the two motion currents, with reading derivatives in straight coordinates. Terms accelerating a test leg cancel by the first-leg equations. The remaining term is the phase Hessian on a motion lift and the inverse chart acceleration. The latter is minus the reading acceleration lifted along motions. This explains both plus signs.
-
-The finite owner stencils and \eqref{eq:costnorms} give $\slO(b L^8)$ globally and $\slO(b L^{-12})$ on a detector patch missing both waves, including its collar. These fit the bounds of Appendix~\ref{sec:weaklimit} and \eqref{eq:windowchange}. The common current costs $\slO(L^{-42})$ and the clamped component off the compact patches costs $\slO(L^{-42})$. On each compact patch the complementary currents cost $\slO(L^{-71/2})$ and $\slO(L^{-197/4})$ in either order. The scalar covariance preserves the orthogonal splitting. Hence
+\paragraph{Changing to the actual readings.}
+Write the original argument as $x+N\alpha(x,r)$ with $r'x=0$. Differentiating the readings twice on regular legs gives $\alpha''[v_i,v_j]=-a_{ij}$. Since $H_0N=0$ and $m_i'{}^\top N=0$, the pair currents are unchanged in the linear bases. At fixed $d=0$ the only additional quadratic is the exact clamp $-b c^\top c/2$. Hence the stationary fourth is
 \[
- |D_c|+|D_d|\slk L^{-84}+L^{-339/4}=o(bh^2),\qquad bh^2=c_0L^{-83}.
+ \mathcal F_d=A-\sum_{ij}a_{ij}^\top J_{kl}
+             +b^{-1}\sum_{ij|kl}(J^c_{ij})^\top J^c_{kl}.
 \]
-The prepared comparison \eqref{eq:fourmain} gives $T_s/h^2\to\E$, so $A(s)/h^2\to\E$ and $D_c(s)/(bh^2)\to0$ for each such $s$.
+The middle sum has six terms. Each inverse acceleration enters the phase cubic and the two marked Hessians on the remaining legs. Two accelerations in the Hessian vanish by nullity, as do third accelerations against a first leg or mark. The three exchanges in the last sum use only the clamped components.
 
-\paragraph{Continuing the regular coefficients.}
-With the packet, Appendix~\ref{sec:weaklimit} gives $\|ER_0E^\top\|\slk M^3$ by boundedness of $E$. The full regular inverse and jets through order four are polynomially bounded. Use
-\[
- R_s=R_0-2sbR_0E^\top(I+2sbER_0E^\top)^{-1}ER_0 .
-\]
-For $|s|\le L^5$ the middle perturbation is $\slO(L^{-5})$. Thus $A(s)/h^2$ and $D_c(s)/(bh^2)$ are holomorphic there with bound $L^B$ for some fixed $B$, by finite contractions in polynomial dimension with phase jets affine in $s$. Choose a fixed $n$ with $5(n+1)>B$. Cauchy's estimate makes the error of Taylor truncation at degree $n$ uniformly $o(1)$ on $|s|\le2$. Interpolate the polynomials at $n+1$ distinct fixed points of $[1,2]$. The weights for evaluation at zero are fixed and sum to one. Both limits therefore hold at zero, proving $\mathcal F_d/h^2\to\E$. Only regular coefficients were continued. Positive pointwise limits alone would fail for $1/(1+Ls)$.
+\paragraph{Why the six terms are small.}
+On common motions and the harmonic complement in Section~\ref{sec:roughdrive}, $\|J_{ij}\|\slk L^{-42}$. Use \eqref{eq:recip} with $x_i=y_b=y$, then \eqref{eq:twoproduct} and \eqref{eq:smallerbuffer}. On each compact detector the pair containing its mark costs $\slO(L^{-71/2})$ and the other $\slO(L^{-197/4})$. The owner stencils give $\|a_{ij}\|\slk L^8$ by \eqref{eq:costnorms}. Projected onto a compact space missing both waves this improves to $\slO(L^{-12})$. Indeed test on a supported unit lift before projecting and use both local four-norms of Section~\ref{sec:localdet} on the fixed stencil collar. Thus the middle sum costs
+$\slO(L^{-42+8}+L^{-71/2-12}+L^{-197/4+8})=\slO(L^{-34})$.
+The clamped sum with its prefactor costs $\slO((L^{-84}+L^{-339/4})/b)$. This proves $\mathcal F_d/h^2\to\E$ without inverting a free terminal motion.
 
 \paragraph{From the measured slice to the internal one.}
-At the reference in the fixed-$d$ formula after Proposition~\ref{prop:calibrated}, set $R=G^{-1}$ including the clamp and $j_{ij}=f_{ij}+P_{ij}'$. Subtract the case $P_I=0$ to cancel the direct contact.
+On the fixed-$d$ slice after Proposition~\ref{prop:calibrated} take $R=G^{-1}$ including the clamp and write $j_{ij}=f_{ij}+P_{ij}'$. Subtract the case $P_I=0$ to cancel the direct contact.
 \[
  \begin{split}
  \Delta=F(0)-\mathcal F_d
@@ -281,7 +270,14 @@ At the reference in the fixed-$d$ formula after Proposition~\ref{prop:calibrated
  &\quad+\sum_{ij|kl}\big(f_{ij}^\top Rf_{kl}-j_{ij}^\top Rj_{kl}\big).
  \end{split}
 \]
+The clamped exchange also cancels in $\Delta$. Every clamped lift fixes the exit spins, so $P_{ij}'$ kills it. Thus the two pair rows agree on that block, and one can use only their regular restrictions and $R_0$ in the difference. This holds also for fitted functions of exit spins.
+
 Now $C_*/\theta^2=F(0)+o(h^2)$ proves \eqref{eq:sliceanswer}. The uncorrected signed count has the same limit exactly when $\Delta=o(h^2)$, still open. The triple slope can involve a mixed fourth derivative. Section~\ref{sec:markedfit} fits it.
+
+\paragraph{What must hold together?}
+Choose the cap minors of Section~\ref{sec:oneweighted} with the regular palette before fixing the rim. Choose the spin plateaus with the transitions of Section~\ref{sec:emptyfit}. At fixed profiles Section~\ref{sec:singularsum} gives $O(M^3)$ on the uncharged section. The mixed block costs $O(P^4)$ by the sample bound of Appendix~\ref{sec:positive} and bounded incidence. At a real flat center the quadratic overlap loss is a sum of squared linear misalignments with uniformly positive local coefficients. Removing a spin cost leaves the profile loss $I/4$ intact. Substitution on the raw stationary graph therefore gives the same lower bound for the real part of its profile Schur complement wherever the raw inverse exists.
+
+These facts concern the reference and local real loss. Control over the moving graph and a uniform signed reduction of the broad count are still needed. Sections~\ref{sec:aperturecheck}--\ref{sec:markedfit} give sufficient conditions for the fitted measurement. No equality of the two normalized output vectors follows.
 
 \paragraph{Does the correction already use the contact?}
 Lift graph tangents by $N$ with $p'N=I$. The first legs at fixed $p$ are $\widetilde v_i=v_i-Np'v_i$ since the subtracted vectors are null and marks vanish on the graph. Holding lower jets, marks, charts and graph fixed, a change $H$ of the fourth phase derivative changes $\Delta$ by $H[\widetilde v_1,\ldots,\widetilde v_4]-H[v_1,\ldots,v_4]$ since exchanges use lower jets. Every surviving term has a tangent argument, so a purely transverse contact cancels.
@@ -293,7 +289,7 @@ Even the full measured law can miss a cubic current. Take $p=d+z$, four marks $x
 \clearpage
 \subsection{Checking the calibration domain on a mesh}\label{sec:aperturecheck}
 
-We give sufficient conditions for the enlarged domain $A$, score bounds and analytic multipliers in Section~\ref{sec:emptyfit}. The main point is that a large linear extension can have a small quadratic defect. We need one energy estimate for that defect and a stronger point estimate only at the physical aperture. For the real reduction see Section~\ref{sec:broadtube}. The positive preparations of Section~\ref{sec:slicetransfer} remain separate requirements.
+We give sufficient conditions for the enlarged domain $A$, score bounds and analytic multipliers in Section~\ref{sec:emptyfit}. The main point is that a large linear extension can have a small quadratic defect. We need one energy estimate for that defect and a stronger point estimate only at the physical aperture. For the real reduction see Section~\ref{sec:broadtube}. Section~\ref{sec:slicetransfer} also needs the regular wave and end estimates at the reference.
 
 \paragraph{Geometry.}
 Use the embedded region of Appendix~\ref{sec:weaklimit} and the cap estimate proved in Appendix~\ref{sec:counted}. Set $\epsilon=P^{-10}$. Use the fixed-range additive metric and the linear spin energy norm $\|\cdot\|_E$ on velocities fixing the past, equivalent to the counting two-norm of edge differences by anchored Korn. Take the stationary support on the small flat branch with $\|\nabla V\|_\infty\slk\epsilon$ and no further boundary inside the apertures. Require the analytic regular estimates specified below on the nearby small complex developments.
@@ -367,7 +363,7 @@ Solve $T'=K_sT$, $U'=C_sU$ from identity. These maps and their inverses are boun
 It retains both inverse bounds by the estimates on $D_0 R$. Transport costs at most $O(P^4)$ per side in unscaled norms. Restoration costs at most the same. For unit output width the center pivot is $2I$. The half-difference and phase block has bounded first diagonal, off-diagonals $\pm2\ii I$ and zero last diagonal, hence bounded inverse. The incident marks act on profiles and the late crops miss the exit since $T=o(D)$. Including the clamped inverse $1/b$ now fits $P^{70}$. For interior late loads of norm $\slO(P^{55/12})$ the first legs cost $\slO(P^{46+8+4+55/12})$. Profile-only incident loads of norm $O(P^{26})$ are unchanged on pullback, giving $O(P^{23+26+4+4})$. Both fit $P^{64}$.
 
 \paragraph{Bounding the tree.}
-In the fixed-$d$ chart require the phase and mark derivatives of orders two through four used in the stationary formulas to fit $P^{38}$ and the exit derivatives through order two to be bounded. The pair costs at most $P^{90}$ up to constants. Cauchy on nested balls of radius comparable to the spare $P^{-10}$ gives bounds $P^{101},P^{111}$ on its first two derivatives. Composition with the reader and exit fits $P^{110},P^{129}$. Thus the triple including the pair subtractions fits $P^{231}$, its composed derivative $P^{251}$ by a further Cauchy estimate. Each $f_{ij}$ fits $P^{167}$, giving $O(P^{404})$ for the exchanges. All contact and subtraction terms are smaller. This proves the bound $P^{405}$ through $A$ and both multiplier bounds of Section~\ref{sec:emptyfit} under the stated conditions.
+In the fixed-$d$ chart each local phase term has bounded jets through order four in raw variables and independent samples by the fixed palette. The inverse for $(c,d)$ below has bounded jets by implicit differentiation. The $O(P^{20})$ terms and at most four factors $O(P^4)$ from synthesis give $O(P^{36})$, within $P^{38}$. The incident marks are linear. The late derivatives cost $\slO(h^{-1}/\sqrt T)$ by Cauchy on the switched label and bounded stencil overlap. The raw exit has bounded first two derivatives. The pair costs at most $P^{90}$ up to constants. Cauchy on nested balls of radius comparable to the spare $P^{-10}$ gives bounds $P^{101},P^{111}$ on its first two derivatives. Composition with the reader and exit fits $P^{110},P^{129}$. Thus the triple including the pair subtractions fits $P^{231}$, its composed derivative $P^{251}$ by a further Cauchy estimate. Each $f_{ij}$ fits $P^{167}$, giving $O(P^{404})$ for the exchanges. All contact and subtraction terms are smaller. This proves the bound $P^{405}$ through $A$ and both multiplier bounds of Section~\ref{sec:emptyfit} under the stated conditions.
 
 \clearpage
 \paragraph{How to test both transport equations locally.}
@@ -474,7 +470,7 @@ Use Sections~\ref{sec:emptyfit}--\ref{sec:broadtube} jointly at the original rim
 \[
  (\widehat C[w]/\theta^2-\widehat\Delta)/h^2\longrightarrow\E .
 \]
-The correction still uses the central inverse, first legs and $j_{ij}$, hence phase derivatives through order three and mark derivatives through order two. No mixed fourth derivative need be supplied. Bounds on higher derivatives remain hypotheses.
+The correction still uses the regular inverse, first legs and $j_{ij}$, hence phase derivatives through order three and mark derivatives through order two. No mixed fourth derivative need be supplied. The regularity estimates of Section~\ref{sec:aperturecheck} still enter the proof.
 \end{proposition}
 
 For zero through four marks, moments in $p$ through degrees $1680$, $1400$, $980$, $700$ and $280$ suffice, respectively. For example $w\widehat B_{ij}\widehat B_{kl}$ has degree at most $280+2\cdot700$. We first use exact expectations, then bound the effect of measurement errors.
