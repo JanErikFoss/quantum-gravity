@@ -1,6 +1,6 @@
 # Reproducing the finite checks
 
-These controls accompany *Graviton Scattering, Probe Entanglement and Binding Energy in Lorentzian EPRL Spin Foams*. They test finite identities, signs, distances, model examples and powers in the estimates. They do not evaluate the growing signed integral, establish uniform estimates or certify a joint geometric family.
+These controls accompany *Graviton Scattering, Bell Inequality Violation and Binding Energy from Lorentzian EPRL Spin Foams*. They test finite identities, signs, distances, model examples and powers in the estimates. They do not evaluate the growing signed integral, establish uniform estimates or certify a joint geometric family.
 
 The proofs in Appendices G–V are analytical. The original archive predates them. For Appendices G–Q, use the nineteen entries below in the loop under Replay (9,514 assertions). The [review guide](review.md) gives the independent mathematical checks.
 
@@ -3578,7 +3578,7 @@ end
 
 ## Error of the tidal probe channel in Appendix O
 
-Save this block as `tidal_error.jl` and run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes tidal_error.jl`. The 110 checks are from R3049 at `720cbedf3a1cdf425d0a400842471f4e433010c1`. Supply the positive semidefinite Gaussian damping matrix after removing the coherent phase, in sign order ++, +−, −+, −−. The function presumes positivity. It returns the full diamond error and an input probability vector realizing it. The tests use exact rational damping coefficients, with a separate Float64 eigenvalue comparison in 18 cases at absolute tolerance 10⁻¹². The matrix calculations check the optimization given the covariance. They do not establish the covariance or a rate of convergence with mesh size.
+Save this block as `tidal_error.jl` and run `julia --startup-file=no --threads=1 -O1 --check-bounds=yes tidal_error.jl`. The first 110 checks are from R3049 at `720cbedf3a1cdf425d0a400842471f4e433010c1`. Supply the positive semidefinite Gaussian damping matrix after removing the coherent phase, in sign order ++, +−, −+, −−. The function presumes positivity. It returns the full diamond error and an input probability vector realizing it. The tests use exact rational damping coefficients, with a separate Float64 eigenvalue comparison in 18 cases at absolute tolerance 10⁻¹². Another 64 exact checks evaluate the CHSH operator in units of √2 on the normalized state of Eq. (9.6). They test the sign of the phase, the square of the operator and the leading deficit with both signs of cross-covariance. These calculations use a supplied covariance. They do not establish the covariance or a rate of convergence with mesh size.
 
 ~~~julia
 using Test, LinearAlgebra
@@ -3619,6 +3619,35 @@ end
     end
     @test tidal_error(ones(Rational{Int},4,4)).error == 0
     @test tidal_error(Matrix{Rational{Int}}(I,4,4)).error == 3//2
+end
+
+@testset "CHSH value and leading deficit for fixed settings" begin
+    # Divide the CHSH operator by sqrt(2) to work over exact rationals.
+    Q = Rational{BigInt}
+    C = Complex{Q}
+    X, Y, Z = C[0 1; 1 0], C[0 -im; im 0], C[1 0; 0 -1]
+    B = -kron(Y,Z)-kron(Z,Y)
+    @test B*B == 2*(I+kron(X,X))
+    # The common phase has been removed from exp(i*pi*Z⊗Z/4).
+    u = C[im,1,1,im]
+    pure = u*u'/4
+    signs = [(1,1),(1,-1),(-1,1),(-1,-1)]
+    for a in Q[1//3,3//4,1], b in Q[1//2,1], c in Q[1//5,4//5,1]
+        damping(s,t) = a^((s[1]-t[1])^2÷4) * b^((s[2]-t[2])^2÷4) *
+                       c^((sum(s)-sum(t))^2÷4)
+        state = pure .* [damping(s,t) for s in signs,t in signs]
+        @test tr(state) == 1
+        @test tr(B*state) == (a+b)*c
+        @test tr(B*conj(state)) == -(a+b)*c
+    end
+    # Differentiate the whole state at zero in w=(d/T)^5. A shared
+    # noise component changes both variances. The cross term drops out.
+    for (p,q) in ((1,2),(3,5),(7,4)), r in (-1,0,1)
+        W = Q[p r; r q]/180
+        slope(s,t) = -dot(collect(s .- t),W*collect(s .- t))/2
+        derivative = pure .* [slope(s,t) for s in signs,t in signs]
+        @test tr(B*derivative) == -(p+q)//90
+    end
 end
 ~~~
 
@@ -5093,7 +5122,7 @@ julia --startup-file=no --history-file=no --compiled-modules=existing --check-bo
 
 ## Reference replay
 
-The 25 December 2026 verification with Julia 1.12.3 accounts for 101,843 passing assertions across 150 entries. The 98 programs in the table contribute 52,095. The three wave programs, four companion files and 45 inline checks contribute 49,748. The count includes repeated test sets within each entry point. The two shorter lists are subsets of the 98 programs. For this revision we reran the changed entries and matched the remaining Julia sources and results to the verified inventory at `a19bc358dfabeac1e3914838c8049a8de8700e26`. All dependencies are supplied here. Research record numbers identify provenance only.
+The 25 December 2026 verification with Julia 1.12.3 accounts for 101,907 passing assertions across 150 entries. The 98 programs in the table contribute 52,095. The three wave programs, four companion files and 45 inline checks contribute 49,812. The count includes repeated test sets within each entry point. The two shorter lists are subsets of the 98 programs. For this revision we reran the expanded tidal probe tests and matched the remaining Julia sources and results to the verified inventory at `5775a3f72b03821dd0852b43ef77126a8234c869`. All dependencies are supplied here. Research record numbers identify provenance only.
 
 | Entry point | Passed | Research record |
 | --- | ---: | --- |
