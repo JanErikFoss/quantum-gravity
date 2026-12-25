@@ -1,6 +1,6 @@
 # Graviton Scattering, Bell Inequality Violation and Binding Energy from Lorentzian EPRL Spin Foams
 
-Jan Erik Sola Foss · 25 December 2026 · Revision for review · [Earlier alphaXiv v1](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-graviton-scattering-bell-bindingv1)
+Jan Erik Sola Foss · 25 December 2026 · 230 pages · [alphaXiv v2](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-graviton-scattering-bell-bindingv2)
 
 **[Main text](graviton-scattering-bell-inequality-violation-and-binding-energy-from-lorentzian-eprl-spin-foams-main.pdf)** · [Technical supplement](graviton-scattering-bell-inequality-violation-and-binding-energy-from-lorentzian-eprl-spin-foams-technical-supplement.pdf) · [Complete paper](graviton-scattering-bell-inequality-violation-and-binding-energy-from-lorentzian-eprl-spin-foams.pdf) · [Review guide](supplement/review.md) · [Reproduce the checks](supplement/README.md) · [LaTeX](supplement/latex/graviton-scattering-bell-inequality-violation-and-binding-energy-from-lorentzian-eprl-spin-foams.tex)
 
