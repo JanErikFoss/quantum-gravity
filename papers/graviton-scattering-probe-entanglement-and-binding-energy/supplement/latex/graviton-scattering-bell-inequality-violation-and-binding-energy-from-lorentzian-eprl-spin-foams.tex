@@ -2,7 +2,7 @@
 \usepackage[letterpaper,margin=1in,headheight=14pt]{geometry}
 \usepackage{amsmath,amssymb,amsthm,array,booktabs}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Graviton Scattering, Probe Entanglement and Binding Energy in Lorentzian EPRL Spin Foams},pdfauthor={Jan Erik Sola Foss},pdfsubject={Conditional weak-field results for prepared amplitudes}}
+\hypersetup{pdftitle={Graviton Scattering, Bell Inequality Violation and Binding Energy from Lorentzian EPRL Spin Foams},pdfauthor={Jan Erik Sola Foss},pdfsubject={Conditional weak-field results for prepared amplitudes}}
 \newtheoremstyle{main}{9pt}{7pt}{\normalfont}{}{\bfseries}{.}{.45em}{\thmname{#1}\thmnumber{ #2}\thmnote{. #3}}
 \theoremstyle{main}
 \newtheorem{theorem}{Theorem}
@@ -41,34 +41,37 @@
 \begin{document}
 \pdfbookmark[0]{The common experiment and its predictions}{guide1}
 \begin{center}
-{\LARGE\bfseries Graviton Scattering, Probe Entanglement and\\[4pt]
-Binding Energy in Lorentzian EPRL Spin Foams\par}
+{\LARGE\bfseries Graviton Scattering, Bell Inequality Violation and\\[4pt]
+Binding Energy from Lorentzian EPRL Spin Foams\par}
 \vspace{10pt}
 {\large Jan Erik Sola Foss}\\[3pt]
 25 December 2026
 \end{center}
 
 \begin{abstract}
-The scaled connected response to two incident graviton packets and two late curvature measurements converges to the Einstein four-wave tree, including the quartic contact and all three exchanges. We prove this weak-field limit on growing Lorentzian EPRL spin foams at fixed admissible nonzero Barbero--Immirzi parameter, for a prescribed preparation under geometric, signed integration and sewing hypotheses.
+A single family of Lorentzian EPRL spin foams yields the Einstein four-wave tree, a Bell inequality violation and the first two binding-energy corrections for an elastic body. We prescribe the incoming state and displacement weights. The weak-field limits hold at fixed admissible nonzero Barbero--Immirzi parameter under geometric, signed integration and sewing hypotheses.
 
-The same preparation gives two matter predictions. Smooth tidal pulses entangle initially independent probes with a limiting Bell--CHSH expectation above $2.55$, while a fixed spacelike control preserves separability on sufficiently fine meshes. For a prescribed elastic body, two overlap phase coefficients reproduce the binding terms in a sharp lower bound on the Arnowitt--Deser--Misner energy of time-symmetric data.
+The scaled connected response to two incident graviton packets and two late curvature measurements converges to the sum of the quartic contact and all three exchanges. Each overlap in a fixed finite list of probe or mass settings retains this limit, the free graviton covariance above the infrared transition and the curvature generated at second order.
 
-The four-wave limit survives in each overlap with the sources active. One control matrix also gives the free graviton covariance above the infrared transition and the curvature generated at second order. Tracing out the wave records preserves the source ratios through the second binding correction.
+Smooth tidal pulses allowing causal contact entangle two initially independent probes. At separation $d$, their normalized state gives a limiting CHSH value above $2.55$ at pulse scale $T=10d$. Lengthening the pulses after refinement closes the gap to the quantum maximum $2\sqrt2$ at rate $(d/T)^5$. A fixed spacelike control preserves separability.
 
-A nonlocal spin phase can cancel scattering even as its unitary tends to the identity. Removing the terminal displacement weight can give asymptotically orthogonal outputs. Whether the ordinary connected fourth derivative then retains the Einstein limit is open.
+For a relaxed elastic body with time-symmetric data, two overlap phase coefficients reproduce the sharp lower bound on Arnowitt--Deser--Misner energy through second order.
+
+A nonlocal spin phase can cancel scattering even as its unitary tends to the identity. Whether the ordinary four-wave response retains the Einstein limit without the terminal weight remains open.
 \end{abstract}
 
 \section{One overlap, three measurements}\label{sec:intro}
-Can the same state give both nonlinear graviton scattering and the gravitational interaction of matter? In the Lorentzian Engle--Pereira--Rovelli--Livine (EPRL) model we refine a growing region around a flat reference with a periodic laboratory. We fix the incident spectrum, past boundary prescription and displacement weights before choosing the measurement.
+The three measurements use one normalized overlap. In the Lorentzian Engle--Pereira--Rovelli--Livine (EPRL) model we refine a growing region about a flat reference. We fix the incoming spectrum, past boundary conditions and displacement weights before choosing the experiment.
 
-Let $Y_L(j)$ be the outgoing vector at refinement scale $L$ and source setting $j$. Weight each history before summing over all admitted exit spins shared by bra and ket. The overlap
+Let $Y_L(j)$ be the outgoing vector at refinement scale $L$ and source setting $j$. Weight each history before summing over all admitted exit spins shared by bra and ket. Define
 \[
  \mathcal Z_L(j,k)=
- \frac{\langle Y_L(j),Y_L(k)\rangle}{\langle Y_L(0),Y_L(0)\rangle}
+ \frac{\langle Y_L(j),Y_L(k)\rangle}{\langle Y_L(0),Y_L(0)\rangle}.
 \]
-preserves relative branch amplitudes because every entry uses the same denominator.
+The common denominator preserves relative branch amplitudes. Take log derivatives at fixed $j,k$. Mixing entries first can create a connected fourth even if each individual fourth vanishes (Section~\ref{sec:four}).
 
-Theorem~\ref{th:jointreturn} (page~\pageref{th:jointreturn}) gives a joint test on the uncut region. For each pair of settings in a fixed finite list of probe or mass controls, the scaled wave derivatives of orders two through four retain their zero-source limits. Take log derivatives at fixed $j,k$. Mixing entries first can create a connected fourth even if every individual fourth vanishes (Section~\ref{sec:four}).
+\smallskip
+\noindent\textbf{The joint result.} On the uncut region Theorem~\ref{th:jointreturn} (page~\pageref{th:jointreturn}) controls every entry for a fixed finite list of probe or mass settings. Tracing out the wave registers preserves the source ratios through the second binding correction.
 
 \begin{center}
 \small
@@ -82,10 +85,10 @@ Theorem~\ref{th:jointreturn} (page~\pageref{th:jointreturn}) gives a joint test 
 \put(372,48){\makebox(0,0){Phase and delay}}
 \put(71,38){\makebox(0,-11){$\downarrow$}}\put(222,38){\makebox(0,-11){$\downarrow$}}\put(372,38){\makebox(0,-11){$\downarrow$}}
 \put(71,18){\makebox(0,0){\textbf{\ref{th:joint}, \ref{th:whole}. Waves}}}
-\put(222,18){\makebox(0,0){\textbf{\ref{th:bell}. Probes}}}
+\put(222,18){\makebox(0,0){\textbf{\ref{th:bell}. Tidal probes}}}
 \put(372,18){\makebox(0,0){\textbf{\ref{th:mass}, \ref{th:delay}. Energy}}}
 \put(71,4){\makebox(0,0){Covariance and scattering}}
-\put(222,4){\makebox(0,0){Entanglement}}
+\put(222,4){\makebox(0,0){Bell violation}}
 \put(372,4){\makebox(0,0){Binding and radiation}}
 \end{picture}
 \end{center}

@@ -8,13 +8,13 @@ The collection explores how Lorentzian spin foams encode gravitational waves, qu
 
 ## Main results
 
-### [Graviton Scattering, Probe Entanglement and Binding Energy in Lorentzian EPRL Spin Foams](papers/graviton-scattering-probe-entanglement-and-binding-energy/README.md)
+### [Graviton Scattering, Bell Inequality Violation and Binding Energy from Lorentzian EPRL Spin Foams](papers/graviton-scattering-probe-entanglement-and-binding-energy/README.md)
 
-**[PDF](papers/graviton-scattering-probe-entanglement-and-binding-energy/graviton-scattering-probe-entanglement-and-binding-energy-in-lorentzian-eprl-spin-foams.pdf)** · 25 December 2026 · Draft for mathematical review · [Supplement](papers/graviton-scattering-probe-entanglement-and-binding-energy/supplement/README.md) · [Proof guide](papers/graviton-scattering-probe-entanglement-and-binding-energy/supplement/review.md)
+**[PDF](papers/graviton-scattering-probe-entanglement-and-binding-energy/graviton-scattering-bell-inequality-violation-and-binding-energy-from-lorentzian-eprl-spin-foams.pdf)** · 25 December 2026 · Draft for mathematical review · [Supplement](papers/graviton-scattering-probe-entanglement-and-binding-energy/supplement/README.md) · [Proof guide](papers/graviton-scattering-probe-entanglement-and-binding-energy/supplement/review.md)
 
-**One preparation, three gravitational measurements.** Under the paper’s geometric, integration and sewing hypotheses, the connected four-wave response converges to the Einstein tree amplitude. The same prepared family gives a Bell–CHSH expectation above 2.55 for two tidal probes and reproduces two binding-energy coefficients for a prescribed elastic body.
+**One family of amplitudes gives three weak-field predictions.** The connected four-wave response converges to the Einstein tree, including the contact and all three exchanges. Two tidal probes reach a Bell–CHSH value above 2.55. The overlap phase also reproduces two gravitational binding corrections for a relaxed elastic body.
 
-The link is Theorem F. The scattering limit survives in each of a finite list of probe or mass overlaps. The incoming spectrum and the displacement weights remain part of the experiment. Whether the ordinary scattering response survives removal of the terminal weight is open.
+Theorem F links the measurements. Each overlap retains the scattering limit with the probe or mass settings active. The proof uses a prescribed incoming state and displacement weights under geometric, integration and sewing hypotheses. The ordinary scattering limit after removing the terminal weight remains open.
 
 [Start with the 40-page main text or follow a proof through the appendices](papers/graviton-scattering-probe-entanglement-and-binding-energy/README.md#reading-guide).
 

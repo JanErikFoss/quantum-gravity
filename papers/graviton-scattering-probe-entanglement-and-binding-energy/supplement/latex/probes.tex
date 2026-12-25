@@ -41,7 +41,7 @@ Let $\rho>0$ be the spatial gap. Retain the local conditions, the vacuum compari
 \begin{equation}\label{eq:forbidden}
  G_L(a,b)-W_L(a,b)=o(1)
 \end{equation}
-on cross pairs in a fixed smooth time partition of width $<\rho/3$ whenever $b$ misses the causal future of $a$. Overlapping intervals give spacelike pairs. For disjoint intervals the earlier receiver misses the later source's future. Thus one ordering in \eqref{eq:forbidden} fixes the symmetric $W_L$ on each pair. Hermitian symmetry of $G_L$, the continuum skew identity and retarded support give the other ordering. Sum over the partition. Support matters since adding an imaginary symmetric form to $W$ preserves $G_0$ and diagonal norms but changes the entangling phase.
+on cross pairs from a smooth time partition of width $<\rho/3$ whenever $b$ misses the causal future of $a$. Overlapping intervals are spacelike. Otherwise use the earlier receiver. This fixes the symmetric $W_L$ on each pair. Hermitian symmetry of $G_L$, the skew identity and retarded support give the reverse order. Sum over the partition. An imaginary symmetric addition to $W$ preserves $G_0$ and the diagonal norms but can change the entangling phase.
 
 For the electric component $R^{(1)}_{0z0z}$ the symbol of the current is $aa^t/2$ up to a common sign, $a=(0,0,\omega,-q_z)$ with time last. Contraction with trace reversal gives $(\omega^2-q_z^2)^2/8$. With $k=|q|$, $q_\perp=(q_x,q_y)$ and the unnormalized Fourier transform this gives
 \begin{align}
@@ -51,9 +51,9 @@ For the electric component $R^{(1)}_{0z0z}$ the symbol of the current is $aa^t/2
  \Delta_\perp^2\frac{\delta(t-s-|x-y|)}{4\pi |x-y|}\,\dd^3x\,\dd^3y\,\dd t\,\dd s .
  \label{eq:proberet}
 \end{align}
-The second identity requires disjoint spatial supports. The two numerators $(\omega^2-q_z^2)^2$ and $|q_\perp|^4$ differ by a multiple of $k^2-\omega^2$. The retarded inverse thus leaves a local difference, which matters for self contacts.
+Disjoint supports matter in \eqref{eq:proberet}. The two numerators differ by a multiple of $k^2-\omega^2$, leaving a local term after retarded inversion that contributes to self contacts.
 
-\begin{result}[Entangling pulse and spacelike control]\label{th:bell}
+\begin{result}[Bell violation and a spacelike control]\label{th:bell}
 On the family of Proposition~\ref{prop:bothcov}, or more generally under Estimate~\ref{req:gram} or its separated version for each pulse pair used, two initially independent Pauli probes coupled diagonally to electric curvature in disjoint balls admit fixed smooth pulses with limiting CHSH expectation above $2.55$. At fixed spacelike compression the probe map admits product Kraus operators for all sufficiently large $L$.
 \end{result}
 \begin{proof}
@@ -62,7 +62,7 @@ Convolve four centered unit-integral boxes of width $1/5$ with a smooth probabil
 \[
  R(g,f)=R(f,g)=\theta=\frac{3\lambda_1\lambda_2}{\pi\gamma d^5}.
 \]
-Choose $\lambda_1=\pi\sqrt{|\gamma|d^5/12}$, $\lambda_2=\sigma\lambda_1$ and $T=10d$. Then $\theta=\pi/4$ and the cross Gram is real.
+Thus $\lambda_1=\pi\sqrt{|\gamma|d^5/12}$ and $\lambda_2=\sigma\lambda_1$ give $\theta=\pi/4$ and a real cross Gram for $T>5d/4$.
 
 Let $V=\operatorname{Re}G_0$ on the two smears, $v_i=V_{ii}$. The angular mean of $\sin^4$ is $8/15$. Bounding each spatial transform by one in \eqref{eq:probevar} yields, for $c=a,b_1$ respectively,
 \[
@@ -70,27 +70,33 @@ Let $V=\operatorname{Re}G_0$ on the two smears, $v_i=V_{ii}$. The angular mean o
  I_c=\int_0^\infty u^5|\widehat c(u)|^2\dd u
  \le\pi\|c''\|_2\|c'''\|_2 .
 \]
-The last inequality follows by Cauchy--Schwarz and Plancherel. Differentiate distinct box factors. Each differentiated box has variation $10$ and a remaining box has norm $\sqrt5$, hence $\|a^{(j)}\|_2\le10^j\sqrt5$ for $j\le3$. Also $\|b_1^{(j)}\|_2\le2\|a^{(j-1)}\|_2$ for $j\ge1$. Thus $v_1\le\pi/36$ and $v_2\le\pi/900$.
+Use Cauchy--Schwarz and Plancherel. Differentiating distinct boxes (variation $10$, undifferentiated norm $\sqrt5$) gives $\|a^{(j)}\|_2\le10^j\sqrt5$ for $j\le3$. Also $\|b_1^{(j)}\|_2\le2\|a^{(j-1)}\|_2$ for $j\ge1$. At $T=10d$ this gives $v_1\le\pi/36$ and $v_2\le\pi/900$.
 
-For $s_i=\pm1$ put $U_s=V_L(s_1f+s_2g)$ and $D_{L,st}=\langle U_t,U_s\rangle/(\frac14\sum_r\|U_r\|^2)$. The controlled output sends $|s\rangle$ to $|s\rangle U_s$. Tracing out the count gives entrywise multiplication by $D_L$ up to one positive scalar. Thus the two positive $X$ eigenstates give normalized output $D_L/4$. In \eqref{eq:shift} the self phases cancel and the bounded real self terms factor out since $s_i^2=1$. The diagonal cross terms cancel in the limit since $\operatorname{Re}W(f,g)=\operatorname{Re}G_0(f,g)$. Thus under either test $D_L/4$ tends to
+For $s_i=\pm1$ put $U_s=V_L(s_1f+s_2g)$ and $D_{L,st}=\langle U_t,U_s\rangle/(\frac14\sum_r\|U_r\|^2)$. Tracing out the count in $|s\rangle\mapsto|s\rangle U_s$ multiplies entries by $D_L$ up to a common scalar. The two positive $X$ eigenstates thus give $D_L/4$ after normalization. In \eqref{eq:shift}, $s_i^2=1$ cancels self phases and factors out bounded real self terms. Diagonal cross terms cancel as $\operatorname{Re}W(f,g)=\operatorname{Re}G_0(f,g)$. Under either test $D_L/4$ tends to
 \begin{equation}\label{eq:twospins}
  \rho_{st}=\tfrac14\exp\{\ii\theta(s_1s_2-t_1t_2)-(s-t)^tV(s-t)/2\}.
 \end{equation}
-For settings $-Y,-Z$ and $(Z+Y)/\sqrt2,(Z-Y)/\sqrt2$ the Bell operator $-\sqrt2(Y\otimes Z+Z\otimes Y)$ flips one sign per term, giving
+With settings $-Y,-Z$ and $(Z+Y)/\sqrt2,(Z-Y)/\sqrt2$, each term of the CHSH operator $-\sqrt2(Y\otimes Z+Z\otimes Y)$ flips one sign. The limiting expectation is
 \[
- \sqrt2\sin(2\theta)(e^{-2v_1}+e^{-2v_2})
- \ \ge\ \sqrt2(2-\pi/18-\pi/450)>2.55 .
+ S(T)=\sqrt2\sin(2\theta)(e^{-2v_1}+e^{-2v_2}),\qquad
+ S(10d)\ge\sqrt2(2-\pi/18-\pi/450)>2.55 .
 \]
-Every separable state has absolute expectation at most two by $|b+b'|+|b-b'|\le2$ for local means in $[-1,1]$. Appendix~\ref{sec:bothcov} gives the full channel error.
+Separable states satisfy $|S|\le2$ since $|b+b'|+|b-b'|\le2$ for local means in $[-1,1]$.
 
-Fix $0<T<d/4$. The maximum delay $3T$ is below the spatial gap, so $\theta=0$. Also $V>0$ by \eqref{eq:probevar}. On every sufficiently small nonzero frequency sphere both time transforms and both centered radial transforms are nonzero. Only the second smear has a varying translation phase. Thus the two transforms are linearly independent in the weighted integral.
+Assume the stated tests at each fixed $T>5d/4$. Refine first, then let $T/d\to\infty$ at fixed $d$. Appendix~\ref{sec:bothcov} gives $v_i\sim I_c(d/T)^5/180$ for $c=a,b_1$. Expanding the exponentials gives
+\[
+ 2\sqrt2-S(T)\sim\frac{\sqrt2}{90}(I_a+I_{b_1})(d/T)^5 .
+\]
+This reaches the quantum bound in the limit. For observables squaring to $I$, the squared CHSH operator is $4I-[A_0,A_1]\otimes[B_0,B_1]$, of norm at most eight.
+
+For $0<T<d/4$ the delay is at most $3T$, below the spatial gap, so $\theta=0$. In \eqref{eq:probevar} both time and centered radial transforms are nonzero on small frequency spheres. Only the second smear has a varying translation phase, giving linear independence and $V>0$.
 
 Put $\nu=\lambda_{\min}(V)$ and $b=e^{-2\nu}$. In \eqref{eq:twospins} independent Gaussian $Z$ rotations of variance $\nu$ give the multiplier $[(1-b)I+b{\bf1}{\bf1}^t]^{\otimes2}$. Average the remaining local rotations with covariance $V-\nu I$. This preserves separability and fixes the identity. Thus $D=4\rho$ stays separable after subtracting $(1-b)^2 I$.
 
-Expand $D_L-D$ in Pauli products $P$ including identities. By orthogonality the absolute coefficients sum to at most $2\|D_L-D\|_F$, eventually below $(1-b)^2$. Each $I\pm P$ is separable in a product eigenbasis. Hence $D_L$ is separable. Each summand $(aa^*)\otimes(cc^*)$ gives a Kraus operator $\operatorname{diag}(a)\otimes\operatorname{diag}(c)$ for entrywise multiplication. These preserve separability across the laboratories even with local ancillas. Final normalization preserves it too, since all four diagonal entries tend to one.
+Expand $D_L-D$ in Pauli products $P$ including identities. Orthogonality bounds the sum of absolute coefficients by $2\|D_L-D\|_F<(1-b)^2$ eventually. Each $I\pm P$ is separable in a product eigenbasis, hence $D_L$ is separable. Each summand $(aa^*)\otimes(cc^*)$ gives the product Kraus operator $\operatorname{diag}(a)\otimes\operatorname{diag}(c)$. Separability survives local ancillas and normalization since all diagonal entries tend to one.
 \end{proof}
 
-The strict noise margin matters for this argument. At $V=0$, arbitrarily small phases $\exp(\ii\theta Z\otimes Z)$ entangle the positive $X$ product since its coefficient determinant becomes $\ii\sin(2\theta)/2$. We give no uniform mesh threshold as the pulses vary. A product Kraus decomposition alone implies neither trace preservation nor absence of signalling after selection.
+The noise margin is essential. At $V=0$ even a small nonzero $\theta$ entangles the positive $X$ product, whose coefficient determinant becomes $\ii\sin(2\theta)/2$. The mesh threshold depends on the pulses. Product Kraus operators alone guarantee neither trace preservation nor absence of signalling after selection.
 
 The entangling pulses from \eqref{eq:proberet} allow causal contact. The control concerns only this commuting coupling. Compare gravitational entanglement proposals \cite{bose,marletto}, phase mediation \cite{local}, radiation and fluctuations \cite{wald} and vacuum harvesting \cite{harvest}. The probes and clock are external. These selected outputs do not constitute a loophole-free Bell test.
 

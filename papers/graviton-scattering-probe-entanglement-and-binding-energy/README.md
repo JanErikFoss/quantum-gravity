@@ -1,12 +1,12 @@
-# Graviton Scattering, Probe Entanglement and Binding Energy in Lorentzian EPRL Spin Foams
+# Graviton Scattering, Bell Inequality Violation and Binding Energy from Lorentzian EPRL Spin Foams
 
 Jan Erik Sola Foss · 25 December 2026 · 225 pages · Draft for mathematical review
 
-**[Read the manuscript](graviton-scattering-probe-entanglement-and-binding-energy-in-lorentzian-eprl-spin-foams.pdf)** · [Review guide](supplement/review.md) · [Reproduce the checks](supplement/README.md) · [LaTeX](supplement/latex/graviton-scattering-probe-entanglement-and-binding-energy-in-lorentzian-eprl-spin-foams.tex)
+**[Read the manuscript](graviton-scattering-bell-inequality-violation-and-binding-energy-from-lorentzian-eprl-spin-foams.pdf)** · [Review guide](supplement/review.md) · [Reproduce the checks](supplement/README.md) · [LaTeX](supplement/latex/graviton-scattering-bell-inequality-violation-and-binding-energy-from-lorentzian-eprl-spin-foams.tex)
 
-Can the same incoming state reproduce graviton scattering, entangle two tidal probes and give the gravitational binding energy of a body? This paper tests all three predictions using one normalized overlap. The common preparation is prescribed. Its spectrum, geometry, displacement weights and matter couplings enter the hypotheses.
+**The same family gives the Einstein four-wave tree, a Bell inequality violation and two binding corrections.** Theorem F shows how to measure the wave response with probe or mass sources active. The result assumes a prescribed incoming state, displacement weights and geometric, integration and sewing conditions.
 
-**The joint result is Theorem F.** With the source settings kept separate, each entry of a finite matrix of overlaps retains the Einstein four-wave limit. The matrix also gives the vacuum covariance in the stated frequency range and the driven curvature. Discarding the wave registers preserves the source ratios through the second binding correction.
+The Bell test uses two initially independent probes. With causal contact, their normalized state reaches a CHSH value above 2.55 in the refinement limit. Lengthening the pulses afterward brings the value arbitrarily close to 2√2. The spacelike control preserves separability.
 
 ## Reading guide
 
@@ -31,7 +31,7 @@ For a mathematical review, start with the common experiment and follow the depen
 | --- | --- | --- |
 | 1–3 | What do the experiments share? | One normalized overlap, the three wave limits and the simpler scattering experiment |
 | 4–24 | How do waves interact? | Theorem A separates the driven curvature from the four-wave coefficient. Theorem B changes the cost and removes the strong displacement penalty. The general estimates and the calibrated proofs have different scopes. |
-| 25–29 | Can the field entangle two probes? | Theorem C gives a limiting Bell–CHSH expectation above 2.55 and, at fixed spacelike compression, a probe map preserving separability on all sufficiently fine meshes. After refinement, the error of the entangling operation falls as the fifth power of separation over duration. |
+| 25–29 | Can the field entangle two probes? | Theorem C distinguishes the entangling pulses from the spacelike control. Page 27 gives the leading coefficient of the gap to 2√2 at fixed CHSH settings. Page 79 treats the full probe channel. |
 | 30–34 | What contributes to mass? | Theorem D matches the sharp lower bound through second order on a class of time-symmetric data. Equation (10.9) separates elastic strain and free radiation. |
 | 34–37 | What can an exterior probe distinguish? | Two bodies can agree in binding energy at the tested orders and still differ in tidal response. |
 | 37–38 | Can we measure binding and radiation together? | Theorem E gives two seven-setting measurements. Separate exposures avoid an assumption about the mixed cubic. |
@@ -125,7 +125,7 @@ For a mathematical review, start with the common experiment and follow the depen
 
 ## Reproducibility
 
-The [fixed supplement](https://github.com/JanErikFoss/quantum-gravity/tree/5775a3f72b03821dd0852b43ef77126a8234c869/papers/graviton-scattering-probe-entanglement-and-binding-energy/supplement) includes the original archive with 98 Julia entry points. Three more in [wave-controls.zip](supplement/wave-controls.zip) cover Appendices S–U.3. The [matrix tests](supplement/README.md#a-short-detector-on-a-narrow-cone-strip) check the cancellation in U.4. The [replay guide](supplement/README.md) covers the remaining checks, including [signed calibration](supplement/calibration_checks.jl), the [empty and marked fits](supplement/empty_spin_fit.jl) and the [change of constraint](supplement/slice_transfer.jl) for Appendix AB. The [readout checks](supplement/response_checks.jl) cover both measurement protocols in Appendix F, the two terminal preparations in Appendix X.5–X.6 and the single-spin and residue tests in Appendix AA.1. The tests check finite calculations and do not certify the asymptotic hypotheses. The [incoming-state manuscript](https://github.com/JanErikFoss/quantum-gravity/tree/d73cda89f36a140a52d60a46bfb16cd2cf7079b0/papers/einstein-four-wave-scattering) is an earlier draft. The [fixed-mean preprint](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-einstein-four-wave-interactionv2) remains separate.
+The [fixed supplement](https://github.com/JanErikFoss/quantum-gravity/tree/9b084ef703d8b8b1d479e70a17fcc337f1c35ca0/papers/graviton-scattering-probe-entanglement-and-binding-energy/supplement) includes the original archive with 98 Julia entry points. Three more in [wave-controls.zip](supplement/wave-controls.zip) cover Appendices S–U.3. The [matrix tests](supplement/README.md#a-short-detector-on-a-narrow-cone-strip) check the cancellation in U.4. The [replay guide](supplement/README.md) covers the remaining checks, including [signed calibration](supplement/calibration_checks.jl), the [empty and marked fits](supplement/empty_spin_fit.jl) and the [change of constraint](supplement/slice_transfer.jl) for Appendix AB. The [readout checks](supplement/response_checks.jl) cover both measurement protocols in Appendix F, the two terminal preparations in Appendix X.5–X.6 and the single-spin and residue tests in Appendix AA.1. The tests check finite calculations and do not certify the asymptotic hypotheses. The [incoming-state manuscript](https://github.com/JanErikFoss/quantum-gravity/tree/d73cda89f36a140a52d60a46bfb16cd2cf7079b0/papers/einstein-four-wave-scattering) is an earlier draft. The [fixed-mean preprint](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-einstein-four-wave-interactionv2) remains separate.
 
 ## Rebuild the PDF
 
@@ -133,7 +133,7 @@ With Tectonic 0.15.0 available, run the following from this folder. The first ru
 
 ~~~sh
 cd supplement/latex
-tectonic --outdir ../.. graviton-scattering-probe-entanglement-and-binding-energy-in-lorentzian-eprl-spin-foams.tex
+tectonic --outdir ../.. graviton-scattering-bell-inequality-violation-and-binding-energy-from-lorentzian-eprl-spin-foams.tex
 ~~~
 
 The author used GPT-6.3 extensively through OpenAI Codex in the research, checks and drafting. Independent specialist review is pending.
