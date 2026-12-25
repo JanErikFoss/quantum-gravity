@@ -49,13 +49,13 @@ Binding Energy from Lorentzian EPRL Spin Foams\par}
 \end{center}
 
 \begin{abstract}
-A single family of Lorentzian EPRL spin foams yields the Einstein four-wave tree, a Bell inequality violation and the first two binding-energy corrections for an elastic body. We prescribe the incoming state and displacement weights. The weak-field limits hold at fixed admissible nonzero Barbero--Immirzi parameter under geometric, signed integration and sewing hypotheses.
+On a prepared family of Lorentzian EPRL spin foams we obtain the Einstein four-wave tree, a Bell inequality violation and two binding-energy corrections for an elastic body. These weak-field results use a prescribed incoming state and displacement weights at fixed admissible nonzero Barbero--Immirzi parameter under geometric, signed integration and sewing hypotheses.
 
 The scaled connected response to two incident graviton packets and two late curvature measurements converges to the sum of the quartic contact and all three exchanges. Each overlap in a fixed finite list of probe or mass settings retains this limit, the free graviton covariance above the infrared transition and the curvature generated at second order.
 
-Smooth tidal pulses allowing causal contact entangle two initially independent probes. At separation $d$, their normalized state gives a limiting CHSH value above $2.55$ at pulse scale $T=10d$. Lengthening the pulses after refinement closes the gap to the quantum maximum $2\sqrt2$ at rate $(d/T)^5$. A fixed spacelike control preserves separability.
+Smooth tidal pulses allowing causal contact entangle two initially independent probes. At separation $d$, their normalized state gives a limiting CHSH value above $2.77$ at pulse scale $T=10d$. Lengthening the pulses after refinement closes the gap to the quantum maximum $2\sqrt2$ at rate $(d/T)^5$. A fixed spacelike control preserves separability.
 
-For a relaxed elastic body with time-symmetric data, two overlap phase coefficients reproduce the sharp lower bound on Arnowitt--Deser--Misner energy through second order.
+For a prescribed elastic law, two overlap phase coefficients match the sharp Arnowitt--Deser--Misner energy minimum through second order in a class of time-symmetric data.
 
 A nonlocal spin phase can cancel scattering even as its unitary tends to the identity. Whether the ordinary four-wave response retains the Einstein limit without the terminal weight remains open.
 \end{abstract}
@@ -94,6 +94,7 @@ The common denominator preserves relative branch amplitudes. Take log derivative
 \end{center}
 \newpage
 
+\input{scope-map}
 \subsection{Three wave measurements}
 Write $K$ for the metric perturbation reconstructed from spins, $X_1,X_2$ for the incident labels and $\kappa_n$ for the order-$n$ log derivative of the normalized return. For a curvature reading $O$ put
 \begin{equation}\label{eq:orders}
@@ -172,10 +173,8 @@ The fraction counts finite subsets. It gives no guarantee for a prescribed cut. 
 \paragraph{Readout.}
 Two coherent tags and two three-level probes recover $K_4$ exactly at finite mesh size (Appendix~\ref{sec:cohref}). For real positions Theorem~\ref{th:position} uses ten strengths under Input~\ref{in:probe}. With the full record and purified output, Proposition~\ref{prop:leak} bounds the optimal recovery error within a factor of two.
 
-\paragraph{Relation to earlier work.}
-We use the Lorentzian vertex, geometric phase and spinor representation of \cite{eprl,barrett,han}. Bianchi and Ding \cite{bianchi} compared the Lorentzian two-point function with Regge calculus at large spin and small Immirzi parameter. Rovelli and Zhang \cite{rovelli} studied a Euclidean three-point function. Here $\gamma$ stays fixed as the Lorentzian region grows. For semiclassical Einstein equations and refinement see \cite{continuum,review}.
-
-Our earlier comparison \prev{} fixed record means or combined readings on two histories. We retain its geometry, local reconstruction and signed estimates. Two derivatives now act on the incoming state and both late readings on the ket. The new comparison must control the exit sum with the changed weights.
+\paragraph{Where the interaction enters.}
+The log derivative gives one quartic term and three pairs of cubic terms joined by the inverse Hessian (Lemma~\ref{lem:fourth}). This combinatorics alone holds for many theories. To identify the coefficients, Proposition~\ref{prop:flatjet} varies the matched gradient at nearby constant metrics. A linear hinge identity fixes the terms with two derivatives on one field. Flat changes of coordinates then fix the terms with a derivative on each of two fields. Differentiating this local identity gives the nonlinear metric vertices. One must still bound the error after summing the two histories and all allowed exit labels.
 
 \paragraph{Proof guide.}
 Sections~\ref{sec:experiment}--\ref{sec:whole} treat waves, Section~\ref{sec:probes} the probes and Sections~\ref{sec:mass}--\ref{sec:delay} energy. For the common experiment follow Proposition~\ref{prop:commonprep} (metric), Proposition~\ref{prop:noextra} (preparation) and Theorem~\ref{th:jointreturn} (joint measurement). Appendices~\ref{sec:trace}--\ref{sec:state} treat the simpler state. The table on page~\pageref{sec:scope} compares the hypotheses.
@@ -191,6 +190,7 @@ Sections~\ref{sec:experiment}--\ref{sec:whole} treat waves, Section~\ref{sec:pro
 \input{discussion}
 \clearpage
 \appendix
+\input{technical-guide}
 \clearpage
 \pdfbookmark[0]{Boundary conditions, composition and readout (A-F)}{guide41}
 \input{boundary}

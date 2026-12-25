@@ -1,0 +1,54 @@
+\pdfbookmark[2]{What the calculation assumes and proves}{assumptionmap}
+\section*{What the calculation assumes and proves}
+\label{sec:map}
+The test is whether a specified microscopic preparation gives a particular interaction.
+The incoming two-point spectrum fixes the free normalization. It does not fix a connected fourth derivative. The following routes separate the choice of state, the local calculation and the estimates needed to pass to a signed sum.
+
+\paragraph{Prescribed data.}
+Fix the Lorentzian complex, its oriented apertures, the spin lattice with its parity translates, the entrance quadratures, phase and spectrum, the common exit sum and the displacement cost. The probes, frame, clock, mass distribution and elastic law are external. Fix the admissible nonzero Immirzi parameter before refinement. Although $b$ tends to zero, $Jb$ grows. The displacement weight can still affect the result.
+
+\paragraph{Imported results and remaining hypotheses.}
+We use the geometry and branch selection of \prev{}, Lemmas~10--11, the relative estimate of Proposition~12 and the local derivatives and inverse of Propositions~13--14 there, each on its stated domain. Changing the preparation requires checking their hypotheses again. Inputs~\ref{in:real}--\ref{in:trace} specify the general wave comparison. In particular, Input~\ref{in:wave} requires control of mixed and exterior terms \emph{after} scaling. Convergence of each wave alone is insufficient. On products also check the sewing and uniformity conditions of Input~\ref{in:layer}. Retain the palette and rank margins, bounded section inverses and matched boundary data wherever used. No estimate here establishes dominance of this region in an unrestricted sum over foams.
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.21\linewidth}>{\raggedright\arraybackslash}p{.755\linewidth}@{}}
+\toprule
+Conclusion & Proof on the specified family and limits of the inference\\
+\midrule
+\textbf{Waves} \ref{th:joint}--\ref{th:whole} &
+Proposition~\ref{prop:flatjet} obtains the cubic and quartic vertices from flat data. Proposition~\ref{prop:positive} treats the signed comparison at positive width. Propositions~\ref{prop:bothcov}, \ref{prop:regtree}--\ref{prop:drivendual} control the covariance, regular tree, exit and driven response. Propositions~\ref{prop:releasefixed}--\ref{prop:zeroweight} change the penalties while retaining a terminal weight.\\[4pt]
+\textbf{Probes} \ref{th:bell} &
+Propositions~\ref{prop:bothcov} and~\ref{prop:chargedret} give the vacuum pairing and the retarded phase. On a different family verify Estimate~\ref{req:gram} or its separated tests. The covariance alone leaves the phase undetermined.\\[4pt]
+\textbf{Binding} \ref{th:mass}--\ref{th:delay} &
+Propositions~\ref{prop:compact} and~\ref{prop:directcubic} justify the filtered and direct comparisons on their respective domains. The filtered source uses the reduced Hessian and its Einstein symbol. Both routes prescribe the material work. The Einstein constraint enters the independent ADM comparison in Section~\ref{sec:adm}. Equality requires control of both excess terms in \eqref{eq:adm}.\\[4pt]
+\textbf{Joint test} \ref{th:jointreturn} &
+Propositions~\ref{prop:commonprep} and~\ref{prop:noextra} put the measurements on the same uncut pair. Theorem~\ref{th:jointreturn} controls the denominator and the change of the derivatives at fixed source settings. It does not identify a new mixed interaction.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Order of limits.}
+In the wave calculation the entrance switch grows as $\sqrt L$. In Sections~\ref{sec:probes}--\ref{sec:delay}, $T$ denotes a separate exposure in probe coordinates. Refine at fixed exposures and cutoffs. Then lengthen the pulse or the mass plateau, and only then remove the distant mass compensation. For Theorem~\ref{th:delay} remove the wave cutoff before lengthening the plateau. Finite Julia tests check signs, identities and examples. The asymptotic bounds require the indicated proofs.
+\newpage
+
+\pdfbookmark[2]{Relation to earlier work}{relatedwork}
+\section*{Relation to earlier work}
+\label{sec:comparison}
+\paragraph{What is being scattered?}
+The observable is a connected fourth derivative with two incident packet labels and two late curvature readings. The comparison target is the Einstein tree on separated packets, including all three pairings. There is no construction here of an asymptotic Hilbert space or of a unitary scattering operator.
+
+We use the Lorentzian vertex, its oriented geometric phase and spinor formulation \cite{eprl,barrett,han}. Bianchi and Ding \cite{bianchi} compared a Lorentzian two-point function with Regge calculus at large spin and small Immirzi parameter. Rovelli and Zhang \cite{rovelli} calculated a Euclidean three-point function. Our region grows at fixed admissible $\gamma$. In our earlier four-wave calculation \prev{}, the mean record was fixed or the readings combined histories. Here the two late marks act on the ket and the common exit is summed. Its displacement directions can contribute to the fourth even when they drop out of every linear reading.
+
+\paragraph{Curvature and refinement.}
+The spin sum constrains curvature in large-spin asymptotics \cite{largespin}. Complex critical points provide a way to study curved data \cite{complex}. Han \cite{continuum} studies the Einstein equation in a coupled semiclassical and refinement limit. The integral formulation of \cite{pure} and the quadratic tests of \cite{quadratic} address curvature corrections about Regge geometries. A quadratic effective action does not determine the fourth derivative on our growing domains. We keep the real signed sum in the selected apertures through the relative error estimate. We neither rule out other sectors nor infer independence of the refinement prescription. For the distinct question of regulator independence under coarse graining see \cite{review}.
+
+\paragraph{Correlations and the choice of detector.}
+The proposals of \cite{bose,marletto} and the local mediation calculation of \cite{local} motivate separating causal exchange from field fluctuations \cite{wald}. In Theorem~\ref{th:bell} the long pulses allow causal contact. The spacelike control has commuting diagonal couplings. Compare restrictions on extracting entanglement with simple couplings \cite{extraction} and gravitational vacuum harvesting with different detector dynamics \cite{harvest}. Here a strict noise margin also controls small finite-mesh errors in the selected map. The Bell value describes a normalized state of external probes.
+
+\paragraph{Energy and reference systems.}
+The vacuum energy variation in \cite{brill} and static elastic solutions in \cite{elastic} concern classical initial data and equilibrium. Our comparison asks whether two independently scaled derivatives of a mass overlap agree with the constraint minimum for a specified material. In particular, matching the Newtonian term alone cannot distinguish the two laws in Section~\ref{sec:adm}. We choose the time and spatial frame in which the overlap is read. Transformations between quantum frames \cite{frames} and the resources needed to supply a reference \cite{resources} are separate questions.
+
+\paragraph{A test against preparation dependence.}
+Theorem~\ref{th:bandphase} varies the incoming phase while preserving the limiting covariance and driven response. A quartic perturbation can change the scaled fourth. Agreement at the first two orders therefore cannot certify the scattering limit. Section~\ref{sec:spinphase} exhibits cancellation using the past spins alone.
+\newpage

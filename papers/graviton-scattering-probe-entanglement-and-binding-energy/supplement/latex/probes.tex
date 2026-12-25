@@ -24,7 +24,7 @@ Use the local conditions of Appendix~\ref{sec:phases} on the fixed list of phase
  n_+(g)^\top U_f=R(g,f)+o(1),\quad
  (H^{-1}n_+(g))^\top\{HU_f-\ii(n_+(f)-n_-(f))\}=o(1).
 \]
-Here $R(g,f)$ is the continuum pairing of the receiving current with that metric. For Theorem~\ref{th:bell} alone the weaker tests below suffice.
+Here $R(g,f)$ is the continuum pairing of the receiving current with that metric. For the two probes the weaker tests below suffice.
 \end{requirement}
 
 Testing the lift gives $G_L(f,g)-W_L(f,g)=\ii R(g,f)+o(1)$. Proposition~\ref{prop:chargedret} derives both tests from the early covariance on the same positive-width preparation. Applying Lemma~\ref{lem:phases} to $l=n_+(g)-n_-(f)$ gives
@@ -54,7 +54,7 @@ For the electric component $R^{(1)}_{0z0z}$ the symbol of the current is $aa^t/2
 Disjoint supports matter in \eqref{eq:proberet}. The two numerators differ by a multiple of $k^2-\omega^2$, leaving a local term after retarded inversion that contributes to self contacts.
 
 \begin{result}[Bell violation and a spacelike control]\label{th:bell}
-On the family of Proposition~\ref{prop:bothcov}, or more generally under Estimate~\ref{req:gram} or its separated version for each pulse pair used, two initially independent Pauli probes coupled diagonally to electric curvature in disjoint balls admit fixed smooth pulses with limiting CHSH expectation above $2.55$. At fixed spacelike compression the probe map admits product Kraus operators for all sufficiently large $L$.
+On the family of Proposition~\ref{prop:bothcov}, or more generally under Estimate~\ref{req:gram} or its separated version for each pulse pair used, two initially independent Pauli probes coupled diagonally to electric curvature in disjoint balls admit smooth pulses at $T=10d$ with limiting CHSH expectation above $2.77$ for the normalized output. Here $d$ is the center separation. At fixed spacelike compression the probe map admits product Kraus operators for all sufficiently large $L$.
 \end{result}
 \begin{proof}
 In the first case apply Proposition~\ref{prop:chargedret} at $r_*/\mu=\sqrt{1+\log L}$. Take smooth radial probability densities $F,H$ in balls of radii $<d/8$ about $0,d e_z$ respectively. Put $f=\lambda_1 F(x)T^{-1/2}a(t/T)$ and $g=\lambda_2 H(x)T^{-1/2}b_1(t/T)$.
@@ -70,7 +70,18 @@ Let $V=\operatorname{Re}G_0$ on the two smears, $v_i=V_{ii}$. The angular mean o
  I_c=\int_0^\infty u^5|\widehat c(u)|^2\dd u
  \le\pi\|c''\|_2\|c'''\|_2 .
 \]
-Use Cauchy--Schwarz and Plancherel. Differentiating distinct boxes (variation $10$, undifferentiated norm $\sqrt5$) gives $\|a^{(j)}\|_2\le10^j\sqrt5$ for $j\le3$. Also $\|b_1^{(j)}\|_2\le2\|a^{(j-1)}\|_2$ for $j\ge1$. At $T=10d$ this gives $v_1\le\pi/36$ and $v_2\le\pi/900$.
+The last bound follows by Cauchy--Schwarz and Plancherel.
+
+For the fourfold convolution $B$ of the unit box, integration by parts and evenness give
+\[
+ \|B^{(j)}\|_2^2=(-1)^j(B*B)^{(2j)}(0)
+ =\frac{(-1)^j}{(7-2j)!}\sum_{k=0}^3(-1)^k\binom8k(4-k)^{7-2j}.
+\]
+Indeed eight box convolutions give the seventh truncated power divided by $7!$, differenced eight times and centered. For $j=1,2,3$ the values are $2/3,8/3,20$. Scaling to $5B(5t)$ and smoothing gives $\|a^{(j)}\|_2^2\le A_j=5^{2j+1}\|B^{(j)}\|_2^2$. The two translates in $b_1^{(j)}$ are disjoint, so $\|b_1^{(j)}\|_2^2\le2A_{j-1}$ for $j=2,3$. At $T=10d$, using $\pi<22/7$,
+\[
+ v_1\le\frac{\pi\sqrt{A_2A_3}}{180\cdot10^5}<\frac1{50},\qquad
+ v_2\le\frac{2\pi\sqrt{A_1A_2}}{180\cdot10^5}<\frac3{10000}.
+\]
 
 For $s_i=\pm1$ put $U_s=V_L(s_1f+s_2g)$ and $D_{L,st}=\langle U_t,U_s\rangle/(\frac14\sum_r\|U_r\|^2)$. Tracing out the count in $|s\rangle\mapsto|s\rangle U_s$ multiplies entries by $D_L$ up to a common scalar. The two positive $X$ eigenstates thus give $D_L/4$ after normalization. In \eqref{eq:shift}, $s_i^2=1$ cancels self phases and factors out bounded real self terms. Diagonal cross terms cancel as $\operatorname{Re}W(f,g)=\operatorname{Re}G_0(f,g)$. Under either test $D_L/4$ tends to
 \begin{equation}\label{eq:twospins}
@@ -79,9 +90,9 @@ For $s_i=\pm1$ put $U_s=V_L(s_1f+s_2g)$ and $D_{L,st}=\langle U_t,U_s\rangle/(\f
 With settings $-Y,-Z$ and $(Z+Y)/\sqrt2,(Z-Y)/\sqrt2$, each term of the CHSH operator $-\sqrt2(Y\otimes Z+Z\otimes Y)$ flips one sign. The limiting expectation is
 \[
  S(T)=\sqrt2\sin(2\theta)(e^{-2v_1}+e^{-2v_2}),\qquad
- S(10d)\ge\sqrt2(2-\pi/18-\pi/450)>2.55 .
+ S(10d)>\sqrt2(2-2/50-6/10000)>2.77 .
 \]
-Separable states satisfy $|S|\le2$ since $|b+b'|+|b-b'|\le2$ for local means in $[-1,1]$.
+Here $e^{-x}\ge1-x$ and $\sqrt2>1.414$. Separable states satisfy $|S|\le2$ since $|b+b'|+|b-b'|\le2$ for local means in $[-1,1]$.
 
 Assume the stated tests at each fixed $T>5d/4$. Refine first, then let $T/d\to\infty$ at fixed $d$. Appendix~\ref{sec:bothcov} gives $v_i\sim I_c(d/T)^5/180$ for $c=a,b_1$. Expanding the exponentials gives
 \[
@@ -98,7 +109,7 @@ Expand $D_L-D$ in Pauli products $P$ including identities. Orthogonality bounds 
 
 The noise margin is essential. At $V=0$ even a small nonzero $\theta$ entangles the positive $X$ product, whose coefficient determinant becomes $\ii\sin(2\theta)/2$. The mesh threshold depends on the pulses. Product Kraus operators alone guarantee neither trace preservation nor absence of signalling after selection.
 
-The entangling pulses from \eqref{eq:proberet} allow causal contact. The control concerns only this commuting coupling. Compare gravitational entanglement proposals \cite{bose,marletto}, phase mediation \cite{local}, radiation and fluctuations \cite{wald} and vacuum harvesting \cite{harvest}. The probes and clock are external. These selected outputs do not constitute a loophole-free Bell test.
+The pulses with $T=10d$ allow causal contact. Both probes and the clock are external. The conditional expectation gives no loophole-free experimental Bell test.
 
 \subsection{A Newtonian phase with conserved settings}\label{sec:balance}
 The diagonal control has a useful variant. A difference of positive-energy histories need not itself be positive. Let $F_s(x)=F(x-se)$ translate a radial probability bump of radius $<d/8$ along a unit vector perpendicular to the line of centers. Set

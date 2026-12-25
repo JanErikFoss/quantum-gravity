@@ -1,3 +1,20 @@
+
+\subsection*{Why the three measurements can coexist}
+The separate limits need not survive a change of source. For instance, the convergence of a fourth derivative to zero would still allow a source correction of size $h^2/J$, which would change the scattering coefficient by order one. Here is the quantitative step connecting the three experiments.
+
+Take the uncut pair of Proposition~\ref{prop:noextra}, with all the hypotheses of Appendix~\ref{sec:jointreturn}. Keep the aperture, grid, clock and displacement weights fixed across the source settings. Write $\Delta_l$ for the difference of the order-$l$ log derivatives with and without sources, taking the logarithm of \emph{each} overlap. Put $\sqrt J=P^a$ with $a=900$ or $2000$. Theorem~\ref{th:jointreturn} bounds the unmarked moduli away from zero on compact sets of real strengths and gives
+\[
+ |\Delta_l|=O(P^{-(l-1)(a-280)})\qquad (l=2,3,4).
+\]
+The reason for the extra power at each order is the degree of the connected terms. The Gaussian log is quadratic in marks and strengths. The first two log corrections have degrees at most three and four. In the variance term of the second correction, centering the cubic removes its purely external part before squaring. Thus four derivatives kill any strength dependence through the second correction. A bound on the individual unnormalized moments would miss this cancellation.
+
+With $h=P^{-14/3}$ the three relevant errors satisfy
+\[
+ |\Delta_2|=O(P^{280-a}),\qquad
+ \frac{\sqrt J}h|\Delta_3|=O(P^{560+14/3-a}),\qquad
+ \frac{J}{h^2}|\Delta_4|=O(P^{840+28/3-a}).
+\]
+Even at $a=900$ the last exponent is $-152/3$. Conversely the change in the normalized source matrix after tracing out the wave registers is $O(P^{-a-20})$ in trace norm. Dividing by $\delta_* = hr_*/\sqrt J$ still gives a vanishing error. These estimates protect the separate observables on one preparation, for fixed lists. They do not justify mixing settings before forming the logarithm, or taking a growing list of exposures through refinement.
 \clearpage
 \section{What the comparisons establish}\label{sec:scope}
 The common experiment uses the uncut pair of Proposition~\ref{prop:noextra}. Theorem~\ref{th:jointreturn} is the link between the wave and matter measurements. It controls each source overlap before any average over settings. Refinement precedes long exposure.
@@ -30,9 +47,9 @@ We prescribe the spectrum (Appendices~\ref{sec:visibility}--\ref{sec:floor}), ma
 The calculation leaves open how to select the weight, the probability of preparation, physical unitarity, the value of Newton's constant and a finite-coupling continuum limit.
 
 \paragraph{Reproducibility.}
-The \href{https://github.com/JanErikFoss/quantum-gravity/tree/9b084ef703d8b8b1d479e70a17fcc337f1c35ca0/papers/graviton-scattering-probe-entanglement-and-binding-energy/supplement}{companion calculations and replay guide} are fixed at revision\par\noindent
-\texttt{9b084ef703d8b8b1d479e70a17fcc337f1c35ca0}.
-Julia 1.12.3 gives 101,907 assertions including repeats. These check finite identities and examples. Uniform estimates require proof.
+The \href{https://github.com/JanErikFoss/quantum-gravity/tree/c439323dc06de470b5b8bdabc815d3b9ef74a567/papers/graviton-scattering-probe-entanglement-and-binding-energy/supplement}{companion calculations and replay guide} are fixed at revision\par\noindent
+\texttt{c439323dc06de470b5b8bdabc815d3b9ef74a567}.
+Run \texttt{python replay.py} in the supplement with Julia 1.12.3. The 101,915 assertions include repeats and test finite identities and examples. Uniform estimates require proof.
 
 \paragraph{Authorship and review.}
 Jan Erik Sola Foss used GPT-6.3 extensively through OpenAI Codex for mathematics, checks and writing. Independent specialist review is pending.

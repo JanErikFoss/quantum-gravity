@@ -10,13 +10,13 @@ The collection explores how Lorentzian spin foams encode gravitational waves, qu
 
 ### [Graviton Scattering, Bell Inequality Violation and Binding Energy from Lorentzian EPRL Spin Foams](papers/graviton-scattering-probe-entanglement-and-binding-energy/README.md)
 
-**[PDF](papers/graviton-scattering-probe-entanglement-and-binding-energy/graviton-scattering-bell-inequality-violation-and-binding-energy-from-lorentzian-eprl-spin-foams.pdf)** · 25 December 2026 · [Supplement](papers/graviton-scattering-probe-entanglement-and-binding-energy/supplement/README.md) · [Proof guide](papers/graviton-scattering-probe-entanglement-and-binding-energy/supplement/review.md) · [alphaXiv v1](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-graviton-scattering-bell-bindingv1)
+**[Main text](papers/graviton-scattering-probe-entanglement-and-binding-energy/graviton-scattering-bell-inequality-violation-and-binding-energy-from-lorentzian-eprl-spin-foams-main.pdf)** · [Technical supplement](papers/graviton-scattering-probe-entanglement-and-binding-energy/graviton-scattering-bell-inequality-violation-and-binding-energy-from-lorentzian-eprl-spin-foams-technical-supplement.pdf) · [Complete PDF](papers/graviton-scattering-probe-entanglement-and-binding-energy/graviton-scattering-bell-inequality-violation-and-binding-energy-from-lorentzian-eprl-spin-foams.pdf) · 25 December 2026 · [Computational checks](papers/graviton-scattering-probe-entanglement-and-binding-energy/supplement/README.md) · [Proof guide](papers/graviton-scattering-probe-entanglement-and-binding-energy/supplement/review.md) · [Earlier alphaXiv v1](https://www.alphaxiv.org/abs/2612.lorentzian-eprl-graviton-scattering-bell-bindingv1)
 
-**One family of amplitudes gives three weak-field predictions.** The connected four-wave response converges to the Einstein tree, including the contact and all three exchanges. Two tidal probes reach a Bell–CHSH value above 2.55. The overlap phase also reproduces two gravitational binding corrections for a relaxed elastic body.
+**One family of amplitudes gives three weak-field predictions.** The connected four-wave response converges to the Einstein tree, including the contact and all three exchanges. With causal contact, two external tidal probes have a limiting CHSH value above 2.77 in the normalized output at T = 10d. The overlap phase also reproduces two gravitational binding corrections for a relaxed elastic body.
 
 Theorem F links the measurements. Each overlap retains the scattering limit with the probe or mass settings active. The proof uses a prescribed incoming state and displacement weights under geometric, integration and sewing hypotheses. The ordinary scattering limit after removing the terminal weight remains open.
 
-[Start with the 39-page main text or follow a proof through the appendices](papers/graviton-scattering-probe-entanglement-and-binding-energy/README.md#reading-guide).
+[Start with the 42-page main text or follow a proof through the appendices](papers/graviton-scattering-probe-entanglement-and-binding-energy/README.md#reading-guide).
 
 ### [Recovering the Einstein Four-Wave Interaction in Lorentzian EPRL Spin Foams](papers/einstein-four-wave-interaction/README.md)
 
