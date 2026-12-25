@@ -2,6 +2,16 @@
 
 These controls accompany *Graviton Scattering, Bell Inequality Violation and Binding Energy from Lorentzian EPRL Spin Foams*. They test finite identities, signs, distances, model examples and powers in the estimates. They do not evaluate the growing signed integral, establish uniform estimates or certify a joint geometric family.
 
+## One-command replay
+
+From this supplement directory use Python 3.10 or later and Julia 1.12.3. Both use only their standard libraries. The [runner](replay.py) extracts the two archives in a temporary directory and executes the four standalone files, the archived programs and the Julia examples embedded below. Run it only from a trusted checkout. No research directory, network or additional Julia package is needed.
+
+~~~sh
+python replay.py
+~~~
+
+The complete run should report 150 programs and 101,915 assertions including repeats. For the pulse proof on pp. 28–29 use `python replay.py --only inline33` (182 assertions). For a parallel run use `python replay.py --jobs 2`. Use `--julia` with a path if Julia is outside the search path. Any failed process, missing test summary or discrepancy in the total stops the run. The manual instructions below let you inspect the individual tests.
+
 The proofs in Appendices G–V are analytical. The original archive predates them. For Appendices G–Q, use the nineteen entries below in the loop under Replay (9,514 assertions). The [review guide](review.md) gives the independent mathematical checks.
 
 - For boundary and binding terms run `direct_exterior`, `joint_delay`, `earlier_shell`, `stack_tides`, `shell_vacuum` and `tidal_pair`.
